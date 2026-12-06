@@ -1,9 +1,9 @@
 /*
- * Xournal++
+ * Sersif Board
  *
  * A small-vector-optimized data structure, with data in the stack when it's small enough, in the heap otherwise
  *
- * @author Xournal++ Team
+ * @author Original open-source contributors (see AUTHORS)
  * https://github.com/xournalpp/xournalpp
  *
  * @license GNU GPLv2 or later

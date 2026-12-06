@@ -1,5 +1,5 @@
 /*
- * Xournal++
+ * Sersif Board
  *
  * Latex implementation
  *

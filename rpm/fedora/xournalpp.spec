@@ -49,7 +49,7 @@ Requires:       %{name}-plugins = %{version}-%{release}
 Requires:       %{name}-ui = %{version}-%{release}
 
 %description
-Xournal++ is a handwriting note-taking software with PDF annotation support.
+Sersif Board is a handwriting note-taking software with PDF annotation support.
 Supports Pen input like Wacom Tablets
 
 %package	plugins

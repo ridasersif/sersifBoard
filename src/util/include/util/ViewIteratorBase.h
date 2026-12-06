@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * Sersif Board
  *
  * A C++20-style view for containers with values pointer
  * Such a view is not allowed to modify the pointed objects.
  *
- * @author Xournal++ Team
+ * @author Original open-source contributors (see AUTHORS)
  * https://github.com/xournalpp/xournalpp
  *
  * @license GNU GPLv2 or later

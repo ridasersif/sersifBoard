@@ -662,7 +662,7 @@ auto LoadHandler::loadDocument(fs::path const& filepath) -> std::unique_ptr<Docu
     this->doc->setCreateBackupOnSave(true);
 
     if (this->fileVersion == 1 || (this->errorMessages && !this->errorMessages->empty())) {
-        // Either, this file was created by Xournal, not Xournal++, or loading
+        // Either, this file was created by Xournal, not Sersif Board, or loading
         // the file failed to some extent (i.e. file is corrupt or uses unknown
         // features). In all cases, do not set the doc's filename, in order to
         // prompt a "Save as" dialog when the user saves the document. In this

@@ -1,9 +1,9 @@
 /*
- * Xournal++
+ * Sersif Board
  *
  * Handles the layout of the pages within a Xournal document
  *
- * @author Xournal++ Team
+ * @author Original open-source contributors (see AUTHORS)
  * https://github.com/xournalpp/xournalpp
  *
  * @license GNU GPLv2 or later

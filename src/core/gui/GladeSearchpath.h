@@ -1,5 +1,5 @@
 /*
- * Xournal++
+ * Sersif Board
  *
  * Search directory for icons and Glade files
  *

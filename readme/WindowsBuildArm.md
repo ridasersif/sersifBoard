@@ -1,10 +1,10 @@
 # Windows on ARM Build (not officially supported)
 
-![Screenshot](./main-win.png?raw=true "Xournal++ Screenshot on Win10")
+![Screenshot](./main-win.png?raw=true "Sersif Board Screenshot on Win10")
 
 ## Install Dependencies
 
-Xournal++ requires the following software to build:
+Sersif Board requires the following software to build:
 
 1. Install [MSYS2](https://www.msys2.org/) to a short path without spaces.
 2. Install [NSIS](https://nsis.sourceforge.io/Download) to the standard directory.
@@ -65,6 +65,6 @@ Create the installer with
 ```
 
 The installer will be located at `build/xournalpp-setup.exe`. This
-command will also create a portable version of Xournal++ located in
+command will also create a portable version of Sersif Board located in
 `build/dist`.
 

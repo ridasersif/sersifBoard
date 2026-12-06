@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * Sersif Board
  *
  * header for casting c++ callbacks into gtk callbacks
  * will be removed later
  *
- * @author Xournal++ Team
+ * @author Original open-source contributors (see AUTHORS)
  * https://github.com/xournalpp/xournalpp
  *
  * @license GNU GPLv2 or later

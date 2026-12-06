@@ -2,7 +2,7 @@
 
 ## Introduction
 
-Xournal++ is programmed with C++20.
+Sersif Board is programmed with C++20.
 Therefore it is required to install a compiler implementing those features.
 We recommend using at least GCC 11 or Clang 15.
 
@@ -108,7 +108,7 @@ the Adwaita icon theme into the AppImage.
 
 ### Flatpak
 
-The Flatpak manifest for Xournal++ is located at
+The Flatpak manifest for Sersif Board is located at
 https://github.com/flathub/com.github.xournalpp.xournalpp, which should be
 cloned into a separate directory before building.
 
@@ -118,7 +118,7 @@ cd xournalpp-flatpak
 ```
 
 By default, the Flatpak manifest will build the latest stable version of
-Xournal++. You can change the built version to a specific commit by editing the
+Sersif Board. You can change the built version to a specific commit by editing the
 commit information of the manifest to the desired commit (also specify tags if
 building a stable version):
 
@@ -134,7 +134,7 @@ building a stable version):
 +        tag: 1.0.15
 ```
 
-You can also build your local clone of Xournal++ by changing the source type to
+You can also build your local clone of Sersif Board by changing the source type to
 `dir` and specifying the path to the clone.
 
 ### Installation from source
@@ -143,7 +143,7 @@ __We highly discourage installation from source__, as it may lead to issues when
 upgrading to newer versions later on. Please think about creating a native
 package, an AppImage or Flatpak instead. Instructions are above.
 
-If you don't want to make a package, you can install Xournal++ into your user
+If you don't want to make a package, you can install Sersif Board into your user
 folder (or any other folder) by specifying `CMAKE_INSTALL_PREFIX`:
 
 ```sh
@@ -152,7 +152,7 @@ cmake --build . --target install
 ./cmake/postinst configure
 ```
 
-If you want to install Xournal++ system-wide directly from the build directory, run
+If you want to install Sersif Board system-wide directly from the build directory, run
 
 ```sh
 cmake .. -DCMAKE_INSTALL_PREFIX=/usr -G Ninja

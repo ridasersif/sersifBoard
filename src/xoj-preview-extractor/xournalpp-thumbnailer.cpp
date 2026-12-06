@@ -1,9 +1,9 @@
 /*
- * Xournal++
+ * Sersif Board
  *
  * This small program extracts a preview out of a xoj file
  *
- * @author Xournal++ Team
+ * @author Original open-source contributors (see AUTHORS)
  * https://github.com/xournalpp/xournalpp
  *
  * @license GPL
@@ -83,7 +83,7 @@ void logMessage(string msg, bool error) {
 static const std::string iconName = "com.github.xournalpp.xournalpp";
 
 /**
- * Search for Xournal++ icon based on the freedesktop icon theme specification
+ * Search for Sersif Board icon based on the freedesktop icon theme specification
  */
 fs::path findAppIcon() {
     std::vector<fs::path> basedirs;
@@ -158,7 +158,7 @@ int main(int argc, char* argv[]) {
     gsize dataLen = 0;
     unsigned char* imageData = extractor.getData(dataLen);
 
-    // The following code is for rendering the Xournal++ icon on top of thumbnails.
+    // The following code is for rendering the Sersif Board icon on top of thumbnails.
 
     // Struct for reading imageData into a cairo surface
     struct ReadClosure {

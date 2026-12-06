@@ -1,9 +1,9 @@
 /*
- * Xournal++
+ * Sersif Board
  *
  * A data structure for unions of intervals of a numeric data type.
  *
- * @author Xournal++ Team
+ * @author Original open-source contributors (see AUTHORS)
  * https://github.com/xournalpp/xournalpp
  *
  * @license GNU GPLv2 or later

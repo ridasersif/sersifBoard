@@ -5,15 +5,15 @@
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleSignature</key>
-    <string>Xournal++</string>
+    <string>Sersif Board</string>
     <key>LSApplicationCategoryType</key>
     <string>public.app-category.business</string>
     <key>CFBundleIdentifier</key>
     <string>com.github.xournalpp</string>
     <key>CFBundleName</key>
-    <string>Xournal++</string>
+    <string>Sersif Board</string>
     <key>CFBundleDisplayName</key>
-    <string>Xournal++</string>
+    <string>Sersif Board</string>
 
     <key>CFBundleShortVersionString</key>
     <string>1.3.8+dev</string>
@@ -65,7 +65,7 @@
         <key>CFBundleTypeIconFile</key>
 	        <string>xournalpp.icns</string>
         <key>CFBundleTypeName</key>
-        <string>Xournal++ Document</string>
+        <string>Sersif Board Document</string>
         <key>CFBundleTypeMIMETypes</key>
         <array>
           <string>application/x-xopp</string>
@@ -81,7 +81,7 @@
         <key>CFBundleTypeIconFile</key>
 	        <string>xournalpp.icns</string>
         <key>CFBundleTypeName</key>
-        <string>Xournal++ Template</string>
+        <string>Sersif Board Template</string>
         <key>CFBundleTypeMIMETypes</key>
         <array>
           <string>application/x-xopt</string>
@@ -118,7 +118,7 @@
           <string>org.gnu.gnu-zip-archive</string>
         </array>
         <key>UTTypeDescription</key>
-        <string>Xournal++ Document</string>
+        <string>Sersif Board Document</string>
         <key>UTTypeTagSpecification</key>
         <dict>
           <key>public.mime-type</key>
@@ -140,7 +140,7 @@
           <string>public.text</string>
         </array>
         <key>UTTypeDescription</key>
-        <string>Xournal++ Template</string>
+        <string>Sersif Board Template</string>
         <key>UTTypeTagSpecification</key>
         <dict>
           <key>public.mime-type</key>
@@ -185,7 +185,7 @@
     <key>LSEnvironment</key>
     <dict>
         <key>DYLD_LIBRARY_PATH</key>
-        <string>/Applications/Xournal++.app/Contents/Resources/lib</string>
+        <string>/Applications/SersifBoard.app/Contents/Resources/lib</string>
     </dict>
 
     <key>NSHighResolutionCapable</key>

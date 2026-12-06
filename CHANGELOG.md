@@ -97,7 +97,7 @@
 
 ## 1.3.0
 
-This is a new minor version of Xournal++, including many new features and plethora of bug fixes from the community:
+This is a new minor version of Sersif Board, including many new features and plethora of bug fixes from the community:
 
 * PDF exports now preserves the background PDF's inner structure (hyperlink, comments, ...) (#6364, #6545, #6831)
 * The color palette can now be selected in the preferences (#3767)
@@ -331,7 +331,7 @@ Bugfixes from various community contributors.
 
 ## 1.2.0
 
-This is a new major version of Xournal++ with many new features, improvements,
+This is a new major version of Sersif Board with many new features, improvements,
 and bug fixes thanks to contributions from the community.
 
 * **Breaking Changes**:
@@ -363,7 +363,7 @@ and bug fixes thanks to contributions from the community.
   * See the website for more information.
 * Colors
   * Added new custom color palette support (#2379). A custom color palette can
-    be created in `.gpl` format in the Xournal++ config folder. See the website
+    be created in `.gpl` format in the Sersif Board config folder. See the website
     guide for information on how to create a `.gpl` file.
   * Changed the color picker so that it opens with the currently selected color
     by default (#4569, #4575).
@@ -476,7 +476,7 @@ and bug fixes thanks to contributions from the community.
     (#4415, #4430).
   * Fixed a memory leak (#4088)
 * PDF support
-  * Added "Xournal++" as the "Creator" in exported PDF metadata (#3523).
+  * Added "Sersif Board" as the "Creator" in exported PDF metadata (#3523).
   * Added button to propose replacement background PDF if it is missing and a
     file with a similar name is found in the same folder as the `.xopp` file
     (#4165)
@@ -511,7 +511,7 @@ and bug fixes thanks to contributions from the community.
   * AppImage: added support for AppImageUpdate (#1915, #4265, #4781, #4793).
   * Windows: the installer will now record the installed version in the
     Windows registry (#4548).
-    macOS: added a script to build a .dmg for Xournal++ (#4371).
+    macOS: added a script to build a .dmg for Sersif Board (#4371).
 * Miscellaneous
   * Improved file size of documents with large amounts of stroke data by up to
     15% (#4065).
@@ -580,10 +580,10 @@ and bug fixes thanks to contributions from the community.
     properly (#4831, #4827, #4823).
   * Fixed a "File Bug Report" dialog that has never been shown but should now be
     shown when an error log is detected on startup (#4808).
-  * Improved the CrashLog by adding the Xournal++ and Gtk versions as well as
+  * Improved the CrashLog by adding the Sersif Board and Gtk versions as well as
     every log message issued via g_message, g_critical, g_debug and so on (#4848).
   * Fixed a mismatch between the app id the window sets and the name of the desktop
-    file, leading to the Wayland icon being shown instead of the Xournal++ icon.
+    file, leading to the Wayland icon being shown instead of the Sersif Board icon.
     The program name and StarupWMClass were therefore changed from xournalpp to
     com.github.xournalpp.xournalpp (#4870, #4887).
   * Replaced deprecated icons, which are missing on newer versions of GNOME as
@@ -632,7 +632,7 @@ Bugfixes from various community contributors.
 * Improved LaTeX Tool error message when running inside Flatpak by providing
   steps on how to install the TeXLive extension (#3996, #4259).
 * Windows: fixed a crash in the installer (#4041, #4062).
-* macOS: changed the way the Xournal++ is launched to avoid some potential
+* macOS: changed the way the Sersif Board is launched to avoid some potential
   issues (#4087, #4090, #4287).
 * Linux: fixed linker errors associated with backtrace library (#3817, #3819).
 
@@ -704,12 +704,12 @@ Bugfixes from various community contributors.
 
 ## 1.1.0
 
-This is a new major version of Xournal++ with many new features, improvements,
+This is a new major version of Sersif Board with many new features, improvements,
 and bug fixes thanks to over one year's worth of contributions from the
 community.
 
 * **Breaking changes**:
-  * Xournal++ now follows the [XDG Base Directory
+  * Sersif Board now follows the [XDG Base Directory
       Specification](https://specifications.freedesktop.org/basedir-spec/basedir-spec-latest.html)
       (#1101, #1384). The configuration files will now be stored in an
       appropriate platform-specific user data folder. Old configuration files
@@ -732,7 +732,7 @@ community.
       Buster. The dependency versions have been updated accordingly.
   * Linux: The thumbnailer program has been renamed from `xournal-thumbnailer`
       to `xournalpp-thumbnailer` in order to fix tab completion (#1752).
-  * Linux: Xournal++ now has a hard dependency on `librsvg`. This should not affect
+  * Linux: Sersif Board now has a hard dependency on `librsvg`. This should not affect
       end-users, only maintainers and packagers.
   * The code has been updated to use C++17 (#1485) and must now be compiled
       using a supported compiler version, such as GCC 7 or Clang 5 (or newer).
@@ -941,7 +941,7 @@ community.
   * Non-visible refactoring and code cleanup (#1279, #2150, #1944, #2199,
       #2213, #2252, etc.)
   * MacOS: Fixed the startup crash on BigSur and removed the integration
-      of Xournal++ into the Mac Menu Bar (#2836, #2976)
+      of Sersif Board into the Mac Menu Bar (#2836, #2976)
   * Windows: Fixed a crash that occurs when closing the application (#2218).
 
 ## 1.0.20
@@ -964,7 +964,7 @@ contributors!
 * Added ability for taps with Select Rectangle and Select Region to act like
   Select Object (#1980)
 * Improved document loading speed (#2002)
-* Added a `--version` command to print the Xournal++ version
+* Added a `--version` command to print the Sersif Board version
 * Added a `libgtk` version display to the About dialog
 * Added a 16kHz sample rate to audio settings and fixed the 91kHz sample rate
   (#2092)
@@ -1009,7 +1009,7 @@ contributors!
 * Fixed crash caused by custom colors in toolbar being "too close" (#1659)
 * Windows: Fixed the LaTeX tool always failing to find kpsewhich (#1738). Note
   that to make this work properly, a console window will now flash briefly
-  before Xournal++ starts.
+  before Sersif Board starts.
 
 ## 1.0.17
 
@@ -1023,7 +1023,7 @@ contributors!
   not being disabled on the first and last page, respectively (#1637)
 * Fixed Enter keypress on the "Goto Page" (Ctrl-G) dialog not changing the page
   (#975, thanks to @MrMallIronmaker)
-* Fixed missing Xournal++ icon errors on most of the dialog windows (#1667)
+* Fixed missing Sersif Board icon errors on most of the dialog windows (#1667)
 * (Windows) Fixed missing libssl/libcrypto errors in the official installation
   (#1660).
 
@@ -1043,14 +1043,14 @@ contributors!
 **Attention:** users who installed with `make install` will need to follow
 special instructions to update. See the "Breaking change" below.
 
-We now officially support packaging Xournal++ using CMake. This allows users to
+We now officially support packaging Sersif Board using CMake. This allows users to
 generate DEB and tar packages. See `readme/linux.md` for more details.
 
 * **Breaking change**: the desktop and icon files were renamed from `xournalpp`
   to `com.github.xournalpp.xournalpp` to be more in line with the AppStream
   specification. This change should only affect users that install with `make
   install`; these users must run `make uninstall` with a cloned version of
-  _Xournal++ 1.0.12_ first. We recommend migrating to another installation
+  _Sersif Board 1.0.12_ first. We recommend migrating to another installation
   format, such as Flatpak, AppImage, or tarball. Refer to [this
   issue](https://github.com/xournalpp/xournalpp/issues/1442#issuecomment-524566511)
   for more details on how to uninstall if `make uninstall` is unavailable. Refer
@@ -1073,7 +1073,7 @@ generate DEB and tar packages. See `readme/linux.md` for more details.
   * Improved audio recording quality and stability
   * Enable Enter/Shift+Enter to advance search bar
   * Enabled left and right arrow keys to change pages in presentation mode
-  * Xournal++ icon is now rendered in thumbnails of Xournal++ files
+  * Sersif Board icon is now rendered in thumbnails of Sersif Board files
   * Renamed "Thin" thickness to "Fine"; Added "Very Fine" and "Very Thick"
       thicknesses
   * Added a right-click context menu to the page preview sidebar

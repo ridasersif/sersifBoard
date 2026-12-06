@@ -1,8 +1,8 @@
 /*
- * Xournal++
+ * Sersif Board
  * Helper function for setting up some GtkWidget
  *
- * @author Xournal++ Team
+ * @author Original open-source contributors (see AUTHORS)
  * https://github.com/xournalpp/xournalpp
  *
  * @license GNU GPLv2 or later

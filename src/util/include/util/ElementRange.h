@@ -1,9 +1,9 @@
 /*
- * Xournal++
+ * Sersif Board
  *
  * A page range for PDF export etc. (e.g. 1-2,5,7)
  *
- * @author Xournal++ Team
+ * @author Original open-source contributors (see AUTHORS)
  * https://github.com/xournalpp/xournalpp
  *
  * @license GNU GPLv2 or later

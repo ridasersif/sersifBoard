@@ -1,5 +1,5 @@
 /*
- * Xournal++
+ * Sersif Board
  *
  * Control to callibrate the zoom to fit the display DPI
  *

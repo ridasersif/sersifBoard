@@ -1,9 +1,9 @@
 /*
- * Xournal++
+ * Sersif Board
  *
  * Xournal Settings
  *
- * @author Xournal++ Team
+ * @author Original open-source contributors (see AUTHORS)
  * https://github.com/xournalpp/xournalpp
  *
  * @license GNU GPLv2 or later
@@ -736,7 +736,7 @@ private:
     double cursorHighlightBorderWidth{};
 
     /**
-     * If stock icons are used instead of Xournal++ icons when available
+     * If stock icons are used instead of Sersif Board icons when available
      */
     bool useStockIcons{};
 

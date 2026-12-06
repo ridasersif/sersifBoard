@@ -1,11 +1,11 @@
 /*
- * Xournal++
+ * Sersif Board
  *
  * View active stroke tool -- for filled highlighter only
  *      In this case, the mask needs to be wiped at every iteration, and repainted to avoid artefacts like in
  *          https://github.com/xournalpp/xournalpp/issues/3709
  *
- * @author Xournal++ Team
+ * @author Original open-source contributors (see AUTHORS)
  * https://github.com/xournalpp/xournalpp
  *
  * @license GNU GPLv2 or later

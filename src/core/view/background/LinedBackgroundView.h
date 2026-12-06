@@ -1,9 +1,9 @@
 /*
- * Xournal++
+ * Sersif Board
  *
  * Class for lined backgrounds (= ruled + vertical margin line)
  *
- * @author Xournal++ Team
+ * @author Original open-source contributors (see AUTHORS)
  * https://github.com/xournalpp/xournalpp
  *
  * @license GNU GPLv2 or later

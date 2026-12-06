@@ -56,7 +56,7 @@ jobs:
         with:
           msystem: ${{ inputs.msystem }}
           msys_package_env: ${{ inputs.msys_package_env }}
-      - name: 'Build Xournal++'
+      - name: 'Build Sersif Board'
         uses: ./.github/actions/build
         with:
           build_type: ${{ inputs.build_type }}

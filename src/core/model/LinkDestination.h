@@ -1,9 +1,9 @@
 /*
- * Xournal++
+ * Sersif Board
  *
  * A link destination in a PDF Document
  *
- * @author Xournal++ Team
+ * @author Original open-source contributors (see AUTHORS)
  * https://github.com/xournalpp/xournalpp
  *
  * @license GNU GPLv2 or later

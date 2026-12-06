@@ -2,7 +2,7 @@
 
 Details about installation process are on our [wiki](https://github.com/xournalpp/xournalpp/wiki/Installing).
 
-Here you can find complete list of Xournal++ CMake flags (sorted by categories). Advanced settings are marked with *[A]*.
+Here you can find complete list of Sersif Board CMake flags (sorted by categories). Advanced settings are marked with *[A]*.
 
 
 ## `DEBUG` – debugging switches (shouldn't be enabled for normal usage), all *[A]* and disabled by default

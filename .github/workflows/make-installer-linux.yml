@@ -76,7 +76,7 @@ jobs:
         with:
           gcc_version: ${{inputs.gcc_version}}
           extra_packages: ${{ inputs.extra_packages }}
-      - name: 'Build Xournal++'
+      - name: 'Build Sersif Board'
         uses: ./.github/actions/build
         with:
           build_type: ${{ inputs.build_type }}

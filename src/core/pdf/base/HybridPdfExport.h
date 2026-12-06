@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * Sersif Board
  *
  * PDF Document Export Abstraction Interface - uses cairo for the annotations and overlay them on the original PDF using
  * another PDF library
  *
- * @author Xournal++ Team
+ * @author Original open-source contributors (see AUTHORS)
  * https://github.com/xournalpp/xournalpp
  *
  * @license GNU GPLv2 or later

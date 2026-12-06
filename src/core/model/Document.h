@@ -1,11 +1,11 @@
 /*
- * Xournal++
+ * Sersif Board
  *
  * The document
  *
  * All methods are unlocked, you need to lock the document before you change something and unlock after.
  *
- * @author Xournal++ Team
+ * @author Original open-source contributors (see AUTHORS)
  * https://github.com/xournalpp/xournalpp
  *
  * @license GNU GPLv2 or later

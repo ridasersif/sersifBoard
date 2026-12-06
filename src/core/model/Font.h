@@ -1,9 +1,9 @@
 /*
- * Xournal++
+ * Sersif Board
  *
  * A font with a name and a size
  *
- * @author Xournal++ Team
+ * @author Original open-source contributors (see AUTHORS)
  * https://github.com/xournalpp/xournalpp
  *
  * @license GNU GPLv2 or later

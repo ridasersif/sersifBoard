@@ -39,7 +39,7 @@ void setupEnvironment() {
      * see https://gitlab.gnome.org/GNOME/gtk-mac-bundler/-/blob/master/examples/gtk3-launcher.sh
      * and https://gitlab.gnome.org/GNOME/gtk-mac-bundler/-/issues/12
      */
-    auto base = Util::getExePath().parent_path();  // Xournal++.app/Contents or $HOME/gtk/inst or e.g. build/inst (via
+    auto base = Util::getExePath().parent_path();  // SersifBoard.app/Contents or $HOME/gtk/inst or e.g. build/inst (via
                                                    // Homebrew or MacPorts)
 
     std::error_code err;
@@ -50,7 +50,7 @@ void setupEnvironment() {
     bool underJHBuild = g_strcmp0(g_getenv("UNDER_JHBUILD"), "true") == 0;
 
     if (isAppBundle) {
-        base = base / "Resources";  // Now base is Xournal++.app/Contents/Resources
+        base = base / "Resources";  // Now base is SersifBoard.app/Contents/Resources
     }
 
     auto libPath = base / "lib";

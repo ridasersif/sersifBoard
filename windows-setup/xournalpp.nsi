@@ -1,5 +1,5 @@
 ; Sersif Board NSIS installation script for Windows
-; Author: Sersif Academie (Based on GNU GPLv2+ Xournal++ Installer)
+; Author: Sersif Academie (GNU GPLv2+ - see LICENSE & AUTHORS)
 
 ;--------------------------------
 ; NSIS setup
@@ -125,13 +125,13 @@ Section "" SecUninstallPrevious
 			DetailPrint "Removing old start menu entries"
 
 			!insertmacro MUI_STARTMENU_GETFOLDER Application $StartMenuFolder
-			Delete "$SMPROGRAMS\$StartMenuFolder\Xournal++.lnk"
+			Delete "$SMPROGRAMS\$StartMenuFolder\Sersif Board.lnk"
 			Delete "$SMPROGRAMS\$StartMenuFolder\Uninstall.lnk"
 			RMDir "$SMPROGRAMS\$StartMenuFolder"
 			
 			DetailPrint "Removing old registry keys"
-			DeleteRegKey HKLM "Software\Classes\Xournal++ file"
-			DeleteRegKey HKLM "Software\Classes\Xournal++ Template Files"
+			DeleteRegKey HKLM "Software\Classes\Sersif Board file"
+			DeleteRegKey HKLM "Software\Classes\Sersif Board Template Files"
 			DeleteRegKey HKLM "Software\Classes\Xournal file"
 			DeleteRegKey HKCU "Software\Xournalpp"
 		${EndIf}

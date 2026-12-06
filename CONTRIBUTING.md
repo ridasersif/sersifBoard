@@ -1,6 +1,6 @@
-# Contributing to Xournal++
+# Contributing to Sersif Board
 
-Thanks for your interest in contributing to Xournal++! The project is run
+Thanks for your interest in contributing to Sersif Board! The project is run
 completely by volunteers in their spare time, so any contribution--no matter how
 small--is greatly appreciated. In this file, we'll outline how you can
 contribute to the project.
@@ -30,7 +30,7 @@ become available available in the nightly builds.
 
 ## Contributing code improvements
 
-Xournal++ development primarily occurs on GitHub at the [xournalpp/xournalpp
+Sersif Board development primarily occurs on GitHub at the [xournalpp/xournalpp
 repository](https://github.com/xournalpp/xournalpp). As a contributor, you
 probably have a particular bug or feature that you are interested in working on.
 Before you start, you should first look in the [issue
@@ -50,7 +50,7 @@ The process for contributing code changes works as follows:
 4. After receiving maintainer approval, the PR is merged after a short grace
    period.
 
-If your pull request does not need Xournal++ to be built to test it (e.g. for a
+If your pull request does not need Sersif Board to be built to test it (e.g. for a
 README update), you can prepend [skip ci] to the title of the commit to disable
 CI running.
 
@@ -66,7 +66,7 @@ Straub, which is available online for free
 [here](https://git-scm.com/book/en/v2).
 
 You should try to first clone your fork and then compile it manually. The
-instructions for compiling Xournal++ depend on your operating system:
+instructions for compiling Sersif Board depend on your operating system:
 
 * [`LinuxBuild.md`](readme/LinuxBuild.md)
 * [`MacBuild.md`](readme/MacBuild.md)
@@ -74,7 +74,7 @@ instructions for compiling Xournal++ depend on your operating system:
 
 ### Code conventions and guidelines
 
-Here are some of the _guidelines_ that we follow when working on the Xournal++
+Here are some of the _guidelines_ that we follow when working on the Sersif Board
 codebase. We emphasize _guidelines_ because these are ideal points that we'd
 like to see in contributions, but we understand that perfectly following all
 points is very difficult in practice.
@@ -113,7 +113,7 @@ General contribution guidelines:
 
 Mechanical issues:
 
-* Xournal++ is a mixture of C++ and C code. This is unavoidable because we rely on
+* Sersif Board is a mixture of C++ and C code. This is unavoidable because we rely on
   many C libraries (e.g. GTK). Prefer C++ when possible, however.
 * Although we do not have a strong opinion on code style, we use `clang-format`
   to enforce a _consistent_ code style. Feel free to write your code in whatever
@@ -153,7 +153,7 @@ See [the corresponding Wiki article](https://github.com/xournalpp/xournalpp/wiki
 ### Sending your contributions for review
 
 When you feel like you are ready to submit your code changes to be integrated
-into the main Xournal++ repository or require some feedback on your work, you
+into the main Sersif Board repository or require some feedback on your work, you
 will want to submit a pull request (PR). The steps to do so are outlined below.
 
 1. Push your changes on to a branch of your fork in GitHub.

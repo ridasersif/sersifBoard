@@ -1,9 +1,9 @@
 /*
- * Xournal++
+ * Sersif Board
  *
  * The configuration for a language in the Settings Dialog
  *
- * @author Xournal++ Team
+ * @author Original open-source contributors (see AUTHORS)
  * https://github.com/xournalpp/xournalpp
  *
  * @license GNU GPLv2 or later

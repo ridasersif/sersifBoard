@@ -1,10 +1,10 @@
 /*
- * Xournal++
+ * Sersif Board
  *
  * Abstract interface for usage by the file parsers to be implemented by classes
  * constructing a Document.
  *
- * @author Xournal++ Team
+ * @author Original open-source contributors (see AUTHORS)
  * https://github.com/xournalpp/xournalpp
  *
  * @license GNU GPLv2 or later

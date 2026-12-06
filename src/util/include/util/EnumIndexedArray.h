@@ -1,9 +1,9 @@
 /*
- * Xournal++
+ * Sersif Board
  *
  * An array indexed by a CONTIGUOUS scoped enum from 0 to ENUMERATOR_COUNT-1
  *
- * @author Xournal++ Team
+ * @author Original open-source contributors (see AUTHORS)
  * https://github.com/xournalpp/xournalpp
  *
  * @license GNU GPLv2 or later

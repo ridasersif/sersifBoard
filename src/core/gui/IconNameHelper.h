@@ -1,9 +1,9 @@
 /*
- * Xournal++
+ * Sersif Board
  *
- * Helper which allows to switch between Xournal++ icons and stock icons
+ * Helper which allows to switch between Sersif Board icons and stock icons
  *
- * @author Xournal++ Team
+ * @author Original open-source contributors (see AUTHORS)
  * https://github.com/xournalpp/xournalpp
  *
  * @license GNU GPLv2 or later
