@@ -1,0 +1,31 @@
+#include "winver.h"
+
+0 ICON "xournalpp.ico"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION ${PROJECT_VERSION_MAJOR}, ${PROJECT_VERSION_MINOR}, ${PROJECT_VERSION_PATCH}, 0
+PRODUCTVERSION ${PROJECT_VERSION_MAJOR}, ${PROJECT_VERSION_MINOR}, ${PROJECT_VERSION_PATCH}, 0
+FILEOS VOS__WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+    BLOCK "StringFileInfo"
+	BEGIN
+		/* Lang = US English, Charset = Multilingual */
+		BLOCK "040904E4"
+		BEGIN
+			VALUE "CompanyName", "Sersif Academie\0"
+			VALUE "FileDescription", "Sersif Board\0"
+			VALUE "FileVersion", "${PROJECT_VERSION}\0"
+			VALUE "ProductVersion", "${PROJECT_VERSION}\0"
+			VALUE "ProductName", "Sersif Board\0"
+			VALUE "LegalCopyright", "Sersif Academie - Based on Xournal++ (GNU GPLv2+)\0"
+			VALUE "LegalTrademarks", "\0"
+			VALUE "Comments", "Sersif Board Interactive Teaching Studio\0"
+		END
+	END
+
+	BLOCK "VarFileInfo"
+	BEGIN
+		VALUE "Translation", 0x409, 1252
+	END
+END
