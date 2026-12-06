@@ -2103,6 +2103,8 @@ void Control::updateWindowTitle() {
     }
     this->doc->unlock_shared();
 
+    this->win->setDocumentDisplayTitle(title);
+
     title += " - Sersif Board";
 
     gtk_window_set_title(getGtkWindow(), title.c_str());

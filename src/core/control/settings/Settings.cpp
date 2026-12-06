@@ -104,7 +104,7 @@ void Settings::loadDefault() {
     this->fullscreenActive = false;
 
     this->showSidebar = true;
-    this->sidebarWidth = 150;
+    this->sidebarWidth = 114;
     this->sidebarNumberingStyle = SidebarNumberingStyle::DEFAULT;
 
     this->showToolbar = true;
@@ -121,7 +121,7 @@ void Settings::loadDefault() {
 
     this->stylusCursorType = STYLUS_CURSOR_DOT;
     this->eraserVisibility = ERASER_VISIBILITY_ALWAYS;
-    this->iconTheme = ICON_THEME_COLOR;
+    this->iconTheme = ICON_THEME_LUCIDE;
     this->themeVariant = THEME_VARIANT_USE_SYSTEM;
     this->highlightPosition = false;
     this->cursorHighlightColor = 0x80FFFF00;  // Yellow with 50% opacity
@@ -209,16 +209,16 @@ void Settings::loadDefault() {
     this->preloadPagesAfter = 5U;
     this->eagerPageCleanup = true;
 
-    this->selectionBorderColor = Colors::red;
+    this->selectionBorderColor = Color{0x881337U};
     this->selectionMarkerColor = Colors::xopp_cornflowerblue;
     this->activeSelectionColor = Colors::lawngreen;
 
     this->recolorParameters = {false, false, Recolor(ColorU8{198, 208, 245}, ColorU8{48, 52, 70})};
 
-    this->backgroundColor = Colors::xopp_gainsboro02;
+    this->backgroundColor = Color{0xeef1f5U};
 
     // clang-format off
-	this->pageTemplateSettings.parse("xoj/template\ncopyLastPageSettings=true\nsize=595.275591x841.889764\nbackgroundType=lined\nbackgroundColor=#ffffff\n");
+	this->pageTemplateSettings.parse("xoj/template\ncopyLastPageSize=false\ncopyLastPageSettings=false\nsize=841.889764x595.275591\nbackgroundType=plain\nbackgroundColor=#ffffff\n");
     // clang-format on
 
 #ifdef ENABLE_AUDIO
@@ -257,16 +257,16 @@ void Settings::loadDefault() {
     this->inTransaction = false;
 
     /**
-     * Stabilizer related settings
+     * Stabilizer related settings (smooth comfortable tablet handwriting default)
      */
-    this->stabilizerAveragingMethod = StrokeStabilizer::AveragingMethod::NONE;
+    this->stabilizerAveragingMethod = StrokeStabilizer::AveragingMethod::VELOCITY_GAUSSIAN;
     this->stabilizerPreprocessor = StrokeStabilizer::Preprocessor::NONE;
-    this->stabilizerBuffersize = 20;
-    this->stabilizerSigma = 0.5;
-    this->stabilizerDeadzoneRadius = 1.3;
+    this->stabilizerBuffersize = 12;
+    this->stabilizerSigma = 1.45;
+    this->stabilizerDeadzoneRadius = 0.9;
     this->stabilizerCuspDetection = true;
-    this->stabilizerDrag = 0.4;
-    this->stabilizerMass = 5.0;
+    this->stabilizerDrag = 0.35;
+    this->stabilizerMass = 3.8;
     this->stabilizerFinalizeStroke = true;
     /**/
 

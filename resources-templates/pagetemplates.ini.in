@@ -1,49 +1,88 @@
-## Page Background Config
+## Page Background Config (Sersif Board Expanded Classroom Edition)
 
 [predefinedPlain]
-name=Plain
+name=Blanc uni
 format=plain
 
 [predefinedRuled]
-name=Ruled
+name=Lignées standard
 format=ruled
 
+[ruledWide]
+name=Lignées larges (Primaire)
+format=ruled
+config=r1=34,lw=0.65
+
+[ruledFine]
+name=Lignées fines
+format=ruled
+config=r1=18,lw=0.45
+
 [predefinedLined]
-name=Ruled with vertical line
+name=Marge gauche
 format=lined
 
 [predefinedRightLined]
-name=Ruled with vertical line on the right
+name=Marge droite (Arabe)
 format=lined
 config=m1=-72
 
-[predefinedStaves]
-name=Staves
-format=staves
+[linedWide]
+name=Cahier Marge Large
+format=lined
+config=r1=28,m1=86
 
 [predefinedGraph]
-name=Graph
+name=Petits carreaux 5×5
 format=graph
 
-[predefinedDotted]
-name=Dotted
-format=dotted
+[graphMedium]
+name=Carreaux moyens
+format=graph
+config=r1=20
 
-[predefinedIsoDotted]
-name=Isometric Dotted
-format=isodotted
+[graphLarge]
+name=Grands carreaux 10×10
+format=graph
+config=r1=28.35
 
-[predefinedIsoGraph]
-name=Isometric Graph
-format=isograph
+[graphSeyes]
+name=Seyès (Cahier français)
+format=graph
+config=r1=6.8,bli=4,blw=1.05,f1=0x94b8e8
+
+[graphMillimeter]
+name=Papier millimétré
+format=graph
+config=r1=5.67,m1=24,rm=1,bli=5,blw=1.0,f1=0xd99b66
 
 [graphWithBorder]
-name=Graph with border
+name=Carreaux + Cadre
 format=graph
 config=m1=40,rm=1
 
 [graphWithBorderBold5]
-name=Graph with border (bold every 5th)
+name=Carreaux Bold 5
 format=graph
 config=m1=20,rm=1,bli=5,blw=1
 
+[predefinedDotted]
+name=Points standard
+format=dotted
+
+[dottedCompact]
+name=Points fins
+format=dotted
+config=r1=11.5
+
+[predefinedIsoDotted]
+name=Points isométriques
+format=isodotted
+
+[predefinedIsoGraph]
+name=Grille isométrique
+format=isograph
+
+[predefinedStaves]
+name=Portées musicales
+format=staves

@@ -2,6 +2,7 @@
 
 #include <regex>
 
+#include <cairo.h>                  // for cairo_surface_destroy
 #include <gdk-pixbuf/gdk-pixbuf.h>  // for gdk_pixbuf_new_fr...
 #include <gdk/gdk.h>                // for gdk_screen_get_de...
 #include <gio/gio.h>                // for g_cancellable_is_...
@@ -155,6 +156,8 @@ void MainWindow::populate(GladeSearchpath* gladeSearchPath) {
 
     toolbar->populate(gladeSearchPath);
     menubar->populate(gladeSearchPath, this);
+
+    initSersifStudioChrome();
 
     // need to create tool buttons registered in plugins, so they can be added to toolbars
     control->registerPluginToolButtons(this->toolbar.get());
@@ -614,7 +617,10 @@ void MainWindow::setToolbarVisible(bool visible) {
 }
 
 void MainWindow::setMenubarVisible(bool visible) {
-    gtk_application_window_set_show_menubar(GTK_APPLICATION_WINDOW(this->getWindow()), visible);
+    gtk_application_window_set_show_menubar(GTK_APPLICATION_WINDOW(this->getWindow()), false);
+    if (this->sersifMenuBar) {
+        gtk_widget_set_visible(this->sersifMenuBar, visible);
+    }
 }
 
 void MainWindow::setMaximized(bool maximized) { this->maximized = maximized; }
@@ -711,6 +717,95 @@ void MainWindow::createToolbar() {
 
 void MainWindow::updatePageNumbers(size_t page, size_t pagecount, size_t pdfpage) {
     toolbar->setPageInfo(page, pagecount, pdfpage);
+}
+
+void MainWindow::setDocumentDisplayTitle(const std::string& docTitle) {
+    if (this->sersifDocLabel) {
+        gtk_label_set_text(GTK_LABEL(this->sersifDocLabel), docTitle.c_str());
+    }
+}
+
+void MainWindow::initSersifStudioChrome() {
+    if (this->sersifHeaderBar || !this->window) {
+        return;
+    }
+
+    GtkWidget* headerBar = gtk_header_bar_new();
+    gtk_widget_set_name(headerBar, "sersifHeaderBar");
+    gtk_header_bar_set_show_close_button(GTK_HEADER_BAR(headerBar), TRUE);
+    gtk_header_bar_set_decoration_layout(GTK_HEADER_BAR(headerBar), ":minimize,maximize,close");
+    this->sersifHeaderBar = headerBar;
+
+    // Gauche : Logo officiel Sersif Académie + Titre "Sersif Board" + Menu (File, Edit, View, ...)
+    GtkWidget* brandLeft = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 8);
+    gtk_widget_set_valign(brandLeft, GTK_ALIGN_CENTER);
+
+    GtkWidget* logoWidget = nullptr;
+    if (auto* sp = this->getGladeSearchPath()) {
+        fs::path logoPath = sp->findFile("pixmaps", "com.github.xournalpp.xournalpp.png");
+        if (!logoPath.empty() && fs::exists(logoPath)) {
+            GError* err = nullptr;
+            const int iconPx = 28;
+            const int scaleFactor = std::max(2, gtk_widget_get_scale_factor(headerBar));
+            xoj::util::GObjectSPtr<GdkPixbuf> pb(
+                    gdk_pixbuf_new_from_file_at_scale(
+                            logoPath.string().c_str(), iconPx * scaleFactor, iconPx * scaleFactor, TRUE, &err),
+                    xoj::util::adopt);
+            if (err) {
+                g_error_free(err);
+            }
+            if (pb) {
+                if (cairo_surface_t* surface = gdk_cairo_surface_create_from_pixbuf(pb.get(), scaleFactor, nullptr)) {
+                    logoWidget = gtk_image_new_from_surface(surface);
+                    cairo_surface_destroy(surface);
+                } else {
+                    logoWidget = gtk_image_new_from_pixbuf(pb.get());
+                }
+            }
+        }
+    }
+    if (!logoWidget) {
+        logoWidget = gtk_image_new_from_icon_name("xopp-tool-pencil", GTK_ICON_SIZE_MENU);
+    }
+    gtk_widget_set_name(logoWidget, "sersifBrandEmblem");
+    gtk_widget_set_valign(logoWidget, GTK_ALIGN_CENTER);
+    gtk_box_append(GTK_BOX(brandLeft), logoWidget);
+
+    GtkWidget* appTitle = gtk_label_new("Sersif Board");
+    gtk_widget_add_css_class(appTitle, "sersif-brand-title");
+    gtk_box_append(GTK_BOX(brandLeft), appTitle);
+
+    gtk_header_bar_pack_start(GTK_HEADER_BAR(headerBar), brandLeft);
+
+    if (GMenuModel* model = this->menubar->getModel()) {
+        this->sersifMenuBar = gtk_menu_bar_new_from_model(model);
+        gtk_widget_set_name(this->sersifMenuBar, "sersifTopMenubar");
+        gtk_widget_set_valign(this->sersifMenuBar, GTK_ALIGN_CENTER);
+        gtk_header_bar_pack_start(GTK_HEADER_BAR(headerBar), this->sersifMenuBar);
+    }
+
+    // Centre : Pilule document actif
+    GtkWidget* docPill = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 6);
+    gtk_widget_set_name(docPill, "sersifDocPill");
+    GtkWidget* docIcon = gtk_image_new_from_icon_name("xopp-document-new", GTK_ICON_SIZE_MENU);
+    this->sersifDocLabel = gtk_label_new(_("Unsaved Document"));
+    gtk_label_set_ellipsize(GTK_LABEL(this->sersifDocLabel), PANGO_ELLIPSIZE_MIDDLE);
+    gtk_label_set_max_width_chars(GTK_LABEL(this->sersifDocLabel), 28);
+    gtk_box_append(GTK_BOX(docPill), docIcon);
+    gtk_box_append(GTK_BOX(docPill), this->sersifDocLabel);
+    gtk_header_bar_set_custom_title(GTK_HEADER_BAR(headerBar), docPill);
+
+    // Droite : Exporter PDF rapide (devant les boutons minimiser/agrandir/fermer)
+    GtkWidget* btnExport = gtk_button_new_with_label("Exporter PDF");
+    gtk_widget_set_can_focus(btnExport, false);
+    gtk_widget_set_tooltip_text(btnExport, _("Export as PDF"));
+    gtk_actionable_set_action_name(GTK_ACTIONABLE(btnExport), "win.export-as-pdf");
+    gtk_widget_add_css_class(btnExport, "sersif-brand-cta");
+    gtk_header_bar_pack_end(GTK_HEADER_BAR(headerBar), btnExport);
+
+    gtk_widget_show_all(headerBar);
+    gtk_window_set_titlebar(GTK_WINDOW(this->window), headerBar);
+    gtk_application_window_set_show_menubar(GTK_APPLICATION_WINDOW(this->window), FALSE);
 }
 
 auto MainWindow::getMenubar() const -> Menubar* { return menubar.get(); }

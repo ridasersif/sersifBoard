@@ -1,227 +1,1222 @@
 /*
- * Backup before modifying
- *
- *
- *  Try running Sersif Board like this:    GTK_DEBUG=interactive  xournalpp
- *
- *  See: https://wiki.gnome.org/action/show/Projects/GTK/Inspector
+ * Sersif Board — Identité Royale (Rouge Sang de Gazelle / دم الغزال & Or)
+ * Design System GTK3 CSS — Clair & Sombre
  */
 
-#pdfFloatingToolGrid {
-    padding: 7px;
+/* =========================================================
+ * 1. SURFACES PRINCIPALES & MENUS GÉNÉRAUX
+ * ========================================================= */
+window#mainWindow,
+#mainBox,
+#mainContainerBox,
+#mainContentContainer {
+	background-color: #f3f1f2;
+	color: #0f172a;
 }
 
-/*Style the Floating Toolbox!*/
+menu {
+	background-color: #ffffff;
+	border: 1px solid #e2d8db;
+	border-radius: 10px;
+	padding: 5px;
+	box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+}
+
+menu menuitem {
+	border-radius: 7px;
+	padding: 5px 10px;
+	color: #1e293b;
+	font-size: 12px;
+}
+
+menu menuitem:hover {
+	background-color: #fff1f2;
+	color: #881337;
+}
+
+menu separator {
+	background-color: #e5e7eb;
+	margin: 4px 6px;
+}
+
+tooltip,
+tooltip.background {
+	background-color: #0f172a;
+	color: #f8fafc;
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	border-radius: 8px;
+	padding: 4px 8px;
+}
+
+/* =========================================================
+ * 2. BARRE DE TITRE UNIFIÉE — ROUGE SANG DE GAZELLE & OR
+ * ========================================================= */
+headerbar#sersifHeaderBar {
+	background-color: #610a1c;
+	background-image: linear-gradient(180deg, #7e1025 0%, #610a1c 64%, #480614 100%);
+	border-bottom: 1.5px solid #d4af37;
+	padding: 2px 10px;
+	min-height: 38px;
+	box-shadow: 0 1px 4px rgba(72, 6, 20, 0.28);
+}
+
+headerbar#sersifHeaderBar button.titlebutton {
+	color: #ffffff;
+	background-color: transparent;
+	background-image: none;
+	border: none;
+	border-radius: 6px;
+	min-width: 26px;
+	min-height: 24px;
+	padding: 2px 6px;
+	box-shadow: none;
+}
+
+headerbar#sersifHeaderBar button.titlebutton:hover {
+	background-color: rgba(255, 255, 255, 0.16);
+}
+
+#sersifTopMenubar {
+	background-color: transparent;
+	background-image: none;
+	border: none;
+	padding: 0px;
+	margin-left: 6px;
+	-GtkWidget-window-dragging: false;
+}
+
+#sersifTopMenubar > menuitem {
+	color: #fff1f2;
+	padding: 3px 8px;
+	border-radius: 6px;
+	font-weight: 500;
+	font-size: 12px;
+}
+
+#sersifTopMenubar > menuitem:hover {
+	background-color: rgba(255, 255, 255, 0.18);
+	color: #ffffff;
+}
+
+#sersifBrandEmblem {
+	padding: 0px;
+	margin-left: 2px;
+	margin-right: 2px;
+}
+
+.sersif-brand-title {
+	color: #ffffff;
+	font-weight: 700;
+	font-size: 13.5px;
+	letter-spacing: 0.2px;
+	text-shadow: 0 1px 2px rgba(48, 4, 14, 0.45);
+}
+
+#sersifDocPill {
+	background-color: rgba(255, 255, 255, 0.96);
+	color: #610a1c;
+	border: 1px solid rgba(212, 175, 55, 0.55);
+	border-radius: 8px;
+	padding: 3px 12px;
+	font-weight: 600;
+	font-size: 11px;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+}
+
+.sersif-brand-cta {
+	background-color: #ffffff;
+	background-image: none;
+	color: #610a1c;
+	border: 1px solid rgba(212, 175, 55, 0.65);
+	border-radius: 8px;
+	padding: 4px 12px;
+	min-height: 24px;
+	font-weight: 700;
+	font-size: 11px;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+}
+
+.sersif-brand-cta:hover {
+	background-color: #fff1f2;
+	color: #881337;
+}
+
+/* =========================================================
+ * 3. BARRES D'OUTILS FLOTTANTES MODERNES
+ * ========================================================= */
+#tbTop1,
+#tbTop2,
+#tbBottom1,
+#tbBottom2 {
+	background-color: #ffffff;
+	border: 1px solid #dce3e0;
+	border-radius: 11px;
+	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+	margin: 3px 8px 1px 8px;
+	padding: 2px 7px;
+	-GtkWidget-window-dragging: false;
+}
+
+#tbBottom1,
+#tbBottom2 {
+	margin: 2px 8px 5px 8px;
+	padding: 3px 8px;
+}
+
+#tbTop1 button,
+#tbTop2 button,
+#tbBottom1 button {
+	padding: 3px;
+	margin: 1px;
+	min-width: 24px;
+	min-height: 24px;
+	border-radius: 7px;
+	border: 1.5px solid transparent;
+	background-image: none;
+	transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+#tbLeft1,
+#tbLeft2,
+#tbRight1,
+#tbRight2 {
+	background-color: #ffffff;
+	border: 1px solid #dce3e0;
+	border-radius: 10px;
+	box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+	margin: 3px 3px 5px 6px;
+	padding: 4px 2px;
+	-GtkWidget-window-dragging: false;
+}
+
+#tbLeft1 button,
+#tbLeft2 button {
+	padding: 2px;
+	margin: 0px;
+	min-width: 24px;
+	min-height: 22px;
+	border-radius: 6px;
+	border: 1.5px solid transparent;
+	background-image: none;
+}
+
+toolbar button:not(:checked):not(:active):not(:hover),
+popover.toolbar button:not(:checked):not(:active):not(:hover) {
+	border-color: transparent;
+	box-shadow: none;
+	background-color: transparent;
+	background-image: none;
+}
+
+toolbar button:hover,
+popover.toolbar button:hover {
+	background-color: #f1f5f9;
+	border-color: #cbd5e1;
+	box-shadow: none;
+}
+
+toolbar button:checked,
+popover.toolbar button:checked {
+	background-color: rgba(136, 19, 55, 0.11);
+	border: 1.5px solid #881337;
+	box-shadow: inset 0 0 0 1px rgba(136, 19, 55, 0.08);
+}
+
+/* =========================================================
+ * 3B. CAPSULE MODERNE DES COULEURS (Sersif Color Palette Pill)
+ * ========================================================= */
+toolitem.sersif-color-toolitem {
+	background-color: #ffffff;
+	background-image: none;
+	border-top: 1px solid #e2e8f0;
+	border-bottom: 1px solid #e2e8f0;
+	margin-top: 1px;
+	margin-bottom: 1px;
+	padding: 2px 1px;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+toolitem.sersif-color-pill-first {
+	border-left: 1px solid #e2e8f0;
+	border-top-left-radius: 999px;
+	border-bottom-left-radius: 999px;
+	padding-left: 7px;
+	margin-left: 3px;
+}
+
+toolitem.sersif-color-pill-last {
+	border-right: 1px solid #e2e8f0;
+	border-top-right-radius: 999px;
+	border-bottom-right-radius: 999px;
+	padding-right: 6px;
+	margin-right: 3px;
+}
+
+#tbTop2 button.sersif-color-btn,
+toolbar button.sersif-color-btn {
+	border-radius: 999px;
+	padding: 2px;
+	margin: 0px 1.5px;
+	min-width: 24px;
+	min-height: 24px;
+	border: 2px solid transparent;
+	background-color: transparent;
+	background-image: none;
+	box-shadow: none;
+}
+
+#tbTop2 button.sersif-color-btn:hover,
+toolbar button.sersif-color-btn:hover {
+	background-color: rgba(15, 23, 42, 0.05);
+	border-color: rgba(136, 19, 55, 0.30);
+}
+
+#tbTop2 button.sersif-color-btn:checked,
+toolbar button.sersif-color-btn:checked {
+	background-color: #ffffff;
+	border-width: 2px;
+	border-style: solid;
+	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.14);
+}
+
+#tbTop2 button.sersif-color-picker-btn,
+toolbar button.sersif-color-picker-btn {
+	border-radius: 999px;
+	padding: 2px;
+	margin: 0px 1px 0px 4px;
+	min-width: 25px;
+	min-height: 25px;
+	border: 1.5px solid transparent;
+	background-color: transparent;
+	background-image: none;
+	box-shadow: none;
+}
+
+#tbTop2 button.sersif-color-picker-btn:hover,
+toolbar button.sersif-color-picker-btn:hover {
+	background-color: #f8fafc;
+	border-color: #cbd5e1;
+}
+
+toolbar separator {
+	background-color: #e2e8f0;
+	margin: 4px 3px;
+}
+
+toolitem > box > label+label+button {
+	border-width: 0;
+	box-shadow: none;
+	background-image: none;
+}
+
+/* Contrôles modernes de la barre du bas (SpinPage, Calques, Zoom) */
+#tbBottom1 spinbutton {
+	background-color: #f8fafc;
+	border: 1px solid #cbd5e1;
+	border-radius: 8px;
+	padding: 0px 2px;
+}
+
+#tbBottom1 spinbutton entry {
+	background-color: transparent;
+	border: none;
+	box-shadow: none;
+	font-weight: 600;
+	color: #0f172a;
+}
+
+#tbBottom1 spinbutton button {
+	min-width: 20px;
+	min-height: 20px;
+	border-radius: 6px;
+}
+
+#tbBottom1 combobox button {
+	background-color: #f8fafc;
+	background-image: none;
+	border: 1px solid #cbd5e1;
+	border-radius: 8px;
+	padding: 2px 8px;
+	font-weight: 600;
+	color: #0f172a;
+}
+
+#tbBottom1 scale trough {
+	min-height: 5px;
+	border-radius: 999px;
+	background-color: #e2e8f0;
+	border: none;
+}
+
+#tbBottom1 scale highlight {
+	background-color: #881337;
+	border-radius: 999px;
+}
+
+#tbBottom1 scale slider {
+	min-width: 14px;
+	min-height: 14px;
+	border-radius: 999px;
+	background-color: #ffffff;
+	background-image: none;
+	border: 2px solid #881337;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+/* =========================================================
+ * 4. BARRE LATÉRALE GAUCHE DES PAGES (#sidebar)
+ * ========================================================= */
+#sidebar {
+	background-color: #ffffff;
+	border: 1px solid #dce3e0;
+	border-radius: 11px;
+	box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+	margin: 3px 3px 5px 3px;
+	padding: 3px;
+}
+
+#sidebar .inline-toolbar {
+	background-color: transparent;
+	border: none;
+	border-bottom: 1px solid #eef2f6;
+	padding: 2px 3px 4px 3px;
+	margin-bottom: 3px;
+}
+
+#bxSidebarTopActions button {
+	border-radius: 7px;
+	border: 1px solid transparent;
+	background-image: none;
+	padding: 3px 6px;
+}
+
+#bxSidebarTopActions button:checked {
+	background-color: rgba(136, 19, 55, 0.12);
+	border-color: #881337;
+}
+
+#sidebarContents button {
+	border-radius: 8px;
+	border: none;
+	background-color: transparent;
+	background-image: none;
+	padding: 2px;
+}
+
+#sidebarContents button:hover {
+	background-color: #fff1f2;
+}
+
+/* =========================================================
+ * 5. POPOVER MODERNE DE CONFIGURATION DE PAGE (#sersifNewPagePopover)
+ * ========================================================= */
+popover {
+	border-radius: 12px;
+	border: 1px solid #cbd5e1;
+	box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+}
+
+#sersifNewPagePopover {
+	background-color: #ffffff;
+	border: 1px solid #cbd5e1;
+	border-radius: 14px;
+	box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+}
+
+.sersif-pop-root {
+	padding: 12px 14px;
+	background-color: #ffffff;
+	border-radius: 14px;
+}
+
+.sersif-pop-title {
+	font-weight: 700;
+	font-size: 13px;
+	color: #0f172a;
+}
+
+.sersif-pop-badge {
+	background-color: #fff1f2;
+	color: #881337;
+	border: 1px solid #fecdd3;
+	border-radius: 999px;
+	padding: 2px 9px;
+	font-weight: 700;
+	font-size: 10px;
+}
+
+.sersif-pop-section {
+	font-weight: 700;
+	font-size: 11px;
+	color: #334155;
+	margin-top: 2px;
+}
+
+.sersif-pop-inline-lbl {
+	font-weight: 600;
+	font-size: 11px;
+	color: #334155;
+}
+
+.sersif-combo button {
+	border-radius: 8px;
+	border: 1px solid #cbd5e1;
+	background-color: #f8fafc;
+	background-image: none;
+	padding: 4px 10px;
+	font-size: 12px;
+}
+
+.sersif-pop-orient-btn {
+	background-color: #f8fafc;
+	background-image: none;
+	border: 1px solid #cbd5e1;
+	padding: 4px 9px;
+	box-shadow: none;
+}
+
+.sersif-pop-orient-btn:checked {
+	background-color: rgba(136, 19, 55, 0.12);
+	border-color: #881337;
+}
+
+.sersif-pop-swatch,
+.sersif-pop-swatch-custom {
+	background-color: transparent;
+	background-image: none;
+	border: 2px solid transparent;
+	border-radius: 999px;
+	padding: 2px;
+	min-width: 26px;
+	min-height: 26px;
+	box-shadow: none;
+}
+
+.sersif-pop-swatch:hover {
+	border-color: #94a3b8;
+}
+
+.sersif-pop-swatch:checked {
+	border-color: #881337;
+	background-color: #fff1f2;
+}
+
+.sersif-pop-swatch-custom {
+	background-color: #f1f5f9;
+	border: 1.5px dashed #94a3b8;
+	font-weight: 700;
+	font-size: 13px;
+	color: #334155;
+}
+
+.sersif-pop-tile,
+.sersif-pop-thumb-btn {
+	background-color: #ffffff;
+	background-image: none;
+	border: 1.5px solid #e2e8f0;
+	border-radius: 8px;
+	padding: 3px;
+	box-shadow: none;
+}
+
+.sersif-pop-tile:hover,
+.sersif-pop-thumb-btn:hover {
+	border-color: #94a3b8;
+	background-color: #f8fafc;
+}
+
+.sersif-pop-tile:checked,
+.sersif-pop-thumb-btn:checked {
+	border: 2px solid #881337;
+	background-color: #fff1f2;
+}
+
+.sersif-pop-none-lbl {
+	font-size: 11px;
+	font-weight: 600;
+	color: #475569;
+	padding: 2px 6px;
+}
+
+.sersif-pop-special-pill {
+	background-color: #f8fafc;
+	background-image: none;
+	border: 1px solid #cbd5e1;
+	border-radius: 8px;
+	padding: 4px 8px;
+	font-size: 11px;
+	font-weight: 600;
+	color: #334155;
+	box-shadow: none;
+}
+
+.sersif-pop-special-pill:hover {
+	background-color: #f1f5f9;
+}
+
+.sersif-pop-special-pill:checked {
+	background-color: #fff1f2;
+	border: 1.5px solid #881337;
+	color: #881337;
+}
+
+.sersif-pop-btn-primary {
+	background-color: #7e1025;
+	background-image: none;
+	border: none;
+	border-radius: 8px;
+	color: #ffffff;
+	font-weight: 700;
+	font-size: 12px;
+	padding: 7px 12px;
+	box-shadow: 0 1px 3px rgba(126, 16, 37, 0.28);
+}
+
+.sersif-pop-btn-primary:hover {
+	background-color: #610a1c;
+}
+
+.sersif-pop-btn-outline {
+	background-color: #ffffff;
+	background-image: none;
+	border: 1.5px solid #7e1025;
+	border-radius: 8px;
+	color: #7e1025;
+	font-weight: 700;
+	font-size: 12px;
+	padding: 7px 12px;
+	box-shadow: none;
+}
+
+.sersif-pop-btn-outline:hover {
+	background-color: #fff1f2;
+}
+
+.sersif-modal-trigger-arrow {
+	min-width: 14px;
+	padding: 2px 3px;
+}
+
+/* =========================================================
+ * 5B. POPOVER CONFORT D'ÉCRITURE STYLET (#sersifPenPopover)
+ * ========================================================= */
+#sersifPenPopover {
+	background-color: #ffffff;
+	border: 1px solid #e2d8db;
+	border-radius: 14px;
+	box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+}
+
+.sersif-pen-line-pill {
+	background-color: #f8fafc;
+	background-image: none;
+	border: 1px solid #cbd5e1;
+	border-radius: 8px;
+	padding: 4px 10px;
+	box-shadow: none;
+}
+
+.sersif-pen-line-pill:checked {
+	background-color: #fff1f2;
+	border: 1.5px solid #881337;
+}
+
+.sersif-pen-sub {
+	font-size: 9.5px;
+	color: #64748b;
+	font-weight: 400;
+}
+
+/* =========================================================
+ * 5C. MODAL STUDIO CONFIGURATION DE PAGE (#sersifPageConfigModal)
+ * ========================================================= */
+window#sersifPageConfigModal {
+	background-color: transparent;
+	border: none;
+	box-shadow: none;
+}
+
+.sersif-modal-root {
+	background-color: #ffffff;
+	border: 1px solid #d6cbd0;
+	border-radius: 16px;
+	margin: 10px;
+	box-shadow: 0 14px 36px rgba(15, 23, 42, 0.28);
+}
+
+#sersifModalHeader {
+	background-color: #610a1c;
+	background-image: linear-gradient(135deg, #8a152b 0%, #610a1c 68%, #480614 100%);
+	border-bottom: 1.5px solid rgba(212, 175, 55, 0.55);
+	border-top-left-radius: 15px;
+	border-top-right-radius: 15px;
+	padding: 13px 18px;
+}
+
+.sersif-modal-color-wheel-btn {
+	background-color: transparent;
+	background-image: none;
+	border: 2px solid transparent;
+	border-radius: 999px;
+	padding: 2px;
+	min-width: 30px;
+	min-height: 30px;
+	box-shadow: none;
+}
+
+.sersif-modal-color-wheel-btn:hover {
+	border-color: #cbd5e1;
+	background-color: #f8fafc;
+}
+
+.sersif-modal-hdr-ico {
+	background-color: rgba(255, 255, 255, 0.16);
+	border: 1px solid rgba(255, 255, 255, 0.25);
+	border-radius: 10px;
+	padding: 7px;
+	color: #ffffff;
+}
+
+.sersif-modal-title {
+	font-size: 15px;
+	font-weight: 700;
+	color: #ffffff;
+}
+
+.sersif-modal-subtitle {
+	font-size: 11px;
+	color: rgba(255, 241, 242, 0.85);
+}
+
+#sersifModalCloseBtn {
+	background-color: rgba(255, 255, 255, 0.12);
+	background-image: none;
+	color: #ffffff;
+	border: 1px solid rgba(255, 255, 255, 0.20);
+	border-radius: 999px;
+	min-width: 28px;
+	min-height: 28px;
+	padding: 0px;
+	font-weight: 700;
+	font-size: 12px;
+	box-shadow: none;
+}
+
+#sersifModalCloseBtn:hover {
+	background-color: rgba(255, 255, 255, 0.26);
+}
+
+#sersifModalNav {
+	background-color: #f8f5f6;
+	border-right: 1px solid #eadfe3;
+	padding: 14px 10px;
+}
+
+.sersif-modal-nav-btn {
+	background-color: transparent;
+	background-image: none;
+	border: none;
+	border-radius: 9px;
+	padding: 9px 12px;
+	color: #334155;
+	font-weight: 600;
+	font-size: 12px;
+	box-shadow: none;
+}
+
+.sersif-modal-nav-btn:hover {
+	background-color: #f3e8eb;
+	color: #610a1c;
+}
+
+.sersif-modal-nav-btn:checked {
+	background-color: #7e1025;
+	color: #ffffff;
+	box-shadow: 0 2px 6px rgba(126, 16, 37, 0.28);
+}
+
+.sersif-modal-page {
+	padding: 14px 18px;
+	background-color: #ffffff;
+}
+
+.sersif-modal-card {
+	background-color: #faf8f9;
+	border: 1px solid #ebe2e5;
+	border-radius: 11px;
+	padding: 9px 12px;
+}
+
+.sersif-modal-sec-ico {
+	font-size: 12px;
+	color: #881337;
+}
+
+.sersif-modal-sec-lbl {
+	font-weight: 700;
+	font-size: 12px;
+	color: #1e293b;
+}
+
+.sersif-modal-orient-pill {
+	background-color: #ffffff;
+	background-image: none;
+	border: 1.5px solid #cbd5e1;
+	border-radius: 8px;
+	padding: 5px 10px;
+	color: #334155;
+	font-weight: 600;
+	font-size: 11.5px;
+	box-shadow: none;
+}
+
+.sersif-modal-orient-pill:checked {
+	background-color: #fff1f2;
+	border-color: #881337;
+	color: #881337;
+}
+
+.sersif-modal-color-btn {
+	background-color: transparent;
+	background-image: none;
+	border: 2px solid transparent;
+	border-radius: 999px;
+	padding: 2px;
+	min-width: 30px;
+	min-height: 30px;
+	box-shadow: none;
+}
+
+.sersif-modal-color-btn:hover {
+	border-color: #cbd5e1;
+}
+
+.sersif-modal-color-btn:checked {
+	border-color: #881337;
+	background-color: #ffffff;
+}
+
+.sersif-swatch-check-light {
+	color: #ffffff;
+	font-weight: 800;
+	font-size: 12px;
+}
+
+.sersif-swatch-check-dark {
+	color: #881337;
+	font-weight: 800;
+	font-size: 12px;
+}
+
+.sersif-modal-paper-card {
+	background-color: #ffffff;
+	background-image: none;
+	border: 1.5px solid #e2e8f0;
+	border-radius: 10px;
+	padding: 5px 5px 6px 5px;
+	box-shadow: none;
+}
+
+.sersif-modal-paper-card:hover {
+	border-color: #cbd5e1;
+	background-color: #f8fafc;
+}
+
+.sersif-modal-paper-card:checked {
+	border: 2px solid #881337;
+	background-color: #fff1f2;
+}
+
+.sersif-modal-paper-lbl {
+	font-size: 10.5px;
+	font-weight: 600;
+	color: #334155;
+}
+
+.sersif-modal-check-badge {
+	background-color: #881337;
+	color: #ffffff;
+	border-radius: 999px;
+	min-width: 16px;
+	min-height: 16px;
+	padding: 0px 4px;
+	font-size: 10px;
+	font-weight: 800;
+}
+
+.sersif-modal-brand-card {
+	background-color: #ffffff;
+	background-image: none;
+	border: 1.5px solid #e2e8f0;
+	border-radius: 10px;
+	padding: 8px;
+	box-shadow: none;
+}
+
+.sersif-modal-brand-card:checked {
+	border: 2px solid #881337;
+	background-color: #fff1f2;
+}
+
+.sersif-modal-none-box {
+	background-color: #f8fafc;
+	border: 1px dashed #cbd5e1;
+	border-radius: 6px;
+}
+
+.sersif-modal-cfg-btn {
+	background-color: #f3e8eb;
+	background-image: none;
+	border: 1px solid #e2cfd5;
+	border-radius: 7px;
+	color: #7e1025;
+	font-size: 11px;
+	font-weight: 600;
+	padding: 4px 10px;
+	box-shadow: none;
+}
+
+.sersif-modal-cfg-btn:hover {
+	background-color: #ffe4e6;
+	border-color: #881337;
+}
+
+.sersif-modal-special-row {
+	background-color: #faf8f9;
+	background-image: none;
+	border: 1.5px solid #e5dce0;
+	border-radius: 10px;
+	padding: 10px 14px;
+	font-weight: 600;
+	font-size: 12px;
+	color: #1e293b;
+	box-shadow: none;
+}
+
+.sersif-modal-special-row:checked {
+	background-color: #fff1f2;
+	border-color: #881337;
+	color: #881337;
+}
+
+#sersifModalFooter {
+	background-color: #faf8f9;
+	border-top: 1px solid #eadfe3;
+	border-bottom-left-radius: 15px;
+	border-bottom-right-radius: 15px;
+	padding: 10px 18px;
+}
+
+.sersif-modal-btn-cancel {
+	background-color: #f3e8eb;
+	background-image: none;
+	border: 1px solid #e2cfd5;
+	border-radius: 8px;
+	color: #7e1025;
+	font-weight: 700;
+	font-size: 12px;
+	padding: 7px 14px;
+	box-shadow: none;
+}
+
+.sersif-modal-btn-cancel:hover {
+	background-color: #ffe4e6;
+}
+
+#sersifPageConfigModal switch,
+#sersifPenPopover switch {
+	background-color: #cbd5e1;
+	background-image: none;
+	border: none;
+	border-radius: 999px;
+}
+
+#sersifPageConfigModal switch:checked,
+#sersifPenPopover switch:checked {
+	background-color: #7e1025;
+}
+
+#sersifPageConfigModal switch slider,
+#sersifPenPopover switch slider {
+	background-color: #ffffff;
+	background-image: none;
+	border-radius: 999px;
+}
+
+#sersifPenPopover scale highlight {
+	background-color: #881337;
+	border-radius: 999px;
+}
+
+#sersifPenPopover scale slider {
+	background-color: #ffffff;
+	border: 2px solid #881337;
+	border-radius: 999px;
+	min-width: 14px;
+	min-height: 14px;
+}
+
+/* =========================================================
+ * 6. BOÎTE FLOTTANTE, DIALOGUES & DÉFILEMENT
+ * ========================================================= */
+#pdfFloatingToolGrid {
+	padding: 7px;
+}
+
 #floatingToolbox > box,
 #pdfFloatingToolGrid {
-	background-color: white;
+	background-color: #ffffff;
+	border: 1px solid #dce3e0;
 	border-radius: 12px;
-
-	box-shadow: 0px 0px 3px rgba(0, 0, 0, 0.4);
-
-	/* Add a margin. If we don't have this, Gtk clips the shadow!  */
+	box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
 	margin: 7px;
 }
 
 #floatingToolbox box toolbar {
 	background-color: rgba(255, 255, 255, 0);
+	box-shadow: none;
 }
 
-#floatingToolbox button {
-	background-color: rgba(255, 255, 255, 0.8);
-	border-radius: 12px;
-}
-
+#floatingToolbox button,
 #pdfFloatingToolGrid button {
-	background: rgba(255, 255, 255, 0.8);
-	border: 12px;
+	background-color: transparent;
+	background-image: none;
+	border-radius: 8px;
+	border: 1.5px solid transparent;
+	box-shadow: none;
 }
 
+#floatingToolbox button:hover,
 #pdfFloatingToolGrid button:hover {
-	border-radius: 12px;
-	background: rgba(245, 245, 245, 0.8);
-	box-shadow: inset 0px 0px 2px gray;
+	background-color: #f1f5f9;
+	border-color: #cbd5e1;
 }
 
-/*
-	Use :checked for a selected ToggleButton.
-	See https://stackoverflow.com/questions/39824345/use-css-to-style-gtktogglebutton-depending-on-the-state
-*/
 #floatingToolbox button:checked {
-	/*background-color: lightblue;*/
-	border-color: lightblue;
-	box-shadow: inset 0px 0px 3px lightblue;
-
-	transition: background-color 0.5s ease, border-color 0.5s ease, margin 0.3s ease;
+	background-color: rgba(136, 19, 55, 0.12);
+	border-color: #881337;
 }
 
-#floatingToolbox toolbar,
-#pdfFloatingToolGrid button {
-    /*
-      The Adaptia GTK theme adds box-shadows to toolbars.
-      Remove them to avoid horizontal lines that extend outside
-      the edge of the floating toolbox.
-     */
-
-    box-shadow: none;
+dialog button,
+messagedialog button {
+	border-radius: 8px;
 }
 
-window.darkMode #floatingToolbox button,
-window.darkMode #pdfFloatingToolGrid button {
-	background: rgba(55, 53, 53, 0.5);
-	border: none;
+scrollbar slider {
+	border-radius: 999px;
+	min-width: 7px;
+	min-height: 7px;
 }
 
-window.darkMode #floatingToolbox button:checked {
-	background: rgba(85, 85, 95, 0.1);
-	border-color: lightblue;
-	box-shadow: 0px 0px 3px lightblue;
-}
-
-window.darkMode #floatingToolbox > box,
-window.darkMode #pdfFloatingToolGrid  {
-	background-color: black;
-
-	/*
-	  Lighter gray shadow for better contrast on dark
-	  backgrounds.
-	*/
-	box-shadow: 0px 0px 5px rgba(90, 90, 90, 0.7);
-}
-
-/* Add additional padding and a border to make editing toolbars easier. */
 toolbar.editing {
 	padding-top: 4px;
 	padding-bottom: 4px;
-
-	border: 4px dashed orange;
-	border-radius: 3px;
-
-	box-shadow: inset -2px -2px 8px orange;
-}
-
-/*Fix ugly Background drop down button
- *
- * We need to select the button beside two labels or we will affect
- * the pen tool when in FloatingToolbox (and can't see activation highlight).
- *
- * Ideally we will give name properties to all of the widgets created in
- * code as well as specifying names in glade files.
- *
- * Note: in glade files, property with name="name". i.e. <property name="name">floatingToolbox</property>
- */
-
-
-toolitem > box > label+label+button
-{
-	border-width:0;
-	box-shadow:none;
-	background-image:none;
-}
-
-toolbar button,
-popover.toolbar button {
-  padding:3px;
-}
-
-.orientationFormatBox > button > widget > box > image {
-	margin-left: 3px;
-	margin-right: 3px;
-}
-
-toolbar button:not(:checked):not(:active):not(:hover),
-popover.toolbar button:not(:checked):not(:active):not(:hover){
-  border-color:transparent;
-  box-shadow:none;
-  background-color:transparent;
-  background-image:none;
+	border: 3px dashed #881337;
+	border-radius: 10px;
 }
 
 radiobutton.invisible radio {
-  color:transparent;
-  background-color:transparent;
-  background-image:none;
-  outline-style:none;
-  border-style:none;
-  box-shadow:none;
+	color: transparent;
+	background-color: transparent;
+	background-image: none;
+	outline-style: none;
+	border-style: none;
+	box-shadow: none;
 }
 
-/* A spacer is a transparent separator with expand == true */
 separator.spacer {
-  color:transparent;
-  background-color:transparent;
-  background-image:none;
-  outline-style:none;
-  border-style:none;
-  box-shadow:none;
+	color: transparent;
+	background-color: transparent;
+	background-image: none;
+	outline-style: none;
+	border-style: none;
+	box-shadow: none;
 }
 
-/*  If you want to change the size of toolbar buttons try these:
-*   All toolbars:
-*/
-
-/*
-toolbar button
-{
-	padding: 2
-}
-*/
-
-
-
-/* Or for individual toolbars: tbLeft1 tbLeft2 tbTop1 tbTop2 tbBottom1 tbFloat4 etc:
- */
-
-/*
-#tbLeft2 button
-{
-	padding: 2
-}
-*/
-
-
-/*
-Labels for subsections of the Settings dialog
-*/
-notebook frame>label {
-    color: #666;
-    font-weight: bold;
-}
-
-menubar, toolbar {
-    -GtkWidget-window-dragging: false
+notebook frame > label {
+	color: #334155;
+	font-weight: bold;
 }
 
 label.setting-button-indicator {
-    border: 1px solid gray;
-    border-radius: 3px;
-    margin: 1px;
-    padding: 2px;
+	border: 1px solid #94a3b8;
+	border-radius: 4px;
+	margin: 1px;
+	padding: 2px;
 }
 
 label.setting-button-indicator.pressed {
-    background-color: red;
+	background-color: #881337;
+	color: #ffffff;
 }
 
 label.setting-touch-indicator {
-    border: none;
-    background: radial-gradient(circle at center, alpha(gray,.7) 0%, alpha(gray,.7) 20%, alpha(gray, .1) 60%, alpha(gray, 0.) 100%);
-    border-radius: 50%;
-    margin: 1px;
-    padding: 10px;
+	border: none;
+	background: radial-gradient(circle at center, alpha(gray, .7) 0%, alpha(gray, .7) 20%, alpha(gray, .1) 60%, alpha(gray, 0.) 100%);
+	border-radius: 50%;
+	margin: 1px;
+	padding: 10px;
 }
+
 label.setting-touch-indicator.pressed {
-    background: radial-gradient(circle at center, red 0%, red 20%, alpha(red, .1) 60%, alpha(red, 0.) 100%);
+	background: radial-gradient(circle at center, #881337 0%, #881337 20%, alpha(#881337, .1) 60%, alpha(#881337, 0.) 100%);
 }
 
 image.flying-icon {
-    padding: 0px;
-    margin: 1px;  /* Avoids graphical artifacts when moving those icons around... */
+	padding: 0px;
+	margin: 1px;
 }
 
 image.flying-icon.TL {
-    border-radius: 50% 50% 0% 50%;
+	border-radius: 50% 50% 0% 50%;
 }
+
 image.flying-icon.TR {
-    border-radius: 50% 50% 50% 0%;
+	border-radius: 50% 50% 50% 0%;
+}
+
+/* =========================================================
+ * 7. MODE SOMBRE STUDIO (window.darkMode)
+ * ========================================================= */
+window.darkMode#mainWindow,
+window.darkMode #mainBox,
+window.darkMode #mainContainerBox,
+window.darkMode #mainContentContainer {
+	background-color: #0d1117;
+	color: #e2e8f0;
+}
+
+window.darkMode headerbar#sersifHeaderBar {
+	background-color: #480614;
+	background-image: linear-gradient(180deg, #5f0a1b 0%, #480614 100%);
+	border-bottom-color: #b48a28;
+}
+
+window.darkMode #sersifDocPill {
+	background-color: #161b22;
+	color: #fff1f2;
+	border-color: rgba(212, 175, 55, 0.45);
+}
+
+window.darkMode menu {
+	background-color: #161b22;
+	border-color: rgba(255, 255, 255, 0.12);
+}
+
+window.darkMode menu menuitem {
+	color: #e2e8f0;
+}
+
+window.darkMode menu menuitem:hover {
+	background-color: rgba(159, 18, 57, 0.24);
+	color: #fda4af;
+}
+
+window.darkMode #tbTop1,
+window.darkMode #tbTop2,
+window.darkMode #tbBottom1,
+window.darkMode #tbBottom2,
+window.darkMode #tbLeft1,
+window.darkMode #tbLeft2,
+window.darkMode #tbRight1,
+window.darkMode #tbRight2,
+window.darkMode #sidebar {
+	background-color: #161b22;
+	border-color: rgba(255, 255, 255, 0.09);
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+window.darkMode toolitem.sersif-color-toolitem {
+	background-color: #21262d;
+	border-color: rgba(255, 255, 255, 0.12);
+}
+
+window.darkMode toolbar button:hover,
+window.darkMode popover.toolbar button:hover {
+	background-color: #21262d;
+	border-color: rgba(255, 255, 255, 0.14);
+}
+
+window.darkMode toolbar button:checked,
+window.darkMode popover.toolbar button:checked {
+	background-color: rgba(159, 18, 57, 0.28);
+	border-color: #e11d48;
+}
+
+window.darkMode #sersifNewPagePopover,
+window.darkMode .sersif-pop-root {
+	background-color: #161b22;
+	border-color: rgba(255, 255, 255, 0.12);
+}
+
+window.darkMode .sersif-pop-title {
+	color: #f8fafc;
+}
+
+window.darkMode .sersif-pop-section,
+window.darkMode .sersif-pop-inline-lbl,
+window.darkMode .sersif-pop-none-lbl {
+	color: #cbd5e1;
+}
+
+window.darkMode .sersif-pop-tile,
+window.darkMode .sersif-pop-thumb-btn,
+window.darkMode .sersif-pop-special-pill {
+	background-color: #21262d;
+	border-color: rgba(255, 255, 255, 0.12);
+	color: #e2e8f0;
+}
+
+window.darkMode .sersif-pop-tile:checked,
+window.darkMode .sersif-pop-thumb-btn:checked,
+window.darkMode .sersif-pop-special-pill:checked {
+	border-color: #e11d48;
+	background-color: rgba(159, 18, 57, 0.26);
+}
+
+window.darkMode .sersif-pop-btn-outline {
+	background-color: #21262d;
+	border-color: #e11d48;
+	color: #fda4af;
+}
+
+window.darkMode #floatingToolbox > box,
+window.darkMode #pdfFloatingToolGrid {
+	background-color: #161b22;
+	border-color: rgba(255, 255, 255, 0.12);
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.50);
+}
+
+window.darkMode #floatingToolbox button:checked {
+	background-color: rgba(159, 18, 57, 0.28);
+	border-color: #e11d48;
+}
+
+window.darkMode window#sersifPageConfigModal,
+window.darkMode #sersifPageConfigModal .sersif-modal-root,
+window.darkMode #sersifPageConfigModal .sersif-modal-page,
+window.darkMode #sersifPenPopover {
+	background-color: #161b22;
+	border-color: rgba(255, 255, 255, 0.12);
+}
+
+window.darkMode #sersifModalNav,
+window.darkMode #sersifModalFooter {
+	background-color: #0d1117;
+	border-color: rgba(255, 255, 255, 0.10);
+}
+
+window.darkMode #sersifPageConfigModal .sersif-modal-card,
+window.darkMode #sersifPageConfigModal .sersif-modal-paper-card,
+window.darkMode #sersifPageConfigModal .sersif-modal-brand-card,
+window.darkMode #sersifPageConfigModal .sersif-modal-orient-pill,
+window.darkMode #sersifPageConfigModal .sersif-modal-special-row {
+	background-color: #21262d;
+	border-color: rgba(255, 255, 255, 0.12);
+	color: #e2e8f0;
+}
+
+window.darkMode #sersifPageConfigModal .sersif-modal-sec-lbl,
+window.darkMode #sersifPageConfigModal .sersif-modal-paper-lbl {
+	color: #e2e8f0;
 }

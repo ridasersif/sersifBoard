@@ -36,6 +36,8 @@ public:
 
 public:
     GtkWidget* createPopover() const override;
+    bool opensModal() const override { return true; }
+    void showModal(GtkWidget* anchor) const override;
 
     /**
      * @brief Sets the selected paper size of the menu.
@@ -80,10 +82,12 @@ private:
     uint32_t customPaperSizeIndex;  // this - 1 is the last index of an actual PaperSize option
     uint32_t copyCurrentPaperSizeIndex;
 
-    // Sersif Board: Tableau (Blanc/Noir/Vert) + En-tête (0..4) + Watermark (0..4)
-    int selectedBoardIndex = 0;   // 0 = Blanc, 1 = Noir, 2 = Vert
+    // Sersif Board: Couleurs / Tableaux (0..8 presets + 9 custom) + En-tête (0..4) + Watermark (0..4)
+    int selectedBoardIndex = 0;
+    Color customBoardColor{0xffffffU};
     int selectedHeaderStyle = 0;  // 0 = Aucun, 1..4 = Modèles
     int selectedWmStyle = 0;      // 0 = Aucun, 1..4 = Modèles
+    mutable GtkWidget* activeModalWindow = nullptr;
     xoj::util::GObjectSPtr<GSimpleAction> boardColorAction;
     xoj::util::GObjectSPtr<GSimpleAction> headerStyleAction;
     xoj::util::GObjectSPtr<GSimpleAction> wmStyleAction;

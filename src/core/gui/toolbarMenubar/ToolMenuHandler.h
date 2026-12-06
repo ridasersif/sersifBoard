@@ -23,6 +23,7 @@
 #include <gtk/gtk.h>      // for GtkWidget, GtkWindow, GtkBuilder
 
 #include "gui/IconNameHelper.h"  // for IconNameHelper
+#include "gui/toolbarMenubar/PenStylePopoverFactory.h"
 #include "model/PaperSize.h"
 #include "util/raii/GObjectSPtr.h"
 
@@ -135,7 +136,7 @@ private:
     IconNameHelper iconNameHelper;
 
     std::unique_ptr<PageTypeSelectionPopover> pageTypeSelectionPopup;
-    std::unique_ptr<StylePopoverFactory> penLineStylePopover;
+    std::unique_ptr<PenStylePopoverFactory> penLineStylePopover;
     std::unique_ptr<StylePopoverFactory> eraserTypePopover;
 
     xoj::util::GObjectSPtr<GSimpleAction> gAction;

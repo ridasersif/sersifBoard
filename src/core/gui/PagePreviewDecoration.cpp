@@ -109,21 +109,31 @@ void PagePreviewDecoration::drawPageNumberWithSquareBackground(cairo_t* cr, Side
         cairo_stroke(cr);
     }
 
-    // Calculate the rectangle width depending on the page index number of digits
-    double recWidth = std::max(extents.width + 8, SQUARE_SIZE);
+    // Calculate the pill badge width depending on the page index number of digits
+    double recWidth = std::max(extents.width + 10, SQUARE_SIZE + 2);
+    double badgeH = SQUARE_SIZE + 2;
 
-    // Calculate the position of the upper left corner of the square
-    double x = pageEntry->getWidth() - SQUARE_INDENT_RIGHT - recWidth;
-    double y = pageEntry->getHeight() - SQUARE_INDENT_BOTTOM - SQUARE_SIZE;
+    // Calculate the position of the upper left corner of the pill badge
+    double x = pageEntry->getWidth() - SQUARE_INDENT_RIGHT - recWidth - 2;
+    double y = pageEntry->getHeight() - SQUARE_INDENT_BOTTOM - badgeH - 2;
+    double r = 5.0;
 
-    // Draw an square in the lower right corner
-    cairo_set_line_width(cr, LINE_WIDTH);
-    cairo_rectangle(cr, x, y, recWidth, SQUARE_SIZE);
-    cairo_stroke_preserve(cr);
+    // Draw a crisp rounded badge in the lower right corner (Gazelle-Blood Crimson when active, Slate otherwise)
+    if (pageEntry->isSelected()) {
+        Util::cairo_set_source_rgbi(cr, Color{0x881337U});
+    } else {
+        Util::cairo_set_source_rgbi(cr, Color{0x64748bU});
+    }
+    cairo_new_sub_path(cr);
+    cairo_arc(cr, x + recWidth - r, y + r, r, -M_PI * 0.5, 0.0);
+    cairo_arc(cr, x + recWidth - r, y + badgeH - r, r, 0.0, M_PI * 0.5);
+    cairo_arc(cr, x + r, y + badgeH - r, r, M_PI * 0.5, M_PI);
+    cairo_arc(cr, x + r, y + r, r, M_PI, M_PI * 1.5);
+    cairo_close_path(cr);
     cairo_fill(cr);
 
-    // Draw the page number in the center of the square
-    cairo_move_to(cr, x + recWidth / 2 - (extents.width / 2 + extents.x_bearing), y + SQUARE_TEXT_Y);
+    // Draw the page number in the center of the pill badge
+    cairo_move_to(cr, x + recWidth / 2 - (extents.width / 2 + extents.x_bearing), y + badgeH / 2 + extents.height / 2);
     Util::cairo_set_source_argb(cr, Colors::white);
     cairo_show_text(cr, pageNumber.c_str());
 }

@@ -32,6 +32,7 @@
 #include "ColorToolItem.h"               // for ColorToolItem
 #include "DrawingTypeComboToolButton.h"  // for DrawingTypeComboToolButton
 #include "FontButton.h"                  // for FontButton
+#include "PenStylePopoverFactory.h"
 #include "PluginPlaceholderLabel.h"      // for PluginPlaceholderLabel
 #include "PluginToolButton.h"            // for PluginToolButton
 #include "SeparatorItem.h"
@@ -165,6 +166,30 @@ void ToolMenuHandler::load(const ToolbarData* d, GtkWidget* toolbar, const char*
     if (count == 0) {
         gtk_widget_hide(toolbar);
     } else {
+        // Group contiguous color swatches + rainbow selector into a unified rounded pill capsule
+        const int nItems = gtk_toolbar_get_n_items(GTK_TOOLBAR(toolbar));
+        int runStart = -1;
+        for (int idx = 0; idx <= nItems; ++idx) {
+            GtkWidget* itemW = idx < nItems ? GTK_WIDGET(gtk_toolbar_get_nth_item(GTK_TOOLBAR(toolbar), idx)) : nullptr;
+            const bool isColorItem =
+                    itemW && gtk_style_context_has_class(gtk_widget_get_style_context(itemW), "sersif-color-toolitem");
+            if (isColorItem && runStart < 0) {
+                runStart = idx;
+            } else if (!isColorItem && runStart >= 0) {
+                const int runEnd = idx - 1;
+                for (int k = runStart; k <= runEnd; ++k) {
+                    GtkWidget* cw = GTK_WIDGET(gtk_toolbar_get_nth_item(GTK_TOOLBAR(toolbar), k));
+                    if (k == runStart) {
+                        gtk_widget_add_css_class(cw, "sersif-color-pill-first");
+                    } else if (k == runEnd) {
+                        gtk_widget_add_css_class(cw, "sersif-color-pill-last");
+                    } else {
+                        gtk_widget_add_css_class(cw, "sersif-color-pill-mid");
+                    }
+                }
+                runStart = -1;
+            }
+        }
         gtk_widget_show(toolbar);
     }
 }
@@ -363,8 +388,8 @@ void ToolMenuHandler::initToolItems() {
      * Menu Tool
      * ------------------------------------------------------------------------
      */
-    this->penLineStylePopover = std::make_unique<StylePopoverFactory>(
-            Action::TOOL_PEN_LINE_STYLE,
+    this->penLineStylePopover = std::make_unique<PenStylePopoverFactory>(
+            control->getSettings(),
             std::vector<StylePopoverFactory::Entry>{{_("standard"), iconName("line-style-plain"), "plain"},
                                                     {_("dashed"), iconName("line-style-dash"), "dash"},
                                                     {_("dash-/ dotted"), iconName("line-style-dash-dot"), "dashdot"},

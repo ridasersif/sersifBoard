@@ -1,0 +1,22 @@
+$sxml = Join-Path $env:LOCALAPPDATA "xournalpp\settings.xml"
+if (-not (Test-Path $sxml)) { exit 0 }
+
+$palettePath = Join-Path $PSScriptRoot "build\install\share\xournalpp\palettes\xournalpp.gpl"
+$c = [System.IO.File]::ReadAllText($sxml, [System.Text.UTF8Encoding]::new($false))
+$c = $c -replace '<property name="showSidebar" value="[^"]*"/>', '<property name="showSidebar" value="true"/>'
+$c = $c -replace '<property name="sidebarWidth" value="[^"]*"/>', '<property name="sidebarWidth" value="114"/>'
+$c = $c -replace '<property name="selectionBorderColor" value="[^"]*"/>', '<property name="selectionBorderColor" value="4287107895"/>'
+$c = $c -replace '<property name="colorPalette" value="[^"]*"/>', ('<property name="colorPalette" value="' + $palettePath + '"/>')
+$c = $c -replace '<property name="defaultViewModeAttributes" value="[^"]*"/>', '<property name="defaultViewModeAttributes" value="showMenubar,showToolbar,showSidebar"/>'
+$c = $c -replace '<property name="pressureSensitivity" value="[^"]*"/>', '<property name="pressureSensitivity" value="true"/>'
+$c = $c -replace '<property name="stabilizerAveragingMethod" value="[^"]*"/>', '<property name="stabilizerAveragingMethod" value="2"/>'
+$c = $c -replace '<property name="stabilizerPreprocessor" value="[^"]*"/>', '<property name="stabilizerPreprocessor" value="0"/>'
+$c = $c -replace '<property name="stabilizerBuffersize" value="[^"]*"/>', '<property name="stabilizerBuffersize" value="12"/>'
+$c = $c -replace '<property name="stabilizerSigma" value="[^"]*"/>', '<property name="stabilizerSigma" value="1.45"/>'
+$c = $c -replace '<property name="stabilizerDeadzoneRadius" value="[^"]*"/>', '<property name="stabilizerDeadzoneRadius" value="0.9"/>'
+$c = $c -replace '<property name="stabilizerDrag" value="[^"]*"/>', '<property name="stabilizerDrag" value="0.35"/>'
+$c = $c -replace '<property name="stabilizerMass" value="[^"]*"/>', '<property name="stabilizerMass" value="3.8"/>'
+$c = $c -replace '<property name="stabilizerCuspDetection" value="[^"]*"/>', '<property name="stabilizerCuspDetection" value="true"/>'
+$c = $c -replace '<property name="stabilizerFinalizeStroke" value="[^"]*"/>', '<property name="stabilizerFinalizeStroke" value="true"/>'
+$c = $c -replace '<property name="pageTemplate" value="[^"]*"/>', '<property name="pageTemplate" value="xoj/template&#10;copyLastPageSize=false&#10;copyLastPageSettings=false&#10;size=841.889764x595.275591&#10;backgroundType=plain&#10;backgroundColor=#ffffff&#10;"/>'
+[System.IO.File]::WriteAllText($sxml, $c, [System.Text.UTF8Encoding]::new($false))

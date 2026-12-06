@@ -20,4 +20,8 @@ public:
 
     /// Creates a GtkPopover. The returned ref is floating
     virtual GtkWidget* createPopover() const = 0;
+
+    /// If true, clicking the arrow button opens a custom centered modal via showModal() instead of a GtkPopover
+    virtual bool opensModal() const { return false; }
+    virtual void showModal(GtkWidget* /*anchor*/) const {}
 };

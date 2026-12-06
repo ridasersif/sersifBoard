@@ -74,6 +74,8 @@ public:
 
     void updatePageNumbers(size_t page, size_t pagecount, size_t pdfpage);
 
+    void setDocumentDisplayTitle(const std::string& docTitle);
+
     void setMaximized(bool maximized);
     bool isMaximized() const;
 
@@ -124,6 +126,7 @@ public:
 
 private:
     void initXournalWidget();
+    void initSersifStudioChrome();
 
     void createToolbar();
 
@@ -166,6 +169,9 @@ private:
 
     std::unique_ptr<PdfFloatingToolbox> pdfFloatingToolBox;
     std::unique_ptr<FloatingToolbox> floatingToolbox;
+    GtkWidget* sersifHeaderBar = nullptr;
+    GtkWidget* sersifMenuBar = nullptr;
+    GtkWidget* sersifDocLabel = nullptr;
 
     // Toolbars
     std::unique_ptr<ToolMenuHandler> toolbar;

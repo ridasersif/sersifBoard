@@ -44,32 +44,53 @@ auto ToolButton::createItem(bool horizontal) -> xoj::util::WidgetSPtr {
     // Todo(gtk4): remove
     GtkToolItem* it = gtk_tool_item_new();
     if (popoverFactory) {
-        GtkMenuButton* menubutton = GTK_MENU_BUTTON(gtk_menu_button_new());
-        gtk_widget_set_can_focus(GTK_WIDGET(menubutton), false);  // todo(gtk4) not necessary anymore
-        gtk_menu_button_set_popover(menubutton, popoverFactory->createPopover());
-        gtk_menu_button_set_direction(menubutton, GTK_ARROW_DOWN);
-
         GtkBox* box = GTK_BOX(gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0));
         gtk_box_append(box, btn);
-        gtk_box_append(box, GTK_WIDGET(menubutton));
 
-        gtk_container_add(GTK_CONTAINER(it), GTK_WIDGET(box));
+        if (popoverFactory->opensModal()) {
+            GtkWidget* modalBtn = gtk_button_new();
+            gtk_button_set_child(GTK_BUTTON(modalBtn),
+                                 gtk_image_new_from_icon_name("pan-down-symbolic", GTK_ICON_SIZE_MENU));
+            gtk_widget_set_can_focus(modalBtn, false);
+            gtk_widget_add_css_class(modalBtn, "sersif-modal-trigger-arrow");
+            gtk_box_append(box, modalBtn);
+            g_signal_connect_data(
+                    modalBtn, "clicked",
+                    G_CALLBACK(+[](GtkButton* b, gpointer factoryPtr) {
+                        static_cast<const PopoverFactory*>(factoryPtr)->showModal(GTK_WIDGET(b));
+                    }),
+                    const_cast<PopoverFactory*>(popoverFactory), nullptr, GConnectFlags(0));
 
-        g_signal_connect_object(it, "toolbar-reconfigured", G_CALLBACK(+[](GtkToolItem* it, gpointer box) {
-                                    gtk_orientable_set_orientation(GTK_ORIENTABLE(box),
-                                                                   gtk_tool_item_get_orientation(it));
-                                }),
-                                box, GConnectFlags(0));
-        g_signal_connect_object(it, "toolbar-reconfigured", G_CALLBACK(+[](GtkToolItem* it, gpointer btn) {
-                                    const bool h = gtk_tool_item_get_orientation(it) == GTK_ORIENTATION_HORIZONTAL;
-                                    gtk_menu_button_set_direction(GTK_MENU_BUTTON(btn),
-                                                                  h ? GTK_ARROW_DOWN : GTK_ARROW_RIGHT);
-                                    if (!gtk_menu_button_get_popover(GTK_MENU_BUTTON(btn))) {
-                                        printf("no popover in callback\n");
-                                    }
-                                }),
-                                menubutton, GConnectFlags(0));
+            gtk_container_add(GTK_CONTAINER(it), GTK_WIDGET(box));
+            g_signal_connect_object(it, "toolbar-reconfigured", G_CALLBACK(+[](GtkToolItem* it, gpointer box) {
+                                        gtk_orientable_set_orientation(GTK_ORIENTABLE(box),
+                                                                       gtk_tool_item_get_orientation(it));
+                                    }),
+                                    box, GConnectFlags(0));
+        } else {
+            GtkMenuButton* menubutton = GTK_MENU_BUTTON(gtk_menu_button_new());
+            gtk_widget_set_can_focus(GTK_WIDGET(menubutton), false);  // todo(gtk4) not necessary anymore
+            gtk_menu_button_set_popover(menubutton, popoverFactory->createPopover());
+            gtk_menu_button_set_direction(menubutton, GTK_ARROW_DOWN);
 
+            gtk_box_append(box, GTK_WIDGET(menubutton));
+            gtk_container_add(GTK_CONTAINER(it), GTK_WIDGET(box));
+
+            g_signal_connect_object(it, "toolbar-reconfigured", G_CALLBACK(+[](GtkToolItem* it, gpointer box) {
+                                        gtk_orientable_set_orientation(GTK_ORIENTABLE(box),
+                                                                       gtk_tool_item_get_orientation(it));
+                                    }),
+                                    box, GConnectFlags(0));
+            g_signal_connect_object(it, "toolbar-reconfigured", G_CALLBACK(+[](GtkToolItem* it, gpointer btn) {
+                                        const bool h = gtk_tool_item_get_orientation(it) == GTK_ORIENTATION_HORIZONTAL;
+                                        gtk_menu_button_set_direction(GTK_MENU_BUTTON(btn),
+                                                                      h ? GTK_ARROW_DOWN : GTK_ARROW_RIGHT);
+                                        if (!gtk_menu_button_get_popover(GTK_MENU_BUTTON(btn))) {
+                                            printf("no popover in callback\n");
+                                        }
+                                    }),
+                                    menubutton, GConnectFlags(0));
+        }
     } else {
         gtk_container_add(GTK_CONTAINER(it), GTK_WIDGET(btn));
     }

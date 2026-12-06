@@ -32,7 +32,7 @@ public:
 
 private:
     /* The font sized used for drawing the page number*/
-    static constexpr double FONT_SIZE = 16.0;
+    static constexpr double FONT_SIZE = 12.0;
 
     /* Line width for drawing the circle and the square background*/
     static constexpr double LINE_WIDTH = 1.0;
@@ -51,11 +51,11 @@ private:
     static constexpr double CIRCLE_TEXT_PADDING = 8;
 
     /* Height and minimum width of background square in pixels */
-    static constexpr double SQUARE_SIZE = 20;
+    static constexpr double SQUARE_SIZE = 16;
     /* Pixel-Distance form widgets right border to previews right border */
-    static constexpr double SQUARE_INDENT_RIGHT = 12;
+    static constexpr double SQUARE_INDENT_RIGHT = 13;
     /* Pixel-Distance from widgets bottom border to previews bottom border */
-    static constexpr double SQUARE_INDENT_BOTTOM = 12;
+    static constexpr double SQUARE_INDENT_BOTTOM = 13;
     /* Vertical alignment of the page number in the square */
     static constexpr double SQUARE_TEXT_Y = 16;
     /* Padding for the text in the circle, to be applied on both sides*/

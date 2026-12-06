@@ -178,11 +178,6 @@ void PageBackgroundChangeController::setPaperSizeForNewPages(const std::optional
 }
 void PageBackgroundChangeController::setBoardColorForNewPages(const std::optional<Color>& color) {
     this->boardColorForNewPages = color;
-    if (color) {
-        auto tpl = control->getSettings()->getPageTemplateSettings();
-        tpl.setBackgroundColor(*color);
-        control->getSettings()->setPageTemplateSettings(tpl);
-    }
 }
 void PageBackgroundChangeController::setHeaderStyleForNewPages(int styleId) {
     this->headerStyleForNewPages = styleId;
@@ -204,9 +199,7 @@ void PageBackgroundChangeController::applyBoardColorToPage(size_t pageNum, Color
     }
     doc->unlock();
 
-    auto tpl = control->getSettings()->getPageTemplateSettings();
-    tpl.setBackgroundColor(color);
-    control->getSettings()->setPageTemplateSettings(tpl);
+    this->boardColorForNewPages = color;
     // Ajuster la couleur du stylo et texte automatiquement selon le tableau
     Color ink = isDarkBoardColor(color) ? Color{0xf8fafcU} : Color{0x000000U};
     if (auto* th = control->getToolHandler()) {
@@ -235,7 +228,7 @@ static int classifyBrandingImage(const Image* img, double pw, double ph) {
     double w = box.width;
     double h = box.height;
     double y = box.y;
-    if (w > pw * 0.72 && h > ph * 0.72) {
+    if (w > pw * 0.93 && h > ph * 0.93) {
         return 0;
     }
     if (y < ph * 0.14 && h < ph * 0.16) {
@@ -314,21 +307,27 @@ void PageBackgroundChangeController::applySersifBrandingToPage(size_t pageNum, i
 
         auto* sp = control->getGladeSearchPath();
         if (sp) {
-            if (wmStyle >= 1 && wmStyle <= 4) {
+            if (wmStyle >= 1 && wmStyle <= 8) {
                 fs::path wmPath = sp->findFile("branding", "wm-" + std::to_string(wmStyle) + suffix);
-                if (wmStyle == 1) {
-                    insertScaledImageOnLayer(bgLayer, wmPath, pw * 0.16, ph * 0.26, pw * 0.68, ph * 0.48, true);
+                if (wmStyle == 1 || wmStyle == 6) {
+                    insertScaledImageOnLayer(bgLayer, wmPath, pw * 0.16, ph * 0.25, pw * 0.68, ph * 0.50, true);
                 } else if (wmStyle == 2) {
                     insertScaledImageOnLayer(bgLayer, wmPath, pw * 0.06, ph * 0.18, pw * 0.88, ph * 0.64, true);
                 } else if (wmStyle == 3) {
-                    insertScaledImageOnLayer(bgLayer, wmPath, pw - 42.0, ph * 0.18, 34.0, ph * 0.66, true);
-                } else {
+                    insertScaledImageOnLayer(bgLayer, wmPath, pw - 42.0, ph * 0.16, 34.0, ph * 0.68, true);
+                } else if (wmStyle == 4) {
                     insertScaledImageOnLayer(bgLayer, wmPath, pw - 155.0, ph - 150.0, 135.0, 135.0, true);
+                } else if (wmStyle == 5) {
+                    insertScaledImageOnLayer(bgLayer, wmPath, pw * 0.25, ph * 0.25, pw * 0.50, ph * 0.50, true);
+                } else if (wmStyle == 7) {
+                    insertScaledImageOnLayer(bgLayer, wmPath, pw * 0.10, ph - 52.0, pw * 0.80, 42.0, true);
+                } else {
+                    insertScaledImageOnLayer(bgLayer, wmPath, pw * 0.06, ph * 0.16, pw * 0.88, ph * 0.68, true);
                 }
             }
-            if (headerStyle >= 1 && headerStyle <= 4) {
+            if (headerStyle >= 1 && headerStyle <= 8) {
                 fs::path hdrPath = sp->findFile("branding", "header-" + std::to_string(headerStyle) + suffix);
-                insertScaledImageOnLayer(bgLayer, hdrPath, 12.0, 6.0, std::max(100.0, pw - 24.0), 52.0, false);
+                insertScaledImageOnLayer(bgLayer, hdrPath, 12.0, 6.0, std::max(100.0, pw - 24.0), 54.0, false);
             }
         }
     }

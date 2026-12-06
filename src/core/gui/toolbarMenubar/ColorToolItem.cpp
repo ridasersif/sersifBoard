@@ -1,11 +1,33 @@
 #include "ColorToolItem.h"
 
+#include <cstdio>   // for snprintf
 #include <utility>  // for move
 
 #include "enums/Action.enum.h"                  // for Action
 #include "gui/toolbarMenubar/icon/ColorIcon.h"  // for ColorIcon
 #include "util/GtkUtil.h"                       // for setToggleButtonUnreleasable
 #include "util/gtk4_helper.h"                   // for gtk_button_set_child
+
+namespace {
+void applySwatchRingCss(GtkWidget* btn, Color c) {
+    // Use swatch's own color for the active concentric halo ring; fall back to garnet for very bright swatches
+    const double lum = (0.299 * c.red + 0.587 * c.green + 0.114 * c.blue) / 255.0;
+    char hexBuf[16];
+    if (lum > 0.78) {
+        std::snprintf(hexBuf, sizeof(hexBuf), "#881337");
+    } else {
+        std::snprintf(hexBuf, sizeof(hexBuf), "#%02x%02x%02x", c.red, c.green, c.blue);
+    }
+    char cssBuf[192];
+    std::snprintf(cssBuf, sizeof(cssBuf),
+                  "button.sersif-color-btn:checked { border-color: %s; background-color: #ffffff; }", hexBuf);
+    GtkCssProvider* provider = gtk_css_provider_new();
+    gtk_css_provider_load_from_data(provider, cssBuf, -1, nullptr);
+    gtk_style_context_add_provider(gtk_widget_get_style_context(btn), GTK_STYLE_PROVIDER(provider),
+                                   GTK_STYLE_PROVIDER_PRIORITY_APPLICATION + 20);
+    g_object_unref(provider);
+}
+}  // namespace
 
 ColorToolItem::ColorToolItem(NamedColor namedColor, const std::optional<Recolor>& recolor):
         AbstractToolItem(std::string("COLOR(") + std::to_string(namedColor.getIndex()) + ")", Category::COLORS),
@@ -25,6 +47,8 @@ auto ColorToolItem::getColor() const -> Color { return this->namedColor.getColor
 auto ColorToolItem::createItem(bool) -> xoj::util::WidgetSPtr {
     auto* btn = gtk_toggle_button_new();
     gtk_widget_set_can_focus(btn, false);  // todo(gtk4) not necessary anymore
+    gtk_widget_add_css_class(btn, "sersif-color-btn");
+    applySwatchRingCss(btn, this->namedColor.getColor());
     auto actionName = std::string("win.") + Action_toString(Action::TOOL_COLOR);
     gtk_actionable_set_action_name(GTK_ACTIONABLE(btn), actionName.data());
     gtk_actionable_set_action_target_value(GTK_ACTIONABLE(btn), target.get());
@@ -37,6 +61,7 @@ auto ColorToolItem::createItem(bool) -> xoj::util::WidgetSPtr {
     // For the sake of deprecated GtkToolbar, wrap the button in a GtkToolItem
     // Todo(gtk4): remove
     GtkToolItem* it = gtk_tool_item_new();
+    gtk_widget_add_css_class(GTK_WIDGET(it), "sersif-color-toolitem");
     gtk_container_add(GTK_CONTAINER(it), btn);
     /// Makes a proxy item for the toolbar's overflow menu
     auto createProxy = [this]() {
@@ -63,7 +88,7 @@ auto ColorToolItem::createItem(bool) -> xoj::util::WidgetSPtr {
 auto ColorToolItem::getToolDisplayName() const -> std::string { return this->namedColor.getName(); }
 
 auto ColorToolItem::getNewToolIcon() const -> GtkWidget* {
-    return ColorIcon::newGtkImage(this->namedColor.getColor(), 16, true, this->secondaryColor);
+    return ColorIcon::newGtkImage(this->namedColor.getColor(), 18, true, this->secondaryColor);
 }
 
 void ColorToolItem::updateColor(const Palette& palette) { namedColor = palette.getColorAt(namedColor.getIndex()); }

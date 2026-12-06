@@ -28,6 +28,12 @@ GtkWidget* newGtkImage(Color color, int size = 22, bool circle = true,
                        std::optional<Color> secondaryColor = std::nullopt);
 
 /**
+ * @brief Create a modern HiDPI chromatic color-wheel icon for custom color selection
+ * @return The pointer is a floating ref
+ */
+GtkWidget* newColorWheelGtkImage(Color activeColor, int size = 20);
+
+/**
  * @brief Create a new GdkPixbuf* with preview color
  */
 xoj::util::GObjectSPtr<GdkPixbuf> newGdkPixbuf(Color color, int size = 22, bool circle = true,
