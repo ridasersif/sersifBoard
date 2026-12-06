@@ -54,6 +54,15 @@ public:
     void applyCurrentPageBackgroundToAll();
     void applyBackgroundToAllPages(const PageType& pt);
     void applyPageSizeToAllPages(const PaperSize& paperSize);
+    void setBoardColorForNewPages(const std::optional<Color>& color);
+    void setHeaderStyleForNewPages(int styleId);
+    void setWmStyleForNewPages(int styleId);
+    int getHeaderStyleForNewPages() const { return headerStyleForNewPages; }
+    int getWmStyleForNewPages() const { return wmStyleForNewPages; }
+    void applyBoardColorToPage(size_t pageNum, Color color);
+    void applyBoardColorToAllPages(Color color);
+    void applySersifBrandingToPage(size_t pageNum, int headerStyle, int wmStyle);
+    void applySersifBrandingToAllPages(int headerStyle, int wmStyle);
     void changePdfPagesBackground(const fs::path& filepath, bool attachPdf);
     void insertNewPage(size_t position, bool automatedInsertion = false);
 
@@ -100,4 +109,7 @@ private:
     Control* control = nullptr;
     std::optional<PageType> pageTypeForNewPages;
     std::optional<PaperSize> paperSizeForNewPages;
+    std::optional<Color> boardColorForNewPages;
+    int headerStyleForNewPages = 0;
+    int wmStyleForNewPages = 0;
 };

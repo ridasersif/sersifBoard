@@ -10,15 +10,18 @@
 #include "control/pagetype/PageTypeHandler.h"  // for PageTypeInfo
 #include "control/settings/Settings.h"
 #include "gui/CreatePreviewImage.h"
+#include "gui/GladeSearchpath.h"
 #include "gui/dialog/FormatDialog.h"
 #include "gui/menus/StaticAssertActionNamespace.h"
 #include "model/XojPage.h"
 #include "util/Assert.h"
+#include "util/Color.h"
 #include "util/GtkUtil.h"
 #include "util/PopupWindowWrapper.h"
 #include "util/Util.h"
 #include "util/gtk4_helper.h"  // for gtk_box_append
 #include "util/i18n.h"         // for _
+#include "util/raii/CairoWrappers.h"
 #include "util/raii/GVariantSPtr.h"
 
 
@@ -29,6 +32,105 @@ static constexpr auto PAGETYPE_SELECTION_ACTION_NAME = "select-page-type-of-new-
 static constexpr auto ORIENTATION_SELECTION_ACTION_NAME = "select-page-orientation-of-new-page";
 static constexpr auto PAGESIZE_COMBOBOX_CHANGE_ACTION_NAME = "change-combobox-page-size-selection-new-page";
 static constexpr auto PAGESIZE_CHANGED_ACTION_NAME = "changed-page-size-selection-new-page";
+static constexpr auto BOARD_COLOR_ACTION_NAME = "select-sersif-board-color";
+static constexpr auto HEADER_STYLE_ACTION_NAME = "select-sersif-header-style";
+static constexpr auto WM_STYLE_ACTION_NAME = "select-sersif-wm-style";
+
+Color boardColorFromIndex(int idx) {
+    if (idx == 1) {
+        return Color{0x0f141bU};  // Tableau Noir
+    }
+    if (idx == 2) {
+        return Color{0x0f3224U};  // Tableau Vert
+    }
+    return Colors::white;         // Tableau Blanc
+}
+
+GtkWidget* createBoardSwatchPreview(int idx, const char* tooltip) {
+    constexpr int W = 44;
+    constexpr int H = 26;
+    xoj::util::CairoSurfaceSPtr surface(cairo_image_surface_create(CAIRO_FORMAT_ARGB32, W, H), xoj::util::adopt);
+    xoj::util::CairoSPtr cr(cairo_create(surface.get()), xoj::util::adopt);
+
+    if (idx == 0) {
+        cairo_set_source_rgb(cr.get(), 1.0, 1.0, 1.0);
+    } else if (idx == 1) {
+        cairo_set_source_rgb(cr.get(), 0.06, 0.08, 0.11);
+    } else {
+        cairo_set_source_rgb(cr.get(), 0.06, 0.20, 0.14);
+    }
+    cairo_rectangle(cr.get(), 0, 0, W, H);
+    cairo_fill(cr.get());
+
+    // Lignes subtiles sur la miniature
+    if (idx == 0) {
+        cairo_set_source_rgba(cr.get(), 0.35, 0.6, 0.9, 0.45);
+    } else {
+        cairo_set_source_rgba(cr.get(), 0.85, 0.95, 0.9, 0.25);
+    }
+    cairo_set_line_width(cr.get(), 1.0);
+    for (int y = 7; y < H; y += 7) {
+        cairo_move_to(cr.get(), 2, y);
+        cairo_line_to(cr.get(), W - 2, y);
+    }
+    cairo_stroke(cr.get());
+
+    cairo_set_source_rgb(cr.get(), 0.55, 0.58, 0.62);
+    cairo_set_line_width(cr.get(), 1.5);
+    cairo_rectangle(cr.get(), 0.75, 0.75, W - 1.5, H - 1.5);
+    cairo_stroke(cr.get());
+
+    xoj::util::GObjectSPtr<GdkPixbuf> pb(gdk_pixbuf_get_from_surface(surface.get(), 0, 0, W, H), xoj::util::adopt);
+    GtkWidget* img = gtk_image_new_from_pixbuf(pb.get());
+    gtk_widget_set_tooltip_text(img, tooltip);
+    return img;
+}
+
+GtkWidget* createThumbnailToggle(const fs::path& pngPath, int thumbW, int thumbH, const char* fallbackTxt,
+                                   const char* tooltip, int id, const char* prefixedAction) {
+    GtkWidget* btn = gtk_toggle_button_new();
+    gtk_widget_set_tooltip_text(btn, tooltip);
+
+    GtkWidget* child = nullptr;
+    if (!pngPath.empty() && fs::exists(pngPath)) {
+        GError* err = nullptr;
+        xoj::util::GObjectSPtr<GdkPixbuf> pb(
+                gdk_pixbuf_new_from_file_at_scale(pngPath.string().c_str(), thumbW, thumbH, TRUE, &err),
+                xoj::util::adopt);
+        if (err) {
+            g_error_free(err);
+        }
+        if (pb) {
+            // Pour les watermarks très clairs, placer sur un mini fond blanc net
+            xoj::util::CairoSurfaceSPtr surf(cairo_image_surface_create(CAIRO_FORMAT_ARGB32, thumbW, thumbH),
+                                             xoj::util::adopt);
+            xoj::util::CairoSPtr cr(cairo_create(surf.get()), xoj::util::adopt);
+            cairo_set_source_rgb(cr.get(), 0.98, 0.99, 1.0);
+            cairo_rectangle(cr.get(), 0, 0, thumbW, thumbH);
+            cairo_fill(cr.get());
+            int pw = gdk_pixbuf_get_width(pb.get());
+            int ph = gdk_pixbuf_get_height(pb.get());
+            gdk_cairo_set_source_pixbuf(cr.get(), pb.get(), (thumbW - pw) * 0.5, (thumbH - ph) * 0.5);
+            cairo_paint_with_alpha(cr.get(), 1.0);
+            cairo_set_source_rgb(cr.get(), 0.78, 0.82, 0.86);
+            cairo_set_line_width(cr.get(), 1.0);
+            cairo_rectangle(cr.get(), 0.5, 0.5, thumbW - 1.0, thumbH - 1.0);
+            cairo_stroke(cr.get());
+            xoj::util::GObjectSPtr<GdkPixbuf> comp(gdk_pixbuf_get_from_surface(surf.get(), 0, 0, thumbW, thumbH),
+                                                   xoj::util::adopt);
+            child = gtk_image_new_from_pixbuf(comp.get());
+        }
+    }
+    if (!child) {
+        child = gtk_label_new(fallbackTxt);
+    }
+
+    gtk_button_set_child(GTK_BUTTON(btn), child);
+    gtk_actionable_set_action_name(GTK_ACTIONABLE(btn), prefixedAction);
+    gtk_actionable_set_action_target_value(GTK_ACTIONABLE(btn), g_variant_new_int32(id));
+    xoj::util::gtk::setToggleButtonUnreleasable(GTK_TOGGLE_BUTTON(btn));
+    return btn;
+}
 
 GtkWidget* createEntryWithoutPreview(const char* label, size_t entryNb, const std::string_view& prefixedActionName) {
     GtkWidget* button = gtk_toggle_button_new();
@@ -179,6 +281,24 @@ PageTypeSelectionPopover::PageTypeSelectionPopover(Control* control, Settings* s
 
     pageSizeChangedAction.reset(createPageSizeChangedGAction(), xoj::util::adopt);
     g_action_map_add_action(G_ACTION_MAP(win), G_ACTION(pageSizeChangedAction.get()));
+
+    boardColorAction.reset(
+            g_simple_action_new_stateful(BOARD_COLOR_ACTION_NAME, G_VARIANT_TYPE_INT32, g_variant_new_int32(0)),
+            xoj::util::adopt);
+    g_action_map_add_action(G_ACTION_MAP(win), G_ACTION(boardColorAction.get()));
+    g_signal_connect(G_OBJECT(boardColorAction.get()), "change-state", G_CALLBACK(changedBoardColorCallback), this);
+
+    headerStyleAction.reset(
+            g_simple_action_new_stateful(HEADER_STYLE_ACTION_NAME, G_VARIANT_TYPE_INT32, g_variant_new_int32(0)),
+            xoj::util::adopt);
+    g_action_map_add_action(G_ACTION_MAP(win), G_ACTION(headerStyleAction.get()));
+    g_signal_connect(G_OBJECT(headerStyleAction.get()), "change-state", G_CALLBACK(changedHeaderStyleCallback), this);
+
+    wmStyleAction.reset(
+            g_simple_action_new_stateful(WM_STYLE_ACTION_NAME, G_VARIANT_TYPE_INT32, g_variant_new_int32(0)),
+            xoj::util::adopt);
+    g_action_map_add_action(G_ACTION_MAP(win), G_ACTION(wmStyleAction.get()));
+    g_signal_connect(G_OBJECT(wmStyleAction.get()), "change-state", G_CALLBACK(changedWmStyleCallback), this);
 }
 template <bool changeComboBoxSelection>
 void PageTypeSelectionPopover::setSelectedPaperSize(const std::optional<PaperSize>& newPageSize) {
@@ -327,6 +447,69 @@ GtkWidget* PageTypeSelectionPopover::createPopover() const {
 
     gtk_box_append(box, GTK_WIDGET(specialTypesGrid));
     gtk_box_append(box, createSeparator());
+
+    // --- Section Sersif Board : Couleur Tableau (Blanc / Noir / Vert) ---
+    std::string prefBoardAct = std::string(G_ACTION_NAMESPACE) + BOARD_COLOR_ACTION_NAME;
+    std::string prefHdrAct = std::string(G_ACTION_NAMESPACE) + HEADER_STYLE_ACTION_NAME;
+    std::string prefWmAct = std::string(G_ACTION_NAMESPACE) + WM_STYLE_ACTION_NAME;
+
+    GtkBox* boardRow = GTK_BOX(gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 6));
+    gtk_widget_set_margin_start(GTK_WIDGET(boardRow), 10);
+    gtk_widget_set_margin_end(GTK_WIDGET(boardRow), 10);
+    gtk_widget_set_margin_top(GTK_WIDGET(boardRow), 6);
+    gtk_widget_set_margin_bottom(GTK_WIDGET(boardRow), 4);
+    GtkWidget* boardLbl = gtk_label_new("Tableau :");
+    gtk_widget_set_halign(boardLbl, GTK_ALIGN_START);
+    gtk_widget_set_hexpand(boardLbl, true);
+    gtk_box_append(boardRow, boardLbl);
+    const char* boardTooltips[3] = {"Tableau Blanc", "Tableau Noir", "Tableau Vert"};
+    for (int i = 0; i < 3; i++) {
+        GtkWidget* btn = gtk_toggle_button_new();
+        gtk_button_set_child(GTK_BUTTON(btn), createBoardSwatchPreview(i, boardTooltips[i]));
+        gtk_widget_set_tooltip_text(btn, boardTooltips[i]);
+        gtk_actionable_set_action_name(GTK_ACTIONABLE(btn), prefBoardAct.c_str());
+        gtk_actionable_set_action_target_value(GTK_ACTIONABLE(btn), g_variant_new_int32(i));
+        xoj::util::gtk::setToggleButtonUnreleasable(GTK_TOGGLE_BUTTON(btn));
+        gtk_box_append(boardRow, btn);
+    }
+    gtk_box_append(box, GTK_WIDGET(boardRow));
+
+    // --- Section Sersif Board : En-têtes (Aucun + 4 Modèles Visuels) ---
+    auto* sp = control->getGladeSearchPath();
+    GtkBox* hdrRow = GTK_BOX(gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 4));
+    gtk_widget_set_margin_start(GTK_WIDGET(hdrRow), 10);
+    gtk_widget_set_margin_end(GTK_WIDGET(hdrRow), 10);
+    gtk_widget_set_margin_top(GTK_WIDGET(hdrRow), 3);
+    gtk_widget_set_margin_bottom(GTK_WIDGET(hdrRow), 3);
+    GtkWidget* hdrLbl = gtk_label_new("En-tête :");
+    gtk_widget_set_halign(hdrLbl, GTK_ALIGN_START);
+    gtk_widget_set_hexpand(hdrLbl, true);
+    gtk_box_append(hdrRow, hdrLbl);
+    const char* hdrTips[5] = {"Sans en-tête", "1: Pills Pro", "2: Minimaliste", "3: Bandeau Vert/Or", "4: Badge Coin"};
+    for (int i = 0; i <= 4; i++) {
+        fs::path p = (i > 0 && sp) ? sp->findFile("branding", "header-" + std::to_string(i) + "-light.png") : fs::path{};
+        gtk_box_append(hdrRow, createThumbnailToggle(p, 52, 22, "Aucun", hdrTips[i], i, prefHdrAct.c_str()));
+    }
+    gtk_box_append(box, GTK_WIDGET(hdrRow));
+
+    // --- Section Sersif Board : Watermarks (Aucun + 4 Modèles Visuels) ---
+    GtkBox* wmRow = GTK_BOX(gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 4));
+    gtk_widget_set_margin_start(GTK_WIDGET(wmRow), 10);
+    gtk_widget_set_margin_end(GTK_WIDGET(wmRow), 10);
+    gtk_widget_set_margin_top(GTK_WIDGET(wmRow), 3);
+    gtk_widget_set_margin_bottom(GTK_WIDGET(wmRow), 6);
+    GtkWidget* wmLbl = gtk_label_new("Watermark :");
+    gtk_widget_set_halign(wmLbl, GTK_ALIGN_START);
+    gtk_widget_set_hexpand(wmLbl, true);
+    gtk_box_append(wmRow, wmLbl);
+    const char* wmTips[5] = {"Sans watermark", "1: Centre 26°", "2: Mosaïque", "3: Marge droite", "4: Sceau officiel"};
+    for (int i = 0; i <= 4; i++) {
+        fs::path p = (i > 0 && sp) ? sp->findFile("branding", "wm-" + std::to_string(i) + "-light.png") : fs::path{};
+        gtk_box_append(wmRow, createThumbnailToggle(p, 42, 26, "Aucun", wmTips[i], i, prefWmAct.c_str()));
+    }
+    gtk_box_append(box, GTK_WIDGET(wmRow));
+
+    gtk_box_append(box, createSeparator());
     gtk_box_append(box, GTK_WIDGET(pageFormatBox));
 
     GtkWidget* applyToCurrentPageButton = gtk_button_new_with_label(_("Apply to current page"));
@@ -334,12 +517,15 @@ GtkWidget* PageTypeSelectionPopover::createPopover() const {
             applyToCurrentPageButton, "clicked", G_CALLBACK((+[](GtkButton*, gpointer pointerTuple) {
                 auto [self, popover] =
                         *static_cast<std::tuple<const PageTypeSelectionPopover*, GtkPopover*>*>(pointerTuple);
+                size_t curPage = self->control->getCurrentPageNo();
                 if (self->selectedPT) {
                     self->controller->changeCurrentPageBackground(self->selectedPT.value());
                 }
                 if (self->selectedPageSize && (!self->selectedPT.has_value() || !self->selectedPT->isSpecial())) {
                     self->controller->changeCurrentPageSize(self->selectedPageSize.value());
                 }
+                self->controller->applyBoardColorToPage(curPage, boardColorFromIndex(self->selectedBoardIndex));
+                self->controller->applySersifBrandingToPage(curPage, self->selectedHeaderStyle, self->selectedWmStyle);
             })),
             new std::tuple<const PageTypeSelectionPopover*, GtkPopover*>(this, GTK_POPOVER(popover)),
             xoj::util::closure_notify_cb<std::tuple<const PageTypeSelectionPopover*, GtkPopover*>>, GConnectFlags(0));
@@ -348,9 +534,8 @@ GtkWidget* PageTypeSelectionPopover::createPopover() const {
     gtk_widget_set_margin_bottom(applyToCurrentPageButton, 3);
     gtk_box_append(box, applyToCurrentPageButton);
 
-    // We cannot "Apply to current page" if neither page type nor page size is selected...
-    gtk_widget_set_sensitive(applyToCurrentPageButton,
-                             this->selectedPT.has_value() || this->selectedPageSize.has_value());
+    // Toujours actif car Tableau / En-tête / Watermark sont sélectionnables
+    gtk_widget_set_sensitive(applyToCurrentPageButton, true);
 
     connectToLonglivedAction(
             this->typeSelectionAction.get(), "notify::state",
@@ -392,6 +577,8 @@ GtkWidget* PageTypeSelectionPopover::createPopover() const {
                     self->controller->applyPageSizeToAllPages(self->selectedPageSize.value_or(
                             PaperSize(currentPage->getWidth(), currentPage->getHeight())));
                 }
+                self->controller->applyBoardColorToAllPages(boardColorFromIndex(self->selectedBoardIndex));
+                self->controller->applySersifBrandingToAllPages(self->selectedHeaderStyle, self->selectedWmStyle);
             })),
             new std::tuple<const PageTypeSelectionPopover*, GtkPopover*>(this, GTK_POPOVER(popover)),
             xoj::util::closure_notify_cb<std::tuple<const PageTypeSelectionPopover*, GtkPopover*>>, GConnectFlags(0));
@@ -454,4 +641,25 @@ void PageTypeSelectionPopover::changedOrientationSelectionCallback(GSimpleAction
 
 void PageTypeSelectionPopover::entrySelected(const PageTypeInfo*) {
     this->controller->setPageTypeForNewPages(this->selectedPT);
+}
+
+void PageTypeSelectionPopover::changedBoardColorCallback(GSimpleAction* ga, GVariant* parameter,
+                                                         PageTypeSelectionPopover* self) {
+    g_simple_action_set_state(ga, parameter);
+    self->selectedBoardIndex = g_variant_get_int32(parameter);
+    self->controller->setBoardColorForNewPages(boardColorFromIndex(self->selectedBoardIndex));
+}
+
+void PageTypeSelectionPopover::changedHeaderStyleCallback(GSimpleAction* ga, GVariant* parameter,
+                                                          PageTypeSelectionPopover* self) {
+    g_simple_action_set_state(ga, parameter);
+    self->selectedHeaderStyle = g_variant_get_int32(parameter);
+    self->controller->setHeaderStyleForNewPages(self->selectedHeaderStyle);
+}
+
+void PageTypeSelectionPopover::changedWmStyleCallback(GSimpleAction* ga, GVariant* parameter,
+                                                      PageTypeSelectionPopover* self) {
+    g_simple_action_set_state(ga, parameter);
+    self->selectedWmStyle = g_variant_get_int32(parameter);
+    self->controller->setWmStyleForNewPages(self->selectedWmStyle);
 }

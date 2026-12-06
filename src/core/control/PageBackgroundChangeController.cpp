@@ -10,6 +10,10 @@
 
 #include "control/settings/PageTemplateSettings.h"       // for PageTemplate...
 #include "control/settings/Settings.h"                   // for Settings
+#include "control/layer/LayerController.h"
+#include "control/tools/ImageHandler.h"
+#include "control/ToolHandler.h"
+#include "gui/GladeSearchpath.h"
 #include "gui/MainWindow.h"                              // for MainWindow
 #include "gui/XournalView.h"                             // for XournalView
 #include "gui/dialog/backgroundSelect/ImagesDialog.h"    // for ImagesDialog
@@ -18,6 +22,9 @@
 #include "gui/menus/menubar/PageTypeSubmenu.h"           // for PageTypeSubmenu
 #include "model/BackgroundImage.h"                       // for BackgroundImage
 #include "model/Document.h"                              // for Document
+#include "model/Element.h"
+#include "model/Image.h"
+#include "model/Layer.h"
 #include "model/PageType.h"                              // for PageType
 #include "model/XojPage.h"                               // for XojPage
 #include "pdf/base/XojPdfPage.h"                         // for XojPdfPageSPtr
@@ -168,6 +175,179 @@ void PageBackgroundChangeController::setPageTypeForNewPages(const std::optional<
 }
 void PageBackgroundChangeController::setPaperSizeForNewPages(const std::optional<PaperSize>& ps) {
     this->paperSizeForNewPages = ps;
+}
+void PageBackgroundChangeController::setBoardColorForNewPages(const std::optional<Color>& color) {
+    this->boardColorForNewPages = color;
+    if (color) {
+        auto tpl = control->getSettings()->getPageTemplateSettings();
+        tpl.setBackgroundColor(*color);
+        control->getSettings()->setPageTemplateSettings(tpl);
+    }
+}
+void PageBackgroundChangeController::setHeaderStyleForNewPages(int styleId) {
+    this->headerStyleForNewPages = styleId;
+}
+void PageBackgroundChangeController::setWmStyleForNewPages(int styleId) {
+    this->wmStyleForNewPages = styleId;
+}
+
+static bool isDarkBoardColor(Color c) {
+    return (static_cast<int>(c.red) + static_cast<int>(c.green) + static_cast<int>(c.blue)) < 384;
+}
+
+void PageBackgroundChangeController::applyBoardColorToPage(size_t pageNum, Color color) {
+    Document* doc = control->getDocument();
+    doc->lock();
+    PageRef page = doc->getPage(pageNum);
+    if (page && !page->getBackgroundType().isSpecial()) {
+        page->setBackgroundColor(color);
+    }
+    doc->unlock();
+
+    auto tpl = control->getSettings()->getPageTemplateSettings();
+    tpl.setBackgroundColor(color);
+    control->getSettings()->setPageTemplateSettings(tpl);
+    // Ajuster la couleur du stylo et texte automatiquement selon le tableau
+    Color ink = isDarkBoardColor(color) ? Color{0xf8fafcU} : Color{0x000000U};
+    if (auto* th = control->getToolHandler()) {
+        if (th->getToolType() == TOOL_PEN || th->getToolType() == TOOL_TEXT) {
+            th->setColor(ink, false);
+        }
+        th->getTool(TOOL_PEN).setColor(ink);
+        th->getTool(TOOL_TEXT).setColor(ink);
+    }
+    control->firePageChanged(pageNum);
+}
+
+void PageBackgroundChangeController::applyBoardColorToAllPages(Color color) {
+    Document* doc = control->getDocument();
+    doc->lock_shared();
+    size_t nbPages = doc->getPageCount();
+    doc->unlock_shared();
+    for (size_t p = 0; p < nbPages; p++) {
+        applyBoardColorToPage(p, color);
+    }
+}
+
+static int classifyBrandingImage(const Image* img, double pw, double ph) {
+    // 1 = header, 2 = watermark, 0 = board/other
+    const auto& box = img->getBoundingBox();
+    double w = box.width;
+    double h = box.height;
+    double y = box.y;
+    if (w > pw * 0.72 && h > ph * 0.72) {
+        return 0;
+    }
+    if (y < ph * 0.14 && h < ph * 0.16) {
+        return 1;
+    }
+    return 2;
+}
+
+static void insertScaledImageOnLayer(Layer* layer, const fs::path& filePath, double x, double y, double maxW,
+                                     double maxH, bool centerInBox) {
+    if (filePath.empty() || !fs::exists(filePath)) {
+        return;
+    }
+    auto img = ImageHandler::createImageFromFile(filePath);
+    if (!img) {
+        return;
+    }
+    auto [nw, nh] = img->getNaturalSize();
+    if (nw <= 0 || nh <= 0) {
+        return;
+    }
+    double sc = std::min(maxW / nw, maxH / nh);
+    double w = nw * sc;
+    double h = nh * sc;
+    double px = centerInBox ? x + (maxW - w) * 0.5 : x;
+    double py = centerInBox ? y + (maxH - h) * 0.5 : y;
+    img->setTransformation({sc, 0.0, 0.0, sc, {px, py}});
+    layer->addElement(std::move(img));
+}
+
+void PageBackgroundChangeController::applySersifBrandingToPage(size_t pageNum, int headerStyle, int wmStyle) {
+    Document* doc = control->getDocument();
+    doc->lock();
+    PageRef page = doc->getPage(pageNum);
+    if (!page) {
+        doc->unlock();
+        return;
+    }
+
+    const double pw = page->getWidth();
+    const double ph = page->getHeight();
+    const bool dark = isDarkBoardColor(page->getBackgroundColor());
+    const std::string suffix = dark ? "-dark.png" : "-light.png";
+
+    bool createdLayer = false;
+    if ((headerStyle > 0 || wmStyle > 0) && page->getLayerCount() < 2) {
+        doc->unlock();
+        auto* bgLayer = new Layer();
+        bgLayer->setName("Tableau (Fond)");
+        if (control->getLayerController()) {
+            control->getLayerController()->insertLayer(page, bgLayer, 0);
+        }
+        doc->lock();
+        if (page->getLayers().size() > 1) {
+            page->getLayers()[1]->setName("Cours (Écriture)");
+        }
+        page->setSelectedLayerId(2);
+        createdLayer = true;
+    }
+
+    if (!page->getLayers().empty()) {
+        Layer* bgLayer = page->getLayers()[0];
+        std::vector<const Element*> toRemove;
+        for (const auto& el: bgLayer->getElements()) {
+            if (el->getType() == ELEMENT_IMAGE) {
+                const auto* img = static_cast<const Image*>(el.get());
+                int kind = classifyBrandingImage(img, pw, ph);
+                if ((headerStyle >= 0 && kind == 1) || (wmStyle >= 0 && kind == 2)) {
+                    toRemove.push_back(el.get());
+                }
+            }
+        }
+        for (const Element* e: toRemove) {
+            bgLayer->removeElement(e);
+        }
+
+        auto* sp = control->getGladeSearchPath();
+        if (sp) {
+            if (wmStyle >= 1 && wmStyle <= 4) {
+                fs::path wmPath = sp->findFile("branding", "wm-" + std::to_string(wmStyle) + suffix);
+                if (wmStyle == 1) {
+                    insertScaledImageOnLayer(bgLayer, wmPath, pw * 0.16, ph * 0.26, pw * 0.68, ph * 0.48, true);
+                } else if (wmStyle == 2) {
+                    insertScaledImageOnLayer(bgLayer, wmPath, pw * 0.06, ph * 0.18, pw * 0.88, ph * 0.64, true);
+                } else if (wmStyle == 3) {
+                    insertScaledImageOnLayer(bgLayer, wmPath, pw - 42.0, ph * 0.18, 34.0, ph * 0.66, true);
+                } else {
+                    insertScaledImageOnLayer(bgLayer, wmPath, pw - 155.0, ph - 150.0, 135.0, 135.0, true);
+                }
+            }
+            if (headerStyle >= 1 && headerStyle <= 4) {
+                fs::path hdrPath = sp->findFile("branding", "header-" + std::to_string(headerStyle) + suffix);
+                insertScaledImageOnLayer(bgLayer, hdrPath, 12.0, 6.0, std::max(100.0, pw - 24.0), 52.0, false);
+            }
+        }
+    }
+    doc->unlock();
+
+    if (createdLayer && control->getLayerController()) {
+        control->getLayerController()->fireRebuildLayerMenu();
+    }
+    control->firePageChanged(pageNum);
+}
+
+void PageBackgroundChangeController::applySersifBrandingToAllPages(int headerStyle, int wmStyle) {
+    Document* doc = control->getDocument();
+    doc->lock_shared();
+    size_t nbPages = doc->getPageCount();
+    doc->unlock_shared();
+    for (size_t p = 0; p < nbPages; p++) {
+        applySersifBrandingToPage(p, headerStyle, wmStyle);
+    }
 }
 
 static void setPageImageBackground(const PageRef& page, BackgroundImage img) {
@@ -330,12 +510,18 @@ void PageBackgroundChangeController::insertNewPage(size_t position, bool automat
     }
     auto page = std::make_shared<XojPage>(width, height);
 
-    auto afterConfigured = [position, shouldScrollToPage = !automatedInsertion, ctrl = this->control](PageRef page) {
+    auto afterConfigured = [this, position, shouldScrollToPage = !automatedInsertion, ctrl = this->control](PageRef page) {
         ctrl->insertPage(page, position, shouldScrollToPage);
+        if (this->headerStyleForNewPages > 0 || this->wmStyleForNewPages > 0) {
+            this->applySersifBrandingToPage(position, this->headerStyleForNewPages, this->wmStyleForNewPages);
+        }
     };
 
     if (!pageTypeForNewPages) {
         copyBackgroundFromOtherPage(page, current);
+        if (boardColorForNewPages && !page->getBackgroundType().isSpecial()) {
+            page->setBackgroundColor(*boardColorForNewPages);
+        }
         afterConfigured(std::move(page));
     } else if (pageTypeForNewPages->isImagePage()) {
         askForImageBackground([after = std::move(afterConfigured), page = std::move(page)](BackgroundImage img) {
@@ -353,7 +539,7 @@ void PageBackgroundChangeController::insertNewPage(size_t position, bool automat
 
         // Set background Color
         const auto& model = control->getSettings()->getPageTemplateSettings();
-        page->setBackgroundColor(model.getBackgroundColor());
+        page->setBackgroundColor(boardColorForNewPages.value_or(model.getBackgroundColor()));
 
         afterConfigured(std::move(page));
     }

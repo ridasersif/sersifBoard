@@ -50,6 +50,9 @@ private:
     static void changedOrientationSelectionCallback(GSimpleAction* ga, GVariant* parameter,
                                                     PageTypeSelectionPopover* self);
     static void changedPaperFormatTemplateCb(GtkComboBox* widget, PageTypeSelectionPopover* dlg);
+    static void changedBoardColorCallback(GSimpleAction* ga, GVariant* parameter, PageTypeSelectionPopover* self);
+    static void changedHeaderStyleCallback(GSimpleAction* ga, GVariant* parameter, PageTypeSelectionPopover* self);
+    static void changedWmStyleCallback(GSimpleAction* ga, GVariant* parameter, PageTypeSelectionPopover* self);
 
     [[nodiscard]] unsigned int getComboBoxIndexForPaperSize(const std::optional<PaperSize>& paperSize) const;
 
@@ -76,4 +79,12 @@ private:
 
     uint32_t customPaperSizeIndex;  // this - 1 is the last index of an actual PaperSize option
     uint32_t copyCurrentPaperSizeIndex;
+
+    // Sersif Board: Tableau (Blanc/Noir/Vert) + En-tête (0..4) + Watermark (0..4)
+    int selectedBoardIndex = 0;   // 0 = Blanc, 1 = Noir, 2 = Vert
+    int selectedHeaderStyle = 0;  // 0 = Aucun, 1..4 = Modèles
+    int selectedWmStyle = 0;      // 0 = Aucun, 1..4 = Modèles
+    xoj::util::GObjectSPtr<GSimpleAction> boardColorAction;
+    xoj::util::GObjectSPtr<GSimpleAction> headerStyleAction;
+    xoj::util::GObjectSPtr<GSimpleAction> wmStyleAction;
 };
