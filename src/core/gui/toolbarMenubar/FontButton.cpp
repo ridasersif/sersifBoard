@@ -22,10 +22,13 @@ FontButton::FontButton(std::string id, ActionDatabase& db):
 
 static GtkWidget* makeChild(const char* desc) {
     XojFont font(desc);
-    GtkWidget* box = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 10);
-    gtk_widget_set_margin_start(box, 4);
-    gtk_widget_set_margin_end(box, 4);
+    GtkWidget* box = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 6);
+    gtk_widget_set_margin_start(box, 2);
+    gtk_widget_set_margin_end(box, 2);
     GtkWidget* label = gtk_label_new(nullptr);
+    gtk_label_set_ellipsize(GTK_LABEL(label), PANGO_ELLIPSIZE_END);
+    gtk_label_set_width_chars(GTK_LABEL(label), 9);
+    gtk_label_set_max_width_chars(GTK_LABEL(label), 14);
     auto markup = "<span font=\"" + font.getName() + "\">" + font.getName() + "</span>";
     gtk_label_set_markup(GTK_LABEL(label), markup.c_str());
     gtk_box_append(GTK_BOX(box), label);
@@ -40,6 +43,7 @@ static GtkWidget* makeChild(const char* desc) {
 auto FontButton::createItem(bool horizontal) -> xoj::util::WidgetSPtr {
     GtkWidget* btn = gtk_button_new();
     gtk_widget_set_can_focus(btn, false);  // todo(gtk4) not necessary anymore
+    gtk_widget_add_css_class(btn, "sersif-font-btn");
     gtk_widget_set_tooltip_text(btn, getToolDisplayName().c_str());
     gtk_actionable_set_action_name(GTK_ACTIONABLE(btn),
                                    (std::string("win.") + Action_toString(Action::SELECT_FONT)).c_str());

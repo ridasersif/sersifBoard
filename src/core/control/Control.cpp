@@ -2750,3 +2750,118 @@ auto Control::loadPaletteFromSettings() -> void {
         this->palette->load_default();
     }
 }
+
+void Control::applyAdaptivePaletteForBoardColor(Color boardColor, bool forceSetDefaultInk) {
+    if (!this->palette) {
+        return;
+    }
+
+    const int r = static_cast<int>(boardColor.red);
+    const int g = static_cast<int>(boardColor.green);
+    const int b = static_cast<int>(boardColor.blue);
+    const double lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255.0;
+    const bool isDark = lum < 0.52;
+
+    std::vector<NamedColor> colors;
+    colors.reserve(11);
+
+    if (isDark) {
+        const bool isGreenBoard = (g > r + 18) && (g >= b + 8);
+        const bool isNavyBoard = (!isGreenBoard) && (b > r + 14) && (b >= g);
+        if (isGreenBoard) {
+            // Tableau Vert (Craie haute lisibilité)
+            colors.emplace_back(0, "Texte principal — Craie blanche", Color{0xFFFFFFU});
+            colors.emplace_back(1, "Grands Titres — Jaune craie", Color{0xFDE047U});
+            colors.emplace_back(2, "Sous-titres — Bleu glace", Color{0x7DD3FCU});
+            colors.emplace_back(3, "Formules / Alerte — Rose corail", Color{0xFDA4AFU});
+            colors.emplace_back(4, "Remarques — Orange pêche", Color{0xFDBA74U});
+            colors.emplace_back(5, "Définitions — Lilas clair", Color{0xD8B4FEU});
+            colors.emplace_back(6, "Exemples / Lois — Citron clair", Color{0xBEF264U});
+            colors.emplace_back(7, "Notes / Grille — Ivoire doux", Color{0xE2E8F0U});
+            colors.emplace_back(8, "Cyan clair", Color{0x5EEAD4U});
+            colors.emplace_back(9, "Rose vif", Color{0xF472B6U});
+            colors.emplace_back(10, "Encre sombre", Color{0x0F172AU});
+        } else if (isNavyBoard) {
+            // Tableau Bleu Nuit
+            colors.emplace_back(0, "Texte principal — Blanc neige", Color{0xF8FAFCU});
+            colors.emplace_back(1, "Grands Titres — Or brillant", Color{0xFBBF24U});
+            colors.emplace_back(2, "Sous-titres — Cyan glacé", Color{0x22D3EEU});
+            colors.emplace_back(3, "Formules / Alerte — Rose corail", Color{0xFB7185U});
+            colors.emplace_back(4, "Théorèmes / Exemples — Vert menthe", Color{0x34D399U});
+            colors.emplace_back(5, "Remarques — Orange vif", Color{0xFB923CU});
+            colors.emplace_back(6, "Schémas / Vecteurs — Violet néon", Color{0xC084FCU});
+            colors.emplace_back(7, "Notes / Grille — Argent doux", Color{0xCBD5E1U});
+            colors.emplace_back(8, "Jaune citron", Color{0xFDE047U});
+            colors.emplace_back(9, "Rose néon", Color{0xF472B6U});
+            colors.emplace_back(10, "Encre sombre", Color{0x0F172AU});
+        } else {
+            // Tableau Noir (Noir Uni / Noir Craie / Sombre)
+            colors.emplace_back(0, "Texte principal — Blanc craie", Color{0xF8FAFCU});
+            colors.emplace_back(1, "Grands Titres — Jaune or lumineux", Color{0xFACC15U});
+            colors.emplace_back(2, "Sous-titres — Bleu ciel néon", Color{0x38BDF8U});
+            colors.emplace_back(3, "Formules / Alerte — Rouge corail", Color{0xFB7185U});
+            colors.emplace_back(4, "Théorèmes / Exemples — Vert menthe", Color{0x4ADE80U});
+            colors.emplace_back(5, "Remarques / Étapes — Orange ambre", Color{0xFB923CU});
+            colors.emplace_back(6, "Schémas / Repères — Lavande néon", Color{0xC084FCU});
+            colors.emplace_back(7, "Notes / Secondaire — Gris perle", Color{0xCBD5E1U});
+            colors.emplace_back(8, "Turquoise vif", Color{0x2DD4BFU});
+            colors.emplace_back(9, "Rose néon", Color{0xF472B6U});
+            colors.emplace_back(10, "Noir", Color{0x0F172AU});
+        }
+    } else {
+        // Tableaux Clairs / Cahiers (Blanc, Crème, Rose, Bleu ciel, Menthe, Lavande)
+        const bool isMintTint = (g > r + 10) && (g >= b + 4);
+        const bool isSkyTint = (b > r + 12) && (b > g);
+        const bool isRoseTint = (r > g + 10) && (r > b);
+        const bool isCreamTint = (r > 235 && g > 225 && b < 215);
+        const bool isLavenderTint = (r > g + 8 && b > g + 16);
+
+        const Color titleRed = isRoseTint ? Color{0x9F1239U} : Color{0xBE123CU};
+        const Color subBlue = isSkyTint ? Color{0x1E3A8AU} : Color{0x1D4ED8U};
+        const Color exampleGreen = isMintTint ? Color{0x0F766EU} : Color{0x047857U};
+        const Color noteOrange = isCreamTint ? Color{0xC2410CU} : Color{0xEA580CU};
+        const Color demoViolet = isLavenderTint ? Color{0x5B21B6U} : Color{0x6D28D9U};
+
+        colors.emplace_back(0, "Texte principal — Noir encre", Color{0x0F172AU});
+        colors.emplace_back(1, "Grands Titres — Rouge carmin", titleRed);
+        colors.emplace_back(2, "Sous-titres — Bleu roi", subBlue);
+        colors.emplace_back(3, "Théorèmes / Exemples — Vert émeraude", exampleGreen);
+        colors.emplace_back(4, "Remarques / Encadrés — Orange brûlé", noteOrange);
+        colors.emplace_back(5, "Démonstrations — Violet royal", demoViolet);
+        colors.emplace_back(6, "Axes / Graphes — Cyan profond", Color{0x0369A1U});
+        colors.emplace_back(7, "Notes / Grille — Gris ardoise", Color{0x475569U});
+        colors.emplace_back(8, "Or / Surlignage", Color{0xCA8A04U});
+        colors.emplace_back(9, "Rose académique", Color{0xDB2777U});
+        colors.emplace_back(10, "Blanc correcteur", Color{0xFFFFFFU});
+    }
+
+    this->palette->loadFromColors(std::move(colors));
+
+    if (this->win && this->win->getToolMenuHandler()) {
+        this->win->getToolMenuHandler()->updateColorToolItems(*(this->palette));
+    }
+
+    if (auto* th = this->getToolHandler()) {
+        const Color curPenCol = th->getTool(TOOL_PEN).getColor();
+        const double curLum = (0.299 * curPenCol.red + 0.587 * curPenCol.green + 0.114 * curPenCol.blue) / 255.0;
+        const bool curPenIsDark = (curLum < 0.52);
+        const bool mismatchContrast = (isDark && curPenIsDark) || (!isDark && !curPenIsDark);
+        if (forceSetDefaultInk || mismatchContrast) {
+            const Color primaryInk = this->palette->getColorAt(0).getColor();
+            th->getTool(TOOL_PEN).setColor(primaryInk);
+            th->getTool(TOOL_TEXT).setColor(primaryInk);
+            if (th->getToolType() == TOOL_PEN || th->getToolType() == TOOL_TEXT) {
+                th->setColor(primaryInk, false);
+            }
+        }
+    }
+}
+
+void Control::syncAdaptivePaletteToCurrentPage() {
+    if (auto curPage = this->getCurrentPage()) {
+        const Color boardCol = curPage->getBackgroundType().isSpecial() ? Color{0xFFFFFFU} : curPage->getBackgroundColor();
+        this->applyAdaptivePaletteForBoardColor(boardCol, false);
+    } else {
+        this->applyAdaptivePaletteForBoardColor(Color{0xFFFFFFU}, false);
+    }
+}

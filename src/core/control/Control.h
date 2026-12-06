@@ -364,6 +364,8 @@ public:
     void registerPluginToolButtons(ToolMenuHandler* toolMenuHandler);
     inline ActionDatabase* getActionDatabase() const { return actionDB.get(); }
     void loadPaletteFromSettings();
+    void applyAdaptivePaletteForBoardColor(Color boardColor, bool forceSetDefaultInk = false);
+    void syncAdaptivePaletteToCurrentPage();
 
 protected:
     void setRotationSnapping(bool enable);

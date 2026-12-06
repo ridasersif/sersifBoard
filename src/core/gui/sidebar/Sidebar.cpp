@@ -26,6 +26,9 @@
 
 Sidebar::Sidebar(GladeGui* gui, Control* control): control(control) {
     this->tbSelectTab = GTK_BOX(gui->get("bxSidebarTopActions"));
+    if (this->tbSelectTab) {
+        gtk_widget_set_name(GTK_WIDGET(this->tbSelectTab), "bxSidebarTopActions");
+    }
     this->buttonCloseSidebar = gui->get("buttonCloseSidebar");
 
     this->sidebarContents = gui->get("sidebarContents");
@@ -47,8 +50,15 @@ void Sidebar::initTabs(GtkWidget* sidebarContents) {
     for (auto&& p: this->tabs) {
         GtkWidget* btn = gtk_toggle_button_new();
         p->tabButton = btn;
+        gtk_button_set_relief(GTK_BUTTON(btn), GTK_RELIEF_NONE);
+        gtk_widget_set_can_focus(btn, FALSE);
+        gtk_widget_add_css_class(btn, "sersif-sidebar-tab-btn");
 
-        gtk_button_set_icon_name(GTK_BUTTON(btn), p->getIconName().c_str());
+        GtkWidget* ico = gtk_image_new_from_icon_name(p->getIconName().c_str(), GTK_ICON_SIZE_MENU);
+        gtk_image_set_pixel_size(GTK_IMAGE(ico), 15);
+        gtk_widget_show(ico);
+        gtk_button_set_image(GTK_BUTTON(btn), ico);
+        gtk_button_set_always_show_image(GTK_BUTTON(btn), TRUE);
         g_signal_connect_data(btn, "clicked", G_CALLBACK(&buttonClicked), new SidebarTabButton(this, i, p.get()),
                               xoj::util::closure_notify_cb<SidebarTabButton>, GConnectFlags(0));
         gtk_widget_set_tooltip_text(btn, p->getName().c_str());

@@ -91,7 +91,7 @@ private:
     /**
      * The Zoom of the previews
      */
-    double zoom = 0.095;
+    double zoom = 0.115;
 
     /// last recorded width of the sidebar
     double lastWidth = -1;

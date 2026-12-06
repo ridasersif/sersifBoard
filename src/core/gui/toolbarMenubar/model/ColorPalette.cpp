@@ -56,6 +56,10 @@ auto Palette::load_default() -> void {
     }
 }
 
+void Palette::loadFromColors(std::vector<NamedColor> colors) {
+    this->namedColors = std::move(colors);
+}
+
 auto Palette::getHeader(const std::string& attr) const -> std::string {
     if (header.find(attr) == header.end()) {
         return std::string{};

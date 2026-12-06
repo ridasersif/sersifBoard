@@ -104,7 +104,7 @@ void Settings::loadDefault() {
     this->fullscreenActive = false;
 
     this->showSidebar = true;
-    this->sidebarWidth = 114;
+    this->sidebarWidth = 124;
     this->sidebarNumberingStyle = SidebarNumberingStyle::DEFAULT;
 
     this->showToolbar = true;
@@ -123,6 +123,7 @@ void Settings::loadDefault() {
     this->eraserVisibility = ERASER_VISIBILITY_ALWAYS;
     this->iconTheme = ICON_THEME_LUCIDE;
     this->themeVariant = THEME_VARIANT_USE_SYSTEM;
+    this->sersifTheme = "crimson";
     this->highlightPosition = false;
     this->cursorHighlightColor = 0x80FFFF00;  // Yellow with 50% opacity
     this->cursorHighlightRadius = 30.0;
@@ -261,12 +262,12 @@ void Settings::loadDefault() {
      */
     this->stabilizerAveragingMethod = StrokeStabilizer::AveragingMethod::VELOCITY_GAUSSIAN;
     this->stabilizerPreprocessor = StrokeStabilizer::Preprocessor::NONE;
-    this->stabilizerBuffersize = 12;
-    this->stabilizerSigma = 1.45;
-    this->stabilizerDeadzoneRadius = 0.9;
+    this->stabilizerBuffersize = 3;
+    this->stabilizerSigma = 0.65;
+    this->stabilizerDeadzoneRadius = 0.8;
     this->stabilizerCuspDetection = true;
-    this->stabilizerDrag = 0.35;
-    this->stabilizerMass = 3.8;
+    this->stabilizerDrag = 0.30;
+    this->stabilizerMass = 3.2;
     this->stabilizerFinalizeStroke = true;
     /**/
 
@@ -513,6 +514,8 @@ void Settings::parseItem(xmlDocPtr doc, xmlNodePtr cur) {
         this->iconTheme = iconThemeFromString(reinterpret_cast<const char*>(value));
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("themeVariant")) == 0) {
         this->themeVariant = themeVariantFromString(reinterpret_cast<const char*>(value));
+    } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("sersifTheme")) == 0) {
+        this->sersifTheme = reinterpret_cast<const char*>(value);
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("highlightPosition")) == 0) {
         this->highlightPosition = xmlStrcmp(value, reinterpret_cast<const xmlChar*>("true")) == 0;
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("cursorHighlightColor")) == 0) {
@@ -1097,6 +1100,7 @@ void Settings::save() {
     ATTACH_COMMENT("The icon theme, allowed values are \"iconsColor\", \"iconsLucide\"");
 
     xmlNode = saveProperty("themeVariant", themeVariantToString(this->themeVariant), root);
+    SAVE_STRING_PROP(sersifTheme);
     ATTACH_COMMENT("Dark/light mode, allowed values are \"useSystem\", \"forceLight\", \"forceDark\"");
 
     SAVE_BOOL_PROP(highlightPosition);
@@ -1549,6 +1553,16 @@ void Settings::setThemeVariant(ThemeVariant theme) {
         return;
     }
     this->themeVariant = theme;
+    save();
+}
+
+auto Settings::getSersifTheme() const -> const std::string& { return this->sersifTheme; }
+
+void Settings::setSersifTheme(const std::string& theme) {
+    if (this->sersifTheme == theme) {
+        return;
+    }
+    this->sersifTheme = theme;
     save();
 }
 

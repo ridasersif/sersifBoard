@@ -129,6 +129,8 @@ private:
     void initXournalWidget();
     void initSersifStudioChrome();
     void setAiPanelVisible(bool visible);
+    void applySersifTheme(const std::string& themeId, bool updateCanvasBg);
+    void showSersifSettingsModal();
 
     void createToolbar();
 
@@ -161,6 +163,9 @@ private:
     static void loadMainCSS(GladeSearchpath* gladeSearchPath, const gchar* cssFilename);
 
 private:
+    void finalizeSidebarHide();
+    void updateSersifDrawerHandle() const;
+
     Control* control;
 
     std::unique_ptr<XournalView> xournal;
@@ -175,6 +180,11 @@ private:
     GtkWidget* sersifMenuBar = nullptr;
     GtkWidget* sersifDocLabel = nullptr;
     GtkWidget* sersifAiToggleBtn = nullptr;
+    GtkWidget* sersifFsDock = nullptr;
+    GtkWidget* sersifFsAiBtn = nullptr;
+    GtkWidget* sersifSidebarRevealer = nullptr;
+    GtkWidget* sersifDrawerHandleBtn = nullptr;
+    bool sersifSyncingAiBtns = false;
     std::unique_ptr<SersifAiPanel> sersifAiPanel;
     xoj::util::WidgetSPtr sersifAiPanedWidget;
     bool aiPanelVisible = false;

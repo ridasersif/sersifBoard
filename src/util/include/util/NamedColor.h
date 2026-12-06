@@ -56,6 +56,8 @@ struct NamedColor {
      */
     explicit NamedColor(Color color);
 
+    NamedColor(size_t paletteIndex, std::string name, Color color);
+
     /**
      * @brief Input operator for parsing NamedColor from input string stream
      *

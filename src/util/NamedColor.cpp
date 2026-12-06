@@ -27,6 +27,13 @@ NamedColor::NamedColor(Color color):
         color(color),
         isPaletteColor{false} {};
 
+NamedColor::NamedColor(size_t paletteIndex, std::string name, Color color):
+        paletteIndex{paletteIndex},
+        name{std::move(name)},
+        colorU16(Util::argb_to_ColorU16(color)),
+        color(color),
+        isPaletteColor{true} {};
+
 auto operator>>(std::istream& str, NamedColor& namedColor) -> std::istream& {
     std::string line;
     NamedColor tmp;

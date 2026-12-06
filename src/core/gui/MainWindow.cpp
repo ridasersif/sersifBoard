@@ -23,6 +23,7 @@
 #include "gui/PdfFloatingToolbox.h"                     // for PdfFloatingToolbox
 #include "gui/SearchBar.h"                              // for SearchBar
 #include "gui/SersifAiPanel.h"                          // for SersifAiPanel
+#include "gui/SersifSettingsModal.h"                    // for SersifSettingsModal
 #include "gui/inputdevices/InputEvents.h"               // for INPUT_DEVICE_TOUC...
 #include "gui/menus/menubar/Menubar.h"                  // for Menubar
 #include "gui/menus/menubar/ToolbarSelectionSubmenu.h"  // for ToolbarSelectionSubmenu
@@ -165,6 +166,8 @@ void MainWindow::populate(GladeSearchpath* gladeSearchPath) {
 
     createToolbar();
 
+    control->syncAdaptivePaletteToCurrentPage();
+
     setToolbarVisible(control->getSettings()->isToolbarVisible());
 }
 
@@ -270,15 +273,38 @@ void MainWindow::updateColorscheme() {
                 g_message("Unknown icon theme!");
         }
 
-        // Sersif Studio surrounds all toolbars and sidebars with deep Gazelle-Blood crimson chrome;
-        // always prioritize high-contrast light-stroke icon sets for dark surfaces.
-        for (size_t i = 0; 2 * i + 1 < iconLoadOrder.size(); ++i) {
-            std::swap(iconLoadOrder[2 * i], iconLoadOrder[2 * i + 1]);
+        const std::string& sersifTheme = control->getSettings()->getSersifTheme();
+        const bool preferLightStrokeIcons = (sersifTheme != "light");
+        if (preferLightStrokeIcons) {
+            for (size_t i = 0; 2 * i + 1 < iconLoadOrder.size(); ++i) {
+                std::swap(iconLoadOrder[2 * i], iconLoadOrder[2 * i + 1]);
+            }
         }
 
-        for (auto& p: iconLoadOrder) {
-            gtk_icon_theme_prepend_search_path(gtk_icon_theme_get_default(), char_cast(p.u8string().c_str()));
+        GtkIconTheme* iconTheme = gtk_icon_theme_get_default();
+        gchar** existingPaths = nullptr;
+        gint existingCount = 0;
+        gtk_icon_theme_get_search_path(iconTheme, &existingPaths, &existingCount);
+        std::vector<std::string> rebuiltPaths;
+        // Highest priority first when calling gtk_icon_theme_set_search_path
+        for (auto it = iconLoadOrder.rbegin(); it != iconLoadOrder.rend(); ++it) {
+            rebuiltPaths.emplace_back(char_cast(it->u8string().c_str()));
         }
+        if (existingPaths) {
+            for (gint i = 0; i < existingCount; ++i) {
+                std::string p(existingPaths[i]);
+                if (p.find("iconsColor-") == std::string::npos && p.find("iconsLucide-") == std::string::npos) {
+                    rebuiltPaths.emplace_back(std::move(p));
+                }
+            }
+            g_strfreev(existingPaths);
+        }
+        std::vector<const gchar*> cPaths;
+        cPaths.reserve(rebuiltPaths.size());
+        for (const auto& s: rebuiltPaths) {
+            cPaths.push_back(s.c_str());
+        }
+        gtk_icon_theme_set_search_path(iconTheme, cPaths.data(), static_cast<gint>(cPaths.size()));
     }
 
     GtkStyleContext* context = gtk_widget_get_style_context(GTK_WIDGET(this->window));
@@ -453,31 +479,36 @@ void MainWindow::updateScrollbarSidebarPosition() {
     int contentWidth = gtk_widget_get_width(this->boxContainerWidget.get());
 
     bool sidebarRight = control->getSettings()->isSidebarOnRight();
-    if (sidebarRight != (gtk_paned_get_child2(paned) == this->sidebarWidget.get())) {
+    GtkWidget* sidebarSlot = this->sersifSidebarRevealer ? this->sersifSidebarRevealer : this->sidebarWidget.get();
+    if (this->sersifSidebarRevealer) {
+        gtk_revealer_set_transition_type(GTK_REVEALER(this->sersifSidebarRevealer),
+                                         sidebarRight ? GTK_REVEALER_TRANSITION_TYPE_SLIDE_LEFT :
+                                                        GTK_REVEALER_TRANSITION_TYPE_SLIDE_RIGHT);
+    }
+    if (sidebarRight != (gtk_paned_get_child2(paned) == sidebarSlot)) {
         // switch sidebar and main content
-        GtkWidget* sidebar = this->sidebarWidget.get();
-        GtkWidget* mainContent = this->sidebarVisible ? this->mainContentWidget.get() : nullptr;
+        GtkWidget* mainContent = (gtk_widget_get_parent(mainContentWidget.get()) == GTK_WIDGET(paned)) ?
+                                         this->mainContentWidget.get() :
+                                         nullptr;
 #if GTK_MAJOR_VERSION == 3
-        if (this->sidebarVisible) {
-            gtk_container_remove(GTK_CONTAINER(paned), sidebar);
+        if (mainContent) {
+            gtk_container_remove(GTK_CONTAINER(paned), sidebarSlot);
             gtk_container_remove(GTK_CONTAINER(paned), mainContent);
 
             if (sidebarRight) {
                 gtk_paned_pack1(paned, mainContent, true, false);
-                gtk_paned_pack2(paned, sidebar, false, false);
+                gtk_paned_pack2(paned, sidebarSlot, false, false);
             } else {
-                gtk_paned_pack1(paned, sidebar, false, false);
+                gtk_paned_pack1(paned, sidebarSlot, false, false);
                 gtk_paned_pack2(paned, mainContent, true, false);
             }
         } else {
-            // The sidebar is hidden. That means the paned widget only contains the
-            // sidebar while the main contents are shown alone in the box container.
-            gtk_container_remove(GTK_CONTAINER(paned), sidebar);
+            gtk_container_remove(GTK_CONTAINER(paned), sidebarSlot);
 
             if (sidebarRight) {
-                gtk_paned_pack2(paned, sidebar, false, false);
+                gtk_paned_pack2(paned, sidebarSlot, false, false);
             } else {
-                gtk_paned_pack1(paned, sidebar, false, false);
+                gtk_paned_pack1(paned, sidebarSlot, false, false);
             }
         }
 #else
@@ -487,14 +518,14 @@ void MainWindow::updateScrollbarSidebarPosition() {
             gtk_paned_set_start_child(paned, mainContent);
             gtk_paned_set_resize_start_child(paned, true);
             gtk_paned_set_shrink_start_child(paned, false);
-            gtk_paned_set_end_child(paned, sidebar);
+            gtk_paned_set_end_child(paned, sidebarSlot);
             gtk_paned_set_resize_end_child(paned, false);
             gtk_paned_set_shrink_end_child(paned, false);
         } else {
             gtk_paned_set_end_child(paned, mainContent);
             gtk_paned_set_resize_end_child(paned, true);
             gtk_paned_set_shrink_end_child(paned, false);
-            gtk_paned_set_start_child(paned, sidebar);
+            gtk_paned_set_start_child(paned, sidebarSlot);
             gtk_paned_set_resize_start_child(paned, false);
             gtk_paned_set_shrink_start_child(paned, false);
         }
@@ -504,6 +535,7 @@ void MainWindow::updateScrollbarSidebarPosition() {
     if (this->sidebarVisible) {
         updatePanedPosition(contentWidth);
     }
+    updateSersifDrawerHandle();
 }
 
 auto MainWindow::deleteEventCallback(GtkWidget* widget, GdkEvent* event, Control* control) -> bool {
@@ -512,61 +544,132 @@ auto MainWindow::deleteEventCallback(GtkWidget* widget, GdkEvent* event, Control
     return true;
 }
 
+void MainWindow::finalizeSidebarHide() {
+    if (this->sidebarVisible) {
+        return;
+    }
+    if (gtk_widget_get_parent(mainContentWidget.get()) == panedContainerWidget.get()) {
+#if GTK_MAJOR_VERSION == 3
+        gtk_container_remove(GTK_CONTAINER(panedContainerWidget.get()), mainContentWidget.get());
+#else
+        if (control->getSettings()->isSidebarOnRight()) {
+            gtk_paned_set_start_child(GTK_PANED(panedContainerWidget.get()), nullptr);
+        } else {
+            gtk_paned_set_end_child(GTK_PANED(panedContainerWidget.get()), nullptr);
+        }
+#endif
+    }
+    if (gtk_widget_get_parent(panedContainerWidget.get()) == boxContainerWidget.get()) {
+        gtk_box_remove(GTK_BOX(boxContainerWidget.get()), panedContainerWidget.get());
+    }
+    if (gtk_widget_get_parent(mainContentWidget.get()) != boxContainerWidget.get()) {
+        gtk_box_append(GTK_BOX(boxContainerWidget.get()), mainContentWidget.get());
+    }
+    gtk_widget_set_visible(sidebarWidget.get(), FALSE);
+}
+
+void MainWindow::updateSersifDrawerHandle() const {
+    if (!this->sersifDrawerHandleBtn || !this->control) {
+        return;
+    }
+    const bool onRight = this->control->getSettings()->isSidebarOnRight();
+    const bool open = this->sidebarVisible;
+
+    gtk_widget_set_halign(this->sersifDrawerHandleBtn, onRight ? GTK_ALIGN_END : GTK_ALIGN_START);
+    GtkStyleContext* ctx = gtk_widget_get_style_context(this->sersifDrawerHandleBtn);
+    gtk_style_context_remove_class(ctx, "sersif-drawer-left");
+    gtk_style_context_remove_class(ctx, "sersif-drawer-right");
+    gtk_style_context_remove_class(ctx, "sersif-drawer-open");
+    gtk_style_context_remove_class(ctx, "sersif-drawer-closed");
+    gtk_style_context_add_class(ctx, onRight ? "sersif-drawer-right" : "sersif-drawer-left");
+    gtk_style_context_add_class(ctx, open ? "sersif-drawer-open" : "sersif-drawer-closed");
+
+    const char* iconName = onRight ? (open ? "go-next" : "go-previous") : (open ? "go-previous" : "go-next");
+    GtkWidget* img = gtk_image_new_from_icon_name(iconName, GTK_ICON_SIZE_MENU);
+    gtk_image_set_pixel_size(GTK_IMAGE(img), 13);
+    gtk_widget_show(img);
+    gtk_button_set_image(GTK_BUTTON(this->sersifDrawerHandleBtn), img);
+    gtk_button_set_always_show_image(GTK_BUTTON(this->sersifDrawerHandleBtn), TRUE);
+    gtk_widget_set_tooltip_text(this->sersifDrawerHandleBtn,
+                                open ? "Replier le panneau latéral (tiroir)" : "Ouvrir le panneau des pages");
+}
+
 void MainWindow::setSidebarVisible(bool visible) {
-    if (!visible && (this->control->getSidebar() != nullptr)) {
+    if (!visible && this->sidebarVisible && (this->control->getSidebar() != nullptr)) {
         this->control->getSidebar()->saveSize();
     }
 
     if (visible != this->sidebarVisible) {
-        // Due to a GTK bug, we can't just hide the sidebar widget in the GtkPaned.
-        // If we do this, we create a dead region where the pane separator was previously.
-        // In this region, we can't use the touchscreen to start horizontal strokes.
-        // As such:
         if (!visible) {
-            // hide sidebar
-#if GTK_MAJOR_VERSION == 3
-            gtk_container_remove(GTK_CONTAINER(panedContainerWidget.get()), mainContentWidget.get());
-#else
-            if (control->getSettings()->isSidebarOnRight()) {
-                gtk_paned_set_start_child(GTK_PANED(panedContainerWidget.get()), nullptr);
-            } else {
-                gtk_paned_set_end_child(GTK_PANED(panedContainerWidget.get()), nullptr);
-            }
-#endif
-            gtk_box_remove(GTK_BOX(boxContainerWidget.get()), panedContainerWidget.get());
-            gtk_box_append(GTK_BOX(boxContainerWidget.get()), mainContentWidget.get());
             this->sidebarVisible = false;
+            if (this->sersifSidebarRevealer && gtk_widget_get_mapped(this->window)) {
+                gtk_revealer_set_reveal_child(GTK_REVEALER(this->sersifSidebarRevealer), FALSE);
+            } else {
+                if (this->sersifSidebarRevealer) {
+                    gtk_revealer_set_reveal_child(GTK_REVEALER(this->sersifSidebarRevealer), FALSE);
+                }
+                finalizeSidebarHide();
+            }
         } else {
-            // show sidebar
-
-            // Allocation is reset when we switch up the contained elements. Fetch the
-            // width here in case we need it afterwards.
             int contentWidth = gtk_widget_get_width(boxContainerWidget.get());
 
-            gtk_box_remove(GTK_BOX(boxContainerWidget.get()), mainContentWidget.get());
+            if (this->sersifSidebarRevealer) {
+                gtk_revealer_set_reveal_child(GTK_REVEALER(this->sersifSidebarRevealer), FALSE);
+            }
 
+            if (gtk_widget_get_parent(mainContentWidget.get()) == boxContainerWidget.get()) {
+                gtk_box_remove(GTK_BOX(boxContainerWidget.get()), mainContentWidget.get());
+            }
+
+            if (gtk_widget_get_parent(mainContentWidget.get()) != panedContainerWidget.get()) {
 #if GTK_MAJOR_VERSION == 3
-            if (control->getSettings()->isSidebarOnRight()) {
-                gtk_paned_pack1(GTK_PANED(panedContainerWidget.get()), mainContentWidget.get(), true, false);
-            } else {
-                gtk_paned_pack2(GTK_PANED(panedContainerWidget.get()), mainContentWidget.get(), true, false);
-            }
+                if (control->getSettings()->isSidebarOnRight()) {
+                    gtk_paned_pack1(GTK_PANED(panedContainerWidget.get()), mainContentWidget.get(), true, false);
+                } else {
+                    gtk_paned_pack2(GTK_PANED(panedContainerWidget.get()), mainContentWidget.get(), true, false);
+                }
 #else
-            if (control->getSettings()->isSidebarOnRight()) {
-                gtk_paned_set_start_child(GTK_PANED(panedContainerWidget.get()), mainContentWidget.get());
-            } else {
-                gtk_paned_set_end_child(GTK_PANED(panedContainerWidget.get()), mainContentWidget.get());
-            }
+                if (control->getSettings()->isSidebarOnRight()) {
+                    gtk_paned_set_start_child(GTK_PANED(panedContainerWidget.get()), mainContentWidget.get());
+                } else {
+                    gtk_paned_set_end_child(GTK_PANED(panedContainerWidget.get()), mainContentWidget.get());
+                }
 #endif
+            }
 
-            gtk_box_append(GTK_BOX(boxContainerWidget.get()), panedContainerWidget.get());
+            if (gtk_widget_get_parent(panedContainerWidget.get()) != boxContainerWidget.get()) {
+                gtk_box_append(GTK_BOX(boxContainerWidget.get()), panedContainerWidget.get());
+            }
+
             this->sidebarVisible = true;
-
+            gtk_widget_set_visible(sidebarWidget.get(), TRUE);
             updatePanedPosition(contentWidth);
+
+            if (this->sersifSidebarRevealer) {
+                gtk_widget_show(this->sersifSidebarRevealer);
+                if (gtk_widget_get_mapped(this->window)) {
+                    g_idle_add(
+                            [](gpointer selfPtr) -> gboolean {
+                                auto* mw = static_cast<MainWindow*>(selfPtr);
+                                if (mw && mw->sidebarVisible && mw->sersifSidebarRevealer) {
+                                    gtk_revealer_set_reveal_child(GTK_REVEALER(mw->sersifSidebarRevealer), TRUE);
+                                }
+                                return G_SOURCE_REMOVE;
+                            },
+                            this);
+                } else {
+                    gtk_revealer_set_reveal_child(GTK_REVEALER(this->sersifSidebarRevealer), TRUE);
+                }
+            }
         }
+    } else {
+        if (this->sersifSidebarRevealer) {
+            gtk_revealer_set_reveal_child(GTK_REVEALER(this->sersifSidebarRevealer), visible ? TRUE : FALSE);
+        }
+        gtk_widget_set_visible(sidebarWidget.get(), visible);
     }
 
-    gtk_widget_set_visible(sidebarWidget.get(), visible);
+    updateSersifDrawerHandle();
 }
 
 /**
@@ -629,6 +732,9 @@ void MainWindow::setMaximized(bool maximized) { this->maximized = maximized; }
 auto MainWindow::isMaximized() const -> bool { return this->maximized; }
 
 auto MainWindow::setFullscreen(bool enabled) const -> void {
+    if (this->sersifFsDock) {
+        gtk_widget_set_visible(this->sersifFsDock, enabled ? TRUE : FALSE);
+    }
     if (enabled) {
         gtk_window_fullscreen(GTK_WINDOW(this->getWindow()));
     } else {
@@ -785,18 +891,45 @@ void MainWindow::initSersifStudioChrome() {
         gtk_header_bar_pack_start(GTK_HEADER_BAR(headerBar), this->sersifMenuBar);
     }
 
-    // Centre : Pilule document actif
-    GtkWidget* docPill = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 6);
-    gtk_widget_set_name(docPill, "sersifDocPill");
-    GtkWidget* docIcon = gtk_image_new_from_icon_name("xopp-document-new", GTK_ICON_SIZE_MENU);
-    this->sersifDocLabel = gtk_label_new(_("Unsaved Document"));
-    gtk_label_set_ellipsize(GTK_LABEL(this->sersifDocLabel), PANGO_ELLIPSIZE_MIDDLE);
-    gtk_label_set_max_width_chars(GTK_LABEL(this->sersifDocLabel), 28);
-    gtk_box_append(GTK_BOX(docPill), docIcon);
-    gtk_box_append(GTK_BOX(docPill), this->sersifDocLabel);
-    gtk_header_bar_set_custom_title(GTK_HEADER_BAR(headerBar), docPill);
+    // Fusionner la barre supérieure (#tbTop1) directement dans le HeaderBar (réduit l'en-tête à 2 lignes)
+    if (GtkWidget* tbTop1 = get("tbTop1")) {
+        if (GtkWidget* oldParent = gtk_widget_get_parent(tbTop1)) {
+            g_object_ref(tbTop1);
+            gtk_container_remove(GTK_CONTAINER(oldParent), tbTop1);
+            gtk_toolbar_set_show_arrow(GTK_TOOLBAR(tbTop1), FALSE);
+            gtk_toolbar_set_icon_size(GTK_TOOLBAR(tbTop1), GTK_ICON_SIZE_MENU);
+            gtk_widget_set_valign(tbTop1, GTK_ALIGN_CENTER);
+            gtk_widget_set_hexpand(tbTop1, FALSE);
+            gtk_widget_add_css_class(tbTop1, "sersif-header-toolbar");
+            gtk_header_bar_pack_start(GTK_HEADER_BAR(headerBar), tbTop1);
+            g_object_unref(tbTop1);
+        }
+    }
 
-    // Droite : Exporter PDF + Bouton Sersif AI Assistant
+    if (GtkWidget* tbBottom1 = get("tbBottom1")) {
+        gtk_toolbar_set_icon_size(GTK_TOOLBAR(tbBottom1), GTK_ICON_SIZE_MENU);
+    }
+    if (GtkWidget* tbBottom2 = get("tbBottom2")) {
+        gtk_toolbar_set_icon_size(GTK_TOOLBAR(tbBottom2), GTK_ICON_SIZE_MENU);
+    }
+
+    GtkWidget* emptyTitleBox = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0);
+    gtk_widget_set_size_request(emptyTitleBox, 0, 0);
+    gtk_header_bar_set_title(GTK_HEADER_BAR(headerBar), "");
+    gtk_header_bar_set_custom_title(GTK_HEADER_BAR(headerBar), emptyTitleBox);
+
+    // Droite : Paramètres Studio + Exporter PDF + Bouton Sersif AI (sans titre document encombrant)
+    GtkWidget* btnSettings = gtk_button_new();
+    gtk_button_set_image(GTK_BUTTON(btnSettings),
+                         gtk_image_new_from_icon_name("preferences-system", GTK_ICON_SIZE_MENU));
+    gtk_button_set_always_show_image(GTK_BUTTON(btnSettings), TRUE);
+    gtk_widget_set_can_focus(btnSettings, false);
+    gtk_widget_set_tooltip_text(btnSettings, "Paramètres & Thèmes Sersif Studio");
+    gtk_widget_add_css_class(btnSettings, "sersif-hdr-gear-btn");
+    g_signal_connect_swapped(btnSettings, "clicked",
+                             G_CALLBACK(+[](MainWindow* mw) { mw->showSersifSettingsModal(); }), this);
+    gtk_header_bar_pack_end(GTK_HEADER_BAR(headerBar), btnSettings);
+
     GtkWidget* btnExport = gtk_button_new_with_label("Exporter PDF");
     gtk_widget_set_can_focus(btnExport, false);
     gtk_widget_set_tooltip_text(btnExport, _("Export as PDF"));
@@ -804,11 +937,142 @@ void MainWindow::initSersifStudioChrome() {
     gtk_widget_add_css_class(btnExport, "sersif-brand-cta");
     gtk_header_bar_pack_end(GTK_HEADER_BAR(headerBar), btnExport);
 
-    this->sersifAiToggleBtn = gtk_toggle_button_new_with_label("✨  AI");
+    this->sersifAiToggleBtn = gtk_toggle_button_new_with_label("AI");
+    gtk_button_set_image(GTK_BUTTON(this->sersifAiToggleBtn),
+                         gtk_image_new_from_icon_name("sersif-sparkles", GTK_ICON_SIZE_MENU));
+    gtk_button_set_always_show_image(GTK_BUTTON(this->sersifAiToggleBtn), TRUE);
     gtk_widget_set_can_focus(this->sersifAiToggleBtn, false);
     gtk_widget_set_tooltip_text(this->sersifAiToggleBtn, "Ouvrir l'assistant Sersif AI");
     gtk_widget_add_css_class(this->sersifAiToggleBtn, "sersif-ai-toggle-btn");
     gtk_header_bar_pack_end(GTK_HEADER_BAR(headerBar), this->sersifAiToggleBtn);
+
+    this->sersifDocLabel = nullptr;
+
+    // Envelopper #tbTop2 dans une rangée horizontale pour loger le dock Plein Écran (visible uniquement en mode F11)
+    if (GtkWidget* tbTop2 = get("tbTop2")) {
+        if (GtkWidget* tbParent = gtk_widget_get_parent(tbTop2)) {
+            gint tbPos = 1;
+            gtk_container_child_get(GTK_CONTAINER(tbParent), tbTop2, "position", &tbPos, nullptr);
+
+            GtkWidget* top2Row = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 4);
+            gtk_widget_set_name(top2Row, "sersifTop2Row");
+            gtk_widget_set_hexpand(top2Row, TRUE);
+
+            g_object_ref(tbTop2);
+            gtk_container_remove(GTK_CONTAINER(tbParent), tbTop2);
+            gtk_widget_set_hexpand(tbTop2, TRUE);
+            gtk_box_pack_start(GTK_BOX(top2Row), tbTop2, TRUE, TRUE, 0);
+            g_object_unref(tbTop2);
+
+            GtkWidget* fsDock = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 3);
+            gtk_widget_set_name(fsDock, "sersifFsDock");
+            gtk_widget_set_valign(fsDock, GTK_ALIGN_CENTER);
+            gtk_widget_set_no_show_all(fsDock, TRUE);
+            this->sersifFsDock = fsDock;
+
+            auto addFsActionBtn = [fsDock](const char* iconName, const char* tooltip, Action act) {
+                GtkWidget* b = gtk_button_new();
+                GtkWidget* img = gtk_image_new_from_icon_name(iconName, GTK_ICON_SIZE_MENU);
+                gtk_widget_show(img);
+                gtk_button_set_image(GTK_BUTTON(b), img);
+                gtk_button_set_always_show_image(GTK_BUTTON(b), TRUE);
+                gtk_widget_set_can_focus(b, FALSE);
+                gtk_widget_set_tooltip_text(b, tooltip);
+                gtk_actionable_set_action_name(GTK_ACTIONABLE(b), (std::string("win.") + Action_toString(act)).c_str());
+                gtk_widget_add_css_class(b, "sersif-fs-btn");
+                gtk_widget_show(b);
+                gtk_box_pack_start(GTK_BOX(fsDock), b, FALSE, FALSE, 0);
+            };
+            auto addFsSep = [fsDock]() {
+                GtkWidget* sep = gtk_separator_new(GTK_ORIENTATION_VERTICAL);
+                gtk_widget_add_css_class(sep, "sersif-fs-sep");
+                gtk_widget_show(sep);
+                gtk_box_pack_start(GTK_BOX(fsDock), sep, FALSE, FALSE, 2);
+            };
+
+            addFsActionBtn("xopp-document-save", _("Save"), Action::SAVE);
+            addFsActionBtn("xopp-edit-undo", _("Undo"), Action::UNDO);
+            addFsActionBtn("xopp-edit-redo", _("Redo"), Action::REDO);
+            addFsSep();
+            addFsActionBtn("xopp-page-add", _("Insert Page After"), Action::NEW_PAGE_AFTER);
+            addFsActionBtn("xopp-page-delete", _("Delete Page"), Action::DELETE_PAGE);
+            addFsActionBtn("xopp-document-export-pdf", _("Export as PDF"), Action::EXPORT_AS_PDF);
+            addFsSep();
+
+            GtkWidget* fsSettingsBtn = gtk_button_new();
+            GtkWidget* fsGearImg = gtk_image_new_from_icon_name("preferences-system", GTK_ICON_SIZE_MENU);
+            gtk_widget_show(fsGearImg);
+            gtk_button_set_image(GTK_BUTTON(fsSettingsBtn), fsGearImg);
+            gtk_button_set_always_show_image(GTK_BUTTON(fsSettingsBtn), TRUE);
+            gtk_widget_set_can_focus(fsSettingsBtn, FALSE);
+            gtk_widget_set_tooltip_text(fsSettingsBtn, "Paramètres & Thèmes Sersif Studio");
+            gtk_widget_add_css_class(fsSettingsBtn, "sersif-fs-btn");
+            g_signal_connect_swapped(fsSettingsBtn, "clicked",
+                                     G_CALLBACK(+[](MainWindow* mw) { mw->showSersifSettingsModal(); }), this);
+            gtk_widget_show(fsSettingsBtn);
+            gtk_box_pack_start(GTK_BOX(fsDock), fsSettingsBtn, FALSE, FALSE, 0);
+
+            GtkWidget* fsAiBtn = gtk_toggle_button_new_with_label("AI");
+            GtkWidget* fsAiImg = gtk_image_new_from_icon_name("sersif-sparkles", GTK_ICON_SIZE_MENU);
+            gtk_widget_show(fsAiImg);
+            gtk_button_set_image(GTK_BUTTON(fsAiBtn), fsAiImg);
+            gtk_button_set_always_show_image(GTK_BUTTON(fsAiBtn), TRUE);
+            gtk_widget_set_can_focus(fsAiBtn, FALSE);
+            gtk_widget_set_tooltip_text(fsAiBtn, "Ouvrir l'assistant Sersif AI");
+            gtk_widget_add_css_class(fsAiBtn, "sersif-ai-toggle-btn");
+            gtk_widget_add_css_class(fsAiBtn, "sersif-fs-ai-btn");
+            gtk_widget_show(fsAiBtn);
+            gtk_box_pack_start(GTK_BOX(fsDock), fsAiBtn, FALSE, FALSE, 0);
+            this->sersifFsAiBtn = fsAiBtn;
+
+            g_signal_connect(fsAiBtn, "toggled",
+                             G_CALLBACK(+[](GtkToggleButton* btn, gpointer selfPtr) {
+                                 auto* mw = static_cast<MainWindow*>(selfPtr);
+                                 if (!mw || mw->sersifSyncingAiBtns) {
+                                     return;
+                                 }
+                                 mw->sersifSyncingAiBtns = true;
+                                 const gboolean active = gtk_toggle_button_get_active(btn);
+                                 if (mw->sersifAiToggleBtn) {
+                                     gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(mw->sersifAiToggleBtn), active);
+                                 }
+                                 mw->setAiPanelVisible(active == TRUE);
+                                 mw->sersifSyncingAiBtns = false;
+                             }),
+                             this);
+
+            GtkWidget* fsExitBtn = gtk_button_new_with_label("Quitter");
+            GtkWidget* fsExitImg = gtk_image_new_from_icon_name("xopp-fullscreen", GTK_ICON_SIZE_MENU);
+            gtk_widget_show(fsExitImg);
+            gtk_button_set_image(GTK_BUTTON(fsExitBtn), fsExitImg);
+            gtk_button_set_always_show_image(GTK_BUTTON(fsExitBtn), TRUE);
+            gtk_widget_set_can_focus(fsExitBtn, FALSE);
+            gtk_widget_set_tooltip_text(fsExitBtn, _("Toggle fullscreen"));
+            gtk_actionable_set_action_name(GTK_ACTIONABLE(fsExitBtn),
+                                           (std::string("win.") + Action_toString(Action::FULLSCREEN)).c_str());
+            gtk_widget_add_css_class(fsExitBtn, "sersif-fs-exit-btn");
+            gtk_widget_show(fsExitBtn);
+            gtk_box_pack_start(GTK_BOX(fsDock), fsExitBtn, FALSE, FALSE, 0);
+
+            gtk_box_pack_end(GTK_BOX(top2Row), fsDock, FALSE, FALSE, 0);
+            gtk_widget_show(top2Row);
+            gtk_widget_hide(fsDock);
+
+            gtk_box_pack_start(GTK_BOX(tbParent), top2Row, FALSE, TRUE, 0);
+            gtk_box_reorder_child(GTK_BOX(tbParent), top2Row, tbPos);
+        }
+    }
+
+    g_signal_connect(this->window, "window-state-event",
+                     G_CALLBACK(+[](GtkWidget*, GdkEventWindowState* ev, gpointer selfPtr) -> gboolean {
+                         auto* mw = static_cast<MainWindow*>(selfPtr);
+                         if (mw && mw->sersifFsDock) {
+                             const bool isFs = (ev->new_window_state & GDK_WINDOW_STATE_FULLSCREEN) != 0;
+                             gtk_widget_set_visible(mw->sersifFsDock, isFs ? TRUE : FALSE);
+                         }
+                         return FALSE;
+                     }),
+                     this);
 
     this->sersifAiPanedWidget.reset(gtk_paned_new(GTK_ORIENTATION_HORIZONTAL), xoj::util::adopt);
     gtk_widget_set_name(this->sersifAiPanedWidget.get(), "sersifAiPaned");
@@ -824,15 +1088,176 @@ void MainWindow::initSersifStudioChrome() {
     g_signal_connect(this->sersifAiToggleBtn, "toggled",
                      G_CALLBACK(+[](GtkToggleButton* btn, gpointer selfPtr) {
                          auto* mw = static_cast<MainWindow*>(selfPtr);
-                         if (mw) {
-                             mw->setAiPanelVisible(gtk_toggle_button_get_active(btn) == TRUE);
+                         if (!mw || mw->sersifSyncingAiBtns) {
+                             return;
                          }
+                         mw->sersifSyncingAiBtns = true;
+                         const gboolean active = gtk_toggle_button_get_active(btn);
+                         if (mw->sersifFsAiBtn) {
+                             gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(mw->sersifFsAiBtn), active);
+                         }
+                         mw->setAiPanelVisible(active == TRUE);
+                         mw->sersifSyncingAiBtns = false;
                      }),
                      this);
 
     gtk_widget_show_all(headerBar);
     gtk_window_set_titlebar(GTK_WINDOW(this->window), headerBar);
     gtk_application_window_set_show_menubar(GTK_APPLICATION_WINDOW(this->window), FALSE);
+
+    // Tiroir latéral fluide (#sersifSidebarRevealer) + Poignée flottante (#sersifDrawerHandleBtn)
+    if (!this->sersifSidebarRevealer && this->sidebarWidget && this->panedContainerWidget) {
+        GtkPaned* paned = GTK_PANED(this->panedContainerWidget.get());
+        GtkWidget* sidebar = this->sidebarWidget.get();
+        if (gtk_widget_get_parent(sidebar) == GTK_WIDGET(paned)) {
+            const bool sidebarRight = this->control->getSettings()->isSidebarOnRight();
+            GtkWidget* rev = gtk_revealer_new();
+            gtk_widget_set_name(rev, "sersifSidebarRevealer");
+            gtk_revealer_set_transition_type(GTK_REVEALER(rev),
+                                             sidebarRight ? GTK_REVEALER_TRANSITION_TYPE_SLIDE_LEFT :
+                                                            GTK_REVEALER_TRANSITION_TYPE_SLIDE_RIGHT);
+            gtk_revealer_set_transition_duration(GTK_REVEALER(rev), 230);
+            gtk_revealer_set_reveal_child(GTK_REVEALER(rev), this->sidebarVisible ? TRUE : FALSE);
+
+            g_object_ref(sidebar);
+            gtk_container_remove(GTK_CONTAINER(paned), sidebar);
+            gtk_container_add(GTK_CONTAINER(rev), sidebar);
+            g_object_unref(sidebar);
+
+            if (sidebarRight) {
+                gtk_paned_pack2(paned, rev, FALSE, FALSE);
+            } else {
+                gtk_paned_pack1(paned, rev, FALSE, FALSE);
+            }
+            gtk_widget_show(rev);
+            this->sersifSidebarRevealer = rev;
+
+            if (this->sidebarVisible) {
+                updatePanedPosition(gtk_widget_get_width(this->boxContainerWidget.get()));
+            }
+
+            g_signal_connect(
+                    rev, "notify::child-revealed", G_CALLBACK(+[](GObject* obj, GParamSpec*, gpointer selfPtr) {
+                        auto* mw = static_cast<MainWindow*>(selfPtr);
+                        GtkRevealer* r = GTK_REVEALER(obj);
+                        if (mw && !mw->sidebarVisible && !gtk_revealer_get_reveal_child(r) &&
+                            !gtk_revealer_get_child_revealed(r)) {
+                            mw->finalizeSidebarHide();
+                        }
+                    }),
+                    this);
+        }
+    }
+
+    if (!this->sersifDrawerHandleBtn && this->winXournal && this->mainContentWidget) {
+        if (GtkWidget* boxParent = gtk_widget_get_parent(this->winXournal)) {
+            GtkWidget* overlay = gtk_overlay_new();
+            gtk_widget_set_name(overlay, "sersifCanvasOverlay");
+            gtk_widget_set_hexpand(overlay, TRUE);
+            gtk_widget_set_vexpand(overlay, TRUE);
+
+            g_object_ref(this->winXournal);
+            gtk_container_remove(GTK_CONTAINER(boxParent), this->winXournal);
+            gtk_container_add(GTK_CONTAINER(overlay), this->winXournal);
+            g_object_unref(this->winXournal);
+
+            GtkWidget* handleBtn = gtk_button_new();
+            gtk_widget_set_name(handleBtn, "sersifDrawerHandleBtn");
+            gtk_widget_set_can_focus(handleBtn, FALSE);
+            gtk_widget_set_valign(handleBtn, GTK_ALIGN_CENTER);
+            gtk_button_set_relief(GTK_BUTTON(handleBtn), GTK_RELIEF_NONE);
+            gtk_actionable_set_action_name(GTK_ACTIONABLE(handleBtn),
+                                           (std::string("win.") + Action_toString(Action::SHOW_SIDEBAR)).c_str());
+            gtk_overlay_add_overlay(GTK_OVERLAY(overlay), handleBtn);
+            this->sersifDrawerHandleBtn = handleBtn;
+            updateSersifDrawerHandle();
+
+            gtk_box_pack_start(GTK_BOX(boxParent), overlay, TRUE, TRUE, 0);
+            gtk_widget_show_all(overlay);
+        }
+    }
+
+    applySersifTheme(this->control->getSettings()->getSersifTheme(), false);
+}
+
+void MainWindow::applySersifTheme(const std::string& rawThemeId, bool updateCanvasBg) {
+    if (!this->window || !this->control) {
+        return;
+    }
+    const std::string themeId =
+            (rawThemeId == "cyan" || rawThemeId == "violet" || rawThemeId == "gold" || rawThemeId == "light" ||
+             rawThemeId == "dark" || rawThemeId == "crimson") ?
+                    rawThemeId :
+                    std::string("crimson");
+
+    Settings* settings = this->control->getSettings();
+    settings->setSersifTheme(themeId);
+
+    GtkStyleContext* ctx = gtk_widget_get_style_context(GTK_WIDGET(this->window));
+    for (const char* cls: {"sersif-theme-crimson", "sersif-theme-cyan", "sersif-theme-violet", "sersif-theme-gold",
+                           "sersif-theme-light", "sersif-theme-dark"}) {
+        gtk_style_context_remove_class(ctx, cls);
+    }
+    gtk_style_context_add_class(ctx, ("sersif-theme-" + themeId).c_str());
+
+    Color bgCol{0x22050eU};
+    Color selCol{0xbe123cU};
+    if (themeId == "cyan") {
+        bgCol = Color{0x031820U};
+        selCol = Color{0x0891b2U};
+    } else if (themeId == "violet") {
+        bgCol = Color{0x140529U};
+        selCol = Color{0x7c3aedU};
+    } else if (themeId == "gold") {
+        bgCol = Color{0x180d03U};
+        selCol = Color{0xd97706U};
+    } else if (themeId == "light") {
+        bgCol = Color{0xeef1f5U};
+        selCol = Color{0x2563ebU};
+    } else if (themeId == "dark") {
+        bgCol = Color{0x0d1117U};
+        selCol = Color{0x38bdf8U};
+    }
+
+    auto isThemeDefaultBg = [](uint32_t c) {
+        const uint32_t rgb = c & 0x00FFFFFFU;
+        return rgb == 0x22050eU || rgb == 0x031820U || rgb == 0x140529U || rgb == 0x180d03U || rgb == 0xeef1f5U ||
+               rgb == 0x0d1117U;
+    };
+    auto isThemeDefaultBorder = [](uint32_t c) {
+        const uint32_t rgb = c & 0x00FFFFFFU;
+        return rgb == 0xbe123cU || rgb == 0x0891b2U || rgb == 0x7c3aedU || rgb == 0xd97706U || rgb == 0x2563ebU ||
+               rgb == 0x38bdf8U || rgb == 0xFF0000U;
+    };
+
+    if (updateCanvasBg) {
+        settings->setBackgroundColor(bgCol);
+        settings->setBorderColor(selCol);
+        updateColorscheme();
+        reloadToolbars();
+        if (this->winXournal) {
+            gtk_widget_queue_draw(this->winXournal);
+        }
+        gtk_widget_queue_draw(this->window);
+    } else {
+        if (isThemeDefaultBg(uint32_t(settings->getBackgroundColor()))) {
+            settings->setBackgroundColor(bgCol);
+        }
+        if (isThemeDefaultBorder(uint32_t(settings->getBorderColor()))) {
+            settings->setBorderColor(selCol);
+        }
+    }
+}
+
+void MainWindow::showSersifSettingsModal() {
+    SersifSettingsModal::show(
+            GTK_WINDOW(this->window), this->control,
+            [this](const std::string& themeId) { this->applySersifTheme(themeId, true); },
+            [this]() {
+                if (this->window) {
+                    g_action_group_activate_action(G_ACTION_GROUP(this->window), "preferences", nullptr);
+                }
+            });
 }
 
 void MainWindow::setAiPanelVisible(bool visible) {

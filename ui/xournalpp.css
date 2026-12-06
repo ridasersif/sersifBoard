@@ -13,7 +13,7 @@ window#mainWindow,
 #statusbar,
 #statusbar1 {
 	background-color: #20040c;
-	background-image: linear-gradient(155deg, #2e0612 0%, #22040d 55%, #180309 100%);
+	background-image: none;
 	color: #fff1f2;
 }
 
@@ -64,10 +64,10 @@ tooltip.background {
  * ========================================================= */
 headerbar#sersifHeaderBar {
 	background-color: #3a0616;
-	background-image: url("branding/header-wave.png"), linear-gradient(135deg, #27040e 0%, #52091e 48%, #6d0e28 100%);
+	background-image: url("branding/wave-crimson.png"), linear-gradient(135deg, #27040e 0%, #52091e 48%, #6d0e28 100%);
 	background-repeat: no-repeat;
 	background-position: right center, center;
-	background-size: 1180px 100%, 100% 100%;
+	background-size: 1120px 100%, 100% 100%;
 	border-bottom: 1.5px solid rgba(251, 113, 133, 0.36);
 	padding: 3px 10px;
 	min-height: 40px;
@@ -96,16 +96,17 @@ headerbar#sersifHeaderBar button.titlebutton:hover {
 	background-image: none;
 	border: none;
 	padding: 0px;
-	margin-left: 6px;
+	margin-left: 4px;
+	margin-right: 4px;
 	-GtkWidget-window-dragging: false;
 }
 
 #sersifTopMenubar > menuitem {
 	color: #ffe4e6;
-	padding: 3px 8px;
+	padding: 2px 6px;
 	border-radius: 7px;
 	font-weight: 500;
-	font-size: 12px;
+	font-size: 11.5px;
 }
 
 #sersifTopMenubar > menuitem:hover {
@@ -132,9 +133,10 @@ headerbar#sersifHeaderBar button.titlebutton:hover {
 	color: #fff1f2;
 	border: 1px solid rgba(253, 164, 175, 0.28);
 	border-radius: 999px;
-	padding: 3px 14px;
+	padding: 2px 10px;
+	margin-right: 4px;
 	font-weight: 600;
-	font-size: 11.5px;
+	font-size: 11px;
 	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 2px 8px rgba(0, 0, 0, 0.28);
 }
 
@@ -182,6 +184,95 @@ headerbar#sersifHeaderBar button.titlebutton:hover {
 	box-shadow: 0 0 18px rgba(244, 63, 94, 0.70), inset 0 1px 0 rgba(255, 255, 255, 0.36);
 }
 
+.sersif-hdr-gear-btn {
+	background-color: rgba(255, 255, 255, 0.10);
+	background-image: none;
+	color: #fff1f2;
+	border: 1px solid rgba(253, 164, 175, 0.36);
+	border-radius: 9px;
+	min-width: 28px;
+	min-height: 24px;
+	padding: 3px 8px;
+	margin-left: 4px;
+	margin-right: 4px;
+	font-size: 14px;
+	box-shadow: none;
+	transition: all 140ms ease;
+}
+
+.sersif-hdr-gear-btn:hover {
+	background-color: rgba(255, 255, 255, 0.22);
+	border-color: #ffffff;
+	color: #ffffff;
+	box-shadow: 0 0 12px rgba(253, 164, 175, 0.45);
+}
+
+/* Rangée Plein Écran (#sersifTop2Row + #sersifFsDock, visible en mode F11) */
+#sersifTop2Row {
+	background-color: transparent;
+}
+
+#sersifFsDock {
+	background-color: rgba(54, 7, 21, 0.92);
+	background-image: linear-gradient(180deg, rgba(96, 13, 37, 0.72) 0%, rgba(46, 6, 17, 0.96) 100%);
+	border: 1px solid rgba(253, 164, 175, 0.24);
+	border-radius: 12px;
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+	margin: 4px 8px 1px 0px;
+	padding: 2px 6px;
+}
+
+.sersif-fs-btn {
+	background-color: transparent;
+	background-image: none;
+	border: 1px solid transparent;
+	border-radius: 7px;
+	min-width: 24px;
+	min-height: 24px;
+	padding: 2px 4px;
+	color: #ffe4e6;
+	box-shadow: none;
+	transition: all 120ms ease;
+}
+
+.sersif-fs-btn:hover {
+	background-color: rgba(255, 255, 255, 0.14);
+	border-color: rgba(255, 255, 255, 0.28);
+	color: #ffffff;
+}
+
+.sersif-fs-sep {
+	background-color: rgba(255, 255, 255, 0.18);
+	min-width: 1px;
+	margin: 4px 2px;
+}
+
+.sersif-fs-ai-btn {
+	padding: 2px 9px;
+	min-height: 24px;
+	margin-left: 2px;
+	margin-right: 2px;
+}
+
+.sersif-fs-exit-btn {
+	background-color: rgba(225, 29, 72, 0.85);
+	background-image: linear-gradient(135deg, #e11d48 0%, #9f1239 100%);
+	color: #ffffff;
+	border: 1px solid rgba(255, 255, 255, 0.40);
+	border-radius: 8px;
+	padding: 2px 10px;
+	min-height: 24px;
+	margin-left: 3px;
+	font-weight: 700;
+	font-size: 11px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+}
+
+.sersif-fs-exit-btn:hover {
+	background-image: linear-gradient(135deg, #f43f5e 0%, #be123c 100%);
+	border-color: #ffffff;
+}
+
 /* =========================================================
  * 3. BARRES D'OUTILS FLOTTANTES EN VERRE SANG DE GAZELLE
  * ========================================================= */
@@ -200,10 +291,44 @@ headerbar#sersifHeaderBar button.titlebutton:hover {
 	-GtkWidget-window-dragging: false;
 }
 
+headerbar#sersifHeaderBar #tbTop1.sersif-header-toolbar {
+	background-color: rgba(14, 2, 6, 0.34);
+	background-image: none;
+	border: 1px solid rgba(255, 255, 255, 0.14);
+	border-radius: 10px;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+	margin: 2px 6px;
+	padding: 1px 5px;
+	min-height: 28px;
+}
+
+headerbar#sersifHeaderBar #tbTop1.sersif-header-toolbar button {
+	min-width: 22px;
+	min-height: 22px;
+	padding: 2px;
+	margin: 0px 1px;
+	border-radius: 7px;
+}
+
+headerbar#sersifHeaderBar #tbTop1.sersif-header-toolbar separator {
+	margin: 4px 3px;
+	background-color: rgba(255, 255, 255, 0.18);
+}
+
+headerbar#sersifHeaderBar #tbTop1.sersif-header-toolbar fontbutton,
+headerbar#sersifHeaderBar #tbTop1.sersif-header-toolbar .sersif-font-btn {
+	min-height: 22px;
+	padding: 1px 7px;
+	border-radius: 7px;
+	font-size: 11px;
+}
+
 #tbBottom1,
 #tbBottom2 {
-	margin: 2px 8px 6px 8px;
-	padding: 3px 9px;
+	min-height: 24px;
+	margin: 1px 8px 3px 8px;
+	padding: 1px 7px;
+	border-radius: 9px;
 }
 
 #tbTop1 label,
@@ -227,14 +352,26 @@ headerbar#sersifHeaderBar button.titlebutton:hover {
 }
 
 #tbTop1 button,
-#tbTop2 button,
-#tbBottom1 button {
+#tbTop2 button {
 	padding: 3px;
 	margin: 1px;
 	min-width: 24px;
 	min-height: 24px;
 	border-radius: 8px;
 	border: 1.5px solid transparent;
+	color: #ffe4e6;
+	background-image: none;
+	transition: background-color 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+}
+
+#tbBottom1 button,
+#tbBottom2 button {
+	padding: 1px 3px;
+	margin: 0px 1px;
+	min-width: 20px;
+	min-height: 20px;
+	border-radius: 6px;
+	border: 1px solid transparent;
 	color: #ffe4e6;
 	background-image: none;
 	transition: background-color 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
@@ -284,11 +421,11 @@ popover.toolbar button:hover {
 
 toolbar button:checked,
 popover.toolbar button:checked {
-	background-color: #be123c;
-	background-image: linear-gradient(180deg, #e11d48 0%, #9f1239 100%);
-	border: 1.5px solid #fda4af;
+	background-color: rgba(225, 29, 72, 0.36);
+	background-image: linear-gradient(180deg, rgba(225, 29, 72, 0.54) 0%, rgba(159, 18, 57, 0.62) 100%);
+	border: 1.5px solid rgba(253, 164, 175, 0.78);
 	color: #ffffff;
-	box-shadow: 0 0 12px rgba(244, 63, 94, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+	box-shadow: 0 0 8px rgba(244, 63, 94, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
 /* =========================================================
@@ -378,42 +515,59 @@ toolitem > box > label+label+button {
 	background-image: none;
 }
 
-/* Contrôles modernes de la barre du bas (SpinPage, Calques, Zoom) */
+/* Contrôles modernes de la barre du bas (SpinPage, Calques, Zoom) — version fine */
+#tbBottom1 label {
+	font-size: 11px;
+}
+
 #tbBottom1 spinbutton {
 	background-color: rgba(18, 2, 7, 0.54);
-	border: 1px solid rgba(253, 164, 175, 0.24);
-	border-radius: 8px;
+	border: 1px solid rgba(253, 164, 175, 0.22);
+	border-radius: 6px;
+	min-height: 20px;
 	padding: 0px 2px;
 	color: #fff1f2;
+	font-size: 11px;
 }
 
 #tbBottom1 spinbutton entry {
 	background-color: transparent;
 	border: none;
 	box-shadow: none;
+	min-height: 18px;
+	padding: 0px 2px;
 	font-weight: 600;
+	font-size: 11px;
 	color: #fff1f2;
 }
 
 #tbBottom1 spinbutton button {
-	min-width: 20px;
-	min-height: 20px;
-	border-radius: 6px;
+	min-width: 16px;
+	min-height: 16px;
+	padding: 0px;
+	border-radius: 5px;
 	color: #ffe4e6;
 }
 
 #tbBottom1 combobox button {
 	background-color: rgba(18, 2, 7, 0.54);
 	background-image: none;
-	border: 1px solid rgba(253, 164, 175, 0.24);
-	border-radius: 8px;
-	padding: 2px 8px;
+	border: 1px solid rgba(253, 164, 175, 0.22);
+	border-radius: 6px;
+	min-height: 20px;
+	padding: 0px 6px;
 	font-weight: 600;
+	font-size: 11px;
 	color: #fff1f2;
 }
 
+#tbBottom1 scale {
+	min-height: 18px;
+	padding: 0px 3px;
+}
+
 #tbBottom1 scale trough {
-	min-height: 5px;
+	min-height: 4px;
 	border-radius: 999px;
 	background-color: rgba(255, 255, 255, 0.16);
 	border: none;
@@ -426,13 +580,13 @@ toolitem > box > label+label+button {
 }
 
 #tbBottom1 scale slider {
-	min-width: 14px;
-	min-height: 14px;
+	min-width: 11px;
+	min-height: 11px;
 	border-radius: 999px;
 	background-color: #ffffff;
 	background-image: none;
 	border: 2px solid #e11d48;
-	box-shadow: 0 0 8px rgba(244, 63, 94, 0.62);
+	box-shadow: 0 0 6px rgba(244, 63, 94, 0.55);
 }
 
 /* =========================================================
@@ -442,52 +596,136 @@ toolitem > box > label+label+button {
 	background-color: #2c0511;
 	background-image: linear-gradient(180deg, rgba(78, 10, 30, 0.72) 0%, rgba(35, 4, 13, 0.94) 100%);
 	border: 1px solid rgba(253, 164, 175, 0.18);
-	border-radius: 12px;
+	border-radius: 10px;
 	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-	margin: 3px 3px 6px 3px;
-	padding: 4px;
+	margin: 3px 2px 4px 2px;
+	padding: 3px;
 	color: #ffe4e6;
 }
 
 #sidebar label {
 	color: #ffe4e6;
+	font-size: 10.5px;
 }
 
-#sidebar .inline-toolbar {
+#sidebar .sersif-sidebar-top-row {
 	background-color: transparent;
+	background-image: none;
 	border: none;
 	border-bottom: 1px solid rgba(253, 164, 175, 0.16);
-	padding: 2px 3px 4px 3px;
-	margin-bottom: 3px;
+	padding: 1px 1px 3px 1px;
+	margin-bottom: 2px;
+	box-shadow: none;
 }
 
-#bxSidebarTopActions button,
-#buttonCloseSidebar {
-	border-radius: 7px;
-	border: 1px solid transparent;
+#sidebar #bxSidebarTopActions button,
+#sidebar #bxSidebarTopActions button.sersif-sidebar-tab-btn,
+#sidebar #buttonCloseSidebar {
+	border-radius: 6px;
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	background-color: rgba(255, 255, 255, 0.08);
 	background-image: none;
-	padding: 3px 6px;
-	color: #ffe4e6;
+	min-width: 22px;
+	min-height: 22px;
+	padding: 2px 4px;
+	margin: 0px;
+	box-shadow: none;
+	color: #f8fafc;
 }
 
-#bxSidebarTopActions button:hover,
-#buttonCloseSidebar:hover {
-	background-color: rgba(255, 255, 255, 0.12);
+#sidebar #bxSidebarTopActions button:hover,
+#sidebar #bxSidebarTopActions button.sersif-sidebar-tab-btn:hover,
+#sidebar #buttonCloseSidebar:hover {
+	background-color: rgba(255, 255, 255, 0.18);
+	background-image: none;
+	border-color: rgba(255, 255, 255, 0.28);
 }
 
-#bxSidebarTopActions button:checked {
-	background-color: #be123c;
+#sidebar #bxSidebarTopActions button:checked,
+#sidebar #bxSidebarTopActions button.sersif-sidebar-tab-btn:checked {
+	background-color: rgba(225, 29, 72, 0.48);
 	background-image: linear-gradient(180deg, #e11d48 0%, #9f1239 100%);
 	border-color: #fda4af;
-	box-shadow: 0 0 10px rgba(244, 63, 94, 0.46);
+	color: #ffffff;
+	box-shadow: 0 0 8px rgba(244, 63, 94, 0.40);
+}
+
+.sersif-sidebar-bottom-bar {
+	background-color: transparent;
+	border-top: 1px solid rgba(255, 255, 255, 0.12);
+	padding: 3px 1px 1px 1px;
+	margin-top: 2px;
+}
+
+.sersif-sidebar-bottom-bar button {
+	background-color: rgba(255, 255, 255, 0.06);
+	background-image: none;
+	border: 1px solid transparent;
+	border-radius: 5px;
+	min-width: 12px;
+	min-height: 16px;
+	padding: 2px 2px;
+	margin: 0px;
+	color: #f8fafc;
+	box-shadow: none;
+}
+
+.sersif-sidebar-bottom-bar button:hover {
+	background-color: rgba(255, 255, 255, 0.16);
+	border-color: rgba(255, 255, 255, 0.24);
+}
+
+.sersif-sidebar-bottom-bar button:disabled {
+	opacity: 0.38;
+}
+
+.sersif-sidebar-bottom-bar button.sersif-sidebar-add-btn {
+	background-color: rgba(225, 29, 72, 0.42);
+	border-color: rgba(253, 164, 175, 0.55);
+	color: #ffffff;
+}
+
+.sersif-sidebar-bottom-bar button.sersif-sidebar-add-btn:hover {
+	background-color: rgba(225, 29, 72, 0.72);
+}
+
+/* Poignée flottante du tiroir latéral (#sersifDrawerHandleBtn) */
+button#sersifDrawerHandleBtn {
+	background-color: rgba(46, 6, 17, 0.88);
+	background-image: linear-gradient(180deg, rgba(96, 13, 37, 0.86) 0%, rgba(46, 6, 17, 0.94) 100%);
+	border: 1px solid rgba(253, 164, 175, 0.34);
+	border-left: none;
+	border-radius: 0px 10px 10px 0px;
+	min-width: 17px;
+	min-height: 44px;
+	padding: 6px 2px;
+	margin: 0px;
+	color: #fff1f2;
+	box-shadow: 2px 0px 10px rgba(0, 0, 0, 0.28);
+	opacity: 0.76;
+	transition: opacity 150ms ease, padding 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+}
+
+button#sersifDrawerHandleBtn.sersif-drawer-right {
+	border-left: 1px solid rgba(253, 164, 175, 0.34);
+	border-right: none;
+	border-radius: 10px 0px 0px 10px;
+	box-shadow: -2px 0px 10px rgba(0, 0, 0, 0.28);
+}
+
+button#sersifDrawerHandleBtn:hover {
+	opacity: 1.0;
+	padding: 6px 4px;
+	border-color: #fda4af;
+	box-shadow: 2px 0px 14px rgba(244, 63, 94, 0.48);
 }
 
 #sidebarContents button {
-	border-radius: 8px;
+	border-radius: 6px;
 	border: 1px solid transparent;
 	background-color: transparent;
 	background-image: none;
-	padding: 2px;
+	padding: 1px;
 	color: #ffe4e6;
 }
 
@@ -719,7 +957,8 @@ popover {
 /* =========================================================
  * 5C. MODAL STUDIO CONFIGURATION DE PAGE (#sersifPageConfigModal)
  * ========================================================= */
-window#sersifPageConfigModal {
+window#sersifPageConfigModal,
+window#sersifSettingsModal {
 	background-color: transparent;
 	border: none;
 	box-shadow: none;
@@ -895,6 +1134,27 @@ window#sersifPageConfigModal {
 	color: #881337;
 	font-weight: 800;
 	font-size: 12px;
+}
+
+.sersif-modal-board-card {
+	background-color: #ffffff;
+	background-image: none;
+	border: 1.5px solid #e2e8f0;
+	border-radius: 10px;
+	padding: 5px 5px 6px 5px;
+	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+	transition: all 120ms ease;
+}
+
+.sersif-modal-board-card:hover {
+	border-color: #94a3b8;
+	background-color: #f8fafc;
+}
+
+.sersif-modal-board-card:checked {
+	border: 2px solid #881337;
+	background-color: #fff1f2;
+	box-shadow: 0 0 0 2px rgba(136, 19, 55, 0.14);
 }
 
 .sersif-modal-paper-card {
@@ -1568,4 +1828,1298 @@ paned#sersifAiPaned > separator:hover {
 .sersif-ai-send-btn:hover {
 	background-image: linear-gradient(135deg, #fb7185 0%, #e11d48 100%);
 	box-shadow: 0 0 14px rgba(251, 113, 133, 0.72);
+}
+
+/* =========================================================
+ * 9. CARTES THÈMES & VARIANTES COMPLÈTES DES 6 THÈMES
+ * ========================================================= */
+.sersif-theme-card {
+	background-color: #faf8f9;
+	background-image: none;
+	border: 1.5px solid #e2d8dc;
+	border-radius: 12px;
+	padding: 7px 8px 8px 8px;
+	box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+	transition: all 140ms ease;
+}
+
+.sersif-theme-card:hover {
+	border-color: #94a3b8;
+	background-color: #f8fafc;
+}
+
+.sersif-theme-card:checked {
+	border: 2px solid #881337;
+	background-color: #fff1f2;
+	box-shadow: 0 0 0 2px rgba(136, 19, 55, 0.16);
+}
+
+.sersif-theme-title {
+	font-size: 11.5px;
+	font-weight: 700;
+	color: #1e293b;
+}
+
+.sersif-theme-badge {
+	background-color: #f1f5f9;
+	color: #475569;
+	border-radius: 999px;
+	padding: 1px 7px;
+	font-size: 9.5px;
+	font-weight: 600;
+}
+
+.sersif-theme-card:checked .sersif-theme-badge {
+	background-color: #881337;
+	color: #ffffff;
+}
+
+/* --- Thème 1 : Sang de Gazelle (Crimson Pro) --- */
+window#mainWindow.sersif-theme-crimson #tbTop1 button:checked,
+window#mainWindow.sersif-theme-crimson #tbTop2 button:checked,
+window#mainWindow.sersif-theme-crimson #tbBottom1 button:checked,
+window#mainWindow.sersif-theme-crimson #tbBottom2 button:checked,
+window#mainWindow.sersif-theme-crimson #tbLeft1 button:checked,
+window#mainWindow.sersif-theme-crimson #tbLeft2 button:checked,
+window#mainWindow.sersif-theme-crimson toolbar button:checked,
+window#mainWindow.sersif-theme-crimson popover.toolbar button:checked,
+window#mainWindow.sersif-theme-crimson #bxSidebarTopActions button:checked,
+window#mainWindow.sersif-theme-crimson #floatingToolbox button:checked {
+	background-color: rgba(225, 29, 72, 0.36);
+	background-image: linear-gradient(180deg, rgba(225, 29, 72, 0.54) 0%, rgba(159, 18, 57, 0.62) 100%);
+	border-color: rgba(253, 164, 175, 0.85);
+	color: #ffffff;
+	box-shadow: 0 0 8px rgba(244, 63, 94, 0.36);
+}
+
+/* --- Thème 2 : Cyan Océan (Teal Néon) --- */
+window#mainWindow.sersif-theme-cyan,
+window#mainWindow.sersif-theme-cyan #mainBox,
+window#mainWindow.sersif-theme-cyan #mainContainerBox,
+window#mainWindow.sersif-theme-cyan #mainContentContainer,
+window#mainWindow.sersif-theme-cyan #statusbar,
+window#mainWindow.sersif-theme-cyan #statusbar1 {
+	background-color: #031820;
+	color: #ecfeff;
+}
+
+window#mainWindow.sersif-theme-cyan headerbar#sersifHeaderBar {
+	background-color: #04222d;
+	background-image: url("branding/wave-cyan.png"), linear-gradient(135deg, #031820 0%, #073849 50%, #0a4e63 100%);
+	border-bottom-color: rgba(34, 211, 238, 0.42);
+}
+
+window#mainWindow.sersif-theme-cyan #tbTop1,
+window#mainWindow.sersif-theme-cyan #tbTop2,
+window#mainWindow.sersif-theme-cyan #tbBottom1,
+window#mainWindow.sersif-theme-cyan #tbBottom2,
+window#mainWindow.sersif-theme-cyan #tbLeft1,
+window#mainWindow.sersif-theme-cyan #tbLeft2,
+window#mainWindow.sersif-theme-cyan #sidebar,
+window#mainWindow.sersif-theme-cyan #sersifFsDock {
+	background-color: #052632;
+	background-image: linear-gradient(180deg, rgba(12, 74, 110, 0.65) 0%, rgba(4, 29, 38, 0.94) 100%);
+	border-color: rgba(103, 232, 249, 0.22);
+	color: #ecfeff;
+}
+
+window#mainWindow.sersif-theme-cyan #tbTop1 label,
+window#mainWindow.sersif-theme-cyan #tbTop2 label,
+window#mainWindow.sersif-theme-cyan #tbBottom1 label,
+window#mainWindow.sersif-theme-cyan #tbBottom2 label,
+window#mainWindow.sersif-theme-cyan #sidebar label,
+window#mainWindow.sersif-theme-cyan #tbBottom1 spinbutton entry,
+window#mainWindow.sersif-theme-cyan #tbBottom1 combobox cellview,
+window#mainWindow.sersif-theme-cyan #sersifTopMenubar > menuitem {
+	color: #cffafe;
+}
+
+window#mainWindow.sersif-theme-cyan toolbar separator {
+	background-color: rgba(103, 232, 249, 0.22);
+}
+
+window#mainWindow.sersif-theme-cyan toolitem.sersif-color-toolitem {
+	background-color: rgba(3, 24, 32, 0.66);
+	border-color: rgba(103, 232, 249, 0.26);
+}
+
+window#mainWindow.sersif-theme-cyan #tbTop1 button:hover,
+window#mainWindow.sersif-theme-cyan #tbTop2 button:hover,
+window#mainWindow.sersif-theme-cyan #tbBottom1 button:hover,
+window#mainWindow.sersif-theme-cyan #tbBottom2 button:hover,
+window#mainWindow.sersif-theme-cyan #tbLeft1 button:hover,
+window#mainWindow.sersif-theme-cyan #tbLeft2 button:hover,
+window#mainWindow.sersif-theme-cyan toolbar button:hover,
+window#mainWindow.sersif-theme-cyan #sersifFsDock .sersif-fs-btn:hover {
+	background-color: rgba(34, 211, 238, 0.16);
+	border-color: rgba(103, 232, 249, 0.45);
+	box-shadow: 0 0 10px rgba(34, 211, 238, 0.22);
+}
+
+window#mainWindow.sersif-theme-cyan #tbTop1 button:checked,
+window#mainWindow.sersif-theme-cyan #tbTop2 button:checked,
+window#mainWindow.sersif-theme-cyan #tbBottom1 button:checked,
+window#mainWindow.sersif-theme-cyan #tbBottom2 button:checked,
+window#mainWindow.sersif-theme-cyan #tbLeft1 button:checked,
+window#mainWindow.sersif-theme-cyan #tbLeft2 button:checked,
+window#mainWindow.sersif-theme-cyan toolbar button:checked,
+window#mainWindow.sersif-theme-cyan popover.toolbar button:checked,
+window#mainWindow.sersif-theme-cyan #bxSidebarTopActions button:checked,
+window#mainWindow.sersif-theme-cyan #floatingToolbox button:checked {
+	background-color: rgba(6, 182, 212, 0.42);
+	background-image: linear-gradient(180deg, rgba(6, 182, 212, 0.60) 0%, rgba(14, 116, 144, 0.72) 100%);
+	border-color: #67e8f9;
+	color: #ffffff;
+	box-shadow: 0 0 10px rgba(34, 211, 238, 0.42);
+}
+
+window#mainWindow.sersif-theme-cyan #tbBottom1 spinbutton,
+window#mainWindow.sersif-theme-cyan #tbBottom1 combobox button {
+	background-color: rgba(3, 24, 32, 0.62);
+	border-color: rgba(103, 232, 249, 0.28);
+	color: #ecfeff;
+}
+
+window#mainWindow.sersif-theme-cyan .sersif-brand-cta,
+window#mainWindow.sersif-theme-cyan .sersif-ai-toggle-btn,
+window#mainWindow.sersif-theme-cyan .sersif-fs-exit-btn,
+window#mainWindow.sersif-theme-cyan .sersif-ai-send-btn {
+	background-color: #0891b2;
+	background-image: linear-gradient(135deg, #06b6d4 0%, #0e7490 100%);
+	border-color: rgba(165, 243, 252, 0.60);
+	color: #ffffff;
+	box-shadow: 0 0 12px rgba(34, 211, 238, 0.42);
+}
+
+window#mainWindow.sersif-theme-cyan .sersif-hdr-gear-btn {
+	border-color: rgba(103, 232, 249, 0.36);
+	color: #ecfeff;
+}
+
+window#mainWindow.sersif-theme-cyan #sersifAiPanel {
+	background-color: #041d26;
+	background-image: url("branding/wave-card-cyan.png"), linear-gradient(175deg, #062a37 0%, #031922 100%);
+	border-color: rgba(103, 232, 249, 0.26);
+}
+
+window#mainWindow.sersif-theme-cyan .sersif-ai-hero {
+	background-image: linear-gradient(135deg, #0e7490 0%, #0891b2 55%, #155e75 100%);
+}
+
+window#mainWindow.sersif-theme-cyan #tbBottom1 scale highlight {
+	background-color: #22d3ee;
+	background-image: linear-gradient(90deg, #0891b2, #22d3ee);
+}
+
+window#mainWindow.sersif-theme-cyan #tbBottom1 scale slider {
+	border-color: #06b6d4;
+	box-shadow: 0 0 8px rgba(34, 211, 238, 0.65);
+}
+
+/* --- Thème 3 : Violet Royal (Améthyste Néon) --- */
+window#mainWindow.sersif-theme-violet,
+window#mainWindow.sersif-theme-violet #mainBox,
+window#mainWindow.sersif-theme-violet #mainContainerBox,
+window#mainWindow.sersif-theme-violet #mainContentContainer,
+window#mainWindow.sersif-theme-violet #statusbar,
+window#mainWindow.sersif-theme-violet #statusbar1 {
+	background-color: #140529;
+	color: #f5f3ff;
+}
+
+window#mainWindow.sersif-theme-violet headerbar#sersifHeaderBar {
+	background-color: #210942;
+	background-image: url("branding/wave-violet.png"), linear-gradient(135deg, #16062e 0%, #3b0f70 50%, #581c87 100%);
+	border-bottom-color: rgba(192, 132, 252, 0.42);
+}
+
+window#mainWindow.sersif-theme-violet #tbTop1,
+window#mainWindow.sersif-theme-violet #tbTop2,
+window#mainWindow.sersif-theme-violet #tbBottom1,
+window#mainWindow.sersif-theme-violet #tbBottom2,
+window#mainWindow.sersif-theme-violet #tbLeft1,
+window#mainWindow.sersif-theme-violet #tbLeft2,
+window#mainWindow.sersif-theme-violet #sidebar,
+window#mainWindow.sersif-theme-violet #sersifFsDock {
+	background-color: #200940;
+	background-image: linear-gradient(180deg, rgba(88, 28, 135, 0.65) 0%, rgba(22, 7, 45, 0.94) 100%);
+	border-color: rgba(216, 180, 254, 0.22);
+	color: #f5f3ff;
+}
+
+window#mainWindow.sersif-theme-violet #tbTop1 label,
+window#mainWindow.sersif-theme-violet #tbTop2 label,
+window#mainWindow.sersif-theme-violet #tbBottom1 label,
+window#mainWindow.sersif-theme-violet #tbBottom2 label,
+window#mainWindow.sersif-theme-violet #sidebar label,
+window#mainWindow.sersif-theme-violet #tbBottom1 spinbutton entry,
+window#mainWindow.sersif-theme-violet #tbBottom1 combobox cellview,
+window#mainWindow.sersif-theme-violet #sersifTopMenubar > menuitem {
+	color: #ede9fe;
+}
+
+window#mainWindow.sersif-theme-violet toolbar separator {
+	background-color: rgba(216, 180, 254, 0.22);
+}
+
+window#mainWindow.sersif-theme-violet toolitem.sersif-color-toolitem {
+	background-color: rgba(20, 5, 41, 0.66);
+	border-color: rgba(216, 180, 254, 0.26);
+}
+
+window#mainWindow.sersif-theme-violet #tbTop1 button:hover,
+window#mainWindow.sersif-theme-violet #tbTop2 button:hover,
+window#mainWindow.sersif-theme-violet #tbBottom1 button:hover,
+window#mainWindow.sersif-theme-violet #tbBottom2 button:hover,
+window#mainWindow.sersif-theme-violet #tbLeft1 button:hover,
+window#mainWindow.sersif-theme-violet #tbLeft2 button:hover,
+window#mainWindow.sersif-theme-violet toolbar button:hover,
+window#mainWindow.sersif-theme-violet #sersifFsDock .sersif-fs-btn:hover {
+	background-color: rgba(192, 132, 252, 0.16);
+	border-color: rgba(216, 180, 254, 0.45);
+	box-shadow: 0 0 10px rgba(192, 132, 252, 0.24);
+}
+
+window#mainWindow.sersif-theme-violet #tbTop1 button:checked,
+window#mainWindow.sersif-theme-violet #tbTop2 button:checked,
+window#mainWindow.sersif-theme-violet #tbBottom1 button:checked,
+window#mainWindow.sersif-theme-violet #tbBottom2 button:checked,
+window#mainWindow.sersif-theme-violet #tbLeft1 button:checked,
+window#mainWindow.sersif-theme-violet #tbLeft2 button:checked,
+window#mainWindow.sersif-theme-violet toolbar button:checked,
+window#mainWindow.sersif-theme-violet popover.toolbar button:checked,
+window#mainWindow.sersif-theme-violet #bxSidebarTopActions button:checked,
+window#mainWindow.sersif-theme-violet #floatingToolbox button:checked {
+	background-color: rgba(147, 51, 234, 0.45);
+	background-image: linear-gradient(180deg, rgba(147, 51, 234, 0.64) 0%, rgba(107, 33, 168, 0.76) 100%);
+	border-color: #d8b4fe;
+	color: #ffffff;
+	box-shadow: 0 0 10px rgba(192, 132, 252, 0.46);
+}
+
+window#mainWindow.sersif-theme-violet #tbBottom1 spinbutton,
+window#mainWindow.sersif-theme-violet #tbBottom1 combobox button {
+	background-color: rgba(20, 5, 41, 0.62);
+	border-color: rgba(216, 180, 254, 0.28);
+	color: #f5f3ff;
+}
+
+window#mainWindow.sersif-theme-violet .sersif-brand-cta,
+window#mainWindow.sersif-theme-violet .sersif-ai-toggle-btn,
+window#mainWindow.sersif-theme-violet .sersif-fs-exit-btn,
+window#mainWindow.sersif-theme-violet .sersif-ai-send-btn {
+	background-color: #7c3aed;
+	background-image: linear-gradient(135deg, #9333ea 0%, #6d28d9 100%);
+	border-color: rgba(233, 213, 255, 0.60);
+	color: #ffffff;
+	box-shadow: 0 0 12px rgba(192, 132, 252, 0.45);
+}
+
+window#mainWindow.sersif-theme-violet .sersif-hdr-gear-btn {
+	border-color: rgba(216, 180, 254, 0.36);
+	color: #f5f3ff;
+}
+
+window#mainWindow.sersif-theme-violet #sersifAiPanel {
+	background-color: #1a0734;
+	background-image: url("branding/wave-card-violet.png"), linear-gradient(175deg, #250b49 0%, #15052a 100%);
+	border-color: rgba(216, 180, 254, 0.26);
+}
+
+window#mainWindow.sersif-theme-violet .sersif-ai-hero {
+	background-image: linear-gradient(135deg, #5b21b6 0%, #7e22ce 55%, #4c1d95 100%);
+}
+
+window#mainWindow.sersif-theme-violet #tbBottom1 scale highlight {
+	background-color: #c084fc;
+	background-image: linear-gradient(90deg, #7c3aed, #c084fc);
+}
+
+window#mainWindow.sersif-theme-violet #tbBottom1 scale slider {
+	border-color: #9333ea;
+	box-shadow: 0 0 8px rgba(192, 132, 252, 0.65);
+}
+
+/* --- Thème 4 : Or & Ambre Royal (Néon Doré) --- */
+window#mainWindow.sersif-theme-gold,
+window#mainWindow.sersif-theme-gold #mainBox,
+window#mainWindow.sersif-theme-gold #mainContainerBox,
+window#mainWindow.sersif-theme-gold #mainContentContainer,
+window#mainWindow.sersif-theme-gold #statusbar,
+window#mainWindow.sersif-theme-gold #statusbar1 {
+	background-color: #180d03;
+	color: #fffbeb;
+}
+
+window#mainWindow.sersif-theme-gold headerbar#sersifHeaderBar {
+	background-color: #291605;
+	background-image: url("branding/wave-gold.png"), linear-gradient(135deg, #1b0e03 0%, #452608 50%, #63380b 100%);
+	border-bottom-color: rgba(251, 191, 36, 0.42);
+}
+
+window#mainWindow.sersif-theme-gold #tbTop1,
+window#mainWindow.sersif-theme-gold #tbTop2,
+window#mainWindow.sersif-theme-gold #tbBottom1,
+window#mainWindow.sersif-theme-gold #tbBottom2,
+window#mainWindow.sersif-theme-gold #tbLeft1,
+window#mainWindow.sersif-theme-gold #tbLeft2,
+window#mainWindow.sersif-theme-gold #sidebar,
+window#mainWindow.sersif-theme-gold #sersifFsDock {
+	background-color: #261505;
+	background-image: linear-gradient(180deg, rgba(120, 53, 15, 0.62) 0%, rgba(28, 15, 4, 0.94) 100%);
+	border-color: rgba(253, 224, 71, 0.22);
+	color: #fffbeb;
+}
+
+window#mainWindow.sersif-theme-gold #tbTop1 label,
+window#mainWindow.sersif-theme-gold #tbTop2 label,
+window#mainWindow.sersif-theme-gold #tbBottom1 label,
+window#mainWindow.sersif-theme-gold #tbBottom2 label,
+window#mainWindow.sersif-theme-gold #sidebar label,
+window#mainWindow.sersif-theme-gold #tbBottom1 spinbutton entry,
+window#mainWindow.sersif-theme-gold #tbBottom1 combobox cellview,
+window#mainWindow.sersif-theme-gold #sersifTopMenubar > menuitem {
+	color: #fef3c7;
+}
+
+window#mainWindow.sersif-theme-gold toolbar separator {
+	background-color: rgba(253, 224, 71, 0.22);
+}
+
+window#mainWindow.sersif-theme-gold toolitem.sersif-color-toolitem {
+	background-color: rgba(24, 13, 3, 0.66);
+	border-color: rgba(253, 224, 71, 0.26);
+}
+
+window#mainWindow.sersif-theme-gold #tbTop1 button:hover,
+window#mainWindow.sersif-theme-gold #tbTop2 button:hover,
+window#mainWindow.sersif-theme-gold #tbBottom1 button:hover,
+window#mainWindow.sersif-theme-gold #tbBottom2 button:hover,
+window#mainWindow.sersif-theme-gold #tbLeft1 button:hover,
+window#mainWindow.sersif-theme-gold #tbLeft2 button:hover,
+window#mainWindow.sersif-theme-gold toolbar button:hover,
+window#mainWindow.sersif-theme-gold #sersifFsDock .sersif-fs-btn:hover {
+	background-color: rgba(251, 191, 36, 0.16);
+	border-color: rgba(253, 224, 71, 0.45);
+	box-shadow: 0 0 10px rgba(251, 191, 36, 0.22);
+}
+
+window#mainWindow.sersif-theme-gold #tbTop1 button:checked,
+window#mainWindow.sersif-theme-gold #tbTop2 button:checked,
+window#mainWindow.sersif-theme-gold #tbBottom1 button:checked,
+window#mainWindow.sersif-theme-gold #tbBottom2 button:checked,
+window#mainWindow.sersif-theme-gold #tbLeft1 button:checked,
+window#mainWindow.sersif-theme-gold #tbLeft2 button:checked,
+window#mainWindow.sersif-theme-gold toolbar button:checked,
+window#mainWindow.sersif-theme-gold popover.toolbar button:checked,
+window#mainWindow.sersif-theme-gold #bxSidebarTopActions button:checked,
+window#mainWindow.sersif-theme-gold #floatingToolbox button:checked {
+	background-color: rgba(217, 119, 6, 0.44);
+	background-image: linear-gradient(180deg, rgba(217, 119, 6, 0.62) 0%, rgba(180, 83, 9, 0.74) 100%);
+	border-color: #fde68a;
+	color: #ffffff;
+	box-shadow: 0 0 10px rgba(251, 191, 36, 0.45);
+}
+
+window#mainWindow.sersif-theme-gold #tbBottom1 spinbutton,
+window#mainWindow.sersif-theme-gold #tbBottom1 combobox button {
+	background-color: rgba(24, 13, 3, 0.62);
+	border-color: rgba(253, 224, 71, 0.28);
+	color: #fffbeb;
+}
+
+window#mainWindow.sersif-theme-gold .sersif-brand-cta,
+window#mainWindow.sersif-theme-gold .sersif-ai-toggle-btn,
+window#mainWindow.sersif-theme-gold .sersif-fs-exit-btn,
+window#mainWindow.sersif-theme-gold .sersif-ai-send-btn {
+	background-color: #d97706;
+	background-image: linear-gradient(135deg, #d97706 0%, #92400e 100%);
+	border-color: rgba(253, 224, 71, 0.60);
+	color: #ffffff;
+	box-shadow: 0 0 12px rgba(251, 191, 36, 0.42);
+}
+
+window#mainWindow.sersif-theme-gold .sersif-hdr-gear-btn {
+	border-color: rgba(253, 224, 71, 0.36);
+	color: #fffbeb;
+}
+
+window#mainWindow.sersif-theme-gold #sersifAiPanel {
+	background-color: #1f1004;
+	background-image: url("branding/wave-card-gold.png"), linear-gradient(175deg, #2b1806 0%, #170c02 100%);
+	border-color: rgba(253, 224, 71, 0.26);
+}
+
+window#mainWindow.sersif-theme-gold .sersif-ai-hero {
+	background-image: linear-gradient(135deg, #92400e 0%, #b45309 55%, #78350f 100%);
+}
+
+window#mainWindow.sersif-theme-gold #tbBottom1 scale highlight {
+	background-color: #fbbf24;
+	background-image: linear-gradient(90deg, #d97706, #fbbf24);
+}
+
+window#mainWindow.sersif-theme-gold #tbBottom1 scale slider {
+	border-color: #d97706;
+	box-shadow: 0 0 8px rgba(251, 191, 36, 0.65);
+}
+
+/* --- Thème 5 : Blanc Classique (Clair Pur — Sans Couleur) --- */
+window#mainWindow.sersif-theme-light,
+window#mainWindow.sersif-theme-light #mainBox,
+window#mainWindow.sersif-theme-light #mainContainerBox,
+window#mainWindow.sersif-theme-light #mainContentContainer,
+window#mainWindow.sersif-theme-light #statusbar,
+window#mainWindow.sersif-theme-light #statusbar1 {
+	background-color: #f1f5f9;
+	color: #0f172a;
+}
+
+window#mainWindow.sersif-theme-light headerbar#sersifHeaderBar {
+	background-color: #ffffff;
+	background-image: none;
+	border-bottom: 1px solid #cbd5e1;
+	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+window#mainWindow.sersif-theme-light headerbar#sersifHeaderBar button.titlebutton,
+window#mainWindow.sersif-theme-light #sersifTopMenubar > menuitem,
+window#mainWindow.sersif-theme-light .sersif-brand-title {
+	color: #1e293b;
+	text-shadow: none;
+}
+
+window#mainWindow.sersif-theme-light #sersifTopMenubar > menuitem:hover {
+	background-color: #e2e8f0;
+	color: #0f172a;
+}
+
+window#mainWindow.sersif-theme-light .sersif-brand-cta,
+window#mainWindow.sersif-theme-light .sersif-ai-toggle-btn,
+window#mainWindow.sersif-theme-light .sersif-fs-exit-btn,
+window#mainWindow.sersif-theme-light .sersif-ai-send-btn {
+	background-color: #ffffff;
+	background-image: none;
+	color: #0f172a;
+	border: 1px solid #cbd5e1;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+window#mainWindow.sersif-theme-light .sersif-brand-cta:hover,
+window#mainWindow.sersif-theme-light .sersif-ai-toggle-btn:hover,
+window#mainWindow.sersif-theme-light .sersif-ai-toggle-btn:checked,
+window#mainWindow.sersif-theme-light .sersif-fs-exit-btn:hover {
+	background-color: #e2e8f0;
+	background-image: none;
+	border-color: #64748b;
+	color: #0f172a;
+	box-shadow: none;
+}
+
+window#mainWindow.sersif-theme-light .sersif-hdr-gear-btn {
+	background-color: #f8fafc;
+	color: #334155;
+	border-color: #cbd5e1;
+}
+
+window#mainWindow.sersif-theme-light #tbTop1,
+window#mainWindow.sersif-theme-light #tbTop2,
+window#mainWindow.sersif-theme-light #tbBottom1,
+window#mainWindow.sersif-theme-light #tbBottom2,
+window#mainWindow.sersif-theme-light #tbLeft1,
+window#mainWindow.sersif-theme-light #tbLeft2,
+window#mainWindow.sersif-theme-light #sidebar,
+window#mainWindow.sersif-theme-light #sersifFsDock {
+	background-color: #ffffff;
+	background-image: none;
+	border: 1px solid #e2e8f0;
+	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+	color: #0f172a;
+}
+
+window#mainWindow.sersif-theme-light headerbar#sersifHeaderBar #tbTop1.sersif-header-toolbar {
+	background-color: rgba(241, 245, 249, 0.88);
+	background-image: none;
+	border: 1px solid #cbd5e1;
+	box-shadow: none;
+	color: #0f172a;
+}
+
+window#mainWindow.sersif-theme-light headerbar#sersifHeaderBar #tbTop1.sersif-header-toolbar separator,
+window#mainWindow.sersif-theme-light toolbar separator {
+	background-color: #cbd5e1;
+}
+
+window#mainWindow.sersif-theme-light toolbar label,
+window#mainWindow.sersif-theme-light #sidebar label,
+window#mainWindow.sersif-theme-light #tbTop1 fontbutton label,
+window#mainWindow.sersif-theme-light #tbBottom1 spinbutton entry,
+window#mainWindow.sersif-theme-light #tbBottom1 combobox button,
+window#mainWindow.sersif-theme-light #tbBottom1 combobox cellview,
+window#mainWindow.sersif-theme-light toolbar button,
+window#mainWindow.sersif-theme-light #sersifFsDock .sersif-fs-btn,
+window#mainWindow.sersif-theme-light #bxSidebarTopActions button,
+window#mainWindow.sersif-theme-light #buttonCloseSidebar {
+	color: #1e293b;
+}
+
+window#mainWindow.sersif-theme-light #tbTop1 fontbutton,
+window#mainWindow.sersif-theme-light #tbBottom1 spinbutton,
+window#mainWindow.sersif-theme-light #tbBottom1 combobox button {
+	background-color: #f8fafc;
+	border-color: #cbd5e1;
+	color: #0f172a;
+}
+
+window#mainWindow.sersif-theme-light toolitem.sersif-color-toolitem {
+	background-color: #ffffff;
+	border-color: #cbd5e1;
+	box-shadow: none;
+}
+
+window#mainWindow.sersif-theme-light #tbTop1 button:hover,
+window#mainWindow.sersif-theme-light #tbTop2 button:hover,
+window#mainWindow.sersif-theme-light #tbBottom1 button:hover,
+window#mainWindow.sersif-theme-light #tbBottom2 button:hover,
+window#mainWindow.sersif-theme-light #tbLeft1 button:hover,
+window#mainWindow.sersif-theme-light #tbLeft2 button:hover,
+window#mainWindow.sersif-theme-light toolbar button:hover,
+window#mainWindow.sersif-theme-light #sersifFsDock .sersif-fs-btn:hover {
+	background-color: #f1f5f9;
+	border-color: #cbd5e1;
+	box-shadow: none;
+}
+
+window#mainWindow.sersif-theme-light #tbTop1 button:checked,
+window#mainWindow.sersif-theme-light #tbTop2 button:checked,
+window#mainWindow.sersif-theme-light #tbBottom1 button:checked,
+window#mainWindow.sersif-theme-light #tbBottom2 button:checked,
+window#mainWindow.sersif-theme-light #tbLeft1 button:checked,
+window#mainWindow.sersif-theme-light #tbLeft2 button:checked,
+window#mainWindow.sersif-theme-light toolbar button:checked,
+window#mainWindow.sersif-theme-light popover.toolbar button:checked,
+window#mainWindow.sersif-theme-light #bxSidebarTopActions button:checked,
+window#mainWindow.sersif-theme-light #floatingToolbox button:checked {
+	background-color: #e2e8f0;
+	background-image: none;
+	border-color: #64748b;
+	color: #0f172a;
+	box-shadow: none;
+}
+
+window#mainWindow.sersif-theme-light #tbBottom1 scale trough {
+	background-color: #e2e8f0;
+}
+
+window#mainWindow.sersif-theme-light #tbBottom1 scale highlight {
+	background-color: #334155;
+	background-image: none;
+}
+
+window#mainWindow.sersif-theme-light #tbBottom1 scale slider {
+	border-color: #334155;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16);
+}
+
+window#mainWindow.sersif-theme-light #sersifAiPanel {
+	background-color: #ffffff;
+	background-image: none;
+	border-color: #cbd5e1;
+	color: #0f172a;
+}
+
+window#mainWindow.sersif-theme-light .sersif-ai-panel-title,
+window#mainWindow.sersif-theme-light .sersif-ai-sec-title,
+window#mainWindow.sersif-theme-light .sersif-ai-row-lbl {
+	color: #0f172a;
+}
+
+window#mainWindow.sersif-theme-light .sersif-ai-action-row {
+	background-color: #f8fafc;
+	border-color: #e2e8f0;
+}
+
+window#mainWindow.sersif-theme-light .sersif-ai-composer {
+	background-color: #f8fafc;
+	border-color: #cbd5e1;
+}
+
+window#mainWindow.sersif-theme-light .sersif-ai-entry {
+	color: #0f172a;
+}
+
+/* --- Thème 6 : Dark Mode Pro (Obsidian Neutre) --- */
+window#mainWindow.sersif-theme-dark,
+window#mainWindow.sersif-theme-dark #mainBox,
+window#mainWindow.sersif-theme-dark #mainContainerBox,
+window#mainWindow.sersif-theme-dark #mainContentContainer,
+window#mainWindow.sersif-theme-dark #statusbar,
+window#mainWindow.sersif-theme-dark #statusbar1 {
+	background-color: #0d1117;
+	color: #e2e8f0;
+}
+
+window#mainWindow.sersif-theme-dark headerbar#sersifHeaderBar {
+	background-color: #161b22;
+	background-image: linear-gradient(180deg, #1c2128 0%, #161b22 100%);
+	border-bottom-color: rgba(255, 255, 255, 0.10);
+}
+
+window#mainWindow.sersif-theme-dark #tbTop1,
+window#mainWindow.sersif-theme-dark #tbTop2,
+window#mainWindow.sersif-theme-dark #tbBottom1,
+window#mainWindow.sersif-theme-dark #tbBottom2,
+window#mainWindow.sersif-theme-dark #tbLeft1,
+window#mainWindow.sersif-theme-dark #tbLeft2,
+window#mainWindow.sersif-theme-dark #sidebar,
+window#mainWindow.sersif-theme-dark #sersifFsDock {
+	background-color: #161b22;
+	background-image: none;
+	border-color: rgba(255, 255, 255, 0.09);
+	color: #e2e8f0;
+}
+
+window#mainWindow.sersif-theme-dark #tbTop1 label,
+window#mainWindow.sersif-theme-dark #tbTop2 label,
+window#mainWindow.sersif-theme-dark #tbBottom1 label,
+window#mainWindow.sersif-theme-dark #tbBottom2 label,
+window#mainWindow.sersif-theme-dark #sidebar label,
+window#mainWindow.sersif-theme-dark #tbBottom1 spinbutton entry,
+window#mainWindow.sersif-theme-dark #tbBottom1 combobox cellview,
+window#mainWindow.sersif-theme-dark #sersifTopMenubar > menuitem {
+	color: #e2e8f0;
+}
+
+window#mainWindow.sersif-theme-dark toolbar separator {
+	background-color: rgba(148, 163, 184, 0.22);
+}
+
+window#mainWindow.sersif-theme-dark toolitem.sersif-color-toolitem {
+	background-color: #21262d;
+	border-color: rgba(255, 255, 255, 0.12);
+}
+
+window#mainWindow.sersif-theme-dark #tbTop1 button:hover,
+window#mainWindow.sersif-theme-dark #tbTop2 button:hover,
+window#mainWindow.sersif-theme-dark #tbBottom1 button:hover,
+window#mainWindow.sersif-theme-dark #tbBottom2 button:hover,
+window#mainWindow.sersif-theme-dark #tbLeft1 button:hover,
+window#mainWindow.sersif-theme-dark #tbLeft2 button:hover,
+window#mainWindow.sersif-theme-dark toolbar button:hover,
+window#mainWindow.sersif-theme-dark #sersifFsDock .sersif-fs-btn:hover {
+	background-color: rgba(56, 189, 248, 0.14);
+	border-color: rgba(125, 211, 252, 0.40);
+	box-shadow: 0 0 8px rgba(56, 189, 248, 0.20);
+}
+
+window#mainWindow.sersif-theme-dark #tbTop1 button:checked,
+window#mainWindow.sersif-theme-dark #tbTop2 button:checked,
+window#mainWindow.sersif-theme-dark #tbBottom1 button:checked,
+window#mainWindow.sersif-theme-dark #tbBottom2 button:checked,
+window#mainWindow.sersif-theme-dark #tbLeft1 button:checked,
+window#mainWindow.sersif-theme-dark #tbLeft2 button:checked,
+window#mainWindow.sersif-theme-dark toolbar button:checked,
+window#mainWindow.sersif-theme-dark popover.toolbar button:checked,
+window#mainWindow.sersif-theme-dark #bxSidebarTopActions button:checked,
+window#mainWindow.sersif-theme-dark #floatingToolbox button:checked {
+	background-color: rgba(2, 132, 199, 0.42);
+	background-image: linear-gradient(180deg, rgba(2, 132, 199, 0.62) 0%, rgba(3, 105, 161, 0.74) 100%);
+	border-color: #7dd3fc;
+	color: #ffffff;
+	box-shadow: 0 0 10px rgba(56, 189, 248, 0.40);
+}
+
+window#mainWindow.sersif-theme-dark #tbBottom1 spinbutton,
+window#mainWindow.sersif-theme-dark #tbBottom1 combobox button {
+	background-color: #21262d;
+	border-color: rgba(255, 255, 255, 0.14);
+	color: #e2e8f0;
+}
+
+window#mainWindow.sersif-theme-dark .sersif-brand-cta,
+window#mainWindow.sersif-theme-dark .sersif-ai-toggle-btn,
+window#mainWindow.sersif-theme-dark .sersif-fs-exit-btn,
+window#mainWindow.sersif-theme-dark .sersif-ai-send-btn {
+	background-color: #2563eb;
+	background-image: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+	border-color: rgba(147, 197, 253, 0.55);
+	color: #ffffff;
+	box-shadow: 0 0 10px rgba(59, 130, 246, 0.35);
+}
+
+window#mainWindow.sersif-theme-dark .sersif-hdr-gear-btn {
+	border-color: rgba(148, 163, 184, 0.36);
+	color: #e2e8f0;
+}
+
+window#mainWindow.sersif-theme-dark #sersifAiPanel {
+	background-color: #161b22;
+	background-image: none;
+	border-color: rgba(255, 255, 255, 0.12);
+}
+
+window#mainWindow.sersif-theme-dark .sersif-ai-hero {
+	background-image: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+}
+
+window#mainWindow.sersif-theme-dark #tbBottom1 scale highlight {
+	background-color: #38bdf8;
+	background-image: linear-gradient(90deg, #0284c7, #38bdf8);
+}
+
+window#mainWindow.sersif-theme-dark #tbBottom1 scale slider {
+	border-color: #38bdf8;
+	box-shadow: 0 0 8px rgba(56, 189, 248, 0.55);
+}
+
+/* =========================================================
+ * 10. THÈMES COMPLETS DES MODALS & POPOVERS (#sersifSettingsModal / #sersifPageConfigModal / Popovers)
+ * ========================================================= */
+
+/* --- Cyan Océan : Modals & Popovers --- */
+window.sersif-theme-cyan#sersifSettingsModal #sersifModalHeader,
+window.sersif-theme-cyan#sersifPageConfigModal #sersifModalHeader {
+	background-color: #073849;
+	background-image: linear-gradient(135deg, #0891b2 0%, #073849 68%, #031820 100%);
+	border-bottom-color: rgba(103, 232, 249, 0.50);
+}
+window.sersif-theme-cyan#sersifSettingsModal #sersifModalNav,
+window.sersif-theme-cyan#sersifPageConfigModal #sersifModalNav {
+	background-color: #f4fafc;
+	border-right-color: #d6edf2;
+}
+window.sersif-theme-cyan#sersifSettingsModal .sersif-modal-nav-btn:hover,
+window.sersif-theme-cyan#sersifPageConfigModal .sersif-modal-nav-btn:hover {
+	background-color: #e0f2fe;
+	color: #0e7490;
+}
+window.sersif-theme-cyan#sersifSettingsModal .sersif-modal-nav-btn:checked,
+window.sersif-theme-cyan#sersifPageConfigModal .sersif-modal-nav-btn:checked,
+window.sersif-theme-cyan#sersifSettingsModal .sersif-pop-btn-primary,
+window.sersif-theme-cyan#sersifPageConfigModal .sersif-pop-btn-primary,
+window#mainWindow.sersif-theme-cyan popover .sersif-pop-btn-primary,
+window.sersif-theme-cyan#sersifSettingsModal .sersif-modal-check-badge,
+window.sersif-theme-cyan#sersifPageConfigModal .sersif-modal-check-badge,
+window.sersif-theme-cyan#sersifSettingsModal .sersif-theme-card:checked .sersif-theme-badge,
+window.sersif-theme-cyan#sersifPageConfigModal switch:checked,
+window#mainWindow.sersif-theme-cyan #sersifPenPopover switch:checked {
+	background-color: #0891b2;
+	background-image: linear-gradient(135deg, #06b6d4 0%, #0e7490 100%);
+	color: #ffffff;
+	box-shadow: 0 2px 6px rgba(8, 145, 178, 0.28);
+}
+window.sersif-theme-cyan#sersifSettingsModal .sersif-pop-badge,
+window.sersif-theme-cyan#sersifPageConfigModal .sersif-pop-badge,
+window#mainWindow.sersif-theme-cyan popover .sersif-pop-badge {
+	background-color: #ecfeff;
+	color: #0e7490;
+	border-color: #a5f3fc;
+}
+window.sersif-theme-cyan#sersifSettingsModal .sersif-theme-card:checked,
+window.sersif-theme-cyan#sersifPageConfigModal .sersif-modal-orient-pill:checked,
+window.sersif-theme-cyan#sersifPageConfigModal .sersif-modal-color-btn:checked,
+window.sersif-theme-cyan#sersifPageConfigModal .sersif-modal-board-card:checked,
+window.sersif-theme-cyan#sersifPageConfigModal .sersif-modal-paper-card:checked,
+window.sersif-theme-cyan#sersifPageConfigModal .sersif-modal-brand-card:checked,
+window.sersif-theme-cyan#sersifSettingsModal .sersif-modal-special-row:checked,
+window.sersif-theme-cyan#sersifPageConfigModal .sersif-modal-special-row:checked,
+window#mainWindow.sersif-theme-cyan popover .sersif-pop-tile:checked,
+window#mainWindow.sersif-theme-cyan popover .sersif-pop-thumb-btn:checked,
+window#mainWindow.sersif-theme-cyan popover .sersif-pop-special-pill:checked,
+window#mainWindow.sersif-theme-cyan popover .sersif-pop-orient-btn:checked,
+window#mainWindow.sersif-theme-cyan popover .sersif-pop-swatch:checked,
+window#mainWindow.sersif-theme-cyan #sersifPenPopover .sersif-pen-line-pill:checked {
+	border-color: #0891b2;
+	background-color: #ecfeff;
+	color: #0e7490;
+	box-shadow: 0 0 0 2px rgba(8, 145, 178, 0.14);
+}
+window.sersif-theme-cyan#sersifSettingsModal .sersif-modal-sec-ico,
+window.sersif-theme-cyan#sersifPageConfigModal .sersif-modal-sec-ico,
+window.sersif-theme-cyan#sersifPageConfigModal .sersif-swatch-check-dark,
+window.sersif-theme-cyan#sersifSettingsModal .sersif-modal-btn-cancel,
+window.sersif-theme-cyan#sersifPageConfigModal .sersif-modal-btn-cancel,
+window.sersif-theme-cyan#sersifPageConfigModal .sersif-modal-cfg-btn {
+	color: #0e7490;
+}
+window.sersif-theme-cyan#sersifSettingsModal .sersif-modal-btn-cancel,
+window.sersif-theme-cyan#sersifPageConfigModal .sersif-modal-btn-cancel,
+window.sersif-theme-cyan#sersifPageConfigModal .sersif-modal-cfg-btn {
+	background-color: #ecfeff;
+	border-color: #a5f3fc;
+}
+window#mainWindow.sersif-theme-cyan #sersifPenPopover scale highlight {
+	background-color: #0891b2;
+}
+window#mainWindow.sersif-theme-cyan #sersifPenPopover scale slider {
+	border-color: #0891b2;
+}
+
+/* --- Violet Royal : Modals & Popovers --- */
+window.sersif-theme-violet#sersifSettingsModal #sersifModalHeader,
+window.sersif-theme-violet#sersifPageConfigModal #sersifModalHeader {
+	background-color: #3b0f70;
+	background-image: linear-gradient(135deg, #7c3aed 0%, #4c1d95 68%, #210942 100%);
+	border-bottom-color: rgba(216, 180, 254, 0.50);
+}
+window.sersif-theme-violet#sersifSettingsModal #sersifModalNav,
+window.sersif-theme-violet#sersifPageConfigModal #sersifModalNav {
+	background-color: #f8f5fc;
+	border-right-color: #e9dff5;
+}
+window.sersif-theme-violet#sersifSettingsModal .sersif-modal-nav-btn:hover,
+window.sersif-theme-violet#sersifPageConfigModal .sersif-modal-nav-btn:hover {
+	background-color: #f3e8ff;
+	color: #6d28d9;
+}
+window.sersif-theme-violet#sersifSettingsModal .sersif-modal-nav-btn:checked,
+window.sersif-theme-violet#sersifPageConfigModal .sersif-modal-nav-btn:checked,
+window.sersif-theme-violet#sersifSettingsModal .sersif-pop-btn-primary,
+window.sersif-theme-violet#sersifPageConfigModal .sersif-pop-btn-primary,
+window#mainWindow.sersif-theme-violet popover .sersif-pop-btn-primary,
+window.sersif-theme-violet#sersifSettingsModal .sersif-modal-check-badge,
+window.sersif-theme-violet#sersifPageConfigModal .sersif-modal-check-badge,
+window.sersif-theme-violet#sersifSettingsModal .sersif-theme-card:checked .sersif-theme-badge,
+window.sersif-theme-violet#sersifPageConfigModal switch:checked,
+window#mainWindow.sersif-theme-violet #sersifPenPopover switch:checked {
+	background-color: #7c3aed;
+	background-image: linear-gradient(135deg, #9333ea 0%, #6d28d9 100%);
+	color: #ffffff;
+	box-shadow: 0 2px 6px rgba(124, 58, 237, 0.28);
+}
+window.sersif-theme-violet#sersifSettingsModal .sersif-pop-badge,
+window.sersif-theme-violet#sersifPageConfigModal .sersif-pop-badge,
+window#mainWindow.sersif-theme-violet popover .sersif-pop-badge {
+	background-color: #f5f3ff;
+	color: #6d28d9;
+	border-color: #ddd6fe;
+}
+window.sersif-theme-violet#sersifSettingsModal .sersif-theme-card:checked,
+window.sersif-theme-violet#sersifPageConfigModal .sersif-modal-orient-pill:checked,
+window.sersif-theme-violet#sersifPageConfigModal .sersif-modal-color-btn:checked,
+window.sersif-theme-violet#sersifPageConfigModal .sersif-modal-board-card:checked,
+window.sersif-theme-violet#sersifPageConfigModal .sersif-modal-paper-card:checked,
+window.sersif-theme-violet#sersifPageConfigModal .sersif-modal-brand-card:checked,
+window.sersif-theme-violet#sersifSettingsModal .sersif-modal-special-row:checked,
+window.sersif-theme-violet#sersifPageConfigModal .sersif-modal-special-row:checked,
+window#mainWindow.sersif-theme-violet popover .sersif-pop-tile:checked,
+window#mainWindow.sersif-theme-violet popover .sersif-pop-thumb-btn:checked,
+window#mainWindow.sersif-theme-violet popover .sersif-pop-special-pill:checked,
+window#mainWindow.sersif-theme-violet popover .sersif-pop-orient-btn:checked,
+window#mainWindow.sersif-theme-violet popover .sersif-pop-swatch:checked,
+window#mainWindow.sersif-theme-violet #sersifPenPopover .sersif-pen-line-pill:checked {
+	border-color: #7c3aed;
+	background-color: #f5f3ff;
+	color: #5b21b6;
+	box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.14);
+}
+window.sersif-theme-violet#sersifSettingsModal .sersif-modal-sec-ico,
+window.sersif-theme-violet#sersifPageConfigModal .sersif-modal-sec-ico,
+window.sersif-theme-violet#sersifPageConfigModal .sersif-swatch-check-dark,
+window.sersif-theme-violet#sersifSettingsModal .sersif-modal-btn-cancel,
+window.sersif-theme-violet#sersifPageConfigModal .sersif-modal-btn-cancel,
+window.sersif-theme-violet#sersifPageConfigModal .sersif-modal-cfg-btn {
+	color: #6d28d9;
+}
+window.sersif-theme-violet#sersifSettingsModal .sersif-modal-btn-cancel,
+window.sersif-theme-violet#sersifPageConfigModal .sersif-modal-btn-cancel,
+window.sersif-theme-violet#sersifPageConfigModal .sersif-modal-cfg-btn {
+	background-color: #f5f3ff;
+	border-color: #ddd6fe;
+}
+window#mainWindow.sersif-theme-violet #sersifPenPopover scale highlight {
+	background-color: #7c3aed;
+}
+window#mainWindow.sersif-theme-violet #sersifPenPopover scale slider {
+	border-color: #7c3aed;
+}
+
+/* --- Or & Ambre Royal : Modals & Popovers --- */
+window.sersif-theme-gold#sersifSettingsModal #sersifModalHeader,
+window.sersif-theme-gold#sersifPageConfigModal #sersifModalHeader {
+	background-color: #452608;
+	background-image: linear-gradient(135deg, #b45309 0%, #63380b 68%, #291605 100%);
+	border-bottom-color: rgba(253, 224, 71, 0.50);
+}
+window.sersif-theme-gold#sersifSettingsModal #sersifModalNav,
+window.sersif-theme-gold#sersifPageConfigModal #sersifModalNav {
+	background-color: #fcf9f2;
+	border-right-color: #efe5cf;
+}
+window.sersif-theme-gold#sersifSettingsModal .sersif-modal-nav-btn:hover,
+window.sersif-theme-gold#sersifPageConfigModal .sersif-modal-nav-btn:hover {
+	background-color: #fef3c7;
+	color: #92400e;
+}
+window.sersif-theme-gold#sersifSettingsModal .sersif-modal-nav-btn:checked,
+window.sersif-theme-gold#sersifPageConfigModal .sersif-modal-nav-btn:checked,
+window.sersif-theme-gold#sersifSettingsModal .sersif-pop-btn-primary,
+window.sersif-theme-gold#sersifPageConfigModal .sersif-pop-btn-primary,
+window#mainWindow.sersif-theme-gold popover .sersif-pop-btn-primary,
+window.sersif-theme-gold#sersifSettingsModal .sersif-modal-check-badge,
+window.sersif-theme-gold#sersifPageConfigModal .sersif-modal-check-badge,
+window.sersif-theme-gold#sersifSettingsModal .sersif-theme-card:checked .sersif-theme-badge,
+window.sersif-theme-gold#sersifPageConfigModal switch:checked,
+window#mainWindow.sersif-theme-gold #sersifPenPopover switch:checked {
+	background-color: #b45309;
+	background-image: linear-gradient(135deg, #d97706 0%, #92400e 100%);
+	color: #ffffff;
+	box-shadow: 0 2px 6px rgba(180, 83, 9, 0.28);
+}
+window.sersif-theme-gold#sersifSettingsModal .sersif-pop-badge,
+window.sersif-theme-gold#sersifPageConfigModal .sersif-pop-badge,
+window#mainWindow.sersif-theme-gold popover .sersif-pop-badge {
+	background-color: #fffbeb;
+	color: #92400e;
+	border-color: #fde68a;
+}
+window.sersif-theme-gold#sersifSettingsModal .sersif-theme-card:checked,
+window.sersif-theme-gold#sersifPageConfigModal .sersif-modal-orient-pill:checked,
+window.sersif-theme-gold#sersifPageConfigModal .sersif-modal-color-btn:checked,
+window.sersif-theme-gold#sersifPageConfigModal .sersif-modal-board-card:checked,
+window.sersif-theme-gold#sersifPageConfigModal .sersif-modal-paper-card:checked,
+window.sersif-theme-gold#sersifPageConfigModal .sersif-modal-brand-card:checked,
+window.sersif-theme-gold#sersifSettingsModal .sersif-modal-special-row:checked,
+window.sersif-theme-gold#sersifPageConfigModal .sersif-modal-special-row:checked,
+window#mainWindow.sersif-theme-gold popover .sersif-pop-tile:checked,
+window#mainWindow.sersif-theme-gold popover .sersif-pop-thumb-btn:checked,
+window#mainWindow.sersif-theme-gold popover .sersif-pop-special-pill:checked,
+window#mainWindow.sersif-theme-gold popover .sersif-pop-orient-btn:checked,
+window#mainWindow.sersif-theme-gold popover .sersif-pop-swatch:checked,
+window#mainWindow.sersif-theme-gold #sersifPenPopover .sersif-pen-line-pill:checked {
+	border-color: #b45309;
+	background-color: #fffbeb;
+	color: #92400e;
+	box-shadow: 0 0 0 2px rgba(180, 83, 9, 0.14);
+}
+window.sersif-theme-gold#sersifSettingsModal .sersif-modal-sec-ico,
+window.sersif-theme-gold#sersifPageConfigModal .sersif-modal-sec-ico,
+window.sersif-theme-gold#sersifPageConfigModal .sersif-swatch-check-dark,
+window.sersif-theme-gold#sersifSettingsModal .sersif-modal-btn-cancel,
+window.sersif-theme-gold#sersifPageConfigModal .sersif-modal-btn-cancel,
+window.sersif-theme-gold#sersifPageConfigModal .sersif-modal-cfg-btn {
+	color: #92400e;
+}
+window.sersif-theme-gold#sersifSettingsModal .sersif-modal-btn-cancel,
+window.sersif-theme-gold#sersifPageConfigModal .sersif-modal-btn-cancel,
+window.sersif-theme-gold#sersifPageConfigModal .sersif-modal-cfg-btn {
+	background-color: #fffbeb;
+	border-color: #fde68a;
+}
+window#mainWindow.sersif-theme-gold #sersifPenPopover scale highlight {
+	background-color: #b45309;
+}
+window#mainWindow.sersif-theme-gold #sersifPenPopover scale slider {
+	border-color: #b45309;
+}
+
+/* --- Blanc Classique : Modals & Popovers Neutres --- */
+window.sersif-theme-light#sersifSettingsModal #sersifModalHeader,
+window.sersif-theme-light#sersifPageConfigModal #sersifModalHeader {
+	background-color: #1e293b;
+	background-image: linear-gradient(135deg, #334155 0%, #1e293b 100%);
+	border-bottom-color: #cbd5e1;
+}
+window.sersif-theme-light#sersifSettingsModal #sersifModalNav,
+window.sersif-theme-light#sersifPageConfigModal #sersifModalNav {
+	background-color: #f8fafc;
+	border-right-color: #e2e8f0;
+}
+window.sersif-theme-light#sersifSettingsModal .sersif-modal-nav-btn:hover,
+window.sersif-theme-light#sersifPageConfigModal .sersif-modal-nav-btn:hover {
+	background-color: #e2e8f0;
+	color: #0f172a;
+}
+window.sersif-theme-light#sersifSettingsModal .sersif-modal-nav-btn:checked,
+window.sersif-theme-light#sersifPageConfigModal .sersif-modal-nav-btn:checked,
+window.sersif-theme-light#sersifSettingsModal .sersif-pop-btn-primary,
+window.sersif-theme-light#sersifPageConfigModal .sersif-pop-btn-primary,
+window#mainWindow.sersif-theme-light popover .sersif-pop-btn-primary,
+window.sersif-theme-light#sersifSettingsModal .sersif-modal-check-badge,
+window.sersif-theme-light#sersifPageConfigModal .sersif-modal-check-badge,
+window.sersif-theme-light#sersifSettingsModal .sersif-theme-card:checked .sersif-theme-badge,
+window.sersif-theme-light#sersifPageConfigModal switch:checked,
+window#mainWindow.sersif-theme-light #sersifPenPopover switch:checked {
+	background-color: #1e293b;
+	background-image: none;
+	color: #ffffff;
+	box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
+}
+window.sersif-theme-light#sersifSettingsModal .sersif-pop-badge,
+window.sersif-theme-light#sersifPageConfigModal .sersif-pop-badge,
+window#mainWindow.sersif-theme-light popover .sersif-pop-badge {
+	background-color: #f1f5f9;
+	color: #1e293b;
+	border-color: #cbd5e1;
+}
+window.sersif-theme-light#sersifSettingsModal .sersif-theme-card:checked,
+window.sersif-theme-light#sersifPageConfigModal .sersif-modal-orient-pill:checked,
+window.sersif-theme-light#sersifPageConfigModal .sersif-modal-color-btn:checked,
+window.sersif-theme-light#sersifPageConfigModal .sersif-modal-board-card:checked,
+window.sersif-theme-light#sersifPageConfigModal .sersif-modal-paper-card:checked,
+window.sersif-theme-light#sersifPageConfigModal .sersif-modal-brand-card:checked,
+window.sersif-theme-light#sersifSettingsModal .sersif-modal-special-row:checked,
+window.sersif-theme-light#sersifPageConfigModal .sersif-modal-special-row:checked,
+window#mainWindow.sersif-theme-light popover .sersif-pop-tile:checked,
+window#mainWindow.sersif-theme-light popover .sersif-pop-thumb-btn:checked,
+window#mainWindow.sersif-theme-light popover .sersif-pop-special-pill:checked,
+window#mainWindow.sersif-theme-light popover .sersif-pop-orient-btn:checked,
+window#mainWindow.sersif-theme-light popover .sersif-pop-swatch:checked,
+window#mainWindow.sersif-theme-light #sersifPenPopover .sersif-pen-line-pill:checked {
+	border-color: #334155;
+	background-color: #f1f5f9;
+	color: #0f172a;
+	box-shadow: 0 0 0 2px rgba(51, 65, 85, 0.12);
+}
+window.sersif-theme-light#sersifSettingsModal .sersif-modal-sec-ico,
+window.sersif-theme-light#sersifPageConfigModal .sersif-modal-sec-ico,
+window.sersif-theme-light#sersifPageConfigModal .sersif-swatch-check-dark,
+window.sersif-theme-light#sersifSettingsModal .sersif-modal-btn-cancel,
+window.sersif-theme-light#sersifPageConfigModal .sersif-modal-btn-cancel,
+window.sersif-theme-light#sersifPageConfigModal .sersif-modal-cfg-btn {
+	color: #334155;
+}
+window.sersif-theme-light#sersifSettingsModal .sersif-modal-btn-cancel,
+window.sersif-theme-light#sersifPageConfigModal .sersif-modal-btn-cancel,
+window.sersif-theme-light#sersifPageConfigModal .sersif-modal-cfg-btn {
+	background-color: #f1f5f9;
+	border-color: #cbd5e1;
+}
+window#mainWindow.sersif-theme-light #sidebar .sersif-sidebar-top-row {
+	border-bottom-color: #cbd5e1;
+}
+window#mainWindow.sersif-theme-light #sidebar #bxSidebarTopActions button,
+window#mainWindow.sersif-theme-light #sidebar #bxSidebarTopActions button.sersif-sidebar-tab-btn,
+window#mainWindow.sersif-theme-light #sidebar #buttonCloseSidebar,
+window#mainWindow.sersif-theme-light #sidebar .sersif-sidebar-bottom-bar button {
+	background-color: #f1f5f9;
+	border-color: #cbd5e1;
+	color: #1e293b;
+}
+window#mainWindow.sersif-theme-light #sidebar #bxSidebarTopActions button:checked,
+window#mainWindow.sersif-theme-light #sidebar #bxSidebarTopActions button.sersif-sidebar-tab-btn:checked,
+window#mainWindow.sersif-theme-light #sidebar .sersif-sidebar-bottom-bar button.sersif-sidebar-add-btn {
+	background-color: #cbd5e1;
+	background-image: none;
+	border-color: #475569;
+	color: #0f172a;
+	box-shadow: none;
+}
+
+/* --- Dark Mode Pro : Modals & Popovers Obsidian --- */
+window.sersif-theme-dark#sersifSettingsModal .sersif-modal-root,
+window.sersif-theme-dark#sersifPageConfigModal .sersif-modal-root,
+window.sersif-theme-dark#sersifSettingsModal .sersif-modal-page,
+window.sersif-theme-dark#sersifPageConfigModal .sersif-modal-page,
+window#mainWindow.sersif-theme-dark #sersifNewPagePopover,
+window#mainWindow.sersif-theme-dark #sersifPenPopover,
+window#mainWindow.sersif-theme-dark popover .sersif-pop-root {
+	background-color: #161b22;
+	border-color: rgba(255, 255, 255, 0.14);
+	color: #e2e8f0;
+}
+window.sersif-theme-dark#sersifSettingsModal #sersifModalHeader,
+window.sersif-theme-dark#sersifPageConfigModal #sersifModalHeader {
+	background-color: #0d1117;
+	background-image: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+	border-bottom-color: rgba(56, 189, 248, 0.35);
+}
+window.sersif-theme-dark#sersifSettingsModal #sersifModalNav,
+window.sersif-theme-dark#sersifPageConfigModal #sersifModalNav,
+window.sersif-theme-dark#sersifSettingsModal #sersifModalFooter,
+window.sersif-theme-dark#sersifPageConfigModal #sersifModalFooter {
+	background-color: #0d1117;
+	border-color: rgba(255, 255, 255, 0.10);
+}
+window.sersif-theme-dark#sersifSettingsModal .sersif-modal-card,
+window.sersif-theme-dark#sersifPageConfigModal .sersif-modal-card,
+window.sersif-theme-dark#sersifSettingsModal .sersif-theme-card,
+window.sersif-theme-dark#sersifPageConfigModal .sersif-modal-orient-pill,
+window.sersif-theme-dark#sersifPageConfigModal .sersif-modal-board-card,
+window.sersif-theme-dark#sersifPageConfigModal .sersif-modal-paper-card,
+window.sersif-theme-dark#sersifPageConfigModal .sersif-modal-brand-card,
+window.sersif-theme-dark#sersifSettingsModal .sersif-modal-special-row,
+window.sersif-theme-dark#sersifPageConfigModal .sersif-modal-special-row {
+	background-color: #21262d;
+	border-color: rgba(255, 255, 255, 0.12);
+	color: #e2e8f0;
+}
+window.sersif-theme-dark#sersifSettingsModal .sersif-modal-sec-lbl,
+window.sersif-theme-dark#sersifPageConfigModal .sersif-modal-sec-lbl,
+window.sersif-theme-dark#sersifSettingsModal .sersif-theme-title,
+window.sersif-theme-dark#sersifPageConfigModal .sersif-modal-paper-lbl,
+window.sersif-theme-dark#sersifSettingsModal .sersif-modal-nav-btn,
+window.sersif-theme-dark#sersifPageConfigModal .sersif-modal-nav-btn,
+window.sersif-theme-dark#sersifSettingsModal .sersif-pop-inline-lbl,
+window.sersif-theme-dark#sersifPageConfigModal .sersif-pop-inline-lbl,
+window#mainWindow.sersif-theme-dark popover .sersif-pop-title,
+window#mainWindow.sersif-theme-dark popover .sersif-pop-section,
+window#mainWindow.sersif-theme-dark popover .sersif-pop-inline-lbl {
+	color: #e2e8f0;
+}
+window.sersif-theme-dark#sersifSettingsModal .sersif-theme-badge {
+	background-color: #30363d;
+	color: #cbd5e1;
+}
+window.sersif-theme-dark#sersifSettingsModal .sersif-modal-nav-btn:hover,
+window.sersif-theme-dark#sersifPageConfigModal .sersif-modal-nav-btn:hover {
+	background-color: rgba(56, 189, 248, 0.14);
+	color: #7dd3fc;
+}
+window.sersif-theme-dark#sersifSettingsModal .sersif-modal-nav-btn:checked,
+window.sersif-theme-dark#sersifPageConfigModal .sersif-modal-nav-btn:checked,
+window.sersif-theme-dark#sersifSettingsModal .sersif-pop-btn-primary,
+window.sersif-theme-dark#sersifPageConfigModal .sersif-pop-btn-primary,
+window#mainWindow.sersif-theme-dark popover .sersif-pop-btn-primary,
+window.sersif-theme-dark#sersifSettingsModal .sersif-modal-check-badge,
+window.sersif-theme-dark#sersifPageConfigModal .sersif-modal-check-badge,
+window.sersif-theme-dark#sersifSettingsModal .sersif-theme-card:checked .sersif-theme-badge,
+window.sersif-theme-dark#sersifPageConfigModal switch:checked,
+window#mainWindow.sersif-theme-dark #sersifPenPopover switch:checked {
+	background-color: #2563eb;
+	background-image: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+	color: #ffffff;
+	box-shadow: 0 2px 6px rgba(37, 99, 235, 0.35);
+}
+window.sersif-theme-dark#sersifSettingsModal .sersif-pop-badge,
+window.sersif-theme-dark#sersifPageConfigModal .sersif-pop-badge,
+window#mainWindow.sersif-theme-dark popover .sersif-pop-badge {
+	background-color: rgba(56, 189, 248, 0.16);
+	color: #7dd3fc;
+	border-color: rgba(56, 189, 248, 0.38);
+}
+window.sersif-theme-dark#sersifSettingsModal .sersif-theme-card:checked,
+window.sersif-theme-dark#sersifPageConfigModal .sersif-modal-orient-pill:checked,
+window.sersif-theme-dark#sersifPageConfigModal .sersif-modal-color-btn:checked,
+window.sersif-theme-dark#sersifPageConfigModal .sersif-modal-board-card:checked,
+window.sersif-theme-dark#sersifPageConfigModal .sersif-modal-paper-card:checked,
+window.sersif-theme-dark#sersifPageConfigModal .sersif-modal-brand-card:checked,
+window.sersif-theme-dark#sersifSettingsModal .sersif-modal-special-row:checked,
+window.sersif-theme-dark#sersifPageConfigModal .sersif-modal-special-row:checked,
+window#mainWindow.sersif-theme-dark popover .sersif-pop-tile:checked,
+window#mainWindow.sersif-theme-dark popover .sersif-pop-thumb-btn:checked,
+window#mainWindow.sersif-theme-dark popover .sersif-pop-special-pill:checked,
+window#mainWindow.sersif-theme-dark popover .sersif-pop-orient-btn:checked,
+window#mainWindow.sersif-theme-dark popover .sersif-pop-swatch:checked,
+window#mainWindow.sersif-theme-dark #sersifPenPopover .sersif-pen-line-pill:checked {
+	border-color: #38bdf8;
+	background-color: rgba(2, 132, 199, 0.28);
+	color: #ffffff;
+	box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.22);
+}
+window.sersif-theme-dark#sersifSettingsModal .sersif-modal-sec-ico,
+window.sersif-theme-dark#sersifPageConfigModal .sersif-modal-sec-ico,
+window.sersif-theme-dark#sersifPageConfigModal .sersif-swatch-check-dark,
+window.sersif-theme-dark#sersifSettingsModal .sersif-modal-btn-cancel,
+window.sersif-theme-dark#sersifPageConfigModal .sersif-modal-btn-cancel,
+window.sersif-theme-dark#sersifPageConfigModal .sersif-modal-cfg-btn {
+	color: #7dd3fc;
+}
+window.sersif-theme-dark#sersifSettingsModal .sersif-modal-btn-cancel,
+window.sersif-theme-dark#sersifPageConfigModal .sersif-modal-btn-cancel,
+window.sersif-theme-dark#sersifPageConfigModal .sersif-modal-cfg-btn {
+	background-color: #21262d;
+	border-color: rgba(125, 211, 252, 0.35);
+}
+window#mainWindow.sersif-theme-dark #sersifPenPopover scale highlight {
+	background-color: #38bdf8;
+}
+window#mainWindow.sersif-theme-dark #sersifPenPopover scale slider {
+	border-color: #38bdf8;
+}
+
+/* --- Cyan / Violet / Gold / Dark : Onglets & Actions Sidebar --- */
+window#mainWindow.sersif-theme-cyan #sidebar .sersif-sidebar-top-row { border-bottom-color: rgba(103, 232, 249, 0.18); }
+window#mainWindow.sersif-theme-cyan #sidebar #bxSidebarTopActions button:checked,
+window#mainWindow.sersif-theme-cyan #sidebar #bxSidebarTopActions button.sersif-sidebar-tab-btn:checked,
+window#mainWindow.sersif-theme-cyan #sidebar .sersif-sidebar-bottom-bar button.sersif-sidebar-add-btn {
+	background-color: rgba(6, 182, 212, 0.45);
+	background-image: linear-gradient(180deg, #06b6d4 0%, #0e7490 100%);
+	border-color: #67e8f9;
+	box-shadow: 0 0 8px rgba(34, 211, 238, 0.42);
+}
+window#mainWindow.sersif-theme-violet #sidebar .sersif-sidebar-top-row { border-bottom-color: rgba(216, 180, 254, 0.18); }
+window#mainWindow.sersif-theme-violet #sidebar #bxSidebarTopActions button:checked,
+window#mainWindow.sersif-theme-violet #sidebar #bxSidebarTopActions button.sersif-sidebar-tab-btn:checked,
+window#mainWindow.sersif-theme-violet #sidebar .sersif-sidebar-bottom-bar button.sersif-sidebar-add-btn {
+	background-color: rgba(147, 51, 234, 0.48);
+	background-image: linear-gradient(180deg, #9333ea 0%, #6b21a8 100%);
+	border-color: #d8b4fe;
+	box-shadow: 0 0 8px rgba(192, 132, 252, 0.45);
+}
+window#mainWindow.sersif-theme-gold #sidebar .sersif-sidebar-top-row { border-bottom-color: rgba(253, 224, 71, 0.18); }
+window#mainWindow.sersif-theme-gold #sidebar #bxSidebarTopActions button:checked,
+window#mainWindow.sersif-theme-gold #sidebar #bxSidebarTopActions button.sersif-sidebar-tab-btn:checked,
+window#mainWindow.sersif-theme-gold #sidebar .sersif-sidebar-bottom-bar button.sersif-sidebar-add-btn {
+	background-color: rgba(217, 119, 6, 0.48);
+	background-image: linear-gradient(180deg, #d97706 0%, #b45309 100%);
+	border-color: #fde68a;
+	box-shadow: 0 0 8px rgba(251, 191, 36, 0.45);
+}
+window#mainWindow.sersif-theme-dark #sidebar .sersif-sidebar-top-row { border-bottom-color: rgba(255, 255, 255, 0.10); }
+window#mainWindow.sersif-theme-dark #sidebar #bxSidebarTopActions button:checked,
+window#mainWindow.sersif-theme-dark #sidebar #bxSidebarTopActions button.sersif-sidebar-tab-btn:checked,
+window#mainWindow.sersif-theme-dark #sidebar .sersif-sidebar-bottom-bar button.sersif-sidebar-add-btn {
+	background-color: rgba(2, 132, 199, 0.48);
+	background-image: linear-gradient(180deg, #0284c7 0%, #0369a1 100%);
+	border-color: #7dd3fc;
+	box-shadow: 0 0 8px rgba(56, 189, 248, 0.42);
+}
+
+/* Poignée tiroir par thème */
+window#mainWindow.sersif-theme-cyan button#sersifDrawerHandleBtn {
+	background-color: rgba(4, 29, 38, 0.90);
+	background-image: linear-gradient(180deg, rgba(12, 74, 110, 0.85) 0%, rgba(4, 29, 38, 0.94) 100%);
+	border-color: rgba(103, 232, 249, 0.42);
+	color: #ecfeff;
+}
+window#mainWindow.sersif-theme-cyan button#sersifDrawerHandleBtn:hover {
+	box-shadow: 2px 0px 14px rgba(34, 211, 238, 0.50);
+	border-color: #67e8f9;
+}
+
+window#mainWindow.sersif-theme-violet button#sersifDrawerHandleBtn {
+	background-color: rgba(22, 7, 45, 0.90);
+	background-image: linear-gradient(180deg, rgba(88, 28, 135, 0.85) 0%, rgba(22, 7, 45, 0.94) 100%);
+	border-color: rgba(216, 180, 254, 0.42);
+	color: #f5f3ff;
+}
+window#mainWindow.sersif-theme-violet button#sersifDrawerHandleBtn:hover {
+	box-shadow: 2px 0px 14px rgba(192, 132, 252, 0.50);
+	border-color: #d8b4fe;
+}
+
+window#mainWindow.sersif-theme-gold button#sersifDrawerHandleBtn {
+	background-color: rgba(28, 15, 4, 0.90);
+	background-image: linear-gradient(180deg, rgba(120, 53, 15, 0.85) 0%, rgba(28, 15, 4, 0.94) 100%);
+	border-color: rgba(253, 224, 71, 0.42);
+	color: #fffbeb;
+}
+window#mainWindow.sersif-theme-gold button#sersifDrawerHandleBtn:hover {
+	box-shadow: 2px 0px 14px rgba(251, 191, 36, 0.50);
+	border-color: #fde68a;
+}
+
+window#mainWindow.sersif-theme-light button#sersifDrawerHandleBtn {
+	background-color: rgba(248, 250, 252, 0.94);
+	background-image: none;
+	border-color: #94a3b8;
+	color: #1e293b;
+	box-shadow: 2px 0px 8px rgba(15, 23, 42, 0.14);
+}
+window#mainWindow.sersif-theme-light button#sersifDrawerHandleBtn:hover {
+	background-color: #e2e8f0;
+	border-color: #475569;
+	box-shadow: 2px 0px 10px rgba(15, 23, 42, 0.22);
+}
+
+window#mainWindow.sersif-theme-dark button#sersifDrawerHandleBtn {
+	background-color: rgba(22, 27, 34, 0.92);
+	background-image: none;
+	border-color: rgba(125, 211, 252, 0.36);
+	color: #e2e8f0;
+}
+window#mainWindow.sersif-theme-dark button#sersifDrawerHandleBtn:hover {
+	border-color: #7dd3fc;
+	box-shadow: 2px 0px 14px rgba(56, 189, 248, 0.44);
 }

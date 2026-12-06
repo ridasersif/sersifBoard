@@ -200,14 +200,8 @@ void PageBackgroundChangeController::applyBoardColorToPage(size_t pageNum, Color
     doc->unlock();
 
     this->boardColorForNewPages = color;
-    // Ajuster la couleur du stylo et texte automatiquement selon le tableau
-    Color ink = isDarkBoardColor(color) ? Color{0xf8fafcU} : Color{0x000000U};
-    if (auto* th = control->getToolHandler()) {
-        if (th->getToolType() == TOOL_PEN || th->getToolType() == TOOL_TEXT) {
-            th->setColor(ink, false);
-        }
-        th->getTool(TOOL_PEN).setColor(ink);
-        th->getTool(TOOL_TEXT).setColor(ink);
+    if (pageNum == control->getCurrentPageNo()) {
+        control->applyAdaptivePaletteForBoardColor(color, true);
     }
     control->firePageChanged(pageNum);
 }
@@ -220,6 +214,7 @@ void PageBackgroundChangeController::applyBoardColorToAllPages(Color color) {
     for (size_t p = 0; p < nbPages; p++) {
         applyBoardColorToPage(p, color);
     }
+    control->applyAdaptivePaletteForBoardColor(color, true);
 }
 
 static int classifyBrandingImage(const Image* img, double pw, double ph) {
@@ -561,4 +556,6 @@ void PageBackgroundChangeController::pageSelected(size_t page) {
     }
 
     control->getWindow()->getMenubar()->getPageTypeSubmenu().setSelectedPT(current->getBackgroundType());
+    const Color boardCol = current->getBackgroundType().isSpecial() ? Color{0xFFFFFFU} : current->getBackgroundColor();
+    control->applyAdaptivePaletteForBoardColor(boardCol, false);
 }

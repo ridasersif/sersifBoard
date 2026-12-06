@@ -27,14 +27,14 @@ struct WritingPreset {
 };
 
 constexpr std::array<WritingPreset, 4> WRITING_PRESETS = {{
-        {"Direct (Brut)", "0% filtre • Tracés bruts", StrokeStabilizer::AveragingMethod::NONE,
-         StrokeStabilizer::Preprocessor::NONE, 0.35, 0.80, 4, 0.25, 3.0, 0, true},
-        {"Écriture Douce ★", "Tablette fluide • Zéro déformation", StrokeStabilizer::AveragingMethod::VELOCITY_GAUSSIAN,
-         StrokeStabilizer::Preprocessor::NONE, 1.45, 0.90, 12, 0.35, 3.8, 38, true},
+        {"Direct (Brut)", "0% latence • Suivi 1:1 instantané", StrokeStabilizer::AveragingMethod::NONE,
+         StrokeStabilizer::Preprocessor::NONE, 0.30, 0.60, 2, 0.25, 2.5, 0, true},
+        {"Écriture Douce ★", "Zéro lag (<4ms) • Lissage léger", StrokeStabilizer::AveragingMethod::VELOCITY_GAUSSIAN,
+         StrokeStabilizer::Preprocessor::NONE, 0.65, 0.80, 3, 0.30, 3.2, 22, true},
         {"Calligraphie", "Plume souple • Courbes veloutées", StrokeStabilizer::AveragingMethod::VELOCITY_GAUSSIAN,
-         StrokeStabilizer::Preprocessor::INERTIA, 2.60, 1.10, 16, 0.45, 4.2, 72, true},
-        {"Maths & Schémas", "Traits nets • Angles précis", StrokeStabilizer::AveragingMethod::ARITHMETIC,
-         StrokeStabilizer::Preprocessor::NONE, 1.00, 0.80, 3, 0.30, 3.2, 22, true},
+         StrokeStabilizer::Preprocessor::INERTIA, 1.80, 1.00, 7, 0.42, 4.0, 68, true},
+        {"Maths & Schémas", "Traits nets • Réactivité immédiate", StrokeStabilizer::AveragingMethod::ARITHMETIC,
+         StrokeStabilizer::Preprocessor::NONE, 0.55, 0.70, 2, 0.28, 3.0, 16, true},
 }};
 
 int detectActivePreset(const Settings* s) {
@@ -57,14 +57,14 @@ int detectActivePreset(const Settings* s) {
 
 int computeSmoothnessPct(const Settings* s) {
     if (!s) {
-        return 38;
+        return 22;
     }
     if (s->getStabilizerAveragingMethod() == StrokeStabilizer::AveragingMethod::NONE &&
         s->getStabilizerPreprocessor() == StrokeStabilizer::Preprocessor::NONE) {
         return 0;
     }
-    double norm = (s->getStabilizerSigma() - 0.35) / 2.85;
-    return std::clamp(static_cast<int>(std::lround(norm * 100.0)), 10, 100);
+    double norm = (s->getStabilizerSigma() - 0.30) / 2.20;
+    return std::clamp(static_cast<int>(std::lround(norm * 100.0)), 8, 100);
 }
 
 void applySmoothnessValue(Settings* s, int pct) {
@@ -83,11 +83,11 @@ void applySmoothnessValue(Settings* s, int pct) {
     if (s->getStabilizerPreprocessor() == StrokeStabilizer::Preprocessor::DEADZONE) {
         s->setStabilizerPreprocessor(StrokeStabilizer::Preprocessor::NONE);
     }
-    s->setStabilizerSigma(0.35 + t * 2.85);
-    s->setStabilizerDeadzoneRadius(0.80);
-    s->setStabilizerBuffersize(static_cast<size_t>(std::max<long>(3, std::lround(3.0 + t * 13.0))));
-    s->setStabilizerDrag(0.26 + t * 0.28);
-    s->setStabilizerMass(3.0 + t * 2.5);
+    s->setStabilizerSigma(0.30 + t * 2.20);
+    s->setStabilizerDeadzoneRadius(0.70);
+    s->setStabilizerBuffersize(static_cast<size_t>(std::max<long>(2, std::lround(2.0 + t * 8.0))));
+    s->setStabilizerDrag(0.26 + t * 0.24);
+    s->setStabilizerMass(2.8 + t * 2.0);
     s->setStabilizerCuspDetection(true);
     s->setStabilizerFinalizeStroke(true);
 }

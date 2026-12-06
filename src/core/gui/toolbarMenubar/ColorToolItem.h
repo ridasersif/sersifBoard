@@ -60,4 +60,6 @@ private:
     NamedColor namedColor;
     xoj::util::GVariantSPtr target;       ///< Contains the color in ARGB as a uint32_t
     std::optional<Color> secondaryColor;  //< color for small disk when recoloring is active
+    GtkWidget* colorButton = nullptr;
+    GtkCssProvider* ringCssProvider = nullptr;
 };

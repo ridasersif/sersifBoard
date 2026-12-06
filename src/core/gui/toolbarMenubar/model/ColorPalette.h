@@ -105,6 +105,8 @@ struct Palette {
      */
     void load_default();
 
+    void loadFromColors(std::vector<NamedColor> colors);
+
     /**
      * @brief Show a Dialog with only an OK button
      *

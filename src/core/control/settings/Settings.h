@@ -350,6 +350,9 @@ public:
     void setThemeVariant(ThemeVariant theme);
     ThemeVariant getThemeVariant() const;
 
+    void setSersifTheme(const std::string& theme);
+    const std::string& getSersifTheme() const;
+
     SidebarNumberingStyle getSidebarNumberingStyle() const;
     void setSidebarNumberingStyle(SidebarNumberingStyle numberingStyle);
 
@@ -703,6 +706,12 @@ private:
      * Follow system's default theme variant or force one or the other
      */
     ThemeVariant themeVariant;
+
+    /**
+     * Sersif Studio active visual theme id:
+     * "crimson" | "cyan" | "violet" | "gold" | "light" | "dark"
+     */
+    std::string sersifTheme = "crimson";
 
     /**
      * Sidebar page number style
