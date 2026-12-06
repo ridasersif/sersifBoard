@@ -23,40 +23,27 @@ window#mainWindow,
 }
 
 menu {
-	background-color: #2c0713;
-	border: 1px solid rgba(251, 113, 133, 0.28);
-	border-radius: 10px;
-	padding: 5px;
-	box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
-}
-
-menu menuitem,
-menu menuitem label,
-menu menuitem accelerator {
-	border-radius: 7px;
-	padding: 4px 10px;
-	color: #ffe4e6;
-	font-size: 12px;
-}
-
-menu menuitem:hover {
-	background-color: rgba(225, 29, 72, 0.34);
-	background-image: linear-gradient(90deg, rgba(225, 29, 72, 0.38), rgba(159, 18, 57, 0.24));
-	color: #ffffff;
+	border-radius: 12px;
+	padding: 6px;
 }
 
 menu separator {
-	background-color: rgba(255, 190, 205, 0.16);
-	margin: 4px 6px;
+	margin: 5px 8px;
+	min-height: 1px;
 }
 
 tooltip,
 tooltip.background {
-	background-color: #19030a;
-	color: #fff1f2;
-	border: 1px solid rgba(253, 164, 175, 0.26);
-	border-radius: 8px;
-	padding: 4px 9px;
+	background-color: #0f172a;
+	color: #f8fafc;
+	border: 1px solid rgba(148, 163, 184, 0.25);
+	border-radius: 9px;
+	padding: 5px 10px;
+}
+
+tooltip label {
+	color: #f8fafc;
+	font-size: 12px;
 }
 
 /* =========================================================
@@ -79,15 +66,22 @@ headerbar#sersifHeaderBar button.titlebutton {
 	background-color: transparent;
 	background-image: none;
 	border: none;
-	border-radius: 7px;
+	border-radius: 999px;
 	min-width: 28px;
-	min-height: 24px;
-	padding: 2px 6px;
+	min-height: 28px;
+	padding: 4px;
+	margin: 0px 2px;
 	box-shadow: none;
+	transition: background-color 140ms ease, color 140ms ease;
 }
 
 headerbar#sersifHeaderBar button.titlebutton:hover {
 	background-color: rgba(255, 255, 255, 0.16);
+	color: #ffffff;
+}
+
+headerbar#sersifHeaderBar button.titlebutton.close:hover {
+	background-color: #e11d48;
 	color: #ffffff;
 }
 
@@ -751,14 +745,14 @@ popover {
 }
 
 .sersif-pop-root {
-	padding: 12px 14px;
+	padding: 16px 18px;
 	background-color: #ffffff;
 	border-radius: 14px;
 }
 
 .sersif-pop-title {
 	font-weight: 700;
-	font-size: 13px;
+	font-size: 15px;
 	color: #0f172a;
 }
 
@@ -767,21 +761,21 @@ popover {
 	color: #881337;
 	border: 1px solid #fecdd3;
 	border-radius: 999px;
-	padding: 2px 9px;
+	padding: 3px 11px;
 	font-weight: 700;
-	font-size: 10px;
+	font-size: 11px;
 }
 
 .sersif-pop-section {
 	font-weight: 700;
-	font-size: 11px;
+	font-size: 12.5px;
 	color: #334155;
-	margin-top: 2px;
+	margin-top: 4px;
 }
 
 .sersif-pop-inline-lbl {
 	font-weight: 600;
-	font-size: 11px;
+	font-size: 12.5px;
 	color: #334155;
 }
 
@@ -859,19 +853,19 @@ popover {
 }
 
 .sersif-pop-none-lbl {
-	font-size: 11px;
+	font-size: 12px;
 	font-weight: 600;
 	color: #475569;
-	padding: 2px 6px;
+	padding: 3px 8px;
 }
 
 .sersif-pop-special-pill {
 	background-color: #f8fafc;
 	background-image: none;
 	border: 1px solid #cbd5e1;
-	border-radius: 8px;
-	padding: 4px 8px;
-	font-size: 11px;
+	border-radius: 10px;
+	padding: 6px 10px;
+	font-size: 12.5px;
 	font-weight: 600;
 	color: #334155;
 	box-shadow: none;
@@ -891,12 +885,13 @@ popover {
 	background-color: #7e1025;
 	background-image: none;
 	border: none;
-	border-radius: 8px;
+	border-radius: 10px;
 	color: #ffffff;
 	font-weight: 700;
-	font-size: 12px;
-	padding: 7px 12px;
-	box-shadow: 0 1px 3px rgba(126, 16, 37, 0.28);
+	font-size: 13px;
+	padding: 9px 18px;
+	min-height: 34px;
+	box-shadow: 0 2px 6px rgba(126, 16, 37, 0.28);
 }
 
 .sersif-pop-btn-primary:hover {
@@ -907,11 +902,12 @@ popover {
 	background-color: #ffffff;
 	background-image: none;
 	border: 1.5px solid #7e1025;
-	border-radius: 8px;
+	border-radius: 10px;
 	color: #7e1025;
 	font-weight: 700;
-	font-size: 12px;
-	padding: 7px 12px;
+	font-size: 13px;
+	padding: 9px 18px;
+	min-height: 34px;
 	box-shadow: none;
 }
 
@@ -949,7 +945,7 @@ popover {
 }
 
 .sersif-pen-sub {
-	font-size: 9.5px;
+	font-size: 11.5px;
 	color: #64748b;
 	font-weight: 400;
 }
@@ -1006,14 +1002,14 @@ window#sersifSettingsModal {
 }
 
 .sersif-modal-title {
-	font-size: 15px;
+	font-size: 17px;
 	font-weight: 700;
 	color: #ffffff;
 }
 
 .sersif-modal-subtitle {
-	font-size: 11px;
-	color: rgba(255, 241, 242, 0.85);
+	font-size: 12.5px;
+	color: rgba(255, 241, 242, 0.90);
 }
 
 #sersifModalCloseBtn {
@@ -1044,11 +1040,11 @@ window#sersifSettingsModal {
 	background-color: transparent;
 	background-image: none;
 	border: none;
-	border-radius: 9px;
-	padding: 9px 12px;
+	border-radius: 10px;
+	padding: 10px 14px;
 	color: #334155;
 	font-weight: 600;
-	font-size: 12px;
+	font-size: 13px;
 	box-shadow: none;
 }
 
@@ -1064,25 +1060,25 @@ window#sersifSettingsModal {
 }
 
 .sersif-modal-page {
-	padding: 14px 18px;
+	padding: 18px 22px;
 	background-color: #ffffff;
 }
 
 .sersif-modal-card {
 	background-color: #faf8f9;
 	border: 1px solid #ebe2e5;
-	border-radius: 11px;
-	padding: 9px 12px;
+	border-radius: 12px;
+	padding: 12px 15px;
 }
 
 .sersif-modal-sec-ico {
-	font-size: 12px;
+	font-size: 14px;
 	color: #881337;
 }
 
 .sersif-modal-sec-lbl {
 	font-weight: 700;
-	font-size: 12px;
+	font-size: 13.5px;
 	color: #1e293b;
 }
 
@@ -1090,11 +1086,11 @@ window#sersifSettingsModal {
 	background-color: #ffffff;
 	background-image: none;
 	border: 1.5px solid #cbd5e1;
-	border-radius: 8px;
-	padding: 5px 10px;
+	border-radius: 10px;
+	padding: 7px 12px;
 	color: #334155;
 	font-weight: 600;
-	font-size: 11.5px;
+	font-size: 12.5px;
 	box-shadow: none;
 }
 
@@ -1177,7 +1173,7 @@ window#sersifSettingsModal {
 }
 
 .sersif-modal-paper-lbl {
-	font-size: 10.5px;
+	font-size: 12px;
 	font-weight: 600;
 	color: #334155;
 }
@@ -1234,10 +1230,10 @@ window#sersifSettingsModal {
 	background-color: #faf8f9;
 	background-image: none;
 	border: 1.5px solid #e5dce0;
-	border-radius: 10px;
-	padding: 10px 14px;
+	border-radius: 12px;
+	padding: 12px 16px;
 	font-weight: 600;
-	font-size: 12px;
+	font-size: 13px;
 	color: #1e293b;
 	box-shadow: none;
 }
@@ -1253,18 +1249,19 @@ window#sersifSettingsModal {
 	border-top: 1px solid #eadfe3;
 	border-bottom-left-radius: 15px;
 	border-bottom-right-radius: 15px;
-	padding: 10px 18px;
+	padding: 12px 20px;
 }
 
 .sersif-modal-btn-cancel {
 	background-color: #f3e8eb;
 	background-image: none;
 	border: 1px solid #e2cfd5;
-	border-radius: 8px;
+	border-radius: 10px;
 	color: #7e1025;
 	font-weight: 700;
-	font-size: 12px;
-	padding: 7px 14px;
+	font-size: 13px;
+	padding: 9px 18px;
+	min-height: 34px;
 	box-shadow: none;
 }
 
@@ -1449,20 +1446,6 @@ window.darkMode #sersifDocPill {
 	border-color: rgba(212, 175, 55, 0.45);
 }
 
-window.darkMode menu {
-	background-color: #161b22;
-	border-color: rgba(255, 255, 255, 0.12);
-}
-
-window.darkMode menu menuitem {
-	color: #e2e8f0;
-}
-
-window.darkMode menu menuitem:hover {
-	background-color: rgba(159, 18, 57, 0.24);
-	color: #fda4af;
-}
-
 window.darkMode #tbTop1,
 window.darkMode #tbTop2,
 window.darkMode #tbBottom1,
@@ -1617,7 +1600,7 @@ paned#sersifAiPaned > separator:hover {
 .sersif-ai-panel-title {
 	color: #ffffff;
 	font-weight: 700;
-	font-size: 13px;
+	font-size: 14.5px;
 }
 
 .sersif-ai-close-btn {
@@ -1650,11 +1633,11 @@ paned#sersifAiPaned > separator:hover {
 	background-color: transparent;
 	background-image: none;
 	border: 1px solid transparent;
-	border-radius: 7px;
+	border-radius: 8px;
 	color: #fecdd3;
-	font-size: 11px;
+	font-size: 12px;
 	font-weight: 600;
-	padding: 4px 4px;
+	padding: 6px 6px;
 	box-shadow: none;
 }
 
@@ -1688,19 +1671,19 @@ paned#sersifAiPaned > separator:hover {
 .sersif-ai-hero-title {
 	color: #ffffff;
 	font-weight: 700;
-	font-size: 13px;
+	font-size: 14.5px;
 }
 
 .sersif-ai-hero-sub {
-	color: rgba(255, 241, 242, 0.90);
-	font-size: 11.5px;
+	color: rgba(255, 241, 242, 0.92);
+	font-size: 12.5px;
 }
 
 .sersif-ai-sec-title {
 	color: #ffffff;
 	font-weight: 700;
-	font-size: 12px;
-	margin-top: 4px;
+	font-size: 13px;
+	margin-top: 6px;
 }
 
 .sersif-ai-action-row {
@@ -1708,7 +1691,7 @@ paned#sersifAiPaned > separator:hover {
 	background-image: none;
 	border: 1px solid rgba(253, 164, 175, 0.16);
 	border-radius: 10px;
-	padding: 7px 10px;
+	padding: 9px 12px;
 	color: #fff1f2;
 	box-shadow: none;
 	transition: all 130ms ease;
@@ -1722,12 +1705,12 @@ paned#sersifAiPaned > separator:hover {
 
 .sersif-ai-row-ico {
 	color: #fda4af;
-	font-size: 13px;
+	font-size: 14px;
 }
 
 .sersif-ai-row-lbl {
 	color: #fff1f2;
-	font-size: 11.5px;
+	font-size: 12.5px;
 	font-weight: 500;
 }
 
@@ -1772,14 +1755,14 @@ paned#sersifAiPaned > separator:hover {
 
 .sersif-ai-msg-txt {
 	color: #fff1f2;
-	font-size: 11.5px;
+	font-size: 12.5px;
 }
 
 .sersif-ai-composer {
 	background-color: rgba(14, 2, 6, 0.56);
 	border: 1px solid rgba(253, 164, 175, 0.22);
 	border-radius: 12px;
-	padding: 8px;
+	padding: 9px;
 	box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35);
 }
 
@@ -1790,8 +1773,8 @@ paned#sersifAiPaned > separator:hover {
 	box-shadow: none;
 	color: #ffffff;
 	caret-color: #fb7185;
-	font-size: 12px;
-	padding: 2px 4px;
+	font-size: 13px;
+	padding: 3px 6px;
 }
 
 .sersif-ai-comp-ico {
@@ -1855,7 +1838,7 @@ paned#sersifAiPaned > separator:hover {
 }
 
 .sersif-theme-title {
-	font-size: 11.5px;
+	font-size: 13px;
 	font-weight: 700;
 	color: #1e293b;
 }
@@ -1864,8 +1847,8 @@ paned#sersifAiPaned > separator:hover {
 	background-color: #f1f5f9;
 	color: #475569;
 	border-radius: 999px;
-	padding: 1px 7px;
-	font-size: 9.5px;
+	padding: 2px 9px;
+	font-size: 10.5px;
 	font-weight: 600;
 }
 
@@ -2289,6 +2272,16 @@ window#mainWindow.sersif-theme-light .sersif-brand-title {
 	text-shadow: none;
 }
 
+window#mainWindow.sersif-theme-light headerbar#sersifHeaderBar button.titlebutton:hover {
+	background-color: #e2e8f0;
+	color: #0f172a;
+}
+
+window#mainWindow.sersif-theme-light headerbar#sersifHeaderBar button.titlebutton.close:hover {
+	background-color: #e11d48;
+	color: #ffffff;
+}
+
 window#mainWindow.sersif-theme-light #sersifTopMenubar > menuitem:hover {
 	background-color: #e2e8f0;
 	color: #0f172a;
@@ -2298,22 +2291,22 @@ window#mainWindow.sersif-theme-light .sersif-brand-cta,
 window#mainWindow.sersif-theme-light .sersif-ai-toggle-btn,
 window#mainWindow.sersif-theme-light .sersif-fs-exit-btn,
 window#mainWindow.sersif-theme-light .sersif-ai-send-btn {
-	background-color: #ffffff;
-	background-image: none;
-	color: #0f172a;
-	border: 1px solid #cbd5e1;
-	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+	background-color: #1e293b;
+	background-image: linear-gradient(135deg, #334155 0%, #0f172a 100%);
+	color: #ffffff;
+	border: 1px solid #0f172a;
+	box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
 }
 
 window#mainWindow.sersif-theme-light .sersif-brand-cta:hover,
 window#mainWindow.sersif-theme-light .sersif-ai-toggle-btn:hover,
 window#mainWindow.sersif-theme-light .sersif-ai-toggle-btn:checked,
 window#mainWindow.sersif-theme-light .sersif-fs-exit-btn:hover {
-	background-color: #e2e8f0;
-	background-image: none;
-	border-color: #64748b;
-	color: #0f172a;
-	box-shadow: none;
+	background-color: #0f172a;
+	background-image: linear-gradient(135deg, #1e293b 0%, #020617 100%);
+	border-color: #020617;
+	color: #ffffff;
+	box-shadow: 0 4px 10px rgba(15, 23, 42, 0.22);
 }
 
 window#mainWindow.sersif-theme-light .sersif-hdr-gear-btn {
@@ -3122,4 +3115,434 @@ window#mainWindow.sersif-theme-dark button#sersifDrawerHandleBtn {
 window#mainWindow.sersif-theme-dark button#sersifDrawerHandleBtn:hover {
 	border-color: #7dd3fc;
 	box-shadow: 2px 0px 14px rgba(56, 189, 248, 0.44);
+}
+
+/* =========================================================
+ * 11. SYSTÈME DE DESIGN WEB/MOBILE GLOBAL (MENUS, DIALOGUES & CONTRÔLES)
+ * ========================================================= */
+
+/* Menus déroulants & contextuels modernes (Cartes flottantes sans bordures dures) */
+menu,
+contextmenu,
+popover.menu {
+	background-color: #ffffff;
+	background-image: none;
+	border: 1px solid #cbd5e1;
+	border-radius: 12px;
+	padding: 6px;
+	box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+}
+
+menu menuitem,
+popover.menu modelbutton {
+	border-radius: 8px;
+	padding: 6px 12px;
+	margin: 1px 2px;
+	font-size: 13px;
+	font-weight: 500;
+	color: #0f172a;
+	background-image: none;
+	transition: background-color 110ms ease, color 110ms ease;
+}
+
+menu menuitem label,
+menu menuitem arrow,
+popover.menu modelbutton label {
+	color: #0f172a;
+	font-size: 13px;
+}
+
+menu menuitem accelerator {
+	color: #64748b;
+	font-size: 11.5px;
+}
+
+menu menuitem:hover,
+popover.menu modelbutton:hover {
+	background-color: #eff6ff;
+	background-image: none;
+	color: #1d4ed8;
+}
+
+menu menuitem:hover label,
+menu menuitem:hover arrow,
+menu menuitem:hover accelerator,
+popover.menu modelbutton:hover label {
+	color: #1d4ed8;
+}
+
+menu menuitem:disabled label,
+popover.menu modelbutton:disabled label {
+	color: #94a3b8;
+}
+
+menu separator {
+	background-color: #e2e8f0;
+	margin: 5px 8px;
+	min-height: 1px;
+}
+
+/* Menus sombres pour les thèmes Dark (fallback local avant provider global) */
+window#mainWindow.darkMode menu,
+window#mainWindow.sersif-theme-crimson menu,
+window#mainWindow.sersif-theme-cyan menu,
+window#mainWindow.sersif-theme-violet menu,
+window#mainWindow.sersif-theme-gold menu,
+window#mainWindow.sersif-theme-dark menu {
+	background-color: #181c26;
+	border-color: rgba(255, 255, 255, 0.12);
+	box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
+}
+
+window#mainWindow.darkMode menu menuitem,
+window#mainWindow.darkMode menu menuitem label,
+window#mainWindow.darkMode menu menuitem arrow,
+window#mainWindow.sersif-theme-crimson menu menuitem,
+window#mainWindow.sersif-theme-crimson menu menuitem label,
+window#mainWindow.sersif-theme-crimson menu menuitem arrow,
+window#mainWindow.sersif-theme-cyan menu menuitem,
+window#mainWindow.sersif-theme-cyan menu menuitem label,
+window#mainWindow.sersif-theme-cyan menu menuitem arrow,
+window#mainWindow.sersif-theme-violet menu menuitem,
+window#mainWindow.sersif-theme-violet menu menuitem label,
+window#mainWindow.sersif-theme-violet menu menuitem arrow,
+window#mainWindow.sersif-theme-gold menu menuitem,
+window#mainWindow.sersif-theme-gold menu menuitem label,
+window#mainWindow.sersif-theme-gold menu menuitem arrow,
+window#mainWindow.sersif-theme-dark menu menuitem,
+window#mainWindow.sersif-theme-dark menu menuitem label,
+window#mainWindow.sersif-theme-dark menu menuitem arrow {
+	color: #f1f5f9;
+}
+
+window#mainWindow.darkMode menu menuitem:hover,
+window#mainWindow.darkMode menu menuitem:hover label,
+window#mainWindow.sersif-theme-crimson menu menuitem:hover,
+window#mainWindow.sersif-theme-crimson menu menuitem:hover label,
+window#mainWindow.sersif-theme-cyan menu menuitem:hover,
+window#mainWindow.sersif-theme-cyan menu menuitem:hover label,
+window#mainWindow.sersif-theme-violet menu menuitem:hover,
+window#mainWindow.sersif-theme-violet menu menuitem:hover label,
+window#mainWindow.sersif-theme-gold menu menuitem:hover,
+window#mainWindow.sersif-theme-gold menu menuitem:hover label,
+window#mainWindow.sersif-theme-dark menu menuitem:hover,
+window#mainWindow.sersif-theme-dark menu menuitem:hover label {
+	background-color: rgba(255, 255, 255, 0.12);
+	background-image: none;
+	color: #ffffff;
+}
+
+window#mainWindow.sersif-theme-light menu {
+	background-color: #ffffff;
+	border-color: #cbd5e1;
+}
+window#mainWindow.sersif-theme-light menu menuitem,
+window#mainWindow.sersif-theme-light menu menuitem label,
+window#mainWindow.sersif-theme-light menu menuitem arrow {
+	color: #0f172a;
+}
+window#mainWindow.sersif-theme-light menu menuitem:hover,
+window#mainWindow.sersif-theme-light menu menuitem:hover label,
+window#mainWindow.sersif-theme-light menu menuitem:hover arrow {
+	background-color: #eff6ff;
+	background-image: none;
+	color: #1d4ed8;
+}
+
+/* Dialogues natifs modernisés (Préférences, Export PDF, LaTeX, À propos, Confirmation...) */
+dialog,
+messagedialog,
+filechooserdialog,
+colorchooserdialog {
+	background-color: #f8fafc;
+	color: #0f172a;
+	font-size: 13px;
+}
+
+dialog headerbar,
+messagedialog headerbar {
+	background-color: #ffffff;
+	background-image: none;
+	border-bottom: 1px solid #e2e8f0;
+	padding: 6px 12px;
+	min-height: 44px;
+}
+
+dialog headerbar title,
+messagedialog headerbar title {
+	font-size: 15px;
+	font-weight: 700;
+	color: #0f172a;
+}
+
+dialog label,
+messagedialog label {
+	font-size: 13px;
+}
+
+dialog .dialog-vbox,
+messagedialog .dialog-vbox {
+	padding: 12px 16px;
+}
+
+dialog .dialog-action-area,
+messagedialog .dialog-action-area {
+	padding: 10px 14px;
+	background-color: #f1f5f9;
+	border-top: 1px solid #e2e8f0;
+}
+
+dialog button,
+messagedialog button {
+	border-radius: 10px;
+	min-height: 34px;
+	padding: 6px 16px;
+	font-size: 13px;
+	font-weight: 600;
+	border: 1px solid #cbd5e1;
+	background-color: #ffffff;
+	background-image: none;
+	color: #1e293b;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+	transition: all 130ms ease;
+}
+
+dialog button:hover,
+messagedialog button:hover {
+	background-color: #f1f5f9;
+	border-color: #94a3b8;
+}
+
+dialog button.suggested-action,
+messagedialog button.suggested-action {
+	background-color: #1e293b;
+	background-image: linear-gradient(135deg, #334155 0%, #0f172a 100%);
+	border-color: #0f172a;
+	color: #ffffff;
+}
+
+dialog button.suggested-action:hover,
+messagedialog button.suggested-action:hover {
+	background-image: linear-gradient(135deg, #1e293b 0%, #020617 100%);
+}
+
+dialog button.destructive-action,
+messagedialog button.destructive-action {
+	background-color: #e11d48;
+	background-image: linear-gradient(135deg, #f43f5e 0%, #be123c 100%);
+	border-color: #be123c;
+	color: #ffffff;
+}
+
+/* Contrôles de formulaire doux & lisibles (style Web / Mobile) */
+dialog entry,
+dialog spinbutton,
+dialog combobox button,
+popover entry,
+popover spinbutton,
+window#sersifSettingsModal entry,
+window#sersifPageConfigModal entry,
+window#sersifSettingsModal spinbutton,
+window#sersifPageConfigModal spinbutton,
+window#sersifSettingsModal combobox button,
+window#sersifPageConfigModal combobox button {
+	border-radius: 10px;
+	min-height: 32px;
+	padding: 4px 10px;
+	font-size: 13px;
+	border: 1px solid #cbd5e1;
+	background-color: #ffffff;
+	background-image: none;
+	box-shadow: none;
+}
+
+dialog entry:focus,
+dialog spinbutton:focus,
+window#sersifSettingsModal entry:focus,
+window#sersifPageConfigModal entry:focus {
+	border-color: #3b82f6;
+	box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.16);
+}
+
+dialog checkbutton,
+dialog radiobutton,
+window#sersifSettingsModal checkbutton,
+window#sersifPageConfigModal checkbutton {
+	font-size: 13px;
+	padding: 3px 2px;
+}
+
+dialog checkbutton check,
+window#sersifSettingsModal checkbutton check,
+window#sersifPageConfigModal checkbutton check {
+	min-width: 18px;
+	min-height: 18px;
+	border-radius: 5px;
+	border: 1.5px solid #94a3b8;
+	background-color: #ffffff;
+	background-image: none;
+}
+
+dialog checkbutton check:checked,
+window#sersifSettingsModal checkbutton check:checked,
+window#sersifPageConfigModal checkbutton check:checked {
+	background-color: #1e293b;
+	border-color: #1e293b;
+	color: #ffffff;
+}
+
+dialog radiobutton radio,
+window#sersifSettingsModal radiobutton radio,
+window#sersifPageConfigModal radiobutton radio {
+	min-width: 18px;
+	min-height: 18px;
+	border-radius: 999px;
+	border: 1.5px solid #94a3b8;
+}
+
+switch {
+	min-width: 42px;
+	min-height: 22px;
+	border-radius: 999px;
+	border: none;
+}
+
+switch slider {
+	min-width: 18px;
+	min-height: 18px;
+	border-radius: 999px;
+	margin: 2px;
+}
+
+/* Onglets modernes (Notebook) & Listes (TreeView) */
+dialog notebook header {
+	background-color: #f1f5f9;
+	border-bottom: 1px solid #e2e8f0;
+	padding: 4px 8px 0px 8px;
+}
+
+dialog notebook header tab {
+	border-radius: 8px 8px 0px 0px;
+	padding: 8px 14px;
+	margin: 0px 2px;
+	font-size: 13px;
+	font-weight: 600;
+	color: #475569;
+	border: none;
+	background-color: transparent;
+}
+
+dialog notebook header tab:checked {
+	background-color: #ffffff;
+	color: #0f172a;
+	box-shadow: inset 0 -2.5px 0 #1e293b;
+}
+
+dialog treeview,
+treeview {
+	font-size: 13px;
+}
+
+dialog treeview row {
+	padding: 6px 8px;
+}
+
+/* Mode Sombre global pour les dialogues natifs */
+window.darkMode dialog,
+dialog.darkMode,
+messagedialog.darkMode {
+	background-color: #161b22;
+	color: #e2e8f0;
+}
+window.darkMode dialog headerbar,
+dialog.darkMode headerbar,
+messagedialog.darkMode headerbar {
+	background-color: #0d1117;
+	border-bottom-color: rgba(255, 255, 255, 0.10);
+}
+window.darkMode dialog headerbar title,
+dialog.darkMode headerbar title,
+messagedialog.darkMode headerbar title {
+	color: #f8fafc;
+}
+window.darkMode dialog .dialog-action-area,
+dialog.darkMode .dialog-action-area,
+messagedialog.darkMode .dialog-action-area {
+	background-color: #0d1117;
+	border-top-color: rgba(255, 255, 255, 0.10);
+}
+window.darkMode dialog button,
+dialog.darkMode button,
+messagedialog.darkMode button {
+	background-color: #21262d;
+	border-color: rgba(255, 255, 255, 0.14);
+	color: #f1f5f9;
+}
+window.darkMode dialog entry,
+dialog.darkMode entry,
+window.darkMode dialog spinbutton,
+dialog.darkMode spinbutton,
+window.darkMode dialog combobox button,
+dialog.darkMode combobox button {
+	background-color: #0d1117;
+	border-color: rgba(255, 255, 255, 0.16);
+	color: #f1f5f9;
+}
+window.darkMode dialog notebook header,
+dialog.darkMode notebook header {
+	background-color: #0d1117;
+	border-bottom-color: rgba(255, 255, 255, 0.10);
+}
+window.darkMode dialog notebook header tab,
+dialog.darkMode notebook header tab {
+	color: #94a3b8;
+}
+window.darkMode dialog notebook header tab:checked,
+dialog.darkMode notebook header tab:checked {
+	background-color: #161b22;
+	color: #f8fafc;
+	box-shadow: inset 0 -2.5px 0 #38bdf8;
+}
+
+/* Pilules de sélection & cartes raccourcis dans Paramètres Studio */
+.sersif-pill-group {
+	padding: 3px;
+	border-radius: 10px;
+}
+
+.sersif-pill-btn {
+	border-radius: 8px;
+	padding: 6px 12px;
+	font-size: 12.5px;
+	font-weight: 600;
+	border: 1px solid #cbd5e1;
+	background-color: #ffffff;
+	background-image: none;
+	color: #334155;
+	box-shadow: none;
+	transition: all 120ms ease;
+}
+
+.sersif-pill-btn:hover {
+	border-color: #94a3b8;
+	background-color: #f8fafc;
+}
+
+.sersif-pill-btn:checked {
+	background-color: #1e293b;
+	border-color: #1e293b;
+	color: #ffffff;
+}
+
+.sersif-shortcut-row {
+	padding: 6px 2px;
+}
+
+.sersif-shortcut-key {
+	background-color: rgba(148, 163, 184, 0.16);
+	border: 1px solid rgba(148, 163, 184, 0.36);
+	border-radius: 7px;
+	padding: 3px 9px;
+	font-size: 12px;
+	font-weight: 700;
 }

@@ -663,7 +663,7 @@ void PageTypeSelectionPopover::showModal(GtkWidget*) const {
     gtk_window_set_position(GTK_WINDOW(modal), GTK_WIN_POS_CENTER_ON_PARENT);
     gtk_window_set_decorated(GTK_WINDOW(modal), FALSE);
     gtk_window_set_resizable(GTK_WINDOW(modal), FALSE);
-    gtk_widget_set_size_request(modal, 825, 622);
+    gtk_widget_set_size_request(modal, 875, 650);
 
     // Enable RGBA visual transparency for genuinely smooth rounded card corners on Windows
     if (GdkScreen* screen = gtk_widget_get_screen(modal)) {

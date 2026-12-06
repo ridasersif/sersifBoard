@@ -192,11 +192,65 @@ GtkWidget* makeSecLbl(const char* icoTxt, const char* title) {
     gtk_box_append(GTK_BOX(row), lbl);
     return row;
 }
+
+GtkWidget* makeSwitchRow(const char* title, const char* hint, bool initialVal, std::function<void(bool)> onToggle) {
+    GtkWidget* row = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 12);
+    GtkWidget* textCol = gtk_box_new(GTK_ORIENTATION_VERTICAL, 2);
+    gtk_widget_set_hexpand(textCol, TRUE);
+
+    GtkWidget* lbl = gtk_label_new(title);
+    gtk_widget_set_halign(lbl, GTK_ALIGN_START);
+    gtk_widget_add_css_class(lbl, "sersif-pop-inline-lbl");
+    gtk_box_append(GTK_BOX(textCol), lbl);
+
+    if (hint && hint[0] != '\0') {
+        GtkWidget* sub = gtk_label_new(hint);
+        gtk_widget_set_halign(sub, GTK_ALIGN_START);
+        gtk_label_set_line_wrap(GTK_LABEL(sub), TRUE);
+        gtk_label_set_xalign(GTK_LABEL(sub), 0.0f);
+        gtk_widget_add_css_class(sub, "sersif-pen-sub");
+        gtk_box_append(GTK_BOX(textCol), sub);
+    }
+
+    GtkWidget* sw = gtk_switch_new();
+    gtk_widget_set_valign(sw, GTK_ALIGN_CENTER);
+    gtk_switch_set_active(GTK_SWITCH(sw), initialVal ? TRUE : FALSE);
+    using FnPtr = std::function<void(bool)>;
+    auto* fnCopy = new FnPtr(std::move(onToggle));
+    g_signal_connect_data(
+            sw, "notify::active",
+            G_CALLBACK(+[](GObject* s, GParamSpec*, gpointer d) {
+                if (auto* cb = static_cast<FnPtr*>(d); cb && *cb) {
+                    (*cb)(gtk_switch_get_active(GTK_SWITCH(s)) == TRUE);
+                }
+            }),
+            fnCopy, +[](gpointer d, GClosure*) { delete static_cast<FnPtr*>(d); }, GConnectFlags(0));
+
+    gtk_box_append(GTK_BOX(row), textCol);
+    gtk_box_append(GTK_BOX(row), sw);
+    return row;
+}
+
+GtkWidget* makeShortcutRow(const char* keys, const char* desc) {
+    GtkWidget* row = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 12);
+    gtk_widget_add_css_class(row, "sersif-shortcut-row");
+    GtkWidget* lbl = gtk_label_new(desc);
+    gtk_widget_set_hexpand(lbl, TRUE);
+    gtk_widget_set_halign(lbl, GTK_ALIGN_START);
+    gtk_widget_add_css_class(lbl, "sersif-pop-inline-lbl");
+    GtkWidget* k = gtk_label_new(keys);
+    gtk_widget_set_valign(k, GTK_ALIGN_CENTER);
+    gtk_widget_add_css_class(k, "sersif-shortcut-key");
+    gtk_box_append(GTK_BOX(row), lbl);
+    gtk_box_append(GTK_BOX(row), k);
+    return row;
+}
 }  // namespace
 
 void SersifSettingsModal::show(GtkWindow* parent, Control* control,
                                std::function<void(const std::string&)> onApplyTheme,
-                               std::function<void()> onOpenSystemPrefs) {
+                               std::function<void()> onOpenSystemPrefs, std::function<void()> onOpenAbout,
+                               std::function<void()> onRefreshLayout) {
     if (!control) {
         return;
     }
@@ -232,7 +286,7 @@ void SersifSettingsModal::show(GtkWindow* parent, Control* control,
     gtk_window_set_position(GTK_WINDOW(modal), GTK_WIN_POS_CENTER_ON_PARENT);
     gtk_window_set_decorated(GTK_WINDOW(modal), FALSE);
     gtk_window_set_resizable(GTK_WINDOW(modal), FALSE);
-    gtk_widget_set_size_request(modal, 845, 610);
+    gtk_widget_set_size_request(modal, 900, 640);
 
     if (GdkScreen* screen = gtk_widget_get_screen(modal)) {
         if (GdkVisual* rgba = gdk_screen_get_rgba_visual(screen)) {
@@ -260,15 +314,17 @@ void SersifSettingsModal::show(GtkWindow* parent, Control* control,
 
     GtkWidget* hdrIco = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0);
     gtk_widget_add_css_class(hdrIco, "sersif-modal-hdr-ico");
-    gtk_box_append(GTK_BOX(hdrIco), gtk_label_new("⚙"));
+    GtkWidget* gearImg = gtk_image_new_from_icon_name("sersif-settings", GTK_ICON_SIZE_LARGE_TOOLBAR);
+    gtk_image_set_pixel_size(GTK_IMAGE(gearImg), 18);
+    gtk_box_append(GTK_BOX(hdrIco), gearImg);
     gtk_box_append(GTK_BOX(hdr), hdrIco);
 
     GtkWidget* hdrTitles = gtk_box_new(GTK_ORIENTATION_VERTICAL, 1);
     gtk_widget_set_hexpand(hdrTitles, TRUE);
-    GtkWidget* tLbl = gtk_label_new("Paramètres Sersif Studio");
+    GtkWidget* tLbl = gtk_label_new("Centre de Contrôle Sersif Studio");
     gtk_widget_set_halign(tLbl, GTK_ALIGN_START);
     gtk_widget_add_css_class(tLbl, "sersif-modal-title");
-    GtkWidget* sLbl = gtk_label_new("Thèmes visuels, stylet, espace de travail et préférences évolutives");
+    GtkWidget* sLbl = gtk_label_new("Thèmes globaux, confort du stylet, espace de travail, sauvegarde et raccourcis");
     gtk_widget_set_halign(sLbl, GTK_ALIGN_START);
     gtk_widget_add_css_class(sLbl, "sersif-modal-subtitle");
     gtk_box_append(GTK_BOX(hdrTitles), tLbl);
@@ -287,9 +343,9 @@ void SersifSettingsModal::show(GtkWindow* parent, Control* control,
     gtk_widget_set_vexpand(body, TRUE);
     gtk_box_append(GTK_BOX(outer), body);
 
-    GtkWidget* navRail = gtk_box_new(GTK_ORIENTATION_VERTICAL, 6);
+    GtkWidget* navRail = gtk_box_new(GTK_ORIENTATION_VERTICAL, 8);
     gtk_widget_set_name(navRail, "sersifModalNav");
-    gtk_widget_set_size_request(navRail, 194, -1);
+    gtk_widget_set_size_request(navRail, 212, -1);
     gtk_box_append(GTK_BOX(body), navRail);
 
     GtkWidget* stack = gtk_stack_new();
@@ -304,14 +360,15 @@ void SersifSettingsModal::show(GtkWindow* parent, Control* control,
         const char* id;
         const char* label;
     };
-    const std::array<NavDef, 4> navDefs = {{
-            {"themes", "🎨  Thèmes & Studio"},
-            {"pen", "✒  Stylo & Écriture"},
+    const std::array<NavDef, 5> navDefs = {{
+            {"themes", "🎨  Apparence & Thèmes"},
+            {"pen", "✒  Stylo & Confort"},
             {"workspace", "⊞  Espace & Barre"},
-            {"system", "⚡  Sersif & Avancé"},
+            {"save", "💾  Sauvegarde & PDF"},
+            {"system", "⚡  Raccourcis & Infos"},
     }};
     GtkRadioButton* navGroup = nullptr;
-    std::array<GtkWidget*, 4> navBtns{};
+    std::array<GtkWidget*, 5> navBtns{};
     for (size_t i = 0; i < navDefs.size(); ++i) {
         GtkWidget* nb = gtk_radio_button_new_from_widget(navGroup);
         navGroup = GTK_RADIO_BUTTON(nb);
@@ -466,153 +523,348 @@ void SersifSettingsModal::show(GtkWindow* parent, Control* control,
     gtk_stack_add_named(GTK_STACK(stack), themesPage, "themes");
 
     // =========================================================================
-    // TAB 1: STYLO & ÉCRITURE
+    // TAB 1: STYLO & CONFORT D'ÉCRITURE
     // =========================================================================
     GtkWidget* penPage = gtk_box_new(GTK_ORIENTATION_VERTICAL, 12);
     gtk_widget_add_css_class(penPage, "sersif-modal-page");
-    gtk_box_append(GTK_BOX(penPage), makeSecLbl("✒", "Confort d'écriture & Stylet tablette"));
+    gtk_box_append(GTK_BOX(penPage), makeSecLbl("✒", "Précision du trait & Réglages du stylet"));
 
-    GtkWidget* penCard = gtk_box_new(GTK_ORIENTATION_VERTICAL, 10);
+    GtkWidget* smoothCard = gtk_box_new(GTK_ORIENTATION_VERTICAL, 10);
+    gtk_widget_add_css_class(smoothCard, "sersif-modal-card");
+    GtkWidget* smoothTitle = gtk_label_new("Sensation & Lissage de l'écriture");
+    gtk_widget_set_halign(smoothTitle, GTK_ALIGN_START);
+    gtk_widget_add_css_class(smoothTitle, "sersif-pop-inline-lbl");
+    gtk_box_append(GTK_BOX(smoothCard), smoothTitle);
+
+    GtkWidget* smoothHint = gtk_label_new(
+            "Choisissez en un clic le comportement qui convient le mieux à votre tablette ou souris :");
+    gtk_widget_set_halign(smoothHint, GTK_ALIGN_START);
+    gtk_label_set_line_wrap(GTK_LABEL(smoothHint), TRUE);
+    gtk_widget_add_css_class(smoothHint, "sersif-pen-sub");
+    gtk_box_append(GTK_BOX(smoothCard), smoothHint);
+
+    GtkWidget* pillRow = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 8);
+    gtk_box_set_homogeneous(GTK_BOX(pillRow), TRUE);
+    struct SmoothPreset {
+        const char* label;
+        StrokeStabilizer::AveragingMethod avg;
+        StrokeStabilizer::Preprocessor pre;
+        size_t buf;
+        double sigma;
+        double deadzone;
+        double drag;
+        double mass;
+        bool cusp;
+        bool fin;
+    };
+    const std::array<SmoothPreset, 4> presets = {{
+            {"⚡ Instantané", StrokeStabilizer::AveragingMethod::NONE, StrokeStabilizer::Preprocessor::NONE, 1, 0.5,
+             1.2, 0.4, 5.0, false, false},
+            {"⚖ Équilibré", StrokeStabilizer::AveragingMethod::ARITHMETIC, StrokeStabilizer::Preprocessor::DEADZONE,
+             10, 0.5, 1.2, 0.4, 5.0, false, true},
+            {"✒ Calligraphie", StrokeStabilizer::AveragingMethod::VELOCITY_GAUSSIAN,
+             StrokeStabilizer::Preprocessor::INERTIA, 20, 0.5, 1.2, 0.4, 5.0, true, true},
+            {"🛡 Anti-tremblement", StrokeStabilizer::AveragingMethod::ARITHMETIC,
+             StrokeStabilizer::Preprocessor::DEADZONE, 26, 0.5, 2.0, 0.4, 5.0, true, true},
+    }};
+    size_t activePreset = 1;
+    if (settings) {
+        const auto curAvg = settings->getStabilizerAveragingMethod();
+        const auto curPre = settings->getStabilizerPreprocessor();
+        if (curAvg == StrokeStabilizer::AveragingMethod::NONE && curPre == StrokeStabilizer::Preprocessor::NONE) {
+            activePreset = 0;
+        } else if (curAvg == StrokeStabilizer::AveragingMethod::VELOCITY_GAUSSIAN) {
+            activePreset = 2;
+        } else if (settings->getStabilizerBuffersize() >= 20) {
+            activePreset = 3;
+        }
+    }
+    GtkRadioButton* smoothGroup = nullptr;
+    for (size_t i = 0; i < presets.size(); ++i) {
+        GtkWidget* pb = gtk_radio_button_new_with_label_from_widget(smoothGroup, presets[i].label);
+        smoothGroup = GTK_RADIO_BUTTON(pb);
+        gtk_toggle_button_set_mode(GTK_TOGGLE_BUTTON(pb), FALSE);
+        gtk_widget_set_can_focus(pb, FALSE);
+        gtk_widget_add_css_class(pb, "sersif-pill-btn");
+        if (i == activePreset) {
+            gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(pb), TRUE);
+        }
+        struct SmoothCtx {
+            Settings* s;
+            SmoothPreset p;
+        };
+        g_signal_connect_data(
+                pb, "toggled",
+                G_CALLBACK(+[](GtkToggleButton* b, gpointer d) {
+                    if (gtk_toggle_button_get_active(b)) {
+                        auto* ctx = static_cast<SmoothCtx*>(d);
+                        if (ctx && ctx->s) {
+                            ctx->s->setStabilizerAveragingMethod(ctx->p.avg);
+                            ctx->s->setStabilizerPreprocessor(ctx->p.pre);
+                            ctx->s->setStabilizerBuffersize(ctx->p.buf);
+                            ctx->s->setStabilizerSigma(ctx->p.sigma);
+                            ctx->s->setStabilizerDeadzoneRadius(ctx->p.deadzone);
+                            ctx->s->setStabilizerDrag(ctx->p.drag);
+                            ctx->s->setStabilizerMass(ctx->p.mass);
+                            ctx->s->setStabilizerCuspDetection(ctx->p.cusp);
+                            ctx->s->setStabilizerFinalizeStroke(ctx->p.fin);
+                        }
+                    }
+                }),
+                new SmoothCtx{settings, presets[i]}, +[](gpointer d, GClosure*) { delete static_cast<SmoothCtx*>(d); },
+                GConnectFlags(0));
+        gtk_box_append(GTK_BOX(pillRow), pb);
+    }
+    gtk_box_append(GTK_BOX(smoothCard), pillRow);
+    gtk_box_append(GTK_BOX(penPage), smoothCard);
+
+    GtkWidget* penCard = gtk_box_new(GTK_ORIENTATION_VERTICAL, 12);
     gtk_widget_add_css_class(penCard, "sersif-modal-card");
-
-    GtkWidget* pInfo = gtk_label_new(
-            "Le profil par défaut est optimisé pour une latence minimale (<4 ms) sur tablette graphique.");
-    gtk_widget_set_halign(pInfo, GTK_ALIGN_START);
-    gtk_widget_add_css_class(pInfo, "sersif-pen-sub");
-    gtk_box_append(GTK_BOX(penCard), pInfo);
-
-    GtkWidget* pSwitchRow = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 10);
-    GtkWidget* pLbl = gtk_label_new("Sensibilité à la pression du stylet");
-    gtk_widget_set_hexpand(pLbl, TRUE);
-    gtk_widget_set_halign(pLbl, GTK_ALIGN_START);
-    gtk_widget_add_css_class(pLbl, "sersif-pop-inline-lbl");
-    GtkWidget* pSw = gtk_switch_new();
-    gtk_switch_set_active(GTK_SWITCH(pSw), settings && settings->isPressureSensitivity() ? TRUE : FALSE);
-    g_signal_connect_data(
-            pSw, "notify::active",
-            G_CALLBACK(+[](GObject* sw, GParamSpec*, gpointer sPtr) {
-                if (auto* s = static_cast<Settings*>(sPtr)) {
-                    s->setPressureSensitivity(gtk_switch_get_active(GTK_SWITCH(sw)) == TRUE);
-                }
-            }),
-            settings, nullptr, GConnectFlags(0));
-    gtk_box_append(GTK_BOX(pSwitchRow), pLbl);
-    gtk_box_append(GTK_BOX(pSwitchRow), pSw);
-    gtk_box_append(GTK_BOX(penCard), pSwitchRow);
-
-    GtkWidget* finRow = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 10);
-    GtkWidget* finLbl = gtk_label_new("Compléter la fin du trait au lever du stylet");
-    gtk_widget_set_hexpand(finLbl, TRUE);
-    gtk_widget_set_halign(finLbl, GTK_ALIGN_START);
-    gtk_widget_add_css_class(finLbl, "sersif-pop-inline-lbl");
-    GtkWidget* finSw = gtk_switch_new();
-    gtk_switch_set_active(GTK_SWITCH(finSw), settings && settings->getStabilizerFinalizeStroke() ? TRUE : FALSE);
-    g_signal_connect_data(
-            finSw, "notify::active",
-            G_CALLBACK(+[](GObject* sw, GParamSpec*, gpointer sPtr) {
-                if (auto* s = static_cast<Settings*>(sPtr)) {
-                    s->setStabilizerFinalizeStroke(gtk_switch_get_active(GTK_SWITCH(sw)) == TRUE);
-                }
-            }),
-            settings, nullptr, GConnectFlags(0));
-    gtk_box_append(GTK_BOX(finRow), finLbl);
-    gtk_box_append(GTK_BOX(finRow), finSw);
-    gtk_box_append(GTK_BOX(penCard), finRow);
+    gtk_box_append(GTK_BOX(penCard),
+                   makeSwitchRow("Sensibilité à la pression du stylet",
+                                 "Varie naturellement l'épaisseur du trait selon la pression.",
+                                 settings && settings->isPressureSensitivity(), [settings](bool v) {
+                                     if (settings) {
+                                         settings->setPressureSensitivity(v);
+                                     }
+                                 }));
+    gtk_box_append(GTK_BOX(penCard),
+                   makeSwitchRow("Halo lumineux autour de la pointe du curseur",
+                                 "Aide vos élèves à suivre facilement le stylet à l'écran.",
+                                 settings && settings->isHighlightPosition(), [settings](bool v) {
+                                     if (settings) {
+                                         settings->setHighlightPosition(v);
+                                     }
+                                 }));
+    gtk_box_append(GTK_BOX(penCard),
+                   makeSwitchRow("Compléter proprement la fin du trait",
+                                 "Évite les fins de lettres coupées quand vous écrivez vite.",
+                                 settings && settings->getStabilizerFinalizeStroke(), [settings](bool v) {
+                                     if (settings) {
+                                         settings->setStabilizerFinalizeStroke(v);
+                                     }
+                                 }));
     gtk_box_append(GTK_BOX(penPage), penCard);
     gtk_stack_add_named(GTK_STACK(stack), penPage, "pen");
 
     // =========================================================================
-    // TAB 2: ESPACE & BARRE
+    // TAB 2: ESPACE & NAVIGATION
     // =========================================================================
     GtkWidget* wsPage = gtk_box_new(GTK_ORIENTATION_VERTICAL, 12);
     gtk_widget_add_css_class(wsPage, "sersif-modal-page");
-    gtk_box_append(GTK_BOX(wsPage), makeSecLbl("⊞", "Disposition du Studio & Sauvegarde"));
+    gtk_box_append(GTK_BOX(wsPage), makeSecLbl("⊞", "Disposition du Studio & Tiroir des pages"));
 
-    GtkWidget* wsCard = gtk_box_new(GTK_ORIENTATION_VERTICAL, 10);
-    gtk_widget_add_css_class(wsCard, "sersif-modal-card");
+    GtkWidget* sbCard = gtk_box_new(GTK_ORIENTATION_VERTICAL, 12);
+    gtk_widget_add_css_class(sbCard, "sersif-modal-card");
+    gtk_box_append(
+            GTK_BOX(sbCard),
+            makeSwitchRow("Afficher le tiroir latéral des vignettes",
+                          "Permet de naviguer entre les pages, calques et miniatures.",
+                          settings && settings->isSidebarVisible(), [parent, settings](bool vis) {
+                              if (parent && G_IS_ACTION_GROUP(parent)) {
+                                  g_action_group_change_action_state(G_ACTION_GROUP(parent), "show-sidebar",
+                                                                     g_variant_new_boolean(vis ? TRUE : FALSE));
+                              } else if (settings) {
+                                  settings->setSidebarVisible(vis);
+                              }
+                          }));
 
-    GtkWidget* sbRow = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 10);
-    GtkWidget* sbLbl = gtk_label_new("Afficher le volet des vignettes (Pages)");
-    gtk_widget_set_hexpand(sbLbl, TRUE);
-    gtk_widget_set_halign(sbLbl, GTK_ALIGN_START);
-    gtk_widget_add_css_class(sbLbl, "sersif-pop-inline-lbl");
-    GtkWidget* sbSw = gtk_switch_new();
-    gtk_switch_set_active(GTK_SWITCH(sbSw), settings && settings->isSidebarVisible() ? TRUE : FALSE);
-    using SbPair = std::pair<GtkWindow*, Settings*>;
-    auto* sbPair = new SbPair(parent, settings);
-    g_signal_connect_data(
-            sbSw, "notify::active",
-            G_CALLBACK(+[](GObject* sw, GParamSpec*, gpointer d) {
-                auto* pair = static_cast<SbPair*>(d);
-                const bool vis = (gtk_switch_get_active(GTK_SWITCH(sw)) == TRUE);
-                if (pair->first && G_IS_ACTION_GROUP(pair->first)) {
-                    g_action_group_change_action_state(G_ACTION_GROUP(pair->first), "show-sidebar",
-                                                       g_variant_new_boolean(vis ? TRUE : FALSE));
-                } else if (pair->second) {
-                    pair->second->setSidebarVisible(vis);
-                }
-            }),
-            sbPair, +[](gpointer d, GClosure*) { delete static_cast<SbPair*>(d); }, GConnectFlags(0));
-    gtk_box_append(GTK_BOX(sbRow), sbLbl);
-    gtk_box_append(GTK_BOX(sbRow), sbSw);
-    gtk_box_append(GTK_BOX(wsCard), sbRow);
+    GtkWidget* posRow = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 10);
+    GtkWidget* posLbl = gtk_label_new("Position du tiroir des pages");
+    gtk_widget_set_hexpand(posLbl, TRUE);
+    gtk_widget_set_halign(posLbl, GTK_ALIGN_START);
+    gtk_widget_add_css_class(posLbl, "sersif-pop-inline-lbl");
+    gtk_box_append(GTK_BOX(posRow), posLbl);
 
-    GtkWidget* autoRow = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 10);
-    GtkWidget* autoLbl = gtk_label_new("Sauvegarde automatique de secours");
-    gtk_widget_set_hexpand(autoLbl, TRUE);
-    gtk_widget_set_halign(autoLbl, GTK_ALIGN_START);
-    gtk_widget_add_css_class(autoLbl, "sersif-pop-inline-lbl");
-    GtkWidget* autoSw = gtk_switch_new();
-    gtk_switch_set_active(GTK_SWITCH(autoSw), settings && settings->isAutosaveEnabled() ? TRUE : FALSE);
-    g_signal_connect_data(
-            autoSw, "notify::active",
-            G_CALLBACK(+[](GObject* sw, GParamSpec*, gpointer sPtr) {
-                if (auto* s = static_cast<Settings*>(sPtr)) {
-                    s->setAutosaveEnabled(gtk_switch_get_active(GTK_SWITCH(sw)) == TRUE);
-                }
-            }),
-            settings, nullptr, GConnectFlags(0));
-    gtk_box_append(GTK_BOX(autoRow), autoLbl);
-    gtk_box_append(GTK_BOX(autoRow), autoSw);
-    gtk_box_append(GTK_BOX(wsCard), autoRow);
-    gtk_box_append(GTK_BOX(wsPage), wsCard);
+    const bool sbRight = settings && settings->isSidebarOnRight();
+    GtkWidget* sbLeftBtn = gtk_radio_button_new_with_label(nullptr, "◀ À gauche");
+    gtk_toggle_button_set_mode(GTK_TOGGLE_BUTTON(sbLeftBtn), FALSE);
+    gtk_widget_set_can_focus(sbLeftBtn, FALSE);
+    gtk_widget_add_css_class(sbLeftBtn, "sersif-pill-btn");
+    GtkWidget* sbRightBtn = gtk_radio_button_new_with_label_from_widget(GTK_RADIO_BUTTON(sbLeftBtn), "À droite ▶");
+    gtk_toggle_button_set_mode(GTK_TOGGLE_BUTTON(sbRightBtn), FALSE);
+    gtk_widget_set_can_focus(sbRightBtn, FALSE);
+    gtk_widget_add_css_class(sbRightBtn, "sersif-pill-btn");
+    gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(sbRight ? sbRightBtn : sbLeftBtn), TRUE);
+
+    struct SbSideCtx {
+        Settings* s;
+        bool rightSide;
+        std::shared_ptr<std::function<void()>> refreshFn;
+    };
+    auto sharedRefresh = std::make_shared<std::function<void()>>(std::move(onRefreshLayout));
+    for (auto [btn, rSide]: {std::pair{sbLeftBtn, false}, std::pair{sbRightBtn, true}}) {
+        g_signal_connect_data(
+                btn, "toggled",
+                G_CALLBACK(+[](GtkToggleButton* b, gpointer d) {
+                    if (gtk_toggle_button_get_active(b)) {
+                        auto* ctx = static_cast<SbSideCtx*>(d);
+                        if (ctx && ctx->s) {
+                            ctx->s->setSidebarOnRight(ctx->rightSide);
+                            if (ctx->refreshFn && *ctx->refreshFn) {
+                                (*ctx->refreshFn)();
+                            }
+                        }
+                    }
+                }),
+                new SbSideCtx{settings, rSide, sharedRefresh},
+                +[](gpointer d, GClosure*) { delete static_cast<SbSideCtx*>(d); }, GConnectFlags(0));
+    }
+    gtk_box_append(GTK_BOX(posRow), sbLeftBtn);
+    gtk_box_append(GTK_BOX(posRow), sbRightBtn);
+    gtk_box_append(GTK_BOX(sbCard), posRow);
+    gtk_box_append(GTK_BOX(wsPage), sbCard);
+
+    GtkWidget* tbCard = gtk_box_new(GTK_ORIENTATION_VERTICAL, 12);
+    gtk_widget_add_css_class(tbCard, "sersif-modal-card");
+    gtk_box_append(
+            GTK_BOX(tbCard),
+            makeSwitchRow("Barre d'outils rapide d'annotation",
+                          "Masquez-la pour un tableau 100 % épuré durant vos cours.",
+                          settings && settings->isToolbarVisible(), [parent, settings](bool vis) {
+                              if (parent && G_IS_ACTION_GROUP(parent)) {
+                                  g_action_group_change_action_state(G_ACTION_GROUP(parent), "show-toolbar",
+                                                                     g_variant_new_boolean(vis ? TRUE : FALSE));
+                              } else if (settings) {
+                                  settings->setToolbarVisible(vis);
+                              }
+                          }));
+    gtk_box_append(GTK_BOX(tbCard),
+                   makeSwitchRow("Dessiner directement au doigt (écran tactile)",
+                                 "Utile sans stylet sur tablette tactile ou TBI interactif.",
+                                 settings && settings->getTouchDrawingEnabled(), [settings](bool v) {
+                                     if (settings) {
+                                         settings->setTouchDrawingEnabled(v);
+                                     }
+                                 }));
+    gtk_box_append(GTK_BOX(wsPage), tbCard);
     gtk_stack_add_named(GTK_STACK(stack), wsPage, "workspace");
 
     // =========================================================================
-    // TAB 3: SYSTÈME & AVANCÉ
+    // TAB 3: SAUVEGARDE & PDF
+    // =========================================================================
+    GtkWidget* savePage = gtk_box_new(GTK_ORIENTATION_VERTICAL, 12);
+    gtk_widget_add_css_class(savePage, "sersif-modal-page");
+    gtk_box_append(GTK_BOX(savePage), makeSecLbl("💾", "Protection automatique & Enregistrement"));
+
+    GtkWidget* saveCard = gtk_box_new(GTK_ORIENTATION_VERTICAL, 12);
+    gtk_widget_add_css_class(saveCard, "sersif-modal-card");
+    gtk_box_append(
+            GTK_BOX(saveCard),
+            makeSwitchRow("Sauvegarde automatique de secours",
+                          "Protège vos tableaux en cas de fermeture inattendue.",
+                          settings && settings->isAutosaveEnabled(), [settings](bool v) {
+                              if (settings) {
+                                  settings->setAutosaveEnabled(v);
+                              }
+                          }));
+
+    GtkWidget* intTitle = gtk_label_new("Intervalle de sauvegarde automatique");
+    gtk_widget_set_halign(intTitle, GTK_ALIGN_START);
+    gtk_widget_add_css_class(intTitle, "sersif-pop-inline-lbl");
+    gtk_box_append(GTK_BOX(saveCard), intTitle);
+
+    GtkWidget* intRow = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 8);
+    gtk_box_set_homogeneous(GTK_BOX(intRow), TRUE);
+    const int curMins = settings ? settings->getAutosaveTimeout() : 3;
+    const std::array<int, 4> intervals = {1, 3, 5, 10};
+    GtkRadioButton* intGroup = nullptr;
+    for (int mins: intervals) {
+        std::string lbl = std::to_string(mins) + " min";
+        GtkWidget* ib = gtk_radio_button_new_with_label_from_widget(intGroup, lbl.c_str());
+        intGroup = GTK_RADIO_BUTTON(ib);
+        gtk_toggle_button_set_mode(GTK_TOGGLE_BUTTON(ib), FALSE);
+        gtk_widget_set_can_focus(ib, FALSE);
+        gtk_widget_add_css_class(ib, "sersif-pill-btn");
+        if (curMins == mins) {
+            gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(ib), TRUE);
+        }
+        struct IntCtx {
+            Settings* s;
+            int mins;
+        };
+        g_signal_connect_data(
+                ib, "toggled",
+                G_CALLBACK(+[](GtkToggleButton* b, gpointer d) {
+                    if (gtk_toggle_button_get_active(b)) {
+                        auto* ctx = static_cast<IntCtx*>(d);
+                        if (ctx && ctx->s) {
+                            ctx->s->setAutosaveTimeout(ctx->mins);
+                        }
+                    }
+                }),
+                new IntCtx{settings, mins}, +[](gpointer d, GClosure*) { delete static_cast<IntCtx*>(d); },
+                GConnectFlags(0));
+        gtk_box_append(GTK_BOX(intRow), ib);
+    }
+    gtk_box_append(GTK_BOX(saveCard), intRow);
+    gtk_box_append(GTK_BOX(savePage), saveCard);
+    gtk_stack_add_named(GTK_STACK(stack), savePage, "save");
+
+    // =========================================================================
+    // TAB 4: RACCOURCIS & INFOS AVANCÉES
     // =========================================================================
     GtkWidget* sysPage = gtk_box_new(GTK_ORIENTATION_VERTICAL, 12);
     gtk_widget_add_css_class(sysPage, "sersif-modal-page");
-    gtk_box_append(GTK_BOX(sysPage), makeSecLbl("⚡", "Sersif Studio — Modules & Préférences avancées"));
+    gtk_box_append(GTK_BOX(sysPage), makeSecLbl("⚡", "Raccourcis clavier & Configuration avancée"));
+
+    GtkWidget* scCard = gtk_box_new(GTK_ORIENTATION_VERTICAL, 4);
+    gtk_widget_add_css_class(scCard, "sersif-modal-card");
+    gtk_box_append(GTK_BOX(scCard), makeShortcutRow("F11", "Basculer en mode Plein Écran / Présentation"));
+    gtk_box_append(GTK_BOX(scCard), makeShortcutRow("Ctrl + S", "Enregistrer rapidement le tableau actuel"));
+    gtk_box_append(GTK_BOX(scCard), makeShortcutRow("Ctrl + Z / Y", "Annuler ou rétablir la dernière action"));
+    gtk_box_append(GTK_BOX(scCard), makeShortcutRow("Ctrl + Molette", "Zoomer ou dézoomer sur la feuille"));
+    gtk_box_append(GTK_BOX(sysPage), scCard);
 
     GtkWidget* sysCard = gtk_box_new(GTK_ORIENTATION_VERTICAL, 10);
     gtk_widget_add_css_class(sysCard, "sersif-modal-card");
     GtkWidget* aboutLbl = gtk_label_new(
-            "Sersif Board Studio • Édition Sersif Académie\n"
-            "Architecture modulaire prête pour les prochains modules : Sersif Axiome AI, Export Cloud & Raccourcis.");
+            "Sersif Board Studio • Édition Sersif Académie — Tous les dialogues natifs et menus adoptent automatiquement votre thème actif.");
     gtk_widget_set_halign(aboutLbl, GTK_ALIGN_START);
     gtk_label_set_line_wrap(GTK_LABEL(aboutLbl), TRUE);
     gtk_label_set_xalign(GTK_LABEL(aboutLbl), 0.0f);
     gtk_widget_add_css_class(aboutLbl, "sersif-pen-sub");
     gtk_box_append(GTK_BOX(sysCard), aboutLbl);
 
-    GtkWidget* openPrefsBtn = gtk_button_new_with_label("⚙  Ouvrir les Préférences Système complètes...");
-    gtk_widget_set_can_focus(openPrefsBtn, FALSE);
-    gtk_widget_add_css_class(openPrefsBtn, "sersif-modal-cfg-btn");
-    using OpenPrefsPair = std::pair<GtkWidget*, std::function<void()>>;
-    auto* prefsCb = new OpenPrefsPair(modal, std::move(onOpenSystemPrefs));
+    GtkWidget* actionRow = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 10);
+    gtk_box_set_homogeneous(GTK_BOX(actionRow), TRUE);
+
+    GtkWidget* aboutBtn = gtk_button_new_with_label("ℹ  À propos de Sersif Board");
+    gtk_widget_set_can_focus(aboutBtn, FALSE);
+    gtk_widget_add_css_class(aboutBtn, "sersif-modal-cfg-btn");
+    using ModalActionPair = std::pair<GtkWidget*, std::function<void()>>;
+    auto* aboutCb = new ModalActionPair(modal, std::move(onOpenAbout));
     g_signal_connect_data(
-            openPrefsBtn, "clicked",
+            aboutBtn, "clicked",
             G_CALLBACK(+[](GtkButton*, gpointer d) {
-                auto* pair = static_cast<OpenPrefsPair*>(d);
+                auto* pair = static_cast<ModalActionPair*>(d);
                 auto fn = std::move(pair->second);
                 gtk_widget_destroy(pair->first);
                 if (fn) {
                     fn();
                 }
             }),
-            prefsCb, +[](gpointer d, GClosure*) { delete static_cast<OpenPrefsPair*>(d); }, GConnectFlags(0));
-    gtk_box_append(GTK_BOX(sysCard), openPrefsBtn);
+            aboutCb, +[](gpointer d, GClosure*) { delete static_cast<ModalActionPair*>(d); }, GConnectFlags(0));
+
+    GtkWidget* openPrefsBtn = gtk_button_new_with_label("⚙  Préférences Système complètes...");
+    gtk_widget_set_can_focus(openPrefsBtn, FALSE);
+    gtk_widget_add_css_class(openPrefsBtn, "sersif-modal-cfg-btn");
+    auto* prefsCb = new ModalActionPair(modal, std::move(onOpenSystemPrefs));
+    g_signal_connect_data(
+            openPrefsBtn, "clicked",
+            G_CALLBACK(+[](GtkButton*, gpointer d) {
+                auto* pair = static_cast<ModalActionPair*>(d);
+                auto fn = std::move(pair->second);
+                gtk_widget_destroy(pair->first);
+                if (fn) {
+                    fn();
+                }
+            }),
+            prefsCb, +[](gpointer d, GClosure*) { delete static_cast<ModalActionPair*>(d); }, GConnectFlags(0));
+
+    gtk_box_append(GTK_BOX(actionRow), aboutBtn);
+    gtk_box_append(GTK_BOX(actionRow), openPrefsBtn);
+    gtk_box_append(GTK_BOX(sysCard), actionRow);
     gtk_box_append(GTK_BOX(sysPage), sysCard);
     gtk_stack_add_named(GTK_STACK(stack), sysPage, "system");
 

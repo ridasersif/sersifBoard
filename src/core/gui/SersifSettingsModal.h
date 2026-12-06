@@ -19,5 +19,6 @@ class Control;
 class SersifSettingsModal {
 public:
     static void show(GtkWindow* parent, Control* control, std::function<void(const std::string&)> onApplyTheme,
-                     std::function<void()> onOpenSystemPrefs);
+                     std::function<void()> onOpenSystemPrefs, std::function<void()> onOpenAbout = nullptr,
+                     std::function<void()> onRefreshLayout = nullptr);
 };

@@ -173,7 +173,15 @@ void MainWindow::populate(GladeSearchpath* gladeSearchPath) {
 
 GMenuModel* MainWindow::getMenuModel() const { return menubar->getModel(); }
 
-MainWindow::~MainWindow() = default;
+MainWindow::~MainWindow() {
+    if (this->sersifGlobalThemeProvider) {
+        if (GdkScreen* screen = gdk_screen_get_default()) {
+            gtk_style_context_remove_provider_for_screen(screen, GTK_STYLE_PROVIDER(this->sersifGlobalThemeProvider));
+        }
+        g_object_unref(this->sersifGlobalThemeProvider);
+        this->sersifGlobalThemeProvider = nullptr;
+    }
+}
 
 struct ThemeProperties {
     bool dark;
@@ -921,7 +929,7 @@ void MainWindow::initSersifStudioChrome() {
     // Droite : Paramètres Studio + Exporter PDF + Bouton Sersif AI (sans titre document encombrant)
     GtkWidget* btnSettings = gtk_button_new();
     gtk_button_set_image(GTK_BUTTON(btnSettings),
-                         gtk_image_new_from_icon_name("preferences-system", GTK_ICON_SIZE_MENU));
+                         gtk_image_new_from_icon_name("sersif-settings", GTK_ICON_SIZE_MENU));
     gtk_button_set_always_show_image(GTK_BUTTON(btnSettings), TRUE);
     gtk_widget_set_can_focus(btnSettings, false);
     gtk_widget_set_tooltip_text(btnSettings, "Paramètres & Thèmes Sersif Studio");
@@ -1000,7 +1008,7 @@ void MainWindow::initSersifStudioChrome() {
             addFsSep();
 
             GtkWidget* fsSettingsBtn = gtk_button_new();
-            GtkWidget* fsGearImg = gtk_image_new_from_icon_name("preferences-system", GTK_ICON_SIZE_MENU);
+            GtkWidget* fsGearImg = gtk_image_new_from_icon_name("sersif-settings", GTK_ICON_SIZE_MENU);
             gtk_widget_show(fsGearImg);
             gtk_button_set_image(GTK_BUTTON(fsSettingsBtn), fsGearImg);
             gtk_button_set_always_show_image(GTK_BUTTON(fsSettingsBtn), TRUE);
@@ -1247,6 +1255,177 @@ void MainWindow::applySersifTheme(const std::string& rawThemeId, bool updateCanv
             settings->setBorderColor(selCol);
         }
     }
+
+    applySersifGlobalThemeCss(themeId);
+}
+
+void MainWindow::applySersifGlobalThemeCss(const std::string& themeId) {
+    struct Palette {
+        const char* surface;
+        const char* surfaceAlt;
+        const char* headerBg;
+        const char* border;
+        const char* textPrimary;
+        const char* textMuted;
+        const char* accent;
+        const char* accentHover;
+        const char* linkCol;
+        const char* btnBg;
+        const char* hoverBg;
+        const char* inputBg;
+        const char* menuBg;
+        const char* menuText;
+        const char* menuAccel;
+        const char* menuHoverBg;
+        const char* menuHoverText;
+        const char* menuDisabled;
+        const char* tooltipBg;
+        const char* tooltipText;
+        const char* checkUnchecked;
+        const char* switchOff;
+    };
+
+    Palette p{};
+    if (themeId == "cyan") {
+        p = {"#051d27", "#03141b", "#072836", "rgba(34, 211, 238, 0.24)", "#ecfeff", "#67e8f9",
+             "#0891b2", "#06b6d4", "#22d3ee", "#093040", "rgba(6, 182, 212, 0.22)", "#031218",
+             "#062430", "#ecfeff", "#67e8f9", "rgba(8, 145, 178, 0.36)", "#ffffff", "#4b7b8a",
+             "#041821", "#ecfeff", "#093040", "rgba(255, 255, 255, 0.16)"};
+    } else if (themeId == "violet") {
+        p = {"#17092b", "#100520", "#220d3f", "rgba(192, 132, 252, 0.24)", "#faf5ff", "#d8b4fe",
+             "#7c3aed", "#8b5cf6", "#c084fc", "#28104a", "rgba(139, 92, 246, 0.24)", "#0d0419",
+             "#1d0b36", "#faf5ff", "#c4b5fd", "rgba(124, 58, 237, 0.36)", "#ffffff", "#6d5b8a",
+             "#120624", "#faf5ff", "#28104a", "rgba(255, 255, 255, 0.16)"};
+    } else if (themeId == "gold") {
+        p = {"#1b1005", "#120a03", "#291807", "rgba(251, 191, 36, 0.24)", "#fffbeb", "#fcd34d",
+             "#d97706", "#f59e0b", "#fbbf24", "#321e08", "rgba(217, 119, 6, 0.24)", "#100902",
+             "#221406", "#fffbeb", "#fcd34d", "rgba(217, 119, 6, 0.34)", "#ffffff", "#856d47",
+             "#160c04", "#fffbeb", "#321e08", "rgba(255, 255, 255, 0.16)"};
+    } else if (themeId == "light") {
+        p = {"#f8fafc", "#f1f5f9", "#ffffff", "#cbd5e1", "#0f172a", "#64748b",
+             "#2563eb", "#1d4ed8", "#2563eb", "#ffffff", "#eff6ff", "#ffffff",
+             "#ffffff", "#0f172a", "#64748b", "#eff6ff", "#1d4ed8", "#94a3b8",
+             "#0f172a", "#f8fafc", "#ffffff", "#cbd5e1"};
+    } else if (themeId == "dark") {
+        p = {"#161b22", "#0d1117", "#0d1117", "rgba(148, 163, 184, 0.22)", "#f8fafc", "#94a3b8",
+             "#0284c7", "#38bdf8", "#38bdf8", "#21262d", "rgba(56, 189, 248, 0.18)", "#0d1117",
+             "#161b22", "#f8fafc", "#94a3b8", "rgba(56, 189, 248, 0.20)", "#ffffff", "#64748b",
+             "#0d1117", "#f8fafc", "#0d1117", "rgba(255, 255, 255, 0.18)"};
+    } else {
+        // crimson ("Sang de Gazelle")
+        p = {"#1d060e", "#14040a", "#2a0814", "rgba(251, 113, 133, 0.24)", "#fff1f2", "#fda4af",
+             "#e11d48", "#f43f5e", "#fb7185", "#330a18", "rgba(225, 29, 72, 0.24)", "#120308",
+             "#230711", "#fff1f2", "#fda4af", "rgba(225, 29, 72, 0.34)", "#ffffff", "#8f5b69",
+             "#18040b", "#fff1f2", "#330a18", "rgba(255, 255, 255, 0.16)"};
+    }
+
+    std::string css;
+    css.reserve(4096);
+    css += std::string("menu, contextmenu, popover.menu { background-color: ") + p.menuBg +
+           "; background-image: none; border: 1px solid " + p.border +
+           "; border-radius: 12px; padding: 6px; }\n";
+    css += std::string("menu menuitem, popover.menu modelbutton { color: ") + p.menuText +
+           "; background-color: transparent; background-image: none; border-radius: 8px; padding: 6px 12px; }\n";
+    css += std::string("menu menuitem label, menu menuitem arrow, menu menuitem image, popover.menu modelbutton label { color: ") +
+           p.menuText + "; }\n";
+    css += std::string("menu menuitem accelerator { color: ") + p.menuAccel + "; font-size: 11.5px; }\n";
+    css += std::string("menu menuitem:hover, popover.menu modelbutton:hover { background-color: ") + p.menuHoverBg +
+           "; background-image: none; color: " + p.menuHoverText + "; }\n";
+    css += std::string("menu menuitem:hover label, menu menuitem:hover arrow, menu menuitem:hover image, menu menuitem:hover accelerator, popover.menu modelbutton:hover label { color: ") +
+           p.menuHoverText + "; }\n";
+    css += std::string("menu menuitem:disabled label, menu menuitem:disabled accelerator, popover.menu modelbutton:disabled label { color: ") +
+           p.menuDisabled + "; }\n";
+    css += std::string("menu separator, popover.menu separator { background-color: ") + p.border +
+           "; margin: 5px 8px; min-height: 1px; }\n";
+    css += std::string("menu menuitem check:checked, menu menuitem radio:checked { color: ") + p.accent + "; }\n";
+
+    css += std::string("tooltip, tooltip.background { background-color: ") + p.tooltipBg +
+           "; background-image: none; color: " + p.tooltipText + "; border: 1px solid " + p.border +
+           "; border-radius: 9px; padding: 5px 10px; }\n";
+    css += std::string("tooltip label { color: ") + p.tooltipText + "; font-size: 12px; }\n";
+
+    css += std::string("dialog, messagedialog, filechooserdialog, colorchooserdialog, fontchooserdialog, window#aboutDialog { background-color: ") +
+           p.surface + "; background-image: none; color: " + p.textPrimary + "; }\n";
+    css += std::string("dialog .dialog-vbox, dialog > box, messagedialog .dialog-vbox, window#aboutDialog > box { background-color: ") +
+           p.surface + "; color: " + p.textPrimary + "; }\n";
+    css += std::string("dialog viewport, dialog scrolledwindow, dialog list { background-color: transparent; color: ") +
+           p.textPrimary + "; }\n";
+    css += std::string("dialog headerbar, messagedialog headerbar, filechooserdialog headerbar { background-color: ") +
+           p.headerBg + "; background-image: none; border-bottom: 1px solid " + p.border + "; color: " + p.textPrimary + "; }\n";
+    css += std::string("dialog headerbar title, messagedialog headerbar title { color: ") + p.textPrimary + "; font-weight: 700; }\n";
+    css += std::string("dialog label, messagedialog label, filechooserdialog label, window#aboutDialog label { color: ") +
+           p.textPrimary + "; }\n";
+    css += std::string("dialog label:disabled, dialog .dim-label { color: ") + p.textMuted + "; }\n";
+    css += std::string("dialog linkbutton label, window#aboutDialog linkbutton label { color: ") + p.linkCol + "; }\n";
+    css += std::string("dialog .dialog-action-area, messagedialog .dialog-action-area, filechooserdialog .dialog-action-area { background-color: ") +
+           p.surfaceAlt + "; border-top: 1px solid " + p.border + "; padding: 10px 14px; }\n";
+
+    css += std::string("dialog button, messagedialog button, filechooserdialog button, window#aboutDialog button { background-color: ") +
+           p.btnBg + "; background-image: none; border: 1px solid " + p.border + "; color: " + p.textPrimary +
+           "; border-radius: 10px; }\n";
+    css += std::string("dialog button label, messagedialog button label, filechooserdialog button label, window#aboutDialog button label { color: ") +
+           p.textPrimary + "; }\n";
+    css += std::string("dialog button:hover, messagedialog button:hover, filechooserdialog button:hover, window#aboutDialog button:hover { background-color: ") +
+           p.hoverBg + "; border-color: " + p.accent + "; }\n";
+    css += std::string("dialog button.suggested-action, messagedialog button.suggested-action, window#aboutDialog button.suggested-action { background-color: ") +
+           p.accent + "; background-image: none; border-color: " + p.accent + "; color: #ffffff; }\n";
+    css += std::string("dialog button.suggested-action:hover, window#aboutDialog button.suggested-action:hover { background-color: ") +
+           p.accentHover + "; border-color: " + p.accentHover + "; }\n";
+    css += "dialog button.suggested-action label, messagedialog button.suggested-action label, window#aboutDialog button.suggested-action label { color: #ffffff; font-weight: 700; }\n";
+    css += "dialog button.destructive-action, dialog button.destructive-action label { background-color: #e11d48; border-color: #be123c; color: #ffffff; }\n";
+
+    css += std::string("dialog notebook, dialog notebook stack { background-color: ") + p.surface + "; color: " + p.textPrimary + "; }\n";
+    css += std::string("dialog notebook header { background-color: ") + p.surfaceAlt + "; border-bottom: 1px solid " + p.border + "; }\n";
+    css += std::string("dialog notebook header tab, dialog notebook header tab label { color: ") + p.textMuted + "; background-color: transparent; }\n";
+    css += std::string("dialog notebook header tab:checked { background-color: ") + p.surface +
+           "; box-shadow: inset 0 -2.5px 0 " + p.accent + "; }\n";
+    css += std::string("dialog notebook header tab:checked label { color: ") + p.textPrimary + "; }\n";
+
+    css += std::string("dialog entry, dialog spinbutton, dialog textview, dialog textview text, dialog combobox button, popover entry, popover spinbutton { background-color: ") +
+           p.inputBg + "; background-image: none; border: 1px solid " + p.border + "; color: " + p.textPrimary + "; }\n";
+    css += std::string("dialog entry:focus, dialog spinbutton:focus { border-color: ") + p.accent + "; }\n";
+    css += std::string("dialog treeview, dialog treeview.view, filechooserdialog treeview { background-color: ") +
+           p.inputBg + "; color: " + p.textPrimary + "; }\n";
+    css += std::string("dialog treeview:selected, dialog list row:selected, dialog list row:selected label { background-color: ") +
+           p.accent + "; color: #ffffff; }\n";
+    css += std::string("dialog frame > border { border-color: ") + p.border + "; border-radius: 10px; }\n";
+    css += std::string("dialog separator { background-color: ") + p.border + "; }\n";
+
+    css += std::string("dialog checkbutton check, dialog radiobutton radio { background-color: ") + p.checkUnchecked +
+           "; border-color: " + p.border + "; }\n";
+    css += std::string("dialog checkbutton check:checked, dialog radiobutton radio:checked { background-color: ") +
+           p.accent + "; border-color: " + p.accent + "; color: #ffffff; }\n";
+    css += std::string("dialog switch { background-color: ") + p.switchOff + "; }\n";
+    css += std::string("dialog switch:checked { background-color: ") + p.accent + "; }\n";
+    css += std::string("dialog scale highlight, dialog progressbar progress { background-color: ") + p.accent + "; }\n";
+    css += std::string("dialog scrollbar slider { background-color: ") + p.border + "; border-radius: 999px; }\n";
+
+    // Pill buttons & keycaps in SersifSettingsModal synchronized with active theme
+    css += std::string("window#sersifSettingsModal .sersif-pill-btn { background-color: ") + p.btnBg +
+           "; border-color: " + p.border + "; color: " + p.textPrimary + "; }\n";
+    css += std::string("window#sersifSettingsModal .sersif-pill-btn:hover { background-color: ") + p.hoverBg +
+           "; border-color: " + p.accent + "; }\n";
+    css += std::string("window#sersifSettingsModal .sersif-pill-btn:checked { background-color: ") + p.accent +
+           "; border-color: " + p.accent + "; color: #ffffff; }\n";
+    css += "window#sersifSettingsModal .sersif-pill-btn:checked label { color: #ffffff; }\n";
+    css += std::string("window#sersifSettingsModal .sersif-shortcut-key { background-color: ") + p.hoverBg +
+           "; border-color: " + p.border + "; color: " + p.textPrimary + "; }\n";
+
+    if (!this->sersifGlobalThemeProvider) {
+        this->sersifGlobalThemeProvider = gtk_css_provider_new();
+        if (GdkScreen* screen = gdk_screen_get_default()) {
+            gtk_style_context_add_provider_for_screen(screen, GTK_STYLE_PROVIDER(this->sersifGlobalThemeProvider),
+                                                      GTK_STYLE_PROVIDER_PRIORITY_APPLICATION + 10);
+        }
+    }
+    GError* err = nullptr;
+    if (!gtk_css_provider_load_from_data(this->sersifGlobalThemeProvider, css.c_str(), static_cast<gssize>(css.size()),
+                                         &err)) {
+        if (err) {
+            g_warning("Sersif global theme CSS load error: %s", err->message);
+            g_error_free(err);
+        }
+    }
 }
 
 void MainWindow::showSersifSettingsModal() {
@@ -1254,10 +1433,16 @@ void MainWindow::showSersifSettingsModal() {
             GTK_WINDOW(this->window), this->control,
             [this](const std::string& themeId) { this->applySersifTheme(themeId, true); },
             [this]() {
-                if (this->window) {
-                    g_action_group_activate_action(G_ACTION_GROUP(this->window), "preferences", nullptr);
+                if (this->control) {
+                    this->control->showSettings();
                 }
-            });
+            },
+            [this]() {
+                if (this->control) {
+                    this->control->showAbout();
+                }
+            },
+            [this]() { this->updateScrollbarSidebarPosition(); });
 }
 
 void MainWindow::setAiPanelVisible(bool visible) {

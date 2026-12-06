@@ -165,6 +165,7 @@ private:
 private:
     void finalizeSidebarHide();
     void updateSersifDrawerHandle() const;
+    void applySersifGlobalThemeCss(const std::string& themeId);
 
     Control* control;
 
@@ -184,6 +185,7 @@ private:
     GtkWidget* sersifFsAiBtn = nullptr;
     GtkWidget* sersifSidebarRevealer = nullptr;
     GtkWidget* sersifDrawerHandleBtn = nullptr;
+    GtkCssProvider* sersifGlobalThemeProvider = nullptr;
     bool sersifSyncingAiBtns = false;
     std::unique_ptr<SersifAiPanel> sersifAiPanel;
     xoj::util::WidgetSPtr sersifAiPanedWidget;
