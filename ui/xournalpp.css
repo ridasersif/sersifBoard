@@ -1,72 +1,86 @@
 /*
- * Sersif Board — Identité Royale (Rouge Sang de Gazelle / دم الغزال & Or)
- * Design System GTK3 CSS — Clair & Sombre
+ * Sersif Board — Identité Royale Studio (Rouge Sang de Gazelle / دم الغزال & Effets Verre Lumineux)
+ * Design System GTK3 CSS
  */
 
 /* =========================================================
- * 1. SURFACES PRINCIPALES & MENUS GÉNÉRAUX
+ * 1. SURFACES PRINCIPALES & MENUS GÉNÉRAUX (CADRE COMPLET)
  * ========================================================= */
 window#mainWindow,
 #mainBox,
 #mainContainerBox,
-#mainContentContainer {
-	background-color: #f3f1f2;
-	color: #0f172a;
+#mainContentContainer,
+#statusbar,
+#statusbar1 {
+	background-color: #20040c;
+	background-image: linear-gradient(155deg, #2e0612 0%, #22040d 55%, #180309 100%);
+	color: #fff1f2;
+}
+
+#lbState {
+	color: #fda4af;
+	font-size: 11px;
 }
 
 menu {
-	background-color: #ffffff;
-	border: 1px solid #e2d8db;
+	background-color: #2c0713;
+	border: 1px solid rgba(251, 113, 133, 0.28);
 	border-radius: 10px;
 	padding: 5px;
-	box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+	box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
 }
 
-menu menuitem {
+menu menuitem,
+menu menuitem label,
+menu menuitem accelerator {
 	border-radius: 7px;
-	padding: 5px 10px;
-	color: #1e293b;
+	padding: 4px 10px;
+	color: #ffe4e6;
 	font-size: 12px;
 }
 
 menu menuitem:hover {
-	background-color: #fff1f2;
-	color: #881337;
+	background-color: rgba(225, 29, 72, 0.34);
+	background-image: linear-gradient(90deg, rgba(225, 29, 72, 0.38), rgba(159, 18, 57, 0.24));
+	color: #ffffff;
 }
 
 menu separator {
-	background-color: #e5e7eb;
+	background-color: rgba(255, 190, 205, 0.16);
 	margin: 4px 6px;
 }
 
 tooltip,
 tooltip.background {
-	background-color: #0f172a;
-	color: #f8fafc;
-	border: 1px solid rgba(255, 255, 255, 0.12);
+	background-color: #19030a;
+	color: #fff1f2;
+	border: 1px solid rgba(253, 164, 175, 0.26);
 	border-radius: 8px;
-	padding: 4px 8px;
+	padding: 4px 9px;
 }
 
 /* =========================================================
- * 2. BARRE DE TITRE UNIFIÉE — ROUGE SANG DE GAZELLE & OR
+ * 2. BARRE DE TITRE ROYALE + EFFET ONDES LUMINEUSES
  * ========================================================= */
 headerbar#sersifHeaderBar {
-	background-color: #610a1c;
-	background-image: linear-gradient(180deg, #7e1025 0%, #610a1c 64%, #480614 100%);
-	border-bottom: 1.5px solid #d4af37;
-	padding: 2px 10px;
-	min-height: 38px;
-	box-shadow: 0 1px 4px rgba(72, 6, 20, 0.28);
+	background-color: #3a0616;
+	background-image: url("branding/header-wave.png"), linear-gradient(135deg, #27040e 0%, #52091e 48%, #6d0e28 100%);
+	background-repeat: no-repeat;
+	background-position: right center, center;
+	background-size: 1180px 100%, 100% 100%;
+	border-bottom: 1.5px solid rgba(251, 113, 133, 0.36);
+	padding: 3px 10px;
+	min-height: 40px;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.38);
 }
 
 headerbar#sersifHeaderBar button.titlebutton {
-	color: #ffffff;
+	color: #ffe4e6;
 	background-color: transparent;
 	background-image: none;
 	border: none;
-	border-radius: 6px;
-	min-width: 26px;
+	border-radius: 7px;
+	min-width: 28px;
 	min-height: 24px;
 	padding: 2px 6px;
 	box-shadow: none;
@@ -74,6 +88,7 @@ headerbar#sersifHeaderBar button.titlebutton {
 
 headerbar#sersifHeaderBar button.titlebutton:hover {
 	background-color: rgba(255, 255, 255, 0.16);
+	color: #ffffff;
 }
 
 #sersifTopMenubar {
@@ -86,15 +101,15 @@ headerbar#sersifHeaderBar button.titlebutton:hover {
 }
 
 #sersifTopMenubar > menuitem {
-	color: #fff1f2;
+	color: #ffe4e6;
 	padding: 3px 8px;
-	border-radius: 6px;
+	border-radius: 7px;
 	font-weight: 500;
 	font-size: 12px;
 }
 
 #sersifTopMenubar > menuitem:hover {
-	background-color: rgba(255, 255, 255, 0.18);
+	background-color: rgba(255, 255, 255, 0.16);
 	color: #ffffff;
 }
 
@@ -109,58 +124,106 @@ headerbar#sersifHeaderBar button.titlebutton:hover {
 	font-weight: 700;
 	font-size: 13.5px;
 	letter-spacing: 0.2px;
-	text-shadow: 0 1px 2px rgba(48, 4, 14, 0.45);
+	text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
 }
 
 #sersifDocPill {
-	background-color: rgba(255, 255, 255, 0.96);
-	color: #610a1c;
-	border: 1px solid rgba(212, 175, 55, 0.55);
-	border-radius: 8px;
-	padding: 3px 12px;
+	background-color: rgba(18, 2, 7, 0.56);
+	color: #fff1f2;
+	border: 1px solid rgba(253, 164, 175, 0.28);
+	border-radius: 999px;
+	padding: 3px 14px;
 	font-weight: 600;
-	font-size: 11px;
-	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+	font-size: 11.5px;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 2px 8px rgba(0, 0, 0, 0.28);
 }
 
 .sersif-brand-cta {
-	background-color: #ffffff;
-	background-image: none;
-	color: #610a1c;
-	border: 1px solid rgba(212, 175, 55, 0.65);
-	border-radius: 8px;
-	padding: 4px 12px;
+	background-color: #be123c;
+	background-image: linear-gradient(135deg, #e11d48 0%, #9f1239 100%);
+	color: #ffffff;
+	border: 1px solid rgba(253, 164, 175, 0.55);
+	border-radius: 9px;
+	padding: 4px 13px;
 	min-height: 24px;
 	font-weight: 700;
 	font-size: 11px;
-	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+	box-shadow: 0 2px 10px rgba(225, 29, 72, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+	transition: all 140ms ease;
 }
 
 .sersif-brand-cta:hover {
-	background-color: #fff1f2;
-	color: #881337;
+	background-image: linear-gradient(135deg, #f43f5e 0%, #be123c 100%);
+	border-color: #ffffff;
+	color: #ffffff;
+	box-shadow: 0 0 14px rgba(244, 63, 94, 0.62);
+}
+
+.sersif-ai-toggle-btn {
+	background-color: #9f1239;
+	background-image: linear-gradient(135deg, #be123c 0%, #7e1025 52%, #6d28d9 100%);
+	color: #ffffff;
+	border: 1px solid rgba(253, 164, 175, 0.65);
+	border-radius: 9px;
+	padding: 4px 13px;
+	min-height: 24px;
+	margin-right: 4px;
+	font-weight: 700;
+	font-size: 11.5px;
+	box-shadow: 0 0 14px rgba(244, 63, 94, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+	transition: all 150ms ease;
+}
+
+.sersif-ai-toggle-btn:hover,
+.sersif-ai-toggle-btn:checked {
+	background-image: linear-gradient(135deg, #f43f5e 0%, #be123c 48%, #7c3aed 100%);
+	border-color: #ffffff;
+	color: #ffffff;
+	box-shadow: 0 0 18px rgba(244, 63, 94, 0.70), inset 0 1px 0 rgba(255, 255, 255, 0.36);
 }
 
 /* =========================================================
- * 3. BARRES D'OUTILS FLOTTANTES MODERNES
+ * 3. BARRES D'OUTILS FLOTTANTES EN VERRE SANG DE GAZELLE
  * ========================================================= */
 #tbTop1,
 #tbTop2,
 #tbBottom1,
 #tbBottom2 {
-	background-color: #ffffff;
-	border: 1px solid #dce3e0;
-	border-radius: 11px;
-	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-	margin: 3px 8px 1px 8px;
-	padding: 2px 7px;
+	background-color: #360715;
+	background-image: linear-gradient(180deg, rgba(96, 13, 37, 0.72) 0%, rgba(46, 6, 17, 0.94) 100%);
+	border: 1px solid rgba(253, 164, 175, 0.18);
+	border-radius: 12px;
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+	margin: 4px 8px 1px 8px;
+	padding: 3px 8px;
+	color: #ffe4e6;
 	-GtkWidget-window-dragging: false;
 }
 
 #tbBottom1,
 #tbBottom2 {
-	margin: 2px 8px 5px 8px;
-	padding: 3px 8px;
+	margin: 2px 8px 6px 8px;
+	padding: 3px 9px;
+}
+
+#tbTop1 label,
+#tbTop2 label,
+#tbBottom1 label,
+#tbBottom2 label,
+#tbTop1 fontbutton label,
+#tbBottom1 spinbutton entry,
+#tbBottom1 combobox button,
+#tbBottom1 combobox cellview {
+	color: #ffe4e6;
+}
+
+#tbTop1 fontbutton {
+	background-color: rgba(18, 2, 7, 0.50);
+	background-image: none;
+	border: 1px solid rgba(253, 164, 175, 0.24);
+	border-radius: 8px;
+	color: #fff1f2;
+	padding: 2px 8px;
 }
 
 #tbTop1 button,
@@ -170,33 +233,37 @@ headerbar#sersifHeaderBar button.titlebutton:hover {
 	margin: 1px;
 	min-width: 24px;
 	min-height: 24px;
-	border-radius: 7px;
+	border-radius: 8px;
 	border: 1.5px solid transparent;
+	color: #ffe4e6;
 	background-image: none;
-	transition: background-color 120ms ease, border-color 120ms ease;
+	transition: background-color 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
 }
 
 #tbLeft1,
 #tbLeft2,
 #tbRight1,
 #tbRight2 {
-	background-color: #ffffff;
-	border: 1px solid #dce3e0;
-	border-radius: 10px;
-	box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
-	margin: 3px 3px 5px 6px;
-	padding: 4px 2px;
+	background-color: #2f0612;
+	background-image: linear-gradient(180deg, rgba(84, 11, 32, 0.72) 0%, rgba(36, 4, 13, 0.94) 100%);
+	border: 1px solid rgba(253, 164, 175, 0.18);
+	border-radius: 12px;
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+	margin: 3px 3px 6px 7px;
+	padding: 5px 3px;
+	color: #ffe4e6;
 	-GtkWidget-window-dragging: false;
 }
 
 #tbLeft1 button,
 #tbLeft2 button {
-	padding: 2px;
-	margin: 0px;
-	min-width: 24px;
-	min-height: 22px;
-	border-radius: 6px;
+	padding: 3px;
+	margin: 1px 0px;
+	min-width: 25px;
+	min-height: 24px;
+	border-radius: 8px;
 	border: 1.5px solid transparent;
+	color: #ffe4e6;
 	background-image: none;
 }
 
@@ -210,45 +277,47 @@ popover.toolbar button:not(:checked):not(:active):not(:hover) {
 
 toolbar button:hover,
 popover.toolbar button:hover {
-	background-color: #f1f5f9;
-	border-color: #cbd5e1;
-	box-shadow: none;
+	background-color: rgba(255, 255, 255, 0.12);
+	border-color: rgba(253, 164, 175, 0.38);
+	box-shadow: 0 0 10px rgba(244, 63, 94, 0.20);
 }
 
 toolbar button:checked,
 popover.toolbar button:checked {
-	background-color: rgba(136, 19, 55, 0.11);
-	border: 1.5px solid #881337;
-	box-shadow: inset 0 0 0 1px rgba(136, 19, 55, 0.08);
+	background-color: #be123c;
+	background-image: linear-gradient(180deg, #e11d48 0%, #9f1239 100%);
+	border: 1.5px solid #fda4af;
+	color: #ffffff;
+	box-shadow: 0 0 12px rgba(244, 63, 94, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.24);
 }
 
 /* =========================================================
- * 3B. CAPSULE MODERNE DES COULEURS (Sersif Color Palette Pill)
+ * 3B. CAPSULE VERRE DES COULEURS (Sersif Color Palette Pill)
  * ========================================================= */
 toolitem.sersif-color-toolitem {
-	background-color: #ffffff;
+	background-color: rgba(18, 2, 7, 0.62);
 	background-image: none;
-	border-top: 1px solid #e2e8f0;
-	border-bottom: 1px solid #e2e8f0;
+	border-top: 1px solid rgba(253, 164, 175, 0.22);
+	border-bottom: 1px solid rgba(253, 164, 175, 0.22);
 	margin-top: 1px;
 	margin-bottom: 1px;
 	padding: 2px 1px;
-	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+	box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.42), 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 toolitem.sersif-color-pill-first {
-	border-left: 1px solid #e2e8f0;
+	border-left: 1px solid rgba(253, 164, 175, 0.22);
 	border-top-left-radius: 999px;
 	border-bottom-left-radius: 999px;
-	padding-left: 7px;
+	padding-left: 8px;
 	margin-left: 3px;
 }
 
 toolitem.sersif-color-pill-last {
-	border-right: 1px solid #e2e8f0;
+	border-right: 1px solid rgba(253, 164, 175, 0.22);
 	border-top-right-radius: 999px;
 	border-bottom-right-radius: 999px;
-	padding-right: 6px;
+	padding-right: 7px;
 	margin-right: 3px;
 }
 
@@ -267,16 +336,16 @@ toolbar button.sersif-color-btn {
 
 #tbTop2 button.sersif-color-btn:hover,
 toolbar button.sersif-color-btn:hover {
-	background-color: rgba(15, 23, 42, 0.05);
-	border-color: rgba(136, 19, 55, 0.30);
+	background-color: rgba(255, 255, 255, 0.14);
+	border-color: rgba(253, 164, 175, 0.45);
 }
 
 #tbTop2 button.sersif-color-btn:checked,
 toolbar button.sersif-color-btn:checked {
-	background-color: #ffffff;
+	background-color: rgba(255, 255, 255, 0.16);
 	border-width: 2px;
 	border-style: solid;
-	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.14);
+	box-shadow: 0 0 10px rgba(253, 164, 175, 0.48);
 }
 
 #tbTop2 button.sersif-color-picker-btn,
@@ -294,13 +363,13 @@ toolbar button.sersif-color-picker-btn {
 
 #tbTop2 button.sersif-color-picker-btn:hover,
 toolbar button.sersif-color-picker-btn:hover {
-	background-color: #f8fafc;
-	border-color: #cbd5e1;
+	background-color: rgba(255, 255, 255, 0.14);
+	border-color: rgba(253, 164, 175, 0.45);
 }
 
 toolbar separator {
-	background-color: #e2e8f0;
-	margin: 4px 3px;
+	background-color: rgba(253, 164, 175, 0.20);
+	margin: 4px 4px;
 }
 
 toolitem > box > label+label+button {
@@ -311,10 +380,11 @@ toolitem > box > label+label+button {
 
 /* Contrôles modernes de la barre du bas (SpinPage, Calques, Zoom) */
 #tbBottom1 spinbutton {
-	background-color: #f8fafc;
-	border: 1px solid #cbd5e1;
+	background-color: rgba(18, 2, 7, 0.54);
+	border: 1px solid rgba(253, 164, 175, 0.24);
 	border-radius: 8px;
 	padding: 0px 2px;
+	color: #fff1f2;
 }
 
 #tbBottom1 spinbutton entry {
@@ -322,34 +392,36 @@ toolitem > box > label+label+button {
 	border: none;
 	box-shadow: none;
 	font-weight: 600;
-	color: #0f172a;
+	color: #fff1f2;
 }
 
 #tbBottom1 spinbutton button {
 	min-width: 20px;
 	min-height: 20px;
 	border-radius: 6px;
+	color: #ffe4e6;
 }
 
 #tbBottom1 combobox button {
-	background-color: #f8fafc;
+	background-color: rgba(18, 2, 7, 0.54);
 	background-image: none;
-	border: 1px solid #cbd5e1;
+	border: 1px solid rgba(253, 164, 175, 0.24);
 	border-radius: 8px;
 	padding: 2px 8px;
 	font-weight: 600;
-	color: #0f172a;
+	color: #fff1f2;
 }
 
 #tbBottom1 scale trough {
 	min-height: 5px;
 	border-radius: 999px;
-	background-color: #e2e8f0;
+	background-color: rgba(255, 255, 255, 0.16);
 	border: none;
 }
 
 #tbBottom1 scale highlight {
-	background-color: #881337;
+	background-color: #fb7185;
+	background-image: linear-gradient(90deg, #e11d48, #fb7185);
 	border-radius: 999px;
 }
 
@@ -359,52 +431,69 @@ toolitem > box > label+label+button {
 	border-radius: 999px;
 	background-color: #ffffff;
 	background-image: none;
-	border: 2px solid #881337;
-	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+	border: 2px solid #e11d48;
+	box-shadow: 0 0 8px rgba(244, 63, 94, 0.62);
 }
 
 /* =========================================================
  * 4. BARRE LATÉRALE GAUCHE DES PAGES (#sidebar)
  * ========================================================= */
 #sidebar {
-	background-color: #ffffff;
-	border: 1px solid #dce3e0;
-	border-radius: 11px;
-	box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
-	margin: 3px 3px 5px 3px;
-	padding: 3px;
+	background-color: #2c0511;
+	background-image: linear-gradient(180deg, rgba(78, 10, 30, 0.72) 0%, rgba(35, 4, 13, 0.94) 100%);
+	border: 1px solid rgba(253, 164, 175, 0.18);
+	border-radius: 12px;
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+	margin: 3px 3px 6px 3px;
+	padding: 4px;
+	color: #ffe4e6;
+}
+
+#sidebar label {
+	color: #ffe4e6;
 }
 
 #sidebar .inline-toolbar {
 	background-color: transparent;
 	border: none;
-	border-bottom: 1px solid #eef2f6;
+	border-bottom: 1px solid rgba(253, 164, 175, 0.16);
 	padding: 2px 3px 4px 3px;
 	margin-bottom: 3px;
 }
 
-#bxSidebarTopActions button {
+#bxSidebarTopActions button,
+#buttonCloseSidebar {
 	border-radius: 7px;
 	border: 1px solid transparent;
 	background-image: none;
 	padding: 3px 6px;
+	color: #ffe4e6;
+}
+
+#bxSidebarTopActions button:hover,
+#buttonCloseSidebar:hover {
+	background-color: rgba(255, 255, 255, 0.12);
 }
 
 #bxSidebarTopActions button:checked {
-	background-color: rgba(136, 19, 55, 0.12);
-	border-color: #881337;
+	background-color: #be123c;
+	background-image: linear-gradient(180deg, #e11d48 0%, #9f1239 100%);
+	border-color: #fda4af;
+	box-shadow: 0 0 10px rgba(244, 63, 94, 0.46);
 }
 
 #sidebarContents button {
 	border-radius: 8px;
-	border: none;
+	border: 1px solid transparent;
 	background-color: transparent;
 	background-image: none;
 	padding: 2px;
+	color: #ffe4e6;
 }
 
 #sidebarContents button:hover {
-	background-color: #fff1f2;
+	background-color: rgba(255, 255, 255, 0.10);
+	border-color: rgba(253, 164, 175, 0.32);
 }
 
 /* =========================================================
@@ -965,11 +1054,12 @@ window#sersifPageConfigModal {
 
 #floatingToolbox > box,
 #pdfFloatingToolGrid {
-	background-color: #ffffff;
-	border: 1px solid #dce3e0;
+	background-color: #2f0613;
+	border: 1px solid rgba(253, 164, 175, 0.25);
 	border-radius: 12px;
-	box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
 	margin: 7px;
+	color: #fff1f2;
 }
 
 #floatingToolbox box toolbar {
@@ -984,17 +1074,18 @@ window#sersifPageConfigModal {
 	border-radius: 8px;
 	border: 1.5px solid transparent;
 	box-shadow: none;
+	color: #ffe4e6;
 }
 
 #floatingToolbox button:hover,
 #pdfFloatingToolGrid button:hover {
-	background-color: #f1f5f9;
-	border-color: #cbd5e1;
+	background-color: rgba(255, 255, 255, 0.12);
+	border-color: rgba(253, 164, 175, 0.36);
 }
 
 #floatingToolbox button:checked {
-	background-color: rgba(136, 19, 55, 0.12);
-	border-color: #881337;
+	background-color: #be123c;
+	border-color: #fda4af;
 }
 
 dialog button,
@@ -1219,4 +1310,262 @@ window.darkMode #sersifPageConfigModal .sersif-modal-special-row {
 window.darkMode #sersifPageConfigModal .sersif-modal-sec-lbl,
 window.darkMode #sersifPageConfigModal .sersif-modal-paper-lbl {
 	color: #e2e8f0;
+}
+
+/* =========================================================
+ * 8. PANNEAU LATÉRAL SERSIF AI ASSISTANT (#sersifAiPanel & #sersifAiPaned)
+ * ========================================================= */
+paned#sersifAiPaned > separator {
+	background-color: rgba(253, 164, 175, 0.22);
+	background-image: none;
+	min-width: 5px;
+	min-height: 5px;
+	margin: 6px 0px;
+	border-radius: 999px;
+	transition: background-color 140ms ease;
+}
+
+paned#sersifAiPaned > separator:hover {
+	background-color: #fb7185;
+	box-shadow: 0 0 10px rgba(251, 113, 133, 0.65);
+}
+
+#sersifAiPanel {
+	background-color: #28040f;
+	background-image: url("branding/ai-wave.png"), linear-gradient(175deg, #3c0818 0%, #26040e 58%, #1b030a 100%);
+	background-repeat: no-repeat;
+	background-position: right top, center;
+	background-size: 100% 110px, 100% 100%;
+	border: 1px solid rgba(253, 164, 175, 0.24);
+	border-radius: 13px;
+	box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+	margin: 3px 8px 6px 4px;
+	padding: 10px;
+	color: #fff1f2;
+}
+
+.sersif-ai-panel-hdr {
+	padding: 2px 2px 4px 2px;
+	border-bottom: 1px solid rgba(253, 164, 175, 0.14);
+}
+
+.sersif-ai-sparkle {
+	color: #fda4af;
+	font-size: 14px;
+}
+
+.sersif-ai-panel-title {
+	color: #ffffff;
+	font-weight: 700;
+	font-size: 13px;
+}
+
+.sersif-ai-close-btn {
+	background-color: rgba(255, 255, 255, 0.08);
+	background-image: none;
+	color: #ffe4e6;
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	border-radius: 7px;
+	min-width: 24px;
+	min-height: 24px;
+	padding: 0px 6px;
+	font-weight: 700;
+	box-shadow: none;
+}
+
+.sersif-ai-close-btn:hover {
+	background-color: rgba(244, 63, 94, 0.34);
+	border-color: rgba(253, 164, 175, 0.50);
+	color: #ffffff;
+}
+
+.sersif-ai-tabs {
+	background-color: rgba(14, 2, 6, 0.46);
+	border: 1px solid rgba(253, 164, 175, 0.14);
+	border-radius: 9px;
+	padding: 3px;
+}
+
+.sersif-ai-tab-btn {
+	background-color: transparent;
+	background-image: none;
+	border: 1px solid transparent;
+	border-radius: 7px;
+	color: #fecdd3;
+	font-size: 11px;
+	font-weight: 600;
+	padding: 4px 4px;
+	box-shadow: none;
+}
+
+.sersif-ai-tab-btn:hover {
+	background-color: rgba(255, 255, 255, 0.08);
+	color: #ffffff;
+}
+
+.sersif-ai-tab-btn.active {
+	background-image: linear-gradient(180deg, #e11d48 0%, #9f1239 100%);
+	border-color: #fda4af;
+	color: #ffffff;
+	box-shadow: 0 2px 10px rgba(225, 29, 72, 0.45);
+}
+
+.sersif-ai-body {
+	padding: 4px 2px;
+}
+
+.sersif-ai-hero {
+	background-image: url("branding/ai-wave.png"), linear-gradient(135deg, #4c1d95 0%, #831843 56%, #9f1239 100%);
+	background-repeat: no-repeat;
+	background-position: right bottom, center;
+	background-size: 100% 100%, 100% 100%;
+	border: 1px solid rgba(255, 255, 255, 0.18);
+	border-radius: 12px;
+	padding: 12px;
+	box-shadow: 0 6px 18px rgba(76, 29, 149, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+}
+
+.sersif-ai-hero-title {
+	color: #ffffff;
+	font-weight: 700;
+	font-size: 13px;
+}
+
+.sersif-ai-hero-sub {
+	color: rgba(255, 241, 242, 0.90);
+	font-size: 11.5px;
+}
+
+.sersif-ai-sec-title {
+	color: #ffffff;
+	font-weight: 700;
+	font-size: 12px;
+	margin-top: 4px;
+}
+
+.sersif-ai-action-row {
+	background-color: rgba(255, 255, 255, 0.06);
+	background-image: none;
+	border: 1px solid rgba(253, 164, 175, 0.16);
+	border-radius: 10px;
+	padding: 7px 10px;
+	color: #fff1f2;
+	box-shadow: none;
+	transition: all 130ms ease;
+}
+
+.sersif-ai-action-row:hover {
+	background-color: rgba(225, 29, 72, 0.24);
+	border-color: rgba(253, 164, 175, 0.50);
+	box-shadow: 0 0 12px rgba(244, 63, 94, 0.25);
+}
+
+.sersif-ai-row-ico {
+	color: #fda4af;
+	font-size: 13px;
+}
+
+.sersif-ai-row-lbl {
+	color: #fff1f2;
+	font-size: 11.5px;
+	font-weight: 500;
+}
+
+.sersif-ai-mode-card {
+	background-color: rgba(255, 255, 255, 0.04);
+	border: 1px solid rgba(253, 164, 175, 0.16);
+	border-radius: 12px;
+	padding: 12px;
+}
+
+.sersif-ai-badge {
+	background-color: rgba(244, 63, 94, 0.26);
+	color: #fda4af;
+	border: 1px solid rgba(253, 164, 175, 0.34);
+	border-radius: 999px;
+	padding: 2px 9px;
+	font-size: 10px;
+	font-weight: 700;
+}
+
+.sersif-ai-msg-user {
+	background-image: linear-gradient(135deg, #be123c 0%, #881337 100%);
+	border: 1px solid rgba(253, 164, 175, 0.42);
+	border-radius: 12px;
+	padding: 8px 11px;
+	margin-left: 26px;
+}
+
+.sersif-ai-msg-bot {
+	background-color: rgba(255, 255, 255, 0.07);
+	border: 1px solid rgba(253, 164, 175, 0.18);
+	border-radius: 12px;
+	padding: 9px 11px;
+	margin-right: 12px;
+}
+
+.sersif-ai-msg-hdr {
+	color: #fda4af;
+	font-size: 10.5px;
+	font-weight: 700;
+}
+
+.sersif-ai-msg-txt {
+	color: #fff1f2;
+	font-size: 11.5px;
+}
+
+.sersif-ai-composer {
+	background-color: rgba(14, 2, 6, 0.56);
+	border: 1px solid rgba(253, 164, 175, 0.22);
+	border-radius: 12px;
+	padding: 8px;
+	box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.sersif-ai-entry {
+	background-color: transparent;
+	background-image: none;
+	border: none;
+	box-shadow: none;
+	color: #ffffff;
+	caret-color: #fb7185;
+	font-size: 12px;
+	padding: 2px 4px;
+}
+
+.sersif-ai-comp-ico {
+	background-color: transparent;
+	background-image: none;
+	border: 1px solid transparent;
+	border-radius: 7px;
+	color: #fecdd3;
+	min-width: 26px;
+	min-height: 24px;
+	padding: 2px 5px;
+	font-size: 12px;
+	box-shadow: none;
+}
+
+.sersif-ai-comp-ico:hover {
+	background-color: rgba(255, 255, 255, 0.12);
+	border-color: rgba(253, 164, 175, 0.28);
+	color: #ffffff;
+}
+
+.sersif-ai-send-btn {
+	background-image: linear-gradient(135deg, #f43f5e 0%, #be123c 100%);
+	color: #ffffff;
+	border: 1px solid rgba(255, 255, 255, 0.28);
+	border-radius: 9px;
+	min-width: 34px;
+	min-height: 26px;
+	padding: 2px 10px;
+	font-weight: 700;
+	box-shadow: 0 2px 10px rgba(244, 63, 94, 0.48);
+}
+
+.sersif-ai-send-btn:hover {
+	background-image: linear-gradient(135deg, #fb7185 0%, #e11d48 100%);
+	box-shadow: 0 0 14px rgba(251, 113, 133, 0.72);
 }

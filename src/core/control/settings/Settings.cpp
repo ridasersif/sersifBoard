@@ -209,13 +209,13 @@ void Settings::loadDefault() {
     this->preloadPagesAfter = 5U;
     this->eagerPageCleanup = true;
 
-    this->selectionBorderColor = Color{0x881337U};
+    this->selectionBorderColor = Color{0xbe123cU};
     this->selectionMarkerColor = Colors::xopp_cornflowerblue;
     this->activeSelectionColor = Colors::lawngreen;
 
     this->recolorParameters = {false, false, Recolor(ColorU8{198, 208, 245}, ColorU8{48, 52, 70})};
 
-    this->backgroundColor = Color{0xeef1f5U};
+    this->backgroundColor = Color{0x22050eU};
 
     // clang-format off
 	this->pageTemplateSettings.parse("xoj/template\ncopyLastPageSize=false\ncopyLastPageSettings=false\nsize=841.889764x595.275591\nbackgroundType=plain\nbackgroundColor=#ffffff\n");

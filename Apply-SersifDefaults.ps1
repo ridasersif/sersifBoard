@@ -5,7 +5,8 @@ $palettePath = Join-Path $PSScriptRoot "build\install\share\xournalpp\palettes\x
 $c = [System.IO.File]::ReadAllText($sxml, [System.Text.UTF8Encoding]::new($false))
 $c = $c -replace '<property name="showSidebar" value="[^"]*"/>', '<property name="showSidebar" value="true"/>'
 $c = $c -replace '<property name="sidebarWidth" value="[^"]*"/>', '<property name="sidebarWidth" value="114"/>'
-$c = $c -replace '<property name="selectionBorderColor" value="[^"]*"/>', '<property name="selectionBorderColor" value="4287107895"/>'
+$c = $c -replace '<property name="selectionBorderColor" value="[^"]*"/>', '<property name="selectionBorderColor" value="4290646588"/>'
+$c = $c -replace '<property name="backgroundColor" value="[^"]*"/>', '<property name="backgroundColor" value="4280419598"/>'
 $c = $c -replace '<property name="colorPalette" value="[^"]*"/>', ('<property name="colorPalette" value="' + $palettePath + '"/>')
 $c = $c -replace '<property name="defaultViewModeAttributes" value="[^"]*"/>', '<property name="defaultViewModeAttributes" value="showMenubar,showToolbar,showSidebar"/>'
 $c = $c -replace '<property name="pressureSensitivity" value="[^"]*"/>', '<property name="pressureSensitivity" value="true"/>'

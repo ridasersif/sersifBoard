@@ -10,17 +10,20 @@
 
 namespace {
 void applySwatchRingCss(GtkWidget* btn, Color c) {
-    // Use swatch's own color for the active concentric halo ring; fall back to garnet for very bright swatches
+    // Use swatch's own luminous color for the active concentric halo ring; brighten ultra-dark/bright extremes on dark crimson bar
     const double lum = (0.299 * c.red + 0.587 * c.green + 0.114 * c.blue) / 255.0;
     char hexBuf[16];
     if (lum > 0.78) {
-        std::snprintf(hexBuf, sizeof(hexBuf), "#881337");
+        std::snprintf(hexBuf, sizeof(hexBuf), "#fb7185");
+    } else if (lum < 0.14) {
+        std::snprintf(hexBuf, sizeof(hexBuf), "#fda4af");
     } else {
         std::snprintf(hexBuf, sizeof(hexBuf), "#%02x%02x%02x", c.red, c.green, c.blue);
     }
     char cssBuf[192];
     std::snprintf(cssBuf, sizeof(cssBuf),
-                  "button.sersif-color-btn:checked { border-color: %s; background-color: #ffffff; }", hexBuf);
+                  "button.sersif-color-btn:checked { border-color: %s; background-color: rgba(255, 255, 255, 0.16); }",
+                  hexBuf);
     GtkCssProvider* provider = gtk_css_provider_new();
     gtk_css_provider_load_from_data(provider, cssBuf, -1, nullptr);
     gtk_style_context_add_provider(gtk_widget_get_style_context(btn), GTK_STYLE_PROVIDER(provider),

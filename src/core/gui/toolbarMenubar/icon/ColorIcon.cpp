@@ -24,9 +24,9 @@ auto drawColorSurface(Color color, int size, int scale, bool circle, std::option
         cairo_arc(cr.get(), mid, mid, radius, 0, 2 * M_PI);
         cairo_fill_preserve(cr.get());
 
-        // Crisp subtle boundary so light & white swatches stay defined while dark swatches look velvety
-        cairo_set_source_rgba(cr.get(), 0.06, 0.09, 0.16, 0.22);
-        cairo_set_line_width(cr.get(), 0.85);
+        // Crisp subtle luminous rim so ultra-dark swatches pop on dark crimson pill and light swatches stay defined
+        cairo_set_source_rgba(cr.get(), 1.0, 1.0, 1.0, 0.36);
+        cairo_set_line_width(cr.get(), 0.9);
         cairo_stroke(cr.get());
     } else {
         cairo_rectangle(cr.get(), PADDING, PADDING, size - 2 * PADDING, size - 2 * PADDING);
