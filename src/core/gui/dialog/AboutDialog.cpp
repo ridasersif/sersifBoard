@@ -16,7 +16,7 @@ constexpr auto UI_FILE = "about.glade";
 constexpr auto UI_DIALOG_NAME = "aboutDialog";
 constexpr auto GIT_REPO = "https://github.com/ridasersif/sersifBoard";
 constexpr auto WEBSITE = "https://taalim.sersifacademie.ma";
-constexpr auto AUTHORS_LINK = "https://raw.githubusercontent.com/xournalpp/xournalpp/master/AUTHORS";
+constexpr auto AUTHORS_LINK = "https://github.com/ridasersif/sersifBoard/blob/main/AUTHORS";
 constexpr auto LICENCE_LINK = "https://github.com/ridasersif/sersifBoard/blob/main/LICENSE";
 
 static GtkWindow* constructWindow(GladeSearchpath* gladeSearchPath) {

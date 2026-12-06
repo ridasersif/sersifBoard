@@ -144,8 +144,8 @@ msgid "File version mismatch"
 msgstr "Версии файлов не совпадают"
 
 #: ../src/core/control/Control.cpp:1680
-msgid "The file being loaded has a file format version newer than the one currently supported by this version of Xournal++, so it may not load properly. Open anyways?"
-msgstr "Загружаемый файл имеет более новую версию файлового формата, чем поддерживаемый этой версией Xournal++, так что он может загрузиться некорректно. Всё равно открыть?"
+msgid "The file being loaded has a file format version newer than the one currently supported by this version of Sersif Board, so it may not load properly. Open anyways?"
+msgstr "Загружаемый файл имеет более новую версию файлового формата, чем поддерживаемый этой версией Sersif Board, так что он может загрузиться некорректно. Всё равно открыть?"
 
 #: ../src/core/control/Control.cpp:1703
 #, c++-format
@@ -362,8 +362,8 @@ msgid "Please delete the file manually"
 msgstr "Пожалуйста, удалите файл вручную"
 
 #: ../src/core/control/XournalMain.cpp:138
-msgid "Xournal++ crashed last time. Would you like to restore the last edited file?"
-msgstr "В последний раз программа Xournal++ аварийно завершилась. Хотите восстановить последний редактируемый файл?"
+msgid "Sersif Board crashed last time. Would you like to restore the last edited file?"
+msgstr "В последний раз программа Sersif Board аварийно завершилась. Хотите восстановить последний редактируемый файл?"
 
 #: ../src/core/control/XournalMain.cpp:141
 msgid "Recovery file detected"
@@ -425,9 +425,9 @@ msgstr "\n\n"
 
 #: ../src/core/control/XournalMain.cpp:402
 #: ../src/core/control/XournalMain.cpp:463
-msgid "Sorry, Xournal++ can only open one file at once.\n"
+msgid "Sorry, Sersif Board can only open one file at once.\n"
 "Others are ignored."
-msgstr "К сожалению, Xournal++ может открывать только один файл одновременно.\n"
+msgstr "К сожалению, Sersif Board может открывать только один файл одновременно.\n"
 "Остальные игнорируются."
 
 #: ../src/core/control/XournalMain.cpp:413
@@ -438,10 +438,10 @@ msgstr "Файл {1} не существует."
 #: ../src/core/control/XournalMain.cpp:417
 #, c++-format
 msgid "Filesystem error: {1}\n"
-"Sorry, Xournal++ cannot open the file: {2}\n"
+"Sorry, Sersif Board cannot open the file: {2}\n"
 "Consider copying the file to a local directory."
 msgstr "Ошибка файловой системы: {1}\n"
-"К сожалению, Xournal++ не может открыть файл {2}\n"
+"К сожалению, Sersif Board не может открыть файл {2}\n"
 "Рассмотрите возможность копирования файла в локальную директорию."
 
 #: ../src/core/control/XournalMain.cpp:619
@@ -1195,8 +1195,8 @@ msgid "LaTeX editor theme:"
 msgstr "Тема редактора LaTeX:"
 
 #: ../src/core/gui/dialog/LatexSettingsPanel.cpp:75
-msgid "GtkSourceView was disabled when building Xournal++! Some options will not be available."
-msgstr "GtkSourceView был отключен при сборке Xournal++! Некоторые опции будут недоступны."
+msgid "GtkSourceView was disabled when building Sersif Board! Some options will not be available."
+msgstr "GtkSourceView был отключен при сборке Sersif Board! Некоторые опции будут недоступны."
 
 #: ../src/core/gui/dialog/LatexSettingsPanel.cpp:164
 #, c++-format
@@ -1503,12 +1503,12 @@ msgid "Clear list"
 msgstr "Очистить список"
 
 #: ../src/core/gui/menus/menubar/RecentDocumentsSubmenu.cpp:190
-msgctxt "In the submenu for removing recent documents, this will display on top of the list xournal++ files to separate them from PDF files"
-msgid "Xournal++ Files"
-msgstr "Файлы Xournal++"
+msgctxt "In the submenu for removing recent documents, this will display on top of the list Sersif Board files to separate them from PDF files"
+msgid "Sersif Board Files"
+msgstr "Файлы Sersif Board"
 
 #: ../src/core/gui/menus/menubar/RecentDocumentsSubmenu.cpp:199
-msgctxt "In the submenu for removing recent documents, this will display on top of the list PDF files to separate them from xournal++ files"
+msgctxt "In the submenu for removing recent documents, this will display on top of the list PDF files to separate them from Sersif Board files"
 msgid "PDF Files"
 msgstr "Файлы PDF"
 
@@ -2370,13 +2370,13 @@ msgid "xoj-preview-extractor: successfully extracted"
 msgstr "xoj-preview-extractor: успешно извлечено"
 
 #: ../ui/about.glade:12
-msgid "About Xournal++"
-msgstr "О программе Xournal++"
+msgid "About Sersif Board"
+msgstr "О программе Sersif Board"
 
 #: ../ui/about.glade:93
-msgid "<span size=\"xx-large\" weight=\"bold\">Xournal++</span>\n"
+msgid "<span size=\"xx-large\" weight=\"bold\">Sersif Board</span>\n"
 "<i>The next generation</i>"
-msgstr "<span size=\"xx-large\" weight=\"bold\">Xournal++</span>\n"
+msgstr "<span size=\"xx-large\" weight=\"bold\">Sersif Board</span>\n"
 "<i>Следующее поколение</i>"
 
 #: ../ui/about.glade:133
@@ -2429,8 +2429,8 @@ msgid "Crash report"
 msgstr "Отчёт об ошибке"
 
 #: ../ui/crashDialog.glade:23
-msgid "Oops... Xournal++ encountered a fatal error"
-msgstr "Упс... Xournal++ столкнулся с фатальной ошибкой"
+msgid "Oops... Sersif Board encountered a fatal error"
+msgstr "Упс... Sersif Board столкнулся с фатальной ошибкой"
 
 #: ../ui/crashDialog.glade:39
 msgid "Please consider filling a bug report (see button below). Attach the following log to your report."
@@ -2955,8 +2955,8 @@ msgid "Plugins"
 msgstr "Плагины"
 
 #: ../ui/plugin.glade:81
-msgid "Plugin changes are only applied after Xournal++ is restarted"
-msgstr "Изменения плагинов будут применены только после перезапуска Xournal++"
+msgid "Plugin changes are only applied after Sersif Board is restarted"
+msgstr "Изменения плагинов будут применены только после перезапуска Sersif Board"
 
 #: ../ui/pluginEntry.glade:59
 msgid "Author: "
@@ -3003,8 +3003,8 @@ msgid "Inertia"
 msgstr "Инерция"
 
 #: ../ui/settings.glade:291
-msgid "Xournal++ Preferences"
-msgstr "Настройки Xournal++"
+msgid "Sersif Board Preferences"
+msgstr "Настройки Sersif Board"
 
 #: ../ui/settings.glade:352
 msgid "<i>If the document already was saved you can find it in the same folder with the extension .autosave.xopp\n"
@@ -3169,8 +3169,8 @@ msgid "Enable autoloading of most recent file on application startup"
 msgstr "Включить автозагрузку последнего файла при запуске приложения"
 
 #: ../ui/settings.glade:834
-msgid "If enabled Xournal++ will open the most recent document automatically that you can continue editing your last saved document."
-msgstr "Если включено, Xournal++ автоматически откроет последний документ, чтобы вы смогли продолжить редактирование последнего сохраненного документа."
+msgid "If enabled Sersif Board will open the most recent document automatically that you can continue editing your last saved document."
+msgstr "Если включено, Sersif Board автоматически откроет последний документ, чтобы вы смогли продолжить редактирование последнего сохраненного документа."
 
 #: ../ui/settings.glade:849
 msgid "Autoloading"
@@ -3423,8 +3423,8 @@ msgid "<i>You can configure devices, not identified by GTK as touchscreen, to be
 msgstr "<i>Вы можете настроить устройства, не распознанные GTK как сенсорный экран, в качестве такового.</i>"
 
 #: ../ui/settings.glade:2341
-msgid "<i>If your hardware does not support hand recognition, Xournal++ can disable your touchscreen when your pen is near the screen.</i>"
-msgstr "<i>Если ваше оборудование не поддерживает распознавание руки, Xournal++ может отключить сенсорный экран, когда перо находится рядом с экраном.</i>"
+msgid "<i>If your hardware does not support hand recognition, Sersif Board can disable your touchscreen when your pen is near the screen.</i>"
+msgstr "<i>Если ваше оборудование не поддерживает распознавание руки, Sersif Board может отключить сенсорный экран, когда перо находится рядом с экраном.</i>"
 
 #: ../ui/settings.glade:2355
 msgid "Enable internal Hand Recognition"
@@ -4782,8 +4782,8 @@ msgid "Minimal Top"
 msgstr "Минимальный вверх"
 
 #: ../resources-templates/toolbar.ini.in:69
-msgid "Xournal++"
-msgstr "Xournal++"
+msgid "Sersif Board"
+msgstr "Sersif Board"
 
 #: ../resources-templates/toolbar.ini.in:77
 msgid "Tablet mode"
@@ -4822,12 +4822,12 @@ msgid "Xournalpp Developers"
 msgstr "Разработчики Xournalpp"
 
 #: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:10
-msgid "Xournal++ is a hand note-taking software written in C++ with the target of flexibility, functionality and speed. Stroke recognizer and other parts are based on Xournal Code, which you can find at sourceforge. It supports GNU/Linux (e.g. Ubuntu, Debian, Arch, SUSE), macOS and Windows. Supports pen input from devices such as Wacom Tablets."
-msgstr "Xournal++ — это программа для создания заметок записями от руки, написанная на C++ с целью гибкости, функциональности и скорости. Распознавание штрихов и другие модули основаны на Xournal Code, который вы можете найти на sourceforge. Программа поддерживает системы GNU/Linux (например, Ubuntu, Debian, Arch, SUSE), macOS и Windows."
+msgid "Sersif Board is a hand note-taking software written in C++ with the target of flexibility, functionality and speed. Stroke recognizer and other parts are based on Xournal Code, which you can find at sourceforge. It supports GNU/Linux (e.g. Ubuntu, Debian, Arch, SUSE), macOS and Windows. Supports pen input from devices such as Wacom Tablets."
+msgstr "Sersif Board — это программа для создания заметок записями от руки, написанная на C++ с целью гибкости, функциональности и скорости. Распознавание штрихов и другие модули основаны на Xournal Code, который вы можете найти на sourceforge. Программа поддерживает системы GNU/Linux (например, Ubuntu, Debian, Arch, SUSE), macOS и Windows."
 
 #: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:17
-msgid "Xournal++ features:"
-msgstr "Функции Xournal++:"
+msgid "Sersif Board features:"
+msgstr "Функции Sersif Board:"
 
 #: ../resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in:21
 msgid "Supports pressure-sensitive styluses and digital pen tables (e.g. Wacom, Huion, XP Pen, etc. tablets)"
@@ -4950,10 +4950,10 @@ msgid "Xournal note file"
 msgstr "Файл заметок Xournal"
 
 #: ../resources-templates/com.github.xournalpp.xournalpp.xml.in:8
-msgid "Xournal++ note file"
-msgstr "Файл заметок Xournal++"
+msgid "Sersif Board note file"
+msgstr "Файл заметок Sersif Board"
 
 #: ../resources-templates/com.github.xournalpp.xournalpp.xml.in:12
-msgid "Xournal++ page template file"
-msgstr "Файл шаблона страницы Xournal++"
+msgid "Sersif Board page template file"
+msgstr "Файл шаблона страницы Sersif Board"
 

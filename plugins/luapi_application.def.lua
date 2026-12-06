@@ -124,7 +124,7 @@ function app.registerUi(opts) end
 --- *
 --- Change the action's state, triggering callbacks. Actions with state from an enum
 --- (like ToolType, ToolSize, EraserSize, OrderChange) should be accessed via the app.C
---- table of constants for consistency between different versions of Xournal++
+--- table of constants for consistency between different versions of Sersif Board
 --- @param action Action
 --- @param state any
 --- 
@@ -140,7 +140,7 @@ function app.changeActionState(action, state) end
 --- Get the action's state. For actions with state from an enum
 --- (like ToolType, ToolSize, EraserSize, OrderChange) the return value should
 --- be compared to the app.C table of constants for consistency between different
---- versions of Xournal++
+--- versions of Sersif Board
 --- @param action Action
 --- 
 --- Example 1: if app.getActionState("select-tool") == app.C.Tool_text then
@@ -156,7 +156,7 @@ function app.getActionState(action) end
 --- *
 --- Activate the action, triggering callbacks. Actions with state from an enum
 --- (like ToolType, ToolSize, EraserSize, OrderChange) should be accessed via the app.C
---- table of constants for consistency between different versions of Xournal++
+--- table of constants for consistency between different versions of Sersif Board
 --- @param action Action
 --- @param state nil | any
 --- 
@@ -462,7 +462,7 @@ function app.getTexts(type) end
 --- 
 --- local refs = app.addLinks{links={
 ---   {
----     text="Xournal++ Website",
+---     text="Sersif Board Website",
 ---     url="https://xournalpp.github.io",
 ---     alignment=app.C.Alignment_left,
 ---     font={name="Noto Sans Mono Medium", size=8.0},
@@ -500,7 +500,7 @@ function app.addLinks(opts) end
 --- possible return value:
 --- {
 ---   {
----     text = "Xournal++ Website",
+---     text = "Sersif Board Website",
 ---     url  = "https://xournalpp.github.io",
 ---     alignment = 0,  -- app.C.Alignment_left
 ---     font = {
@@ -1047,8 +1047,8 @@ function app.addImages(opts) end
 ---     {
 ---         ["x"] = number,
 ---         ["y"] = number,
----         ["width"] = number,    (width when inserted into Xournal++)
----         ["height"] = number,   (height when inserted into Xournal++)
+---         ["width"] = number,    (width when inserted into Sersif Board)
+---         ["height"] = number,   (height when inserted into Sersif Board)
 ---         ["data"] = string,
 ---         ["format"] = string,
 ---         ["imageWidth"] = integer,

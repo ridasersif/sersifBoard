@@ -1,9 +1,9 @@
 /*
- * Xournal++
+ * Sersif Board
  *
  * Lua API, application library
  *
- * @author Xournal++ Team
+ * @author Sersif Board Team
  * https://github.com/xournalpp/xournalpp
  *
  * @license GNU GPLv2 or later
@@ -478,7 +478,7 @@ static int applib_openDialog(lua_State* L) {
     Plugin* plugin = Plugin::getPluginFromLua(L);
 
     const std::string& pluginName = plugin->getName();
-    auto header = (error ? std::string("<b>Error in </b>") : "") + std::string("Xournal++ Plugin «") + pluginName + "»";
+    auto header = (error ? std::string("<b>Error in </b>") : "") + std::string("Sersif Board Plugin «") + pluginName + "»";
 
     XojMsgBox::askQuestionWithMarkup(nullptr, header, msg, buttons, [cb, plugin](int response) {
         if (cb != "" && response >= 1) {
@@ -662,7 +662,7 @@ void lua_push_gvariant(lua_State* L, GVariant* state, const GVariantType* typeHi
 /***
  * Change the action's state, triggering callbacks. Actions with state from an enum
  * (like ToolType, ToolSize, EraserSize, OrderChange) should be accessed via the app.C
- * table of constants for consistency between different versions of Xournal++
+ * table of constants for consistency between different versions of Sersif Board
  * @param action Action
  * @param state any
  *
@@ -700,7 +700,7 @@ static int applib_changeActionState(lua_State* L) {
  * Get the action's state. For actions with state from an enum
  * (like ToolType, ToolSize, EraserSize, OrderChange) the return value should
  * be compared to the app.C table of constants for consistency between different
- * versions of Xournal++
+ * versions of Sersif Board
  * @param action Action
  *
  * Example 1: if app.getActionState("select-tool") == app.C.Tool_text then
@@ -735,7 +735,7 @@ static int applib_getActionState(lua_State* L) {
 /***
  * Activate the action, triggering callbacks. Actions with state from an enum
  * (like ToolType, ToolSize, EraserSize, OrderChange) should be accessed via the app.C
- * table of constants for consistency between different versions of Xournal++
+ * table of constants for consistency between different versions of Sersif Board
  * @param action Action
  * @param state nil | any
  *
@@ -1788,7 +1788,7 @@ static int applib_getTexts(lua_State* L) {
  *
  * local refs = app.addLinks{links={
  *   {
- *     text="Xournal++ Website",
+ *     text="Sersif Board Website",
  *     url="https://xournalpp.github.io",
  *     alignment=app.C.Alignment_left,
  *     font={name="Noto Sans Mono Medium", size=8.0},
@@ -1963,7 +1963,7 @@ static int applib_addLinks(lua_State* L) {
  * possible return value:
  * {
  *   {
- *     text = "Xournal++ Website",
+ *     text = "Sersif Board Website",
  *     url  = "https://xournalpp.github.io",
  *     alignment = 0,  -- app.C.Alignment_left
  *     font = {
@@ -3688,8 +3688,8 @@ static int applib_addImages(lua_State* L) {
  *     {
  *         ["x"] = number,
  *         ["y"] = number,
- *         ["width"] = number,    (width when inserted into Xournal++)
- *         ["height"] = number,   (height when inserted into Xournal++)
+ *         ["width"] = number,    (width when inserted into Sersif Board)
+ *         ["height"] = number,   (height when inserted into Sersif Board)
  *         ["data"] = string,
  *         ["format"] = string,
  *         ["imageWidth"] = integer,

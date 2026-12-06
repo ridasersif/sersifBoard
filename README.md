@@ -4,7 +4,7 @@
 
 ## Translations
 
-Would you like to see Xournal++ in your own language? Translators are welcome to contribute to Xournal++.
+Would you like to see Sersif Board in your own language? Translators are welcome to contribute to Sersif Board.
 
 You can contribute translations on [Crowdin](https://crowdin.com/project/xournalpp/).
 
@@ -14,10 +14,10 @@ Interested in translating a new language? Discuss on [Matrix](https://matrix.to/
 
 ## Features
 
-Xournal++ (/ˌzɚnl̟ˌplʌsˈplʌs/) is a hand note-taking software written in C++ with the target of flexibility, functionality and speed.
+Sersif Board (/ˌzɚnl̟ˌplʌsˈplʌs/) is a hand note-taking software written in C++ with the target of flexibility, functionality and speed.
 Stroke recognizer and other parts are based on Xournal Code, which you can find at [SourceForge](http://sourceforge.net/projects/xournal/).
 
-Xournal++ features:
+Sersif Board features:
 
 - Supports pressure-sensitive styluses and digital pen tables (e.g. Wacom, Huion, XP Pen, etc. tablets)
 - Paper backgrounds for note-taking, scratch paper, or whiteboarding
@@ -53,44 +53,44 @@ Xournal++ features:
 
 ## GNU/Linux
 
-<img src="readme/main.png" width=100% title="Xournal++ on GNU/Linux"/>
+<img src="readme/main.png" width=100% title="Sersif Board on GNU/Linux"/>
 
 </td><td>
 
 ## Windows 10
 
-<img src="readme/main-win.png" width=100% title="Xournal++ on Windows 10"/>
+<img src="readme/main-win.png" width=100% title="Sersif Board on Windows 10"/>
 
 </td></tr><tr><td>
 
 ## macOS Catalina
 
-<img src="readme/main-mac.png" width=100% title="Xournal++ on macOS Catalina"/>
+<img src="readme/main-mac.png" width=100% title="Sersif Board on macOS Catalina"/>
 
 </td><td>
 
-## Xournal++ Mobile on Chromium OS
+## Sersif Board Mobile on Chromium OS
 
-<img src="https://gitlab.com/TheOneWithTheBraid/xournalpp_mobile/-/raw/master/fastlane/metadata/android/en_US/images/tenInchScreenshots/03.png" width=100% title="Xournal++ Mobile on Chromium OS"/>
+<img src="https://gitlab.com/TheOneWithTheBraid/xournalpp_mobile/-/raw/master/fastlane/metadata/android/en_US/images/tenInchScreenshots/03.png" width=100% title="Sersif Board Mobile on Chromium OS"/>
 
 </td></tr><tr><td>
 
 ## Toolbar / Page Background / Layer
 
 Multiple page background, easy selectable on the toolbar
-<img src="readme/background.png" width=100% title="Changing the page background in Xournal++"/>
+<img src="readme/background.png" width=100% title="Changing the page background in Sersif Board"/>
 
 </td><td>
 
 ## Layer sidebar and advanced layer selection
 
-<img src="readme/layer.png" width=100% title="Layers in Xournal++"/>
+<img src="readme/layer.png" width=100% title="Layers in Sersif Board"/>
 
 </td></tr><tr><td>
 
 ## Multiple predefined and fully customizable toolbars
 
-<img src="readme/toolbar.png" width=100% title="Custom toolbars in Xournal++"/>
+<img src="readme/toolbar.png" width=100% title="Custom toolbars in Sersif Board"/>
 
 </td></tr></table>
 
@@ -100,12 +100,12 @@ Check out the [website](https://xournalpp.github.io/guide/overview/) for a detai
 
 ## Installing
 
-The official releases of Xournal++ can be found on the
+The official releases of Sersif Board can be found on the
 [Releases](https://github.com/xournalpp/xournalpp/releases) page. We provide
 binaries for Debian, Ubuntu, macOS and Windows.
 For other GNU/Linux distributions (or older/newer ones), we also provide an
 AppImage that is binary compatible with any distribution released around or
-after Ubuntu 22.04. For installing Xournal++ Mobile on handheld devices, please check out the [Mobile & web app section](#mobile--web-app)
+after Ubuntu 22.04. For installing Sersif Board Mobile on handheld devices, please check out the [Mobile & web app section](#mobile--web-app)
 
 **A note for Ubuntu/Debian users**: The official binaries that we provide are
 only compatible with the _specific version of Debian or Ubuntu_ indicated by the
@@ -119,7 +119,7 @@ There is also an _unstable_, [automated nightly
 release](https://github.com/xournalpp/xournalpp/releases/tag/nightly) that
 includes the very latest features and bug fixes.
 
-With the help of the community, Xournal++ is also available on official repositories
+With the help of the community, Sersif Board is also available on official repositories
 of some popular GNU/Linux distros and platforms.
 
 [![Packaging status](https://repology.org/badge/vertical-allrepos/xournalpp.svg?columns=5)](https://repology.org/project/xournalpp/versions)
@@ -163,7 +163,7 @@ sudo apt update
 sudo apt install xournalpp
 ```
 
-This PPA is provided by the Xournal++ team. While it has the latest features and
+This PPA is provided by the Sersif Board team. While it has the latest features and
 bug fixes, it has also not been tested thoroughly and may break periodically (we
 try our best not to break things, though).
 
@@ -189,7 +189,7 @@ The bleeding edge packages synced to xournalpp git master on a daily basis are a
 
 ### openSUSE
 
-On openSUSE Tumbleweed, the released version of Xournal++ is available from the
+On openSUSE Tumbleweed, the released version of Sersif Board is available from the
 main repository:
 
 ```sh
@@ -229,7 +229,7 @@ sudo apt install xournalpp
 
 ### Flatpak
 
-The Xournal++ team officially supports a [FlatHub
+The Sersif Board team officially supports a [FlatHub
 release](https://flathub.org/apps/details/com.github.xournalpp.xournalpp), which
 can be installed with
 
@@ -237,7 +237,7 @@ can be installed with
 flatpak install flathub com.github.xournalpp.xournalpp
 ```
 
-Note that for Xournal++ to work properly, you must have at least one GTK theme
+Note that for Sersif Board to work properly, you must have at least one GTK theme
 and one icon theme installed on Flatpak. To enable LaTeX support, you will also
 need to install the TeX Live extension:
 
@@ -245,13 +245,13 @@ need to install the TeX Live extension:
 flatpak install flathub org.freedesktop.Sdk.Extension.texlive
 ```
 
-The Flatpak manifest can be found at the [Xournal++ Flatpak packaging
+The Flatpak manifest can be found at the [Sersif Board Flatpak packaging
 repository](https://github.com/flathub/com.github.xournalpp.xournalpp), and all
 Flatpak-related packaging issues should be reported there.
 
 ### Android
 
-Android is supported by Xournal++ Mobile. It can be downloaded [from F-Droid](https://f-droid.org/en/packages/online.xournal.mobile/) or you can [build](#building-the-mobile-app) it.
+Android is supported by Sersif Board Mobile. It can be downloaded [from F-Droid](https://f-droid.org/en/packages/online.xournal.mobile/) or you can [build](#building-the-mobile-app) it.
 
 
 ### iOS
@@ -272,7 +272,7 @@ You can also download it from the Microsoft Store (supports automated updates):
 Our official GitHub release is also available via [winget](https://github.com/microsoft/winget-pkgs/tree/master/manifests/x/Xournal%2B%2B/Xournal%2B%2B). Open PowerShell and run:
 
 ```sh
-winget install -e --id Xournal++.Xournal++
+winget install -e --id Sersif Board.Sersif Board
 ```
 
 You can also install it via [Scoop](https://scoop.sh/):
@@ -281,7 +281,7 @@ You can also install it via [Scoop](https://scoop.sh/):
 scoop bucket add extras
 scoop install extras/xournalpp
 ```
-You can easily update Xournal++ with winget or scoop.
+You can easily update Sersif Board with winget or scoop.
 
 
 ### macOS
@@ -290,10 +290,10 @@ Releases for macOS are provided on the [Releases
 page](https://github.com/xournalpp/xournalpp/releases).
 However, the app will refuse to run due to Apple policies (see https://github.com/xournalpp/xournalpp/issues/6185). Run the following commands one by one to make it work:
 ```
-xattr -c /Applications/Xournal++.app
-codesign --force --deep --sign - /Applications/Xournal++.app
+xattr -c /Applications/Sersif Board.app
+codesign --force --deep --sign - /Applications/Sersif Board.app
 ```
-And for those who type it out, don't forget to type the hyphen (`-`) between `--sign` and `/Applications/Xournal++.app`
+And for those who type it out, don't forget to type the hyphen (`-`) between `--sign` and `/Applications/Sersif Board.app`
 
 ## Building
 
@@ -307,18 +307,18 @@ We support building on three operating systems:
 
 ## File format
 
-The file extension `.xopp` is a gzipped XML file. PDFs are not embedded into the file, so if the PDF is deleted, the background is lost. `.xopp` is basically the same file format as `.xoj`, which is used by Xournal. Therefore, Xournal++ is able to read `.xoj` files, and can also export to `.xoj`. As soon as notes are exported to a `.xoj` file, all Xournal++ specific extensions like additional background types, are lost.
+The file extension `.xopp` is a gzipped XML file. PDFs are not embedded into the file, so if the PDF is deleted, the background is lost. `.xopp` is basically the same file format as `.xoj`, which is used by Xournal. Therefore, Sersif Board is able to read `.xoj` files, and can also export to `.xoj`. As soon as notes are exported to a `.xoj` file, all Sersif Board specific extensions like additional background types, are lost.
 
-`.xopp` files can theoretically be read by Xournal, as long as you do not use any new features. Xournal does not open files that contain new attributes or unknown values, so Xournal++ will add the extension `.xopp` to all saved files to indicate the potential presence of Xournal++-only features.
+`.xopp` files can theoretically be read by Xournal, as long as you do not use any new features. Xournal does not open files that contain new attributes or unknown values, so Sersif Board will add the extension `.xopp` to all saved files to indicate the potential presence of Sersif Board-only features.
 
-All new files will be saved as `.xopp`. If an `.xoj` file that was created by Xournal is opened, the Save-As dialog will be displayed on save. If the `.xoj` file was created by Xournal++, the file will be overwritten on save and the file extension will not change.
+All new files will be saved as `.xopp`. If an `.xoj` file that was created by Xournal is opened, the Save-As dialog will be displayed on save. If the `.xoj` file was created by Sersif Board, the file will be overwritten on save and the file extension will not change.
 
 **We are currently introducing a new file format that can efficiently store attached PDF files and other attachments internally. We will still allow for attachments that are linked to external files. Please refer to [#937](https://github.com/xournalpp/xournalpp/issues/937) for further details.**
 
 ## Mobile & web app
 
 From mid 2020 to May 2021, a Flutter-written mobile app for **Android** and **iOS** (unreleased) and the **web**
-has been developed, which supports the file format and most of the basic features of Xournal++.
+has been developed, which supports the file format and most of the basic features of Sersif Board.
 Unfortunately development has stalled and we have lost contact to the (single) developer. The web app is no longer available.
 You can still check out the [separate repository on GitLab](https://gitlab.com/TheOneWithTheBraid/xournalpp_mobile) or install it from [F-Droid](https://f-droid.org/en/packages/online.xournal.mobile/).
 
@@ -329,4 +329,4 @@ You can still check out the [separate repository on GitLab](https://gitlab.com/T
 
 ## Contributing
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md). If your pull request does not need Xournal++ to be built to test it (e.g. for a README update), you can prepend [skip ci] to the title of the commit to disable CI running.
+See [CONTRIBUTING.md](./CONTRIBUTING.md). If your pull request does not need Sersif Board to be built to test it (e.g. for a README update), you can prepend [skip ci] to the title of the commit to disable CI running.
