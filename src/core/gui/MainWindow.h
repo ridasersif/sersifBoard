@@ -39,7 +39,6 @@ class XournalView;
 class PdfFloatingToolbox;
 class FloatingToolbox;
 class GladeSearchpath;
-class SersifAiPanel;
 
 class Menubar;
 
@@ -128,7 +127,6 @@ public:
 private:
     void initXournalWidget();
     void initSersifStudioChrome();
-    void setAiPanelVisible(bool visible);
     void applySersifTheme(const std::string& themeId, bool updateCanvasBg);
     void showSersifSettingsModal();
 
@@ -180,16 +178,10 @@ private:
     GtkWidget* sersifHeaderBar = nullptr;
     GtkWidget* sersifMenuBar = nullptr;
     GtkWidget* sersifDocLabel = nullptr;
-    GtkWidget* sersifAiToggleBtn = nullptr;
     GtkWidget* sersifFsDock = nullptr;
-    GtkWidget* sersifFsAiBtn = nullptr;
     GtkWidget* sersifSidebarRevealer = nullptr;
     GtkWidget* sersifDrawerHandleBtn = nullptr;
     GtkCssProvider* sersifGlobalThemeProvider = nullptr;
-    bool sersifSyncingAiBtns = false;
-    std::unique_ptr<SersifAiPanel> sersifAiPanel;
-    xoj::util::WidgetSPtr sersifAiPanedWidget;
-    bool aiPanelVisible = false;
 
     // Toolbars
     std::unique_ptr<ToolMenuHandler> toolbar;

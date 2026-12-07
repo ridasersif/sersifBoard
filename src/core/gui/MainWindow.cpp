@@ -22,7 +22,6 @@
 #include "gui/GladeGui.h"                               // for GladeGui
 #include "gui/PdfFloatingToolbox.h"                     // for PdfFloatingToolbox
 #include "gui/SearchBar.h"                              // for SearchBar
-#include "gui/SersifAiPanel.h"                          // for SersifAiPanel
 #include "gui/SersifSettingsModal.h"                    // for SersifSettingsModal
 #include "gui/inputdevices/InputEvents.h"               // for INPUT_DEVICE_TOUC...
 #include "gui/menus/menubar/Menubar.h"                  // for Menubar
@@ -945,15 +944,6 @@ void MainWindow::initSersifStudioChrome() {
     gtk_widget_add_css_class(btnExport, "sersif-brand-cta");
     gtk_header_bar_pack_end(GTK_HEADER_BAR(headerBar), btnExport);
 
-    this->sersifAiToggleBtn = gtk_toggle_button_new_with_label("AI");
-    gtk_button_set_image(GTK_BUTTON(this->sersifAiToggleBtn),
-                         gtk_image_new_from_icon_name("sersif-sparkles", GTK_ICON_SIZE_MENU));
-    gtk_button_set_always_show_image(GTK_BUTTON(this->sersifAiToggleBtn), TRUE);
-    gtk_widget_set_can_focus(this->sersifAiToggleBtn, false);
-    gtk_widget_set_tooltip_text(this->sersifAiToggleBtn, "Ouvrir l'assistant Sersif AI");
-    gtk_widget_add_css_class(this->sersifAiToggleBtn, "sersif-ai-toggle-btn");
-    gtk_header_bar_pack_end(GTK_HEADER_BAR(headerBar), this->sersifAiToggleBtn);
-
     this->sersifDocLabel = nullptr;
 
     // Envelopper #tbTop2 dans une rangée horizontale pour loger le dock Plein Écran (visible uniquement en mode F11)
@@ -1020,35 +1010,6 @@ void MainWindow::initSersifStudioChrome() {
             gtk_widget_show(fsSettingsBtn);
             gtk_box_pack_start(GTK_BOX(fsDock), fsSettingsBtn, FALSE, FALSE, 0);
 
-            GtkWidget* fsAiBtn = gtk_toggle_button_new_with_label("AI");
-            GtkWidget* fsAiImg = gtk_image_new_from_icon_name("sersif-sparkles", GTK_ICON_SIZE_MENU);
-            gtk_widget_show(fsAiImg);
-            gtk_button_set_image(GTK_BUTTON(fsAiBtn), fsAiImg);
-            gtk_button_set_always_show_image(GTK_BUTTON(fsAiBtn), TRUE);
-            gtk_widget_set_can_focus(fsAiBtn, FALSE);
-            gtk_widget_set_tooltip_text(fsAiBtn, "Ouvrir l'assistant Sersif AI");
-            gtk_widget_add_css_class(fsAiBtn, "sersif-ai-toggle-btn");
-            gtk_widget_add_css_class(fsAiBtn, "sersif-fs-ai-btn");
-            gtk_widget_show(fsAiBtn);
-            gtk_box_pack_start(GTK_BOX(fsDock), fsAiBtn, FALSE, FALSE, 0);
-            this->sersifFsAiBtn = fsAiBtn;
-
-            g_signal_connect(fsAiBtn, "toggled",
-                             G_CALLBACK(+[](GtkToggleButton* btn, gpointer selfPtr) {
-                                 auto* mw = static_cast<MainWindow*>(selfPtr);
-                                 if (!mw || mw->sersifSyncingAiBtns) {
-                                     return;
-                                 }
-                                 mw->sersifSyncingAiBtns = true;
-                                 const gboolean active = gtk_toggle_button_get_active(btn);
-                                 if (mw->sersifAiToggleBtn) {
-                                     gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(mw->sersifAiToggleBtn), active);
-                                 }
-                                 mw->setAiPanelVisible(active == TRUE);
-                                 mw->sersifSyncingAiBtns = false;
-                             }),
-                             this);
-
             GtkWidget* fsExitBtn = gtk_button_new_with_label("Quitter");
             GtkWidget* fsExitImg = gtk_image_new_from_icon_name("xopp-fullscreen", GTK_ICON_SIZE_MENU);
             gtk_widget_show(fsExitImg);
@@ -1079,33 +1040,6 @@ void MainWindow::initSersifStudioChrome() {
                              gtk_widget_set_visible(mw->sersifFsDock, isFs ? TRUE : FALSE);
                          }
                          return FALSE;
-                     }),
-                     this);
-
-    this->sersifAiPanedWidget.reset(gtk_paned_new(GTK_ORIENTATION_HORIZONTAL), xoj::util::adopt);
-    gtk_widget_set_name(this->sersifAiPanedWidget.get(), "sersifAiPaned");
-    gtk_paned_set_wide_handle(GTK_PANED(this->sersifAiPanedWidget.get()), FALSE);
-
-    this->sersifAiPanel = std::make_unique<SersifAiPanel>(this->control, [this]() {
-        if (this->sersifAiToggleBtn) {
-            gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(this->sersifAiToggleBtn), FALSE);
-        } else {
-            this->setAiPanelVisible(false);
-        }
-    });
-    g_signal_connect(this->sersifAiToggleBtn, "toggled",
-                     G_CALLBACK(+[](GtkToggleButton* btn, gpointer selfPtr) {
-                         auto* mw = static_cast<MainWindow*>(selfPtr);
-                         if (!mw || mw->sersifSyncingAiBtns) {
-                             return;
-                         }
-                         mw->sersifSyncingAiBtns = true;
-                         const gboolean active = gtk_toggle_button_get_active(btn);
-                         if (mw->sersifFsAiBtn) {
-                             gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(mw->sersifFsAiBtn), active);
-                         }
-                         mw->setAiPanelVisible(active == TRUE);
-                         mw->sersifSyncingAiBtns = false;
                      }),
                      this);
 
@@ -1443,57 +1377,6 @@ void MainWindow::showSersifSettingsModal() {
                 }
             },
             [this]() { this->updateScrollbarSidebarPosition(); });
-}
-
-void MainWindow::setAiPanelVisible(bool visible) {
-    if (!this->sersifAiPanel || !this->sersifAiPanedWidget || visible == this->aiPanelVisible) {
-        return;
-    }
-    GtkWidget* mainContainer = get("mainContainerBox");
-    GtkWidget* contentBox = this->boxContainerWidget.get();
-    GtkWidget* aiPaned = this->sersifAiPanedWidget.get();
-    GtkWidget* aiWidget = this->sersifAiPanel->getWidget();
-    if (!mainContainer || !contentBox || !aiWidget) {
-        return;
-    }
-
-    if (visible) {
-        int totalW = gtk_widget_get_allocated_width(contentBox);
-        if (totalW < 400) {
-            totalW = gtk_widget_get_allocated_width(mainContainer);
-        }
-        if (totalW < 400) {
-            totalW = 1200;
-        }
-
-        g_object_ref(contentBox);
-        gtk_container_remove(GTK_CONTAINER(mainContainer), contentBox);
-        gtk_paned_pack1(GTK_PANED(aiPaned), contentBox, TRUE, TRUE);
-        gtk_paned_pack2(GTK_PANED(aiPaned), aiWidget, FALSE, TRUE);
-        g_object_unref(contentBox);
-
-        gtk_box_pack_start(GTK_BOX(mainContainer), aiPaned, TRUE, TRUE, 0);
-        gtk_box_reorder_child(GTK_BOX(mainContainer), aiPaned, 2);
-        gtk_widget_show(aiWidget);
-        gtk_widget_show(aiPaned);
-
-        // Give AI Chat 25% of available workspace width by default; user can freely drag separator
-        gtk_paned_set_position(GTK_PANED(aiPaned), static_cast<int>(totalW * 0.75));
-        this->sersifAiPanel->focusInput();
-        this->aiPanelVisible = true;
-    } else {
-        g_object_ref(contentBox);
-        g_object_ref(aiWidget);
-        gtk_container_remove(GTK_CONTAINER(aiPaned), contentBox);
-        gtk_container_remove(GTK_CONTAINER(aiPaned), aiWidget);
-        gtk_container_remove(GTK_CONTAINER(mainContainer), aiPaned);
-
-        gtk_box_pack_start(GTK_BOX(mainContainer), contentBox, TRUE, TRUE, 0);
-        gtk_box_reorder_child(GTK_BOX(mainContainer), contentBox, 2);
-        g_object_unref(contentBox);
-        g_object_unref(aiWidget);
-        this->aiPanelVisible = false;
-    }
 }
 
 auto MainWindow::getMenubar() const -> Menubar* { return menubar.get(); }
