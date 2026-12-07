@@ -22,6 +22,7 @@
 #include "gui/GladeGui.h"                               // for GladeGui
 #include "gui/PdfFloatingToolbox.h"                     // for PdfFloatingToolbox
 #include "gui/SearchBar.h"                              // for SearchBar
+#include "gui/SersifPdfDockPanel.h"                     // for SersifPdfDockPanel
 #include "gui/SersifSettingsModal.h"                    // for SersifSettingsModal
 #include "gui/inputdevices/InputEvents.h"               // for INPUT_DEVICE_TOUC...
 #include "gui/menus/menubar/Menubar.h"                  // for Menubar
@@ -47,6 +48,7 @@
 #include "GladeSearchpath.h"     // for GladeSearchpath
 #include "ToolbarDefinitions.h"  // for TOOLBAR_DEFINITIO...
 #include "XournalView.h"         // for XournalView
+#include "XournalppCursor.h"     // for XournalppCursor
 #include "config-dev.h"          // for TOOLBAR_CONFIG
 #include "filesystem.h"          // for path, exists
 
@@ -158,6 +160,7 @@ void MainWindow::populate(GladeSearchpath* gladeSearchPath) {
     toolbar->populate(gladeSearchPath);
     menubar->populate(gladeSearchPath, this);
 
+    initPdfWorkspace();
     initSersifStudioChrome();
 
     // need to create tool buttons registered in plugins, so they can be added to toolbars
@@ -173,6 +176,11 @@ void MainWindow::populate(GladeSearchpath* gladeSearchPath) {
 GMenuModel* MainWindow::getMenuModel() const { return menubar->getModel(); }
 
 MainWindow::~MainWindow() {
+    this->sersifPdfPanel.reset();
+    this->pdfXournal.reset();
+    this->pdfScrollHandling.reset();
+    this->pdfControl.reset();
+
     if (this->sersifGlobalThemeProvider) {
         if (GdkScreen* screen = gdk_screen_get_default()) {
             gtk_style_context_remove_provider_for_screen(screen, GTK_STYLE_PROVIDER(this->sersifGlobalThemeProvider));
@@ -356,6 +364,72 @@ void MainWindow::initXournalWidget() {
 
     control->getZoomControl()->initZoomHandler(this->window, winXournal, xournal.get(), control);
     gtk_widget_show_all(winXournal);
+
+    if (GtkWidget* w = this->xournal->getWidget()) {
+        gtk_widget_add_events(w, GDK_ENTER_NOTIFY_MASK | GDK_FOCUS_CHANGE_MASK);
+        g_signal_connect(w, "enter-notify-event",
+                         G_CALLBACK(+[](GtkWidget*, GdkEventCrossing*, gpointer selfPtr) -> gboolean {
+                             if (auto* mw = static_cast<MainWindow*>(selfPtr)) {
+                                 mw->setFocusedCanvas(false);
+                             }
+                             return FALSE;
+                         }),
+                         this);
+        g_signal_connect(w, "focus-in-event",
+                         G_CALLBACK(+[](GtkWidget*, GdkEventFocus*, gpointer selfPtr) -> gboolean {
+                             if (auto* mw = static_cast<MainWindow*>(selfPtr)) {
+                                 mw->setFocusedCanvas(false);
+                             }
+                             return FALSE;
+                         }),
+                         this);
+    }
+}
+
+void MainWindow::initPdfWorkspace() {
+    if (this->pdfControl) {
+        return;
+    }
+    this->pdfControl = std::make_unique<Control>(this->control, this);
+    this->winPdfXournal = gtk_scrolled_window_new();
+
+    InputDeviceClass touchscreenClass =
+            DeviceListHelper::getSourceMapping(GDK_SOURCE_TOUCHSCREEN, this->control->getSettings());
+    bool touchScroll =
+            touchscreenClass == INPUT_DEVICE_TOUCHSCREEN && !this->control->getSettings()->getTouchDrawingEnabled();
+    if (!this->control->getSettings()->getGtkTouchInertialScrollingEnabled()) {
+        touchScroll = false;
+    }
+    gtk_scrolled_window_set_kinetic_scrolling(GTK_SCROLLED_WINDOW(this->winPdfXournal), touchScroll);
+
+    this->pdfScrollHandling = std::make_unique<ScrollHandling>(GTK_SCROLLED_WINDOW(this->winPdfXournal));
+    this->pdfXournal =
+            std::make_unique<XournalView>(this->winPdfXournal, this->pdfControl.get(), this->pdfScrollHandling.get());
+    this->pdfControl->getZoomControl()->initZoomHandler(this->window, this->winPdfXournal, this->pdfXournal.get(),
+                                                        this->pdfControl.get());
+    this->pdfControl->initSecondaryWindow(this);
+
+    if (GtkWidget* w = this->pdfXournal->getWidget()) {
+        gtk_widget_add_events(w, GDK_ENTER_NOTIFY_MASK | GDK_FOCUS_CHANGE_MASK);
+        g_signal_connect(w, "enter-notify-event",
+                         G_CALLBACK(+[](GtkWidget*, GdkEventCrossing*, gpointer selfPtr) -> gboolean {
+                             if (auto* mw = static_cast<MainWindow*>(selfPtr)) {
+                                 mw->setFocusedCanvas(true);
+                             }
+                             return FALSE;
+                         }),
+                         this);
+        g_signal_connect(w, "focus-in-event",
+                         G_CALLBACK(+[](GtkWidget*, GdkEventFocus*, gpointer selfPtr) -> gboolean {
+                             if (auto* mw = static_cast<MainWindow*>(selfPtr)) {
+                                 mw->setFocusedCanvas(true);
+                             }
+                             return FALSE;
+                         }),
+                         this);
+    }
+
+    gtk_widget_show_all(this->winPdfXournal);
 }
 
 void MainWindow::setGtkTouchscreenScrollingForDeviceMapping() {
@@ -371,9 +445,12 @@ void MainWindow::setGtkTouchscreenScrollingEnabled(bool enabled) {
         enabled = false;
     }
     gtk_scrolled_window_set_kinetic_scrolling(GTK_SCROLLED_WINDOW(winXournal), enabled);
+    if (winPdfXournal) {
+        gtk_scrolled_window_set_kinetic_scrolling(GTK_SCROLLED_WINDOW(winPdfXournal), enabled);
+    }
 }
 
-auto MainWindow::getLayout() const -> Layout* { return this->xournal->getLayout(); }
+auto MainWindow::getLayout() const -> Layout* { return this->getXournal()->getLayout(); }
 
 auto cancellable_cancel(GCancellable* cancel) -> bool {
     g_cancellable_cancel(cancel);
@@ -393,7 +470,7 @@ void MainWindow::dragDataRecived(GtkWidget* widget, GdkDragContext* dragContext,
 
     guchar* text = gtk_selection_data_get_text(data);
     if (text) {
-        win->control->clipboardPasteText(reinterpret_cast<const char*>(text));
+        win->getActiveControl()->clipboardPasteText(reinterpret_cast<const char*>(text));
 
         g_free(text);
         gtk_drag_finish(dragContext, true, false, time);
@@ -402,7 +479,7 @@ void MainWindow::dragDataRecived(GtkWidget* widget, GdkDragContext* dragContext,
 
     xoj::util::GObjectSPtr<GdkPixbuf> image(gtk_selection_data_get_pixbuf(data), xoj::util::adopt);
     if (image) {
-        win->control->clipboardPasteImage(image.get());
+        win->getActiveControl()->clipboardPasteImage(image.get());
 
         gtk_drag_finish(dragContext, true, false, time);
         return;
@@ -751,7 +828,50 @@ auto MainWindow::setFullscreen(bool enabled) const -> void {
 
 auto MainWindow::isDarkTheme() const -> bool { return this->darkMode; }
 
-auto MainWindow::getXournal() const -> XournalView* { return xournal.get(); }
+auto MainWindow::getXournal() const -> XournalView* {
+    if (this->activeCanvasIsPdf && this->pdfPanelVisible && this->pdfXournal) {
+        return this->pdfXournal.get();
+    }
+    return this->xournal.get();
+}
+
+auto MainWindow::getBoardXournal() const -> XournalView* { return this->xournal.get(); }
+
+auto MainWindow::getPdfXournal() const -> XournalView* { return this->pdfXournal.get(); }
+
+auto MainWindow::getXournalFor(const Control* ctrl) const -> XournalView* {
+    if (ctrl && this->pdfControl && ctrl == this->pdfControl.get()) {
+        return this->pdfXournal.get();
+    }
+    return this->xournal.get();
+}
+
+auto MainWindow::getActiveControl() const -> Control* {
+    if (this->activeCanvasIsPdf && this->pdfPanelVisible && this->pdfControl) {
+        return this->pdfControl.get();
+    }
+    return this->control;
+}
+
+void MainWindow::setFocusedCanvas(bool isPdf) {
+    bool wantPdf = isPdf && this->pdfPanelVisible && this->pdfControl && this->pdfXournal;
+    if (wantPdf == this->activeCanvasIsPdf) {
+        return;
+    }
+    this->activeCanvasIsPdf = wantPdf;
+    if (auto* activeCtrl = getActiveControl()) {
+        if (auto* c = activeCtrl->getCursor()) {
+            c->updateCursor();
+        }
+        activeCtrl->syncActionDatabaseState();
+    }
+}
+
+void MainWindow::notifySecondaryPageChanged(size_t page, size_t pagecount) {
+    if (this->sersifPdfPanel) {
+        this->sersifPdfPanel->updatePageInfo(page, pagecount);
+    }
+}
 
 auto MainWindow::windowMaximizedCallback(GObject* window, GParamSpec*, MainWindow* win) -> void {
     win->setMaximized(gtk_window_is_maximized(GTK_WINDOW(window)));
@@ -777,6 +897,14 @@ void MainWindow::toolbarSelected(ToolbarData* d) {
 
 auto MainWindow::clearToolbar() -> const ToolbarData* {
     if (this->selectedToolbar != nullptr) {
+        if (GtkWidget* tbTop2 = get("tbTop2")) {
+            if (this->sersifCaptureSepItem && gtk_widget_get_parent(this->sersifCaptureSepItem.get()) == tbTop2) {
+                gtk_container_remove(GTK_CONTAINER(tbTop2), this->sersifCaptureSepItem.get());
+            }
+            if (this->sersifCaptureToolItem && gtk_widget_get_parent(this->sersifCaptureToolItem.get()) == tbTop2) {
+                gtk_container_remove(GTK_CONTAINER(tbTop2), this->sersifCaptureToolItem.get());
+            }
+        }
         for (size_t i = 0; i < TOOLBAR_DEFINITIONS_LEN; i++) {
             ToolMenuHandler::unloadToolbar(this->toolbarWidgets[i].get());
         }
@@ -794,6 +922,7 @@ void MainWindow::loadToolbar(ToolbarData* d) {
                             TOOLBAR_DEFINITIONS[i].horizontal);
     }
 
+    ensureSersifCaptureToolbarItem();
     this->floatingToolbox->flagRecalculateSizeRequired();
 }
 
@@ -939,10 +1068,17 @@ void MainWindow::initSersifStudioChrome() {
 
     GtkWidget* btnExport = gtk_button_new_with_label("Exporter PDF");
     gtk_widget_set_can_focus(btnExport, false);
-    gtk_widget_set_tooltip_text(btnExport, _("Export as PDF"));
+    gtk_widget_set_tooltip_text(btnExport, "Exporter le document actif (Tableau ou PDF) en PDF");
     gtk_actionable_set_action_name(GTK_ACTIONABLE(btnExport), "win.export-as-pdf");
     gtk_widget_add_css_class(btnExport, "sersif-brand-cta");
     gtk_header_bar_pack_end(GTK_HEADER_BAR(headerBar), btnExport);
+
+    this->sersifPdfToggleBtn = gtk_toggle_button_new_with_label("📄 PDF");
+    gtk_widget_set_can_focus(this->sersifPdfToggleBtn, false);
+    gtk_widget_set_tooltip_text(this->sersifPdfToggleBtn,
+                                "Ouvrir / annoter un document PDF côte-à-côte (redimensionnable)");
+    gtk_widget_add_css_class(this->sersifPdfToggleBtn, "sersif-pdf-toggle-btn");
+    gtk_header_bar_pack_end(GTK_HEADER_BAR(headerBar), this->sersifPdfToggleBtn);
 
     this->sersifDocLabel = nullptr;
 
@@ -1010,6 +1146,22 @@ void MainWindow::initSersifStudioChrome() {
             gtk_widget_show(fsSettingsBtn);
             gtk_box_pack_start(GTK_BOX(fsDock), fsSettingsBtn, FALSE, FALSE, 0);
 
+            GtkWidget* fsPdfBtn = gtk_toggle_button_new_with_label("📄 PDF");
+            gtk_widget_set_can_focus(fsPdfBtn, FALSE);
+            gtk_widget_set_tooltip_text(fsPdfBtn, "Ouvrir / annoter un document PDF côte-à-côte");
+            gtk_widget_add_css_class(fsPdfBtn, "sersif-pdf-toggle-btn");
+            gtk_widget_show(fsPdfBtn);
+            gtk_box_pack_start(GTK_BOX(fsDock), fsPdfBtn, FALSE, FALSE, 0);
+            this->sersifFsPdfBtn = fsPdfBtn;
+
+            g_signal_connect(fsPdfBtn, "toggled",
+                             G_CALLBACK(+[](GtkToggleButton* btn, gpointer selfPtr) {
+                                 if (auto* mw = static_cast<MainWindow*>(selfPtr)) {
+                                     mw->onPdfDockButtonToggled(btn);
+                                 }
+                             }),
+                             this);
+
             GtkWidget* fsExitBtn = gtk_button_new_with_label("Quitter");
             GtkWidget* fsExitImg = gtk_image_new_from_icon_name("xopp-fullscreen", GTK_ICON_SIZE_MENU);
             gtk_widget_show(fsExitImg);
@@ -1043,9 +1195,31 @@ void MainWindow::initSersifStudioChrome() {
                      }),
                      this);
 
+    this->sersifPdfPanedWidget.reset(gtk_paned_new(GTK_ORIENTATION_HORIZONTAL), xoj::util::adopt);
+    gtk_widget_set_name(this->sersifPdfPanedWidget.get(), "sersifPdfPaned");
+    gtk_paned_set_wide_handle(GTK_PANED(this->sersifPdfPanedWidget.get()), TRUE);
+
+    this->sersifPdfPanel = std::make_unique<SersifPdfDockPanel>(
+            this, this->control, this->pdfControl.get(), this->winPdfXournal, this->pdfXournal.get(), [this]() {
+                if (this->sersifPdfToggleBtn) {
+                    gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(this->sersifPdfToggleBtn), FALSE);
+                } else {
+                    this->setPdfPanelVisible(false);
+                }
+            });
+
+    g_signal_connect(this->sersifPdfToggleBtn, "toggled",
+                     G_CALLBACK(+[](GtkToggleButton* btn, gpointer selfPtr) {
+                         if (auto* mw = static_cast<MainWindow*>(selfPtr)) {
+                             mw->onPdfDockButtonToggled(btn);
+                         }
+                     }),
+                     this);
+
     gtk_widget_show_all(headerBar);
     gtk_window_set_titlebar(GTK_WINDOW(this->window), headerBar);
     gtk_application_window_set_show_menubar(GTK_APPLICATION_WINDOW(this->window), FALSE);
+    ensureSersifCaptureToolbarItem();
 
     // Tiroir latéral fluide (#sersifSidebarRevealer) + Poignée flottante (#sersifDrawerHandleBtn)
     if (!this->sersifSidebarRevealer && this->sidebarWidget && this->panedContainerWidget) {
@@ -1179,6 +1353,9 @@ void MainWindow::applySersifTheme(const std::string& rawThemeId, bool updateCanv
         reloadToolbars();
         if (this->winXournal) {
             gtk_widget_queue_draw(this->winXournal);
+        }
+        if (this->winPdfXournal) {
+            gtk_widget_queue_draw(this->winPdfXournal);
         }
         gtk_widget_queue_draw(this->window);
     } else {
@@ -1344,6 +1521,59 @@ void MainWindow::applySersifGlobalThemeCss(const std::string& themeId) {
     css += "window#sersifSettingsModal .sersif-pill-btn:checked label { color: #ffffff; }\n";
     css += std::string("window#sersifSettingsModal .sersif-shortcut-key { background-color: ") + p.hoverBg +
            "; border-color: " + p.border + "; color: " + p.textPrimary + "; }\n";
+    css += std::string("#sersifPdfDock { background-color: ") + p.surface + "; border-left: 1px solid " + p.border +
+           "; color: " + p.textPrimary + "; }\n";
+    css += std::string("#sersifPdfDock .sersif-pdf-hdr { background-color: ") + p.surfaceAlt +
+           "; border-bottom: 1px solid " + p.border + "; }\n";
+    css += std::string("#sersifPdfDock .sersif-pdf-title { color: ") + p.textPrimary + "; }\n";
+    css += std::string("#sersifPdfDock .sersif-pdf-dim { color: ") + p.textMuted + "; }\n";
+    css += std::string("#sersifPdfDock .sersif-pdf-badge { background-color: ") + p.btnBg + "; border-color: " +
+           p.border + "; color: " + p.textPrimary + "; }\n";
+    css += std::string("#sersifPdfDock .sersif-pdf-icon-btn { background-image: none; box-shadow: none; background-color: ") +
+           p.btnBg + "; border-color: " + p.border + "; color: " + p.textPrimary + "; }\n";
+    css += std::string("#sersifPdfDock .sersif-pdf-icon-btn:hover { background-color: ") + p.hoverBg +
+           "; border-color: " + p.accent + "; }\n";
+    css += std::string("#sersifPdfDock .sersif-pdf-icon-btn:checked { background-color: ") + p.accent +
+           "; border-color: " + p.accent + "; color: #ffffff; }\n";
+    css += std::string("#sersifPdfDock .sersif-pdf-header { background-color: ") + p.surface +
+           "; border-bottom: 1px solid " + p.border + "; padding: 4px 8px; }\n";
+    css += std::string("#sersifPdfDock .sersif-pdf-page-badge { background-image: none; box-shadow: none; background-color: ") +
+           p.btnBg + "; border: 1px solid " + p.border + "; border-radius: 6px; padding: 3px 9px; color: " +
+           p.textPrimary + "; font-size: 12px; font-weight: 600; }\n";
+    css += std::string("#sersifPdfDock .sersif-pdf-page-badge label { color: ") + p.textPrimary + "; }\n";
+    css += std::string("#sersifPdfDock .sersif-pdf-page-badge:hover { background-color: ") + p.hoverBg +
+           "; border-color: " + p.accent + "; }\n";
+    css += std::string("#sersifPdfDock .sersif-pdf-action-btn { background-image: none; box-shadow: none; background-color: ") +
+           p.btnBg + "; border: 1px solid " + p.border + "; border-radius: 7px; padding: 4px 10px; color: " +
+           p.textPrimary + "; font-size: 12px; font-weight: 600; }\n";
+    css += std::string("#sersifPdfDock .sersif-pdf-action-btn label, #sersifPdfDock .sersif-pdf-action-btn image { color: ") +
+           p.textPrimary + "; }\n";
+    css += std::string("#sersifPdfDock .sersif-pdf-action-btn:hover { background-color: ") + p.hoverBg +
+           "; border-color: " + p.accent + "; }\n";
+    css += std::string("#sersifPdfDock .sersif-pdf-action-btn:checked { background-color: ") + p.accent +
+           "; border-color: " + p.accent + "; color: #ffffff; }\n";
+    css += "#sersifPdfDock .sersif-pdf-action-btn:checked label, #sersifPdfDock .sersif-pdf-action-btn:checked image { color: #ffffff; }\n";
+    css += std::string(".sersif-crop-pill-bar { background-color: ") + p.surface + "; border: 1.5px solid " +
+           p.accent + "; border-radius: 12px; padding: 6px 10px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35); }\n";
+    css += std::string(".sersif-crop-pill-bar label { color: ") + p.textPrimary + "; font-size: 12px; font-weight: 600; }\n";
+    css += std::string(".sersif-crop-pill-btn { background-image: none; box-shadow: none; background-color: ") +
+           p.btnBg + "; border: 1px solid " + p.border + "; border-radius: 8px; padding: 5px 11px; color: " +
+           p.textPrimary + "; font-size: 12px; font-weight: 600; }\n";
+    css += std::string(".sersif-crop-pill-btn:hover { background-color: ") + p.hoverBg + "; border-color: " +
+           p.accent + "; }\n";
+    css += std::string(".sersif-crop-pill-primary { background-image: none; box-shadow: none; background-color: ") +
+           p.accent + "; border: 1px solid " + p.accent + "; border-radius: 8px; padding: 5px 12px; color: #ffffff; font-size: 12px; font-weight: 700; }\n";
+    css += ".sersif-crop-pill-primary label { color: #ffffff; }\n";
+    css += "headerbar#sersifHeaderBar button, headerbar#sersifHeaderBar togglebutton, headerbar#sersifHeaderBar toolbar, headerbar#sersifHeaderBar toolbutton, headerbar#sersifHeaderBar .sersif-pdf-toggle-btn, headerbar#sersifHeaderBar .sersif-brand-cta, headerbar#sersifHeaderBar .sersif-hdr-gear-btn { -GtkWidget-window-dragging: false; }\n";
+    css += std::string("#sersifPdfDock .sersif-pdf-canvas-bg { background-color: ") +
+           (themeId == "light" ? "#e2e8f0" : "#111827") + "; }\n";
+    css += std::string("#sersifPdfPaned > separator { background-color: ") + p.border + "; min-width: 6px; }\n";
+    css += std::string("#sersifPdfPaned > separator:hover { background-color: ") + p.accent + "; }\n";
+    css += std::string(".sersif-pdf-toggle-btn:checked { background-color: ") + p.accent + "; border-color: " +
+           p.accent + "; color: #ffffff; }\n";
+    css += std::string("#tbTop2 button.sersif-capture-tool-btn { margin-left: 2px; border-radius: 7px; padding: 3px 6px; }\n");
+    css += std::string("#tbTop2 button.sersif-capture-tool-btn:checked { background-color: ") + p.accent +
+           "; border-color: " + p.accent + "; color: #ffffff; }\n";
 
     if (!this->sersifGlobalThemeProvider) {
         this->sersifGlobalThemeProvider = gtk_css_provider_new();
@@ -1379,6 +1609,177 @@ void MainWindow::showSersifSettingsModal() {
             [this]() { this->updateScrollbarSidebarPosition(); });
 }
 
+GtkWidget* MainWindow::getMainOverlay() const { return const_cast<MainWindow*>(this)->get("mainOverlay"); }
+
+void MainWindow::syncCaptureButtonState(bool active) {
+    if (!this->sersifCaptureBtn || !GTK_IS_TOGGLE_BUTTON(this->sersifCaptureBtn)) {
+        return;
+    }
+    this->sersifSyncingCaptureBtn = true;
+    gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(this->sersifCaptureBtn), active ? TRUE : FALSE);
+    this->sersifSyncingCaptureBtn = false;
+}
+
+void MainWindow::ensureSersifCaptureToolbarItem() {
+    GtkWidget* tbTop2 = get("tbTop2");
+    if (!tbTop2 || !GTK_IS_TOOLBAR(tbTop2)) {
+        return;
+    }
+    if (!this->sersifCaptureToolItem) {
+        GtkWidget* sep = GTK_WIDGET(gtk_separator_tool_item_new());
+        gtk_widget_show(sep);
+        this->sersifCaptureSepItem.reset(sep, xoj::util::ref);
+
+        GtkToolItem* item = gtk_tool_item_new();
+        GtkWidget* btn = gtk_toggle_button_new();
+        GtkWidget* icon = gtk_image_new_from_icon_name("edit-cut-symbolic", GTK_ICON_SIZE_MENU);
+        gtk_widget_show(icon);
+        gtk_button_set_image(GTK_BUTTON(btn), icon);
+        gtk_button_set_always_show_image(GTK_BUTTON(btn), TRUE);
+        gtk_widget_set_can_focus(btn, FALSE);
+        gtk_widget_add_css_class(btn, "sersif-capture-tool-btn");
+        gtk_widget_set_tooltip_text(btn, "Découper et déplacer une zone (Tableau ↔ PDF)");
+        gtk_container_add(GTK_CONTAINER(item), btn);
+        gtk_widget_show_all(GTK_WIDGET(item));
+
+        this->sersifCaptureBtn = btn;
+        g_signal_connect(btn, "toggled",
+                         G_CALLBACK(+[](GtkToggleButton* b, gpointer selfPtr) {
+                             auto* mw = static_cast<MainWindow*>(selfPtr);
+                             if (!mw || mw->sersifSyncingCaptureBtn || !mw->sersifPdfPanel) {
+                                 return;
+                             }
+                             if (gtk_toggle_button_get_active(b)) {
+                                 mw->sersifPdfPanel->startUnifiedCapture();
+                             } else {
+                                 mw->sersifPdfPanel->cancelActiveCrop();
+                             }
+                         }),
+                         this);
+        this->sersifCaptureToolItem.reset(GTK_WIDGET(item), xoj::util::ref);
+    }
+
+    if (gtk_widget_get_parent(this->sersifCaptureSepItem.get()) != tbTop2) {
+        gtk_toolbar_insert(GTK_TOOLBAR(tbTop2), GTK_TOOL_ITEM(this->sersifCaptureSepItem.get()), -1);
+    }
+    if (gtk_widget_get_parent(this->sersifCaptureToolItem.get()) != tbTop2) {
+        gtk_toolbar_insert(GTK_TOOLBAR(tbTop2), GTK_TOOL_ITEM(this->sersifCaptureToolItem.get()), -1);
+    }
+}
+
+void MainWindow::onPdfDockButtonToggled(GtkToggleButton* sourceBtn) {
+    if (this->sersifSyncingPdfBtns || !sourceBtn || !this->sersifPdfPanel) {
+        return;
+    }
+    this->sersifSyncingPdfBtns = true;
+    gboolean active = gtk_toggle_button_get_active(sourceBtn);
+    if (active == TRUE && !this->sersifPdfPanel->hasDocument()) {
+        if (!this->sersifPdfPanel->tryRestoreLastPdf() && !this->sersifPdfPanel->showOpenFileDialog()) {
+            active = FALSE;
+        }
+    }
+    if (this->sersifPdfToggleBtn) {
+        gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(this->sersifPdfToggleBtn), active);
+    }
+    if (this->sersifFsPdfBtn) {
+        gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(this->sersifFsPdfBtn), active);
+    }
+    this->setPdfPanelVisible(active == TRUE);
+    this->sersifSyncingPdfBtns = false;
+}
+
+void MainWindow::setPdfPanelVisible(bool visible) {
+    if (!this->sersifPdfPanel || !this->sersifPdfPanedWidget || visible == this->pdfPanelVisible) {
+        return;
+    }
+    GtkWidget* mainContainer = get("mainContainerBox");
+    GtkWidget* contentBox = this->boxContainerWidget.get();
+    GtkWidget* pdfPaned = this->sersifPdfPanedWidget.get();
+    GtkWidget* pdfWidget = this->sersifPdfPanel->getWidget();
+    if (!mainContainer || !contentBox || !pdfWidget) {
+        return;
+    }
+
+    const bool wasMaximized =
+            this->maximized || (this->window && gtk_window_is_maximized(GTK_WINDOW(this->window)));
+
+    if (!visible) {
+        this->sersifPdfPanel->cancelActiveCrop();
+    }
+
+    if (visible) {
+        int totalW = gtk_widget_get_allocated_width(contentBox);
+        if (totalW < 400) {
+            totalW = gtk_widget_get_allocated_width(mainContainer);
+        }
+        if (totalW < 400) {
+            totalW = 1200;
+        }
+
+        g_object_ref(contentBox);
+        if (gtk_widget_get_parent(contentBox) == mainContainer) {
+            gtk_container_remove(GTK_CONTAINER(mainContainer), contentBox);
+        }
+        if (gtk_widget_get_parent(contentBox) != pdfPaned) {
+            gtk_paned_pack1(GTK_PANED(pdfPaned), contentBox, TRUE, TRUE);
+        }
+        if (gtk_widget_get_parent(pdfWidget) != pdfPaned) {
+            gtk_paned_pack2(GTK_PANED(pdfPaned), pdfWidget, TRUE, TRUE);
+        }
+        g_object_unref(contentBox);
+
+        if (gtk_widget_get_parent(pdfPaned) != mainContainer) {
+            gtk_box_pack_start(GTK_BOX(mainContainer), pdfPaned, TRUE, TRUE, 0);
+            gtk_box_reorder_child(GTK_BOX(mainContainer), pdfPaned, 2);
+        }
+        gtk_widget_show(contentBox);
+        gtk_widget_show(pdfWidget);
+        gtk_widget_show(pdfPaned);
+
+        // Open PDF side-by-side at ~38% width by default; freely resizable by dragging divider
+        const int targetDivPos = static_cast<int>(totalW * 0.62);
+        gtk_paned_set_position(GTK_PANED(pdfPaned), targetDivPos);
+        Util::execInUiThread([panedPtr = pdfPaned, targetDivPos]() {
+            if (GTK_IS_PANED(panedPtr)) {
+                int curW = gtk_widget_get_allocated_width(panedPtr);
+                gtk_paned_set_position(GTK_PANED(panedPtr), curW > 400 ? static_cast<int>(curW * 0.62) : targetDivPos);
+            }
+        });
+        this->pdfPanelVisible = true;
+    } else {
+        g_object_ref(contentBox);
+        g_object_ref(pdfWidget);
+        if (gtk_widget_get_parent(contentBox) == pdfPaned) {
+            gtk_container_remove(GTK_CONTAINER(pdfPaned), contentBox);
+        }
+        if (gtk_widget_get_parent(pdfWidget) == pdfPaned) {
+            gtk_container_remove(GTK_CONTAINER(pdfPaned), pdfWidget);
+        }
+        if (gtk_widget_get_parent(pdfPaned) == mainContainer) {
+            gtk_container_remove(GTK_CONTAINER(mainContainer), pdfPaned);
+        }
+
+        if (gtk_widget_get_parent(contentBox) != mainContainer) {
+            gtk_box_pack_start(GTK_BOX(mainContainer), contentBox, TRUE, TRUE, 0);
+            gtk_box_reorder_child(GTK_BOX(mainContainer), contentBox, 2);
+        }
+        gtk_widget_show(contentBox);
+        g_object_unref(contentBox);
+        g_object_unref(pdfWidget);
+        this->pdfPanelVisible = false;
+        this->setFocusedCanvas(false);
+    }
+
+    if (wasMaximized && this->window) {
+        GtkWindow* winPtr = GTK_WINDOW(this->window);
+        Util::execInUiThread([winPtr]() {
+            if (GTK_IS_WINDOW(winPtr) && !gtk_window_is_maximized(winPtr)) {
+                gtk_window_maximize(winPtr);
+            }
+        });
+    }
+}
+
 auto MainWindow::getMenubar() const -> Menubar* { return menubar.get(); }
 
 void MainWindow::show(GtkWindow* parent) { gtk_widget_show(this->window); }
@@ -1404,11 +1805,15 @@ PdfFloatingToolbox* MainWindow::getPdfToolbox() const { return this->pdfFloating
 FloatingToolbox* MainWindow::getFloatingToolbox() const { return this->floatingToolbox.get(); }
 
 void MainWindow::setDPI() const {
+    double dpiScale = 1.0;
     if (auto dpi = this->getControl()->getSettings()->getDisplayDpi(); dpi == -1) {
         auto res = xoj::util::gtk::getWidgetDPI(this->window);
-        this->getControl()->getZoomControl()->setZoom100Value(res.value_or(Util::DPI_NORMALIZATION_FACTOR) /
-                                                              Util::DPI_NORMALIZATION_FACTOR);
+        dpiScale = res.value_or(Util::DPI_NORMALIZATION_FACTOR) / Util::DPI_NORMALIZATION_FACTOR;
     } else {
-        this->getControl()->getZoomControl()->setZoom100Value(dpi / Util::DPI_NORMALIZATION_FACTOR);
+        dpiScale = dpi / Util::DPI_NORMALIZATION_FACTOR;
+    }
+    this->getControl()->getZoomControl()->setZoom100Value(dpiScale);
+    if (this->pdfControl) {
+        this->pdfControl->getZoomControl()->setZoom100Value(dpiScale);
     }
 }

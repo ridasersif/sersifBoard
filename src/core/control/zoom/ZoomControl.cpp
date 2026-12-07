@@ -255,7 +255,9 @@ void ZoomControl::setZoom(double zoomI) {
         return;
     }
     this->zoom = zoomI;
-    this->control->getActionDatabase()->setActionState(Action::ZOOM, getZoomReal());
+    if (this->control->isActiveWorkspace()) {
+        this->control->getActionDatabase()->setActionState(Action::ZOOM, getZoomReal());
+    }
     fireZoomChanged();
 }
 
@@ -362,7 +364,9 @@ void ZoomControl::zoomPresentation() {
 void ZoomControl::setZoomFitMode(bool isZoomFitMode) {
     if (this->zoomFitMode != isZoomFitMode) {
         this->zoomFitMode = isZoomFitMode;
-        this->control->getActionDatabase()->setActionState(Action::ZOOM_FIT, this->zoomFitMode);
+        if (this->control->isActiveWorkspace()) {
+            this->control->getActionDatabase()->setActionState(Action::ZOOM_FIT, this->zoomFitMode);
+        }
     }
 
     if (this->isZoomFitMode()) {

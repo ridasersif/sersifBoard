@@ -176,8 +176,136 @@ Control::Control(GApplication* gtkApp, GladeSearchpath* gladeSearchPath): gtkApp
     this->pluginController->registerToolbar();
 }
 
+Control::Control(Control* primary, MainWindow* mainWin):
+        gtkApp(primary->gtkApp),
+        secondaryWorkspace(true),
+        primaryControl(primary) {
+    this->win = mainWin;
+    this->isBlocking = false;
+    this->gladeSearchPath = primary->gladeSearchPath;
+    this->settings = primary->settings;
+    this->toolHandler = primary->toolHandler;
+    this->pageTypes = primary->pageTypes;
+    this->metadata = primary->metadata;
+    this->sharedActionDB = primary->getActionDatabase();
+
+    this->undoRedo = new UndoRedoHandler(this);
+    this->undoRedo->addUndoRedoListener(this);
+    this->cursor = new XournalppCursor(this);
+    this->scheduler = new XournalScheduler();
+    this->doc = new Document(this);
+    this->zoom = new ZoomControl();
+    this->scrollHandler = new ScrollHandler(this);
+    this->pageBackgroundChangeController = std::make_unique<PageBackgroundChangeController>(this);
+    this->layerController = new LayerController(this);
+    this->layerController->registerListener(this);
+
+    this->changeTimout = g_timeout_add_seconds(5, xoj::util::wrap_v<checkChangedDocument>, this);
+    primary->setSecondaryToolListener(this);
+}
+
+void Control::initSecondaryWindow(MainWindow* mainWin) {
+    this->win = mainWin;
+    if (this->scheduler) {
+        this->scheduler->start();
+    }
+    if (this->clipboardHandler == nullptr) {
+        if (GtkWidget* cbWidget = (this->win ? this->win->getWindow() : nullptr)) {
+            this->clipboardHandler = new ClipboardHandler(this, cbWidget);
+        }
+    }
+    if (auto* xv = getXournalView()) {
+        xv->forceUpdatePagenumbers();
+    }
+    this->updatePageNumbers(0, npos);
+}
+
+bool Control::isActiveWorkspace() const {
+    if (!this->win) {
+        return true;
+    }
+    return this->win->getActiveControl() == this;
+}
+
+Control* Control::getActiveControl() {
+    if (!this->win) {
+        return this;
+    }
+    return this->win->getActiveControl();
+}
+
+XournalView* Control::getXournalView() const {
+    if (!this->win) {
+        return nullptr;
+    }
+    return this->win->getXournalFor(this);
+}
+
+void Control::syncActionDatabaseState() {
+    auto* db = getActionDatabase();
+    if (!db || !this->win) {
+        return;
+    }
+    db->enableAction(Action::UNDO, this->undoRedo && this->undoRedo->canUndo());
+    db->enableAction(Action::REDO, this->undoRedo && this->undoRedo->canRedo());
+    if (this->undoRedo) {
+        this->win->setUndoDescription(this->undoRedo->undoDescription());
+        this->win->setRedoDescription(this->undoRedo->redoDescription());
+    }
+    if (this->zoom) {
+        db->setActionState(Action::ZOOM, this->zoom->getZoomReal());
+        db->setActionState(Action::ZOOM_FIT, this->zoom->isZoomFitMode());
+    }
+    if (auto* xv = getXournalView()) {
+        bool hasSel = xv->getSelection() != nullptr;
+        db->enableAction(Action::CUT, hasSel);
+        db->enableAction(Action::COPY, hasSel);
+    }
+    updatePageActions();
+    updateBackgroundSizeButton();
+}
+
 Control::~Control() {
-    g_source_remove(this->changeTimout);
+    if (this->changeTimout) {
+        g_source_remove(this->changeTimout);
+        this->changeTimout = 0;
+    }
+    if (this->secondaryWorkspace) {
+        if (this->primaryControl) {
+            this->primaryControl->setSecondaryToolListener(nullptr);
+            this->primaryControl = nullptr;
+        }
+        if (this->scheduler) {
+            this->scheduler->stop();
+        }
+        this->changedPages.clear();
+
+        delete this->clipboardHandler;
+        this->clipboardHandler = nullptr;
+        delete this->undoRedo;
+        this->undoRedo = nullptr;
+        delete this->doc;
+        this->doc = nullptr;
+        delete this->scrollHandler;
+        this->scrollHandler = nullptr;
+        delete this->cursor;
+        this->cursor = nullptr;
+        delete this->zoom;
+        this->zoom = nullptr;
+        delete this->scheduler;
+        this->scheduler = nullptr;
+        delete this->layerController;
+        this->layerController = nullptr;
+
+        // Shared objects belong to primaryControl
+        this->settings = nullptr;
+        this->toolHandler = nullptr;
+        this->pageTypes = nullptr;
+        this->metadata = nullptr;
+        this->sharedActionDB = nullptr;
+        return;
+    }
+
     this->enableAutosave(false);
 
     deleteLastAutosaveFile();
@@ -272,6 +400,9 @@ auto Control::checkChangedDocument(Control* control) -> bool {
 }
 
 void Control::saveSettings() {
+    if (this->secondaryWorkspace) {
+        return;
+    }
     this->toolHandler->saveState();
 
     gint width = 0;
@@ -332,7 +463,7 @@ void Control::initWindow(MainWindow* win, bool disableAudio) {
 
     toolLineStyleChanged();
 
-    this->clipboardHandler = new ClipboardHandler(this, win->getXournal()->getWidget());
+    this->clipboardHandler = new ClipboardHandler(this, getXournalView()->getWidget());
 
     this->enableAutosave(settings->isAutosaveEnabled());
 }
@@ -351,6 +482,9 @@ auto Control::autosaveCallback(Control* control) -> bool {
 }
 
 void Control::enableAutosave(bool enable) {
+    if (this->secondaryWorkspace) {
+        return;
+    }
     if (this->autosaveTimeout) {
         g_source_remove(this->autosaveTimeout);
         this->autosaveTimeout = 0;
@@ -367,8 +501,15 @@ void Control::updatePageNumbers(size_t page, size_t pdfPage) {
         return;
     }
 
+    if (this->secondaryWorkspace) {
+        this->win->notifySecondaryPageChanged(page, this->doc->getPageCount());
+        return;
+    }
+
     this->win->updatePageNumbers(page, this->doc->getPageCount(), pdfPage);
-    this->sidebar->selectPageNr(page, pdfPage);
+    if (this->sidebar) {
+        this->sidebar->selectPageNr(page, pdfPage);
+    }
 
     this->metadata->storeMetadata(this->doc->getEvMetadataFilename(), static_cast<int>(page),
                                   getZoomControl()->getZoomReal());
@@ -402,14 +543,14 @@ bool Control::toggleGeometryTool() {
     if (!needsNewGeometryTool) {
         return false;
     }
-    const auto view = this->win->getXournal()->getViewFor(getCurrentPageNo());
-    const auto* xournal = GTK_XOURNAL(this->win->getXournal()->getWidget());
+    const auto view = getXournalView()->getViewFor(getCurrentPageNo());
+    const auto* xournal = GTK_XOURNAL(getXournalView()->getWidget());
     auto tool = new ToolClass();
     view->addOverlayView(std::make_unique<ViewClass>(tool, view, zoom));
     this->geometryTool = std::unique_ptr<GeometryTool>(tool);
     this->geometryToolController = std::make_unique<ControllerClass>(view, tool);
     auto geometryToolInputHandler =
-            std::make_unique<InputHandlerClass>(this->win->getXournal(), geometryToolController.get());
+            std::make_unique<InputHandlerClass>(getXournalView(), geometryToolController.get());
     Range range = view->getVisiblePart();
     if (range.isValid()) {
         double originX = (range.minX + range.maxX) * .5;
@@ -426,7 +567,11 @@ bool Control::toggleGeometryTool() {
 void Control::resetGeometryTool() {
     this->geometryToolController.reset();
     this->geometryTool.reset();
-    auto* xournal = GTK_XOURNAL(this->win->getXournal()->getWidget());
+    auto* xv = getXournalView();
+    if (!xv) {
+        return;
+    }
+    auto* xournal = GTK_XOURNAL(xv->getWidget());
     xournal->input->resetGeometryToolInputHandler();
 }
 
@@ -441,24 +586,24 @@ void Control::showFloatingToolbox(int x, int y) {
 }
 
 auto Control::copy() -> bool {
-    if (this->win && this->win->getXournal()->copy()) {
+    if (auto* xv = getXournalView(); xv && xv->copy()) {
         return true;
     }
-    return this->clipboardHandler->copy();
+    return this->clipboardHandler && this->clipboardHandler->copy();
 }
 
 auto Control::cut() -> bool {
-    if (this->win && this->win->getXournal()->cut()) {
+    if (auto* xv = getXournalView(); xv && xv->cut()) {
         return true;
     }
-    return this->clipboardHandler->cut();
+    return this->clipboardHandler && this->clipboardHandler->cut();
 }
 
 auto Control::paste() -> bool {
-    if (this->win && this->win->getXournal()->paste()) {
+    if (auto* xv = getXournalView(); xv && xv->paste()) {
         return true;
     }
-    return this->clipboardHandler->paste();
+    return this->clipboardHandler && this->clipboardHandler->paste();
 }
 
 void Control::selectAlpha(OpacityFeature feature) {
@@ -503,21 +648,22 @@ void Control::selectAlpha(OpacityFeature feature) {
 
 void Control::clearSelectionEndText() {
     clearSelection();
-    if (win) {
-        win->getXournal()->endTextAllPages();
+    if (auto* xv = getXournalView()) {
+        xv->endTextAllPages();
     }
 }
 
 void Control::selectAllOnPage() {
     auto pageNr = getCurrentPageNo();
-    if (pageNr == npos) {
+    auto* xv = getXournalView();
+    if (pageNr == npos || !xv) {
         return;
     }
 
-    win->getXournal()->clearSelection();
+    xv->clearSelection();
 
     this->doc->lock();
-    XojPageView* view = win->getXournal()->getViewFor(pageNr);
+    XojPageView* view = xv->getViewFor(pageNr);
     if (view == nullptr) {
         this->doc->unlock();
         return;
@@ -541,12 +687,13 @@ void Control::selectAllOnPage() {
 
         page->fireRangeChanged(rg);
 
-        win->getXournal()->setSelection(sel.release());
+        xv->setSelection(sel.release());
     }
 }
 
 void Control::reorderSelection(EditSelection::OrderChange change) {
-    EditSelection* sel = win->getXournal()->getSelection();
+    auto* xv = getXournalView();
+    EditSelection* sel = xv ? xv->getSelection() : nullptr;
     if (!sel) {
         return;
     }
@@ -638,7 +785,9 @@ void Control::setToolDrawingType(DrawingType type) {
         if (this->toolHandler->getDrawingType() == DRAWING_TYPE_SPLINE) {
             // Shape changed from spline to something else: finish ongoing splines
             if (win) {
-                win->getXournal()->endSplineAllPages();
+                if (auto* xv = this->getXournalView()) {
+            xv->endSplineAllPages();
+        }
             }
         }
         this->toolHandler->setDrawingType(type);
@@ -681,7 +830,11 @@ void Control::setShowMenubar(bool enabled) {
     actionDB->setActionState(Action::SHOW_MENUBAR, enabled);
 }
 
-void Control::disableSidebarTmp(bool disabled) { this->sidebar->setTmpDisabled(disabled); }
+void Control::disableSidebarTmp(bool disabled) {
+    if (this->sidebar) {
+        this->sidebar->setTmpDisabled(disabled);
+    }
+}
 
 void Control::addDefaultPage(const std::optional<PageTemplateSettings>& pageTemplate, Document* doc) {
     const auto& model = pageTemplate.value_or(this->settings->getPageTemplateSettings());
@@ -701,19 +854,23 @@ void Control::addDefaultPage(const std::optional<PageTemplateSettings>& pageTemp
 }
 
 void Control::updatePageActions() {
+    auto* db = getActionDatabase();
+    if (!db || !isActiveWorkspace()) {
+        return;
+    }
     auto currentPage = getCurrentPageNo();
     auto pageCount = this->doc->getPageCount();
-    this->actionDB->enableAction(Action::DELETE_PAGE, pageCount > 1);
-    this->actionDB->enableAction(Action::MOVE_PAGE_TOWARDS_BEGINNING, currentPage != 0);
-    this->actionDB->enableAction(Action::MOVE_PAGE_TOWARDS_END, currentPage < pageCount - 1);
+    db->enableAction(Action::DELETE_PAGE, pageCount > 1);
+    db->enableAction(Action::MOVE_PAGE_TOWARDS_BEGINNING, currentPage != 0);
+    db->enableAction(Action::MOVE_PAGE_TOWARDS_END, currentPage < pageCount - 1);
 
-    this->actionDB->enableAction(Action::GOTO_FIRST, currentPage != 0);
-    this->actionDB->enableAction(Action::GOTO_PREVIOUS, currentPage != 0);
-    this->actionDB->enableAction(Action::GOTO_PREVIOUS_ANNOTATED_PAGE, currentPage != 0);
-    this->actionDB->enableAction(Action::GOTO_PAGE, pageCount > 1);
-    this->actionDB->enableAction(Action::GOTO_NEXT, currentPage < pageCount - 1);
-    this->actionDB->enableAction(Action::GOTO_LAST, currentPage < pageCount - 1);
-    this->actionDB->enableAction(Action::GOTO_NEXT_ANNOTATED_PAGE, currentPage < pageCount - 1);
+    db->enableAction(Action::GOTO_FIRST, currentPage != 0);
+    db->enableAction(Action::GOTO_PREVIOUS, currentPage != 0);
+    db->enableAction(Action::GOTO_PREVIOUS_ANNOTATED_PAGE, currentPage != 0);
+    db->enableAction(Action::GOTO_PAGE, pageCount > 1);
+    db->enableAction(Action::GOTO_NEXT, currentPage < pageCount - 1);
+    db->enableAction(Action::GOTO_LAST, currentPage < pageCount - 1);
+    db->enableAction(Action::GOTO_NEXT_ANNOTATED_PAGE, currentPage < pageCount - 1);
 }
 
 void Control::deletePage() {
@@ -758,7 +915,9 @@ void Control::deletePage() {
     }
 
     scrollHandler->scrollToPage(pNr);
-    this->win->getXournal()->forceUpdatePagenumbers();
+    if (auto* xv = getXournalView()) {
+        xv->forceUpdatePagenumbers();
+    }
 }
 
 void Control::duplicatePage() {
@@ -940,6 +1099,7 @@ void Control::insertPage(const PageRef& page, size_t position, bool shouldScroll
     }
 
     updatePageActions();
+    updateBackgroundSizeButton();
 }
 
 void Control::gotoPage() {
@@ -953,20 +1113,21 @@ void Control::gotoPage() {
 }
 
 void Control::updateBackgroundSizeButton() {
-    if (this->win == nullptr) {
+    auto* db = getActionDatabase();
+    if (this->win == nullptr || !db || !isActiveWorkspace()) {
         return;
     }
 
     // Update paper color button
     auto const& p = getCurrentPage();
-    if (!p || this->win == nullptr) {
+    if (!p) {
         return;
     }
 
     PageType bg = p->getBackgroundType();
-    this->actionDB->enableAction(Action::PAPER_BACKGROUND_COLOR, !bg.isSpecial());
+    db->enableAction(Action::PAPER_BACKGROUND_COLOR, !bg.isSpecial());
     // PDF page size is defined, you cannot change it
-    this->actionDB->enableAction(Action::PAPER_FORMAT, !bg.isPdfPage());
+    db->enableAction(Action::PAPER_FORMAT, !bg.isPdfPage());
 }
 
 void Control::paperTemplate() {
@@ -1026,7 +1187,9 @@ void Control::changePageBackgroundColor() {
 
 void Control::setViewPairedPages(bool enabled) {
     settings->setShowPairedPages(enabled);
-    win->getXournal()->layoutPages();
+    if (auto* xv = getXournalView()) {
+        xv->layoutPages();
+    }
     scrollHandler->scrollToPage(getCurrentPageNo());
 }
 
@@ -1064,76 +1227,93 @@ void Control::setViewPresentationMode(bool enabled) {
     settings->setPresentationMode(enabled);
 
     // Disable Zoom
-    this->actionDB->enableAction(Action::ZOOM_IN, !enabled);
-    this->actionDB->enableAction(Action::ZOOM_OUT, !enabled);
-    this->actionDB->enableAction(Action::ZOOM_FIT, !enabled);
-    this->actionDB->enableAction(Action::ZOOM_100, !enabled);
-    this->actionDB->enableAction(Action::ZOOM, !enabled);
+    if (auto* db = getActionDatabase()) {
+        db->enableAction(Action::ZOOM_IN, !enabled);
+        db->enableAction(Action::ZOOM_OUT, !enabled);
+        db->enableAction(Action::ZOOM_FIT, !enabled);
+        db->enableAction(Action::ZOOM_100, !enabled);
+        db->enableAction(Action::ZOOM, !enabled);
 
-    // TODO Figure out how to replace this
-    // fireEnableAction(ACTION_FOOTER_ZOOM_SLIDER, !enabled);
+        // TODO Figure out how to replace this
+        // fireEnableAction(ACTION_FOOTER_ZOOM_SLIDER, !enabled);
 
-    this->actionDB->enableAction(Action::SET_LAYOUT_BOTTOM_TO_TOP, !enabled);
-    this->actionDB->enableAction(Action::SET_LAYOUT_RIGHT_TO_LEFT, !enabled);
-    this->actionDB->enableAction(Action::SET_LAYOUT_VERTICAL, !enabled);
-    this->actionDB->enableAction(Action::SET_COLUMNS_OR_ROWS, !enabled);
+        db->enableAction(Action::SET_LAYOUT_BOTTOM_TO_TOP, !enabled);
+        db->enableAction(Action::SET_LAYOUT_RIGHT_TO_LEFT, !enabled);
+        db->enableAction(Action::SET_LAYOUT_VERTICAL, !enabled);
+        db->enableAction(Action::SET_COLUMNS_OR_ROWS, !enabled);
+    }
 
     // disable selection of scroll hand tool
     // TODO Figure out how to replace this
     // fireEnableAction(ACTION_TOOL_HAND, !enabled);
 
-    win->getXournal()->layoutPages();
+    if (auto* xv = getXournalView()) {
+        xv->layoutPages();
+    }
     scrollHandler->scrollToPage(getCurrentPageNo());
 }
 
 void Control::setPairsOffset(int numOffset) {
     settings->setPairsOffset(numOffset);
-    win->getXournal()->layoutPages();
+    if (auto* xv = getXournalView()) {
+        xv->layoutPages();
+    }
     scrollHandler->scrollToPage(getCurrentPageNo());
 }
 
 void Control::setViewColumns(int numColumns) {
     settings->setViewColumns(numColumns);
     settings->setViewFixedRows(false);
-    win->getXournal()->layoutPages();
+    if (auto* xv = getXournalView()) {
+        xv->layoutPages();
+    }
     scrollHandler->scrollToPage(getCurrentPageNo());
 }
 
 void Control::setViewRows(int numRows) {
     settings->setViewRows(numRows);
     settings->setViewFixedRows(true);
-    win->getXournal()->layoutPages();
+    if (auto* xv = getXournalView()) {
+        xv->layoutPages();
+    }
     scrollHandler->scrollToPage(getCurrentPageNo());
 }
 
 void Control::setViewLayoutVert(bool vert) {
     settings->setViewLayoutVert(vert);
-    win->getXournal()->layoutPages();
+    if (auto* xv = getXournalView()) {
+        xv->layoutPages();
+    }
     scrollHandler->scrollToPage(getCurrentPageNo());
 }
 
 void Control::setViewLayoutR2L(bool r2l) {
     settings->setViewLayoutR2L(r2l);
-    win->getXournal()->layoutPages();
+    if (auto* xv = getXournalView()) {
+        xv->layoutPages();
+    }
     scrollHandler->scrollToPage(getCurrentPageNo());
 }
 
 void Control::setViewLayoutB2T(bool b2t) {
     settings->setViewLayoutB2T(b2t);
-    win->getXournal()->layoutPages();
+    if (auto* xv = getXournalView()) {
+        xv->layoutPages();
+    }
     scrollHandler->scrollToPage(getCurrentPageNo());
 }
 
 auto Control::getCurrentPageNo() const -> size_t {
-    if (this->win) {
-        return this->win->getXournal()->getCurrentPage();
+    if (auto* xv = getXournalView()) {
+        return xv->getCurrentPage();
     }
     return 0;
 }
 
 auto Control::searchTextOnPage(const std::string& text, size_t pageNumber, size_t index, size_t* occurrences,
                                XojPdfRectangle* matchRect) -> bool {
-    return getWindow()->getXournal()->searchTextOnPage(text, pageNumber, index, occurrences, matchRect);
+    auto* xv = getXournalView();
+    return xv ? xv->searchTextOnPage(text, pageNumber, index, occurrences, matchRect) : false;
 }
 
 auto Control::getCurrentPage() -> PageRef {
@@ -1145,13 +1325,20 @@ auto Control::getCurrentPage() -> PageRef {
 }
 
 void Control::undoRedoChanged() {
-    this->actionDB->enableAction(Action::UNDO, undoRedo->canUndo());
-    this->actionDB->enableAction(Action::REDO, undoRedo->canRedo());
+    auto* db = getActionDatabase();
+    if (db && isActiveWorkspace()) {
+        db->enableAction(Action::UNDO, undoRedo->canUndo());
+        db->enableAction(Action::REDO, undoRedo->canRedo());
 
-    win->setUndoDescription(undoRedo->undoDescription());
-    win->setRedoDescription(undoRedo->redoDescription());
+        if (win) {
+            win->setUndoDescription(undoRedo->undoDescription());
+            win->setRedoDescription(undoRedo->redoDescription());
+        }
+    }
 
-    updateWindowTitle();
+    if (!this->secondaryWorkspace) {
+        updateWindowTitle();
+    }
 }
 
 void Control::undoRedoPageChanged(PageRef page) {
@@ -1163,9 +1350,9 @@ void Control::undoRedoPageChanged(PageRef page) {
 void Control::selectTool(ToolType type) {
     // keep text-selection when switching from text to seletion tool
     auto oldTool = getToolHandler()->getActiveTool();
-    if (oldTool && win && isSelectToolType(type) && oldTool->getToolType() == ToolType::TOOL_TEXT &&
-        this->win->getXournal()->getTextEditor() && !(this->win->getXournal()->getTextEditor()->bufferEmpty())) {
-        auto xournal = this->win->getXournal();
+    auto* xournal = this->getXournalView();
+    if (oldTool && xournal && isSelectToolType(type) && oldTool->getToolType() == ToolType::TOOL_TEXT &&
+        xournal->getTextEditor() && !(xournal->getTextEditor()->bufferEmpty())) {
         Text* textobj = xournal->getTextEditor()->getTextElement();
         clearSelectionEndText();
 
@@ -1194,117 +1381,151 @@ void Control::selectDefaultTool() {
 void Control::toolChanged() {
     ToolType type = toolHandler->getToolType();
 
-    this->actionDB->setActionState(Action::SELECT_TOOL, type);
+    if (!this->secondaryWorkspace && this->actionDB) {
+        this->actionDB->setActionState(Action::SELECT_TOOL, type);
 
-    this->actionDB->enableAction(Action::TOOL_DRAW_LINE, toolHandler->hasCapability(TOOL_CAP_RULER));
-    this->actionDB->enableAction(Action::TOOL_DRAW_RECTANGLE, toolHandler->hasCapability(TOOL_CAP_RECTANGLE));
-    this->actionDB->enableAction(Action::TOOL_DRAW_ELLIPSE, toolHandler->hasCapability(TOOL_CAP_ELLIPSE));
-    this->actionDB->enableAction(Action::TOOL_DRAW_ARROW, toolHandler->hasCapability(TOOL_CAP_ARROW));
-    this->actionDB->enableAction(Action::TOOL_DRAW_DOUBLE_ARROW, toolHandler->hasCapability(TOOL_CAP_DOUBLE_ARROW));
-    this->actionDB->enableAction(Action::TOOL_DRAW_COORDINATE_SYSTEM, toolHandler->hasCapability(TOOL_CAP_ARROW));
-    this->actionDB->enableAction(Action::TOOL_DRAW_SPLINE, toolHandler->hasCapability(TOOL_CAP_SPLINE));
-    this->actionDB->enableAction(Action::TOOL_DRAW_SHAPE_RECOGNIZER, toolHandler->hasCapability(TOOL_CAP_RECOGNIZER));
+        this->actionDB->enableAction(Action::TOOL_DRAW_LINE, toolHandler->hasCapability(TOOL_CAP_RULER));
+        this->actionDB->enableAction(Action::TOOL_DRAW_RECTANGLE, toolHandler->hasCapability(TOOL_CAP_RECTANGLE));
+        this->actionDB->enableAction(Action::TOOL_DRAW_ELLIPSE, toolHandler->hasCapability(TOOL_CAP_ELLIPSE));
+        this->actionDB->enableAction(Action::TOOL_DRAW_ARROW, toolHandler->hasCapability(TOOL_CAP_ARROW));
+        this->actionDB->enableAction(Action::TOOL_DRAW_DOUBLE_ARROW, toolHandler->hasCapability(TOOL_CAP_DOUBLE_ARROW));
+        this->actionDB->enableAction(Action::TOOL_DRAW_COORDINATE_SYSTEM, toolHandler->hasCapability(TOOL_CAP_ARROW));
+        this->actionDB->enableAction(Action::TOOL_DRAW_SPLINE, toolHandler->hasCapability(TOOL_CAP_SPLINE));
+        this->actionDB->enableAction(Action::TOOL_DRAW_SHAPE_RECOGNIZER, toolHandler->hasCapability(TOOL_CAP_RECOGNIZER));
 
-    DrawingType dt = toolHandler->getDrawingType();
-    this->actionDB->setActionState(Action::TOOL_DRAW_LINE, dt == DRAWING_TYPE_LINE);
-    this->actionDB->setActionState(Action::TOOL_DRAW_RECTANGLE, dt == DRAWING_TYPE_RECTANGLE);
-    this->actionDB->setActionState(Action::TOOL_DRAW_ELLIPSE, dt == DRAWING_TYPE_ELLIPSE);
-    this->actionDB->setActionState(Action::TOOL_DRAW_ARROW, dt == DRAWING_TYPE_ARROW);
-    this->actionDB->setActionState(Action::TOOL_DRAW_DOUBLE_ARROW, dt == DRAWING_TYPE_DOUBLE_ARROW);
-    this->actionDB->setActionState(Action::TOOL_DRAW_COORDINATE_SYSTEM, dt == DRAWING_TYPE_COORDINATE_SYSTEM);
-    this->actionDB->setActionState(Action::TOOL_DRAW_SPLINE, dt == DRAWING_TYPE_SPLINE);
-    this->actionDB->setActionState(Action::TOOL_DRAW_SHAPE_RECOGNIZER, dt == DRAWING_TYPE_SHAPE_RECOGNIZER);
+        DrawingType dt = toolHandler->getDrawingType();
+        this->actionDB->setActionState(Action::TOOL_DRAW_LINE, dt == DRAWING_TYPE_LINE);
+        this->actionDB->setActionState(Action::TOOL_DRAW_RECTANGLE, dt == DRAWING_TYPE_RECTANGLE);
+        this->actionDB->setActionState(Action::TOOL_DRAW_ELLIPSE, dt == DRAWING_TYPE_ELLIPSE);
+        this->actionDB->setActionState(Action::TOOL_DRAW_ARROW, dt == DRAWING_TYPE_ARROW);
+        this->actionDB->setActionState(Action::TOOL_DRAW_DOUBLE_ARROW, dt == DRAWING_TYPE_DOUBLE_ARROW);
+        this->actionDB->setActionState(Action::TOOL_DRAW_COORDINATE_SYSTEM, dt == DRAWING_TYPE_COORDINATE_SYSTEM);
+        this->actionDB->setActionState(Action::TOOL_DRAW_SPLINE, dt == DRAWING_TYPE_SPLINE);
+        this->actionDB->setActionState(Action::TOOL_DRAW_SHAPE_RECOGNIZER, dt == DRAWING_TYPE_SHAPE_RECOGNIZER);
 
-    bool enableSize = toolHandler->hasCapability(TOOL_CAP_SIZE);
-    this->actionDB->enableAction(Action::TOOL_SIZE, enableSize);
-    if (enableSize) {
-        toolSizeChanged();
-    }
+        bool enableSize = toolHandler->hasCapability(TOOL_CAP_SIZE);
+        this->actionDB->enableAction(Action::TOOL_SIZE, enableSize);
+        if (enableSize) {
+            toolSizeChanged();
+        }
 
-    // Set or reset the lineStyle
-    toolLineStyleChanged();
+        // Set or reset the lineStyle
+        toolLineStyleChanged();
 
-    bool enableFill = toolHandler->hasCapability(TOOL_CAP_FILL);
-    this->actionDB->enableAction(Action::TOOL_FILL, enableFill);
-    this->actionDB->enableAction(Action::TOOL_FILL_OPACITY, enableFill);
-    if (enableFill) {
-        toolFillChanged();
-    }
+        bool enableFill = toolHandler->hasCapability(TOOL_CAP_FILL);
+        this->actionDB->enableAction(Action::TOOL_FILL, enableFill);
+        this->actionDB->enableAction(Action::TOOL_FILL_OPACITY, enableFill);
+        if (enableFill) {
+            toolFillChanged();
+        }
 
-    bool enableColor = toolHandler->hasCapability(TOOL_CAP_COLOR);
-    this->actionDB->enableAction(Action::TOOL_COLOR, enableColor);
-    this->actionDB->enableAction(Action::SELECT_COLOR, enableColor);
-    if (enableColor) {
-        toolColorChanged();
-    }
+        bool enableColor = toolHandler->hasCapability(TOOL_CAP_COLOR);
+        this->actionDB->enableAction(Action::TOOL_COLOR, enableColor);
+        this->actionDB->enableAction(Action::SELECT_COLOR, enableColor);
+        if (enableColor) {
+            toolColorChanged();
+        }
 
-    bool enableTextAlign = toolHandler->hasCapability(TOOL_CAP_ALIGN);
-    this->actionDB->enableAction(Action::TEXT_ALIGNMENT, enableTextAlign);
-    if (enableTextAlign) {
-        this->actionDB->setActionState(Action::TEXT_ALIGNMENT, toolHandler->getActiveTool()->getTextAlignment());
-    }
-    bool enableTextJustify = toolHandler->hasCapability(TOOL_CAP_JUSTIFY);
-    this->actionDB->enableAction(Action::TEXT_JUSTIFY, enableTextJustify);
-    if (enableTextAlign) {
-        this->actionDB->setActionState(Action::TEXT_JUSTIFY, toolHandler->getActiveTool()->getTextJustify());
-    }
-
-    getCursor()->updateCursor();
-
-    if (type != TOOL_TEXT) {
-        if (win) {
-            win->getXournal()->endTextAllPages();
+        bool enableTextAlign = toolHandler->hasCapability(TOOL_CAP_ALIGN);
+        this->actionDB->enableAction(Action::TEXT_ALIGNMENT, enableTextAlign);
+        if (enableTextAlign) {
+            this->actionDB->setActionState(Action::TEXT_ALIGNMENT, toolHandler->getActiveTool()->getTextAlignment());
+        }
+        bool enableTextJustify = toolHandler->hasCapability(TOOL_CAP_JUSTIFY);
+        this->actionDB->enableAction(Action::TEXT_JUSTIFY, enableTextJustify);
+        if (enableTextAlign) {
+            this->actionDB->setActionState(Action::TEXT_JUSTIFY, toolHandler->getActiveTool()->getTextJustify());
         }
     }
-    if (type != TOOL_LINK) {
-        if (win) {
-            win->getXournal()->endLinkAllPages();
+
+    if (auto* c = getCursor()) {
+        c->updateCursor();
+    }
+
+    if (auto* xv = getXournalView()) {
+        if (type != TOOL_TEXT) {
+            xv->endTextAllPages();
+        }
+        if (type != TOOL_LINK) {
+            xv->endLinkAllPages();
+        }
+        if (toolHandler->getDrawingType() != DRAWING_TYPE_SPLINE) {
+            xv->endSplineAllPages();
         }
     }
-    if (toolHandler->getDrawingType() != DRAWING_TYPE_SPLINE) {
-        if (win) {
-            win->getXournal()->endSplineAllPages();
-        }
+
+    if (!this->secondaryWorkspace && this->secondaryToolListener) {
+        this->secondaryToolListener->toolChanged();
     }
 }
 
 void Control::eraserSizeChanged() {
-    this->actionDB->setActionState(Action::TOOL_ERASER_SIZE, toolHandler->getEraserSize());
+    if (!this->secondaryWorkspace && this->actionDB) {
+        this->actionDB->setActionState(Action::TOOL_ERASER_SIZE, toolHandler->getEraserSize());
+    }
 }
 
-void Control::penSizeChanged() { this->actionDB->setActionState(Action::TOOL_PEN_SIZE, toolHandler->getPenSize()); }
+void Control::penSizeChanged() {
+    if (!this->secondaryWorkspace && this->actionDB) {
+        this->actionDB->setActionState(Action::TOOL_PEN_SIZE, toolHandler->getPenSize());
+    }
+}
 
 void Control::highlighterSizeChanged() {
-    this->actionDB->setActionState(Action::TOOL_HIGHLIGHTER_SIZE, toolHandler->getHighlighterSize());
+    if (!this->secondaryWorkspace && this->actionDB) {
+        this->actionDB->setActionState(Action::TOOL_HIGHLIGHTER_SIZE, toolHandler->getHighlighterSize());
+    }
 }
 
 void Control::toolSizeChanged() {
-    if (toolHandler->getToolType() == TOOL_PEN) {
-        penSizeChanged();
-    } else if (toolHandler->getToolType() == TOOL_ERASER) {
-        eraserSizeChanged();
-    } else if (toolHandler->getToolType() == TOOL_HIGHLIGHTER) {
-        highlighterSizeChanged();
+    if (!this->secondaryWorkspace && this->actionDB) {
+        if (toolHandler->getToolType() == TOOL_PEN) {
+            penSizeChanged();
+        } else if (toolHandler->getToolType() == TOOL_ERASER) {
+            eraserSizeChanged();
+        } else if (toolHandler->getToolType() == TOOL_HIGHLIGHTER) {
+            highlighterSizeChanged();
+        }
+
+        this->actionDB->setActionState(Action::TOOL_SIZE, toolHandler->getSize());
     }
 
-    this->actionDB->setActionState(Action::TOOL_SIZE, toolHandler->getSize());
-
-    getCursor()->updateCursor();
+    if (auto* c = getCursor()) {
+        c->updateCursor();
+    }
+    if (!this->secondaryWorkspace && this->secondaryToolListener) {
+        this->secondaryToolListener->toolSizeChanged();
+    }
 }
 
 void Control::toolFillChanged() {
-    this->actionDB->setActionState(Action::TOOL_FILL, toolHandler->getFill() != -1);
-    this->actionDB->setActionState(Action::TOOL_PEN_FILL, toolHandler->getPenFillEnabled());
-    this->actionDB->setActionState(Action::TOOL_HIGHLIGHTER_FILL, toolHandler->getHighlighterFillEnabled());
+    if (!this->secondaryWorkspace && this->actionDB) {
+        this->actionDB->setActionState(Action::TOOL_FILL, toolHandler->getFill() != -1);
+        this->actionDB->setActionState(Action::TOOL_PEN_FILL, toolHandler->getPenFillEnabled());
+        this->actionDB->setActionState(Action::TOOL_HIGHLIGHTER_FILL, toolHandler->getHighlighterFillEnabled());
+    }
+    if (!this->secondaryWorkspace && this->secondaryToolListener) {
+        this->secondaryToolListener->toolFillChanged();
+    }
 }
 
 void Control::toolLineStyleChanged() {
-    std::optional<string> style = getLineStyleToSelect();
-    this->actionDB->setActionState(Action::TOOL_PEN_LINE_STYLE, style ? style->c_str() : "none");
+    if (!this->secondaryWorkspace && this->actionDB) {
+        std::optional<string> style = getLineStyleToSelect();
+        this->actionDB->setActionState(Action::TOOL_PEN_LINE_STYLE, style ? style->c_str() : "none");
+    }
+    if (!this->secondaryWorkspace && this->secondaryToolListener) {
+        this->secondaryToolListener->toolLineStyleChanged();
+    }
 }
 
 void Control::eraserTypeChanged() {
-    this->actionDB->setActionState(Action::TOOL_ERASER_TYPE, this->toolHandler->getEraserType());
+    if (!this->secondaryWorkspace && this->actionDB) {
+        this->actionDB->setActionState(Action::TOOL_ERASER_TYPE, this->toolHandler->getEraserType());
+    }
+    if (!this->secondaryWorkspace && this->secondaryToolListener) {
+        this->secondaryToolListener->eraserTypeChanged();
+    }
 }
 
 auto Control::getLineStyleToSelect() -> std::optional<string> const {
@@ -1313,11 +1534,12 @@ auto Control::getLineStyleToSelect() -> std::optional<string> const {
         style = StrokeStyle::formatStyle(tool->getLineStyle());
     }
 
-    if (!win) {
+    auto* xv = getXournalView();
+    if (!xv) {
         return style;
     }
 
-    const EditSelection* sel = win->getXournal()->getSelection();
+    const EditSelection* sel = xv->getSelection();
     if (!sel) {
         return style;
     }
@@ -1349,19 +1571,31 @@ auto Control::getLineStyleToSelect() -> std::optional<string> const {
 }
 
 void Control::toolColorChanged() {
-    this->actionDB->setActionState(Action::TOOL_COLOR, getToolHandler()->getColorMaskAlpha());
-    getCursor()->updateCursor();
+    if (!this->secondaryWorkspace && this->actionDB) {
+        this->actionDB->setActionState(Action::TOOL_COLOR, getToolHandler()->getColorMaskAlpha());
+    }
+    if (auto* c = getCursor()) {
+        c->updateCursor();
+    }
+    if (!this->secondaryWorkspace && this->secondaryToolListener) {
+        this->secondaryToolListener->toolColorChanged();
+    }
 }
 
 void Control::changeColorOfSelection() {
-    if (this->win && toolHandler->hasCapability(TOOL_CAP_COLOR)) {
-        EditSelection* sel = this->win->getXournal()->getSelection();
+    if (!isActiveWorkspace()) {
+        if (!this->secondaryWorkspace && this->secondaryToolListener) {
+            this->secondaryToolListener->changeColorOfSelection();
+        }
+        return;
+    }
+    if (auto* xv = getXournalView(); xv && toolHandler->hasCapability(TOOL_CAP_COLOR)) {
+        EditSelection* sel = xv->getSelection();
         if (sel) {
             undoRedo->addUndoAction(sel->setColor(toolHandler->getColor()));
         }
 
         TextEditor* edit = getTextEditor();
-
 
         if (this->toolHandler->getToolType() == TOOL_TEXT && edit != nullptr) {
             // Todo move into selection
@@ -1408,10 +1642,16 @@ void Control::showSettings() {
             [ctrl = this, settingsBeforeDialog]() {
                 Settings* settings = ctrl->getSettings();
                 MainWindow* win = ctrl->win;
-                XournalView* xournal = win->getXournal();
+                XournalView* boardXournal = win->getBoardXournal();
+                XournalView* pdfXournal = win->getPdfXournal();
                 // note which settings have changed and act accordingly
                 if (settingsBeforeDialog.selectionColor != settings->getBorderColor()) {
-                    xournal->forceUpdatePagenumbers();
+                    if (boardXournal) {
+                        boardXournal->forceUpdatePagenumbers();
+                    }
+                    if (pdfXournal) {
+                        pdfXournal->forceUpdatePagenumbers();
+                    }
                 }
 
                 if (!settings->getUnlimitedScrolling() &&
@@ -1421,7 +1661,12 @@ void Control::showSettings() {
                      settingsBeforeDialog.horizontalSpaceAmountRight != settings->getAddHorizontalSpaceAmountRight() ||
                      settingsBeforeDialog.verticalSpaceAmountBelow != settings->getAddVerticalSpaceAmountBelow() ||
                      settingsBeforeDialog.horizontalSpaceAmountLeft != settings->getAddHorizontalSpaceAmountLeft())) {
-                    xournal->layoutPages();
+                    if (boardXournal) {
+                        boardXournal->layoutPages();
+                    }
+                    if (pdfXournal) {
+                        pdfXournal->layoutPages();
+                    }
                     double const xChange =
                             (settings->getAddHorizontalSpace() ? settings->getAddHorizontalSpaceAmountLeft() : 0) -
                             (settingsBeforeDialog.horizontalSpace ? settingsBeforeDialog.horizontalSpaceAmountLeft : 0);
@@ -1452,13 +1697,21 @@ void Control::showSettings() {
                                                           settingsBeforeDialog.verticalSpaceAmountAbove :
                                                           0);
 
-                    xournal->layoutPages();
+                    if (boardXournal) {
+                        boardXournal->layoutPages();
+                    }
+                    if (pdfXournal) {
+                        pdfXournal->layoutPages();
+                    }
                     win->getLayout()->scrollRelative(xChange, yChange);
                 }
 
                 if (settingsBeforeDialog.stylusCursorType != settings->getStylusCursorType() ||
                     settingsBeforeDialog.highlightPosition != settings->isHighlightPosition()) {
                     ctrl->getCursor()->updateCursor();
+                    if (pdfXournal && pdfXournal->getControl() && pdfXournal->getControl()->getCursor()) {
+                        pdfXournal->getControl()->getCursor()->updateCursor();
+                    }
                 }
 
 
@@ -1494,7 +1747,12 @@ void Control::showSettings() {
                     ctrl->getSidebar()->layout();
                 }
 
-                xournal->getHandRecognition()->reload();
+                if (boardXournal) {
+                    boardXournal->getHandRecognition()->reload();
+                }
+                if (pdfXournal) {
+                    pdfXournal->getHandRecognition()->reload();
+                }
                 ctrl->win->updateColorscheme();
 
                 ctrl->getActionDatabase()->setActionState(Action::TOGGLE_TOUCH_DRAWING,
@@ -1856,9 +2114,14 @@ void Control::fileLoaded(int scrollToPage) {
     }
 
     updateWindowTitle();
-    win->getXournal()->forceUpdatePagenumbers();
-    getCursor()->updateCursor();
+    if (auto* xv = getXournalView()) {
+        xv->forceUpdatePagenumbers();
+    }
+    if (auto* c = getCursor()) {
+        c->updateCursor();
+    }
     updatePageActions();
+    updateBackgroundSizeButton();
 }
 
 enum class MissingPdfDialogOptions : gint { USE_PROPOSED, SELECT_OTHER, REMOVE, CANCEL };
@@ -2002,7 +2265,9 @@ void Control::block(const string& name) {
 
     // Disable all gui Control, to get full control over the application
     win->setDynamicallyGeneratedSubmenuDisabled(true);
-    actionDB->disableAll();
+    if (auto* db = getActionDatabase()) {
+        db->disableAll();
+    }
     getCursor()->setCursorBusy(true);
     disableSidebarTmp(true);
 
@@ -2023,7 +2288,9 @@ void Control::unblock() {
     }
 
     this->win->setDynamicallyGeneratedSubmenuDisabled(false);
-    actionDB->resetEnableStatus();
+    if (auto* db = getActionDatabase()) {
+        db->resetEnableStatus();
+    }
     getCursor()->setCursorBusy(false);
     disableSidebarTmp(false);
 
@@ -2082,6 +2349,12 @@ void Control::showColorChooserDialog() {
 }
 
 void Control::updateWindowTitle() {
+    if (this->secondaryWorkspace) {
+        if (this->win) {
+            this->win->notifySecondaryPageChanged(getCurrentPageNo(), this->doc->getPageCount());
+        }
+        return;
+    }
     std::string title{};  ///< Actually a UTF-8 string
 
     this->doc->lock_shared();
@@ -2229,32 +2502,58 @@ void Control::resetSavedStatus() {
 
 void Control::quit(bool allowCancel) {
     g_message("Quitting");
-    auto afterClosed = [this, allowCancel](bool closed) {
-        if (!closed) {
-            g_message("Closing document failed or cancelled");
-            if (!allowCancel) {
-                // Cancel is not allowed, and the user close or did not save
-                // This is probably called from macOS, where the Application
-                // now will be killed - therefore do an emergency save.
-                emergencySave();
-            }
-        } else {
+    auto startMainClose = [this, allowCancel]() {
+        auto afterClosed = [this, allowCancel](bool closed) {
+            if (!closed) {
+                g_message("Closing document failed or cancelled");
+                if (!allowCancel) {
+                    // Cancel is not allowed, and the user close or did not save
+                    // This is probably called from macOS, where the Application
+                    // now will be killed - therefore do an emergency save.
+                    emergencySave();
+                }
+            } else {
 #ifdef ENABLE_AUDIO
-            if (audioController) {
-                audioController->stopRecording();
-            }
+                if (audioController) {
+                    audioController->stopRecording();
+                }
 #endif
-            this->scheduler->lock();
-            this->scheduler->removeAllJobs();
-            this->scheduler->unlock();
-            this->scheduler->stop();  // Finish current task. Must be called to finish pending saves.
-            this->closeDocument();    // Must be done after all jobs has finished (Segfault on save/export)
-            settings->save();
-            g_application_quit(G_APPLICATION(gtkApp));
-        }
+                this->scheduler->lock();
+                this->scheduler->removeAllJobs();
+                this->scheduler->unlock();
+                this->scheduler->stop();  // Finish current task. Must be called to finish pending saves.
+                this->closeDocument();    // Must be done after all jobs has finished (Segfault on save/export)
+                settings->save();
+                g_application_quit(G_APPLICATION(gtkApp));
+            }
+        };
+
+        this->close(std::move(afterClosed), true, allowCancel);
     };
 
-    this->close(std::move(afterClosed), true, allowCancel);
+    if (allowCancel && this->win && this->win->getPdfXournal()) {
+        if (Control* pdfCtrl = this->win->getPdfXournal()->getControl();
+            pdfCtrl && pdfCtrl->getUndoRedoHandler() && pdfCtrl->getUndoRedoHandler()->isChanged()) {
+            enum { EXPORT_PDF = 1, DISCARD_PDF, CANCEL_QUIT };
+            std::vector<XojMsgBox::Button> buttons = {
+                    {"Exporter PDF", EXPORT_PDF},
+                    {"Quitter sans exporter", DISCARD_PDF},
+                    {_("Cancel"), CANCEL_QUIT},
+            };
+            XojMsgBox::askQuestion(getGtkWindow(),
+                                   "Le document PDF côte-à-côte contient des annotations non exportées.", "",
+                                   std::move(buttons), [pdfCtrl, startMainClose](int response) mutable {
+                                       if (response == EXPORT_PDF) {
+                                           pdfCtrl->exportAsPdf();
+                                       } else if (response == DISCARD_PDF) {
+                                           startMainClose();
+                                       }
+                                   });
+            return;
+        }
+    }
+
+    startMainClose();
 }
 
 void Control::close(std::function<void(bool)> callback, const bool allowDestroy, const bool allowCancel,
@@ -2376,11 +2675,19 @@ auto Control::loadViewMode(ViewModeId mode) -> bool {
 }
 
 void Control::clipboardCutCopyEnabled(bool enabled) {
-    this->actionDB->enableAction(Action::CUT, enabled);
-    this->actionDB->enableAction(Action::COPY, enabled);
+    auto* db = getActionDatabase();
+    if (db && isActiveWorkspace()) {
+        db->enableAction(Action::CUT, enabled);
+        db->enableAction(Action::COPY, enabled);
+    }
 }
 
-void Control::clipboardPasteEnabled(bool enabled) { this->actionDB->enableAction(Action::PASTE, enabled); }
+void Control::clipboardPasteEnabled(bool enabled) {
+    auto* db = getActionDatabase();
+    if (db && isActiveWorkspace()) {
+        db->enableAction(Action::PASTE, enabled);
+    }
+}
 
 void Control::clipboardPasteText(string text) {
     auto t = std::make_unique<Text>();
@@ -2397,7 +2704,19 @@ void Control::clipboardPasteImage(GdkPixbuf* img) {
     auto image = std::make_unique<Image>();
     xoj::util::GObjectSPtr<GdkPixbuf> pixbuf(gdk_pixbuf_apply_embedded_orientation(img), xoj::util::adopt);
 
-    image->setImage(pixbuf.get());
+    gchar* pngBuffer = nullptr;
+    gsize pngSize = 0;
+    GError* saveErr = nullptr;
+    if (gdk_pixbuf_save_to_buffer(pixbuf.get(), &pngBuffer, &pngSize, "png", &saveErr, nullptr)) {
+        image->setImage(std::string(pngBuffer, pngSize));
+        g_free(pngBuffer);
+    } else {
+        if (saveErr) {
+            g_warning("Clipboard image PNG encode failed: %s", saveErr->message);
+            g_error_free(saveErr);
+        }
+        return;
+    }
 
     auto zoom100 = this->getZoomControl()->getZoom100Value();
 
@@ -2437,6 +2756,47 @@ void Control::clipboardPasteImage(GdkPixbuf* img) {
     clipboardPaste(std::move(image));
 }
 
+void Control::clipboardPasteImageAt(GdkPixbuf* img, size_t pageNr, double x, double y, double targetW, double targetH) {
+    if (!img) {
+        return;
+    }
+    auto image = std::make_unique<Image>();
+    xoj::util::GObjectSPtr<GdkPixbuf> pixbuf(gdk_pixbuf_apply_embedded_orientation(img), xoj::util::adopt);
+
+    gchar* pngBuffer = nullptr;
+    gsize pngSize = 0;
+    GError* saveErr = nullptr;
+    if (gdk_pixbuf_save_to_buffer(pixbuf.get(), &pngBuffer, &pngSize, "png", &saveErr, nullptr)) {
+        image->setImage(std::string(pngBuffer, pngSize));
+        g_free(pngBuffer);
+    } else {
+        if (saveErr) {
+            g_error_free(saveErr);
+        }
+        return;
+    }
+
+    auto* xv = getXournalView();
+    XojPageView* view = xv ? xv->getViewFor(pageNr) : nullptr;
+    if (!view || pageNr >= this->doc->getPageCount()) {
+        clipboardPasteImage(img);
+        return;
+    }
+
+    double sx = std::max(0.05, targetW / std::max(1.0, static_cast<double>(gdk_pixbuf_get_width(pixbuf.get()))));
+    double sy = std::max(0.05, targetH / std::max(1.0, static_cast<double>(gdk_pixbuf_get_height(pixbuf.get()))));
+    image->setTransformation({sx, 0.0, 0.0, sy, {std::max(0.0, x), std::max(0.0, y)}});
+
+    this->doc->lock_shared();
+    PageRef page = this->doc->getPage(pageNr);
+    Layer* layer = page->getSelectedLayer();
+    this->doc->unlock_shared();
+
+    undoRedo->addUndoAction(std::make_unique<InsertUndoAction>(page, layer, image.get()));
+    auto sel = SelectionFactory::createFromFloatingElement(this, page, layer, view, std::move(image));
+    xv->setSelection(sel.release());
+}
+
 void Control::clipboardPaste(ElementPtr e) {
     double x = 0;
     double y = 0;
@@ -2445,7 +2805,8 @@ void Control::clipboardPaste(ElementPtr e) {
         return;
     }
 
-    XojPageView* view = win->getXournal()->getViewFor(pageNr);
+    auto* xv = getXournalView();
+    XojPageView* view = xv ? xv->getViewFor(pageNr) : nullptr;
     if (view == nullptr) {
         return;
     }
@@ -2455,7 +2816,7 @@ void Control::clipboardPaste(ElementPtr e) {
     Layer* layer = page->getSelectedLayer();
     this->doc->unlock_shared();
 
-    win->getXournal()->getPasteTarget(x, y);
+    xv->getPasteTarget(x, y);
 
     const auto& box = e->getBoundingBox();
 
@@ -2467,7 +2828,72 @@ void Control::clipboardPaste(ElementPtr e) {
     undoRedo->addUndoAction(std::make_unique<InsertUndoAction>(page, layer, e.get()));
     auto sel = SelectionFactory::createFromFloatingElement(this, page, layer, view, std::move(e));
 
-    win->getXournal()->setSelection(sel.release());
+    xv->setSelection(sel.release());
+}
+
+void Control::clipboardPasteMultiple(std::vector<ElementPtr> elements) {
+    if (elements.empty()) {
+        return;
+    }
+    if (elements.size() == 1) {
+        clipboardPaste(std::move(elements.front()));
+        return;
+    }
+    auto pageNr = getCurrentPageNo();
+    auto* xv = getXournalView();
+    if (pageNr == npos || !xv) {
+        return;
+    }
+    XojPageView* view = xv->getViewFor(pageNr);
+    if (view == nullptr) {
+        return;
+    }
+
+    this->doc->lock_shared();
+    PageRef page = this->doc->getPage(pageNr);
+    Layer* layer = page->getSelectedLayer();
+    this->doc->unlock_shared();
+
+    double minX = std::numeric_limits<double>::max();
+    double minY = std::numeric_limits<double>::max();
+    double maxX = std::numeric_limits<double>::lowest();
+    double maxY = std::numeric_limits<double>::lowest();
+    for (const auto& el: elements) {
+        const auto& box = el->getBoundingBox();
+        minX = std::min(minX, box.x);
+        minY = std::min(minY, box.y);
+        maxX = std::max(maxX, box.x + box.width);
+        maxY = std::max(maxY, box.y + box.height);
+    }
+
+    double tx = 0;
+    double ty = 0;
+    xv->getPasteTarget(tx, ty);
+    double dx = std::max(0.0, tx - (maxX - minX) * 0.5) - minX;
+    double dy = std::max(0.0, ty - (maxY - minY) * 0.5) - minY;
+
+    auto addUndo = std::make_unique<AddUndoAction>(page, false);
+    InsertionOrder order;
+    order.reserve(elements.size());
+    Element::Index idx = 0;
+    for (auto& el: elements) {
+        el->move(dx, dy);
+        addUndo->addElement(layer, el.get(), layer->indexOf(el.get()));
+        order.emplace_back(std::move(el), idx++);
+    }
+    undoRedo->addUndoAction(std::move(addUndo));
+
+    auto [sel, bounds] = SelectionFactory::createFromFloatingElements(this, page, layer, view, std::move(order));
+    page->fireRangeChanged(bounds);
+    xv->setSelection(sel.release());
+}
+
+bool Control::openSecondaryPdf(const fs::path& filepath) {
+    if (filepath.empty()) {
+        return false;
+    }
+    clearSelectionEndText();
+    return this->openPdfFile(filepath, /*attachToDocument=*/true, /*scrollToPage=*/0);
 }
 
 void Control::registerPluginToolButtons(ToolMenuHandler* toolMenuHandler) {
@@ -2484,7 +2910,8 @@ void Control::clipboardPasteXournal(ObjectInputStream& in) {
     PageRef page = this->doc->getPage(pNr);
     Layer* layer = page->getSelectedLayer();
 
-    XojPageView* view = win->getXournal()->getViewFor(pNr);
+    auto* xv = getXournalView();
+    XojPageView* view = xv ? xv->getViewFor(pNr) : nullptr;
 
     if (!view || !page) {
         this->doc->unlock();
@@ -2538,7 +2965,7 @@ void Control::clipboardPasteXournal(ObjectInputStream& in) {
         double x = 0;
         double y = 0;
         // calculate x/y of paste target, see clipboardPaste(Element* e)
-        win->getXournal()->getPasteTarget(x, y);
+        xv->getPasteTarget(x, y);
 
         x = std::max(0.0, x - selection->getWidth() / 2);
         y = std::max(0.0, y - selection->getHeight() / 2);
@@ -2551,7 +2978,7 @@ void Control::clipboardPasteXournal(ObjectInputStream& in) {
         // update all Elements (same procedure as moving a element selection by hand and releasing the mouse button)
         selection->mouseUp();
 
-        win->getXournal()->setSelection(selection.release());
+        xv->setSelection(selection.release());
     } catch (const std::exception& e) {
         g_warning("could not paste, Exception occurred: %s", e.what());
         Stacktrace::printStacktrace();
@@ -2563,7 +2990,8 @@ void Control::moveSelectionToLayer(size_t layerNo) {
     if (layerNo >= currentP->getLayerCount()) {
         return;
     }
-    auto selection = getWindow()->getXournal()->getSelection();
+    auto* xv = getXournalView();
+    auto selection = xv ? xv->getSelection() : nullptr;
     if (!selection) {
         return;
     }
@@ -2581,14 +3009,16 @@ void Control::moveSelectionToLayer(size_t layerNo) {
 }
 
 void Control::deleteSelection() {
-    if (win) {
-        win->getXournal()->deleteSelection();
+    if (auto* xv = getXournalView()) {
+        xv->deleteSelection();
     }
 }
 
 void Control::clearSelection() {
+    if (auto* xv = getXournalView()) {
+        xv->clearSelection();
+    }
     if (this->win) {
-        this->win->getXournal()->clearSelection();
         this->win->getPdfToolbox()->userCancelSelection();
     }
 }
@@ -2607,8 +3037,8 @@ void Control::setCopyCutEnabled(bool enabled) { this->clipboardHandler->setCopyC
 
 void Control::setFill(bool fill) {
     EditSelection* sel = nullptr;
-    if (this->win) {
-        sel = this->win->getXournal()->getSelection();
+    if (auto* xv = getXournalView()) {
+        sel = xv->getSelection();
     }
 
     if (sel) {
@@ -2621,8 +3051,8 @@ void Control::setFill(bool fill) {
 void Control::setLineStyle(const string& style) {
     LineStyle stl = StrokeStyle::parseStyle(style);
 
-    if (this->win && this->win->getXournal()->getSelection()) {
-        undoRedo->addUndoAction(this->win->getXournal()->getSelection()->setLineStyle(stl));
+    if (auto* xv = getXournalView(); xv && xv->getSelection()) {
+        undoRedo->addUndoAction(xv->getSelection()->setLineStyle(stl));
     } else if (this->toolHandler->getActiveTool()->getToolType() != TOOL_PEN) {
         this->selectTool(TOOL_PEN);
     }
@@ -2640,8 +3070,8 @@ void Control::setEraserType(EraserType type) {
 
 void Control::setToolSize(ToolSize size) {
     EditSelection* sel = nullptr;
-    if (this->win) {
-        sel = this->win->getXournal()->getSelection();
+    if (auto* xv = getXournalView()) {
+        sel = xv->getSelection();
     }
 
     if (sel) {
@@ -2655,8 +3085,8 @@ void Control::setToolSize(ToolSize size) {
 void Control::fontChanged(const XojFont& font) {
     settings->setFont(font);
 
-    if (this->win) {
-        if (EditSelection* sel = this->win->getXournal()->getSelection(); sel) {
+    if (auto* xv = getXournalView()) {
+        if (EditSelection* sel = xv->getSelection(); sel) {
             undoRedo->addUndoAction(UndoActionPtr(sel->setFont(font)));
         }
     }
@@ -2697,8 +3127,8 @@ void Control::setGridSnapping(bool enable) {
 }
 
 auto Control::getTextEditor() -> TextEditor* {
-    if (this->win) {
-        return this->win->getXournal()->getTextEditor();
+    if (auto* xv = getXournalView()) {
+        return xv->getTextEditor();
     }
     return nullptr;
 }
@@ -2768,32 +3198,47 @@ void Control::applyAdaptivePaletteForBoardColor(Color boardColor, bool forceSetD
     if (isDark) {
         const bool isGreenBoard = (g > r + 18) && (g >= b + 8);
         const bool isNavyBoard = (!isGreenBoard) && (b > r + 14) && (b >= g);
+        const bool isChalkDustSlate =
+                (boardColor == Color{0x1c1e22U} || boardColor == Color{0x2e3334U});
         if (isGreenBoard) {
             // Tableau Vert (Craie haute lisibilité)
             colors.emplace_back(0, "Texte principal — Craie blanche", Color{0xFFFFFFU});
-            colors.emplace_back(1, "Grands Titres — Jaune craie", Color{0xFDE047U});
+            colors.emplace_back(1, "Grands Titres — Jaune craie", Color{0xFEF08AU});
             colors.emplace_back(2, "Sous-titres — Bleu glace", Color{0x7DD3FCU});
             colors.emplace_back(3, "Formules / Alerte — Rose corail", Color{0xFDA4AFU});
             colors.emplace_back(4, "Remarques — Orange pêche", Color{0xFDBA74U});
-            colors.emplace_back(5, "Définitions — Lilas clair", Color{0xD8B4FEU});
+            colors.emplace_back(5, "Définitions — Lilas clair", Color{0xDDD6FEU});
             colors.emplace_back(6, "Exemples / Lois — Citron clair", Color{0xBEF264U});
             colors.emplace_back(7, "Notes / Grille — Ivoire doux", Color{0xE2E8F0U});
             colors.emplace_back(8, "Cyan clair", Color{0x5EEAD4U});
-            colors.emplace_back(9, "Rose vif", Color{0xF472B6U});
+            colors.emplace_back(9, "Rose pastel", Color{0xF9A8D4U});
             colors.emplace_back(10, "Encre sombre", Color{0x0F172AU});
         } else if (isNavyBoard) {
-            // Tableau Bleu Nuit
-            colors.emplace_back(0, "Texte principal — Blanc neige", Color{0xF8FAFCU});
-            colors.emplace_back(1, "Grands Titres — Or brillant", Color{0xFBBF24U});
-            colors.emplace_back(2, "Sous-titres — Cyan glacé", Color{0x22D3EEU});
-            colors.emplace_back(3, "Formules / Alerte — Rose corail", Color{0xFB7185U});
-            colors.emplace_back(4, "Théorèmes / Exemples — Vert menthe", Color{0x34D399U});
-            colors.emplace_back(5, "Remarques — Orange vif", Color{0xFB923CU});
-            colors.emplace_back(6, "Schémas / Vecteurs — Violet néon", Color{0xC084FCU});
-            colors.emplace_back(7, "Notes / Grille — Argent doux", Color{0xCBD5E1U});
+            // Tableau Bleu Nuit / Bleu Craie
+            colors.emplace_back(0, "Texte principal — Craie neige", Color{0xFFFFFFU});
+            colors.emplace_back(1, "Grands Titres — Or chaud", Color{0xFCD34DU});
+            colors.emplace_back(2, "Sous-titres — Bleu ciel vif", Color{0x38BDF8U});
+            colors.emplace_back(3, "Formules / Alerte — Corail vif", Color{0xFB7185U});
+            colors.emplace_back(4, "Théorèmes / Exemples — Menthe claire", Color{0x6EE7B7U});
+            colors.emplace_back(5, "Remarques — Mandarine", Color{0xFDBA74U});
+            colors.emplace_back(6, "Schémas / Vecteurs — Lavande", Color{0xC4B5FDU});
+            colors.emplace_back(7, "Notes / Grille — Argent glacé", Color{0xE2E8F0U});
             colors.emplace_back(8, "Jaune citron", Color{0xFDE047U});
             colors.emplace_back(9, "Rose néon", Color{0xF472B6U});
             colors.emplace_back(10, "Encre sombre", Color{0x0F172AU});
+        } else if (isChalkDustSlate) {
+            // Ardoise / Graphite (contraste maximal sur poussière de craie grise)
+            colors.emplace_back(0, "Texte principal — Craie pure", Color{0xFFFFFFU});
+            colors.emplace_back(1, "Grands Titres — Jaune solaire", Color{0xFDE047U});
+            colors.emplace_back(2, "Sous-titres — Bleu azur", Color{0x38BDF8U});
+            colors.emplace_back(3, "Formules / Alerte — Rose saumon", Color{0xFDA4AFU});
+            colors.emplace_back(4, "Théorèmes / Exemples — Pistache vive", Color{0x86EFACU});
+            colors.emplace_back(5, "Remarques / Étapes — Pêche vive", Color{0xFDBA74U});
+            colors.emplace_back(6, "Schémas / Repères — Iris pastel", Color{0xDDD6FEU});
+            colors.emplace_back(7, "Notes / Secondaire — Blanc perle", Color{0xF1F5F9U});
+            colors.emplace_back(8, "Turquoise craie", Color{0x5EEAD4U});
+            colors.emplace_back(9, "Rose craie", Color{0xF9A8D4U});
+            colors.emplace_back(10, "Noir profond", Color{0x0F172AU});
         } else {
             // Tableau Noir (Noir Uni / Noir Craie / Sombre)
             colors.emplace_back(0, "Texte principal — Blanc craie", Color{0xF8FAFCU});

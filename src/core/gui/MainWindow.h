@@ -39,6 +39,7 @@ class XournalView;
 class PdfFloatingToolbox;
 class FloatingToolbox;
 class GladeSearchpath;
+class SersifPdfDockPanel;
 
 class Menubar;
 
@@ -84,6 +85,12 @@ public:
     bool isDarkTheme() const;
 
     XournalView* getXournal() const;
+    XournalView* getBoardXournal() const;
+    XournalView* getPdfXournal() const;
+    XournalView* getXournalFor(const Control* ctrl) const;
+    Control* getActiveControl() const;
+    void setFocusedCanvas(bool isPdf);
+    void notifySecondaryPageChanged(size_t page, size_t pagecount);
 
     void setMenubarVisible(bool visible);
     void setSidebarVisible(bool visible);
@@ -124,9 +131,17 @@ public:
     /// Infer the window's DPI from available monitor info and use it to set the default zoom value.
     void setDPI() const;
 
+    bool isPdfPanelVisible() const { return pdfPanelVisible; }
+    GtkWidget* getWinXournal() const { return winXournal; }
+    GtkWidget* getMainOverlay() const;
+    void syncCaptureButtonState(bool active);
+
 private:
     void initXournalWidget();
+    void initPdfWorkspace();
     void initSersifStudioChrome();
+    void setPdfPanelVisible(bool visible);
+    void onPdfDockButtonToggled(GtkToggleButton* sourceBtn);
     void applySersifTheme(const std::string& themeId, bool updateCanvasBg);
     void showSersifSettingsModal();
 
@@ -164,12 +179,19 @@ private:
     void finalizeSidebarHide();
     void updateSersifDrawerHandle() const;
     void applySersifGlobalThemeCss(const std::string& themeId);
+    void ensureSersifCaptureToolbarItem();
 
     Control* control;
 
     std::unique_ptr<XournalView> xournal;
     GtkWidget* winXournal = nullptr;
     std::unique_ptr<ScrollHandling> scrollHandling;
+
+    std::unique_ptr<Control> pdfControl;
+    std::unique_ptr<ScrollHandling> pdfScrollHandling;
+    std::unique_ptr<XournalView> pdfXournal;
+    GtkWidget* winPdfXournal = nullptr;
+    bool activeCanvasIsPdf = false;
 
     std::atomic_bool gtkTouchscreenScrollingEnabled{true};
 
@@ -178,10 +200,20 @@ private:
     GtkWidget* sersifHeaderBar = nullptr;
     GtkWidget* sersifMenuBar = nullptr;
     GtkWidget* sersifDocLabel = nullptr;
+    GtkWidget* sersifPdfToggleBtn = nullptr;
     GtkWidget* sersifFsDock = nullptr;
+    GtkWidget* sersifFsPdfBtn = nullptr;
     GtkWidget* sersifSidebarRevealer = nullptr;
     GtkWidget* sersifDrawerHandleBtn = nullptr;
+    GtkWidget* sersifCaptureBtn = nullptr;
+    xoj::util::WidgetSPtr sersifCaptureToolItem;
+    xoj::util::WidgetSPtr sersifCaptureSepItem;
     GtkCssProvider* sersifGlobalThemeProvider = nullptr;
+    bool sersifSyncingPdfBtns = false;
+    bool sersifSyncingCaptureBtn = false;
+    std::unique_ptr<SersifPdfDockPanel> sersifPdfPanel;
+    xoj::util::WidgetSPtr sersifPdfPanedWidget;
+    bool pdfPanelVisible = false;
 
     // Toolbars
     std::unique_ptr<ToolMenuHandler> toolbar;

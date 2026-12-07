@@ -124,6 +124,8 @@ void Settings::loadDefault() {
     this->iconTheme = ICON_THEME_LUCIDE;
     this->themeVariant = THEME_VARIANT_USE_SYSTEM;
     this->sersifTheme = "crimson";
+    this->lastPdfDockPath.clear();
+    this->lastPdfDockPage = 0;
     this->highlightPosition = false;
     this->cursorHighlightColor = 0x80FFFF00;  // Yellow with 50% opacity
     this->cursorHighlightRadius = 30.0;
@@ -516,6 +518,10 @@ void Settings::parseItem(xmlDocPtr doc, xmlNodePtr cur) {
         this->themeVariant = themeVariantFromString(reinterpret_cast<const char*>(value));
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("sersifTheme")) == 0) {
         this->sersifTheme = reinterpret_cast<const char*>(value);
+    } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("lastPdfDockPath")) == 0) {
+        this->lastPdfDockPath = reinterpret_cast<const char*>(value);
+    } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("lastPdfDockPage")) == 0) {
+        this->lastPdfDockPage = static_cast<int>(g_ascii_strtoll(reinterpret_cast<const char*>(value), nullptr, 10));
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("highlightPosition")) == 0) {
         this->highlightPosition = xmlStrcmp(value, reinterpret_cast<const xmlChar*>("true")) == 0;
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("cursorHighlightColor")) == 0) {
@@ -1101,6 +1107,8 @@ void Settings::save() {
 
     xmlNode = saveProperty("themeVariant", themeVariantToString(this->themeVariant), root);
     SAVE_STRING_PROP(sersifTheme);
+    SAVE_STRING_PROP(lastPdfDockPath);
+    SAVE_INT_PROP(lastPdfDockPage);
     ATTACH_COMMENT("Dark/light mode, allowed values are \"useSystem\", \"forceLight\", \"forceDark\"");
 
     SAVE_BOOL_PROP(highlightPosition);
@@ -1563,6 +1571,26 @@ void Settings::setSersifTheme(const std::string& theme) {
         return;
     }
     this->sersifTheme = theme;
+    save();
+}
+
+auto Settings::getLastPdfDockPath() const -> const std::string& { return this->lastPdfDockPath; }
+
+void Settings::setLastPdfDockPath(const std::string& path) {
+    if (this->lastPdfDockPath == path) {
+        return;
+    }
+    this->lastPdfDockPath = path;
+    save();
+}
+
+auto Settings::getLastPdfDockPage() const -> int { return this->lastPdfDockPage; }
+
+void Settings::setLastPdfDockPage(int page) {
+    if (this->lastPdfDockPage == page) {
+        return;
+    }
+    this->lastPdfDockPage = page;
     save();
 }
 

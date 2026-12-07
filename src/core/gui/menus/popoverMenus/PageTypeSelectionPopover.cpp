@@ -22,6 +22,7 @@
 #include "util/Assert.h"
 #include "util/Color.h"
 #include "util/GtkUtil.h"
+#include "util/PathUtil.h"
 #include "util/PopupWindowWrapper.h"
 #include "util/Util.h"
 #include "util/gtk4_helper.h"
@@ -48,19 +49,42 @@ struct BoardSwatchPreset {
     const char* tooltip;
 };
 
-constexpr std::array<BoardSwatchPreset, 11> BOARD_COLOR_PRESETS = {{
+constexpr std::array<BoardSwatchPreset, 15> BOARD_COLOR_PRESETS = {{
         {Color{0xffffffU}, "Blanc", "Tableau Blanc classique"},
+        {Color{0xf4f5f7U}, "Froissé", "Papier blanc froissé (texture réaliste)"},
         {Color{0xfef3c7U}, "Crème", "Papier doux / Crème"},
         {Color{0xfce7f3U}, "Rose", "Pastel rose"},
         {Color{0xdbeafeU}, "Bleu ciel", "Bleu ciel doux"},
         {Color{0xdcfce7U}, "Menthe", "Vert menthe reposant"},
         {Color{0xede9feU}, "Lavande", "Lavande doux"},
         {Color{0x064e3bU}, "Vert Uni", "Tableau Vert propre (sans poussière)"},
-        {Color{0x074b38U}, "Vert Craie", "Tableau Vert réaliste (traces de craie effacée)"},
-        {Color{0x0f172aU}, "Bleu Nuit", "Tableau Bleu Nuit (Craie auto)"},
+        {Color{0x0f172aU}, "Bleu Nuit", "Tableau Bleu Nuit uni"},
         {Color{0x111827U}, "Noir Uni", "Tableau Noir propre (sans poussière)"},
-        {Color{0x13161cU}, "Noir Craie", "Tableau Noir réaliste (traces de craie effacée)"},
+        {Color{0x13161cU}, "Noir Craie", "Tableau Noir avec fines traces de craie"},
+        {Color{0x074b38U}, "Vert Craie", "Tableau Vert réaliste (texture craie haute définition)"},
+        {Color{0x193347U}, "Bleu Craie", "Tableau Bleu Nuit texturé craie"},
+        {Color{0x2e3334U}, "Graphite", "Tableau Graphite poussière de craie"},
+        {Color{0x1c1e22U}, "Ardoise", "Tableau Ardoise usée (texture craie authentique)"},
 }};
+
+const char* getBrandBoardTextureName(Color boardColor) {
+    if (boardColor == Color{0xf4f5f7U}) {
+        return "board-papier-froisse.png";
+    }
+    if (boardColor == Color{0x074b38U}) {
+        return "board-vert-craie.png";
+    }
+    if (boardColor == Color{0x193347U}) {
+        return "board-bleu-craie.png";
+    }
+    if (boardColor == Color{0x2e3334U}) {
+        return "board-graphite-craie.png";
+    }
+    if (boardColor == Color{0x1c1e22U}) {
+        return "board-ardoise-craie.png";
+    }
+    return nullptr;
+}
 
 Color boardColorFromSelection(int idx, Color customColor) {
     if (idx >= 0 && static_cast<size_t>(idx) < BOARD_COLOR_PRESETS.size()) {
@@ -229,7 +253,9 @@ GtkWidget* createBoardThumbnailImage(Color boardColor, bool isCustomTile, int w,
     cairo_fill(cr.get());
 
     // Board surface background
-    const bool isChalkSmudged = !isCustomTile && (boardColor == Color{0x074b38U} || boardColor == Color{0x13161cU});
+    const char* photoFile = isCustomTile ? nullptr : getBrandBoardTextureName(boardColor);
+    const bool isChalkSmudged = !isCustomTile && isDarkColor(boardColor) &&
+                                (boardColor == Color{0x13161cU} || photoFile != nullptr);
     if (isCustomTile) {
         cairo_pattern_t* grad = cairo_pattern_create_linear(bx, by, bx + bw, by + bh);
         cairo_pattern_add_color_stop_rgb(grad, 0.0, 0.99, 0.91, 0.94);
@@ -252,6 +278,27 @@ GtkWidget* createBoardThumbnailImage(Color boardColor, bool isCustomTile, int w,
         Util::cairo_set_source_rgbi(cr.get(), boardColor, 1.0);
         cairo_rectangle(cr.get(), bx, by, bw, bh);
         cairo_fill(cr.get());
+        if (photoFile) {
+            fs::path texImg = Util::getDataSubfolder("ui/branding") / photoFile;
+            if (fs::exists(texImg)) {
+                GError* slErr = nullptr;
+                xoj::util::GObjectSPtr<GdkPixbuf> pb(
+                        gdk_pixbuf_new_from_file_at_scale(texImg.string().c_str(), static_cast<int>(bw * SCALE),
+                                                          static_cast<int>(bh * SCALE), FALSE, &slErr),
+                        xoj::util::adopt);
+                if (slErr) {
+                    g_error_free(slErr);
+                }
+                if (pb) {
+                    cairo_save(cr.get());
+                    cairo_translate(cr.get(), bx, by);
+                    cairo_scale(cr.get(), 1.0 / SCALE, 1.0 / SCALE);
+                    gdk_cairo_set_source_pixbuf(cr.get(), pb.get(), 0, 0);
+                    cairo_paint(cr.get());
+                    cairo_restore(cr.get());
+                }
+            }
+        }
     }
 
     if (isChalkSmudged) {
@@ -337,7 +384,7 @@ GtkWidget* createBoardCardButton(Color color, const char* shortLabel, const char
 
     GtkWidget* vbox = gtk_box_new(GTK_ORIENTATION_VERTICAL, 3);
     GtkWidget* overlay = gtk_overlay_new();
-    gtk_container_add(GTK_CONTAINER(overlay), createBoardThumbnailImage(color, false, 80, 38));
+    gtk_container_add(GTK_CONTAINER(overlay), createBoardThumbnailImage(color, false, 70, 35));
 
     GtkWidget* checkBadge = gtk_label_new("✓");
     gtk_widget_add_css_class(checkBadge, "sersif-modal-check-badge");
@@ -663,7 +710,7 @@ void PageTypeSelectionPopover::showModal(GtkWidget*) const {
     gtk_window_set_position(GTK_WINDOW(modal), GTK_WIN_POS_CENTER_ON_PARENT);
     gtk_window_set_decorated(GTK_WINDOW(modal), FALSE);
     gtk_window_set_resizable(GTK_WINDOW(modal), FALSE);
-    gtk_widget_set_size_request(modal, 875, 650);
+    gtk_widget_set_size_request(modal, 910, 660);
 
     // Enable RGBA visual transparency for genuinely smooth rounded card corners on Windows
     if (GdkScreen* screen = gtk_widget_get_screen(modal)) {
@@ -836,9 +883,14 @@ void PageTypeSelectionPopover::showModal(GtkWidget*) const {
     gtk_box_append(GTK_BOX(topCards), orientCard);
     gtk_box_append(GTK_BOX(genBox), topCards);
 
-    // Row 2: Couleur du Tableau / Page (6x2 Grand Grid de Tableaux Miniatures!)
+    // Row 2: Couleur du Tableau / Page (6x2 Grand Grid de Tableaux Miniatures + Couleur Personnalisée en haut à droite!)
     GtkWidget* colorSection = gtk_box_new(GTK_ORIENTATION_VERTICAL, 6);
-    gtk_box_append(GTK_BOX(colorSection), createModalSectionLabel("🎨", "Couleur de la page / Tableau"));
+    GtkWidget* colorHdrRow = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 8);
+    GtkWidget* colorLbl = createModalSectionLabel("🎨", "Couleur de la page / Tableau");
+    gtk_widget_set_hexpand(colorLbl, true);
+    gtk_box_append(GTK_BOX(colorHdrRow), colorLbl);
+    gtk_box_append(GTK_BOX(colorSection), colorHdrRow);
+
     GtkWidget* boardGrid = gtk_grid_new();
     gtk_grid_set_row_spacing(GTK_GRID(boardGrid), 7);
     gtk_grid_set_column_spacing(GTK_GRID(boardGrid), 8);
@@ -847,27 +899,25 @@ void PageTypeSelectionPopover::showModal(GtkWidget*) const {
     for (int i = 0; i < static_cast<int>(BOARD_COLOR_PRESETS.size()); ++i) {
         const auto& preset = BOARD_COLOR_PRESETS[static_cast<size_t>(i)];
         GtkWidget* card = createBoardCardButton(preset.color, preset.shortLabel, preset.tooltip, i, prefBoard.c_str());
-        gtk_grid_attach(GTK_GRID(boardGrid), card, i % 6, i / 6, 1, 1);
+        gtk_grid_attach(GTK_GRID(boardGrid), card, i % 5, i / 5, 1, 1);
     }
 
-    // 10th Card: Custom Color Board Card ("Personnalisé")
+    // Custom Color Button placed cleanly in the header row so the 6x2 board grid stays symmetrical
     GtkWidget* customColorBtn = gtk_toggle_button_new();
-    gtk_widget_add_css_class(customColorBtn, "sersif-modal-board-card");
+    gtk_widget_add_css_class(customColorBtn, "sersif-modal-cfg-btn");
     gtk_widget_set_tooltip_text(customColorBtn, "Choisir une couleur de tableau personnalisée");
 
-    GtkWidget* customVbox = gtk_box_new(GTK_ORIENTATION_VERTICAL, 3);
+    GtkWidget* customRowBox = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 6);
     GtkWidget* customOverlay = gtk_overlay_new();
     GtkWidget* customThumbBin = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0);
     gtk_widget_set_halign(customThumbBin, GTK_ALIGN_CENTER);
-    gtk_box_append(GTK_BOX(customThumbBin), createBoardThumbnailImage(this->customBoardColor, true, 80, 38));
+    gtk_box_append(GTK_BOX(customThumbBin), createBoardThumbnailImage(this->customBoardColor, true, 32, 20));
     gtk_container_add(GTK_CONTAINER(customOverlay), customThumbBin);
 
     GtkWidget* customCheck = gtk_label_new("✓");
     gtk_widget_add_css_class(customCheck, "sersif-modal-check-badge");
     gtk_widget_set_halign(customCheck, GTK_ALIGN_END);
     gtk_widget_set_valign(customCheck, GTK_ALIGN_START);
-    gtk_widget_set_margin_top(customCheck, 3);
-    gtk_widget_set_margin_end(customCheck, 4);
     gtk_widget_set_no_show_all(customCheck, true);
     gtk_widget_set_visible(customCheck,
                            static_cast<size_t>(this->selectedBoardIndex) >= BOARD_COLOR_PRESETS.size());
@@ -879,9 +929,9 @@ void PageTypeSelectionPopover::showModal(GtkWidget*) const {
 
     GtkWidget* customLbl = gtk_label_new("Personnalisé");
     gtk_widget_add_css_class(customLbl, "sersif-modal-paper-lbl");
-    gtk_box_append(GTK_BOX(customVbox), customOverlay);
-    gtk_box_append(GTK_BOX(customVbox), customLbl);
-    gtk_button_set_child(GTK_BUTTON(customColorBtn), customVbox);
+    gtk_box_append(GTK_BOX(customRowBox), customOverlay);
+    gtk_box_append(GTK_BOX(customRowBox), customLbl);
+    gtk_button_set_child(GTK_BUTTON(customColorBtn), customRowBox);
     gtk_toggle_button_set_active(
             GTK_TOGGLE_BUTTON(customColorBtn),
             static_cast<size_t>(this->selectedBoardIndex) >= BOARD_COLOR_PRESETS.size());
@@ -933,7 +983,7 @@ void PageTypeSelectionPopover::showModal(GtkWidget*) const {
                         gtk_widget_destroy(GTK_WIDGET(it->data));
                     }
                     g_list_free(ch);
-                    GtkWidget* freshThumb = createBoardThumbnailImage(self->customBoardColor, true, 80, 38);
+                    GtkWidget* freshThumb = createBoardThumbnailImage(self->customBoardColor, true, 32, 20);
                     gtk_box_append(GTK_BOX(ctx->thumbBin), freshThumb);
                     gtk_widget_show(freshThumb);
                     g_action_change_state(G_ACTION(self->boardColorAction.get()),
@@ -951,7 +1001,7 @@ void PageTypeSelectionPopover::showModal(GtkWidget*) const {
             new CustomColorCtx{this, GTK_WINDOW(modal), customThumbBin, customCheck, customGuard},
             +[](gpointer d, GClosure*) { delete static_cast<CustomColorCtx*>(d); }, GConnectFlags(0));
 
-    gtk_grid_attach(GTK_GRID(boardGrid), customColorBtn, 5, 1, 1, 1);
+    gtk_box_append(GTK_BOX(colorHdrRow), customColorBtn);
     gtk_box_append(GTK_BOX(colorSection), boardGrid);
     gtk_box_append(GTK_BOX(genBox), colorSection);
 

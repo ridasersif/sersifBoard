@@ -353,6 +353,11 @@ public:
     void setSersifTheme(const std::string& theme);
     const std::string& getSersifTheme() const;
 
+    void setLastPdfDockPath(const std::string& path);
+    const std::string& getLastPdfDockPath() const;
+    void setLastPdfDockPage(int page);
+    int getLastPdfDockPage() const;
+
     SidebarNumberingStyle getSidebarNumberingStyle() const;
     void setSidebarNumberingStyle(SidebarNumberingStyle numberingStyle);
 
@@ -712,6 +717,8 @@ private:
      * "crimson" | "cyan" | "violet" | "gold" | "light" | "dark"
      */
     std::string sersifTheme = "crimson";
+    std::string lastPdfDockPath;
+    int lastPdfDockPage = 0;
 
     /**
      * Sidebar page number style

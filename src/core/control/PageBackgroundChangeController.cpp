@@ -119,7 +119,7 @@ void PageBackgroundChangeController::changePdfPagesBackground(const fs::path& fi
         XojMsgBox::showErrorToUser(this->control->getGtkWindow(), msg);
         return;
     }
-    this->control->getWindow()->getXournal()->recreatePdfCache();
+    this->control->getXournalView()->recreatePdfCache();
 
     this->control->fireDocumentChanged(DOCUMENT_CHANGE_COMPLETE);
 

@@ -24,7 +24,8 @@ UndoRedoController::UndoRedoController(Control* control): control(control) {}
 UndoRedoController::~UndoRedoController() = default;
 
 void UndoRedoController::before() {
-    EditSelection* selection = control->getWindow()->getXournal()->getSelection();
+    XournalView* xournal = control->getXournalView();
+    EditSelection* selection = xournal ? xournal->getSelection() : nullptr;
     if (selection != nullptr) {
         layer = selection->getSourceLayer();
         elements = selection->getElementsView().clone();
@@ -46,7 +47,8 @@ void UndoRedoController::after() {
     PageRef page = control->getCurrentPage();
     std::unique_lock lock(*doc);
     size_t pageNo = doc->indexOf(page);
-    XojPageView* view = control->getWindow()->getXournal()->getViewFor(pageNo);
+    XournalView* xournal = control->getXournalView();
+    XojPageView* view = xournal ? xournal->getViewFor(pageNo) : nullptr;
 
     if (!view || !page) {
         // The page may have been undone
@@ -65,7 +67,7 @@ void UndoRedoController::after() {
         lock.unlock();  // For all other paths, the lock is released via ~unique_lock()
         auto [sel, bounds] =
                 SelectionFactory::createFromFloatingElements(control, page, layer, view, std::move(removedElements));
-        control->getWindow()->getXournal()->setSelection(sel.release());
+        xournal->setSelection(sel.release());
         page->fireRangeChanged(bounds);
     }
 }

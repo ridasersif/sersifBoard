@@ -3,7 +3,13 @@
 #include <algorithm>  // for max, min
 #include <cstdint>
 
+#include <gdk-pixbuf/gdk-pixbuf.h>
+#include <gdk/gdk.h>
+
+#include "util/PathUtil.h"
+#include "util/StringUtils.h"
 #include "util/raii/CairoWrappers.h"
+#include "util/raii/GObjectSPtr.h"
 #include "util/safe_casts.h"                 // for ceil_cast, floor_cast
 #include "view/background/BackgroundView.h"  // for BackgroundView, view
 
@@ -12,6 +18,10 @@ using namespace xoj::view;
 namespace {
 constexpr Color CHALK_GREEN_COLOR{0x074b38U};
 constexpr Color CHALK_BLACK_COLOR{0x13161cU};
+constexpr Color CHALK_SLATE_COLOR{0x1c1e22U};
+constexpr Color CHALK_NAVY_COLOR{0x193347U};
+constexpr Color CHALK_GRAPHITE_COLOR{0x2e3334U};
+constexpr Color CRUMPLED_PAPER_COLOR{0xf4f5f7U};
 constexpr int CHALK_TEX_W = 1024;
 constexpr int CHALK_TEX_H = 724;
 
@@ -115,13 +125,59 @@ xoj::util::CairoSurfaceSPtr buildChalkboardSurface(Color baseColor, uint32_t see
     return surf;
 }
 
+xoj::util::CairoSurfaceSPtr loadBrandPhotoSurface(const char* filename, Color fallbackColor, uint32_t fallbackSeed) {
+    std::vector<fs::path> candidates = {
+            Util::getDataSubfolder("ui/branding") / filename,
+            fs::current_path() / "ui" / "branding" / filename,
+            fs::current_path() / "share" / "xournalpp" / "ui" / "branding" / filename,
+    };
+    for (const auto& candidate: candidates) {
+        std::error_code ec;
+        if (!fs::exists(candidate, ec)) {
+            continue;
+        }
+        GError* err = nullptr;
+        xoj::util::GObjectSPtr<GdkPixbuf> pb(
+                gdk_pixbuf_new_from_file(char_cast(candidate.u8string()).data(), &err), xoj::util::adopt);
+        if (err) {
+            g_error_free(err);
+        }
+        if (pb) {
+            return xoj::util::CairoSurfaceSPtr(gdk_cairo_surface_create_from_pixbuf(pb.get(), 0, nullptr),
+                                               xoj::util::adopt);
+        }
+    }
+    return buildChalkboardSurface(fallbackColor, fallbackSeed);
+}
+
 cairo_surface_t* getCachedChalkboardTexture(Color c) {
     if (c == CHALK_GREEN_COLOR) {
-        static const xoj::util::CairoSurfaceSPtr tex = buildChalkboardSurface(CHALK_GREEN_COLOR, 0x53451FU);
+        static const xoj::util::CairoSurfaceSPtr tex =
+                loadBrandPhotoSurface("board-vert-craie.png", CHALK_GREEN_COLOR, 0x53451FU);
         return tex.get();
     }
     if (c == CHALK_BLACK_COLOR) {
         static const xoj::util::CairoSurfaceSPtr tex = buildChalkboardSurface(CHALK_BLACK_COLOR, 0xB1AC9U);
+        return tex.get();
+    }
+    if (c == CHALK_SLATE_COLOR) {
+        static const xoj::util::CairoSurfaceSPtr tex =
+                loadBrandPhotoSurface("board-ardoise-craie.png", CHALK_SLATE_COLOR, 0xA4D015U);
+        return tex.get();
+    }
+    if (c == CHALK_NAVY_COLOR) {
+        static const xoj::util::CairoSurfaceSPtr tex =
+                loadBrandPhotoSurface("board-bleu-craie.png", CHALK_NAVY_COLOR, 0xB1E9C4U);
+        return tex.get();
+    }
+    if (c == CHALK_GRAPHITE_COLOR) {
+        static const xoj::util::CairoSurfaceSPtr tex =
+                loadBrandPhotoSurface("board-graphite-craie.png", CHALK_GRAPHITE_COLOR, 0x6A91FEU);
+        return tex.get();
+    }
+    if (c == CRUMPLED_PAPER_COLOR) {
+        static const xoj::util::CairoSurfaceSPtr tex =
+                loadBrandPhotoSurface("board-papier-froisse.png", CRUMPLED_PAPER_COLOR, 0x3A17C9U);
         return tex.get();
     }
     return nullptr;
@@ -133,9 +189,17 @@ PlainBackgroundView::PlainBackgroundView(double pageWidth, double pageHeight, Co
 
 void PlainBackgroundView::draw(cairo_t* cr) const {
     if (cairo_surface_t* chalkTex = getCachedChalkboardTexture(this->backgroundColor)) {
+        const double texW = static_cast<double>(std::max(1, cairo_image_surface_get_width(chalkTex)));
+        const double texH = static_cast<double>(std::max(1, cairo_image_surface_get_height(chalkTex)));
         cairo_save(cr);
-        cairo_scale(cr, this->pageWidth / static_cast<double>(CHALK_TEX_W),
-                    this->pageHeight / static_cast<double>(CHALK_TEX_H));
+        if (texW > texH && this->pageHeight > this->pageWidth) {
+            // Rotate landscape chalkboard texture cleanly on portrait pages so edges & chalk grain stay sharp
+            cairo_translate(cr, this->pageWidth, 0.0);
+            cairo_rotate(cr, 1.5707963267948966);
+            cairo_scale(cr, this->pageHeight / texW, this->pageWidth / texH);
+        } else {
+            cairo_scale(cr, this->pageWidth / texW, this->pageHeight / texH);
+        }
         cairo_set_source_surface(cr, chalkTex, 0.0, 0.0);
         cairo_pattern_set_filter(cairo_get_source(cr), CAIRO_FILTER_BILINEAR);
         cairo_paint(cr);

@@ -119,6 +119,9 @@ void LayerController::updateActions() {
     auto maxLayer = getLayerCount();
 
     auto* actionDB = control->getActionDatabase();
+    if (!actionDB || !control->isActiveWorkspace()) {
+        return;
+    }
 
     actionDB->enableAction(Action::LAYER_DELETE, layer > 0);
     actionDB->enableAction(Action::LAYER_MERGE_DOWN, layer > 1);
@@ -142,7 +145,9 @@ void LayerController::fireLayerVisibilityChanged() {
     for (LayerCtrlListener* l: this->listener) { l->layerVisibilityChanged(); }
 
     // Rerenders the page - Todo: make this another listener
-    control->getWindow()->getXournal()->layerChanged(selectedPage);
+    if (auto* xv = control->getXournalView()) {
+        xv->layerChanged(selectedPage);
+    }
 }
 
 void LayerController::fireSelectedLayerChanged() {

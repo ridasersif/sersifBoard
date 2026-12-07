@@ -109,7 +109,7 @@ struct ActionProperties<Action::SAVE_AS> {
 
 template <>
 struct ActionProperties<Action::EXPORT_AS_PDF> {
-    static void callback(GSimpleAction*, GVariant*, Control* ctrl) { ctrl->exportAsPdf(); }
+    static void callback(GSimpleAction*, GVariant*, Control* ctrl) { ctrl->getActiveControl()->exportAsPdf(); }
 };
 
 template <>
@@ -140,8 +140,13 @@ struct ActionProperties<Action::UNDO> {
 #else
     static constexpr const char* accelerators[] = {"<Ctrl>Z", nullptr};
 #endif
-    static bool initiallyEnabled(Control* ctrl) { return ctrl->undoRedo->canUndo(); }
-    static void callback(GSimpleAction*, GVariant*, Control* ctrl) { UndoRedoController::undo(ctrl); }
+    static bool initiallyEnabled(Control* ctrl) {
+        auto* ac = ctrl->getActiveControl();
+        return ac->undoRedo->canUndo();
+    }
+    static void callback(GSimpleAction*, GVariant*, Control* ctrl) {
+        UndoRedoController::undo(ctrl->getActiveControl());
+    }
 };
 template <>
 struct ActionProperties<Action::REDO> {
@@ -150,10 +155,14 @@ struct ActionProperties<Action::REDO> {
 #else
     static constexpr const char* accelerators[] = {"<Ctrl><Shift>Z", "<Ctrl>Y", nullptr};
 #endif
-    static bool initiallyEnabled(Control* ctrl) { return ctrl->undoRedo->canRedo(); }
+    static bool initiallyEnabled(Control* ctrl) {
+        auto* ac = ctrl->getActiveControl();
+        return ac->undoRedo->canRedo();
+    }
     static void callback(GSimpleAction*, GVariant*, Control* ctrl) {
-        ctrl->clearSelectionEndText();
-        UndoRedoController::redo(ctrl);
+        auto* ac = ctrl->getActiveControl();
+        ac->clearSelectionEndText();
+        UndoRedoController::redo(ac);
     }
 };
 template <>
@@ -163,7 +172,7 @@ struct ActionProperties<Action::CUT> {
 #else
     static constexpr const char* accelerators[] = {"<Ctrl>X", "Cut", nullptr};
 #endif
-    static void callback(GSimpleAction*, GVariant*, Control* ctrl) { ctrl->cut(); }
+    static void callback(GSimpleAction*, GVariant*, Control* ctrl) { ctrl->getActiveControl()->cut(); }
 };
 template <>
 struct ActionProperties<Action::COPY> {
@@ -172,7 +181,7 @@ struct ActionProperties<Action::COPY> {
 #else
     static constexpr const char* accelerators[] = {"<Ctrl>C", "Copy", nullptr};
 #endif
-    static void callback(GSimpleAction*, GVariant*, Control* ctrl) { ctrl->copy(); }
+    static void callback(GSimpleAction*, GVariant*, Control* ctrl) { ctrl->getActiveControl()->copy(); }
 };
 template <>
 struct ActionProperties<Action::PASTE> {
@@ -181,7 +190,7 @@ struct ActionProperties<Action::PASTE> {
 #else
     static constexpr const char* accelerators[] = {"<Ctrl>V", "Paste", nullptr};
 #endif
-    static void callback(GSimpleAction*, GVariant*, Control* ctrl) { ctrl->paste(); }
+    static void callback(GSimpleAction*, GVariant*, Control* ctrl) { ctrl->getActiveControl()->paste(); }
 };
 template <>
 struct ActionProperties<Action::SEARCH> {
@@ -193,13 +202,14 @@ struct ActionProperties<Action::SEARCH> {
 
 template <>
 struct ActionProperties<Action::SELECT_ALL> {
-    static void callback(GSimpleAction*, GVariant*, Control* ctrl) { ctrl->selectAllOnPage(); }
+    static void callback(GSimpleAction*, GVariant*, Control* ctrl) { ctrl->getActiveControl()->selectAllOnPage(); }
 };
 template <>
 struct ActionProperties<Action::DELETE> {
     static void callback(GSimpleAction*, GVariant*, Control* ctrl) {
-        if (!ctrl->getWindow()->getXournal()->actionDelete()) {
-            ctrl->deleteSelection();
+        auto* ac = ctrl->getActiveControl();
+        if (!ac->getXournalView()->actionDelete()) {
+            ac->deleteSelection();
         }
     }
 };
@@ -210,7 +220,7 @@ struct ActionProperties<Action::ARRANGE_SELECTION_ORDER> {
     static void callback(GSimpleAction*, GVariant* p, Control* ctrl) {
         auto change = getGVariantValue<EditSelection::OrderChange>(p);
         xoj_assert(change <= EditSelection::OrderChange::SendToBack);
-        ctrl->reorderSelection(change);
+        ctrl->getActiveControl()->reorderSelection(change);
     }
 };
 
@@ -406,7 +416,7 @@ struct ActionProperties<Action::ZOOM_IN> {
     static constexpr const char* accelerators[] = {"<Ctrl>plus", "<Ctrl>KP_Add", "<Ctrl>equal", nullptr};
 #endif
     static void callback(GSimpleAction*, GVariant*, Control* ctrl) {
-        Util::execInUiThread([zoom = ctrl->getZoomControl()]() { zoom->zoomOneStep(ZOOM_IN); });
+        Util::execInUiThread([zoom = ctrl->getActiveControl()->getZoomControl()]() { zoom->zoomOneStep(ZOOM_IN); });
     }
 };
 
@@ -418,14 +428,14 @@ struct ActionProperties<Action::ZOOM_OUT> {
     static constexpr const char* accelerators[] = {"<Ctrl>minus", "<Ctrl>KP_Subtract", nullptr};
 #endif
     static void callback(GSimpleAction*, GVariant*, Control* ctrl) {
-        Util::execInUiThread([zoom = ctrl->getZoomControl()]() { zoom->zoomOneStep(ZOOM_OUT); });
+        Util::execInUiThread([zoom = ctrl->getActiveControl()->getZoomControl()]() { zoom->zoomOneStep(ZOOM_OUT); });
     }
 };
 
 template <>
 struct ActionProperties<Action::ZOOM_100> {
     static void callback(GSimpleAction*, GVariant*, Control* ctrl) {
-        Util::execInUiThread([zoom = ctrl->getZoomControl()]() { zoom->zoom100(); });
+        Util::execInUiThread([zoom = ctrl->getActiveControl()->getZoomControl()]() { zoom->zoom100(); });
     }
 };
 
@@ -436,7 +446,7 @@ struct ActionProperties<Action::ZOOM_FIT> {
     static void callback(GSimpleAction* ga, GVariant* p, Control* ctrl) {
         g_simple_action_set_state(ga, p);
         bool enabled = g_variant_get_boolean(p);
-        Util::execInUiThread([enabled, zoom = ctrl->getZoomControl()]() {
+        Util::execInUiThread([enabled, zoom = ctrl->getActiveControl()->getZoomControl()]() {
             if (enabled) {
                 zoom->updateZoomFitValue();
             }
@@ -454,7 +464,7 @@ struct ActionProperties<Action::ZOOM> {
         g_simple_action_set_state(ga, p);
         double scale = g_variant_get_double(p);
         xoj_assert(scale >= DEFAULT_ZOOM_MIN && scale <= DEFAULT_ZOOM_MAX);
-        Util::execInUiThread([scale, zoomctrl = ctrl->getZoomControl()]() {
+        Util::execInUiThread([scale, zoomctrl = ctrl->getActiveControl()->getZoomControl()]() {
             double newZoom = zoomctrl->getZoom100Value() * scale;
             zoomctrl->setZoomFitMode(false);
             zoomctrl->startZoomSequence();
@@ -467,37 +477,45 @@ struct ActionProperties<Action::ZOOM> {
 /** Navigation menu **/
 template <>
 struct ActionProperties<Action::GOTO_FIRST> {
-    static void callback(GSimpleAction*, GVariant*, Control* ctrl) { ctrl->getScrollHandler()->goToFirstPage(); }
+    static void callback(GSimpleAction*, GVariant*, Control* ctrl) {
+        ctrl->getActiveControl()->getScrollHandler()->goToFirstPage();
+    }
 };
 template <>
 struct ActionProperties<Action::GOTO_PREVIOUS> {
-    static void callback(GSimpleAction*, GVariant*, Control* ctrl) { ctrl->getScrollHandler()->goToPreviousPage(); }
+    static void callback(GSimpleAction*, GVariant*, Control* ctrl) {
+        ctrl->getActiveControl()->getScrollHandler()->goToPreviousPage();
+    }
 };
 
 template <>
 struct ActionProperties<Action::GOTO_PAGE> {
-    static void callback(GSimpleAction*, GVariant*, Control* ctrl) { ctrl->gotoPage(); }
+    static void callback(GSimpleAction*, GVariant*, Control* ctrl) { ctrl->getActiveControl()->gotoPage(); }
 };
 template <>
 struct ActionProperties<Action::GOTO_NEXT> {
-    static void callback(GSimpleAction*, GVariant*, Control* ctrl) { ctrl->getScrollHandler()->goToNextPage(); }
+    static void callback(GSimpleAction*, GVariant*, Control* ctrl) {
+        ctrl->getActiveControl()->getScrollHandler()->goToNextPage();
+    }
 };
 template <>
 struct ActionProperties<Action::GOTO_LAST> {
-    static void callback(GSimpleAction*, GVariant*, Control* ctrl) { ctrl->getScrollHandler()->goToLastPage(); }
+    static void callback(GSimpleAction*, GVariant*, Control* ctrl) {
+        ctrl->getActiveControl()->getScrollHandler()->goToLastPage();
+    }
 };
 
 template <>
 struct ActionProperties<Action::GOTO_NEXT_ANNOTATED_PAGE> {
     static void callback(GSimpleAction*, GVariant*, Control* ctrl) {
-        ctrl->getScrollHandler()->scrollToAnnotatedPage(true);
+        ctrl->getActiveControl()->getScrollHandler()->scrollToAnnotatedPage(true);
     }
 };
 
 template <>
 struct ActionProperties<Action::GOTO_PREVIOUS_ANNOTATED_PAGE> {
     static void callback(GSimpleAction*, GVariant*, Control* ctrl) {
-        ctrl->getScrollHandler()->scrollToAnnotatedPage(false);
+        ctrl->getActiveControl()->getScrollHandler()->scrollToAnnotatedPage(false);
     }
 };
 
@@ -681,11 +699,11 @@ template <>
 struct ActionProperties<Action::TOOL_PEN_LINE_STYLE> {
     using state_type = const std::string&;
     using parameter_type = state_type;
-    static std::string initialState(Control* ctrl) { return ctrl->getLineStyleToSelect().value_or("none"); }
+    static std::string initialState(Control* ctrl) { return ctrl->getActiveControl()->getLineStyleToSelect().value_or("none"); }
     static void callback(GSimpleAction* ga, GVariant* p, Control* ctrl) {
         g_simple_action_set_state(ga, p);
         const char* styleName = g_variant_get_string(p, nullptr);
-        ctrl->setLineStyle(styleName);
+        ctrl->getActiveControl()->setLineStyle(styleName);
     }
 };
 
@@ -794,7 +812,7 @@ struct ActionProperties<Action::FONT> {
     static std::string initialState(Control* ctrl) { return ctrl->getSettings()->getFont().asString(); }
     static void callback(GSimpleAction* ga, GVariant* p, Control* ctrl) {
         g_simple_action_set_state(ga, p);
-        ctrl->fontChanged(XojFont(g_variant_get_string(p, nullptr)));
+        ctrl->getActiveControl()->fontChanged(XojFont(g_variant_get_string(p, nullptr)));
     }
 };
 
@@ -970,7 +988,7 @@ struct ActionProperties<Action::TOOL_SIZE> {
         g_simple_action_set_state(ga, p);
         ToolSize size = getGVariantValue<ToolSize>(p);
         xoj_assert(size < TOOL_SIZE_NONE);
-        ctrl->setToolSize(size);
+        ctrl->getActiveControl()->setToolSize(size);
     }
 };
 
@@ -985,7 +1003,7 @@ struct ActionProperties<Action::TOOL_FILL> {
     static void callback(GSimpleAction* ga, GVariant* p, Control* ctrl) {
         g_simple_action_set_state(ga, p);
         bool enabled = g_variant_get_boolean(p);
-        ctrl->setFill(enabled);
+        ctrl->getActiveControl()->setFill(enabled);
     }
 };
 

@@ -65,6 +65,7 @@ class SearchBar;
 class Settings;
 class TextEditor;
 class XournalScheduler;
+class XournalView;
 class ZoomControl;
 class ToolMenuHandler;
 class XojFont;
@@ -80,6 +81,7 @@ class Control:
         public ProgressListener {
 public:
     Control(GApplication* gtkApp, GladeSearchpath* gladeSearchPath);
+    Control(Control* primaryControl, MainWindow* win);
     Control(Control const&) = delete;
     Control(Control&&) = delete;
     auto operator=(Control const&) -> Control& = delete;
@@ -87,6 +89,14 @@ public:
     ~Control() override;
 
     void initWindow(MainWindow* win, bool disableAudio);
+    void initSecondaryWindow(MainWindow* win);
+
+    bool isSecondary() const { return secondaryWorkspace; }
+    bool isActiveWorkspace() const;
+    Control* getActiveControl();
+    XournalView* getXournalView() const;
+    void setSecondaryToolListener(ToolListener* listener) { secondaryToolListener = listener; }
+    void syncActionDatabaseState();
 
 public:
     /// Asymchronously closes the current document and replaces it by a new file
@@ -359,10 +369,13 @@ public:
     void deleteSelection() override;
 
     void clipboardPaste(ElementPtr e);
+    void clipboardPasteMultiple(std::vector<ElementPtr> elements);
+    void clipboardPasteImageAt(GdkPixbuf* img, size_t pageNr, double x, double y, double targetW, double targetH);
+    bool openSecondaryPdf(const fs::path& filepath);
 
 public:
     void registerPluginToolButtons(ToolMenuHandler* toolMenuHandler);
-    inline ActionDatabase* getActionDatabase() const { return actionDB.get(); }
+    inline ActionDatabase* getActionDatabase() const { return sharedActionDB ? sharedActionDB : actionDB.get(); }
     void loadPaletteFromSettings();
     void applyAdaptivePaletteForBoardColor(Color boardColor, bool forceSetDefaultInk = false);
     void syncAdaptivePaletteToCurrentPage();
@@ -561,6 +574,10 @@ private:
     PluginController* pluginController;
 
     std::unique_ptr<ActionDatabase> actionDB;
+    bool secondaryWorkspace = false;
+    Control* primaryControl = nullptr;
+    ToolListener* secondaryToolListener = nullptr;
+    ActionDatabase* sharedActionDB = nullptr;
     template <Action a>
     friend struct ActionProperties;
 

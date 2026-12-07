@@ -28,8 +28,9 @@ struct SwatchPreset {
     const char* tooltip;
 };
 
-constexpr std::array<SwatchPreset, 8> COLOR_PRESETS = {{
+constexpr std::array<SwatchPreset, 9> COLOR_PRESETS = {{
         {Color{0xffffffU}, "Blanc (Cahier classique)"},
+        {Color{0xf4f5f7U}, "Papier Froissé (texture réaliste)"},
         {Color{0xfef9c3U}, "Crème (Papier doux)"},
         {Color{0xfce7f3U}, "Rose pastel"},
         {Color{0xe0f2feU}, "Bleu ciel"},
@@ -303,7 +304,7 @@ GtkWidget* SersifInspectorPanel::buildPageTab() {
                          static_cast<SersifInspectorPanel*>(selfPtr)->onCustomColorClicked();
                      }),
                      this);
-    gtk_grid_attach(GTK_GRID(colorGrid), btnCustomColor, 3, 1, 1, 1);
+    gtk_grid_attach(GTK_GRID(colorGrid), btnCustomColor, 4, 1, 1, 1);
     gtk_box_append(GTK_BOX(vbox), colorGrid);
 
     // 5. Appliquer à toutes les pages

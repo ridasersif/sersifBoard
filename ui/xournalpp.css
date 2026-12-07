@@ -85,6 +85,18 @@ headerbar#sersifHeaderBar button.titlebutton.close:hover {
 	color: #ffffff;
 }
 
+#sersifTopMenubar,
+headerbar#sersifHeaderBar button,
+headerbar#sersifHeaderBar togglebutton,
+headerbar#sersifHeaderBar toolbar,
+headerbar#sersifHeaderBar toolbutton,
+headerbar#sersifHeaderBar menuitem,
+headerbar#sersifHeaderBar .sersif-pdf-toggle-btn,
+headerbar#sersifHeaderBar .sersif-brand-cta,
+headerbar#sersifHeaderBar .sersif-hdr-gear-btn {
+	-GtkWidget-window-dragging: false;
+}
+
 #sersifTopMenubar {
 	background-color: transparent;
 	background-image: none;
@@ -3545,4 +3557,65 @@ dialog.darkMode notebook header tab:checked {
 	padding: 3px 9px;
 	font-size: 12px;
 	font-weight: 700;
+}
+
+/* Sersif Split PDF Dock Panel */
+.sersif-pdf-toggle-btn {
+	border-radius: 9px;
+	padding: 4px 12px;
+	font-size: 12.5px;
+	font-weight: 700;
+	border: 1px solid rgba(255, 255, 255, 0.24);
+	background-color: rgba(255, 255, 255, 0.10);
+	background-image: none;
+	color: #ffffff;
+}
+
+.sersif-pdf-toggle-btn:hover {
+	background-color: rgba(255, 255, 255, 0.18);
+}
+
+#sersifPdfDock .sersif-pdf-hdr {
+	padding: 6px 10px;
+}
+
+#sersifPdfDock .sersif-pdf-title {
+	font-size: 12.5px;
+	font-weight: 700;
+}
+
+#sersifPdfDock .sersif-pdf-dim {
+	font-size: 12px;
+	font-weight: 600;
+	min-width: 36px;
+}
+
+#sersifPdfDock .sersif-pdf-badge {
+	border-radius: 7px;
+	padding: 3px 9px;
+	font-size: 12px;
+	font-weight: 700;
+	border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+#sersifPdfDock .sersif-pdf-icon-btn {
+	border-radius: 8px;
+	padding: 4px 8px;
+	min-height: 28px;
+	min-width: 28px;
+	background-image: none;
+	box-shadow: none;
+}
+
+#sersifPdfDock .sersif-pdf-status {
+	background-color: rgba(16, 185, 129, 0.14);
+	border-bottom: 1px solid rgba(16, 185, 129, 0.35);
+	padding: 4px 10px;
+	font-size: 12px;
+}
+
+#sersifPdfDock .sersif-pdf-status-err {
+	background-color: rgba(220, 38, 38, 0.14);
+	border-bottom-color: rgba(220, 38, 38, 0.45);
+	color: #dc2626;
 }

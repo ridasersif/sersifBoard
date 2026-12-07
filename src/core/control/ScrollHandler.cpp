@@ -22,14 +22,14 @@ ScrollHandler::ScrollHandler(Control* control): control(control) {}
 ScrollHandler::~ScrollHandler() = default;
 
 void ScrollHandler::goToPreviousPage() {
-    if (this->control->getWindow()) {
-        scrollToPage(this->control->getWindow()->getXournal()->getCurrentPage() - 1);
+    if (auto* xv = this->control->getXournalView()) {
+        scrollToPage(xv->getCurrentPage() - 1);
     }
 }
 
 void ScrollHandler::goToNextPage() {
-    if (this->control->getWindow()) {
-        scrollToPage(this->control->getWindow()->getXournal()->getCurrentPage() + 1);
+    if (auto* xv = this->control->getXournalView()) {
+        scrollToPage(xv->getCurrentPage() + 1);
     }
 }
 
@@ -65,13 +65,13 @@ void ScrollHandler::scrollToPage(const PageRef& page, XojPdfRectangle rect) {
 }
 
 void ScrollHandler::scrollToPage(size_t page, XojPdfRectangle rect) {
-    MainWindow* win = this->control->getWindow();
-    if (win == nullptr) {
-        g_error("Window is nullptr!");
+    XournalView* xv = this->control->getXournalView();
+    if (xv == nullptr) {
+        g_warning("XournalView is nullptr!");
         return;
     }
 
-    win->getXournal()->scrollTo(page, rect);
+    xv->scrollTo(page, rect);
 }
 
 void ScrollHandler::jumpToPage(const PageRef& page, XojPdfRectangle rect) {
@@ -132,14 +132,15 @@ void ScrollHandler::scrollToAnnotatedPage(bool next) {
 }
 
 auto ScrollHandler::isPageVisible(size_t page, int* visibleHeight) -> bool {
-    if (!this->control->getWindow()) {
+    XournalView* xv = this->control->getXournalView();
+    if (!xv) {
         if (visibleHeight) {
             *visibleHeight = 0;
         }
         return false;
     }
 
-    return this->control->getWindow()->getXournal()->isPageVisible(page, visibleHeight);
+    return xv->isPageVisible(page, visibleHeight);
 }
 
 void ScrollHandler::pageChanged(size_t page) {

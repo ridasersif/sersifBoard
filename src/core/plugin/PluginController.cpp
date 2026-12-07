@@ -90,6 +90,12 @@ auto load_available_plugins_from(fs::path const& path, Control* control) -> std:
 auto emplace_sorted_if_not_exists(std::vector<std::unique_ptr<Plugin>>& plugins, std::unique_ptr<Plugin> plugin)
         -> void {
     xoj_assert(std::is_sorted(begin(plugins), end(plugins), PluginComparator{}));
+    // Avoid duplicate plugin registration across system/install and user config directories
+    for (const auto& existing: plugins) {
+        if (existing->getName() == plugin->getName()) {
+            return;
+        }
+    }
     auto iter = std::equal_range(begin(plugins), std::end(plugins), plugin, PluginComparator{});
     if (iter.first != iter.second) {
         return;
