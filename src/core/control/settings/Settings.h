@@ -358,6 +358,15 @@ public:
     void setLastPdfDockPage(int page);
     int getLastPdfDockPage() const;
 
+    void setSersifWorkspaceFolder(const std::string& folder);
+    const std::string& getSersifWorkspaceFolder() const;
+    void setSersifActiveProject(const std::string& path);
+    const std::string& getSersifActiveProject() const;
+    void setSersifOpenProjects(const std::vector<std::string>& paths);
+    std::vector<std::string> getSersifOpenProjects() const;
+    void setSersifVscodeAutoSave(bool enabled);
+    bool isSersifVscodeAutoSave() const;
+
     SidebarNumberingStyle getSidebarNumberingStyle() const;
     void setSidebarNumberingStyle(SidebarNumberingStyle numberingStyle);
 
@@ -719,6 +728,11 @@ private:
     std::string sersifTheme = "crimson";
     std::string lastPdfDockPath;
     int lastPdfDockPage = 0;
+
+    std::string sersifWorkspaceFolder;
+    std::string sersifActiveProject;
+    std::string sersifOpenProjectsStr;
+    bool sersifVscodeAutoSave = true;
 
     /**
      * Sidebar page number style

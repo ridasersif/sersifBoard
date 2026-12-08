@@ -1,6 +1,9 @@
 #include "PageTemplateSettings.h"
 
-#include <sstream>  // for basic_istream, strings...
+#include <algorithm>  // for clamp
+#include <sstream>    // for basic_istream, strings...
+
+#include <glib.h>     // for g_ascii_strtoll
 
 #include "control/pagetype/PageTypeHandler.h"  // for PageTypeHandler
 
@@ -52,6 +55,14 @@ auto PageTemplateSettings::getPageInsertType() const -> std::optional<PageType> 
 
 void PageTemplateSettings::setBackgroundType(const PageType& backgroundType) { this->backgroundType = backgroundType; }
 
+auto PageTemplateSettings::getHeaderStyle() const -> int { return this->headerStyle; }
+
+void PageTemplateSettings::setHeaderStyle(int headerStyle) { this->headerStyle = std::clamp(headerStyle, 0, 8); }
+
+auto PageTemplateSettings::getWmStyle() const -> int { return this->wmStyle; }
+
+void PageTemplateSettings::setWmStyle(int wmStyle) { this->wmStyle = std::clamp(wmStyle, 0, 8); }
+
 /**
  * Parse a template string
  *
@@ -92,6 +103,10 @@ auto PageTemplateSettings::parse(const std::string& tpl) -> bool {
             this->backgroundType.format = PageTypeHandler::getPageTypeFormatForString(value);
         } else if (key == "backgroundTypeConfig") {
             this->backgroundType.config = value;
+        } else if (key == "headerStyle") {
+            this->headerStyle = std::clamp(static_cast<int>(g_ascii_strtoll(value.c_str(), nullptr, 10)), 0, 8);
+        } else if (key == "wmStyle") {
+            this->wmStyle = std::clamp(static_cast<int>(g_ascii_strtoll(value.c_str(), nullptr, 10)), 0, 8);
         }
     }
 
@@ -114,6 +129,8 @@ auto PageTemplateSettings::toString() const -> string {
     }
 
     str += string("backgroundColor=") + Util::rgb_to_hex_string(this->backgroundColor) + "\n";
+    str += string("headerStyle=") + std::to_string(this->headerStyle) + "\n";
+    str += string("wmStyle=") + std::to_string(this->wmStyle) + "\n";
 
     return str;
 }

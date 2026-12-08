@@ -1,4 +1,4 @@
-# <img src="ui/pixmaps/com.github.xournalpp.xournalpp.svg" align="left" width="100" height="100"> <br> Sersif Board
+# <img src="ui/pixmaps/ma.sersifacademie.sersifboard.svg" align="left" width="100" height="100"> <br> Sersif Board
 
 **Sersif Board** — Tableau blanc interactif, studio pédagogique et annotation PDF de **Sersif Académie** (`taalim.sersifacademie.ma`), basé sur le projet open source **Sersif Board** (GNU GPLv2+).
 

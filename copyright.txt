@@ -1,5 +1,5 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
-Upstream-Name: Xournal++
+Upstream-Name: Sersif Board
 Upstream-Contact: https://github.com/xournalpp/xournalpp/issues/
 Source: https://github.com/xournalpp/xournalpp/
 
@@ -31,7 +31,7 @@ Files: src/core/control/xojfile/LoadHandlerHelper.cpp
 Copyright: 2015, Xournal Team
 License: GPL-2+
 Comment: The files were committed by Andreas Butti initially who was active for both
-         Xournal and Xournal++
+         Xournal and Sersif Board
 
 Files: ui/iconsColor-dark/*
        ui/iconsColor-light/*
@@ -73,8 +73,8 @@ Files: ui/iconsColor-dark/hicolor/scalable/actions/xopp-setsquare.svg
 Copyright: 2022, Mario Franzbonenkamp
 License: CC-BY-SA-4.0
 
-Files: ui/pixmaps/com.github.xournalpp.xournalpp.svg
-       ui/pixmaps/com.github.xournalpp.xournalpp.png
+Files: ui/pixmaps/ma.sersifacademie.sersifboard.svg
+       ui/pixmaps/ma.sersifacademie.sersifboard.png
        ui/pixmaps/application-x-xojpp.svg
        ui/pixmaps/application-x-xopp.svg
        ui/pixmaps/application-x-xopt.svg
@@ -87,7 +87,7 @@ Comment: See https://github.com/xournalpp/xournalpp/issues/3103#issuecomment-844
 
 Files: cmake/include/Copyright.txt
 Copyright: 2015, Marek Pikuła <marpirk@gmail.com>
-           Xournal++ team
+           Sersif Board team
 License: BSD-3-clause
 
 Files: cmake/include/GitRepo.cmake
@@ -102,7 +102,7 @@ Files: cmake/find/Gettext.cmake
 Copyright: 2012-2013, Valama development team
 License: GPL-3+
 
-Files: resources-templates/com.github.xournalpp.xournalpp.appdata.xml.in
+Files: resources-templates/ma.sersifacademie.sersifboard.appdata.xml.in
 Copyright: 2019, Tobias Mueller <tobiasmue@gnome.org>
 License: CC0-1.0
 

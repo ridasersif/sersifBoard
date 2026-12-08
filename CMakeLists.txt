@@ -20,7 +20,7 @@ endif()
 
 ## Project related Variables
 ## Also update changelog in debian folder!
-project(xournalpp
+project(sersif-board
         VERSION 1.3.8
         DESCRIPTION "Sersif Board - Tableau blanc interactif et cours scientifiques (Sersif Academie)"
         HOMEPAGE_URL "https://taalim.sersifacademie.ma/"
@@ -29,7 +29,7 @@ project(xournalpp
 # And https://gitlab.kitware.com/cmake/cmake/-/issues/16716 is still open:
 set(VERSION_SUFFIX "+sersif")
 set(PROJECT_VERSION "${PROJECT_VERSION}${VERSION_SUFFIX}")
-set(xournalpp_VERSION ${PROJECT_VERSION})
+set(sersif-board_VERSION ${PROJECT_VERSION})
 set(CMAKE_PROJECT_VERSION ${PROJECT_VERSION})
 set(PROJECT_CONTACT "support@sersifacademie.ma")
 
@@ -378,20 +378,20 @@ add_subdirectory (man)
 
 # Install resources
 install(DIRECTORY ui
-        DESTINATION "share/xournalpp"
-        COMPONENT xournalpp
+        DESTINATION "share/sersif-board"
+        COMPONENT sersif-board
         )
 install(DIRECTORY plugins
-        DESTINATION "share/xournalpp"
-        COMPONENT xournalpp
+        DESTINATION "share/sersif-board"
+        COMPONENT sersif-board
         )
 install(DIRECTORY resources
-        DESTINATION "share/xournalpp"
-        COMPONENT xournalpp
+        DESTINATION "share/sersif-board"
+        COMPONENT sersif-board
         )
 install(DIRECTORY palettes
-        DESTINATION "share/xournalpp"
-        COMPONENT xournalpp
+        DESTINATION "share/sersif-board"
+        COMPONENT sersif-board
         )
 
 # Install desktop shortcuts for Linux
@@ -399,7 +399,7 @@ if (${INSTALL_DESKTOP_FILES})
     message("Installing desktop files")
 
     # Install icons
-    install(FILES ui/pixmaps/com.github.xournalpp.xournalpp.svg
+    install(FILES ui/pixmaps/ma.sersifacademie.sersifboard.svg
             DESTINATION share/icons/hicolor/scalable/apps)
     install(FILES ui/pixmaps/application-x-xopp.svg
             DESTINATION share/icons/hicolor/scalable/mimetypes/)
@@ -411,11 +411,11 @@ if (${INSTALL_DESKTOP_FILES})
             DESTINATION share/icons/hicolor/scalable/mimetypes/)
     install(FILES ui/pixmaps/gnome-mime-application-x-xopt.svg
             DESTINATION share/icons/hicolor/scalable/mimetypes/)
-    install(FILES ${CMAKE_BINARY_DIR}/generated/com.github.xournalpp.xournalpp.xml
+    install(FILES ${CMAKE_BINARY_DIR}/generated/ma.sersifacademie.sersifboard.xml
             DESTINATION share/mime/packages)
-    install(FILES desktop/com.github.xournalpp.xournalpp.thumbnailer
+    install(FILES desktop/ma.sersifacademie.sersifboard.thumbnailer
             DESTINATION share/thumbnailers)
-    install(FILES ${CMAKE_BINARY_DIR}/generated/com.github.xournalpp.xournalpp.appdata.xml
+    install(FILES ${CMAKE_BINARY_DIR}/generated/ma.sersifacademie.sersifboard.appdata.xml
             DESTINATION share/metainfo)
 endif ()
 
@@ -457,7 +457,7 @@ set(CPACK_PACKAGE_VERSION ${PROJECT_VERSION}~git${PACKAGE_TIMESTAMP}-${RELEASE_I
 set(CPACK_PACKAGE_DESCRIPTION_FILE "${PROJECT_SOURCE_DIR}/package_description")
 set(CPACK_PACKAGE_CONTACT "${PROJECT_CONTACT}")
 set(CPACK_PACKAGE_INSTALL_DIRECTORY "Sersif Board")
-set(CPACK_PACKAGE_FILE_NAME "xournalpp-${PROJECT_VERSION}-${DISTRO_NAME}-${DISTRO_CODENAME}-${PACKAGE_ARCH}")
+set(CPACK_PACKAGE_FILE_NAME "sersif-board-${PROJECT_VERSION}-${DISTRO_NAME}-${DISTRO_CODENAME}-${PACKAGE_ARCH}")
 set(CPACK_OUTPUT_FILE_PREFIX packages)
 set(CPACK_RESOURCE_FILE_LICENSE "${PROJECT_SOURCE_DIR}/LICENSE")
 set(CPACK_STRIP_FILES ON) # Debian packages must be stripped from debug messages, so lintian doesn't complain
@@ -485,14 +485,14 @@ if (CPACK_GENERATOR MATCHES "DEB")
     message("Preparing documentation for DEB package")
     add_custom_target(package_documentation ALL)
 
-    #Compress changelog and save it as share/doc/xournalpp/changelog.Debian.gz
+    #Compress changelog and save it as share/doc/sersif-board/changelog.Debian.gz
     add_custom_command(TARGET package_documentation PRE_BUILD
             COMMAND gzip -c -9 -n "${PROJECT_SOURCE_DIR}/debian/changelog" > "changelog.Debian.gz" VERBATIM)
-    install(FILES "${CMAKE_CURRENT_BINARY_DIR}/changelog.Debian.gz" DESTINATION "share/doc/xournalpp/")
+    install(FILES "${CMAKE_CURRENT_BINARY_DIR}/changelog.Debian.gz" DESTINATION "share/doc/sersif-board/")
 
     message("Install copyright for DEB package")
-    #Copy copyright to share/doc/xournalpp/copyright
-    install(FILES "${PROJECT_SOURCE_DIR}/debian/copyright" DESTINATION "share/doc/xournalpp/")
+    #Copy copyright to share/doc/sersif-board/copyright
+    install(FILES "${PROJECT_SOURCE_DIR}/debian/copyright" DESTINATION "share/doc/sersif-board/")
 endif ()
 
 if (NOT DEFINED CPACK_GENERATOR)

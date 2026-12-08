@@ -666,22 +666,22 @@ TEST(ControlLoadHandler, testText_v5) {
 
     // Check wrapping and alignment
     checkText(layer, 6,
-              char_cast(u8"Xournal++ (/ˌzɚnl̟ˌplʌsˈplʌs/) is an open-source and cross-platform note-taking software "
+              char_cast(u8"Sersif Board (/ˌzɚnl̟ˌplʌsˈplʌs/) is an open-source and cross-platform note-taking software "
                         u8"that is fast, flexible, and functional. A modern rewrite and a more feature-rich version of "
                         u8"the wonderful Xournal program."),
               Colors::black, 130.13533);
     checkText(layer, 7,
-              char_cast(u8"Xournal++ (/ˌzɚnl̟ˌplʌsˈplʌs/) is an open-source and cross-platform note-taking software "
+              char_cast(u8"Sersif Board (/ˌzɚnl̟ˌplʌsˈplʌs/) is an open-source and cross-platform note-taking software "
                         u8"that is fast, flexible, and functional. A modern rewrite and a more feature-rich version of "
                         u8"the wonderful Xournal program."),
               Colors::black, 140.34657, TextAlignment::LEFT, true);
     checkText(layer, 8,
-              char_cast(u8"Xournal++ (/ˌzɚnl̟ˌplʌsˈplʌs/) is an open-source and cross-platform note-taking software "
+              char_cast(u8"Sersif Board (/ˌzɚnl̟ˌplʌsˈplʌs/) is an open-source and cross-platform note-taking software "
                         u8"that is fast, flexible, and functional. A modern rewrite and a more feature-rich version of "
                         u8"the wonderful Xournal program."),
               Colors::black, 140.34657, TextAlignment::CENTER, false);
     checkText(layer, 9,
-              char_cast(u8"Xournal++ (/ˌzɚnl̟ˌplʌsˈplʌs/) is an open-source and cross-platform note-taking software "
+              char_cast(u8"Sersif Board (/ˌzɚnl̟ˌplʌsˈplʌs/) is an open-source and cross-platform note-taking software "
                         u8"that is fast, flexible, and functional. A modern rewrite and a more feature-rich version of "
                         u8"the wonderful Xournal program."),
               Colors::black, 140.34657, TextAlignment::RIGHT, true);

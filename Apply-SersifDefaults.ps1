@@ -1,7 +1,7 @@
-$sxml = Join-Path $env:LOCALAPPDATA "xournalpp\settings.xml"
+$sxml = Join-Path $env:LOCALAPPDATA "sersif-board\settings.xml"
 if (-not (Test-Path $sxml)) { exit 0 }
 
-$palettePath = Join-Path $PSScriptRoot "build\install\share\xournalpp\palettes\xournalpp.gpl"
+$palettePath = Join-Path $PSScriptRoot "build\install\share\sersif-board\palettes\xournalpp.gpl"
 $c = [System.IO.File]::ReadAllText($sxml, [System.Text.UTF8Encoding]::new($false))
 $c = $c -replace '<property name="showSidebar" value="[^"]*"/>', '<property name="showSidebar" value="true"/>'
 $c = $c -replace '<property name="sidebarWidth" value="[^"]*"/>', '<property name="sidebarWidth" value="124"/>'
@@ -23,9 +23,12 @@ $c = $c -replace '<property name="stabilizerCuspDetection" value="[^"]*"/>', '<p
 $c = $c -replace '<property name="stabilizerFinalizeStroke" value="[^"]*"/>', '<property name="stabilizerFinalizeStroke" value="true"/>'
 $c = $c -replace '<property name="pageTemplate" value="[^"]*"/>', '<property name="pageTemplate" value="xoj/template&#10;copyLastPageSize=false&#10;copyLastPageSettings=false&#10;size=841.889764x595.275591&#10;backgroundType=plain&#10;backgroundColor=#ffffff&#10;"/>'
 [System.IO.File]::WriteAllText($sxml, $c, [System.Text.UTF8Encoding]::new($false))
-$tini = Join-Path $env:LOCALAPPDATA "xournalpp\toolbar.ini"
+$tini = Join-Path $env:LOCALAPPDATA "sersif-board\toolbar.ini"
 if (Test-Path $tini) {
     $tc = [System.IO.File]::ReadAllText($tini, [System.Text.UTF8Encoding]::new($false))
     $tc = $tc.Replace("GOTO_BACK,GOTO_NEXT,", "").Replace(",GOTO_BACK,GOTO_NEXT", "")
+    $tc = [regex]::Replace($tc, ',?Plugin::SERSIF_[A-Z0-9_]+', '')
+    $tc = [regex]::Replace($tc, '(?m)^(toolbar[^=]*=)(?:SEPARATOR,?)+$', '$1')
+    $tc = [regex]::Replace($tc, '(?m)^(toolbar[^=]*=),+', '$1')
     [System.IO.File]::WriteAllText($tini, $tc, [System.Text.UTF8Encoding]::new($false))
 }

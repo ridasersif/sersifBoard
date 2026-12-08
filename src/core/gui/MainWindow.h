@@ -177,9 +177,9 @@ private:
 
 private:
     void finalizeSidebarHide();
-    void updateSersifDrawerHandle() const;
     void applySersifGlobalThemeCss(const std::string& themeId);
     void ensureSersifCaptureToolbarItem();
+    void refreshSersifProjectTabsBar();
 
     Control* control;
 
@@ -203,8 +203,10 @@ private:
     GtkWidget* sersifPdfToggleBtn = nullptr;
     GtkWidget* sersifFsDock = nullptr;
     GtkWidget* sersifFsPdfBtn = nullptr;
+    GtkWidget* sersifProjectTabsBar = nullptr;
+    GtkWidget* sersifProjectTabsList = nullptr;
+    GtkWidget* sersifAutosaveStatusLbl = nullptr;
     GtkWidget* sersifSidebarRevealer = nullptr;
-    GtkWidget* sersifDrawerHandleBtn = nullptr;
     GtkWidget* sersifCaptureBtn = nullptr;
     xoj::util::WidgetSPtr sersifCaptureToolItem;
     xoj::util::WidgetSPtr sersifCaptureSepItem;

@@ -148,7 +148,7 @@ SectionEnd
 
 !macro RegisterExt EXT PROGID
 	WriteRegStr SHCTX "Software\Classes\${EXT}\OpenWithProgIds" "${PROGID}" ""
-	WriteRegStr SHCTX "Software\Classes\Applications\xournalpp.exe\SupportedTypes" "${EXT}" ""
+	WriteRegStr SHCTX "Software\Classes\Applications\SersifBoard.exe\SupportedTypes" "${EXT}" ""
 !macroend
 
 !macro AddProgId PROGID CMD DESC
@@ -262,10 +262,10 @@ Section "Sersif Board" SecXournalpp
 	WriteRegStr SHCTX "Software\SersifBoard" "" '"$INSTDIR"'
 
 	; Set program information
-	WriteRegStr SHCTX "Software\Classes\Applications\xournalpp.exe" "" '"$INSTDIR\bin\xournalpp-wrapper.exe"'
-	WriteRegStr SHCTX "Software\Classes\Applications\xournalpp.exe" "FriendlyAppName" "Sersif Board"
-	WriteRegExpandStr SHCTX "Software\Classes\Applications\xournalpp.exe" "DefaultIcon" '"$INSTDIR\bin\xournalpp-wrapper.exe",0'
-	WriteRegStr SHCTX "Software\Microsoft\Windows\CurrentVersion\App Paths\xournalpp.exe" "" '"$INSTDIR\bin\xournalpp-wrapper.exe"'
+	WriteRegStr SHCTX "Software\Classes\Applications\SersifBoard.exe" "" '"$INSTDIR\bin\SersifBoard-wrapper.exe"'
+	WriteRegStr SHCTX "Software\Classes\Applications\SersifBoard.exe" "FriendlyAppName" "Sersif Board"
+	WriteRegExpandStr SHCTX "Software\Classes\Applications\SersifBoard.exe" "DefaultIcon" '"$INSTDIR\bin\SersifBoard-wrapper.exe",0'
+	WriteRegStr SHCTX "Software\Microsoft\Windows\CurrentVersion\App Paths\SersifBoard.exe" "" '"$INSTDIR\bin\SersifBoard-wrapper.exe"'
 
 	; Add file type information
 	!insertmacro RegisterExt ".xopp" "SersifBoard.File"
@@ -273,7 +273,7 @@ Section "Sersif Board" SecXournalpp
 	!insertmacro RegisterExt ".xoj" "SersifBoard.Xournal"
 	!insertmacro RegisterExt ".pdf" "SersifBoard.AnnotatePdf"
 	push $R0
-	StrCpy $R0 "$INSTDIR\bin\xournalpp-wrapper.exe"
+	StrCpy $R0 "$INSTDIR\bin\SersifBoard-wrapper.exe"
 	!insertmacro AddProgId "SersifBoard.File" "$R0" "Sersif Board file"
 	!insertmacro AddProgId "SersifBoard.Template" "$R0" "Sersif Board template file"
 	!insertmacro AddProgId "SersifBoard.Xournal" "$R0" "Xournal file"
@@ -283,7 +283,7 @@ Section "Sersif Board" SecXournalpp
 	; Create uninstaller
 	WriteUninstaller "$INSTDIR\Uninstall.exe"
 	; Add uninstall entry. See https://docs.microsoft.com/en-us/windows/win32/msi/uninstall-registry-key
-	WriteRegStr SHCTX "Software\Microsoft\Windows\CurrentVersion\Uninstall\SersifBoard" "DisplayIcon" '"$INSTDIR\bin\xournalpp-wrapper.exe"'
+	WriteRegStr SHCTX "Software\Microsoft\Windows\CurrentVersion\Uninstall\SersifBoard" "DisplayIcon" '"$INSTDIR\bin\SersifBoard-wrapper.exe"'
 	WriteRegStr SHCTX "Software\Microsoft\Windows\CurrentVersion\Uninstall\SersifBoard" "DisplayName" "Sersif Board"
 	WriteRegStr SHCTX "Software\Microsoft\Windows\CurrentVersion\Uninstall\SersifBoard" "DisplayVersion" "${XOURNALPP_VERSION}"
 	WriteRegStr SHCTX "Software\Microsoft\Windows\CurrentVersion\Uninstall\SersifBoard" "Publisher" "Sersif Academie"
@@ -296,7 +296,7 @@ Section "Sersif Board" SecXournalpp
 	!insertmacro MUI_STARTMENU_WRITE_BEGIN Application
 		;Create shortcuts
 		CreateDirectory "$SMPROGRAMS\$StartMenuFolder"
-		CreateShortcut "$SMPROGRAMS\$StartMenuFolder\Sersif Board.lnk" '"$INSTDIR\bin\xournalpp-wrapper.exe"'
+		CreateShortcut "$SMPROGRAMS\$StartMenuFolder\Sersif Board.lnk" '"$INSTDIR\bin\SersifBoard-wrapper.exe"'
 		CreateShortcut "$SMPROGRAMS\$StartMenuFolder\Uninstall.lnk" '"$INSTDIR\Uninstall.exe"'
 		
 		!insertmacro RefreshShellIconCreate "$SMPROGRAMS\$StartMenuFolder\Sersif Board.lnk"
@@ -339,6 +339,8 @@ Section "Uninstall"
 
 	; Remove registry keys
 	DeleteRegKey SHCTX "Software\SersifBoard"
+	DeleteRegKey SHCTX "Software\Classes\Applications\SersifBoard.exe"
+	DeleteRegKey SHCTX "Software\Microsoft\Windows\CurrentVersion\App Paths\SersifBoard.exe"
 	DeleteRegKey SHCTX "Software\Classes\Applications\xournalpp.exe"
 	DeleteRegKey SHCTX "Software\Microsoft\Windows\CurrentVersion\App Paths\xournalpp.exe"
 	DeleteRegKey SHCTX "Software\Microsoft\Windows\CurrentVersion\Uninstall\SersifBoard"

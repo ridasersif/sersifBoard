@@ -1,6 +1,6 @@
 #include "winver.h"
 
-0 ICON "xournalpp.ico"
+0 ICON "sersifboard.ico"
 
 VS_VERSION_INFO VERSIONINFO
 FILEVERSION ${PROJECT_VERSION_MAJOR}, ${PROJECT_VERSION_MINOR}, ${PROJECT_VERSION_PATCH}, 0
@@ -18,7 +18,7 @@ BEGIN
 			VALUE "FileVersion", "${PROJECT_VERSION}\0"
 			VALUE "ProductVersion", "${PROJECT_VERSION}\0"
 			VALUE "ProductName", "Sersif Board\0"
-			VALUE "LegalCopyright", "Sersif Academie - Based on Xournal++ (GNU GPLv2+)\0"
+			VALUE "LegalCopyright", "Sersif Academie - Based on Sersif Board (GNU GPLv2+)\0"
 			VALUE "LegalTrademarks", "\0"
 			VALUE "Comments", "Sersif Board Interactive Teaching Studio\0"
 		END

@@ -126,6 +126,16 @@ void Settings::loadDefault() {
     this->sersifTheme = "crimson";
     this->lastPdfDockPath.clear();
     this->lastPdfDockPage = 0;
+    {
+        const gchar* docsDir = g_get_user_special_dir(G_USER_DIRECTORY_DOCUMENTS);
+        fs::path wsPath = docsDir ? fs::path(xoj::util::utf8(docsDir)) / "Sersif Board" :
+                                    Util::getConfigFolder() / "projects";
+        auto u8 = wsPath.u8string();
+        this->sersifWorkspaceFolder.assign(reinterpret_cast<const char*>(u8.data()), u8.size());
+    }
+    this->sersifActiveProject.clear();
+    this->sersifOpenProjectsStr.clear();
+    this->sersifVscodeAutoSave = true;
     this->highlightPosition = false;
     this->cursorHighlightColor = 0x80FFFF00;  // Yellow with 50% opacity
     this->cursorHighlightRadius = 30.0;
@@ -522,6 +532,17 @@ void Settings::parseItem(xmlDocPtr doc, xmlNodePtr cur) {
         this->lastPdfDockPath = reinterpret_cast<const char*>(value);
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("lastPdfDockPage")) == 0) {
         this->lastPdfDockPage = static_cast<int>(g_ascii_strtoll(reinterpret_cast<const char*>(value), nullptr, 10));
+    } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("sersifWorkspaceFolder")) == 0) {
+        std::string v = reinterpret_cast<const char*>(value);
+        if (!v.empty()) {
+            this->sersifWorkspaceFolder = std::move(v);
+        }
+    } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("sersifActiveProject")) == 0) {
+        this->sersifActiveProject = reinterpret_cast<const char*>(value);
+    } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("sersifOpenProjectsStr")) == 0) {
+        this->sersifOpenProjectsStr = reinterpret_cast<const char*>(value);
+    } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("sersifVscodeAutoSave")) == 0) {
+        this->sersifVscodeAutoSave = xmlStrcmp(value, reinterpret_cast<const xmlChar*>("true")) == 0;
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("highlightPosition")) == 0) {
         this->highlightPosition = xmlStrcmp(value, reinterpret_cast<const xmlChar*>("true")) == 0;
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("cursorHighlightColor")) == 0) {
@@ -1109,6 +1130,10 @@ void Settings::save() {
     SAVE_STRING_PROP(sersifTheme);
     SAVE_STRING_PROP(lastPdfDockPath);
     SAVE_INT_PROP(lastPdfDockPage);
+    SAVE_STRING_PROP(sersifWorkspaceFolder);
+    SAVE_STRING_PROP(sersifActiveProject);
+    SAVE_STRING_PROP(sersifOpenProjectsStr);
+    SAVE_BOOL_PROP(sersifVscodeAutoSave);
     ATTACH_COMMENT("Dark/light mode, allowed values are \"useSystem\", \"forceLight\", \"forceDark\"");
 
     SAVE_BOOL_PROP(highlightPosition);
@@ -1591,6 +1616,73 @@ void Settings::setLastPdfDockPage(int page) {
         return;
     }
     this->lastPdfDockPage = page;
+    save();
+}
+
+auto Settings::getSersifWorkspaceFolder() const -> const std::string& { return this->sersifWorkspaceFolder; }
+
+void Settings::setSersifWorkspaceFolder(const std::string& folder) {
+    if (this->sersifWorkspaceFolder == folder) {
+        return;
+    }
+    this->sersifWorkspaceFolder = folder;
+    save();
+}
+
+auto Settings::getSersifActiveProject() const -> const std::string& { return this->sersifActiveProject; }
+
+void Settings::setSersifActiveProject(const std::string& path) {
+    if (this->sersifActiveProject == path) {
+        return;
+    }
+    this->sersifActiveProject = path;
+    save();
+}
+
+auto Settings::getSersifOpenProjects() const -> std::vector<std::string> {
+    std::vector<std::string> out;
+    size_t start = 0;
+    while (start <= this->sersifOpenProjectsStr.size()) {
+        size_t pos = this->sersifOpenProjectsStr.find('|', start);
+        if (pos == std::string::npos) {
+            pos = this->sersifOpenProjectsStr.size();
+        }
+        if (pos > start) {
+            out.emplace_back(this->sersifOpenProjectsStr.substr(start, pos - start));
+        }
+        if (pos == this->sersifOpenProjectsStr.size()) {
+            break;
+        }
+        start = pos + 1;
+    }
+    return out;
+}
+
+void Settings::setSersifOpenProjects(const std::vector<std::string>& paths) {
+    std::string joined;
+    for (size_t i = 0; i < paths.size(); ++i) {
+        if (paths[i].empty()) {
+            continue;
+        }
+        if (!joined.empty()) {
+            joined += '|';
+        }
+        joined += paths[i];
+    }
+    if (this->sersifOpenProjectsStr == joined) {
+        return;
+    }
+    this->sersifOpenProjectsStr = std::move(joined);
+    save();
+}
+
+auto Settings::isSersifVscodeAutoSave() const -> bool { return this->sersifVscodeAutoSave; }
+
+void Settings::setSersifVscodeAutoSave(bool enabled) {
+    if (this->sersifVscodeAutoSave == enabled) {
+        return;
+    }
+    this->sersifVscodeAutoSave = enabled;
     save();
 }
 

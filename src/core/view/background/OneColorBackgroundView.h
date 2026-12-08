@@ -35,6 +35,12 @@ protected:
      */
     static Color getColorOr(const BackgroundConfig& config, const std::string& str, const Color& defaultColor);
 
+    /**
+     * @brief Adapt a ruling/margin line color cleanly to the current board background so lines remain
+     * visually harmonious and readable on pure white, tinted pastel paper, and dark chalkboards alike.
+     */
+    static Color adaptLineColorToBoard(Color bg, Color candidate, bool isNeutralDefault);
+
 protected:
     Color foregroundColor;
     double lineWidth;

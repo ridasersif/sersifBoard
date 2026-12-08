@@ -13,13 +13,17 @@ LinedBackgroundView::LinedBackgroundView(double pageWidth, double pageHeight, Co
                                          const BackgroundConfig& config):
         RuledBackgroundView(pageWidth, pageHeight, backgroundColor, config) {
 
+    uint32_t hexColor = 0;
     if (backgroundColor.isLight()) {
-        vLineColor = getColorOr(config, CFG_FOREGROUND_COLOR_2, DEFAULT_V_LINE_COLOR);
+        const Color base = config.loadValueHex(CFG_FOREGROUND_COLOR_2, hexColor) ? Color(hexColor)
+                                                                                 : DEFAULT_V_LINE_COLOR;
+        vLineColor = adaptLineColorToBoard(backgroundColor, base, false);
     } else {
-        vLineColor = getColorOr(config, CFG_ALT_FOREGROUND_COLOR_2, ALT_DEFAULT_V_LINE_COLOR);
-        if (vLineColor.getRelativeLuminance() < backgroundColor.getRelativeLuminance() + 0.22) {
-            vLineColor = Color{0xFDA4AFU};
-        }
+        const Color base = (config.loadValueHex(CFG_ALT_FOREGROUND_COLOR_2, hexColor) ||
+                            config.loadValueHex(CFG_FOREGROUND_COLOR_2, hexColor))
+                                   ? Color(hexColor)
+                                   : Color{0xFDA4AFU};
+        vLineColor = adaptLineColorToBoard(backgroundColor, base, false);
     }
 
     config.loadValue(CFG_MARGIN, margin);

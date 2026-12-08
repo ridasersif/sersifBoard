@@ -25,6 +25,7 @@
 #include "model/Document.h"
 #include "model/PageRef.h"
 #include "model/XojPage.h"
+#include "util/PathUtil.h"
 #include "util/StringUtils.h"
 #include "util/Util.h"
 #include "util/gtk4_helper.h"
@@ -51,6 +52,9 @@ SersifPdfDockPanel::SersifPdfDockPanel(MainWindow* mainWindow, Control* boardCon
 }
 
 SersifPdfDockPanel::~SersifPdfDockPanel() {
+    if (this->aliveToken) {
+        *this->aliveToken = false;
+    }
     cancelActiveCrop();
     if (this->pdfScrolledWin && GTK_IS_WIDGET(this->pdfScrolledWin)) {
         g_signal_handlers_disconnect_by_data(this->pdfScrolledWin, this);
@@ -90,7 +94,7 @@ void SersifPdfDockPanel::buildUi() {
                     if (gchar** uris = gtk_selection_data_get_uris(data)) {
                         for (int i = 0; uris[i] != nullptr; ++i) {
                             if (gchar* pathCStr = g_filename_from_uri(uris[i], nullptr, nullptr)) {
-                                fs::path p = fs::u8path(pathCStr);
+                                fs::path p = Util::fromGFilename(pathCStr);
                                 g_free(pathCStr);
                                 std::string ext =
                                         StringUtils::toLowerCase(std::string(char_cast(p.extension().u8string())));
@@ -269,7 +273,7 @@ bool SersifPdfDockPanel::tryRestoreLastPdf() {
     if (saved.empty()) {
         return false;
     }
-    fs::path p = fs::u8path(saved);
+    fs::path p(std::u8string_view(reinterpret_cast<const char8_t*>(saved.data()), saved.size()));
     std::error_code ec;
     if (!fs::exists(p, ec)) {
         return false;
@@ -300,7 +304,7 @@ bool SersifPdfDockPanel::showOpenFileDialog() {
     bool opened = false;
     if (gtk_native_dialog_run(GTK_NATIVE_DIALOG(native)) == GTK_RESPONSE_ACCEPT) {
         if (char* fname = gtk_file_chooser_get_filename(GTK_FILE_CHOOSER(native))) {
-            fs::path path = fs::u8path(fname);
+            fs::path path = Util::fromGFilename(fname);
             g_free(fname);
             if (this->boardControl && this->boardControl->getSettings() && path.has_parent_path()) {
                 this->boardControl->getSettings()->setLastOpenPath(path.parent_path());
@@ -351,13 +355,16 @@ bool SersifPdfDockPanel::loadPdf(const fs::path& filepath, int scrollToPage) {
         }
     }
 
-    Util::execInUiThread([ctrl = this->pdfControl, targetPage]() {
-        if (ctrl && ctrl->getZoomControl()) {
+    Util::execInUiThread([alive = this->aliveToken, ctrl = this->pdfControl, targetPage]() {
+        if (!alive || !*alive || !ctrl) {
+            return;
+        }
+        if (ctrl->getZoomControl()) {
             if (ctrl->getZoomControl()->updateZoomFitValue()) {
                 ctrl->getZoomControl()->setZoomFitMode(true);
             }
         }
-        if (ctrl && ctrl->getScrollHandler() && targetPage > 0) {
+        if (ctrl->getScrollHandler() && targetPage > 0) {
             ctrl->getScrollHandler()->scrollToPage(targetPage);
         }
     });

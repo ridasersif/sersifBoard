@@ -55,6 +55,8 @@ private:
     static void changedBoardColorCallback(GSimpleAction* ga, GVariant* parameter, PageTypeSelectionPopover* self);
     static void changedHeaderStyleCallback(GSimpleAction* ga, GVariant* parameter, PageTypeSelectionPopover* self);
     static void changedWmStyleCallback(GSimpleAction* ga, GVariant* parameter, PageTypeSelectionPopover* self);
+    static gboolean onLivePreviewDraw(GtkWidget* widget, cairo_t* cr, gpointer userData);
+    void refreshLivePreview() const;
 
     [[nodiscard]] unsigned int getComboBoxIndexForPaperSize(const std::optional<PaperSize>& paperSize) const;
 
@@ -85,9 +87,14 @@ private:
     // Sersif Board: Couleurs / Tableaux (0..8 presets + 9 custom) + En-tête (0..4) + Watermark (0..4)
     int selectedBoardIndex = 0;
     Color customBoardColor{0xffffffU};
-    int selectedHeaderStyle = 0;  // 0 = Aucun, 1..4 = Modèles
-    int selectedWmStyle = 0;      // 0 = Aucun, 1..4 = Modèles
+    int selectedHeaderStyle = 0;  // 0 = Aucun, 1..8 = Modèles
+    int selectedWmStyle = 0;      // 0 = Aucun, 1..8 = Modèles
     mutable GtkWidget* activeModalWindow = nullptr;
+    mutable GtkWidget* livePreviewArea = nullptr;
+    mutable GtkWidget* livePreviewSizeBadge = nullptr;
+    mutable GtkWidget* livePreviewBoardLbl = nullptr;
+    mutable GtkWidget* livePreviewRuleLbl = nullptr;
+    mutable GtkWidget* livePreviewBrandLbl = nullptr;
     xoj::util::GObjectSPtr<GSimpleAction> boardColorAction;
     xoj::util::GObjectSPtr<GSimpleAction> headerStyleAction;
     xoj::util::GObjectSPtr<GSimpleAction> wmStyleAction;

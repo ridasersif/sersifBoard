@@ -39,9 +39,25 @@ auto ToolbarModel::add(std::unique_ptr<ToolbarData> data) -> ToolbarData* {
 }
 
 auto ToolbarModel::parse(fs::path const& filepath, bool predefined, const Palette& colorPalette) -> bool {
+    gchar* rawData = nullptr;
+    gsize rawLen = 0;
+    if (!g_file_get_contents(char_cast(filepath.u8string().c_str()), &rawData, &rawLen, nullptr)) {
+        return false;
+    }
+
+    const gchar* parsePtr = rawData;
+    gsize parseLen = rawLen;
+    if (parseLen >= 3 && static_cast<unsigned char>(parsePtr[0]) == 0xEF &&
+        static_cast<unsigned char>(parsePtr[1]) == 0xBB && static_cast<unsigned char>(parsePtr[2]) == 0xBF) {
+        parsePtr += 3;
+        parseLen -= 3;
+    }
+
     GKeyFile* config = g_key_file_new();
     g_key_file_set_list_separator(config, ',');
-    if (!g_key_file_load_from_file(config, char_cast(filepath.u8string().c_str()), G_KEY_FILE_NONE, nullptr)) {
+    const gboolean loaded = g_key_file_load_from_data(config, parsePtr, parseLen, G_KEY_FILE_NONE, nullptr);
+    g_free(rawData);
+    if (!loaded) {
         g_key_file_free(config);
         return false;
     }

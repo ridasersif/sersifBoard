@@ -1,6 +1,7 @@
 #include "Control.h"
 
 #include <algorithm>  // for max
+#include <cctype>     // for tolower
 #include <cstdlib>    // for size_t
 #include <exception>  // for exce...
 #include <functional>  // for bind
@@ -39,6 +40,7 @@
 #include "control/settings/ViewModes.h"                          // for ViewM..
 #include "control/tools/TextEditor.h"                            // for Text...
 #include "control/xojfile/LoadHandler.h"                         // for Load...
+#include "control/xojfile/SaveHandler.h"                         // for Save...
 #include "control/zoom/ZoomControl.h"                            // for Zoom...
 #include "gui/FloatingToolbox.h"                                 // for Floa...
 #include "gui/MainWindow.h"                                      // for Main...
@@ -490,8 +492,9 @@ void Control::enableAutosave(bool enable) {
         this->autosaveTimeout = 0;
     }
 
-    if (enable) {
-        auto timeout = guint(settings->getAutosaveTimeout()) * 60U;
+    const bool vscodeMode = settings && settings->isSersifVscodeAutoSave();
+    if (enable || vscodeMode) {
+        const guint timeout = vscodeMode ? 12U : guint(settings->getAutosaveTimeout()) * 60U;
         this->autosaveTimeout = g_timeout_add_seconds(timeout, xoj::util::wrap_v<autosaveCallback>, this);
     }
 }
@@ -1772,6 +1775,10 @@ static std::unique_ptr<Document> createNewDocument(Control* ctrl, fs::path filep
 }
 
 void Control::newFile(fs::path filepath) {
+    if (filepath.empty() && !this->secondaryWorkspace && this->settings && this->settings->isSersifVscodeAutoSave()) {
+        this->createNewProjectTab();
+        return;
+    }
     this->close(
             [ctrl = this, filepath = std::move(filepath)](bool closed) {
                 if (closed) {
@@ -2078,6 +2085,15 @@ void Control::openFile(fs::path filepath, std::function<void(bool)> callback, in
         return;
     }
 
+    if (!forceOpen && !this->secondaryWorkspace && this->settings && this->settings->isSersifVscodeAutoSave()) {
+        auto ext = filepath.extension().string();
+        std::transform(ext.begin(), ext.end(), ext.begin(), [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+        if (ext == ".xopp" || ext == ".xoj") {
+            this->openProjectTab(std::move(filepath), std::move(callback), scrollToPage);
+            return;
+        }
+    }
+
     this->close(
             [ctrl = this, filepath = std::move(filepath), cb = std::move(callback), scrollToPage](bool closed) mutable {
                 if (closed) {
@@ -2111,6 +2127,17 @@ void Control::fileLoaded(int scrollToPage) {
     } else {
         zoom->updateZoomFitValue();
         zoom->setZoomFitMode(true);
+
+        const auto& tpl = settings->getPageTemplateSettings();
+        if (this->pageBackgroundChangeController && (tpl.getHeaderStyle() > 0 || tpl.getWmStyle() > 0)) {
+            this->pageBackgroundChangeController->applySersifBrandingToPage(0, tpl.getHeaderStyle(), tpl.getWmStyle());
+        }
+        if (this->doc && this->doc->getPageCount() > 0) {
+            if (PageRef p0 = this->doc->getPage(0)) {
+                const Color boardCol = p0->getBackgroundType().isSpecial() ? Color{0xFFFFFFU} : p0->getBackgroundColor();
+                applyAdaptivePaletteForBoardColor(boardCol, false);
+            }
+        }
     }
 
     updateWindowTitle();
@@ -2358,7 +2385,9 @@ void Control::updateWindowTitle() {
     std::string title{};  ///< Actually a UTF-8 string
 
     this->doc->lock_shared();
-    const fs::path& refPath = doc->getFilepath().empty() ? doc->getPdfFilepath() : doc->getFilepath();
+    const fs::path& refPath = !doc->getFilepath().empty()     ? doc->getFilepath() :
+                              !doc->getPdfFilepath().empty()  ? doc->getPdfFilepath() :
+                                                                this->activeDraftSessionPath;
     if (refPath.empty()) {
         title = _("Unsaved Document");
     } else {
@@ -2369,7 +2398,7 @@ void Control::updateWindowTitle() {
             title += "*";
         }
 
-        if (settings->isFilepathInTitlebarShown()) {
+        if (settings->isFilepathInTitlebarShown() && !isSersifSessionDraftPath(refPath)) {
             title += std::string("[") + char_cast(refPath.parent_path().u8string().c_str()) + "] - ";
         }
         title += char_cast(refPath.filename().u8string());
@@ -2377,6 +2406,7 @@ void Control::updateWindowTitle() {
     this->doc->unlock_shared();
 
     this->win->setDocumentDisplayTitle(title);
+    this->notifyProjectUiRefresh();
 
     title += " - Sersif Board";
 
@@ -2495,14 +2525,516 @@ void Control::resetSavedStatus() {
     auto filepath = this->doc->getFilepath();
     this->doc->unlock_shared();
 
+    if (!filepath.empty() && !this->activeDraftSessionPath.empty() &&
+        this->activeDraftSessionPath != filepath) {
+        fs::path oldDraft = this->activeDraftSessionPath;
+        this->activeDraftSessionPath.clear();
+        this->renameOpenProjectTab(oldDraft, filepath);
+        std::error_code ec;
+        if (fs::exists(oldDraft, ec)) {
+            fs::remove(oldDraft, ec);
+        }
+    } else if (!filepath.empty()) {
+        this->registerProjectTabPath(filepath, true);
+    }
+
     this->undoRedo->documentSaved();
     RecentManager::addRecentFileFilename(filepath);
     this->updateWindowTitle();
+    this->notifyProjectUiRefresh();
+}
+
+namespace {
+std::string pathToUtf8Std(const fs::path& p) {
+    auto u8 = p.u8string();
+    return std::string(reinterpret_cast<const char*>(u8.data()), u8.size());
+}
+fs::path utf8ToPathStd(const std::string& s) {
+    return fs::path(std::u8string_view(reinterpret_cast<const char8_t*>(s.data()), s.size()));
+}
+bool atomicWriteDocumentSync(Document* doc, const fs::path& targetPath) {
+    if (!doc || targetPath.empty()) {
+        return false;
+    }
+    std::error_code ec;
+    if (targetPath.has_parent_path()) {
+        fs::create_directories(targetPath.parent_path(), ec);
+    }
+    SaveHandler handler;
+    doc->lock_shared();
+    handler.prepareSave(doc, targetPath);
+    doc->unlock_shared();
+
+    fs::path tempFile = targetPath;
+    tempFile += u8"~";
+    handler.saveTo(tempFile);
+
+    doc->lock();
+    handler.updateDocumentInfo(doc);
+    doc->unlock();
+
+    if (!handler.getErrorMessage().empty()) {
+        fs::remove(tempFile, ec);
+        return false;
+    }
+    try {
+        if (fs::exists(targetPath, ec)) {
+            fs::path swapFile = targetPath;
+            swapFile += u8".swap";
+            Util::safeRenameFile(targetPath, swapFile);
+            Util::safeRenameFile(tempFile, targetPath);
+            fs::remove(swapFile, ec);
+        } else {
+            Util::safeRenameFile(tempFile, targetPath);
+        }
+        return true;
+    } catch (const fs::filesystem_error& e) {
+        g_warning("atomicWriteDocumentSync failed for %s: %s", char_cast(targetPath.u8string().c_str()), e.what());
+        return false;
+    }
+}
+}  // namespace
+
+fs::path Control::getSersifSessionsDir() { return Util::getConfigSubfolder("sessions"); }
+
+bool Control::isSersifSessionDraftPath(const fs::path& p) {
+    if (p.empty()) {
+        return false;
+    }
+    std::error_code ec;
+    fs::path sessDir = fs::weakly_canonical(getSersifSessionsDir(), ec);
+    fs::path parent = fs::weakly_canonical(p.parent_path(), ec);
+    return !sessDir.empty() && parent == sessDir;
+}
+
+fs::path Control::getEffectiveProjectPath() const {
+    if (this->doc) {
+        fs::path fp = this->doc->getFilepath();
+        if (!fp.empty()) {
+            return fp;
+        }
+    }
+    return this->activeDraftSessionPath;
+}
+
+void Control::notifyProjectUiRefresh() const {
+    if (this->projectUiRefreshCb) {
+        this->projectUiRefreshCb();
+    }
+}
+
+void Control::registerProjectTabPath(const fs::path& p, bool makeActive) {
+    if (!this->settings || p.empty()) {
+        return;
+    }
+    std::string utf8 = pathToUtf8Std(p);
+    auto tabs = this->settings->getSersifOpenProjects();
+    if (std::find(tabs.begin(), tabs.end(), utf8) == tabs.end()) {
+        tabs.push_back(utf8);
+        this->settings->setSersifOpenProjects(tabs);
+    }
+    if (makeActive) {
+        this->settings->setSersifActiveProject(utf8);
+    }
+}
+
+void Control::renameOpenProjectTab(const fs::path& oldPath, const fs::path& newPath) {
+    remapMovedProjectPaths(oldPath, newPath);
+}
+
+void Control::remapMovedProjectPaths(const fs::path& oldPath, const fs::path& newPath) {
+    if (!this->settings || oldPath.empty() || newPath.empty()) {
+        return;
+    }
+    auto toLowerKey = [](const fs::path& p) -> std::string {
+        std::string s = pathToUtf8Std(p.lexically_normal());
+        std::replace(s.begin(), s.end(), '\\', '/');
+        while (s.size() > 1 && s.back() == '/') {
+            s.pop_back();
+        }
+        std::transform(s.begin(), s.end(), s.begin(), [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+        return s;
+    };
+    auto remapOne = [&](const fs::path& candidate, fs::path& outMapped) -> bool {
+        if (candidate.empty()) {
+            return false;
+        }
+        std::string candKey = toLowerKey(candidate);
+        std::string oldKey = toLowerKey(oldPath);
+        if (candKey == oldKey) {
+            outMapped = newPath;
+            return true;
+        }
+        if (candKey.size() > oldKey.size() && candKey.compare(0, oldKey.size(), oldKey) == 0 &&
+            candKey[oldKey.size()] == '/') {
+            std::string relUtf8 = pathToUtf8Std(candidate.lexically_normal());
+            std::replace(relUtf8.begin(), relUtf8.end(), '\\', '/');
+            std::string tail = relUtf8.substr(oldKey.size() + 1);
+            outMapped = newPath / utf8ToPathStd(tail);
+            return true;
+        }
+        return false;
+    };
+
+    auto tabs = this->settings->getSersifOpenProjects();
+    std::vector<std::string> dedup;
+    for (const auto& t: tabs) {
+        if (t.empty()) {
+            continue;
+        }
+        fs::path mapped;
+        std::string nextStr = remapOne(utf8ToPathStd(t), mapped) ? pathToUtf8Std(mapped) : t;
+        if (!nextStr.empty() && std::find(dedup.begin(), dedup.end(), nextStr) == dedup.end()) {
+            dedup.push_back(nextStr);
+        }
+    }
+    this->settings->setSersifOpenProjects(dedup);
+
+    std::string activeStr = this->settings->getSersifActiveProject();
+    fs::path mappedActiveSetting;
+    if (!activeStr.empty() && remapOne(utf8ToPathStd(activeStr), mappedActiveSetting)) {
+        this->settings->setSersifActiveProject(pathToUtf8Std(mappedActiveSetting));
+    }
+
+    fs::path cur = getEffectiveProjectPath();
+    fs::path mappedDoc;
+    if (!cur.empty() && remapOne(cur, mappedDoc) && this->doc && !isSersifSessionDraftPath(mappedDoc)) {
+        this->doc->lock();
+        this->doc->setFilepath(mappedDoc);
+        this->doc->unlock();
+        this->updateWindowTitle();
+    }
+    this->notifyProjectUiRefresh();
+}
+
+bool Control::flushCurrentWorkspaceSaveSync() {
+    if (this->secondaryWorkspace || !this->doc) {
+        return false;
+    }
+    this->clearSelectionEndText();
+
+    fs::path target = getEffectiveProjectPath();
+    if (target.empty()) {
+        fs::path sessDir = getSersifSessionsDir();
+        for (int n = 1; n <= 999; ++n) {
+            fs::path cand = sessDir / ("Brouillon-" + std::to_string(n) + ".xopp");
+            std::error_code ec;
+            if (!fs::exists(cand, ec)) {
+                target = cand;
+                break;
+            }
+        }
+        if (target.empty()) {
+            target = sessDir / "Brouillon-1.xopp";
+        }
+        this->activeDraftSessionPath = target;
+    }
+
+    this->registerProjectTabPath(target, true);
+
+    std::error_code ec;
+    const bool needsSave = (this->undoRedo && this->undoRedo->isChanged()) || !fs::exists(target, ec);
+    if (!needsSave) {
+        return true;
+    }
+
+    if (atomicWriteDocumentSync(this->doc, target)) {
+        if (this->undoRedo) {
+            this->undoRedo->documentAutosaved();
+            this->undoRedo->documentSaved();
+        }
+        if (!isSersifSessionDraftPath(target)) {
+            RecentManager::addRecentFileFilename(target);
+        }
+        this->deleteLastAutosaveFile();
+        this->updateWindowTitle();
+        this->notifyProjectUiRefresh();
+        return true;
+    }
+    return false;
+}
+
+void Control::onVscodeAutosaveDone(const fs::path& savedTarget) {
+    if (!this->doc) {
+        return;
+    }
+    if (this->undoRedo) {
+        this->undoRedo->documentSaved();
+    }
+    if (!savedTarget.empty() && !isSersifSessionDraftPath(savedTarget)) {
+        RecentManager::addRecentFileFilename(savedTarget);
+    }
+    this->deleteLastAutosaveFile();
+    this->updateWindowTitle();
+    this->notifyProjectUiRefresh();
+}
+
+void Control::openProjectTab(const fs::path& projectPath, std::function<void(bool)> callback, int scrollToPage) {
+    if (projectPath.empty()) {
+        callback(false);
+        return;
+    }
+    std::error_code ec;
+    fs::path cur = getEffectiveProjectPath();
+    if (!cur.empty() && fs::equivalent(cur, projectPath, ec)) {
+        callback(true);
+        return;
+    }
+
+    this->flushCurrentWorkspaceSaveSync();
+    this->registerProjectTabPath(projectPath, true);
+
+    const bool isDraft = isSersifSessionDraftPath(projectPath);
+    this->openXoppFile(
+            projectPath, scrollToPage,
+            [ctrl = this, projectPath, isDraft, cb = std::move(callback)](bool ok) mutable {
+                if (ok) {
+                    if (isDraft) {
+                        ctrl->doc->lock();
+                        ctrl->doc->setFilepath("");
+                        ctrl->doc->unlock();
+                        ctrl->setActiveDraftSessionPath(projectPath);
+                    } else {
+                        ctrl->setActiveDraftSessionPath(fs::path{});
+                    }
+                    ctrl->registerProjectTabPath(projectPath, true);
+                    ctrl->updateWindowTitle();
+                    ctrl->notifyProjectUiRefresh();
+                }
+                cb(ok);
+            });
+}
+
+void Control::createNewProjectTab(const fs::path& namedPath, bool flushOld) {
+    if (this->secondaryWorkspace) {
+        return;
+    }
+    if (flushOld) {
+        this->flushCurrentWorkspaceSaveSync();
+    }
+
+    fs::path target = namedPath;
+    if (target.empty()) {
+        std::string wsUtf8 = this->settings ? this->settings->getSersifWorkspaceFolder() : "";
+        fs::path targetDir = !wsUtf8.empty() ? utf8ToPathStd(wsUtf8) : getSersifSessionsDir();
+        std::error_code ec;
+        fs::create_directories(targetDir, ec);
+        auto openTabs = this->settings ? this->settings->getSersifOpenProjects() : std::vector<std::string>{};
+        for (int n = 1; n <= 999; ++n) {
+            fs::path cand = targetDir / ("Cours_" + std::to_string(n) + ".xopp");
+            std::string candUtf8 = pathToUtf8Std(cand);
+            if (!fs::exists(cand, ec) && std::find(openTabs.begin(), openTabs.end(), candUtf8) == openTabs.end()) {
+                target = cand;
+                break;
+            }
+        }
+        if (target.empty()) {
+            target = targetDir / "Cours_1.xopp";
+        }
+    }
+
+    const bool isDraft = isSersifSessionDraftPath(target);
+    this->activeDraftSessionPath = isDraft ? target : fs::path{};
+    auto newDoc = createNewDocument(this, isDraft ? fs::path{} : target, std::nullopt);
+    this->replaceDocument(std::move(newDoc), -1);
+
+    atomicWriteDocumentSync(this->doc, target);
+    if (this->undoRedo) {
+        this->undoRedo->documentAutosaved();
+        this->undoRedo->documentSaved();
+    }
+    this->registerProjectTabPath(target, true);
+    this->updateWindowTitle();
+    this->notifyProjectUiRefresh();
+}
+
+void Control::closeProjectTab(const fs::path& tabPath) {
+    if (!this->settings || tabPath.empty()) {
+        return;
+    }
+    std::error_code ec;
+    fs::path cur = getEffectiveProjectPath();
+    const bool closingActive = !cur.empty() && (cur == tabPath || fs::equivalent(cur, tabPath, ec));
+
+    if (closingActive) {
+        this->flushCurrentWorkspaceSaveSync();
+    }
+
+    auto tabs = this->settings->getSersifOpenProjects();
+    std::string targetUtf8 = pathToUtf8Std(tabPath);
+    size_t removedIdx = npos;
+    std::vector<std::string> remaining;
+    for (size_t i = 0; i < tabs.size(); ++i) {
+        fs::path tp = utf8ToPathStd(tabs[i]);
+        if (tabs[i] == targetUtf8 || fs::equivalent(tp, tabPath, ec)) {
+            if (removedIdx == npos) {
+                removedIdx = i;
+            }
+        } else {
+            remaining.push_back(tabs[i]);
+        }
+    }
+    this->settings->setSersifOpenProjects(remaining);
+
+    // If closing an unused/closed session draft tab, remove draft file ONLY when user explicitly clicked X
+    if (isSersifSessionDraftPath(tabPath) && fs::exists(tabPath, ec)) {
+        fs::remove(tabPath, ec);
+    }
+
+    if (closingActive) {
+        this->activeDraftSessionPath.clear();
+        if (!remaining.empty()) {
+            size_t startIdx = std::min(removedIdx == npos ? 0 : removedIdx, remaining.size() - 1);
+            for (size_t offset = 0; offset < remaining.size(); ++offset) {
+                size_t nextIdx = (startIdx + offset) % remaining.size();
+                fs::path nextPath = utf8ToPathStd(remaining[nextIdx]);
+                if (fs::exists(nextPath, ec)) {
+                    const bool isDraft = isSersifSessionDraftPath(nextPath);
+                    this->settings->setSersifActiveProject(remaining[nextIdx]);
+                    this->notifyProjectUiRefresh();
+                    this->openXoppFile(
+                            nextPath, -1, [ctrl = this, nextPath, isDraft](bool ok) {
+                                if (ok) {
+                                    if (isDraft) {
+                                        ctrl->doc->lock();
+                                        ctrl->doc->setFilepath("");
+                                        ctrl->doc->unlock();
+                                        ctrl->setActiveDraftSessionPath(nextPath);
+                                    } else {
+                                        ctrl->setActiveDraftSessionPath(fs::path{});
+                                    }
+                                    ctrl->updateWindowTitle();
+                                    ctrl->notifyProjectUiRefresh();
+                                }
+                            });
+                    return;
+                }
+            }
+        }
+        // All real tabs closed: detach old doc so it is NOT re-added to tabs, and open an internal session draft
+        if (this->doc) {
+            this->doc->lock();
+            this->doc->setFilepath("");
+            this->doc->unlock();
+        }
+        if (this->undoRedo) {
+            this->undoRedo->documentAutosaved();
+            this->undoRedo->documentSaved();
+        }
+        fs::path sessDir = getSersifSessionsDir();
+        fs::path draftTarget = sessDir / "Brouillon-1.xopp";
+        for (int n = 1; n <= 999; ++n) {
+            fs::path cand = sessDir / ("Brouillon-" + std::to_string(n) + ".xopp");
+            if (!fs::exists(cand, ec)) {
+                draftTarget = cand;
+                break;
+            }
+        }
+        this->createNewProjectTab(draftTarget, false);
+    } else {
+        this->notifyProjectUiRefresh();
+    }
+}
+
+void Control::closeProjectTabsUnderPath(const fs::path& pathOrDir) {
+    if (!this->settings || pathOrDir.empty()) {
+        return;
+    }
+    auto toLowerKey = [](const fs::path& p) -> std::string {
+        std::string s = pathToUtf8Std(p.lexically_normal());
+        std::replace(s.begin(), s.end(), '\\', '/');
+        while (s.size() > 1 && s.back() == '/') {
+            s.pop_back();
+        }
+        std::transform(s.begin(), s.end(), s.begin(), [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+        return s;
+    };
+    std::string targetKey = toLowerKey(pathOrDir);
+    auto matchesTarget = [&](const fs::path& candidate) -> bool {
+        if (candidate.empty()) {
+            return false;
+        }
+        std::error_code ec;
+        if (fs::equivalent(candidate, pathOrDir, ec)) {
+            return true;
+        }
+        std::string ck = toLowerKey(candidate);
+        if (ck == targetKey) {
+            return true;
+        }
+        return ck.size() > targetKey.size() && ck.compare(0, targetKey.size(), targetKey) == 0 &&
+               ck[targetKey.size()] == '/';
+    };
+
+    auto tabs = this->settings->getSersifOpenProjects();
+    std::vector<std::string> remaining;
+    for (const auto& t: tabs) {
+        if (!t.empty() && !matchesTarget(utf8ToPathStd(t))) {
+            remaining.push_back(t);
+        }
+    }
+    this->settings->setSersifOpenProjects(remaining);
+
+    fs::path cur = getEffectiveProjectPath();
+    if (!cur.empty() && matchesTarget(cur)) {
+        // Detach deleted file immediately so Auto-Save / flush never recreates it
+        this->activeDraftSessionPath.clear();
+        if (this->doc) {
+            this->doc->lock();
+            this->doc->setFilepath("");
+            this->doc->unlock();
+        }
+        if (this->undoRedo) {
+            this->undoRedo->documentAutosaved();
+            this->undoRedo->documentSaved();
+        }
+
+        std::error_code ec;
+        for (const auto& r: remaining) {
+            fs::path nextPath = utf8ToPathStd(r);
+            if (fs::exists(nextPath, ec)) {
+                const bool isDraft = isSersifSessionDraftPath(nextPath);
+                this->settings->setSersifActiveProject(r);
+                this->openXoppFile(
+                        nextPath, -1, [ctrl = this, nextPath, isDraft](bool ok) {
+                            if (ok) {
+                                if (isDraft) {
+                                    ctrl->doc->lock();
+                                    ctrl->doc->setFilepath("");
+                                    ctrl->doc->unlock();
+                                    ctrl->setActiveDraftSessionPath(nextPath);
+                                } else {
+                                    ctrl->setActiveDraftSessionPath(fs::path{});
+                                }
+                                ctrl->updateWindowTitle();
+                                ctrl->notifyProjectUiRefresh();
+                            }
+                        });
+                return;
+            }
+        }
+        fs::path sessDir = getSersifSessionsDir();
+        fs::path draftTarget = sessDir / "Brouillon-1.xopp";
+        for (int n = 1; n <= 999; ++n) {
+            fs::path cand = sessDir / ("Brouillon-" + std::to_string(n) + ".xopp");
+            if (!fs::exists(cand, ec)) {
+                draftTarget = cand;
+                break;
+            }
+        }
+        this->createNewProjectTab(draftTarget, false);
+    } else {
+        this->notifyProjectUiRefresh();
+    }
 }
 
 void Control::quit(bool allowCancel) {
     g_message("Quitting");
     auto startMainClose = [this, allowCancel]() {
+        const bool vscodeAutoSave = this->settings && this->settings->isSersifVscodeAutoSave();
+        if (vscodeAutoSave && !this->secondaryWorkspace) {
+            this->flushCurrentWorkspaceSaveSync();
+        }
         auto afterClosed = [this, allowCancel](bool closed) {
             if (!closed) {
                 g_message("Closing document failed or cancelled");
@@ -2528,7 +3060,7 @@ void Control::quit(bool allowCancel) {
             }
         };
 
-        this->close(std::move(afterClosed), true, allowCancel);
+        this->close(std::move(afterClosed), true, allowCancel, vscodeAutoSave);
     };
 
     if (allowCancel && this->win && this->win->getPdfXournal()) {
@@ -3199,7 +3731,8 @@ void Control::applyAdaptivePaletteForBoardColor(Color boardColor, bool forceSetD
         const bool isGreenBoard = (g > r + 18) && (g >= b + 8);
         const bool isNavyBoard = (!isGreenBoard) && (b > r + 14) && (b >= g);
         const bool isChalkDustSlate =
-                (boardColor == Color{0x1c1e22U} || boardColor == Color{0x2e3334U});
+                ((boardColor.red == 0x1cU && boardColor.green == 0x1eU && boardColor.blue == 0x22U) ||
+                 (boardColor.red == 0x2eU && boardColor.green == 0x33U && boardColor.blue == 0x34U));
         if (isGreenBoard) {
             // Tableau Vert (Craie haute lisibilité)
             colors.emplace_back(0, "Texte principal — Craie blanche", Color{0xFFFFFFU});

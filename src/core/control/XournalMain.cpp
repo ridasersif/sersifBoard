@@ -13,8 +13,10 @@
 #include <optional>   // for optional, nullopt
 #include <sstream>    // for stringstream
 #include <stdexcept>  // for runtime_error
-#include <string>     // for string, basic_string
-#include <vector>     // for vector
+#include <string>        // for string, basic_string
+#include <string_view>   // for string_view
+#include <system_error>  // for error_code
+#include <vector>        // for vector
 
 #include <gio/gio.h>      // for GApplication, G_APPLICATION
 #include <glib-object.h>  // for G_CALLBACK, g_signal_con...
@@ -89,6 +91,7 @@ auto migrateSettings() -> MigrateResult {
 
     if (!fs::exists(newConfigPath)) {
         const std::array oldPaths = {
+                Util::getConfigFolder().parent_path() / "xournalpp",
                 Util::getConfigFolder().parent_path() / "com.github.xournalpp.xournalpp",
                 Util::getConfigFolder().parent_path() / "com.github.xournalpp.xournalpp.exe",
                 Util::GFilename(g_get_home_dir()).toPath().value_or(fs::path()) / ".xournalpp",
@@ -326,7 +329,7 @@ void ensure_input_model_compatibility() {
  */
 auto findResourcePath(const fs::path& searchFile) -> fs::path {
     auto search_for = [&searchFile](fs::path start) -> std::optional<fs::path> {
-        constexpr auto* postfix = "share/xournalpp";
+        constexpr auto* postfix = "share/sersif-board";
         /// 1. relative install
         /// 2. windows install
         /// 3. build dir
@@ -430,15 +433,34 @@ void on_startup(GApplication* application, XMPtr app_data) {
 
     app_data->gladePath = std::make_unique<GladeSearchpath>();
     initResourcePath(app_data->gladePath.get(), "ui/about.glade");
-    initResourcePath(app_data->gladePath.get(), "ui/xournalpp.css", false);
+    initResourcePath(app_data->gladePath.get(), "ui/sersifboard.css", false);
     initResourcePath(app_data->gladePath.get(), "ui/toolbar.ini", false);
 
     app_data->control = std::make_unique<Control>(application, app_data->gladePath.get());
 
+    std::error_code ec;
+    bool settingsUpdated = false;
     auto& globalLatexTemplatePath = app_data->control->getSettings()->latexSettings.globalTemplatePath;
-    if (globalLatexTemplatePath.empty()) {
-        globalLatexTemplatePath = findResourcePath("resources/") / "default_template.tex";
-        g_message("Using default latex template in %s", globalLatexTemplatePath.string().c_str());
+    if (globalLatexTemplatePath.empty() || !fs::exists(globalLatexTemplatePath, ec)) {
+        if (auto resDir = findResourcePath("resources/"); !resDir.empty()) {
+            globalLatexTemplatePath = resDir / "default_template.tex";
+            g_message("Using default latex template in %s", globalLatexTemplatePath.string().c_str());
+            settingsUpdated = true;
+        }
+    }
+    const auto& curPalette = app_data->control->getSettings()->getColorPaletteSetting();
+    if (!curPalette.empty() && !fs::exists(curPalette, ec)) {
+        auto fallbackPalette = Util::getBuiltInPaletteDirectoryPath() / "xournalpp.gpl";
+        if (!fs::exists(fallbackPalette, ec)) {
+            fallbackPalette = Util::getBuiltInPaletteDirectoryPath() / DEFAULT_PALETTE_FILE;
+        }
+        if (fs::exists(fallbackPalette, ec)) {
+            app_data->control->getSettings()->setColorPaletteSetting(fallbackPalette);
+            app_data->control->loadPaletteFromSettings();
+            settingsUpdated = true;
+        }
+    }
+    if (settingsUpdated) {
         app_data->control->getSettings()->save();
     }
 
@@ -470,6 +492,32 @@ void on_startup(GApplication* application, XMPtr app_data) {
         } catch (const fs::filesystem_error& e) {
             g_warning("Unable to convert path %s to absolute path: %s", app_data->optFilename[0], e.what());
         }
+    } else if (app_data->control->getSettings()->isSersifVscodeAutoSave()) {
+        auto* settings = app_data->control->getSettings();
+        auto rawTabs = settings->getSersifOpenProjects();
+        std::vector<std::string> validTabs;
+        std::error_code err;
+        for (const auto& t: rawTabs) {
+            fs::path tp(std::u8string_view(reinterpret_cast<const char8_t*>(t.data()), t.size()));
+            if (fs::exists(tp, err)) {
+                validTabs.push_back(t);
+            }
+        }
+        settings->setSersifOpenProjects(validTabs);
+        const std::string& activeStr = settings->getSersifActiveProject();
+        if (!activeStr.empty()) {
+            fs::path ap(std::u8string_view(reinterpret_cast<const char8_t*>(activeStr.data()), activeStr.size()));
+            if (fs::exists(ap, err)) {
+                p = ap;
+            }
+        }
+        if (p.empty() && !validTabs.empty()) {
+            const std::string& firstStr = validTabs.front();
+            fs::path fp(std::u8string_view(reinterpret_cast<const char8_t*>(firstStr.data()), firstStr.size()));
+            if (fs::exists(fp, err)) {
+                p = fp;
+            }
+        }
     } else if (app_data->control->getSettings()->isAutoloadMostRecent()) {
         auto most_recent = RecentManager::getMostRecent();
         if (most_recent) {
@@ -489,9 +537,46 @@ void on_startup(GApplication* application, XMPtr app_data) {
         }
     }
 
+    const fs::path openingPath = p;
     app_data->control->openFileWithoutSavingTheCurrentDocument(
             std::move(p), app_data->attachMode, app_data->openAtPageNumber - 1,
-            [ctrl = app_data->control.get(), app = GTK_APPLICATION(application)](bool) {
+            [ctrl = app_data->control.get(), app = GTK_APPLICATION(application), openingPath](bool ok) {
+                if (!openingPath.empty() && ok) {
+                    if (Control::isSersifSessionDraftPath(openingPath)) {
+                        ctrl->getDocument()->lock();
+                        ctrl->getDocument()->setFilepath("");
+                        ctrl->getDocument()->unlock();
+                        ctrl->setActiveDraftSessionPath(openingPath);
+                    }
+                    ctrl->registerProjectTabPath(openingPath, true);
+                } else if (openingPath.empty() && ctrl->getSettings()->isSersifVscodeAutoSave()) {
+                    const std::string& wsStr = ctrl->getSettings()->getSersifWorkspaceFolder();
+                    fs::path wsDir = !wsStr.empty() ?
+                                             fs::path(std::u8string_view(reinterpret_cast<const char8_t*>(wsStr.data()),
+                                                                         wsStr.size())) :
+                                             Control::getSersifSessionsDir();
+                    std::error_code dirEc;
+                    fs::create_directories(wsDir, dirEc);
+                    fs::path initFile;
+                    for (int n = 1; n <= 999; ++n) {
+                        fs::path cand = wsDir / ("Cours_" + std::to_string(n) + ".xopp");
+                        if (!fs::exists(cand, dirEc)) {
+                            initFile = cand;
+                            break;
+                        }
+                    }
+                    if (initFile.empty()) {
+                        initFile = wsDir / "Cours_1.xopp";
+                    }
+                    ctrl->getDocument()->lock();
+                    ctrl->getDocument()->setFilepath(initFile);
+                    ctrl->getDocument()->unlock();
+                    ctrl->registerProjectTabPath(initFile, true);
+                    ctrl->flushCurrentWorkspaceSaveSync();
+                }
+                ctrl->updateWindowTitle();
+                ctrl->notifyProjectUiRefresh();
+
                 ctrl->getScheduler()->start();
 
                 checkForEmergencySave(ctrl);
@@ -605,9 +690,9 @@ void XournalMain::initLocalisation() {
 auto XournalMain::run(int argc, char** argv) -> int {
 
     XournalMainPrivate app_data;
-    GtkApplication* app = gtk_application_new("com.github.xournalpp.xournalpp", APP_FLAGS);
+    GtkApplication* app = gtk_application_new("ma.sersifacademie.sersifboard", APP_FLAGS);
     g_object_set(G_OBJECT(app), "register-session", true, nullptr);  // Needed for opening files on MacOS from Finder
-    g_set_prgname("com.github.xournalpp.xournalpp");
+    g_set_prgname("ma.sersifacademie.sersifboard");
     g_signal_connect(app, "activate", G_CALLBACK(&on_activate), &app_data);
     g_signal_connect(app, "command-line", G_CALLBACK(&on_command_line), &app_data);
     g_signal_connect(app, "open", G_CALLBACK(&on_open_files), &app_data);
@@ -620,7 +705,7 @@ auto XournalMain::run(int argc, char** argv) -> int {
                           GOptionEntry{G_OPTION_REMAINING, 0, 0, G_OPTION_ARG_FILENAME_ARRAY, &app_data.optFilename,
                                        "<input>", nullptr},
                           GOptionEntry{"version", 0, 0, G_OPTION_ARG_NONE, &app_data.showVersion,
-                                       _("Get version of xournalpp"), nullptr},
+                                       _("Get version of Sersif Board"), nullptr},
                           GOptionEntry{"disable-audio", 0, 0, G_OPTION_ARG_NONE, &app_data.disableAudio,
                                        _("Disable audio for this session"), nullptr},
                           GOptionEntry{"attach-mode", 0, 0, G_OPTION_ARG_NONE, &app_data.attachMode,

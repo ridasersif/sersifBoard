@@ -4,10 +4,12 @@
 
 #include "control/Control.h"              // for Control
 #include "control/jobs/Job.h"             // for JOB_TYPE_AUTOSAVE, JobType
+#include "control/settings/Settings.h"    // for Settings
 #include "control/xojfile/SaveHandler.h"  // for SaveHandler
 #include "model/Document.h"               // for Document
 #include "undo/UndoRedoHandler.h"         // for UndoRedoHandler
 #include "util/PathUtil.h"                // for clearExtensions, getAutosav...
+#include "util/Util.h"                    // for execInUiThread
 #include "util/XojMsgBox.h"               // for XojMsgBox
 #include "util/i18n.h"                    // for FS, _F
 
@@ -28,17 +30,27 @@ void AutosaveJob::run() {
     control->getUndoRedoHandler()->documentAutosaved();
 
     Document* doc = control->getDocument();
+    const bool vscodeAutoSave = control->getSettings() && control->getSettings()->isSersifVscodeAutoSave();
 
     doc->lock_shared();
-    auto filepath = doc->getFilepath();
+    auto docPath = doc->getFilepath();
+    fs::path draftPath = control->getActiveDraftSessionPath();
+    fs::path filepath = !docPath.empty() ? docPath : draftPath;
 
-    if (filepath.empty()) {
-        filepath = Util::getAutosaveFilepath();
-    } else {
-        filepath.replace_filename(fs::path(".") += filepath.filename());
+    const bool directWorkspaceTarget = vscodeAutoSave && !filepath.empty();
+    if (!directWorkspaceTarget) {
+        if (docPath.empty()) {
+            filepath = Util::getAutosaveFilepath();
+        } else {
+            filepath = docPath;
+            filepath.replace_filename(fs::path(".") += filepath.filename());
+        }
+        Util::clearExtensions(filepath);
+        filepath += ".autosave.xopp";
+    } else if (filepath.has_parent_path()) {
+        std::error_code ec;
+        fs::create_directories(filepath.parent_path(), ec);
     }
-    Util::clearExtensions(filepath);
-    filepath += ".autosave.xopp";
 
     handler.prepareSave(doc, filepath);
     doc->unlock_shared();
@@ -55,6 +67,8 @@ void AutosaveJob::run() {
 
     this->error = handler.getErrorMessage();
     if (!this->error.empty()) {
+        std::error_code ec;
+        fs::remove(tempfile, ec);
         callAfterRun();
     } else {
         try {
@@ -68,7 +82,12 @@ void AutosaveJob::run() {
             } else {
                 Util::safeRenameFile(tempfile, filepath);
             }
-            control->setLastAutosaveFile(filepath);
+            if (directWorkspaceTarget) {
+                Control* ctrl = this->control;
+                Util::execInUiThread([ctrl, filepath]() { ctrl->onVscodeAutosaveDone(filepath); });
+            } else {
+                control->setLastAutosaveFile(filepath);
+            }
         } catch (const fs::filesystem_error& e) {
             auto fmtstr = _F("Could not rename autosave file from \"{1}\" to \"{2}\": {3}");
             this->error = FS(fmtstr % tempfile.u8string() % filepath.u8string() % e.what());

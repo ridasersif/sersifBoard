@@ -1,1 +1,8 @@
-<svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" style="stroke:#334155;stroke-opacity:1"/><path style="stroke:#334155;stroke-opacity:1" d="M14 2v6h6"/><path style="fill:#ed1b24;fill-opacity:1;stroke:#ed1b24;stroke-width:1.73427;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1" d="M2.867 8.867h8.266v3.266H2.867z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M11.5 21H5.5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8l4.5 4.5V11" fill="#1e293b" fill-opacity="0.10"/>
+  <path d="M11.5 21H5.5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8l4.5 4.5V11" stroke="#1e293b" stroke-width="1.85"/>
+  <path d="M13.5 3v4.5H18" stroke="#1e293b" stroke-width="1.75"/>
+  <path d="M7 11.5h4.5M7 15h3" stroke="#1e293b" stroke-opacity="0.75" stroke-width="1.65"/>
+  <rect x="12" y="13" width="10" height="8.5" rx="3" fill="#e11d48"/>
+  <path d="M15 19l4-4m0 0h-3.2m3.2 0v3.2" stroke="#ffffff" stroke-width="1.8"/>
+</svg>

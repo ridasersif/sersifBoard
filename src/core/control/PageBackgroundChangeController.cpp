@@ -46,6 +46,13 @@
 
 PageBackgroundChangeController::PageBackgroundChangeController(Control* control):
         control(control), pageTypeForNewPages(control->getSettings()->getPageTemplateSettings().getPageInsertType()) {
+    const auto& tpl = control->getSettings()->getPageTemplateSettings();
+    if (!tpl.isCopyLastPageSize()) {
+        this->paperSizeForNewPages = PaperSize(tpl);
+    }
+    this->boardColorForNewPages = tpl.getBackgroundColor();
+    this->headerStyleForNewPages = tpl.getHeaderStyle();
+    this->wmStyleForNewPages = tpl.getWmStyle();
     registerListener(control);
 }
 

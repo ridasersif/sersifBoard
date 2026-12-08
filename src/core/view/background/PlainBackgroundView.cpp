@@ -129,7 +129,7 @@ xoj::util::CairoSurfaceSPtr loadBrandPhotoSurface(const char* filename, Color fa
     std::vector<fs::path> candidates = {
             Util::getDataSubfolder("ui/branding") / filename,
             fs::current_path() / "ui" / "branding" / filename,
-            fs::current_path() / "share" / "xournalpp" / "ui" / "branding" / filename,
+            fs::current_path() / "share" / "sersif-board" / "ui" / "branding" / filename,
     };
     for (const auto& candidate: candidates) {
         std::error_code ec;
@@ -150,32 +150,36 @@ xoj::util::CairoSurfaceSPtr loadBrandPhotoSurface(const char* filename, Color fa
     return buildChalkboardSurface(fallbackColor, fallbackSeed);
 }
 
+constexpr bool sameRgb(Color a, Color b) {
+    return a.red == b.red && a.green == b.green && a.blue == b.blue;
+}
+
 cairo_surface_t* getCachedChalkboardTexture(Color c) {
-    if (c == CHALK_GREEN_COLOR) {
+    if (sameRgb(c, CHALK_GREEN_COLOR)) {
         static const xoj::util::CairoSurfaceSPtr tex =
                 loadBrandPhotoSurface("board-vert-craie.png", CHALK_GREEN_COLOR, 0x53451FU);
         return tex.get();
     }
-    if (c == CHALK_BLACK_COLOR) {
+    if (sameRgb(c, CHALK_BLACK_COLOR)) {
         static const xoj::util::CairoSurfaceSPtr tex = buildChalkboardSurface(CHALK_BLACK_COLOR, 0xB1AC9U);
         return tex.get();
     }
-    if (c == CHALK_SLATE_COLOR) {
+    if (sameRgb(c, CHALK_SLATE_COLOR)) {
         static const xoj::util::CairoSurfaceSPtr tex =
                 loadBrandPhotoSurface("board-ardoise-craie.png", CHALK_SLATE_COLOR, 0xA4D015U);
         return tex.get();
     }
-    if (c == CHALK_NAVY_COLOR) {
+    if (sameRgb(c, CHALK_NAVY_COLOR)) {
         static const xoj::util::CairoSurfaceSPtr tex =
                 loadBrandPhotoSurface("board-bleu-craie.png", CHALK_NAVY_COLOR, 0xB1E9C4U);
         return tex.get();
     }
-    if (c == CHALK_GRAPHITE_COLOR) {
+    if (sameRgb(c, CHALK_GRAPHITE_COLOR)) {
         static const xoj::util::CairoSurfaceSPtr tex =
                 loadBrandPhotoSurface("board-graphite-craie.png", CHALK_GRAPHITE_COLOR, 0x6A91FEU);
         return tex.get();
     }
-    if (c == CRUMPLED_PAPER_COLOR) {
+    if (sameRgb(c, CRUMPLED_PAPER_COLOR)) {
         static const xoj::util::CairoSurfaceSPtr tex =
                 loadBrandPhotoSurface("board-papier-froisse.png", CRUMPLED_PAPER_COLOR, 0x3A17C9U);
         return tex.get();

@@ -55,7 +55,7 @@
 
 namespace {
 constexpr size_t MAX_VERSION_LENGTH = 50;
-constexpr size_t MAX_MIMETYPE_LENGTH = 25;
+constexpr size_t MAX_MIMETYPE_LENGTH = 64;
 
 struct zip_file_deleter {
     void operator()(zip_file_t* ptr) noexcept { zip_fclose(ptr); }
@@ -558,7 +558,12 @@ auto LoadHandler::openFile(fs::path const& filepath) -> std::unique_ptr<xoj::uti
         std::array<char, MAX_MIMETYPE_LENGTH + 1> mimetype = {};
         // read the mimetype and a few more bytes to make sure we do not only read a subset
         zip_fread(mimetypeFp.get(), mimetype.data(), MAX_MIMETYPE_LENGTH);
-        if (!strcmp(mimetype.data(), "application/xournal++")) {
+        std::string_view mimeView(mimetype.data());
+        const size_t first = mimeView.find_first_not_of(" \t\r\n");
+        const size_t last = mimeView.find_last_not_of(" \t\r\n");
+        const std::string_view mimeTrimmed =
+                (first == std::string_view::npos) ? std::string_view{} : mimeView.substr(first, last - first + 1);
+        if (mimeTrimmed != "application/sersif-board" && mimeTrimmed != "application/xournal++") {
             throw std::runtime_error{FS(_F("The file \"{1}\" is no valid .xopp file (Mimetype wrong): \"{2}\"") %
                                         filepath.u8string() % mimetype.data())};
         }

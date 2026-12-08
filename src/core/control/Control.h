@@ -139,6 +139,27 @@ public:
     void saveAs(std::function<void(bool)> callback = [](bool) {});
 
     /**
+     * VS Code-style Project Workspace Tabs, Auto-Save & Session Persistence
+     */
+    static fs::path getSersifSessionsDir();
+    static bool isSersifSessionDraftPath(const fs::path& p);
+    fs::path getEffectiveProjectPath() const;
+    const fs::path& getActiveDraftSessionPath() const { return activeDraftSessionPath; }
+    void setActiveDraftSessionPath(fs::path p) { activeDraftSessionPath = std::move(p); }
+    bool flushCurrentWorkspaceSaveSync();
+    void onVscodeAutosaveDone(const fs::path& savedTarget);
+    void openProjectTab(const fs::path& projectPath, std::function<void(bool)> callback = [](bool) {},
+                        int scrollToPage = -1);
+    void createNewProjectTab(const fs::path& namedPath = {}, bool flushOld = true);
+    void closeProjectTab(const fs::path& tabPath);
+    void closeProjectTabsUnderPath(const fs::path& pathOrDir);
+    void renameOpenProjectTab(const fs::path& oldPath, const fs::path& newPath);
+    void remapMovedProjectPaths(const fs::path& oldPath, const fs::path& newPath);
+    void registerProjectTabPath(const fs::path& p, bool makeActive = true);
+    void setProjectUiRefreshCallback(std::function<void()> cb) { projectUiRefreshCb = std::move(cb); }
+    void notifyProjectUiRefresh() const;
+
+    /**
      * Marks the current document as saved if it is currently marked as unsaved.
      */
     void resetSavedStatus();
@@ -541,6 +562,8 @@ private:
      */
     guint autosaveTimeout = 0;
     fs::path lastAutosaveFilename;
+    fs::path activeDraftSessionPath;
+    std::function<void()> projectUiRefreshCb;
 
     XournalScheduler* scheduler;
 

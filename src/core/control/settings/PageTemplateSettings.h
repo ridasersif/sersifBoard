@@ -55,6 +55,12 @@ public:
     std::optional<PageType> getPageInsertType() const;
     void setBackgroundType(const PageType& backgroundType);
 
+    int getHeaderStyle() const;
+    void setHeaderStyle(int headerStyle);
+
+    int getWmStyle() const;
+    void setWmStyle(int wmStyle);
+
     bool operator==(const PageTemplateSettings&) const = default;
 
 private:
@@ -80,4 +86,10 @@ private:
      * Background type
      */
     PageType backgroundType;
+
+    /**
+     * Sersif header & watermark preset indices (0 = none)
+     */
+    int headerStyle{0};
+    int wmStyle{0};
 };

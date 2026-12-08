@@ -78,6 +78,9 @@ public:
      */
     void setSelectedTab(size_t tab);
 
+    GtkWidget* getActivityBar() const { return this->activityRail; }
+    void onSidebarVisibilityChanged(bool visible);
+
 public:
     // DocumentListener interface
     void documentChanged(DocumentChangeType type) override;
@@ -87,6 +90,7 @@ private:
      * Page selected
      */
     static void buttonClicked(GtkButton* button, SidebarTabButton* buttonData);
+    static void onActivityBtnClicked(GtkButton* button, Sidebar* sidebar);
 
     /**
      * Show/hide tabs based on whether they have content. Select first active tab (page).
@@ -126,6 +130,12 @@ private:
      * The sidebarContents widget
      */
     GtkWidget* sidebarContents = nullptr;
+    GtkWidget* activityRail = nullptr;
+    GtkWidget* actExplorerBtn = nullptr;
+    GtkWidget* actPagesBtn = nullptr;
+    size_t lastPagesTabIdx{1};
+    bool sidebarPanelVisible = true;
+    bool syncingActivityBtns = false;
 };
 
 class SidebarTabButton {

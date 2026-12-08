@@ -33,7 +33,7 @@
 
 
 namespace {
-constexpr auto PAGE_TYPES_PER_ROW = 6;
+constexpr auto PAGE_TYPES_PER_ROW = 5;
 constexpr auto G_ACTION_NAMESPACE = "win.";
 constexpr auto PAGETYPE_SELECTION_ACTION_NAME = "select-page-type-of-new-page";
 constexpr auto ORIENTATION_SELECTION_ACTION_NAME = "select-page-orientation-of-new-page";
@@ -49,38 +49,37 @@ struct BoardSwatchPreset {
     const char* tooltip;
 };
 
-constexpr std::array<BoardSwatchPreset, 15> BOARD_COLOR_PRESETS = {{
+constexpr std::array<BoardSwatchPreset, 10> BOARD_COLOR_PRESETS = {{
         {Color{0xffffffU}, "Blanc", "Tableau Blanc classique"},
         {Color{0xf4f5f7U}, "Froissé", "Papier blanc froissé (texture réaliste)"},
-        {Color{0xfef3c7U}, "Crème", "Papier doux / Crème"},
-        {Color{0xfce7f3U}, "Rose", "Pastel rose"},
-        {Color{0xdbeafeU}, "Bleu ciel", "Bleu ciel doux"},
-        {Color{0xdcfce7U}, "Menthe", "Vert menthe reposant"},
-        {Color{0xede9feU}, "Lavande", "Lavande doux"},
-        {Color{0x064e3bU}, "Vert Uni", "Tableau Vert propre (sans poussière)"},
-        {Color{0x0f172aU}, "Bleu Nuit", "Tableau Bleu Nuit uni"},
+        {Color{0xfef3c7U}, "Crème", "Papier doux / Crème anti-éblouissement"},
+        {Color{0xdbeafeU}, "Bleu ciel", "Papier Bleu ciel doux"},
+        {Color{0xdcfce7U}, "Menthe", "Papier Vert menthe reposant"},
         {Color{0x111827U}, "Noir Uni", "Tableau Noir propre (sans poussière)"},
-        {Color{0x13161cU}, "Noir Craie", "Tableau Noir avec fines traces de craie"},
+        {Color{0x1c1e22U}, "Ardoise", "Tableau Ardoise usée (texture craie authentique)"},
+        {Color{0x2e3334U}, "Graphite", "Tableau Graphite poussière de craie"},
         {Color{0x074b38U}, "Vert Craie", "Tableau Vert réaliste (texture craie haute définition)"},
         {Color{0x193347U}, "Bleu Craie", "Tableau Bleu Nuit texturé craie"},
-        {Color{0x2e3334U}, "Graphite", "Tableau Graphite poussière de craie"},
-        {Color{0x1c1e22U}, "Ardoise", "Tableau Ardoise usée (texture craie authentique)"},
 }};
 
+constexpr bool sameRgb(Color a, Color b) {
+    return a.red == b.red && a.green == b.green && a.blue == b.blue;
+}
+
 const char* getBrandBoardTextureName(Color boardColor) {
-    if (boardColor == Color{0xf4f5f7U}) {
+    if (sameRgb(boardColor, Color{0xf4f5f7U})) {
         return "board-papier-froisse.png";
     }
-    if (boardColor == Color{0x074b38U}) {
+    if (sameRgb(boardColor, Color{0x074b38U})) {
         return "board-vert-craie.png";
     }
-    if (boardColor == Color{0x193347U}) {
+    if (sameRgb(boardColor, Color{0x193347U})) {
         return "board-bleu-craie.png";
     }
-    if (boardColor == Color{0x2e3334U}) {
+    if (sameRgb(boardColor, Color{0x2e3334U})) {
         return "board-graphite-craie.png";
     }
-    if (boardColor == Color{0x1c1e22U}) {
+    if (sameRgb(boardColor, Color{0x1c1e22U})) {
         return "board-ardoise-craie.png";
     }
     return nullptr;
@@ -96,17 +95,26 @@ Color boardColorFromSelection(int idx, Color customColor) {
 bool isDarkColor(Color c) { return (0.299 * c.red + 0.587 * c.green + 0.114 * c.blue) / 255.0 < 0.52; }
 
 std::string cleanPaperLabel(const std::string& raw) {
-    if (raw == "Plain") {
-        return "Blanc uni";
+    if (raw == "Plain" || raw == "Sans réglure (Uni)") {
+        return "Sans réglure";
     }
     if (raw == "Ruled") {
         return "Lignées";
     }
-    if (raw == "Ruled with vertical line") {
-        return "Marge gauche";
+    if (raw == "Ruled with vertical line" || raw == "Marge gauche (Rouge)") {
+        return "Marge Rouge";
     }
-    if (raw == "Ruled with vertical line on the right") {
-        return "Marge droite";
+    if (raw == "Marge gauche (Bleue)") {
+        return "Marge Bleue";
+    }
+    if (raw == "Ruled with vertical line on the right" || raw == "Marge droite (Arabe)") {
+        return "Marge Arabe";
+    }
+    if (raw == "Arabe Espacé (Primaire)") {
+        return "Arabe Espacé";
+    }
+    if (raw == "Lignées très fines (Calcul)") {
+        return "Lignées Calcul";
     }
     if (raw == "Staves") {
         return "Musique";
@@ -114,8 +122,14 @@ std::string cleanPaperLabel(const std::string& raw) {
     if (raw == "Graph") {
         return "Carreaux 5×5";
     }
-    if (raw == "Dotted") {
-        return "Points";
+    if (raw == "Dotted" || raw == "Points standard 5mm") {
+        return "Points 5mm";
+    }
+    if (raw == "Points fins 4mm") {
+        return "Points 4mm";
+    }
+    if (raw == "Points larges 8mm (Bullet)") {
+        return "Points 8mm";
     }
     if (raw == "Isometric Dotted") {
         return "Iso. Points";
@@ -123,19 +137,26 @@ std::string cleanPaperLabel(const std::string& raw) {
     if (raw == "Isometric Graph") {
         return "Isométrique";
     }
+    if (raw == "Isométrique Fin (3D)") {
+        return "Iso. Fin 3D";
+    }
+    if (raw == "Grille Ingénieur (Cyan)") {
+        return "Ingénieur Cyan";
+    }
     if (raw == "Graph with border") {
         return "Cadre";
     }
-    if (raw == "Graph with border (bold every 5th)") {
-        return "Cadre Bold 5";
+    if (raw == "Graph with border (bold every 5th)" || raw == "Carreaux Bold 5 + Cadre") {
+        return "Bold 5 + Cadre";
     }
     return raw;
 }
 
-GtkWidget* createModalSectionLabel(const char* iconTxt, const char* text) {
-    GtkWidget* row = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 6);
-    if (iconTxt && *iconTxt) {
-        GtkWidget* ico = gtk_label_new(iconTxt);
+GtkWidget* createModalSectionLabel(const char* iconName, const char* text) {
+    GtkWidget* row = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 9);
+    if (iconName && *iconName) {
+        GtkWidget* ico = gtk_image_new_from_icon_name(iconName, GTK_ICON_SIZE_LARGE_TOOLBAR);
+        gtk_image_set_pixel_size(GTK_IMAGE(ico), 20);
         gtk_widget_add_css_class(ico, "sersif-modal-sec-ico");
         gtk_box_append(GTK_BOX(row), ico);
     }
@@ -199,7 +220,7 @@ GtkWidget* createPaperCard(const PageTypeInfo* pti, size_t entryNb, std::string_
     GtkWidget* nameLbl = gtk_label_new(cleanPaperLabel(pti->name).c_str());
     gtk_widget_add_css_class(nameLbl, "sersif-modal-paper-lbl");
     gtk_label_set_ellipsize(GTK_LABEL(nameLbl), PANGO_ELLIPSIZE_END);
-    gtk_label_set_max_width_chars(GTK_LABEL(nameLbl), 16);
+    gtk_label_set_max_width_chars(GTK_LABEL(nameLbl), 18);
 
     gtk_box_append(GTK_BOX(vbox), overlay);
     gtk_box_append(GTK_BOX(vbox), nameLbl);
@@ -255,7 +276,7 @@ GtkWidget* createBoardThumbnailImage(Color boardColor, bool isCustomTile, int w,
     // Board surface background
     const char* photoFile = isCustomTile ? nullptr : getBrandBoardTextureName(boardColor);
     const bool isChalkSmudged = !isCustomTile && isDarkColor(boardColor) &&
-                                (boardColor == Color{0x13161cU} || photoFile != nullptr);
+                                (sameRgb(boardColor, Color{0x13161cU}) || photoFile != nullptr);
     if (isCustomTile) {
         cairo_pattern_t* grad = cairo_pattern_create_linear(bx, by, bx + bw, by + bh);
         cairo_pattern_add_color_stop_rgb(grad, 0.0, 0.99, 0.91, 0.94);
@@ -382,9 +403,9 @@ GtkWidget* createBoardCardButton(Color color, const char* shortLabel, const char
     gtk_widget_add_css_class(btn, "sersif-modal-board-card");
     gtk_widget_set_tooltip_text(btn, tooltip);
 
-    GtkWidget* vbox = gtk_box_new(GTK_ORIENTATION_VERTICAL, 3);
+    GtkWidget* vbox = gtk_box_new(GTK_ORIENTATION_VERTICAL, 4);
     GtkWidget* overlay = gtk_overlay_new();
-    gtk_container_add(GTK_CONTAINER(overlay), createBoardThumbnailImage(color, false, 70, 35));
+    gtk_container_add(GTK_CONTAINER(overlay), createBoardThumbnailImage(color, false, 96, 52));
 
     GtkWidget* checkBadge = gtk_label_new("✓");
     gtk_widget_add_css_class(checkBadge, "sersif-modal-check-badge");
@@ -561,9 +582,11 @@ GtkWidget* createOrientationPill(std::string_view actionName, GtkOrientation ori
     gtk_widget_add_css_class(button, "sersif-modal-orient-pill");
     gtk_widget_set_hexpand(button, true);
 
-    GtkWidget* hbox = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 6);
+    GtkWidget* hbox = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 8);
     gtk_widget_set_halign(hbox, GTK_ALIGN_CENTER);
-    gtk_box_append(GTK_BOX(hbox), gtk_image_new_from_icon_name(icon, GTK_ICON_SIZE_MENU));
+    GtkWidget* oico = gtk_image_new_from_icon_name(icon, GTK_ICON_SIZE_LARGE_TOOLBAR);
+    gtk_image_set_pixel_size(GTK_IMAGE(oico), 18);
+    gtk_box_append(GTK_BOX(hbox), oico);
     gtk_box_append(GTK_BOX(hbox), gtk_label_new(text));
     gtk_button_set_child(GTK_BUTTON(button), hbox);
 
@@ -627,21 +650,41 @@ PageTypeSelectionPopover::PageTypeSelectionPopover(Control* control, Settings* s
     pageSizeChangedAction.reset(createPageSizeChangedGAction(), xoj::util::adopt);
     g_action_map_add_action(G_ACTION_MAP(win), G_ACTION(pageSizeChangedAction.get()));
 
-    boardColorAction.reset(
-            g_simple_action_new_stateful(BOARD_COLOR_ACTION_NAME, G_VARIANT_TYPE_INT32, g_variant_new_int32(0)),
-            xoj::util::adopt);
+    if (settings) {
+        const auto& tpl = settings->getPageTemplateSettings();
+        const Color tplBg = tpl.getBackgroundColor();
+        int matched = -1;
+        for (int i = 0; i < static_cast<int>(BOARD_COLOR_PRESETS.size()); ++i) {
+            if (BOARD_COLOR_PRESETS[static_cast<size_t>(i)].color == tplBg) {
+                matched = i;
+                break;
+            }
+        }
+        if (matched >= 0) {
+            this->selectedBoardIndex = matched;
+        } else {
+            this->selectedBoardIndex = static_cast<int>(BOARD_COLOR_PRESETS.size());
+            this->customBoardColor = tplBg;
+        }
+        this->selectedHeaderStyle = tpl.getHeaderStyle();
+        this->selectedWmStyle = tpl.getWmStyle();
+    }
+
+    boardColorAction.reset(g_simple_action_new_stateful(BOARD_COLOR_ACTION_NAME, G_VARIANT_TYPE_INT32,
+                                                        g_variant_new_int32(this->selectedBoardIndex)),
+                           xoj::util::adopt);
     g_action_map_add_action(G_ACTION_MAP(win), G_ACTION(boardColorAction.get()));
     g_signal_connect(G_OBJECT(boardColorAction.get()), "change-state", G_CALLBACK(changedBoardColorCallback), this);
 
-    headerStyleAction.reset(
-            g_simple_action_new_stateful(HEADER_STYLE_ACTION_NAME, G_VARIANT_TYPE_INT32, g_variant_new_int32(0)),
-            xoj::util::adopt);
+    headerStyleAction.reset(g_simple_action_new_stateful(HEADER_STYLE_ACTION_NAME, G_VARIANT_TYPE_INT32,
+                                                         g_variant_new_int32(this->selectedHeaderStyle)),
+                            xoj::util::adopt);
     g_action_map_add_action(G_ACTION_MAP(win), G_ACTION(headerStyleAction.get()));
     g_signal_connect(G_OBJECT(headerStyleAction.get()), "change-state", G_CALLBACK(changedHeaderStyleCallback), this);
 
-    wmStyleAction.reset(
-            g_simple_action_new_stateful(WM_STYLE_ACTION_NAME, G_VARIANT_TYPE_INT32, g_variant_new_int32(0)),
-            xoj::util::adopt);
+    wmStyleAction.reset(g_simple_action_new_stateful(WM_STYLE_ACTION_NAME, G_VARIANT_TYPE_INT32,
+                                                     g_variant_new_int32(this->selectedWmStyle)),
+                        xoj::util::adopt);
     g_action_map_add_action(G_ACTION_MAP(win), G_ACTION(wmStyleAction.get()));
     g_signal_connect(G_OBJECT(wmStyleAction.get()), "change-state", G_CALLBACK(changedWmStyleCallback), this);
 }
@@ -664,6 +707,7 @@ void PageTypeSelectionPopover::setSelectedPaperSize(const std::optional<PaperSiz
         g_simple_action_set_enabled(orientationAction.get(), selectedPageSize.has_value());
         g_action_activate(G_ACTION(this->pageSizeChangedAction.get()), nullptr);
         controller->setPaperSizeForNewPages(selectedPageSize);
+        refreshLivePreview();
     }
 }
 template void PageTypeSelectionPopover::setSelectedPaperSize<true>(const std::optional<PaperSize>& newPageSize);
@@ -710,7 +754,31 @@ void PageTypeSelectionPopover::showModal(GtkWidget*) const {
     gtk_window_set_position(GTK_WINDOW(modal), GTK_WIN_POS_CENTER_ON_PARENT);
     gtk_window_set_decorated(GTK_WINDOW(modal), FALSE);
     gtk_window_set_resizable(GTK_WINDOW(modal), FALSE);
-    gtk_widget_set_size_request(modal, 910, 660);
+    gtk_widget_set_size_request(modal, 1180, 650);
+
+    // Sync modal selections with current page so live preview reflects active canvas immediately
+    if (PageRef curPage = control->getCurrentPage()) {
+        auto* mutSelf = const_cast<PageTypeSelectionPopover*>(this);
+        const Color curBg = curPage->getBackgroundColor();
+        int matchedBoard = -1;
+        for (int i = 0; i < static_cast<int>(BOARD_COLOR_PRESETS.size()); ++i) {
+            if (BOARD_COLOR_PRESETS[static_cast<size_t>(i)].color == curBg) {
+                matchedBoard = i;
+                break;
+            }
+        }
+        if (matchedBoard >= 0) {
+            mutSelf->selectedBoardIndex = matchedBoard;
+        } else {
+            mutSelf->selectedBoardIndex = static_cast<int>(BOARD_COLOR_PRESETS.size());
+            mutSelf->customBoardColor = curBg;
+        }
+        g_simple_action_set_state(this->boardColorAction.get(), g_variant_new_int32(mutSelf->selectedBoardIndex));
+        if (!curPage->getBackgroundType().isSpecial()) {
+            mutSelf->setSelectedPT(curPage->getBackgroundType());
+        }
+        mutSelf->setSelectedPaperSize<false>(PaperSize(curPage->getWidth(), curPage->getHeight()));
+    }
 
     // Enable RGBA visual transparency for genuinely smooth rounded card corners on Windows
     if (GdkScreen* screen = gtk_widget_get_screen(modal)) {
@@ -726,7 +794,13 @@ void PageTypeSelectionPopover::showModal(GtkWidget*) const {
     g_signal_connect_data(
             modal, "destroy",
             G_CALLBACK(+[](GtkWidget*, gpointer selfPtr) {
-                static_cast<const PageTypeSelectionPopover*>(selfPtr)->activeModalWindow = nullptr;
+                auto* self = static_cast<const PageTypeSelectionPopover*>(selfPtr);
+                self->activeModalWindow = nullptr;
+                self->livePreviewArea = nullptr;
+                self->livePreviewSizeBadge = nullptr;
+                self->livePreviewBoardLbl = nullptr;
+                self->livePreviewRuleLbl = nullptr;
+                self->livePreviewBrandLbl = nullptr;
             }),
             const_cast<PageTypeSelectionPopover*>(this), nullptr, GConnectFlags(0));
 
@@ -757,7 +831,9 @@ void PageTypeSelectionPopover::showModal(GtkWidget*) const {
 
     GtkWidget* hdrIcoBox = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0);
     gtk_widget_add_css_class(hdrIcoBox, "sersif-modal-hdr-ico");
-    gtk_box_append(GTK_BOX(hdrIcoBox), gtk_image_new_from_icon_name("xopp-document-new", GTK_ICON_SIZE_LARGE_TOOLBAR));
+    GtkWidget* hdrImg = gtk_image_new_from_icon_name("sersif-tab-boards", GTK_ICON_SIZE_LARGE_TOOLBAR);
+    gtk_image_set_pixel_size(GTK_IMAGE(hdrImg), 26);
+    gtk_box_append(GTK_BOX(hdrIcoBox), hdrImg);
     gtk_box_append(GTK_BOX(hdrBanner), hdrIcoBox);
 
     GtkWidget* hdrTitles = gtk_box_new(GTK_ORIENTATION_VERTICAL, 1);
@@ -780,15 +856,15 @@ void PageTypeSelectionPopover::showModal(GtkWidget*) const {
     gtk_box_append(GTK_BOX(outer), hdrBanner);
 
     // =========================================================================
-    // 2. SPLIT WORKSPACE: LEFT NAVIGATION RAIL + RIGHT CONTENT STACK
+    // 2. SPLIT WORKSPACE: LEFT NAV RAIL + CENTER CONTENT + RIGHT LIVE PREVIEW
     // =========================================================================
     GtkWidget* body = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0);
     gtk_widget_set_vexpand(body, true);
     gtk_box_append(GTK_BOX(outer), body);
 
-    GtkWidget* navRail = gtk_box_new(GTK_ORIENTATION_VERTICAL, 5);
+    GtkWidget* navRail = gtk_box_new(GTK_ORIENTATION_VERTICAL, 7);
     gtk_widget_set_name(navRail, "sersifModalNav");
-    gtk_widget_set_size_request(navRail, 184, -1);
+    gtk_widget_set_size_request(navRail, 212, -1);
     gtk_box_append(GTK_BOX(body), navRail);
 
     GtkWidget* stack = gtk_stack_new();
@@ -805,11 +881,11 @@ void PageTypeSelectionPopover::showModal(GtkWidget*) const {
         const char* label;
     };
     constexpr std::array<NavDef, 5> NAVS = {{
-            {"general", "⚙", "Général"},
-            {"grid", "⊞", "Trame & Papier"},
-            {"header", "▤", "En-tête & Pied"},
-            {"watermark", "💧", "Filigrane (Watermark)"},
-            {"bg", "🖼", "Arrière-plan"},
+            {"boards", "sersif-tab-boards", "Tableaux & Format"},
+            {"grid", "sersif-tab-lines", "Trames & Lignes"},
+            {"header", "sersif-tab-headers", "En-têtes"},
+            {"watermark", "sersif-tab-watermarks", "Filigranes"},
+            {"bg", "sersif-tab-bg", "Arrière-plan"},
     }};
     GtkRadioButton* navGroup = nullptr;
     std::array<GtkWidget*, 5> navButtons{};
@@ -818,8 +894,10 @@ void PageTypeSelectionPopover::showModal(GtkWidget*) const {
         navGroup = GTK_RADIO_BUTTON(nbtn);
         gtk_toggle_button_set_mode(GTK_TOGGLE_BUTTON(nbtn), false);
         gtk_widget_add_css_class(nbtn, "sersif-modal-nav-btn");
-        GtkWidget* nbox = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 8);
-        GtkWidget* nico = gtk_label_new(NAVS[i].icon);
+        GtkWidget* nbox = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 10);
+        GtkWidget* nico = gtk_image_new_from_icon_name(NAVS[i].icon, GTK_ICON_SIZE_LARGE_TOOLBAR);
+        gtk_image_set_pixel_size(GTK_IMAGE(nico), 24);
+        gtk_widget_add_css_class(nico, "sersif-modal-nav-ico");
         GtkWidget* ntxt = gtk_label_new(NAVS[i].label);
         gtk_widget_set_halign(ntxt, GTK_ALIGN_START);
         gtk_box_append(GTK_BOX(nbox), nico);
@@ -843,17 +921,22 @@ void PageTypeSelectionPopover::showModal(GtkWidget*) const {
     }
 
     // =========================================================================
-    // TAB 0: GÉNÉRAL
+    // TAB 0: TABLEAUX & FORMAT (Strictly boards, format & orientation)
     // =========================================================================
-    GtkWidget* genBox = gtk_box_new(GTK_ORIENTATION_VERTICAL, 11);
+    GtkWidget* genScroll = gtk_scrolled_window_new();
+    gtk_widget_set_vexpand(genScroll, true);
+    gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(genScroll), GTK_POLICY_NEVER, GTK_POLICY_AUTOMATIC);
+
+    GtkWidget* genBox = gtk_box_new(GTK_ORIENTATION_VERTICAL, 16);
     gtk_widget_add_css_class(genBox, "sersif-modal-page");
+    gtk_scrolled_window_set_child(GTK_SCROLLED_WINDOW(genScroll), genBox);
 
-    GtkWidget* topCards = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 12);
+    GtkWidget* topCards = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 14);
 
-    GtkWidget* fmtCard = gtk_box_new(GTK_ORIENTATION_VERTICAL, 6);
+    GtkWidget* fmtCard = gtk_box_new(GTK_ORIENTATION_VERTICAL, 8);
     gtk_widget_add_css_class(fmtCard, "sersif-modal-card");
     gtk_widget_set_hexpand(fmtCard, true);
-    gtk_box_append(GTK_BOX(fmtCard), createModalSectionLabel("📄", "Format de la page"));
+    gtk_box_append(GTK_BOX(fmtCard), createModalSectionLabel("sersif-sec-format", "Format de la page"));
 
     GtkWidget* pageFormatComboBox = gtk_combo_box_new();
     gtk_widget_add_css_class(pageFormatComboBox, "sersif-combo");
@@ -871,29 +954,29 @@ void PageTypeSelectionPopover::showModal(GtkWidget*) const {
     gtk_box_append(GTK_BOX(fmtCard), pageFormatComboBox);
     gtk_box_append(GTK_BOX(topCards), fmtCard);
 
-    GtkWidget* orientCard = gtk_box_new(GTK_ORIENTATION_VERTICAL, 6);
+    GtkWidget* orientCard = gtk_box_new(GTK_ORIENTATION_VERTICAL, 8);
     gtk_widget_add_css_class(orientCard, "sersif-modal-card");
-    gtk_box_append(GTK_BOX(orientCard), createModalSectionLabel("⊡", "Orientation"));
-    GtkWidget* orientRow = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 8);
+    gtk_box_append(GTK_BOX(orientCard), createModalSectionLabel("sersif-sec-orient", "Orientation"));
+    GtkWidget* orientRow = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 10);
     gtk_box_append(GTK_BOX(orientRow),
-                   createOrientationPill(prefOrient, GTK_ORIENTATION_VERTICAL, "xopp-orientation-portrait", "Portrait"));
-    gtk_box_append(GTK_BOX(orientRow), createOrientationPill(prefOrient, GTK_ORIENTATION_HORIZONTAL,
-                                                             "xopp-orientation-landscape", "Paysage"));
+                   createOrientationPill(prefOrient, GTK_ORIENTATION_VERTICAL, "sersif-orient-portrait", "Portrait"));
+    gtk_box_append(GTK_BOX(orientRow),
+                   createOrientationPill(prefOrient, GTK_ORIENTATION_HORIZONTAL, "sersif-orient-landscape", "Paysage"));
     gtk_box_append(GTK_BOX(orientCard), orientRow);
     gtk_box_append(GTK_BOX(topCards), orientCard);
     gtk_box_append(GTK_BOX(genBox), topCards);
 
-    // Row 2: Couleur du Tableau / Page (6x2 Grand Grid de Tableaux Miniatures + Couleur Personnalisée en haut à droite!)
-    GtkWidget* colorSection = gtk_box_new(GTK_ORIENTATION_VERTICAL, 6);
+    // Row 2: Dedicated Classroom Boards Gallery (5x2 curated light + dark chalkboards)
+    GtkWidget* colorSection = gtk_box_new(GTK_ORIENTATION_VERTICAL, 10);
     GtkWidget* colorHdrRow = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 8);
-    GtkWidget* colorLbl = createModalSectionLabel("🎨", "Couleur de la page / Tableau");
+    GtkWidget* colorLbl = createModalSectionLabel("sersif-sec-palette", "Tableaux & Surfaces");
     gtk_widget_set_hexpand(colorLbl, true);
     gtk_box_append(GTK_BOX(colorHdrRow), colorLbl);
     gtk_box_append(GTK_BOX(colorSection), colorHdrRow);
 
     GtkWidget* boardGrid = gtk_grid_new();
-    gtk_grid_set_row_spacing(GTK_GRID(boardGrid), 7);
-    gtk_grid_set_column_spacing(GTK_GRID(boardGrid), 8);
+    gtk_grid_set_row_spacing(GTK_GRID(boardGrid), 10);
+    gtk_grid_set_column_spacing(GTK_GRID(boardGrid), 10);
     gtk_grid_set_column_homogeneous(GTK_GRID(boardGrid), true);
 
     for (int i = 0; i < static_cast<int>(BOARD_COLOR_PRESETS.size()); ++i) {
@@ -902,16 +985,15 @@ void PageTypeSelectionPopover::showModal(GtkWidget*) const {
         gtk_grid_attach(GTK_GRID(boardGrid), card, i % 5, i / 5, 1, 1);
     }
 
-    // Custom Color Button placed cleanly in the header row so the 6x2 board grid stays symmetrical
     GtkWidget* customColorBtn = gtk_toggle_button_new();
     gtk_widget_add_css_class(customColorBtn, "sersif-modal-cfg-btn");
     gtk_widget_set_tooltip_text(customColorBtn, "Choisir une couleur de tableau personnalisée");
 
-    GtkWidget* customRowBox = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 6);
+    GtkWidget* customRowBox = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 7);
     GtkWidget* customOverlay = gtk_overlay_new();
     GtkWidget* customThumbBin = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0);
     gtk_widget_set_halign(customThumbBin, GTK_ALIGN_CENTER);
-    gtk_box_append(GTK_BOX(customThumbBin), createBoardThumbnailImage(this->customBoardColor, true, 32, 20));
+    gtk_box_append(GTK_BOX(customThumbBin), createBoardThumbnailImage(this->customBoardColor, true, 34, 22));
     gtk_container_add(GTK_CONTAINER(customOverlay), customThumbBin);
 
     GtkWidget* customCheck = gtk_label_new("✓");
@@ -983,12 +1065,13 @@ void PageTypeSelectionPopover::showModal(GtkWidget*) const {
                         gtk_widget_destroy(GTK_WIDGET(it->data));
                     }
                     g_list_free(ch);
-                    GtkWidget* freshThumb = createBoardThumbnailImage(self->customBoardColor, true, 32, 20);
+                    GtkWidget* freshThumb = createBoardThumbnailImage(self->customBoardColor, true, 34, 22);
                     gtk_box_append(GTK_BOX(ctx->thumbBin), freshThumb);
                     gtk_widget_show(freshThumb);
                     g_action_change_state(G_ACTION(self->boardColorAction.get()),
                                           g_variant_new_int32(static_cast<gint>(BOARD_COLOR_PRESETS.size())));
                     gtk_widget_set_visible(ctx->checkBadge, true);
+                    self->refreshLivePreview();
                 } else {
                     const bool isCustom =
                             static_cast<size_t>(self->selectedBoardIndex) >= BOARD_COLOR_PRESETS.size();
@@ -1003,103 +1086,25 @@ void PageTypeSelectionPopover::showModal(GtkWidget*) const {
 
     gtk_box_append(GTK_BOX(colorHdrRow), customColorBtn);
     gtk_box_append(GTK_BOX(colorSection), boardGrid);
+
+    GtkWidget* boardHint = gtk_label_new(
+            "Astuce : les lignes, marges et carreaux s'adaptent automatiquement au contraste du tableau choisi.");
+    gtk_widget_set_halign(boardHint, GTK_ALIGN_START);
+    gtk_widget_add_css_class(boardHint, "sersif-pen-sub");
+    gtk_box_append(GTK_BOX(colorSection), boardHint);
+
     gtk_box_append(GTK_BOX(genBox), colorSection);
-
-    // Row 3: Trame & Papier header + "Voir les 19 réglures ➔" + 6x2 preview cards
-    GtkWidget* paperSection = gtk_box_new(GTK_ORIENTATION_VERTICAL, 7);
-    GtkWidget* paperHdrRow = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 8);
-    GtkWidget* paperLbl = createModalSectionLabel("⊞", "Trame & Papier");
-    gtk_widget_set_hexpand(paperLbl, true);
-    gtk_box_append(GTK_BOX(paperHdrRow), paperLbl);
-    GtkWidget* allGridBtn = gtk_button_new_with_label("Toutes les réglures (19) ➔");
-    gtk_widget_add_css_class(allGridBtn, "sersif-modal-cfg-btn");
-    g_signal_connect_swapped(allGridBtn, "clicked", G_CALLBACK(gtk_toggle_button_set_active), navButtons[1]);
-    gtk_box_append(GTK_BOX(paperHdrRow), allGridBtn);
-    gtk_box_append(GTK_BOX(paperSection), paperHdrRow);
-
-    gtk_box_append(GTK_BOX(paperSection),
-                   createPaperGridSubset(types->getPageTypes(), 12, prefPageType, PAGE_TYPES_PER_ROW, 82, 50));
-    gtk_box_append(GTK_BOX(genBox), paperSection);
-
-    // Row 4: En-tête & Filigrane Switch + Configurer pills
-    GtkWidget* togglesRow = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 12);
-
-    auto buildFeatureCard = [&](const char* ico, const char* titleTxt, int currentStyle, GSimpleAction* act,
-                                GtkWidget* targetNavBtn) {
-        GtkWidget* card = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 8);
-        gtk_widget_add_css_class(card, "sersif-modal-card");
-        gtk_widget_set_hexpand(card, true);
-
-        GtkWidget* lblBox = createModalSectionLabel(ico, titleTxt);
-        gtk_widget_set_hexpand(lblBox, true);
-        gtk_box_append(GTK_BOX(card), lblBox);
-
-        GtkWidget* sw = gtk_switch_new();
-        gtk_widget_set_valign(sw, GTK_ALIGN_CENTER);
-        gtk_switch_set_active(GTK_SWITCH(sw), currentStyle > 0);
-
-        auto* swFlag = new bool(false);
-        g_object_set_data_full(G_OBJECT(sw), "sersif-sw-guard", swFlag,
-                               +[](gpointer p) { delete static_cast<bool*>(p); });
-
-        struct SwData {
-            GSimpleAction* action;
-            bool* guard;
-        };
-        g_signal_connect_data(
-                sw, "notify::active",
-                G_CALLBACK(+[](GObject* s, GParamSpec*, gpointer d) {
-                    auto* sd = static_cast<SwData*>(d);
-                    if (*(sd->guard)) {
-                        return;
-                    }
-                    const gboolean active = gtk_switch_get_active(GTK_SWITCH(s));
-                    g_action_change_state(G_ACTION(sd->action), g_variant_new_int32(active ? 1 : 0));
-                }),
-                new SwData{act, swFlag},
-                +[](gpointer d, GClosure*) { delete static_cast<SwData*>(d); }, GConnectFlags(0));
-
-        g_signal_connect_object(
-                act, "notify::state",
-                G_CALLBACK(+[](GObject* a, GParamSpec*, gpointer swPtr) {
-                    xoj::util::GVariantSPtr st(g_action_get_state(G_ACTION(a)), xoj::util::adopt);
-                    const int val = g_variant_get_int32(st.get());
-                    if (auto* guard = static_cast<bool*>(g_object_get_data(G_OBJECT(swPtr), "sersif-sw-guard"))) {
-                        *guard = true;
-                        gtk_switch_set_active(GTK_SWITCH(swPtr), val > 0);
-                        *guard = false;
-                    }
-                }),
-                sw, GConnectFlags(0));
-
-        GtkWidget* cfgBtn = gtk_button_new_with_label("✎ Configurer");
-        gtk_widget_add_css_class(cfgBtn, "sersif-modal-cfg-btn");
-        g_signal_connect_swapped(cfgBtn, "clicked", G_CALLBACK(gtk_toggle_button_set_active), targetNavBtn);
-
-        gtk_box_append(GTK_BOX(card), sw);
-        gtk_box_append(GTK_BOX(card), cfgBtn);
-        return card;
-    };
-
-    gtk_box_append(GTK_BOX(togglesRow),
-                   buildFeatureCard("📄", "En-tête / Pied de page", selectedHeaderStyle, headerStyleAction.get(),
-                                    navButtons[2]));
-    gtk_box_append(GTK_BOX(togglesRow),
-                   buildFeatureCard("💧", "Filigrane (Watermark)", selectedWmStyle, wmStyleAction.get(),
-                                    navButtons[3]));
-    gtk_box_append(GTK_BOX(genBox), togglesRow);
-
-    gtk_stack_add_named(GTK_STACK(stack), genBox, "general");
+    gtk_stack_add_named(GTK_STACK(stack), genScroll, "boards");
 
     // =========================================================================
-    // TAB 1: TRAME & PAPIER (Full 19 classroom ruling styles)
+    // TAB 1: TRAMES & LIGNES (Strictly ruling, margins & grids)
     // =========================================================================
     GtkWidget* gridPage = gtk_box_new(GTK_ORIENTATION_VERTICAL, 10);
     gtk_widget_add_css_class(gridPage, "sersif-modal-page");
     gtk_box_append(GTK_BOX(gridPage),
-                   createModalSectionLabel("⊞", "Tous les modèles de papier & réglures scolaires"));
+                   createModalSectionLabel("sersif-sec-lines", "Modèles de réglures, marges & quadrillages"));
     GtkWidget* gridHint = gtk_label_new(
-            "Lignées prima/lycée, marges droite (Arabe) et gauche, cahier Seyès, papier millimétré, points, isométrie…");
+            "Lignées prima/calcul, marges Arabe & bleue, carreaux 4×4/5×5/10×10, Seyès, millimétré, ingénieur, points, isométrie…");
     gtk_widget_set_halign(gridHint, GTK_ALIGN_START);
     gtk_widget_add_css_class(gridHint, "sersif-pen-sub");
     gtk_box_append(GTK_BOX(gridPage), gridHint);
@@ -1108,18 +1113,18 @@ void PageTypeSelectionPopover::showModal(GtkWidget*) const {
     gtk_widget_set_vexpand(gridScroll, true);
     gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(gridScroll), GTK_POLICY_NEVER, GTK_POLICY_AUTOMATIC);
     gtk_scrolled_window_set_child(GTK_SCROLLED_WINDOW(gridScroll),
-                                  createPaperGridSubset(types->getPageTypes(), 0, prefPageType, 5, 92, 60));
+                                  createPaperGridSubset(types->getPageTypes(), 0, prefPageType, 4, 114, 72));
     gtk_box_append(GTK_BOX(gridPage), gridScroll);
     gtk_stack_add_named(GTK_STACK(stack), gridPage, "grid");
 
     // =========================================================================
-    // TAB 2: EN-TÊTE & PIED DE PAGE (9 Full-Page Miniature Previews!)
+    // TAB 2: EN-TÊTES (9 Full-Page Miniature Previews)
     // =========================================================================
     auto* sp = control->getGladeSearchPath();
     GtkWidget* hdrPage = gtk_box_new(GTK_ORIENTATION_VERTICAL, 10);
     gtk_widget_add_css_class(hdrPage, "sersif-modal-page");
     gtk_box_append(GTK_BOX(hdrPage),
-                   createModalSectionLabel("▤", "Modèles d'En-tête — Aperçu réel sur la page"));
+                   createModalSectionLabel("sersif-sec-headers", "En-têtes — Aperçu réel sur la page"));
     GtkWidget* hdrHint = gtk_label_new(
             "Visualisez exactement comment chaque en-tête s'affiche en haut de votre feuille de cours.");
     gtk_widget_set_halign(hdrHint, GTK_ALIGN_START);
@@ -1150,12 +1155,12 @@ void PageTypeSelectionPopover::showModal(GtkWidget*) const {
     gtk_stack_add_named(GTK_STACK(stack), hdrPage, "header");
 
     // =========================================================================
-    // TAB 3: FILIGRANE / WATERMARK (9 Full-Page Miniature Previews!)
+    // TAB 3: FILIGRANES / WATERMARKS (9 Full-Page Miniature Previews)
     // =========================================================================
     GtkWidget* wmPage = gtk_box_new(GTK_ORIENTATION_VERTICAL, 10);
     gtk_widget_add_css_class(wmPage, "sersif-modal-page");
     gtk_box_append(GTK_BOX(wmPage),
-                   createModalSectionLabel("💧", "Filigranes (Watermark) — Aperçu réel sur la page"));
+                   createModalSectionLabel("sersif-sec-watermarks", "Filigranes (Watermark) — Aperçu réel sur la page"));
     GtkWidget* wmHint = gtk_label_new(
             "Visualisez l'emplacement réel de chaque filigrane sur votre page avant de l'appliquer.");
     gtk_widget_set_halign(wmHint, GTK_ALIGN_START);
@@ -1190,7 +1195,7 @@ void PageTypeSelectionPopover::showModal(GtkWidget*) const {
     // =========================================================================
     GtkWidget* bgPage = gtk_box_new(GTK_ORIENTATION_VERTICAL, 12);
     gtk_widget_add_css_class(bgPage, "sersif-modal-page");
-    gtk_box_append(GTK_BOX(bgPage), createModalSectionLabel("🖼", "Arrière-plan spécial & Import"));
+    gtk_box_append(GTK_BOX(bgPage), createModalSectionLabel("sersif-sec-bg", "Arrière-plan spécial & Import"));
     GtkWidget* bgHint = gtk_label_new(
             "Importez un sujet PDF, une image d'exercice ou dupliquez exactement la mise en page actuelle.");
     gtk_widget_set_halign(bgHint, GTK_ALIGN_START);
@@ -1213,6 +1218,56 @@ void PageTypeSelectionPopover::showModal(GtkWidget*) const {
     }
     gtk_box_append(GTK_BOX(bgPage), specialCol);
     gtk_stack_add_named(GTK_STACK(stack), bgPage, "bg");
+
+    // =========================================================================
+    // RIGHT COLUMN: LIVE INTERACTIVE PAGE PREVIEW PANEL
+    // =========================================================================
+    GtkWidget* previewPane = gtk_box_new(GTK_ORIENTATION_VERTICAL, 10);
+    gtk_widget_set_name(previewPane, "sersifModalPreviewPane");
+    gtk_widget_set_size_request(previewPane, 356, -1);
+    gtk_box_append(GTK_BOX(body), previewPane);
+
+    GtkWidget* previewHdr = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 8);
+    GtkWidget* prevTitleBox = createModalSectionLabel("sersif-sec-preview", "Aperçu en direct");
+    gtk_widget_set_hexpand(prevTitleBox, true);
+    gtk_box_append(GTK_BOX(previewHdr), prevTitleBox);
+
+    GtkWidget* sizeBadge = gtk_label_new("A4 • Portrait");
+    gtk_widget_add_css_class(sizeBadge, "sersif-modal-preview-badge");
+    this->livePreviewSizeBadge = sizeBadge;
+    gtk_box_append(GTK_BOX(previewHdr), sizeBadge);
+    gtk_box_append(GTK_BOX(previewPane), previewHdr);
+
+    GtkWidget* previewStage = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
+    gtk_widget_add_css_class(previewStage, "sersif-modal-preview-stage");
+    gtk_widget_set_hexpand(previewStage, true);
+    gtk_widget_set_vexpand(previewStage, true);
+
+    GtkWidget* previewArea = gtk_drawing_area_new();
+    gtk_widget_set_hexpand(previewArea, true);
+    gtk_widget_set_vexpand(previewArea, true);
+    g_signal_connect(previewArea, "draw", G_CALLBACK(onLivePreviewDraw), const_cast<PageTypeSelectionPopover*>(this));
+    this->livePreviewArea = previewArea;
+    gtk_box_append(GTK_BOX(previewStage), previewArea);
+    gtk_box_append(GTK_BOX(previewPane), previewStage);
+
+    GtkWidget* metaBox = gtk_box_new(GTK_ORIENTATION_VERTICAL, 5);
+    gtk_widget_add_css_class(metaBox, "sersif-modal-preview-meta");
+
+    auto makeMetaRow = [&](GtkWidget*& outLbl) {
+        GtkWidget* l = gtk_label_new("");
+        gtk_widget_set_halign(l, GTK_ALIGN_START);
+        gtk_label_set_ellipsize(GTK_LABEL(l), PANGO_ELLIPSIZE_END);
+        gtk_widget_add_css_class(l, "sersif-modal-preview-meta-lbl");
+        outLbl = l;
+        gtk_box_append(GTK_BOX(metaBox), l);
+    };
+    makeMetaRow(this->livePreviewBoardLbl);
+    makeMetaRow(this->livePreviewRuleLbl);
+    makeMetaRow(this->livePreviewBrandLbl);
+    gtk_box_append(GTK_BOX(previewPane), metaBox);
+
+    refreshLivePreview();
 
     // =========================================================================
     // 3. FOOTER BAR
@@ -1242,7 +1297,7 @@ void PageTypeSelectionPopover::showModal(GtkWidget*) const {
     gtk_box_append(GTK_BOX(footer), cancelBtn);
 
     gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(navButtons[0]), TRUE);
-    gtk_stack_set_visible_child_name(GTK_STACK(stack), "general");
+    gtk_stack_set_visible_child_name(GTK_STACK(stack), "boards");
 
     GtkWidget* applyBtn = gtk_button_new_with_label("✓  Appliquer");
     gtk_widget_add_css_class(applyBtn, "sersif-pop-btn-primary");
@@ -1267,6 +1322,34 @@ void PageTypeSelectionPopover::showModal(GtkWidget*) const {
                 const int wmStyle = self->selectedWmStyle;
                 gtk_widget_destroy(ctx->modalWin);
 
+                // Sync defaults for newly inserted pages & persist across app restarts
+                self->controller->setPageTypeForNewPages(selectedPTCopy);
+                self->controller->setPaperSizeForNewPages(selectedSizeCopy);
+                self->controller->setBoardColorForNewPages(boardColor);
+                self->controller->setHeaderStyleForNewPages(hdrStyle);
+                self->controller->setWmStyleForNewPages(wmStyle);
+
+                if (self->settings) {
+                    PageTemplateSettings persisted = self->settings->getPageTemplateSettings();
+                    persisted.setBackgroundColor(boardColor);
+                    persisted.setHeaderStyle(hdrStyle);
+                    persisted.setWmStyle(wmStyle);
+                    if (selectedSizeCopy) {
+                        persisted.setPageWidth(selectedSizeCopy->width);
+                        persisted.setPageHeight(selectedSizeCopy->height);
+                        persisted.setCopyLastPageSize(false);
+                    }
+                    if (selectedPTCopy && !selectedPTCopy->isSpecial()) {
+                        persisted.setBackgroundType(*selectedPTCopy);
+                        persisted.setCopyLastPageSettings(false);
+                    } else if (!selectedPTCopy.has_value() && currentPage &&
+                               !currentPage->getBackgroundType().isSpecial()) {
+                        persisted.setBackgroundType(currentPage->getBackgroundType());
+                        persisted.setCopyLastPageSettings(false);
+                    }
+                    self->settings->setPageTemplateSettings(persisted);
+                }
+
                 if (scope == 1) {
                     PageType pt = selectedPTCopy.value_or(currentPage ? currentPage->getBackgroundType() :
                                                                         PageType(PageTypeFormat::Plain));
@@ -1279,13 +1362,7 @@ void PageTypeSelectionPopover::showModal(GtkWidget*) const {
                     }
                     self->controller->applyBoardColorToAllPages(boardColor);
                     self->controller->applySersifBrandingToAllPages(hdrStyle, wmStyle);
-                } else if (scope == 2) {
-                    self->controller->setPageTypeForNewPages(selectedPTCopy);
-                    self->controller->setPaperSizeForNewPages(selectedSizeCopy);
-                    self->controller->setBoardColorForNewPages(boardColor);
-                    self->controller->setHeaderStyleForNewPages(hdrStyle);
-                    self->controller->setWmStyleForNewPages(wmStyle);
-                } else {
+                } else if (scope == 0) {
                     if (selectedPTCopy) {
                         self->controller->changeCurrentPageBackground(selectedPTCopy.value());
                     }
@@ -1351,10 +1428,12 @@ void PageTypeSelectionPopover::changedOrientationSelectionCallback(GSimpleAction
         self->selectedPageSize->swapWidthHeight();
         self->controller->setPaperSizeForNewPages(self->selectedPageSize);
     }
+    self->refreshLivePreview();
 }
 
 void PageTypeSelectionPopover::entrySelected(const PageTypeInfo*) {
     this->controller->setPageTypeForNewPages(this->selectedPT);
+    this->refreshLivePreview();
 }
 
 void PageTypeSelectionPopover::changedBoardColorCallback(GSimpleAction* ga, GVariant* parameter,
@@ -1363,6 +1442,7 @@ void PageTypeSelectionPopover::changedBoardColorCallback(GSimpleAction* ga, GVar
     self->selectedBoardIndex = g_variant_get_int32(parameter);
     self->controller->setBoardColorForNewPages(
             boardColorFromSelection(self->selectedBoardIndex, self->customBoardColor));
+    self->refreshLivePreview();
 }
 
 void PageTypeSelectionPopover::changedHeaderStyleCallback(GSimpleAction* ga, GVariant* parameter,
@@ -1370,6 +1450,7 @@ void PageTypeSelectionPopover::changedHeaderStyleCallback(GSimpleAction* ga, GVa
     g_simple_action_set_state(ga, parameter);
     self->selectedHeaderStyle = g_variant_get_int32(parameter);
     self->controller->setHeaderStyleForNewPages(self->selectedHeaderStyle);
+    self->refreshLivePreview();
 }
 
 void PageTypeSelectionPopover::changedWmStyleCallback(GSimpleAction* ga, GVariant* parameter,
@@ -1377,4 +1458,181 @@ void PageTypeSelectionPopover::changedWmStyleCallback(GSimpleAction* ga, GVarian
     g_simple_action_set_state(ga, parameter);
     self->selectedWmStyle = g_variant_get_int32(parameter);
     self->controller->setWmStyleForNewPages(self->selectedWmStyle);
+    self->refreshLivePreview();
+}
+
+void PageTypeSelectionPopover::refreshLivePreview() const {
+    if (this->livePreviewSizeBadge && GTK_IS_LABEL(this->livePreviewSizeBadge)) {
+        double pw = 595.28;
+        double ph = 841.89;
+        if (this->selectedPageSize) {
+            pw = this->selectedPageSize->width;
+            ph = this->selectedPageSize->height;
+        } else if (PageRef curPage = this->control ? this->control->getCurrentPage() : nullptr) {
+            pw = curPage->getWidth();
+            ph = curPage->getHeight();
+        }
+        const unsigned int idx = getComboBoxIndexForPaperSize(this->selectedPageSize);
+        std::string sizeName = "A4";
+        if (idx < this->customPaperSizeIndex) {
+            if (auto* ps = std::get_if<xoj::util::GtkPaperSizeUPtr>(&this->paperSizeMenuOptions[idx])) {
+                if (const char* dn = gtk_paper_size_get_display_name(ps->get())) {
+                    sizeName = dn;
+                }
+            }
+        } else if (idx == this->customPaperSizeIndex) {
+            sizeName = "Personnalisé";
+        } else {
+            sizeName = "Page actuelle";
+        }
+        const char* orientStr = (pw > ph) ? "Paysage" : "Portrait";
+        gtk_label_set_text(GTK_LABEL(this->livePreviewSizeBadge), (sizeName + " • " + orientStr).c_str());
+    }
+
+    if (this->livePreviewBoardLbl && GTK_IS_LABEL(this->livePreviewBoardLbl)) {
+        std::string boardName = "Personnalisé";
+        if (this->selectedBoardIndex >= 0 &&
+            static_cast<size_t>(this->selectedBoardIndex) < BOARD_COLOR_PRESETS.size()) {
+            boardName = BOARD_COLOR_PRESETS[static_cast<size_t>(this->selectedBoardIndex)].shortLabel;
+        }
+        gtk_label_set_text(GTK_LABEL(this->livePreviewBoardLbl), ("Fond : " + boardName).c_str());
+    }
+
+    if (this->livePreviewRuleLbl && GTK_IS_LABEL(this->livePreviewRuleLbl)) {
+        PageRef curPage = this->control ? this->control->getCurrentPage() : nullptr;
+        PageType pt = this->selectedPT.value_or(curPage ? curPage->getBackgroundType() :
+                                                          PageType(PageTypeFormat::Plain));
+        std::string ruleName = "Copie actuelle";
+        if (pt.isSpecial()) {
+            ruleName = "Arrière-plan spécial";
+        } else {
+            for (const auto& info: this->types->getPageTypes()) {
+                if (info && info->page == pt) {
+                    ruleName = cleanPaperLabel(info->name);
+                    break;
+                }
+            }
+        }
+        gtk_label_set_text(GTK_LABEL(this->livePreviewRuleLbl), ("Réglure : " + ruleName).c_str());
+    }
+
+    if (this->livePreviewBrandLbl && GTK_IS_LABEL(this->livePreviewBrandLbl)) {
+        const std::string hdrStr =
+                (this->selectedHeaderStyle > 0) ? ("#" + std::to_string(this->selectedHeaderStyle)) : "Aucun";
+        const std::string wmStr =
+                (this->selectedWmStyle > 0) ? ("#" + std::to_string(this->selectedWmStyle)) : "Aucun";
+        gtk_label_set_text(GTK_LABEL(this->livePreviewBrandLbl),
+                           ("En-tête : " + hdrStr + "  •  Filigrane : " + wmStr).c_str());
+    }
+
+    if (this->livePreviewArea && GTK_IS_WIDGET(this->livePreviewArea)) {
+        gtk_widget_queue_draw(this->livePreviewArea);
+    }
+}
+
+gboolean PageTypeSelectionPopover::onLivePreviewDraw(GtkWidget* widget, cairo_t* cr, gpointer userData) {
+    auto* self = static_cast<const PageTypeSelectionPopover*>(userData);
+    if (!self || !widget || !cr) {
+        return FALSE;
+    }
+
+    const int allocW = gtk_widget_get_allocated_width(widget);
+    const int allocH = gtk_widget_get_allocated_height(widget);
+    if (allocW <= 16 || allocH <= 16) {
+        return FALSE;
+    }
+
+    PageRef curPage = self->control ? self->control->getCurrentPage() : nullptr;
+    double pageW = 595.28;
+    double pageH = 841.89;
+    if (self->selectedPageSize) {
+        pageW = std::max(50.0, self->selectedPageSize->width);
+        pageH = std::max(50.0, self->selectedPageSize->height);
+    } else if (curPage) {
+        pageW = std::max(50.0, curPage->getWidth());
+        pageH = std::max(50.0, curPage->getHeight());
+    }
+
+    const double pad = 16.0;
+    const double availW = std::max(20.0, static_cast<double>(allocW) - 2.0 * pad);
+    const double availH = std::max(20.0, static_cast<double>(allocH) - 2.0 * pad);
+    const double scale = std::min(availW / pageW, availH / pageH);
+    const double drawW = pageW * scale;
+    const double drawH = pageH * scale;
+    const double sx = (static_cast<double>(allocW) - drawW) * 0.5;
+    const double sy = (static_cast<double>(allocH) - drawH) * 0.5;
+
+    // Soft realistic desk drop shadow under the live sheet
+    cairo_set_source_rgba(cr, 0.04, 0.07, 0.14, 0.14);
+    cairo_rectangle(cr, sx + 3.0, sy + 5.0, drawW, drawH);
+    cairo_fill(cr);
+    cairo_set_source_rgba(cr, 0.04, 0.07, 0.14, 0.08);
+    cairo_rectangle(cr, sx + 1.0, sy + 2.0, drawW + 2.0, drawH + 2.0);
+    cairo_fill(cr);
+
+    const Color boardColor = boardColorFromSelection(self->selectedBoardIndex, self->customBoardColor);
+    const PageType chosenPt = self->selectedPT.value_or(
+            curPage ? curPage->getBackgroundType() : PageType(PageTypeFormat::Plain));
+    const PageType renderPt = chosenPt.isSpecial() ? PageType(PageTypeFormat::Plain) : chosenPt;
+
+    cairo_save(cr);
+    cairo_rectangle(cr, sx, sy, drawW, drawH);
+    cairo_clip(cr);
+    cairo_translate(cr, sx, sy);
+    cairo_scale(cr, scale, scale);
+
+    auto* sp = self->control ? self->control->getGladeSearchPath() : nullptr;
+    const double lineFactor = std::clamp(0.75 / std::max(0.15, scale), 1.0, 2.4);
+    if (auto bgView = xoj::view::BackgroundView::createRuled(pageW, pageH, boardColor, renderPt, lineFactor)) {
+        bgView->draw(cr);
+    } else {
+        Util::cairo_set_source_rgbi(cr, boardColor);
+        cairo_paint(cr);
+    }
+
+    if (renderPt.format == PageTypeFormat::Plain && sp) {
+        if (const char* texName = getBrandBoardTextureName(boardColor)) {
+            drawScaledPngRect(cr, sp->findFile("branding", texName), 0.0, 0.0, pageW, pageH, 1);
+        }
+    }
+
+    if (sp) {
+        const std::string suffix = isDarkColor(boardColor) ? "-dark.png" : "-light.png";
+        const int wm = self->selectedWmStyle;
+        if (wm >= 1 && wm <= 8) {
+            fs::path wmPath = sp->findFile("branding", "wm-" + std::to_string(wm) + suffix);
+            if (wm == 1 || wm == 6) {
+                drawScaledPngRect(cr, wmPath, pageW * 0.16, pageH * 0.25, pageW * 0.68, pageH * 0.50, 1);
+            } else if (wm == 2) {
+                drawScaledPngRect(cr, wmPath, pageW * 0.06, pageH * 0.18, pageW * 0.88, pageH * 0.64, 1);
+            } else if (wm == 3) {
+                drawScaledPngRect(cr, wmPath, pageW - 42.0, pageH * 0.16, 34.0, pageH * 0.68, 1);
+            } else if (wm == 4) {
+                drawScaledPngRect(cr, wmPath, pageW - 155.0, pageH - 150.0, 135.0, 135.0, 1);
+            } else if (wm == 5) {
+                drawScaledPngRect(cr, wmPath, pageW * 0.25, pageH * 0.25, pageW * 0.50, pageH * 0.50, 1);
+            } else if (wm == 7) {
+                drawScaledPngRect(cr, wmPath, pageW * 0.10, pageH - 52.0, pageW * 0.80, 42.0, 1);
+            } else {
+                drawScaledPngRect(cr, wmPath, pageW * 0.06, pageH * 0.16, pageW * 0.88, pageH * 0.68, 1);
+            }
+        }
+
+        const int hdr = self->selectedHeaderStyle;
+        if (hdr >= 1 && hdr <= 8) {
+            fs::path hdrPath = sp->findFile("branding", "header-" + std::to_string(hdr) + suffix);
+            drawScaledPngRect(cr, hdrPath, 12.0, 6.0, std::max(100.0, pageW - 24.0), 54.0, 1);
+        }
+    }
+
+    cairo_restore(cr);
+
+    // Crisp page outline
+    cairo_set_source_rgba(cr, isDarkColor(boardColor) ? 0.35 : 0.68, isDarkColor(boardColor) ? 0.45 : 0.74,
+                          isDarkColor(boardColor) ? 0.55 : 0.82, 0.92);
+    cairo_set_line_width(cr, 1.1);
+    cairo_rectangle(cr, sx + 0.5, sy + 0.5, drawW - 1.0, drawH - 1.0);
+    cairo_stroke(cr);
+
+    return TRUE;
 }

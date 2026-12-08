@@ -5,6 +5,7 @@
 #pragma once
 
 #include <functional>
+#include <memory>
 #include <string>
 
 #include <gdk-pixbuf/gdk-pixbuf.h>
@@ -121,4 +122,5 @@ private:
     bool documentLoaded = false;
     fs::path currentPdfPath;
     size_t currentPageCount = 0;
+    std::shared_ptr<bool> aliveToken = std::make_shared<bool>(true);
 };

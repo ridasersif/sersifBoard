@@ -26,8 +26,8 @@ if(WITH_MAN)
 
   add_custom_command(
     OUTPUT ${MAN_PAGE}
-    COMMAND ${HELP2MAN} --no-info -i ${MAN_INCLUDE} -o ${MAN_PAGE} --version-string=${PROJECT_VERSION} --name="open-source hand note-taking program" ${CMAKE_BINARY_DIR}/xournalpp
-    DEPENDS ${CMAKE_BINARY_DIR}/xournalpp
+    COMMAND ${HELP2MAN} --no-info -i ${MAN_INCLUDE} -o ${MAN_PAGE} --version-string=${PROJECT_VERSION} --name="open-source hand note-taking program" $<TARGET_FILE:xournalpp>
+    DEPENDS xournalpp
   )
 
   add_custom_command(

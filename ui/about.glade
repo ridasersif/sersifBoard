@@ -39,7 +39,7 @@
                 <property name="name">XournalIcon</property>
                 <property name="visible">True</property>
                 <property name="can-focus">False</property>
-                <property name="pixbuf">pixmaps/com.github.xournalpp.xournalpp.svg</property>
+                <property name="pixbuf">pixmaps/ma.sersifacademie.sersifboard.svg</property>
               </object>
               <packing>
                 <property name="left-attach">0</property>
