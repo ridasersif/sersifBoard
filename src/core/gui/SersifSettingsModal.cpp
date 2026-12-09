@@ -285,8 +285,9 @@ void SersifSettingsModal::show(GtkWindow* parent, Control* control,
     gtk_window_set_modal(GTK_WINDOW(modal), TRUE);
     gtk_window_set_position(GTK_WINDOW(modal), GTK_WIN_POS_CENTER_ON_PARENT);
     gtk_window_set_decorated(GTK_WINDOW(modal), FALSE);
-    gtk_window_set_resizable(GTK_WINDOW(modal), FALSE);
-    gtk_widget_set_size_request(modal, 900, 640);
+    gtk_window_set_resizable(GTK_WINDOW(modal), TRUE);
+    gtk_widget_set_size_request(modal, 780, 540);
+    gtk_window_set_default_size(GTK_WINDOW(modal), 900, 640);
 
     if (GdkScreen* screen = gtk_widget_get_screen(modal)) {
         if (GdkVisual* rgba = gdk_screen_get_rgba_visual(screen)) {
@@ -333,6 +334,7 @@ void SersifSettingsModal::show(GtkWindow* parent, Control* control,
 
     GtkWidget* closeX = gtk_button_new_with_label("✕");
     gtk_widget_set_name(closeX, "sersifModalCloseBtn");
+    gtk_widget_set_tooltip_text(closeX, "Fermer (Échap)");
     gtk_widget_set_valign(closeX, GTK_ALIGN_CENTER);
     g_signal_connect_swapped(closeX, "clicked", G_CALLBACK(gtk_widget_destroy), modal);
     gtk_box_append(GTK_BOX(hdr), closeX);
@@ -348,13 +350,19 @@ void SersifSettingsModal::show(GtkWindow* parent, Control* control,
     gtk_widget_set_size_request(navRail, 212, -1);
     gtk_box_append(GTK_BOX(body), navRail);
 
+    GtkWidget* stackScroll = gtk_scrolled_window_new();
+    gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(stackScroll), GTK_POLICY_NEVER, GTK_POLICY_AUTOMATIC);
+    gtk_widget_set_hexpand(stackScroll, TRUE);
+    gtk_widget_set_vexpand(stackScroll, TRUE);
+
     GtkWidget* stack = gtk_stack_new();
     gtk_widget_set_name(stack, "sersifModalContent");
     gtk_widget_set_hexpand(stack, TRUE);
     gtk_widget_set_vexpand(stack, TRUE);
     gtk_stack_set_transition_type(GTK_STACK(stack), GTK_STACK_TRANSITION_TYPE_CROSSFADE);
     gtk_stack_set_transition_duration(GTK_STACK(stack), 140);
-    gtk_box_append(GTK_BOX(body), stack);
+    gtk_scrolled_window_set_child(GTK_SCROLLED_WINDOW(stackScroll), stack);
+    gtk_box_append(GTK_BOX(body), stackScroll);
 
     struct NavDef {
         const char* id;

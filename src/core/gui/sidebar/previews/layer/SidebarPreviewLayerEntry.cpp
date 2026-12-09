@@ -24,6 +24,10 @@ SidebarPreviewLayerEntry::SidebarPreviewLayerEntry(SidebarPreviewLayers* sidebar
     gtk_check_button_set_child(GTK_CHECK_BUTTON(cbVisible), lbl);
 #else
     cbVisible = gtk_check_button_new_with_label(layerName.c_str());
+    if (GtkWidget* child = gtk_bin_get_child(GTK_BIN(cbVisible)); GTK_IS_LABEL(child)) {
+        gtk_label_set_ellipsize(GTK_LABEL(child), PANGO_ELLIPSIZE_END);
+        gtk_label_set_max_width_chars(GTK_LABEL(child), 20);
+    }
 #endif
 
     callbackId = g_signal_connect(

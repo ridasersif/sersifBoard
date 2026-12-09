@@ -19,6 +19,7 @@
 
 #include "gui/toolbarMenubar/PluginPlaceholderLabel.h"  // for the PlaceholderLabel Plugin
 #include "gui/toolbarMenubar/ToolMenuHandler.h"         // for ToolMenuHandler
+#include "service/SmartInkService.h"                    // for SmartInkService::registerFontDirectory
 #include "util/i18n.h"                                  // for _
 #include "util/raii/GObjectSPtr.h"
 
@@ -322,6 +323,7 @@ void Plugin::loadScript() {
     registerXournalppLibs(lua.get());
 
     addPluginToLuaPath();
+    sersif::service::SmartInkService::registerFontDirectory(this->path / "fonts");
 
     // Run the loaded Lua script
     if (lua_pcall(lua.get(), 0, 0, 0) != LUA_OK) {

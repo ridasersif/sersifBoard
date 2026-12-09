@@ -2406,7 +2406,7 @@ void Control::updateWindowTitle() {
     this->doc->unlock_shared();
 
     this->win->setDocumentDisplayTitle(title);
-    this->notifyProjectUiRefresh();
+    this->win->syncSersifDirtyUiState(undoRedo->isChanged());
 
     title += " - Sersif Board";
 
@@ -2541,7 +2541,7 @@ void Control::resetSavedStatus() {
     this->undoRedo->documentSaved();
     RecentManager::addRecentFileFilename(filepath);
     this->updateWindowTitle();
-    this->notifyProjectUiRefresh();
+    this->notifyProjectUiRefresh(true);
 }
 
 namespace {
@@ -2617,9 +2617,12 @@ fs::path Control::getEffectiveProjectPath() const {
     return this->activeDraftSessionPath;
 }
 
-void Control::notifyProjectUiRefresh() const {
+void Control::notifyProjectUiRefresh(bool refreshGit) const {
     if (this->projectUiRefreshCb) {
         this->projectUiRefreshCb();
+    }
+    if (refreshGit && !this->secondaryWorkspace && this->sidebar) {
+        this->sidebar->refreshGitStatusAsync();
     }
 }
 
@@ -2748,7 +2751,7 @@ bool Control::flushCurrentWorkspaceSaveSync() {
         }
         this->deleteLastAutosaveFile();
         this->updateWindowTitle();
-        this->notifyProjectUiRefresh();
+        this->notifyProjectUiRefresh(true);
         return true;
     }
     return false;
@@ -2766,7 +2769,7 @@ void Control::onVscodeAutosaveDone(const fs::path& savedTarget) {
     }
     this->deleteLastAutosaveFile();
     this->updateWindowTitle();
-    this->notifyProjectUiRefresh();
+    this->notifyProjectUiRefresh(true);
 }
 
 void Control::openProjectTab(const fs::path& projectPath, std::function<void(bool)> callback, int scrollToPage) {
@@ -2798,6 +2801,7 @@ void Control::openProjectTab(const fs::path& projectPath, std::function<void(boo
                         ctrl->setActiveDraftSessionPath(fs::path{});
                     }
                     ctrl->registerProjectTabPath(projectPath, true);
+                    ctrl->syncAdaptivePaletteToCurrentPage();
                     ctrl->updateWindowTitle();
                     ctrl->notifyProjectUiRefresh();
                 }
@@ -2844,6 +2848,7 @@ void Control::createNewProjectTab(const fs::path& namedPath, bool flushOld) {
         this->undoRedo->documentSaved();
     }
     this->registerProjectTabPath(target, true);
+    this->syncAdaptivePaletteToCurrentPage();
     this->updateWindowTitle();
     this->notifyProjectUiRefresh();
 }
@@ -2903,6 +2908,7 @@ void Control::closeProjectTab(const fs::path& tabPath) {
                                     } else {
                                         ctrl->setActiveDraftSessionPath(fs::path{});
                                     }
+                                    ctrl->syncAdaptivePaletteToCurrentPage();
                                     ctrl->updateWindowTitle();
                                     ctrl->notifyProjectUiRefresh();
                                 }
@@ -3006,6 +3012,7 @@ void Control::closeProjectTabsUnderPath(const fs::path& pathOrDir) {
                                 } else {
                                     ctrl->setActiveDraftSessionPath(fs::path{});
                                 }
+                                ctrl->syncAdaptivePaletteToCurrentPage();
                                 ctrl->updateWindowTitle();
                                 ctrl->notifyProjectUiRefresh();
                             }

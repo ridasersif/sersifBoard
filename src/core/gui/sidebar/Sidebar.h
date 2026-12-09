@@ -80,6 +80,9 @@ public:
 
     GtkWidget* getActivityBar() const { return this->activityRail; }
     void onSidebarVisibilityChanged(bool visible);
+    void refreshGitStatusAsync();
+    void toggleGitSidebar();
+    void toggleExtensionsSidebar();
 
 public:
     // DocumentListener interface
@@ -132,7 +135,12 @@ private:
     GtkWidget* sidebarContents = nullptr;
     GtkWidget* activityRail = nullptr;
     GtkWidget* actExplorerBtn = nullptr;
+    GtkWidget* actGitBtn = nullptr;
+    GtkWidget* actGitBadge = nullptr;
     GtkWidget* actPagesBtn = nullptr;
+    GtkWidget* actExtBtn = nullptr;
+    size_t gitTabIdx{static_cast<size_t>(-1)};
+    size_t extTabIdx{static_cast<size_t>(-1)};
     size_t lastPagesTabIdx{1};
     bool sidebarPanelVisible = true;
     bool syncingActivityBtns = false;

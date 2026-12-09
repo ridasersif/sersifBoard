@@ -21,6 +21,18 @@ PluginsSubmenu::PluginsSubmenu(PluginController* pluginController, GtkApplicatio
                                                             xoj::util::adopt);
         g_menu_append_item(submenu.get(), pluginSubmenuItem.get());
     }
+
+    if (pluginController) {
+        GMenu* menuPtr = submenu.get();
+        pluginController->setMenuAddedCallback([menuPtr](const std::string& pluginName, GMenuModel* section) {
+            if (!menuPtr || !section) {
+                return;
+            }
+            xoj::util::GObjectSPtr<GMenuItem> item(g_menu_item_new_submenu(pluginName.c_str(), section),
+                                                   xoj::util::adopt);
+            g_menu_append_item(menuPtr, item.get());
+        });
+    }
 }
 
 void PluginsSubmenu::setDisabled(bool disabled) {

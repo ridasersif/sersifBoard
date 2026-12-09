@@ -142,7 +142,7 @@ void Settings::loadDefault() {
     this->cursorHighlightBorderColor = 0x800000FF;  // Blue with 50% opacity
     this->cursorHighlightBorderWidth = 0.0;
     this->useStockIcons = false;
-    this->scrollbarHideType = SCROLLBAR_HIDE_NONE;
+    this->scrollbarHideType = SCROLLBAR_HIDE_BOTH;
     this->disableScrollbarFadeout = false;
     this->disableAudio = false;
 
@@ -543,6 +543,11 @@ void Settings::parseItem(xmlDocPtr doc, xmlNodePtr cur) {
         this->sersifOpenProjectsStr = reinterpret_cast<const char*>(value);
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("sersifVscodeAutoSave")) == 0) {
         this->sersifVscodeAutoSave = xmlStrcmp(value, reinterpret_cast<const xmlChar*>("true")) == 0;
+    } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("sersifMarketplaceUrl")) == 0) {
+        std::string v = reinterpret_cast<const char*>(value);
+        if (!v.empty()) {
+            this->sersifMarketplaceUrl = std::move(v);
+        }
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("highlightPosition")) == 0) {
         this->highlightPosition = xmlStrcmp(value, reinterpret_cast<const xmlChar*>("true")) == 0;
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("cursorHighlightColor")) == 0) {
@@ -675,7 +680,7 @@ void Settings::parseItem(xmlDocPtr doc, xmlNodePtr cur) {
         } else if (xmlStrcmp(value, reinterpret_cast<const xmlChar*>("vertical")) == 0) {
             this->scrollbarHideType = SCROLLBAR_HIDE_VERTICAL;
         } else {
-            this->scrollbarHideType = SCROLLBAR_HIDE_NONE;
+            this->scrollbarHideType = SCROLLBAR_HIDE_BOTH;
         }
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("disableScrollbarFadeout")) == 0) {
         this->disableScrollbarFadeout = xmlStrcmp(value, reinterpret_cast<const xmlChar*>("true")) == 0;
@@ -1134,6 +1139,7 @@ void Settings::save() {
     SAVE_STRING_PROP(sersifActiveProject);
     SAVE_STRING_PROP(sersifOpenProjectsStr);
     SAVE_BOOL_PROP(sersifVscodeAutoSave);
+    SAVE_STRING_PROP(sersifMarketplaceUrl);
     ATTACH_COMMENT("Dark/light mode, allowed values are \"useSystem\", \"forceLight\", \"forceDark\"");
 
     SAVE_BOOL_PROP(highlightPosition);
@@ -1630,6 +1636,16 @@ void Settings::setSersifWorkspaceFolder(const std::string& folder) {
 }
 
 auto Settings::getSersifActiveProject() const -> const std::string& { return this->sersifActiveProject; }
+
+auto Settings::getSersifMarketplaceUrl() const -> const std::string& { return this->sersifMarketplaceUrl; }
+
+void Settings::setSersifMarketplaceUrl(const std::string& url) {
+    if (this->sersifMarketplaceUrl == url) {
+        return;
+    }
+    this->sersifMarketplaceUrl = url;
+    save();
+}
 
 void Settings::setSersifActiveProject(const std::string& path) {
     if (this->sersifActiveProject == path) {

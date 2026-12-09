@@ -23,6 +23,7 @@
 #include "control/zoom/ZoomControl.h"            // for ZoomControl
 #include "gui/MainWindow.h"                      // for MainWindow
 #include "gui/PdfFloatingToolbox.h"              // for PdfFloatingToolbox
+#include "gui/SersifSmartInkDialog.h"            // for SersifSelectionBarManager
 #include "gui/inputdevices/GeometryToolInputHandler.h"  // for GeometryToolInputHandler
 #include "gui/inputdevices/HandRecognition.h"    // for HandRecognition
 #include "gui/inputdevices/InputContext.h"       // for InputContext
@@ -645,6 +646,9 @@ void XournalView::clearSelection() {
 
     getCursor()->setMouseSelectionType(CURSOR_SELECTION_NONE);
     control->getToolHandler()->setSelectionEditTools(false, false, false, false);
+    if (MainWindow* mw = control->getWindow(); mw && mw->getSelectionBarManager()) {
+        mw->getSelectionBarManager()->setSelectionActive(false);
+    }
 }
 
 void XournalView::deleteSelection(EditSelection* sel) {
@@ -673,6 +677,7 @@ void XournalView::setSelection(EditSelection* selection) {
     bool canChangeColor = false;
     bool canChangeFill = false;
     bool canChangeLineStyle = false;
+    bool hasStrokeElement = false;
 
     for (const Element* e: selection->getElementsView()) {
         switch (e->getType()) {
@@ -680,6 +685,7 @@ void XournalView::setSelection(EditSelection* selection) {
                 canChangeColor = true;
                 continue;
             case ELEMENT_STROKE: {
+                hasStrokeElement = true;
                 canChangeSize = true;
 
                 const auto* s = dynamic_cast<const Stroke*>(e);
@@ -705,6 +711,9 @@ void XournalView::setSelection(EditSelection* selection) {
     }
 
     control->getToolHandler()->setSelectionEditTools(canChangeColor, canChangeSize, canChangeFill, canChangeLineStyle);
+    if (MainWindow* mw = control->getWindow(); mw && mw->getSelectionBarManager()) {
+        mw->getSelectionBarManager()->setSelectionActive(hasStrokeElement);
+    }
 
     repaintSelection();
 }

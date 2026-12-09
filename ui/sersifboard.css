@@ -7,6 +7,13 @@
  * 1. SURFACES PRINCIPALES & MENUS GÉNÉRAUX (CADRE COMPLET)
  * ========================================================= */
 window#mainWindow,
+window#sersifPageConfigModal,
+window#sersifSettingsModal,
+popover {
+	font-family: "Segoe UI", "Inter", system-ui, sans-serif;
+}
+
+window#mainWindow,
 #mainBox,
 #mainContainerBox,
 #mainContentContainer,
@@ -167,11 +174,10 @@ headerbar#sersifHeaderBar .sersif-hdr-gear-btn {
 	border: 1px solid rgba(253, 164, 175, 0.55);
 	border-radius: 9px;
 	padding: 4px 13px;
-	min-height: 24px;
+	min-height: 26px;
 	font-weight: 700;
-	font-size: 11px;
+	font-size: 12px;
 	box-shadow: 0 2px 10px rgba(225, 29, 72, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.24);
-	transition: all 140ms ease;
 }
 
 .sersif-brand-cta:hover {
@@ -193,7 +199,6 @@ headerbar#sersifHeaderBar .sersif-hdr-gear-btn {
 	font-weight: 700;
 	font-size: 11.5px;
 	box-shadow: 0 0 14px rgba(244, 63, 94, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.28);
-	transition: all 150ms ease;
 }
 
 .sersif-ai-toggle-btn:hover,
@@ -217,7 +222,6 @@ headerbar#sersifHeaderBar .sersif-hdr-gear-btn {
 	margin-right: 4px;
 	font-size: 14px;
 	box-shadow: none;
-	transition: all 140ms ease;
 }
 
 .sersif-hdr-gear-btn:hover {
@@ -252,7 +256,6 @@ headerbar#sersifHeaderBar .sersif-hdr-gear-btn {
 	padding: 2px 4px;
 	color: #ffe4e6;
 	box-shadow: none;
-	transition: all 120ms ease;
 }
 
 .sersif-fs-btn:hover {
@@ -1149,7 +1152,6 @@ window#sersifSettingsModal {
 	border-radius: 12px;
 	padding: 7px 6px 8px 6px;
 	box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
-	transition: all 120ms ease;
 }
 
 .sersif-modal-board-card:hover {
@@ -1234,6 +1236,12 @@ window#sersifSettingsModal {
 .sersif-modal-cfg-btn:hover {
 	background-color: #ffe4e6;
 	border-color: #881337;
+}
+
+.sersif-modal-cfg-btn:checked {
+	background-color: #ffe4e6;
+	border: 2px solid #881337;
+	color: #881337;
 }
 
 .sersif-modal-special-row {
@@ -1404,10 +1412,22 @@ messagedialog button {
 	border-radius: 8px;
 }
 
+scrollbar,
+scrollbar trough {
+	background-color: transparent;
+	border: none;
+}
+
 scrollbar slider {
+	background-color: rgba(148, 163, 184, 0.28);
+	border: none;
 	border-radius: 999px;
-	min-width: 7px;
-	min-height: 7px;
+	min-width: 5px;
+	min-height: 5px;
+}
+
+scrollbar slider:hover {
+	background-color: rgba(148, 163, 184, 0.50);
 }
 
 toolbar.editing {
@@ -1580,56 +1600,6 @@ window.darkMode #floatingToolbox button:checked {
 	border-color: #e11d48;
 }
 
-window.darkMode window#sersifPageConfigModal,
-window.darkMode #sersifPageConfigModal .sersif-modal-root,
-window.darkMode #sersifPageConfigModal .sersif-modal-page,
-window.darkMode #sersifPenPopover {
-	background-color: #161b22;
-	border-color: rgba(255, 255, 255, 0.12);
-}
-
-window.darkMode #sersifModalNav,
-window.darkMode #sersifModalFooter,
-window.darkMode #sersifModalPreviewPane {
-	background-color: #0d1117;
-	border-color: rgba(255, 255, 255, 0.10);
-}
-
-window.darkMode #sersifPageConfigModal .sersif-modal-preview-stage {
-	background-color: #090d13;
-	border-color: rgba(255, 255, 255, 0.10);
-}
-
-window.darkMode #sersifPageConfigModal .sersif-modal-preview-meta {
-	background-color: #161b22;
-	border-color: rgba(255, 255, 255, 0.12);
-}
-
-window.darkMode #sersifPageConfigModal .sersif-modal-preview-badge {
-	background-color: #21262d;
-	color: #7dd3fc;
-}
-
-window.darkMode #sersifPageConfigModal .sersif-modal-preview-meta-lbl,
-window.darkMode #sersifPageConfigModal .sersif-modal-nav-btn {
-	color: #e2e8f0;
-}
-
-window.darkMode #sersifPageConfigModal .sersif-modal-card,
-window.darkMode #sersifPageConfigModal .sersif-modal-paper-card,
-window.darkMode #sersifPageConfigModal .sersif-modal-brand-card,
-window.darkMode #sersifPageConfigModal .sersif-modal-orient-pill,
-window.darkMode #sersifPageConfigModal .sersif-modal-special-row {
-	background-color: #21262d;
-	border-color: rgba(255, 255, 255, 0.12);
-	color: #e2e8f0;
-}
-
-window.darkMode #sersifPageConfigModal .sersif-modal-sec-lbl,
-window.darkMode #sersifPageConfigModal .sersif-modal-paper-lbl {
-	color: #e2e8f0;
-}
-
 /* =========================================================
  * 8. PANNEAU LATÉRAL SERSIF AI ASSISTANT (#sersifAiPanel & #sersifAiPaned)
  * ========================================================= */
@@ -1769,7 +1739,6 @@ paned#sersifAiPaned > separator:hover {
 	padding: 9px 12px;
 	color: #fff1f2;
 	box-shadow: none;
-	transition: all 130ms ease;
 }
 
 .sersif-ai-action-row:hover {
@@ -1898,7 +1867,6 @@ paned#sersifAiPaned > separator:hover {
 	border-radius: 12px;
 	padding: 7px 8px 8px 8px;
 	box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
-	transition: all 140ms ease;
 }
 
 .sersif-theme-card:hover {
@@ -1967,7 +1935,6 @@ window#mainWindow.sersif-theme-cyan headerbar#sersifHeaderBar {
 	border-bottom-color: rgba(34, 211, 238, 0.42);
 }
 
-window#mainWindow.sersif-theme-cyan #tbTop1,
 window#mainWindow.sersif-theme-cyan #tbTop2,
 window#mainWindow.sersif-theme-cyan #tbBottom1,
 window#mainWindow.sersif-theme-cyan #tbBottom2,
@@ -2091,7 +2058,6 @@ window#mainWindow.sersif-theme-violet headerbar#sersifHeaderBar {
 	border-bottom-color: rgba(192, 132, 252, 0.42);
 }
 
-window#mainWindow.sersif-theme-violet #tbTop1,
 window#mainWindow.sersif-theme-violet #tbTop2,
 window#mainWindow.sersif-theme-violet #tbBottom1,
 window#mainWindow.sersif-theme-violet #tbBottom2,
@@ -2215,7 +2181,6 @@ window#mainWindow.sersif-theme-gold headerbar#sersifHeaderBar {
 	border-bottom-color: rgba(251, 191, 36, 0.42);
 }
 
-window#mainWindow.sersif-theme-gold #tbTop1,
 window#mainWindow.sersif-theme-gold #tbTop2,
 window#mainWindow.sersif-theme-gold #tbBottom1,
 window#mainWindow.sersif-theme-gold #tbBottom2,
@@ -2541,7 +2506,6 @@ window#mainWindow.sersif-theme-dark headerbar#sersifHeaderBar {
 	border-bottom-color: rgba(255, 255, 255, 0.10);
 }
 
-window#mainWindow.sersif-theme-dark #tbTop1,
 window#mainWindow.sersif-theme-dark #tbTop2,
 window#mainWindow.sersif-theme-dark #tbBottom1,
 window#mainWindow.sersif-theme-dark #tbBottom2,
@@ -3003,9 +2967,38 @@ window.sersif-theme-dark#sersifPageConfigModal #sersifModalHeader {
 window.sersif-theme-dark#sersifSettingsModal #sersifModalNav,
 window.sersif-theme-dark#sersifPageConfigModal #sersifModalNav,
 window.sersif-theme-dark#sersifSettingsModal #sersifModalFooter,
-window.sersif-theme-dark#sersifPageConfigModal #sersifModalFooter {
+window.sersif-theme-dark#sersifPageConfigModal #sersifModalFooter,
+window.sersif-theme-dark#sersifPageConfigModal #sersifModalPreviewPane {
 	background-color: #0d1117;
 	border-color: rgba(255, 255, 255, 0.10);
+}
+window.sersif-theme-dark#sersifPageConfigModal .sersif-modal-preview-stage {
+	background-color: #090d13;
+	border-color: rgba(255, 255, 255, 0.10);
+}
+window.sersif-theme-dark#sersifPageConfigModal .sersif-modal-preview-meta {
+	background-color: #161b22;
+	border-color: rgba(255, 255, 255, 0.12);
+}
+window.sersif-theme-dark#sersifPageConfigModal .sersif-modal-preview-badge {
+	background-color: #21262d;
+	color: #7dd3fc;
+}
+window.sersif-theme-dark#sersifPageConfigModal .sersif-modal-preview-meta-lbl,
+window.sersif-theme-dark#sersifSettingsModal .sersif-pen-sub,
+window.sersif-theme-dark#sersifPageConfigModal .sersif-pen-sub,
+window#mainWindow.sersif-theme-dark #sersifPenPopover .sersif-pen-sub {
+	color: #94a3b8;
+}
+window.sersif-theme-dark#sersifSettingsModal entry,
+window.sersif-theme-dark#sersifPageConfigModal entry,
+window.sersif-theme-dark#sersifSettingsModal spinbutton,
+window.sersif-theme-dark#sersifPageConfigModal spinbutton,
+window.sersif-theme-dark#sersifSettingsModal combobox button,
+window.sersif-theme-dark#sersifPageConfigModal combobox button {
+	background-color: #0d1117;
+	border-color: rgba(255, 255, 255, 0.16);
+	color: #e2e8f0;
 }
 window.sersif-theme-dark#sersifSettingsModal .sersif-modal-card,
 window.sersif-theme-dark#sersifPageConfigModal .sersif-modal-card,
@@ -3140,64 +3133,6 @@ window#mainWindow.sersif-theme-dark #sidebar .sersif-sidebar-bottom-bar button.s
 	background-image: linear-gradient(180deg, #0284c7 0%, #0369a1 100%);
 	border-color: #7dd3fc;
 	box-shadow: 0 0 8px rgba(56, 189, 248, 0.42);
-}
-
-/* Poignée tiroir par thème */
-window#mainWindow.sersif-theme-cyan button#sersifDrawerHandleBtn {
-	background-color: rgba(4, 29, 38, 0.90);
-	background-image: linear-gradient(180deg, rgba(12, 74, 110, 0.85) 0%, rgba(4, 29, 38, 0.94) 100%);
-	border-color: rgba(103, 232, 249, 0.42);
-	color: #ecfeff;
-}
-window#mainWindow.sersif-theme-cyan button#sersifDrawerHandleBtn:hover {
-	box-shadow: 2px 0px 14px rgba(34, 211, 238, 0.50);
-	border-color: #67e8f9;
-}
-
-window#mainWindow.sersif-theme-violet button#sersifDrawerHandleBtn {
-	background-color: rgba(22, 7, 45, 0.90);
-	background-image: linear-gradient(180deg, rgba(88, 28, 135, 0.85) 0%, rgba(22, 7, 45, 0.94) 100%);
-	border-color: rgba(216, 180, 254, 0.42);
-	color: #f5f3ff;
-}
-window#mainWindow.sersif-theme-violet button#sersifDrawerHandleBtn:hover {
-	box-shadow: 2px 0px 14px rgba(192, 132, 252, 0.50);
-	border-color: #d8b4fe;
-}
-
-window#mainWindow.sersif-theme-gold button#sersifDrawerHandleBtn {
-	background-color: rgba(28, 15, 4, 0.90);
-	background-image: linear-gradient(180deg, rgba(120, 53, 15, 0.85) 0%, rgba(28, 15, 4, 0.94) 100%);
-	border-color: rgba(253, 224, 71, 0.42);
-	color: #fffbeb;
-}
-window#mainWindow.sersif-theme-gold button#sersifDrawerHandleBtn:hover {
-	box-shadow: 2px 0px 14px rgba(251, 191, 36, 0.50);
-	border-color: #fde68a;
-}
-
-window#mainWindow.sersif-theme-light button#sersifDrawerHandleBtn {
-	background-color: rgba(248, 250, 252, 0.94);
-	background-image: none;
-	border-color: #94a3b8;
-	color: #1e293b;
-	box-shadow: 2px 0px 8px rgba(15, 23, 42, 0.14);
-}
-window#mainWindow.sersif-theme-light button#sersifDrawerHandleBtn:hover {
-	background-color: #e2e8f0;
-	border-color: #475569;
-	box-shadow: 2px 0px 10px rgba(15, 23, 42, 0.22);
-}
-
-window#mainWindow.sersif-theme-dark button#sersifDrawerHandleBtn {
-	background-color: rgba(22, 27, 34, 0.92);
-	background-image: none;
-	border-color: rgba(125, 211, 252, 0.36);
-	color: #e2e8f0;
-}
-window#mainWindow.sersif-theme-dark button#sersifDrawerHandleBtn:hover {
-	border-color: #7dd3fc;
-	box-shadow: 2px 0px 14px rgba(56, 189, 248, 0.44);
 }
 
 /* =========================================================
@@ -3387,7 +3322,6 @@ messagedialog button {
 	background-image: none;
 	color: #1e293b;
 	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
-	transition: all 130ms ease;
 }
 
 dialog button:hover,
@@ -3603,7 +3537,6 @@ dialog.darkMode notebook header tab:checked {
 	background-image: none;
 	color: #334155;
 	box-shadow: none;
-	transition: all 120ms ease;
 }
 
 .sersif-pill-btn:hover {
@@ -3634,7 +3567,8 @@ dialog.darkMode notebook header tab:checked {
 .sersif-pdf-toggle-btn {
 	border-radius: 9px;
 	padding: 4px 12px;
-	font-size: 12.5px;
+	min-height: 26px;
+	font-size: 12px;
 	font-weight: 700;
 	border: 1px solid rgba(255, 255, 255, 0.24);
 	background-color: rgba(255, 255, 255, 0.10);
@@ -4013,6 +3947,27 @@ window#mainWindow.sersif-theme-light .sersif-proj-tab-add {
 	color: #475569;
 }
 
+window#mainWindow.sersif-theme-light .sersif-proj-tab-add:hover {
+	background-color: #e2e8f0;
+	color: #0f172a;
+}
+
+window#mainWindow.sersif-theme-light .sersif-proj-tab-close:hover {
+	background-color: rgba(225, 29, 72, 0.16);
+	color: #9f1239;
+}
+
+window#mainWindow.sersif-theme-light .sersif-pdf-toggle-btn {
+	background-color: rgba(15, 23, 42, 0.06);
+	border-color: #cbd5e1;
+	color: #0f172a;
+}
+
+window#mainWindow.sersif-theme-light .sersif-pdf-toggle-btn:hover {
+	background-color: rgba(15, 23, 42, 0.12);
+	color: #0f172a;
+}
+
 window#mainWindow.sersif-theme-light .sersif-proj-tab-active {
 	background-color: #ffffff;
 	border-bottom: 2px solid #0284c7;
@@ -4033,8 +3988,8 @@ window#mainWindow.sersif-theme-light .sersif-autosave-pending {
 }
 
 window#mainWindow.sersif-theme-light .sersif-vs-acc-hdr {
-	background-color: #e2e8f0;
-	border-color: #cbd5e1;
+	background-color: transparent;
+	border: none;
 }
 
 window#mainWindow.sersif-theme-light .sersif-vs-view-title,
@@ -4044,11 +3999,862 @@ window#mainWindow.sersif-theme-light .sersif-vs-tree {
 	color: #0f172a;
 }
 
+window#mainWindow.sersif-theme-light .sersif-vs-ico-btn {
+	color: #475569;
+}
+
 window#mainWindow.sersif-theme-light .sersif-vs-ico-btn:hover {
 	background-color: rgba(15, 23, 42, 0.09);
+	color: #0f172a;
 }
 
 window#mainWindow.sersif-theme-light .sersif-vs-tree:selected {
 	background-color: rgba(2, 132, 199, 0.16);
 	color: #0f172a;
+}
+
+/* ============================================================================
+   VS Code Source Control (Git + Graph) & Activity Bar Badge
+   ============================================================================ */
+
+.sersif-act-badge {
+	background-color: #007acc;
+	color: #ffffff;
+	font-size: 9.5px;
+	font-weight: 700;
+	border-radius: 999px;
+	padding: 1px 5px;
+	min-width: 15px;
+	min-height: 14px;
+}
+
+#sersifGitSidebarRoot {
+	background-color: transparent;
+	font-family: "Segoe UI", "Inter", system-ui, sans-serif;
+}
+
+.sersif-git-empty-box,
+.sersif-git-repo-box {
+	padding: 4px 10px 12px 10px;
+}
+
+.sersif-git-empty-desc,
+.sersif-git-muted-note {
+	color: #94a3b8;
+	font-size: 12px;
+	padding: 6px 4px;
+}
+
+.sersif-git-ico-btn {
+	background-color: transparent;
+	background-image: none;
+	border: none;
+	box-shadow: none;
+	border-radius: 5px;
+	color: #94a3b8;
+	font-size: 13px;
+	font-weight: 600;
+	padding: 2px 5px;
+	min-width: 22px;
+	min-height: 22px;
+}
+
+.sersif-git-ico-btn:hover {
+	background-color: rgba(255, 255, 255, 0.09);
+	color: #f8fafc;
+}
+
+.sersif-git-banner {
+	margin: 2px 10px 6px 10px;
+	padding: 5px 8px;
+	border-radius: 5px;
+	font-size: 11.5px;
+}
+
+.sersif-git-banner-ok {
+	background-color: rgba(16, 185, 129, 0.16);
+	border: 1px solid rgba(16, 185, 129, 0.35);
+	color: #6ee7b7;
+}
+
+.sersif-git-banner-err {
+	background-color: rgba(239, 68, 68, 0.16);
+	border: 1px solid rgba(239, 68, 68, 0.35);
+	color: #fca5a5;
+}
+
+.sersif-git-branch-row {
+	padding: 2px 2px 4px 2px;
+}
+
+.sersif-git-branch-btn {
+	background-color: rgba(255, 255, 255, 0.05);
+	background-image: none;
+	border: 1px solid rgba(255, 255, 255, 0.09);
+	border-radius: 5px;
+	color: #e2e8f0;
+	font-size: 12px;
+	font-weight: 600;
+	padding: 3px 8px;
+	min-height: 24px;
+}
+
+.sersif-git-branch-btn:hover {
+	background-color: rgba(255, 255, 255, 0.10);
+}
+
+.sersif-git-sync-pill {
+	color: #38bdf8;
+	font-size: 11px;
+	font-weight: 700;
+}
+
+.sersif-git-commit-box {
+	padding: 2px 0px 8px 0px;
+}
+
+entry.sersif-git-commit-entry {
+	background-color: rgba(15, 23, 42, 0.65);
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	border-radius: 4px;
+	color: #f8fafc;
+	font-size: 12.5px;
+	padding: 5px 8px;
+	min-height: 30px;
+}
+
+entry.sersif-git-commit-entry:focus {
+	border-color: #007acc;
+}
+
+window#mainWindow #sidebar button.sersif-git-primary-btn,
+button.sersif-git-primary-btn {
+	background-color: #007acc;
+	background-image: none;
+	border: 1px solid rgba(255, 255, 255, 0.14);
+	border-radius: 4px;
+	box-shadow: none;
+	color: #ffffff;
+	font-size: 12.5px;
+	font-weight: 600;
+	padding: 6px 10px;
+	min-height: 30px;
+}
+
+window#mainWindow #sidebar button.sersif-git-primary-btn:hover,
+button.sersif-git-primary-btn:hover {
+	background-color: #098ae0;
+	color: #ffffff;
+}
+
+.sersif-git-sec-hdr {
+	padding: 4px 2px 2px 2px;
+}
+
+.sersif-git-sec-title {
+	font-size: 11.5px;
+	font-weight: 700;
+	color: #cbd5e1;
+	letter-spacing: 0.2px;
+}
+
+.sersif-git-count-pill {
+	background-color: rgba(148, 163, 184, 0.18);
+	color: #cbd5e1;
+	border-radius: 999px;
+	font-size: 10.5px;
+	font-weight: 700;
+	padding: 1px 6px;
+	min-width: 18px;
+}
+
+.sersif-git-file-row {
+	border-radius: 4px;
+	padding: 1px 4px;
+	min-height: 24px;
+}
+
+.sersif-git-file-row:hover {
+	background-color: rgba(255, 255, 255, 0.06);
+}
+
+.sersif-git-file-btn {
+	background-color: transparent;
+	background-image: none;
+	border: none;
+	box-shadow: none;
+	padding: 2px 4px;
+	min-height: 22px;
+}
+
+.sersif-git-file-name {
+	color: #e4e4e7;
+	font-size: 12.5px;
+	font-weight: 500;
+}
+
+.sersif-git-file-dir {
+	color: #71717a;
+	font-size: 11px;
+}
+
+.sersif-git-st-badge {
+	font-size: 11px;
+	font-weight: 700;
+	min-width: 14px;
+	padding: 0px 3px;
+}
+
+.sersif-git-st-modified { color: #e2c08d; }
+.sersif-git-st-added    { color: #73c991; }
+.sersif-git-st-deleted  { color: #f14c4c; }
+.sersif-git-st-renamed  { color: #38bdf8; }
+.sersif-git-st-conflict { color: #fb7185; }
+
+.sersif-git-graph-section {
+	margin-top: 6px;
+	border-top: 1px solid rgba(255, 255, 255, 0.07);
+	padding-top: 4px;
+}
+
+.sersif-git-graph-row {
+	border-radius: 4px;
+	padding: 0px 4px 0px 0px;
+	min-height: 26px;
+}
+
+.sersif-git-graph-row:hover {
+	background-color: rgba(255, 255, 255, 0.05);
+}
+
+.sersif-git-commit-subj {
+	color: #e4e4e7;
+	font-size: 12px;
+}
+
+.sersif-git-ref-pill {
+	background-color: rgba(56, 189, 248, 0.18);
+	border: 1px solid rgba(56, 189, 248, 0.40);
+	color: #7dd3fc;
+	border-radius: 999px;
+	font-size: 10px;
+	font-weight: 700;
+	padding: 1px 6px;
+}
+
+/* Light Studio theme overrides for Source Control */
+window#mainWindow.sersif-theme-light .sersif-git-empty-desc,
+window#mainWindow.sersif-theme-light .sersif-git-muted-note,
+window#mainWindow.sersif-theme-light .sersif-git-file-dir {
+	color: #64748b;
+}
+
+window#mainWindow.sersif-theme-light .sersif-git-ico-btn {
+	color: #475569;
+}
+
+window#mainWindow.sersif-theme-light .sersif-git-ico-btn:hover {
+	background-color: rgba(15, 23, 42, 0.08);
+	color: #0f172a;
+}
+
+window#mainWindow.sersif-theme-light .sersif-git-branch-btn {
+	background-color: #ffffff;
+	border-color: #cbd5e1;
+	color: #0f172a;
+}
+
+window#mainWindow.sersif-theme-light entry.sersif-git-commit-entry {
+	background-color: #ffffff;
+	border-color: #cbd5e1;
+	color: #0f172a;
+}
+
+window#mainWindow.sersif-theme-light .sersif-git-sec-title,
+window#mainWindow.sersif-theme-light .sersif-git-file-name,
+window#mainWindow.sersif-theme-light .sersif-git-commit-subj {
+	color: #0f172a;
+}
+
+window#mainWindow.sersif-theme-light .sersif-git-count-pill {
+	background-color: rgba(15, 23, 42, 0.09);
+	color: #334155;
+}
+
+window#mainWindow.sersif-theme-light .sersif-git-file-row:hover,
+window#mainWindow.sersif-theme-light .sersif-git-graph-row:hover {
+	background-color: rgba(15, 23, 42, 0.05);
+}
+
+window#mainWindow.sersif-theme-light .sersif-git-graph-section {
+	border-top-color: #cbd5e1;
+}
+
+window#mainWindow.sersif-theme-light .sersif-git-ref-pill {
+	background-color: rgba(2, 132, 199, 0.12);
+	border-color: rgba(2, 132, 199, 0.35);
+	color: #0369a1;
+}
+
+/* ============================================================================
+   VS Code Extensions & Marketplace Sidebar (#sersifExtSidebarRoot)
+   ============================================================================ */
+
+#sersifExtSidebarRoot {
+	background-color: transparent;
+	font-family: "Segoe UI", "Inter", system-ui, sans-serif;
+}
+
+.sersif-ext-url-bar {
+	margin: 2px 10px 6px 10px;
+	padding: 6px 8px;
+	border-radius: 5px;
+	background-color: rgba(255, 255, 255, 0.04);
+	border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.sersif-ext-url-hint {
+	color: #94a3b8;
+	font-size: 11px;
+}
+
+.sersif-ext-search-wrap {
+	padding: 2px 10px 6px 10px;
+}
+
+entry.sersif-ext-search-entry {
+	background-color: rgba(15, 23, 42, 0.65);
+	border: 1px solid rgba(255, 255, 255, 0.14);
+	border-radius: 4px;
+	color: #f8fafc;
+	font-size: 12.5px;
+	padding: 5px 8px;
+	min-height: 29px;
+}
+
+entry.sersif-ext-search-entry:focus {
+	border-color: #007acc;
+}
+
+.sersif-ext-cat-pill {
+	background-color: rgba(255, 255, 255, 0.05);
+	background-image: none;
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	border-radius: 999px;
+	box-shadow: none;
+	color: #94a3b8;
+	font-size: 11px;
+	font-weight: 600;
+	padding: 2px 8px;
+	min-height: 22px;
+}
+
+.sersif-ext-cat-pill:hover {
+	background-color: rgba(255, 255, 255, 0.10);
+	color: #f8fafc;
+}
+
+.sersif-ext-cat-pill:checked {
+	background-color: rgba(0, 122, 204, 0.28);
+	border-color: #007acc;
+	color: #e0f2fe;
+}
+
+.sersif-ext-lists-wrap {
+	padding: 0px 8px 12px 8px;
+}
+
+.sersif-ext-err-box {
+	padding: 6px 4px 10px 4px;
+}
+
+.sersif-ext-card {
+	border-radius: 6px;
+	padding: 8px 8px;
+	background-color: rgba(255, 255, 255, 0.02);
+	border: 1px solid transparent;
+}
+
+.sersif-ext-card:hover {
+	background-color: rgba(255, 255, 255, 0.055);
+	border-color: rgba(255, 255, 255, 0.08);
+}
+
+button.sersif-ext-card-open-btn {
+	background-color: transparent;
+	background-image: none;
+	border: none;
+	box-shadow: none;
+	padding: 0px;
+}
+
+.sersif-ext-title {
+	color: #f4f4f5;
+	font-size: 12.5px;
+	font-weight: 700;
+}
+
+.sersif-ext-ver {
+	color: #94a3b8;
+	font-size: 10.5px;
+}
+
+.sersif-ext-desc {
+	color: #cbd5e1;
+	font-size: 11.5px;
+}
+
+.sersif-ext-author {
+	color: #94a3b8;
+	font-size: 10.5px;
+}
+
+.sersif-ext-actions-row {
+	margin-top: 2px;
+}
+
+window#mainWindow #sidebar button.sersif-ext-install-btn,
+button.sersif-ext-install-btn {
+	background-color: #007acc;
+	background-image: none;
+	border: none;
+	border-radius: 4px;
+	box-shadow: none;
+	color: #ffffff;
+	font-size: 11px;
+	font-weight: 700;
+	padding: 3px 10px;
+	min-height: 22px;
+}
+
+window#mainWindow #sidebar button.sersif-ext-install-btn:hover,
+button.sersif-ext-install-btn:hover {
+	background-color: #098ae0;
+}
+
+window#mainWindow #sidebar button.sersif-ext-run-btn,
+button.sersif-ext-run-btn {
+	background-color: rgba(16, 185, 129, 0.22);
+	background-image: none;
+	border: 1px solid rgba(16, 185, 129, 0.45);
+	border-radius: 4px;
+	box-shadow: none;
+	color: #6ee7b7;
+	font-size: 11px;
+	font-weight: 700;
+	padding: 2px 8px;
+	min-height: 22px;
+}
+
+window#mainWindow #sidebar button.sersif-ext-run-btn:hover,
+button.sersif-ext-run-btn:hover {
+	background-color: rgba(16, 185, 129, 0.34);
+	color: #ffffff;
+}
+
+window#mainWindow #sidebar button.sersif-ext-mini-btn,
+button.sersif-ext-mini-btn {
+	background-color: rgba(255, 255, 255, 0.06);
+	background-image: none;
+	border: 1px solid rgba(255, 255, 255, 0.10);
+	border-radius: 4px;
+	box-shadow: none;
+	color: #cbd5e1;
+	font-size: 10.5px;
+	font-weight: 600;
+	padding: 2px 7px;
+	min-height: 22px;
+}
+
+window#mainWindow #sidebar button.sersif-ext-mini-btn:hover,
+button.sersif-ext-mini-btn:hover {
+	background-color: rgba(255, 255, 255, 0.13);
+	color: #ffffff;
+}
+
+.sersif-ext-installed-pill {
+	color: #34d399;
+	font-size: 11px;
+	font-weight: 700;
+	padding: 2px 4px;
+}
+
+/* Light Studio theme overrides for Extensions */
+window#mainWindow.sersif-theme-light entry.sersif-ext-search-entry {
+	background-color: #ffffff;
+	border-color: #cbd5e1;
+	color: #0f172a;
+}
+
+window#mainWindow.sersif-theme-light .sersif-ext-cat-pill {
+	background-color: #ffffff;
+	border-color: #cbd5e1;
+	color: #475569;
+}
+
+window#mainWindow.sersif-theme-light .sersif-ext-cat-pill:checked {
+	background-color: rgba(2, 132, 199, 0.14);
+	border-color: #0284c7;
+	color: #0369a1;
+}
+
+window#mainWindow.sersif-theme-light .sersif-ext-card {
+	background-color: rgba(15, 23, 42, 0.02);
+}
+
+window#mainWindow.sersif-theme-light .sersif-ext-card:hover {
+	background-color: rgba(15, 23, 42, 0.055);
+	border-color: #cbd5e1;
+}
+
+window#mainWindow.sersif-theme-light .sersif-ext-title {
+	color: #0f172a;
+}
+
+window#mainWindow.sersif-theme-light .sersif-ext-desc {
+	color: #334155;
+}
+
+window#mainWindow.sersif-theme-light button.sersif-ext-mini-btn {
+	background-color: #ffffff;
+	border-color: #cbd5e1;
+	color: #334155;
+}
+
+window#mainWindow.sersif-theme-light button.sersif-ext-run-btn {
+	background-color: rgba(5, 150, 105, 0.12);
+	border-color: rgba(5, 150, 105, 0.40);
+	color: #047857;
+}
+
+window#mainWindow.sersif-theme-light .sersif-ext-installed-pill {
+	color: #059669;
+}
+
+window#mainWindow.sersif-theme-light #sidebar button.sersif-git-primary-btn,
+window#mainWindow.sersif-theme-light #sidebar button.sersif-ext-install-btn,
+window#mainWindow.sersif-theme-light #sersifExtDetailPanel button.sersif-ext-install-btn {
+	background-color: #007acc;
+	background-image: none;
+	color: #ffffff;
+}
+
+window#mainWindow.sersif-theme-light #sidebar button.sersif-git-primary-btn:hover,
+window#mainWindow.sersif-theme-light #sidebar button.sersif-ext-install-btn:hover,
+window#mainWindow.sersif-theme-light #sersifExtDetailPanel button.sersif-ext-install-btn:hover {
+	background-color: #098ae0;
+	color: #ffffff;
+}
+
+/* ============================================================================
+   VS Code Extension Details Tab (Main Whiteboard Area Replacement)
+   ============================================================================ */
+
+#sersifExtDetailPanel {
+	background-color: #18181b;
+	font-family: "Segoe UI", "Inter", system-ui, sans-serif;
+}
+
+.sersif-ext-detail-inner {
+	padding: 24px 36px 40px 36px;
+}
+
+.sersif-ext-detail-topbar {
+	padding-bottom: 14px;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	margin-bottom: 20px;
+}
+
+window#mainWindow #sersifExtDetailPanel button.sersif-ext-back-btn {
+	background-color: rgba(255, 255, 255, 0.06);
+	background-image: none;
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	border-radius: 6px;
+	box-shadow: none;
+	color: #e2e8f0;
+	font-size: 12.5px;
+	font-weight: 600;
+	padding: 5px 12px;
+}
+
+window#mainWindow #sersifExtDetailPanel button.sersif-ext-back-btn:hover {
+	background-color: rgba(255, 255, 255, 0.12);
+}
+
+.sersif-ext-detail-hero {
+	padding: 20px 24px;
+	border-radius: 10px;
+	background-color: rgba(255, 255, 255, 0.03);
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	margin-bottom: 20px;
+}
+
+.sersif-ext-detail-title {
+	color: #f8fafc;
+	font-size: 22px;
+	font-weight: 700;
+}
+
+.sersif-ext-detail-sub {
+	color: #94a3b8;
+	font-size: 13px;
+}
+
+.sersif-ext-detail-sec-hdr {
+	color: #f1f5f9;
+	font-size: 15px;
+	font-weight: 700;
+	margin-top: 10px;
+	margin-bottom: 6px;
+}
+
+.sersif-ext-detail-desc {
+	color: #cbd5e1;
+	font-size: 14px;
+}
+
+.sersif-ext-detail-card {
+	padding: 16px 20px;
+	border-radius: 8px;
+	background-color: rgba(255, 255, 255, 0.025);
+	border: 1px solid rgba(255, 255, 255, 0.07);
+	margin-bottom: 14px;
+}
+
+.sersif-ext-tag-pill {
+	background-color: rgba(148, 163, 184, 0.15);
+	color: #cbd5e1;
+	border-radius: 999px;
+	font-size: 11.5px;
+	font-weight: 600;
+	padding: 3px 10px;
+}
+
+window#mainWindow #sersifExtDetailPanel button.sersif-ext-action-card-btn {
+	background-color: rgba(16, 185, 129, 0.16);
+	background-image: none;
+	border: 1px solid rgba(16, 185, 129, 0.38);
+	border-radius: 6px;
+	box-shadow: none;
+	color: #6ee7b7;
+	font-size: 13px;
+	font-weight: 600;
+	padding: 8px 14px;
+}
+
+window#mainWindow #sersifExtDetailPanel button.sersif-ext-action-card-btn:hover {
+	background-color: rgba(16, 185, 129, 0.28);
+	color: #ffffff;
+}
+
+/* Light Studio theme overrides for Extension Details */
+window#mainWindow.sersif-theme-light #sersifExtDetailPanel {
+	background-color: #ffffff;
+}
+
+window#mainWindow.sersif-theme-light .sersif-ext-detail-topbar {
+	border-bottom-color: #e2e8f0;
+}
+
+window#mainWindow.sersif-theme-light #sersifExtDetailPanel button.sersif-ext-back-btn {
+	background-color: #f1f5f9;
+	border-color: #cbd5e1;
+	color: #0f172a;
+}
+
+window#mainWindow.sersif-theme-light .sersif-ext-detail-hero,
+window#mainWindow.sersif-theme-light .sersif-ext-detail-card {
+	background-color: #f8fafc;
+	border-color: #cbd5e1;
+}
+
+window#mainWindow.sersif-theme-light .sersif-ext-detail-title,
+window#mainWindow.sersif-theme-light .sersif-ext-detail-sec-hdr {
+	color: #0f172a;
+}
+
+window#mainWindow.sersif-theme-light .sersif-ext-detail-desc {
+	color: #334155;
+}
+
+window#mainWindow.sersif-theme-light .sersif-ext-tag-pill {
+	background-color: #e2e8f0;
+	color: #334155;
+}
+
+window#mainWindow.sersif-theme-light #sersifExtDetailPanel button.sersif-ext-action-card-btn {
+	background-color: rgba(5, 150, 105, 0.12);
+	border-color: rgba(5, 150, 105, 0.35);
+	color: #047857;
+}
+
+/* Colorful README & Preview Showcase inside Extension Details */
+.sersif-ext-preview-wrap {
+	margin-bottom: 16px;
+}
+
+.sersif-ext-readme-h1 {
+	color: #38bdf8;
+	font-size: 18px;
+	font-weight: 700;
+	margin-top: 4px;
+	margin-bottom: 4px;
+}
+
+.sersif-ext-readme-h2 {
+	color: #7dd3fc;
+	font-size: 14.5px;
+	font-weight: 700;
+	border-left: 3px solid #38bdf8;
+	padding-left: 10px;
+	margin-top: 12px;
+	margin-bottom: 4px;
+}
+
+.sersif-ext-readme-callout {
+	border-radius: 7px;
+	padding: 10px 14px;
+	margin: 4px 0px;
+	font-size: 13px;
+}
+
+.sersif-ext-callout-info {
+	background-color: rgba(56, 189, 248, 0.13);
+	border-left: 3px solid #38bdf8;
+	color: #bae6fd;
+}
+
+.sersif-ext-callout-tip {
+	background-color: rgba(167, 139, 250, 0.14);
+	border-left: 3px solid #a78bfa;
+	color: #ddd6fe;
+}
+
+.sersif-ext-callout-success {
+	background-color: rgba(52, 211, 153, 0.14);
+	border-left: 3px solid #34d399;
+	color: #a7f3d0;
+}
+
+window#mainWindow.sersif-theme-light .sersif-ext-readme-h1 {
+	color: #0369a1;
+}
+
+window#mainWindow.sersif-theme-light .sersif-ext-readme-h2 {
+	color: #0284c7;
+	border-left-color: #0284c7;
+}
+
+window#mainWindow.sersif-theme-light .sersif-ext-callout-info {
+	background-color: rgba(2, 132, 199, 0.09);
+	color: #0369a1;
+}
+
+window#mainWindow.sersif-theme-light .sersif-ext-callout-tip {
+	background-color: rgba(124, 58, 237, 0.09);
+	color: #5b21b6;
+}
+
+window#mainWindow.sersif-theme-light .sersif-ext-callout-success {
+	background-color: rgba(5, 150, 105, 0.09);
+	color: #047857;
+}
+
+/* Plume Intelligente — Selection Action Pill, Toast & Configuration Dialog */
+.sersif-selection-plugin-bar {
+	background-color: rgba(15, 23, 42, 0.92);
+	border: 1px solid rgba(56, 189, 248, 0.42);
+	border-radius: 999px;
+	padding: 5px 8px;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.sersif-sel-pill-primary {
+	background-image: none;
+	background-color: #0284c7;
+	color: #ffffff;
+	border: none;
+	border-radius: 999px;
+	padding: 4px 12px;
+	font-size: 12px;
+	font-weight: 700;
+}
+
+.sersif-sel-pill-primary:hover {
+	background-color: #0ea5e9;
+}
+
+.sersif-sel-pill-btn {
+	background-image: none;
+	background-color: rgba(255, 255, 255, 0.08);
+	color: #e2e8f0;
+	border: 1px solid rgba(148, 163, 184, 0.25);
+	border-radius: 999px;
+	padding: 4px 10px;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.sersif-sel-pill-btn:hover {
+	background-color: rgba(255, 255, 255, 0.16);
+}
+
+.sersif-smartink-toast {
+	background-color: rgba(15, 23, 42, 0.94);
+	border: 1px solid rgba(52, 211, 153, 0.55);
+	border-radius: 10px;
+	padding: 8px 16px;
+	color: #a7f3d0;
+	font-size: 12.5px;
+	font-weight: 600;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.sersif-smartink-toast-err {
+	border-color: rgba(248, 113, 113, 0.65);
+	color: #fecaca;
+}
+
+window.sersif-smartink-dialog {
+	background-color: #0f172a;
+	color: #e2e8f0;
+}
+
+window.sersif-smartink-dialog .sersif-smartink-preview-box {
+	background-color: #0b1929;
+	border: 1px solid rgba(56, 189, 248, 0.32);
+	border-radius: 10px;
+	padding: 14px 16px;
+}
+
+window.sersif-smartink-dialog .sersif-smartink-sec-title {
+	color: #7dd3fc;
+	font-size: 13px;
+	font-weight: 700;
+}
+
+window.sersif-smartink-dialog .sersif-smartink-font-chip {
+	background-image: none;
+	background-color: rgba(30, 41, 59, 0.9);
+	color: #e2e8f0;
+	border: 1px solid rgba(148, 163, 184, 0.28);
+	border-radius: 8px;
+	padding: 8px 12px;
+}
+
+window.sersif-smartink-dialog .sersif-smartink-font-chip:checked {
+	background-color: rgba(14, 165, 233, 0.22);
+	border-color: #38bdf8;
+	color: #ffffff;
+}
+
+window#mainWindow.sersif-theme-light .sersif-selection-plugin-bar {
+	background-color: rgba(255, 255, 255, 0.96);
+	border-color: rgba(2, 132, 199, 0.35);
+}
+
+window#mainWindow.sersif-theme-light .sersif-sel-pill-btn {
+	background-color: #f1f5f9;
+	color: #0f172a;
+	border-color: rgba(15, 23, 42, 0.14);
 }

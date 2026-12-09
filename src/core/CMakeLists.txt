@@ -16,5 +16,16 @@ target_link_libraries(xournalpp-core
         PRIVATE xoj::util ${xournalpp_LDFLAGS}
         PUBLIC xoj::defaults xoj::external_modules
         )
+find_package(PkgConfig QUIET)
+if(PkgConfig_FOUND)
+    pkg_check_modules(SERSIF_FONTCONFIG fontconfig)
+    if(SERSIF_FONTCONFIG_FOUND)
+        target_include_directories(xournalpp-core PRIVATE ${SERSIF_FONTCONFIG_INCLUDE_DIRS})
+        target_link_libraries(xournalpp-core PRIVATE ${SERSIF_FONTCONFIG_LIBRARIES})
+    endif()
+endif()
+if(WIN32)
+    target_link_libraries(xournalpp-core PRIVATE ole32 oleaut32 uuid gdi32)
+endif()
 target_include_directories(xournalpp-core PUBLIC ${xournalpp_include_dirs})
 add_library(xoj::core ALIAS xournalpp-core)

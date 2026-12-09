@@ -26,6 +26,7 @@
 #include "util/raii/GObjectSPtr.h"
 
 #include "GladeGui.h"            // for GladeGui
+#include "SersifExtensionDetailPanel.h"
 #include "ToolbarDefinitions.h"  // for TOOLBAR_DEFINITIONS_LEN
 
 class Control;
@@ -39,7 +40,9 @@ class XournalView;
 class PdfFloatingToolbox;
 class FloatingToolbox;
 class GladeSearchpath;
+class Sersif3DOverlayManager;
 class SersifPdfDockPanel;
+class SersifSelectionBarManager;
 
 class Menubar;
 
@@ -76,6 +79,7 @@ public:
     void updatePageNumbers(size_t page, size_t pagecount, size_t pdfpage);
 
     void setDocumentDisplayTitle(const std::string& docTitle);
+    void syncSersifDirtyUiState(bool isDirty);
 
     void setMaximized(bool maximized);
     bool isMaximized() const;
@@ -134,7 +138,18 @@ public:
     bool isPdfPanelVisible() const { return pdfPanelVisible; }
     GtkWidget* getWinXournal() const { return winXournal; }
     GtkWidget* getMainOverlay() const;
+    GtkWidget* getSersifCanvasOverlay() const { return sersifCanvasOverlay; }
+    Sersif3DOverlayManager* get3DOverlayManager() const { return sersif3DOverlayManager.get(); }
+    SersifSelectionBarManager* getSelectionBarManager() const { return sersifSelectionBarManager.get(); }
     void syncCaptureButtonState(bool active);
+
+    void openExtensionDetailView(const sersif::service::MarketplaceExtension* marketExt, Plugin* installedPlugin,
+                                 bool isInstalling, bool userRemovable, SersifExtensionDetailPanel::Callbacks callbacks);
+    void refreshExtensionDetailViewIfOpen(const std::string& extId,
+                                          const sersif::service::MarketplaceExtension* marketExt,
+                                          Plugin* installedPlugin, bool isInstalling, bool userRemovable);
+    void closeExtensionDetailView();
+    bool isExtensionDetailOpen() const { return extDetailOpen; }
 
 private:
     void initXournalWidget();
@@ -178,7 +193,6 @@ private:
 private:
     void finalizeSidebarHide();
     void applySersifGlobalThemeCss(const std::string& themeId);
-    void ensureSersifCaptureToolbarItem();
     void refreshSersifProjectTabsBar();
 
     Control* control;
@@ -206,16 +220,22 @@ private:
     GtkWidget* sersifProjectTabsBar = nullptr;
     GtkWidget* sersifProjectTabsList = nullptr;
     GtkWidget* sersifAutosaveStatusLbl = nullptr;
+    GtkWidget* sersifActiveTabLabel = nullptr;
+    std::string sersifActiveTabBaseName;
+    int sersifLastDirtyUiState = -1;
     GtkWidget* sersifSidebarRevealer = nullptr;
     GtkWidget* sersifCaptureBtn = nullptr;
-    xoj::util::WidgetSPtr sersifCaptureToolItem;
-    xoj::util::WidgetSPtr sersifCaptureSepItem;
     GtkCssProvider* sersifGlobalThemeProvider = nullptr;
     bool sersifSyncingPdfBtns = false;
     bool sersifSyncingCaptureBtn = false;
     std::unique_ptr<SersifPdfDockPanel> sersifPdfPanel;
     xoj::util::WidgetSPtr sersifPdfPanedWidget;
     bool pdfPanelVisible = false;
+    std::unique_ptr<SersifExtensionDetailPanel> sersifExtDetailPanel;
+    std::unique_ptr<Sersif3DOverlayManager> sersif3DOverlayManager;
+    std::unique_ptr<SersifSelectionBarManager> sersifSelectionBarManager;
+    GtkWidget* sersifCanvasOverlay = nullptr;
+    bool extDetailOpen = false;
 
     // Toolbars
     std::unique_ptr<ToolMenuHandler> toolbar;

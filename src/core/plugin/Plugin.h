@@ -141,6 +141,10 @@ public:
     // Execute toolbar button
     void executeToolbarButton(ToolbarButtonEntry* entry);
 
+    /// Read registered menu entries
+    std::vector<MenuEntry>& getMenuEntries() { return menuEntries; }
+    const std::vector<MenuEntry>& getMenuEntries() const { return menuEntries; }
+
     /// @return the Plugin name
     auto getName() const -> std::string const&;
 

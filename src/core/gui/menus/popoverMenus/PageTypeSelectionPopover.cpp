@@ -753,8 +753,9 @@ void PageTypeSelectionPopover::showModal(GtkWidget*) const {
     gtk_window_set_modal(GTK_WINDOW(modal), TRUE);
     gtk_window_set_position(GTK_WINDOW(modal), GTK_WIN_POS_CENTER_ON_PARENT);
     gtk_window_set_decorated(GTK_WINDOW(modal), FALSE);
-    gtk_window_set_resizable(GTK_WINDOW(modal), FALSE);
-    gtk_widget_set_size_request(modal, 1180, 650);
+    gtk_window_set_resizable(GTK_WINDOW(modal), TRUE);
+    gtk_widget_set_size_request(modal, 1020, 580);
+    gtk_window_set_default_size(GTK_WINDOW(modal), 1180, 650);
 
     // Sync modal selections with current page so live preview reflects active canvas immediately
     if (PageRef curPage = control->getCurrentPage()) {
@@ -850,6 +851,7 @@ void PageTypeSelectionPopover::showModal(GtkWidget*) const {
 
     GtkWidget* closeBtn = gtk_button_new_with_label("✕");
     gtk_widget_set_name(closeBtn, "sersifModalCloseBtn");
+    gtk_widget_set_tooltip_text(closeBtn, "Fermer (Échap)");
     gtk_widget_set_valign(closeBtn, GTK_ALIGN_CENTER);
     g_signal_connect_swapped(closeBtn, "clicked", G_CALLBACK(gtk_widget_destroy), modal);
     gtk_box_append(GTK_BOX(hdrBanner), closeBtn);

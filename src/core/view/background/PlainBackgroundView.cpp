@@ -1,7 +1,10 @@
 #include "PlainBackgroundView.h"
 
 #include <algorithm>  // for max, min
+#include <cmath>      // for hypot, lround
 #include <cstdint>
+#include <mutex>
+#include <vector>
 
 #include <gdk-pixbuf/gdk-pixbuf.h>
 #include <gdk/gdk.h>
@@ -32,7 +35,7 @@ double nextRand01(uint32_t& state) {
 
 xoj::util::CairoSurfaceSPtr buildChalkboardSurface(Color baseColor, uint32_t seed) {
     xoj::util::CairoSurfaceSPtr surf(
-            cairo_image_surface_create(CAIRO_FORMAT_ARGB32, CHALK_TEX_W, CHALK_TEX_H), xoj::util::adopt);
+            cairo_image_surface_create(CAIRO_FORMAT_RGB24, CHALK_TEX_W, CHALK_TEX_H), xoj::util::adopt);
     xoj::util::CairoSPtr cr(cairo_create(surf.get()), xoj::util::adopt);
 
     // 1. Matte chalkboard base slate
@@ -143,8 +146,14 @@ xoj::util::CairoSurfaceSPtr loadBrandPhotoSurface(const char* filename, Color fa
             g_error_free(err);
         }
         if (pb) {
-            return xoj::util::CairoSurfaceSPtr(gdk_cairo_surface_create_from_pixbuf(pb.get(), 0, nullptr),
-                                               xoj::util::adopt);
+            const int w = gdk_pixbuf_get_width(pb.get());
+            const int h = gdk_pixbuf_get_height(pb.get());
+            xoj::util::CairoSurfaceSPtr surf(cairo_image_surface_create(CAIRO_FORMAT_RGB24, w, h), xoj::util::adopt);
+            xoj::util::CairoSPtr cr(cairo_create(surf.get()), xoj::util::adopt);
+            gdk_cairo_set_source_pixbuf(cr.get(), pb.get(), 0.0, 0.0);
+            cairo_set_operator(cr.get(), CAIRO_OPERATOR_SOURCE);
+            cairo_paint(cr.get());
+            return surf;
         }
     }
     return buildChalkboardSurface(fallbackColor, fallbackSeed);
@@ -186,6 +195,52 @@ cairo_surface_t* getCachedChalkboardTexture(Color c) {
     }
     return nullptr;
 }
+cairo_surface_t* getCachedScaledSurface(cairo_surface_t* src, double pageW, double pageH, bool rotate,
+                                          int dstW, int dstH) {
+    struct CachedEntry {
+        const cairo_surface_t* src = nullptr;
+        int w = 0;
+        int h = 0;
+        bool rotated = false;
+        xoj::util::CairoSurfaceSPtr surf;
+    };
+    static std::mutex cacheMtx;
+    static std::vector<CachedEntry> cache;
+
+    std::lock_guard lock(cacheMtx);
+    for (const auto& e: cache) {
+        if (e.src == src && e.w == dstW && e.h == dstH && e.rotated == rotate) {
+            return e.surf.get();
+        }
+    }
+
+    const int texW = std::max(1, cairo_image_surface_get_width(src));
+    const int texH = std::max(1, cairo_image_surface_get_height(src));
+    xoj::util::CairoSurfaceSPtr scaled(cairo_image_surface_create(CAIRO_FORMAT_RGB24, dstW, dstH), xoj::util::adopt);
+    {
+        xoj::util::CairoSPtr scr(cairo_create(scaled.get()), xoj::util::adopt);
+        cairo_scale(scr.get(), static_cast<double>(dstW) / pageW, static_cast<double>(dstH) / pageH);
+        if (rotate) {
+            cairo_translate(scr.get(), pageW, 0.0);
+            cairo_rotate(scr.get(), 1.5707963267948966);
+            cairo_scale(scr.get(), pageH / static_cast<double>(texW), pageW / static_cast<double>(texH));
+        } else {
+            cairo_scale(scr.get(), pageW / static_cast<double>(texW), pageH / static_cast<double>(texH));
+        }
+        cairo_set_source_surface(scr.get(), src, 0.0, 0.0);
+        cairo_pattern_set_filter(cairo_get_source(scr.get()), CAIRO_FILTER_BILINEAR);
+        cairo_pattern_set_extend(cairo_get_source(scr.get()), CAIRO_EXTEND_PAD);
+        cairo_set_operator(scr.get(), CAIRO_OPERATOR_SOURCE);
+        cairo_paint(scr.get());
+    }
+
+    if (cache.size() >= 8) {
+        cache.erase(cache.begin());
+    }
+    cairo_surface_t* raw = scaled.get();
+    cache.push_back({src, dstW, dstH, rotate, std::move(scaled)});
+    return raw;
+}
 }  // namespace
 
 PlainBackgroundView::PlainBackgroundView(double pageWidth, double pageHeight, Color backgroundColor):
@@ -195,18 +250,37 @@ void PlainBackgroundView::draw(cairo_t* cr) const {
     if (cairo_surface_t* chalkTex = getCachedChalkboardTexture(this->backgroundColor)) {
         const double texW = static_cast<double>(std::max(1, cairo_image_surface_get_width(chalkTex)));
         const double texH = static_cast<double>(std::max(1, cairo_image_surface_get_height(chalkTex)));
+        const bool rotate = (texW > texH && this->pageHeight > this->pageWidth);
+
+        cairo_matrix_t ctm{};
+        cairo_get_matrix(cr, &ctm);
+        const double sx = std::hypot(ctm.xx, ctm.yx);
+        const double sy = std::hypot(ctm.xy, ctm.yy);
+        const int dstW = static_cast<int>(std::lround(this->pageWidth * sx));
+        const int dstH = static_cast<int>(std::lround(this->pageHeight * sy));
+
         cairo_save(cr);
-        if (texW > texH && this->pageHeight > this->pageWidth) {
-            // Rotate landscape chalkboard texture cleanly on portrait pages so edges & chalk grain stay sharp
-            cairo_translate(cr, this->pageWidth, 0.0);
-            cairo_rotate(cr, 1.5707963267948966);
-            cairo_scale(cr, this->pageHeight / texW, this->pageWidth / texH);
+        if (dstW >= 8 && dstW <= 4096 && dstH >= 8 && dstH <= 4096) {
+            // Paint from cached exact-resolution RGB24 surface so thumbnails & stroke repaints do 1:1 blits
+            cairo_surface_t* pre =
+                    getCachedScaledSurface(chalkTex, this->pageWidth, this->pageHeight, rotate, dstW, dstH);
+            cairo_scale(cr, this->pageWidth / static_cast<double>(dstW),
+                        this->pageHeight / static_cast<double>(dstH));
+            cairo_set_source_surface(cr, pre, 0.0, 0.0);
+            cairo_pattern_set_filter(cairo_get_source(cr), CAIRO_FILTER_NEAREST);
+            cairo_paint(cr);
         } else {
-            cairo_scale(cr, this->pageWidth / texW, this->pageHeight / texH);
+            if (rotate) {
+                cairo_translate(cr, this->pageWidth, 0.0);
+                cairo_rotate(cr, 1.5707963267948966);
+                cairo_scale(cr, this->pageHeight / texW, this->pageWidth / texH);
+            } else {
+                cairo_scale(cr, this->pageWidth / texW, this->pageHeight / texH);
+            }
+            cairo_set_source_surface(cr, chalkTex, 0.0, 0.0);
+            cairo_pattern_set_filter(cairo_get_source(cr), CAIRO_FILTER_BILINEAR);
+            cairo_paint(cr);
         }
-        cairo_set_source_surface(cr, chalkTex, 0.0, 0.0);
-        cairo_pattern_set_filter(cairo_get_source(cr), CAIRO_FILTER_BILINEAR);
-        cairo_paint(cr);
         cairo_restore(cr);
         return;
     }

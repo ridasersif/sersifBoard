@@ -12,6 +12,7 @@
 #include <gtk/gtk.h>
 
 #include "filesystem.h"
+#include "util/Color.h"
 #include "util/raii/GObjectSPtr.h"
 
 class Control;
@@ -41,6 +42,19 @@ public:
 
 private:
     enum class CropSource { None, FromPdf, FromBoard };
+    enum class FloatDragMode {
+        None,
+        Move,
+        ResizeNW,
+        ResizeN,
+        ResizeNE,
+        ResizeE,
+        ResizeSE,
+        ResizeS,
+        ResizeSW,
+        ResizeW,
+        CloseBtn
+    };
 
     struct CapturedRegion {
         xoj::util::GObjectSPtr<GdkPixbuf> pixbuf;
@@ -49,6 +63,8 @@ private:
         double docY = 0.0;
         double docW = 0.0;
         double docH = 0.0;
+        bool transparentInk = false;
+        Color bgColor{0xffffffU};
     };
 
     void buildUi();
@@ -56,14 +72,26 @@ private:
     void removeCropOverlays();
     void removeFloatingCutout();
     void showFloatingCutout(xoj::util::GObjectSPtr<GdkPixbuf> pixbuf, double overlayX, double overlayY, double overlayW,
-                            double overlayH);
+                            double overlayH, CropSource src, size_t srcPageNr, double srcDocX, double srcDocY,
+                            double srcDocW, double srcDocH, bool transparentInk, Color bgColor);
     void finishCrop(CropSource src, GtkWidget* refWidget, double x1, double y1, double x2, double y2);
     void dropFloatingCutout();
+    void sendCutoutToOppositeCanvas();
+    void switchOverlaysToClickBackdrop();
+    FloatDragMode hitTestFloatHandle(double localX, double localY) const;
+    void updateFloatCursor(GtkWidget* widget, FloatDragMode mode) const;
+    void copyHeldPixbufToClipboard() const;
+    xoj::util::GObjectSPtr<GdkPixbuf> flattenPixbufOnBg(GdkPixbuf* src, Color bgColor) const;
+
+    bool beginCropDrag(GtkWidget* widget, double x, double y);
+    bool updateCropDrag(GtkWidget* widget, double x, double y);
+    bool endCropDrag(GtkWidget* widget, double x, double y);
 
     static gboolean onCropDraw(GtkWidget* widget, cairo_t* cr, gpointer userData);
     static gboolean onCropButtonPress(GtkWidget* widget, GdkEventButton* ev, gpointer userData);
     static gboolean onCropMotion(GtkWidget* widget, GdkEventMotion* ev, gpointer userData);
     static gboolean onCropButtonRelease(GtkWidget* widget, GdkEventButton* ev, gpointer userData);
+    static gboolean onCropTouch(GtkWidget* widget, GdkEventTouch* ev, gpointer userData);
 
     static gboolean onFloatDraw(GtkWidget* widget, cairo_t* cr, gpointer userData);
     static gboolean onFloatButtonPress(GtkWidget* widget, GdkEventButton* ev, gpointer userData);
@@ -96,11 +124,14 @@ private:
     GtkWidget* pdfCropArea = nullptr;
     GtkWidget* boardCropArea = nullptr;
     GtkWidget* floatingCutWidget = nullptr;
+    GtkWidget* transferArrowBtn = nullptr;
     GtkWidget* mainOverlayWidget = nullptr;
     gulong overlayPosHandlerId = 0;
     gulong keyPressHandlerId = 0;
 
     CropSource activeDragSource = CropSource::None;
+    CropSource cutoutSource = CropSource::None;
+    GdkEventSequence* activeTouchSeq = nullptr;
     bool cropModeActive = false;
     bool isDraggingCrop = false;
     double dragStartX = 0.0;
@@ -109,6 +140,15 @@ private:
     double dragCurY = 0.0;
 
     xoj::util::GObjectSPtr<GdkPixbuf> heldPixbuf;
+    bool cutoutTransparentInk = false;
+    Color cutoutBgColor{0xffffffU};
+    bool backdropCommitMode = false;
+    size_t cutoutSrcPageNr = 0;
+    double cutoutSrcDocX = 0.0;
+    double cutoutSrcDocY = 0.0;
+    double cutoutSrcDocW = 0.0;
+    double cutoutSrcDocH = 0.0;
+    FloatDragMode floatDragMode = FloatDragMode::None;
     bool isDraggingFloat = false;
     double floatX = 0.0;
     double floatY = 0.0;
@@ -118,6 +158,8 @@ private:
     double dragRootStartY = 0.0;
     double dragFloatStartX = 0.0;
     double dragFloatStartY = 0.0;
+    double dragFloatStartW = 0.0;
+    double dragFloatStartH = 0.0;
 
     bool documentLoaded = false;
     fs::path currentPdfPath;

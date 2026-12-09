@@ -22,7 +22,7 @@
 #include "util/Rectangle.h"          // for Rectangle
 
 constexpr auto DEFAULT_ZOOM_MAX{7};
-constexpr auto DEFAULT_ZOOM_MIN{0.3};
+constexpr auto DEFAULT_ZOOM_MIN{0.15};
 
 enum ZoomDirection : bool { ZOOM_OUT = false, ZOOM_IN = true };
 

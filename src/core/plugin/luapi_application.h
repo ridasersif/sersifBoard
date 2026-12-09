@@ -40,7 +40,10 @@
 #include "enums/Action.enum.h"
 #include "gui/Layout.h"
 #include "gui/MainWindow.h"
+#include "gui/Sersif3DOverlayManager.h"
+#include "gui/SersifSmartInkDialog.h"
 #include "gui/XournalView.h"
+#include "service/SmartInkService.h"
 #include "gui/dialog/FileChooserFiltersHelper.h"
 #include "gui/dialog/XojOpenDlg.h"  // for XojO...
 #include "gui/dialog/XojSaveDlg.h"  // for XojS...
@@ -4211,6 +4214,370 @@ static int applib_setFont(lua_State* L) {
     return 0;
 }
 
+/**
+ * Displays an interactive, backgroundless 3D mesh floating over the whiteboard canvas.
+ * Drag to rotate 360°, right-drag/Alt+drag to move, scroll to resize, or stamp to board.
+ */
+static int applib_show3DMesh(lua_State* L) {
+    Plugin* plugin = Plugin::getPluginFromLua(L);
+    Control* ctrl = plugin ? plugin->getControl() : nullptr;
+    MainWindow* win = ctrl ? ctrl->getWindow() : nullptr;
+    Sersif3DOverlayManager* mgr = win ? win->get3DOverlayManager() : nullptr;
+    if (!mgr) {
+        return luaL_error(L, "3D overlay manager is not initialized.");
+    }
+
+    luaL_checktype(L, 1, LUA_TTABLE);
+    Sersif3DMeshSpec spec;
+
+    lua_getfield(L, 1, "id");
+    if (lua_isstring(L, -1)) {
+        spec.id = lua_tostring(L, -1);
+    }
+    lua_pop(L, 1);
+
+    lua_getfield(L, 1, "title");
+    if (lua_isstring(L, -1)) {
+        spec.title = lua_tostring(L, -1);
+    }
+    lua_pop(L, 1);
+
+    lua_getfield(L, 1, "size");
+    if (lua_isnumber(L, -1)) {
+        spec.sizePx = lua_tonumber(L, -1);
+    }
+    lua_pop(L, 1);
+
+    lua_getfield(L, 1, "yaw");
+    if (lua_isnumber(L, -1)) {
+        spec.initialYaw = lua_tonumber(L, -1);
+    }
+    lua_pop(L, 1);
+
+    lua_getfield(L, 1, "pitch");
+    if (lua_isnumber(L, -1)) {
+        spec.initialPitch = lua_tonumber(L, -1);
+    }
+    lua_pop(L, 1);
+
+    lua_getfield(L, 1, "roll");
+    if (lua_isnumber(L, -1)) {
+        spec.initialRoll = lua_tonumber(L, -1);
+    }
+    lua_pop(L, 1);
+
+    lua_getfield(L, 1, "edgeColor");
+    if (lua_isinteger(L, -1)) {
+        spec.edgeColor = static_cast<uint32_t>(as_unsigned(lua_tointeger(L, -1)));
+    }
+    lua_pop(L, 1);
+
+    lua_getfield(L, 1, "faceColor");
+    if (lua_isinteger(L, -1)) {
+        spec.faceColor = static_cast<uint32_t>(as_unsigned(lua_tointeger(L, -1)));
+    }
+    lua_pop(L, 1);
+
+    lua_getfield(L, 1, "edgeWidth");
+    if (lua_isnumber(L, -1)) {
+        spec.edgeWidth = lua_tonumber(L, -1);
+    }
+    lua_pop(L, 1);
+
+    lua_getfield(L, 1, "showHiddenDashed");
+    if (lua_isboolean(L, -1)) {
+        spec.showHiddenDashed = lua_toboolean(L, -1) != 0;
+    }
+    lua_pop(L, 1);
+
+    lua_getfield(L, 1, "showFaces");
+    if (lua_isboolean(L, -1)) {
+        spec.showFaces = lua_toboolean(L, -1) != 0;
+    }
+    lua_pop(L, 1);
+
+    lua_getfield(L, 1, "showAxes");
+    if (lua_isboolean(L, -1)) {
+        spec.showAxes = lua_toboolean(L, -1) != 0;
+    }
+    lua_pop(L, 1);
+
+    lua_getfield(L, 1, "replaceExisting");
+    if (lua_isboolean(L, -1)) {
+        spec.replaceExisting = lua_toboolean(L, -1) != 0;
+    }
+    lua_pop(L, 1);
+
+    lua_getfield(L, 1, "vertices");
+    if (!lua_istable(L, -1)) {
+        lua_pop(L, 1);
+        return luaL_error(L, "app.show3DMesh requires a 'vertices' array.");
+    }
+    size_t vlen = lua_rawlen(L, -1);
+    for (size_t i = 1; i <= vlen; ++i) {
+        lua_rawgeti(L, -1, static_cast<lua_Integer>(i));
+        if (lua_istable(L, -1)) {
+            Sersif3DVec3 v{};
+            lua_rawgeti(L, -1, 1);
+            v.x = lua_tonumber(L, -1);
+            lua_pop(L, 1);
+            lua_rawgeti(L, -1, 2);
+            v.y = lua_tonumber(L, -1);
+            lua_pop(L, 1);
+            lua_rawgeti(L, -1, 3);
+            v.z = lua_tonumber(L, -1);
+            lua_pop(L, 1);
+            spec.vertices.push_back(v);
+        }
+        lua_pop(L, 1);
+    }
+    lua_pop(L, 1);
+
+    lua_getfield(L, 1, "edges");
+    if (lua_istable(L, -1)) {
+        size_t elen = lua_rawlen(L, -1);
+        for (size_t i = 1; i <= elen; ++i) {
+            lua_rawgeti(L, -1, static_cast<lua_Integer>(i));
+            if (lua_istable(L, -1)) {
+                lua_rawgeti(L, -1, 1);
+                lua_Integer a = lua_tointeger(L, -1);
+                lua_pop(L, 1);
+                lua_rawgeti(L, -1, 2);
+                lua_Integer b = lua_tointeger(L, -1);
+                lua_pop(L, 1);
+                if (a >= 1 && b >= 1 && static_cast<size_t>(a) <= spec.vertices.size() &&
+                    static_cast<size_t>(b) <= spec.vertices.size()) {
+                    Sersif3DEdge edge{};
+                    edge.a = static_cast<size_t>(a - 1);
+                    edge.b = static_cast<size_t>(b - 1);
+                    edge.color = spec.edgeColor;
+                    edge.width = spec.edgeWidth;
+                    lua_getfield(L, -1, "color");
+                    if (lua_isinteger(L, -1)) {
+                        edge.color = static_cast<uint32_t>(as_unsigned(lua_tointeger(L, -1)));
+                    }
+                    lua_pop(L, 1);
+                    lua_getfield(L, -1, "width");
+                    if (lua_isnumber(L, -1)) {
+                        edge.width = lua_tonumber(L, -1);
+                    }
+                    lua_pop(L, 1);
+                    lua_getfield(L, -1, "dashed");
+                    if (lua_isboolean(L, -1)) {
+                        edge.dashed = lua_toboolean(L, -1) != 0;
+                    }
+                    lua_pop(L, 1);
+                    spec.edges.push_back(edge);
+                }
+            }
+            lua_pop(L, 1);
+        }
+    }
+    lua_pop(L, 1);
+
+    lua_getfield(L, 1, "faces");
+    if (lua_istable(L, -1)) {
+        size_t flen = lua_rawlen(L, -1);
+        for (size_t i = 1; i <= flen; ++i) {
+            lua_rawgeti(L, -1, static_cast<lua_Integer>(i));
+            if (lua_istable(L, -1)) {
+                Sersif3DFace face{};
+                face.color = spec.faceColor;
+                size_t klen = lua_rawlen(L, -1);
+                for (size_t k = 1; k <= klen; ++k) {
+                    lua_rawgeti(L, -1, static_cast<lua_Integer>(k));
+                    lua_Integer vi = lua_tointeger(L, -1);
+                    lua_pop(L, 1);
+                    if (vi >= 1 && static_cast<size_t>(vi) <= spec.vertices.size()) {
+                        face.indices.push_back(static_cast<size_t>(vi - 1));
+                    }
+                }
+                lua_getfield(L, -1, "color");
+                if (lua_isinteger(L, -1)) {
+                    face.color = static_cast<uint32_t>(as_unsigned(lua_tointeger(L, -1)));
+                }
+                lua_pop(L, 1);
+                if (face.indices.size() >= 3) {
+                    spec.faces.push_back(std::move(face));
+                }
+            }
+            lua_pop(L, 1);
+        }
+    }
+    lua_pop(L, 1);
+
+    if (win) {
+        win->closeExtensionDetailView();
+    }
+    uint64_t uid = mgr->showMesh(spec);
+    lua_pushinteger(L, static_cast<lua_Integer>(uid));
+    return 1;
+}
+
+static int applib_duplicate3DOverlay(lua_State* L) {
+    Plugin* plugin = Plugin::getPluginFromLua(L);
+    Control* ctrl = plugin ? plugin->getControl() : nullptr;
+    MainWindow* win = ctrl ? ctrl->getWindow() : nullptr;
+    Sersif3DOverlayManager* mgr = win ? win->get3DOverlayManager() : nullptr;
+    if (!mgr) {
+        return luaL_error(L, "3D overlay manager is not initialized.");
+    }
+    lua_Integer uid = luaL_checkinteger(L, 1);
+    uint64_t newUid = (uid > 0) ? mgr->duplicateByUid(static_cast<uint64_t>(uid)) : 0;
+    lua_pushinteger(L, static_cast<lua_Integer>(newUid));
+    return 1;
+}
+
+static int applib_clear3DOverlays(lua_State* L) {
+    Plugin* plugin = Plugin::getPluginFromLua(L);
+    Control* ctrl = plugin ? plugin->getControl() : nullptr;
+    MainWindow* win = ctrl ? ctrl->getWindow() : nullptr;
+    if (Sersif3DOverlayManager* mgr = win ? win->get3DOverlayManager() : nullptr) {
+        mgr->clearAll();
+    }
+    return 0;
+}
+
+static int applib_beautifyInk(lua_State* L) {
+    Plugin* plugin = Plugin::getPluginFromLua(L);
+    Control* ctrl = plugin ? plugin->getControl() : nullptr;
+    MainWindow* win = ctrl ? ctrl->getWindow() : nullptr;
+    if (!ctrl) {
+        return luaL_error(L, "Control unavailable.");
+    }
+
+    auto scope = sersif::service::SmartInkScope::Selection;
+    auto cfg = sersif::service::SmartInkService::loadConfig();
+
+    if (lua_gettop(L) >= 1 && lua_istable(L, 1)) {
+        lua_getfield(L, 1, "scope");
+        if (lua_isstring(L, -1)) {
+            std::string sc = lua_tostring(L, -1);
+            if (sc == "page") {
+                scope = sersif::service::SmartInkScope::CurrentPage;
+            } else if (sc == "all") {
+                scope = sersif::service::SmartInkScope::AllPages;
+            } else {
+                scope = sersif::service::SmartInkScope::Selection;
+            }
+        }
+        lua_pop(L, 1);
+
+        lua_getfield(L, 1, "fontName");
+        if (lua_isstring(L, -1)) {
+            cfg.fontName = lua_tostring(L, -1);
+        }
+        lua_pop(L, 1);
+
+        lua_getfield(L, 1, "fontSize");
+        if (lua_isnumber(L, -1)) {
+            cfg.fontSize = lua_tonumber(L, -1);
+        }
+        lua_pop(L, 1);
+
+        lua_getfield(L, 1, "language");
+        if (lua_isstring(L, -1)) {
+            cfg.language = lua_tostring(L, -1);
+        }
+        lua_pop(L, 1);
+
+        lua_getfield(L, 1, "colorMode");
+        if (lua_isstring(L, -1)) {
+            cfg.colorMode = lua_tostring(L, -1);
+        }
+        lua_pop(L, 1);
+
+        lua_getfield(L, 1, "fixSpelling");
+        if (lua_isboolean(L, -1)) {
+            cfg.fixSpelling = lua_toboolean(L, -1) != 0;
+        }
+        lua_pop(L, 1);
+
+        lua_getfield(L, 1, "beautifyShapes");
+        if (lua_isboolean(L, -1)) {
+            cfg.beautifyShapes = lua_toboolean(L, -1) != 0;
+        }
+        lua_pop(L, 1);
+
+        lua_getfield(L, 1, "alignLines");
+        if (lua_isboolean(L, -1)) {
+            cfg.alignLines = lua_toboolean(L, -1) != 0;
+        }
+        lua_pop(L, 1);
+    }
+
+    if (win) {
+        win->closeExtensionDetailView();
+        if (auto* sb = win->getSelectionBarManager()) {
+            sb->showToast("⏳ Analyse et conversion en arrière-plan...", false);
+        }
+    }
+
+    sersif::service::SmartInkService::beautifyAsync(
+            ctrl, scope, cfg, [win](sersif::service::SmartInkResult res) {
+                if (win && win->getSelectionBarManager()) {
+                    if (res.ok) {
+                        win->getSelectionBarManager()->showToast("✨ " + res.summaryMessage + "  (Ctrl+Z)", false);
+                    } else {
+                        win->getSelectionBarManager()->showToast(res.errorMessage, true);
+                    }
+                }
+            });
+    return 0;
+}
+
+static int applib_openSmartInkConfig(lua_State* L) {
+    Plugin* plugin = Plugin::getPluginFromLua(L);
+    Control* ctrl = plugin ? plugin->getControl() : nullptr;
+    MainWindow* win = ctrl ? ctrl->getWindow() : nullptr;
+    if (win) {
+        win->closeExtensionDetailView();
+    }
+    showSersifSmartInkConfigDialog(win, ctrl);
+    return 0;
+}
+
+static int applib_registerSelectionAction(lua_State* L) {
+    Plugin* plugin = Plugin::getPluginFromLua(L);
+    Control* ctrl = plugin ? plugin->getControl() : nullptr;
+    MainWindow* win = ctrl ? ctrl->getWindow() : nullptr;
+    SersifSelectionBarManager* sb = win ? win->getSelectionBarManager() : nullptr;
+    if (!sb) {
+        return 0;
+    }
+
+    luaL_checktype(L, 1, LUA_TTABLE);
+    SersifSelectionActionSpec spec;
+    spec.plugin = plugin;
+
+    lua_getfield(L, 1, "id");
+    spec.id = luaL_optstring(L, -1, plugin ? plugin->getName().c_str() : "sel-action");
+    lua_pop(L, 1);
+
+    lua_getfield(L, 1, "label");
+    spec.label = luaL_optstring(L, -1, "Action");
+    lua_pop(L, 1);
+
+    lua_getfield(L, 1, "callback");
+    spec.callback = luaL_optstring(L, -1, "");
+    lua_pop(L, 1);
+
+    lua_getfield(L, 1, "secondaryLabel");
+    if (lua_isstring(L, -1)) {
+        spec.secondaryLabel = lua_tostring(L, -1);
+    }
+    lua_pop(L, 1);
+
+    lua_getfield(L, 1, "secondaryCallback");
+    if (lua_isstring(L, -1)) {
+        spec.secondaryCallback = lua_tostring(L, -1);
+    }
+    lua_pop(L, 1);
+
+    sb->registerAction(spec);
+    return 0;
+}
+
 static const luaL_Reg applib[] = {
         {"msgbox", applib_msgbox},  // Todo(gtk4) remove this deprecated function
         {"openDialog", applib_openDialog},
@@ -4268,6 +4635,12 @@ static const luaL_Reg applib[] = {
         {"getFonts", applib_getFonts},
         {"getFont", applib_getFont},
         {"setFont", applib_setFont},
+        {"show3DMesh", applib_show3DMesh},
+        {"duplicate3DOverlay", applib_duplicate3DOverlay},
+        {"clear3DOverlays", applib_clear3DOverlays},
+        {"beautifyInk", applib_beautifyInk},
+        {"openSmartInkConfig", applib_openSmartInkConfig},
+        {"registerSelectionAction", applib_registerSelectionAction},
         // Placeholder
         // {"MSG_BT_OK", nullptr},
         {nullptr, nullptr}};

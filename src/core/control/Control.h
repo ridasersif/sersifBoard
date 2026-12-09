@@ -157,7 +157,7 @@ public:
     void remapMovedProjectPaths(const fs::path& oldPath, const fs::path& newPath);
     void registerProjectTabPath(const fs::path& p, bool makeActive = true);
     void setProjectUiRefreshCallback(std::function<void()> cb) { projectUiRefreshCb = std::move(cb); }
-    void notifyProjectUiRefresh() const;
+    void notifyProjectUiRefresh(bool refreshGit = false) const;
 
     /**
      * Marks the current document as saved if it is currently marked as unsaved.

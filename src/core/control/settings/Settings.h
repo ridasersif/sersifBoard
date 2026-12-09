@@ -366,6 +366,8 @@ public:
     std::vector<std::string> getSersifOpenProjects() const;
     void setSersifVscodeAutoSave(bool enabled);
     bool isSersifVscodeAutoSave() const;
+    void setSersifMarketplaceUrl(const std::string& url);
+    const std::string& getSersifMarketplaceUrl() const;
 
     SidebarNumberingStyle getSidebarNumberingStyle() const;
     void setSidebarNumberingStyle(SidebarNumberingStyle numberingStyle);
@@ -733,6 +735,7 @@ private:
     std::string sersifActiveProject;
     std::string sersifOpenProjectsStr;
     bool sersifVscodeAutoSave = true;
+    std::string sersifMarketplaceUrl = "http://127.0.0.1:4780/catalog.json";
 
     /**
      * Sidebar page number style

@@ -11,11 +11,13 @@
 #ifdef ENABLE_PLUGINS
 
 #include <algorithm>
+#include <system_error>
 #include <tuple>
 #include <utility>
 
 #include "control/settings/Settings.h"
 #include "gui/GladeSearchpath.h"
+#include "gui/SersifSmartInkDialog.h"
 #include "gui/dialog/PluginDialog.h"
 #include "util/PathUtil.h"
 #include "util/PopupWindowWrapper.h"
@@ -171,10 +173,10 @@ void PluginController::showPluginManager() const {
 auto PluginController::createMenuSections(GtkApplicationWindow* win)
         -> std::vector<std::pair<std::string, GMenuModel*>> {
 #ifdef ENABLE_PLUGINS
-    size_t id = 0;
+    this->nextMenuActionId = 0;
     std::vector<std::pair<std::string, GMenuModel*>> sections;
     for (auto&& p: this->plugins) {
-        id = p->populateMenuSection(win, id);
+        this->nextMenuActionId = p->populateMenuSection(win, this->nextMenuActionId);
         auto* section = p->getMenuSection();
         if (section) {
             sections.emplace_back(p->getName(), section);
@@ -192,5 +194,123 @@ void PluginController::registerToolButtons(ToolMenuHandler* toolMenuHandler) {
         p->registerToolButton(toolMenuHandler);
         p->registerPlaceholders(toolMenuHandler);
     }
+#endif
+}
+
+void PluginController::setMenuAddedCallback(std::function<void(const std::string&, GMenuModel*)> cb) {
+#ifdef ENABLE_PLUGINS
+    this->menuAddedCallback = std::move(cb);
+#else
+    (void)cb;
+#endif
+}
+
+void PluginController::persistPluginStates() const {
+#ifdef ENABLE_PLUGINS
+    if (!this->control || !this->control->getSettings()) {
+        return;
+    }
+    std::string enabledStr;
+    std::string disabledStr;
+    for (const auto& p: this->plugins) {
+        auto u8 = p->getPath().u8string();
+        std::string pathStr(reinterpret_cast<const char*>(u8.data()), u8.size());
+        if (p->isEnabled()) {
+            if (!enabledStr.empty()) enabledStr += ",";
+            enabledStr += pathStr;
+        } else {
+            if (!disabledStr.empty()) disabledStr += ",";
+            disabledStr += pathStr;
+        }
+    }
+    this->control->getSettings()->setPluginEnabled(enabledStr);
+    this->control->getSettings()->setPluginDisabled(disabledStr);
+#endif
+}
+
+void PluginController::setPluginEnabledAndPersist(const std::string& pluginName, bool enabled) {
+#ifdef ENABLE_PLUGINS
+    for (auto& p: this->plugins) {
+        if (p->getName() == pluginName) {
+            p->setEnabled(enabled);
+            if (!enabled) {
+                if (MainWindow* mw = this->control ? this->control->getWindow() : nullptr;
+                    mw && mw->getSelectionBarManager()) {
+                    mw->getSelectionBarManager()->unregisterActionsForPlugin(p.get());
+                }
+            } else if (enabled && p->getMenuEntries().empty()) {
+                p->loadScript();
+                p->registerToolbar();
+            }
+            persistPluginStates();
+            break;
+        }
+    }
+#else
+    (void)pluginName;
+    (void)enabled;
+#endif
+}
+
+Plugin* PluginController::installOrReloadUserPlugin(const fs::path& pluginDir, GtkApplicationWindow* win) {
+#ifdef ENABLE_PLUGINS
+    std::string pluginName = pluginDir.filename().string();
+    auto existingIt = std::find_if(this->plugins.begin(), this->plugins.end(),
+                                   [&pluginName](const auto& p) { return p->getName() == pluginName; });
+
+    auto plugin = std::make_unique<Plugin>(this->control, pluginName, pluginDir);
+    if (!plugin->isValid()) {
+        return nullptr;
+    }
+    plugin->setEnabled(true);
+    plugin->loadScript();
+    plugin->registerToolbar();
+    if (win) {
+        this->nextMenuActionId = plugin->populateMenuSection(win, this->nextMenuActionId);
+        if (auto* section = plugin->getMenuSection(); section && this->menuAddedCallback) {
+            this->menuAddedCallback(plugin->getName(), section);
+        }
+    }
+
+    Plugin* raw = plugin.get();
+    if (existingIt != this->plugins.end()) {
+        if (MainWindow* mw = this->control ? this->control->getWindow() : nullptr; mw && mw->getSelectionBarManager()) {
+            mw->getSelectionBarManager()->unregisterActionsForPlugin(existingIt->get());
+        }
+        *existingIt = std::move(plugin);
+    } else {
+        auto pos = std::lower_bound(this->plugins.begin(), this->plugins.end(), plugin, PluginComparator{});
+        this->plugins.emplace(pos, std::move(plugin));
+    }
+    persistPluginStates();
+    return raw;
+#else
+    (void)pluginDir;
+    (void)win;
+    return nullptr;
+#endif
+}
+
+bool PluginController::uninstallUserPlugin(const std::string& pluginName, const fs::path& pluginDir) {
+#ifdef ENABLE_PLUGINS
+    auto it = std::find_if(this->plugins.begin(), this->plugins.end(),
+                           [&pluginName](const auto& p) { return p->getName() == pluginName; });
+    if (it != this->plugins.end()) {
+        if (MainWindow* mw = this->control ? this->control->getWindow() : nullptr; mw && mw->getSelectionBarManager()) {
+            mw->getSelectionBarManager()->unregisterActionsForPlugin(it->get());
+        }
+        (*it)->setEnabled(false);
+        this->plugins.erase(it);
+    }
+    std::error_code ec;
+    if (!pluginDir.empty() && fs::exists(pluginDir, ec)) {
+        fs::remove_all(pluginDir, ec);
+    }
+    persistPluginStates();
+    return !ec;
+#else
+    (void)pluginName;
+    (void)pluginDir;
+    return false;
 #endif
 }

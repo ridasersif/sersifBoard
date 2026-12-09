@@ -11,6 +11,7 @@
 
 #include "control/Control.h"
 #include "control/settings/Settings.h"
+#include "gui/sidebar/Sidebar.h"
 #include "model/Document.h"
 #include "util/GtkUtil.h"
 #include "util/Util.h"
@@ -195,6 +196,7 @@ SersifProjectsSidebarPage::SersifProjectsSidebarPage(Control* control): Abstract
     gtk_tree_view_set_enable_tree_lines(GTK_TREE_VIEW(this->treeView), FALSE);
     gtk_tree_view_set_level_indentation(GTK_TREE_VIEW(this->treeView), 16);
     gtk_tree_view_set_show_expanders(GTK_TREE_VIEW(this->treeView), TRUE);
+    gtk_tree_view_set_tooltip_column(GTK_TREE_VIEW(this->treeView), COL_NAME);
 
     GtkTreeViewColumn* col = gtk_tree_view_column_new();
     GtkCellRenderer* icoRend = gtk_cell_renderer_pixbuf_new();
@@ -253,7 +255,12 @@ std::string SersifProjectsSidebarPage::getIconName() { return "sersif-act-explor
 bool SersifProjectsSidebarPage::hasData() { return true; }
 GtkWidget* SersifProjectsSidebarPage::getWidget() { return this->rootBox; }
 
-void SersifProjectsSidebarPage::documentChanged(DocumentChangeType) { refreshTree(); }
+void SersifProjectsSidebarPage::documentChanged(DocumentChangeType type) {
+    if (type == DOCUMENT_CHANGE_PDF_BOOKMARKS) {
+        return;
+    }
+    refreshTree();
+}
 
 void SersifProjectsSidebarPage::toggleProjectsSection() {
     this->projExpanded = !this->projExpanded;
@@ -275,8 +282,10 @@ void SersifProjectsSidebarPage::refreshTree() {
 
     if (this->projFolderLbl) {
         std::string dispName = wsPath.filename().empty() ? toUtf8(wsPath) : toUtf8(wsPath.filename());
-        std::transform(dispName.begin(), dispName.end(), dispName.begin(),
-                       [](unsigned char c) { return static_cast<char>(std::toupper(c)); });
+        if (gchar* upper = g_utf8_strup(dispName.c_str(), static_cast<gssize>(dispName.size()))) {
+            dispName = upper;
+            g_free(upper);
+        }
         gtk_label_set_text(GTK_LABEL(this->projFolderLbl), dispName.c_str());
         gtk_widget_set_tooltip_text(this->projFolderLbl, toUtf8(wsPath).c_str());
     }
@@ -340,6 +349,10 @@ void SersifProjectsSidebarPage::populateDirectory(GtkTreeIter* parentIter, const
             continue;
         }
         if (entry.is_directory(ec)) {
+            if (fname == "build" || fname == "node_modules" || fname == "__pycache__" || fname == "target" ||
+                fname == "dist") {
+                continue;
+            }
             subdirs.push_back(entry.path());
         } else if (entry.is_regular_file(ec) && hasXoppExtension(entry.path())) {
             files.push_back(entry.path());
@@ -365,6 +378,10 @@ void SersifProjectsSidebarPage::populateDirectory(GtkTreeIter* parentIter, const
         populateDirectory(&iter, d, activePath);
     }
 
+    const bool isLightTheme = this->control && this->control->getSettings() &&
+                              this->control->getSettings()->getSersifTheme() == "light";
+    const char* activeFileColor = isLightTheme ? "#0284c7" : "#7dd3fc";
+
     for (const auto& f: files) {
         GtkTreeIter iter;
         gtk_tree_store_append(this->treeStore, &iter, parentIter);
@@ -374,7 +391,7 @@ void SersifProjectsSidebarPage::populateDirectory(GtkTreeIter* parentIter, const
         gtk_tree_store_set(this->treeStore, &iter, COL_ICON, "sersif-tab-doc", COL_NAME, fStem.c_str(), COL_PATH,
                            fPath.c_str(), COL_IS_DIR, FALSE, COL_WEIGHT,
                            isActive ? PANGO_WEIGHT_SEMIBOLD : PANGO_WEIGHT_NORMAL, COL_COLOR,
-                           isActive ? "#7dd3fc" : nullptr, -1);
+                           isActive ? activeFileColor : nullptr, -1);
     }
 }
 
@@ -581,6 +598,9 @@ void SersifProjectsSidebarPage::promptOpenWorkspaceFolder() {
             this->control->getSettings()->setSersifWorkspaceFolder(folder);
             g_free(folder);
             refreshTree();
+            if (Sidebar* sb = this->control->getSidebar()) {
+                sb->refreshGitStatusAsync();
+            }
         }
     }
     gtk_widget_destroy(dlg);
