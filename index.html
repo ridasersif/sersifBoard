@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sersif Board — Téléchargement &amp; Installation</title>
+    <link rel="icon" href="./assets/sersifboard.ico" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="header-top">
+          <a class="brand-link" href="#home" data-route="home">
+            <img class="brand-logo" src="./assets/logo.png" alt="Logo Sersif Board" width="34" height="34" />
+            <span>Sersif Board</span>
+          </a>
+          <div class="header-tools">
+            <label class="search-box" aria-label="Rechercher sur la page">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input id="site-search" type="search" placeholder="Search / Rechercher..." autocomplete="off" />
+            </label>
+            <a class="version-pill" href="https://github.com/ridasersif/sersifBoard/releases/tag/v1.3.8-sersif" target="_blank" rel="noopener noreferrer" title="Voir la release sur GitHub">
+              <span class="version-dot" aria-hidden="true"></span>
+              <span>ridasersif/sersifBoard • v1.3.8+sersif</span>
+            </a>
+          </div>
+        </div>
+        <nav class="nav-tabs" aria-label="Navigation principale" role="tablist">
+          <button class="nav-tab" type="button" role="tab" aria-selected="true" data-route="home">Home</button>
+          <button class="nav-tab" type="button" role="tab" aria-selected="false" data-route="installation">Installation</button>
+          <button class="nav-tab" type="button" role="tab" aria-selected="false" data-route="guide">Guide d'installation</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <section id="search-results" class="search-results" aria-live="polite" hidden></section>
+
+      <!-- HOME VIEW (Fidèle au style Xournal++ avec identité Sersif Board) -->
+      <section id="view-home" class="view-panel" role="tabpanel">
+        <div class="hero">
+          <h1 class="hero-title">Take handwritten notes with ease.</h1>
+          <p class="hero-subtitle">De la résolution de cours scientifiques à l'annotation professionnelle de documents PDF.</p>
+          <p class="hero-desc">
+            <strong>Sersif Board</strong> (Sersif Académie) est un logiciel de tableau blanc interactif et de prise de notes
+            rapide, fluide et conçu pour l'enseignement scientifique, l'écriture au stylet haute précision et l'exportation PDF.
+            Téléchargez l'installeur Windows complet ci-dessous et installez-le en quelques clics.
+          </p>
+          <div class="hero-actions">
+            <button class="btn-primary" type="button" data-go="installation">Installer Sersif Board (Windows)</button>
+            <button class="btn-outline" type="button" data-go="guide">Voir les étapes (Next → Finish)</button>
+          </div>
+          <figure class="showcase-frame">
+            <img
+              src="./assets/sersifboard-preview.png"
+              alt="Aperçu de l'interface Sersif Board avec tableau ardoise, schémas de physique et exportation PDF"
+              width="1200"
+              height="740"
+            />
+          </figure>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <h3>Stylet fluide &amp; Tableaux ardoise</h3>
+            <p>
+              Dessinez et écrivez naturellement à la souris ou au stylet avec gestion de la pression, calques multiples,
+              formes géométriques et fonds ardoise ou cahier haute lisibilité.
+            </p>
+          </article>
+          <article class="feature-card">
+            <h3>Annotation &amp; Export PDF natifs</h3>
+            <p>
+              Ouvrez n'importe quel fichier PDF comme support de cours, annotez-le en direct page par page puis exportez
+              le document complet en PDF vectoriel sans perte de qualité.
+            </p>
+          </article>
+          <article class="feature-card">
+            <h3>100% Hors-ligne &amp; Autonome</h3>
+            <p>
+              L'installeur Windows inclut déjà toutes les bibliothèques GTK3, Cairo, Pango et Poppler. Aucune configuration
+              manuelle ni connexion Internet n'est requise lors de l'installation.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- INSTALLATION VIEW (Choose Your OS + Stable Intel EXE card) -->
+      <section id="view-installation" class="view-panel" role="tabpanel" hidden>
+        <div class="install-header">
+          <h2>Choose Your OS</h2>
+          <div class="os-selector" role="group" aria-label="Système d'exploitation">
+            <button class="os-btn" type="button" aria-pressed="true" data-os="windows">Windows</button>
+            <button class="os-btn" type="button" aria-pressed="false" data-os="linux">Linux</button>
+            <button class="os-btn" type="button" aria-pressed="false" data-os="macos">MacOS</button>
+          </div>
+        </div>
+
+        <div id="os-panel-windows" class="os-panel">
+          <div class="downloads-grid">
+            <article class="download-card download-card--featured">
+              <h3>Stable Intel EXE</h3>
+              <span class="tag-version">v1.3.8+sersif</span>
+              <p class="tag-note">(Recommended - for Windows 10 / 11 64-bit)</p>
+              <p class="card-body">
+                Installeur complet officiel avec assistant Sersif Board (Next → License → Install → Finish), raccourcis
+                Bureau/Menu Démarrer et association des fichiers <code>.xopp</code>.
+              </p>
+              <a
+                id="win64-download-btn"
+                class="btn-download"
+                href="https://github.com/ridasersif/sersifBoard/releases/download/v1.3.8-sersif/SersifBoard-1.3.8-win64-setup.exe"
+                data-download-trigger="win64"
+              >
+                Download
+              </a>
+            </article>
+
+            <article class="download-card">
+              <h3>Installation Guidée</h3>
+              <span class="tag-version" id="installer-size-badge">Pack Autonome</span>
+              <p class="tag-note">(Identité Sersif Académie • Zéro dépendance)</p>
+              <p class="card-body">
+                Toutes les bibliothèques d'affichage et d'export PDF sont déjà empaquetées dans le fichier <code>.exe</code>.
+                Si Windows affiche SmartScreen, cliquez sur <em>More info → Run anyway</em>.
+              </p>
+              <button class="btn-download" type="button" data-go="guide">Voir l'assistant</button>
+            </article>
+          </div>
+
+          <div id="download-feedback" class="status-banner" role="status" hidden>
+            <strong>Téléchargement lancé : <code>SersifBoard-1.3.8-win64-setup.exe</code></strong>
+            <p>
+              Ouvrez le fichier téléchargé une fois terminé. Si Windows SmartScreen s'affiche lors du premier lancement,
+              cliquez sur <strong>Informations complémentaires (More info) → Exécuter quand même (Run anyway)</strong>,
+              puis suivez : <strong>Next → I Agree → Install → Finish</strong>.
+            </p>
+          </div>
+
+          <div class="checksum-box">
+            <strong>Vérification d'intégrité (GitHub Release) :</strong>
+            <p>
+              Fichier : <code>SersifBoard-1.3.8-win64-setup.exe</code> • Taille :
+              <span id="meta-size">Calcul...</span> • SHA-256 : <code id="meta-sha256">Calcul...</code>
+            </p>
+          </div>
+        </div>
+
+        <div id="os-panel-linux" class="os-panel" hidden>
+          <div class="downloads-grid">
+            <article class="download-card">
+              <h3>Linux Distribution</h3>
+              <span class="tag-version">Information</span>
+              <p class="card-body">
+                La release officielle actuelle cible <strong>Windows (64-bit)</strong>. Sélectionnez l'onglet
+                <strong>Windows</strong> ci-dessus pour télécharger l'installeur complet.
+              </p>
+              <button class="btn-download" type="button" data-select-os="windows">Revenir à Windows</button>
+            </article>
+          </div>
+        </div>
+
+        <div id="os-panel-macos" class="os-panel" hidden>
+          <div class="downloads-grid">
+            <article class="download-card">
+              <h3>macOS Distribution</h3>
+              <span class="tag-version">Information</span>
+              <p class="card-body">
+                La release officielle actuelle cible <strong>Windows (64-bit)</strong>. Sélectionnez l'onglet
+                <strong>Windows</strong> pour télécharger l'installeur <code>.exe</code>.
+              </p>
+              <button class="btn-download" type="button" data-select-os="windows">Revenir à Windows</button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- GUIDE VIEW (Aperçu interactif de l'assistant Next -> Finish avec identité Sersif Board) -->
+      <section id="view-guide" class="view-panel" role="tabpanel" hidden>
+        <div class="guide-section">
+          <div>
+            <h2 class="hero-title" style="font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);">
+              Aperçu de l'assistant d'installation Sersif Board
+            </h2>
+            <p class="hero-desc" style="margin-block-end: 1rem;">
+              Lors du lancement de <code>SersifBoard-1.3.8-win64-setup.exe</code>, l'assistant Windows reprend le logo et
+              l'identité visuelle de Sersif Board à chaque étape (Next → Install → Finish) :
+            </p>
+            <div class="wizard-steps-nav" id="wizard-steps-nav" role="tablist" aria-label="Étapes de l'assistant"></div>
+          </div>
+
+          <div class="wizard-preview" aria-live="polite">
+            <div class="wizard-titlebar">
+              <span>Sersif Board 1.3.8+sersif Setup</span>
+              <span>Sersif Académie</span>
+            </div>
+            <div class="wizard-body">
+              <aside class="wizard-sidebar">
+                <img src="./assets/logo.png" alt="Icône Sersif Board" width="68" height="68" />
+                <strong>Sersif Board</strong>
+                <small>v1.3.8 • Windows x64</small>
+              </aside>
+              <div class="wizard-content">
+                <div>
+                  <h3 id="wizard-step-title" style="margin-block-end: 0.6rem;">Welcome to Sersif Board Setup</h3>
+                  <p id="wizard-step-desc" style="color: var(--text-secondary);"></p>
+                </div>
+                <div class="wizard-footer">
+                  <button id="wizard-prev" class="btn-outline" type="button">&lt; Back</button>
+                  <button id="wizard-next" class="btn-primary" type="button">Next &gt;</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="text-align: center; margin-block-start: 0.5rem;">
+            <a
+              class="btn-primary"
+              href="https://github.com/ridasersif/sersifBoard/releases/download/v1.3.8-sersif/SersifBoard-1.3.8-win64-setup.exe"
+              data-download-trigger="guide"
+            >
+              Télécharger SersifBoard-1.3.8-win64-setup.exe
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Sersif Board • Sersif Académie • Hébergé sur GitHub Pages &amp; GitHub Releases (Windows x64)</p>
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
