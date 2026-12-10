@@ -11,19 +11,20 @@
 
 #pragma once
 
+#include <atomic>   // for atomic
 #include <cstddef>  // for size_t
+#include <cstdint>  // for uint64_t
 #include <deque>    // for deque
+#include <memory>   // for unique_ptr
 #include <mutex>    // for mutex
 #include <unordered_set>
 
 #include <cairo.h>  // for cairo_t, cairo_surface_t
 
+#include "control/PdfRenderPool.h"    // for PdfRenderPool
 #include "pdf/base/SrbPdfDocument.h"  // for SrbPdfDocument
 #include "pdf/base/SrbPdfPage.h"      // for SrbPdfPageSPtr
-
-namespace srb::view {
-class Mask;
-};
+#include "util/raii/CairoWrappers.h"
 
 class PdfCacheEntry;
 class Settings;
@@ -75,34 +76,47 @@ public:
      */
     void evictAllExcept(const std::unordered_set<size_t>& retainedPdfPages);
 
+    void setAutoPrefetchEnabled(bool enabled);
+    bool isAutoPrefetchEnabled() const;
+    void prefetchPage(size_t pdfPageNo, double zoom, int priority = 1, double scaleX = 1.0, double scaleY = 1.0);
+    void cancelPendingPrefetches(const std::unordered_set<size_t>& keepPages);
+    void waitForPoolIdle();
+    bool isPageCached(size_t pdfPageNo, double zoom, double scaleX = 0.0, double scaleY = 0.0) const;
+    size_t getPoolWorkerCount() const;
+
     /**
      * @brief Renders an error background, for when the pdf page cannot be rendered
      */
     static void renderMissingPdfPage(cairo_t* cr, double pageWidth, double pageHeight);
 
 private:
-    /**
-     * @brief Look up for a cache entry for the page with number pdfPgeNo in the PDF.
-     */
     const PdfCacheEntry* lookup(size_t pdfPageNo) const;
     PdfCacheEntry* lookupAndPromote(size_t pdfPageNo);
     void setMaxSizeUnlocked(size_t newSize);
-    /**
-     * @brief Push a cache entry
-     */
-    const PdfCacheEntry* cache(SrbPdfPageSPtr popplerPage, srb::view::Mask&& buffer, size_t memoryBytes);
+    const PdfCacheEntry* cacheUnlocked(size_t pdfPageNo, double renderedZoom, double deviceScaleX, double deviceScaleY,
+                                       bool fromPrefetch, int deviceWidth, int deviceHeight,
+                                       srb::util::CairoSurfaceSPtr surface, size_t memoryBytes);
+    void insertRenderedResult(const PdfRenderPool::RenderedPageResult& result, uint64_t expectedCacheGen,
+                              bool fromPrefetch);
+    void prefetchPageInternal(size_t pdfPageNo, double zoom, double scaleX, double scaleY, int priority);
+    void scheduleNeighborsPrefetch(size_t pdfPageNo, double zoom, double scaleX, double scaleY);
 
 private:
     SrbPdfDocument pdfDocument;
+    std::unique_ptr<PdfRenderPool> pool;
 
+    mutable std::mutex docMutex;
     mutable std::mutex renderMutex;
 
     std::deque<std::unique_ptr<PdfCacheEntry>> data;
     decltype(data)::size_type maxSize = 0;
     size_t maxMemoryBytes = 128ULL * 1024ULL * 1024ULL;
     size_t currentMemoryBytes = 0;
+    uint64_t cacheGeneration = 1;
 
     double zoomRefreshThreshold = 5.0;
     double minRenderZoom = 1.0;
     double maxRenderZoom = 4.0;
+
+    std::atomic<bool> autoPrefetchEnabled{false};
 };

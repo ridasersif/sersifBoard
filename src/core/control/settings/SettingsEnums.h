@@ -13,6 +13,7 @@
 
 #include <string>       // for string
 #include <string_view>  // for string_view
+#include <vector>       // for vector
 
 
 /**
@@ -225,3 +226,20 @@ inline auto normalizeSersifTheme(std::string_view theme) -> std::string {
 inline auto isLightSersifTheme(std::string_view theme) -> bool {
     return theme == "light" || theme == "sand" || theme == "lavender";
 }
+
+inline auto normalizeSersifIconPack(std::string_view pack) -> std::string {
+    if (pack == "emoji" || pack == "apple" || pack == "studio-color" || pack == "monoline" ||
+        pack == "playful-emoji") {
+        return std::string(pack);
+    }
+    return "emoji";
+}
+
+struct SersifIconPackMeta {
+    const char* id;
+    const char* displayName;
+    const char* badge;
+    const char* description;
+};
+
+const std::vector<SersifIconPackMeta>& getSersifIconPacks();

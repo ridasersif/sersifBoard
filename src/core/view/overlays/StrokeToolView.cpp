@@ -20,6 +20,7 @@ using namespace srb::view;
 
 StrokeToolView::StrokeToolView(const StrokeHandler* strokeHandler, const Stroke& stroke, Repaintable* parent):
         BaseStrokeToolView(parent, stroke), strokeHandler(strokeHandler), pointBuffer(stroke.getPointVector()) {
+    this->predictedScratch.reserve(4);
     this->registerToPool(strokeHandler->getViewPool());
     parent->flagDirtyRegion(Range(stroke.getBoundingBox()));
 }
@@ -79,18 +80,40 @@ void StrokeToolView::draw(cairo_t* cr) const {
         this->drawDot(this->mask.get(), pts.back());
     }
 
-    if (this->drawnRange.isValid()) {
-        double cx1 = 0.0, cy1 = 0.0, cx2 = 0.0, cy2 = 0.0;
-        cairo_clip_extents(cr, &cx1, &cy1, &cx2, &cy2);
-        if (cx1 < this->drawnRange.minX || cy1 < this->drawnRange.minY || cx2 > this->drawnRange.maxX ||
-            cy2 > this->drawnRange.maxY) {
-            cairo_rectangle(cr, this->drawnRange.minX, this->drawnRange.minY, this->drawnRange.getWidth(),
-                            this->drawnRange.getHeight());
-            cairo_clip(cr);
+    {
+        srb::util::CairoSaveGuard maskBlitGuard(cr);
+        if (this->drawnRange.isValid()) {
+            double cx1 = 0.0, cy1 = 0.0, cx2 = 0.0, cy2 = 0.0;
+            cairo_clip_extents(cr, &cx1, &cy1, &cx2, &cy2);
+            if (cx1 < this->drawnRange.minX || cy1 < this->drawnRange.minY || cx2 > this->drawnRange.maxX ||
+                cy2 > this->drawnRange.maxY) {
+                cairo_rectangle(cr, this->drawnRange.minX, this->drawnRange.minY, this->drawnRange.getWidth(),
+                                this->drawnRange.getHeight());
+                cairo_clip(cr);
+            }
         }
+
+        this->mask.blitTo(cr);
     }
 
-    this->mask.blitTo(cr);
+    this->pendingSegmentRange = Range();
+
+    if (this->predictedCount >= 2 && this->cairoOp == CAIRO_OPERATOR_OVER) {
+        const size_t clampedCount = std::min(this->predictedCount, this->predictedTail.size());
+        this->predictedScratch.assign(this->predictedTail.begin(),
+                                      this->predictedTail.begin() + static_cast<std::ptrdiff_t>(clampedCount));
+        cairo_set_line_cap(cr, CAIRO_LINE_CAP_ROUND);
+        cairo_set_line_join(cr, CAIRO_LINE_JOIN_ROUND);
+        const bool allPositivePressure =
+                std::all_of(this->predictedScratch.begin(), this->predictedScratch.end(),
+                            [](const Point& pt) { return pt.z != Point::NO_PRESSURE && pt.z > 0.0; });
+        if (allPositivePressure) {
+            StrokeViewHelper::drawWithPressure(cr, this->predictedScratch, this->lineStyle, this->dashOffset);
+        } else {
+            StrokeViewHelper::drawNoPressure(cr, this->predictedScratch, this->strokeWidth, this->lineStyle,
+                                             this->dashOffset);
+        }
+    }
 }
 
 void StrokeToolView::on(StrokeToolView::AddPointRequest, const Point& p) {
@@ -98,7 +121,42 @@ void StrokeToolView::on(StrokeToolView::AddPointRequest, const Point& p) {
     srb_assert(!this->pointBuffer.empty());  // front() is the last point we painted on the mask (see flushBuffer())
     Point lastPoint = this->pointBuffer.back();
     this->pointBuffer.emplace_back(p);
-    this->parent->flagDirtyRegion(this->getRepaintRange(lastPoint, p));
+    const Range segRg = this->getRepaintRange(lastPoint, p);
+    this->pendingSegmentRange = this->pendingSegmentRange.isValid() ? this->pendingSegmentRange.unite(segRg) : segRg;
+    const Range dirty = this->predictedDirtyRange.isValid() ? segRg.unite(this->predictedDirtyRange) : segRg;
+    this->parent->flagDirtyRegion(dirty);
+}
+
+void StrokeToolView::on(StrokeToolView::PredictedPathRequest, const PredictedTail& tail) {
+    Range newPredRg;
+    double maxW = this->strokeWidth;
+    const size_t clampedCount = std::min(tail.count, tail.pts.size());
+    for (size_t i = 0; i < clampedCount; ++i) {
+        const Point& pt = tail.pts[i];
+        newPredRg.addPoint(pt.x, pt.y);
+        if (pt.z != Point::NO_PRESSURE && pt.z > maxW) {
+            maxW = pt.z;
+        }
+    }
+    if (newPredRg.isValid()) {
+        newPredRg.addPadding(0.5 * maxW + 1.0);
+    }
+
+    Range dirty = this->predictedDirtyRange;
+    if (newPredRg.isValid()) {
+        dirty = dirty.isValid() ? dirty.unite(newPredRg) : newPredRg;
+    }
+    if (this->pendingSegmentRange.isValid()) {
+        dirty = dirty.isValid() ? dirty.unite(this->pendingSegmentRange) : this->pendingSegmentRange;
+    }
+
+    this->predictedTail = tail.pts;
+    this->predictedCount = clampedCount;
+    this->predictedDirtyRange = newPredRg;
+
+    if (dirty.isValid()) {
+        this->parent->flagDirtyRegion(dirty);
+    }
 }
 
 void StrokeToolView::on(StrokeToolView::ThickenFirstPointRequest, double newWidth) {
@@ -114,7 +172,12 @@ void StrokeToolView::on(StrokeToolView::ThickenFirstPointRequest, double newWidt
 
 void StrokeToolView::deleteOn(StrokeToolView::CancellationRequest, const Range& rg) {
     this->pointBuffer.clear();
-    this->parent->drawAndDeleteToolView(this, rg);
+    this->predictedCount = 0;
+    const Range predRg = this->predictedDirtyRange;
+    this->predictedDirtyRange = Range();
+    this->pendingSegmentRange = Range();
+    const Range dirty = predRg.isValid() ? (rg.isValid() ? rg.unite(predRg) : predRg) : rg;
+    this->parent->drawAndDeleteToolView(this, dirty);
 }
 
 void StrokeToolView::on(StrokeToolView::StrokeReplacementRequest, const Stroke& newStroke) {
@@ -123,7 +186,11 @@ void StrokeToolView::on(StrokeToolView::StrokeReplacementRequest, const Stroke& 
         this->mask.wipe();
     }
     this->drawnRange = Range();
+    this->predictedCount = 0;
+    this->predictedDirtyRange = Range();
+    this->pendingSegmentRange = Range();
     this->pointBuffer = newStroke.getPointVector();
+    this->singleDot = this->pointBuffer.size() <= 1;
     this->dashOffset = 0;
     this->strokeWidth = newStroke.getWidth();
     srb_assert(this->strokeColor == strokeColorWithAlpha(newStroke));
@@ -131,7 +198,12 @@ void StrokeToolView::on(StrokeToolView::StrokeReplacementRequest, const Stroke& 
 }
 
 void StrokeToolView::deleteOn(StrokeToolView::FinalizationRequest, const Range& rg) {
-    this->parent->drawAndDeleteToolView(this, rg);
+    this->predictedCount = 0;
+    const Range predRg = this->predictedDirtyRange;
+    this->predictedDirtyRange = Range();
+    this->pendingSegmentRange = Range();
+    const Range dirty = predRg.isValid() ? (rg.isValid() ? rg.unite(predRg) : predRg) : rg;
+    this->parent->drawAndDeleteToolView(this, dirty);
 }
 
 auto StrokeToolView::getRepaintRange(const Point& lastPoint, const Point& addedPoint) const -> Range {

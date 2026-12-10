@@ -12,10 +12,11 @@
 #pragma once
 
 #include <cstddef>   // for size_t
-#include <memory>    // for unique_ptr
-#include <optional>  // for optional
-#include <string>    // for string
-#include <vector>    // for vector
+#include <memory>       // for unique_ptr
+#include <optional>     // for optional
+#include <string>       // for string
+#include <string_view>  // for string_view
+#include <vector>       // for vector
 
 #include <gio/gio.h>
 #include <glib-object.h>  // for GObject, GConnectFlags
@@ -71,6 +72,8 @@ public:
      * @param horizontal whether the toolbar is horizontal
      */
     void load(const ToolbarData* d, GtkWidget* toolbar, const char* toolbarName, bool horizontal);
+
+    static bool toolbarDataContainsTool(const ToolbarData* d, std::string_view toolId);
 
     /**
      * @brief Update all ColorToolItems based on palette

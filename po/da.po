@@ -262,7 +262,7 @@ msgstr "Ikke gemt dokument"
 
 #: ../src/core/control/Control.cpp:2928 ../src/core/gui/MainWindow.cpp:1046
 msgid "Export PDF"
-msgstr ""
+msgstr "Eksportér PDF"
 
 #: ../src/core/control/Control.cpp:2929
 msgid "Exit Without Exporting"
@@ -1559,27 +1559,27 @@ msgstr ""
 
 #: ../src/core/gui/MainWindow.cpp:925
 msgid "● Unsaved…"
-msgstr ""
+msgstr "● Ikke gemt…"
 
 #: ../src/core/gui/MainWindow.cpp:929 ../src/core/gui/MainWindow.cpp:1226
 msgid "✓ Auto-save"
-msgstr ""
+msgstr "✓ Autogem"
 
 #: ../src/core/gui/MainWindow.cpp:1040 ../src/core/gui/MainWindow.cpp:1150
 msgid "Sersif Studio Settings & Themes"
-msgstr ""
+msgstr "Sersif Studio-indstillinger & temaer"
 
 #: ../src/core/gui/MainWindow.cpp:1048
 msgid "Export active document to PDF"
-msgstr ""
+msgstr "Eksportér aktivt dokument til PDF"
 
 #: ../src/core/gui/MainWindow.cpp:1059 ../src/core/gui/MainWindow.cpp:1164
 msgid "Open or annotate a PDF side-by-side"
-msgstr ""
+msgstr "Åbn eller annotér en PDF side om side"
 
 #: ../src/core/gui/MainWindow.cpp:1072
 msgid "Snip and move region (Board ↔ PDF)"
-msgstr ""
+msgstr "Klip og flyt område (Tavle ↔ PDF)"
 
 #: ../src/core/gui/MainWindow.cpp:1138
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:384
@@ -1600,7 +1600,7 @@ msgstr ""
 
 #: ../src/core/gui/MainWindow.cpp:1178
 msgid "Exit"
-msgstr ""
+msgstr "Afslut"
 
 #: ../src/core/gui/MainWindow.cpp:1184
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:407
@@ -1609,19 +1609,19 @@ msgstr ""
 
 #: ../src/core/gui/MainWindow.cpp:1216
 msgid "New tab / board (Ctrl+N)"
-msgstr ""
+msgstr "Ny fane / tavle (Ctrl+N)"
 
 #: ../src/core/gui/MainWindow.cpp:1228
 msgid "Autosave active (every 12 s & on close)"
-msgstr ""
+msgstr "Autogem aktiv (hvert 12. s & ved lukning)"
 
 #: ../src/core/gui/MainWindow.cpp:2293
 msgid "Draft"
-msgstr ""
+msgstr "Kladde"
 
 #: ../src/core/gui/MainWindow.cpp:2327
 msgid "Close tab (auto-saved)"
-msgstr ""
+msgstr "Luk fane (autogemt)"
 
 #: ../src/core/gui/menus/menubar/Menubar.cpp:52
 #, c++-format
@@ -1673,172 +1673,171 @@ msgstr ""
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:54
 msgid "Classic Whiteboard"
-msgstr ""
+msgstr "Klassisk whiteboard"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:55
 msgid "Textured"
-msgstr ""
+msgstr "Tekstureret"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:55
 msgid "Textured white paper"
-msgstr ""
+msgstr "Tekstureret hvidt papir"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:56
 msgid "Cream"
-msgstr ""
+msgstr "Creme"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:56
 msgid "Soft anti-glare cream paper"
-msgstr ""
+msgstr "Blødt refleksfrit cremepapir"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:57
 msgid "Sky Blue"
-msgstr ""
+msgstr "Himmelblå"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:57
 msgid "Soft sky blue paper"
-msgstr ""
+msgstr "Blødt himmelblåt papir"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:58
 msgid "Mint"
-msgstr ""
+msgstr "Mintgrøn"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:58
 msgid "Restful mint green paper"
-msgstr ""
+msgstr "Behageligt mintgrønt papir"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:59
 msgid "Solid Black"
-msgstr ""
+msgstr "Helt sort"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:59
 msgid "Clean dust-free blackboard"
-msgstr ""
+msgstr "Ren, støvfri sort tavle"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:60
 msgid "Slate"
-msgstr ""
+msgstr "Skifer"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:60
 msgid "Authentic slate chalkboard texture"
-msgstr ""
+msgstr "Autentisk skifertavle-tekstur"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:61
-#, fuzzy
 msgid "Graphite"
-msgstr "Graf"
+msgstr "Grafit"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:61
 msgid "Graphite chalk-dust board"
-msgstr ""
+msgstr "Grafit-kridttavle"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:62
 msgid "Green Chalk"
-msgstr ""
+msgstr "Grøn kridttavle"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:62
 msgid "Realistic green chalkboard texture"
-msgstr ""
+msgstr "Realistisk grøn kridttavle-tekstur"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:63
 msgid "Blue Chalk"
-msgstr ""
+msgstr "Blå kridttavle"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:63
 msgid "Midnight blue chalkboard texture"
-msgstr ""
+msgstr "Midnatsblå kridttavle-tekstur"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:106
 msgid "Wide Ruled"
-msgstr ""
+msgstr "Bredt linjeret"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:109
 msgid "Fine Ruled"
-msgstr ""
+msgstr "Fint linjeret"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:112
 msgid "Dense Math"
-msgstr ""
+msgstr "Tæt matematikgitter"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:115
 msgid "Red Margin"
-msgstr ""
+msgstr "Rød margen"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:118
 msgid "Blue Margin"
-msgstr ""
+msgstr "Blå margen"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:121
 msgid "Arabic Margin"
-msgstr ""
+msgstr "Arabisk margen"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:124
 msgid "Arabic Wide"
-msgstr ""
+msgstr "Arabisk bred"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:127
 msgid "Wide Margin"
-msgstr ""
+msgstr "Bred margen"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:130
 msgid "Music Staves"
-msgstr ""
+msgstr "Nodesystemer"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:133
 msgid "Grid 5mm"
-msgstr ""
+msgstr "Gitter 5 mm"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:136
 msgid "Grid 4mm"
-msgstr ""
+msgstr "Gitter 4 mm"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:139
 msgid "Grid 7mm"
-msgstr ""
+msgstr "Gitter 7 mm"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:142
 msgid "Grid 10mm"
-msgstr ""
+msgstr "Gitter 10 mm"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:145
 msgid "Seyès"
-msgstr ""
+msgstr "Seyès"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:148
 msgid "Dots 5mm"
-msgstr ""
+msgstr "Prikker 5 mm"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:151
 msgid "Dots 4mm"
-msgstr ""
+msgstr "Prikker 4 mm"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:154
 msgid "Dots 8mm"
-msgstr ""
+msgstr "Prikker 8 mm"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:157
 msgid "Iso. Dots"
-msgstr ""
+msgstr "Iso. prikker"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:160
 msgid "Isometric"
-msgstr ""
+msgstr "Isometrisk"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:163
 msgid "Iso. Fine 3D"
-msgstr ""
+msgstr "Iso. fin 3D"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:166
 msgid "Engineer Cyan"
-msgstr ""
+msgstr "Ingeniør-cyan"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:169
 msgid "Bordered Grid"
-msgstr ""
+msgstr "Indrammet gitter"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:172
 msgid "Bold 5 + Border"
-msgstr ""
+msgstr "Kraftig 5 + ramme"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:658
 msgid "Copy current page"
@@ -1847,45 +1846,44 @@ msgstr ""
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:765
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:862
 msgid "Page Configuration"
-msgstr ""
+msgstr "Sidekonfiguration"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:865
 msgid "Customize page size, ruling, headers, and watermarks"
-msgstr ""
+msgstr "Tilpas sidestørrelse, linjering, sidehoveder og vandmærker"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:874
 #: ../src/core/gui/SersifSettingsModal.cpp:1202
 msgid "Close (Esc)"
-msgstr ""
+msgstr "Luk (Esc)"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:906
-#, fuzzy
 msgid "Board Background"
-msgstr "Baggrund"
+msgstr "Tavlebaggrund"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:907
 msgid "Paper Ruling"
-msgstr ""
+msgstr "Papirlinjering"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:908
 msgid "Headers"
-msgstr ""
+msgstr "Sidehoveder"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:909
 msgid "Watermarks"
-msgstr ""
+msgstr "Vandmærker"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:910
 msgid "Special Import"
-msgstr ""
+msgstr "Specialimport"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:961
 msgid "Page Size"
-msgstr ""
+msgstr "Sidestørrelse"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:981
 msgid "Orientation"
-msgstr ""
+msgstr "Retning"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:984
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1511
@@ -1895,44 +1893,39 @@ msgstr ""
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:986
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1511
 msgid "Landscape"
-msgstr ""
+msgstr "Liggende"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:994
 msgid "Board Surfaces & Colors"
-msgstr ""
+msgstr "Tavleoverflader & farver"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1013
 msgid "Choose a custom board background color"
-msgstr ""
+msgstr "Vælg en brugerdefineret baggrundsfarve til tavlen"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1077
-#, fuzzy
 msgid "Board Background Color"
-msgstr "Baggrund"
+msgstr "Tavlebaggrundsfarve"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1114
-msgid ""
-"Tip: ruling lines, margins, and grids automatically adapt to the selected "
-"board contrast."
-msgstr ""
+msgid "Tip: ruling lines, margins, and grids automatically adapt to the selected board contrast."
+msgstr "Tip: linjer, margener og gitre tilpasser sig automatisk til den valgte tavlekontrast."
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1128
 msgid "Paper Ruling, Margins & Grids"
-msgstr ""
+msgstr "Papirlinjering, margener & gitre"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1130
-msgid ""
-"Primary & fine ruled lines, Arabic & blue margins, 4mm/5mm/10mm grids, "
-"Seyès, millimeter, engineering, dotted, isometric…"
-msgstr ""
+msgid "Primary & fine ruled lines, Arabic & blue margins, 4mm/5mm/10mm grids, Seyès, millimeter, engineering, dotted, isometric…"
+msgstr "Brede & fine linjer, arabiske & blå margener, 4/5/10 mm gitre, Seyès, millimeter, teknisk, prikket, isometrisk…"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1150
 msgid "Headers — Live Page Preview"
-msgstr ""
+msgstr "Sidehoveder — Live sideforhåndsvisning"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1152
 msgid "Preview how each header appears at the top of your board sheet."
-msgstr ""
+msgstr "Se hvordan hvert sidehoved vises øverst på dit tavleark."
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1165
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1201
@@ -1946,172 +1939,167 @@ msgstr ""
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1165
 msgid "1. Official Pills"
-msgstr ""
+msgstr "1. Officielle mærker"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1165
-#, fuzzy
 msgid "2. Pro Line"
-msgstr "Tegn Linje"
+msgstr "2. Pro-linje"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1165
 msgid "3. Emerald Banner"
-msgstr ""
+msgstr "3. Smaragdbanner"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1166
 msgid "4. Corner Subtle"
-msgstr ""
+msgstr "4. Diskret hjørne"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1166
 msgid "5. Worksheet / TD"
-msgstr ""
+msgstr "5. Arbejdsark / Øvelse"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1166
 msgid "6. Dual Badge"
-msgstr ""
+msgstr "6. Dobbelt emblem"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1167
 msgid "7. Bilingual Arabic"
-msgstr ""
+msgstr "7. Tosproget arabisk"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1167
 msgid "8. Double Rule"
-msgstr ""
+msgstr "8. Dobbeltlinje"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1168
 msgid "Blank sheet"
-msgstr ""
+msgstr "Tomt ark"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1168
 msgid "Icon + Contacts"
-msgstr ""
+msgstr "Ikon + kontakter"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1168
 msgid "Clean minimalist"
-msgstr ""
+msgstr "Ren minimalistisk"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1168
 msgid "Emerald banner"
-msgstr ""
+msgstr "Smaragdbanner"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1169
 msgid "Compact + Contacts"
-msgstr ""
+msgstr "Kompakt + kontakter"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1169
 msgid "Framed header"
-msgstr ""
+msgstr "Indrammet sidehoved"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1169
 msgid "Logo + Contacts"
-msgstr ""
+msgstr "Logo + kontakter"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1170
 msgid "Arabic RTL + Contacts"
-msgstr ""
+msgstr "Arabisk RTL + kontakter"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1170
 msgid "Classic readable"
-msgstr ""
+msgstr "Klassisk letlæselig"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1186
 msgid "Watermarks — Live Page Preview"
-msgstr ""
+msgstr "Vandmærker — Live sideforhåndsvisning"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1188
-msgid ""
-"Preview the exact placement of each watermark on your page before applying."
-msgstr ""
+msgid "Preview the exact placement of each watermark on your page before applying."
+msgstr "Se den nøjagtige placering af hvert vandmærke på siden før anvendelse."
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1201
 msgid "1. Center 26°"
-msgstr ""
+msgstr "1. Centreret 26°"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1201
 msgid "2. Tile Pattern"
-msgstr ""
+msgstr "2. Flisemønster"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1201
 msgid "3. Right Margin"
-msgstr ""
+msgstr "3. Højre margen"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1202
 msgid "4. Corner Seal"
-msgstr ""
+msgstr "4. Hjørnestempel"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1202
 msgid "5. Pure Logo"
-msgstr ""
+msgstr "5. Rent logo"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1202
 msgid "6. Double Band"
-msgstr ""
+msgstr "6. Dobbeltbånd"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1202
 msgid "7. Page Footer"
-msgstr ""
+msgstr "7. Sidefod"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1203
 msgid "8. Gold Frame"
-msgstr ""
+msgstr "8. Guldramme"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1204
 msgid "No watermark"
-msgstr ""
+msgstr "Intet vandmærke"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1204
 msgid "Soft diagonal"
-msgstr ""
+msgstr "Blød diagonal"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1204
 msgid "Repeated 3x3"
-msgstr ""
+msgstr "Gentaget 3x3"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1204
 msgid "Vertical edge"
-msgstr ""
+msgstr "Lodret kant"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1205
 msgid "Bottom-right stamp"
-msgstr ""
+msgstr "Stempel nederst til højre"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1205
 msgid "Centered emblem"
-msgstr ""
+msgstr "Centreret emblem"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1205
 msgid "Accent lines"
-msgstr ""
+msgstr "Accentlinjer"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1205
 msgid "Bottom caption"
-msgstr ""
+msgstr "Bundtekst"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1206
 msgid "Border + Logo"
-msgstr ""
+msgstr "Ramme + logo"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1221
 msgid "Special Background & Import"
-msgstr ""
+msgstr "Specialbaggrund & import"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1223
-msgid ""
-"Import a PDF page or image background, or duplicate the current page layout."
-msgstr ""
+msgid "Import a PDF page or image background, or duplicate the current page layout."
+msgstr "Importér en PDF-side eller billedbaggrund, eller duplikér det aktuelle sidelayout."
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1237
-#, fuzzy
 msgid "Copy current page background"
-msgstr "Anvend på aktuel side"
+msgstr "Kopiér aktuel sidebaggrund"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1254
 msgid "Live Preview"
-msgstr ""
+msgstr "Liveforhåndsvisning"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1301
-#, fuzzy
 msgid "Apply to"
-msgstr "Anvend på alle sider"
+msgstr "Anvend på"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1307
 msgid "Current page"
@@ -2119,40 +2107,38 @@ msgstr ""
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1309
 msgid "New pages only"
-msgstr ""
+msgstr "Kun nye sider"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1325
 msgid "Apply"
 msgstr ""
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1509
-#, fuzzy
 msgid "Current Page"
-msgstr "Slet aktuel side"
+msgstr "Aktuel side"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1521
-#, fuzzy, c++-format
+#, c++-format
 msgid "Background: {1}"
-msgstr "Baggrund"
+msgstr "Baggrund: {1}"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1528
 msgid "Copy Current"
-msgstr ""
+msgstr "Kopiér aktuel"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1530
-#, fuzzy
 msgid "Special Background"
-msgstr "Baggrund"
+msgstr "Specialbaggrund"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1539
-#, fuzzy, c++-format
+#, c++-format
 msgid "Ruling: {1}"
-msgstr "Fil: {1}"
+msgstr "Linjering: {1}"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1548
 #, c++-format
 msgid "Header: {1}  •  Watermark: {2}"
-msgstr ""
+msgstr "Sidehoved: {1}  •  Vandmærke: {2}"
 
 #: ../src/core/gui/PageView.cpp:410
 #, c++-format
@@ -2204,39 +2190,39 @@ msgstr ""
 #: ../src/core/gui/SersifPdfDockPanel.cpp:210
 #: ../src/core/gui/SersifPdfDockPanel.cpp:320
 msgid "Open PDF"
-msgstr ""
+msgstr "Åbn PDF"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:229
-#, fuzzy
 msgid "Jump to PDF page"
-msgstr "Gå til side"
+msgstr "Hop til PDF-side"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:239
 msgid "Page:"
-msgstr ""
+msgstr "Side:"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:243
 msgid "Go"
-msgstr ""
+msgstr "Gå"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:274
 msgid "Export Annotated PDF"
-msgstr ""
+msgstr "Eksportér annoteret PDF"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:288
 msgid "Close PDF Panel (keeps PDF and annotations)"
-msgstr ""
+msgstr "Luk PDF-panel (beholder PDF og noter)"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:316
 msgid ""
 "No PDF Open\n"
 "Open a file or drop one here"
 msgstr ""
+"Ingen PDF åben\n"
+"Åbn en fil eller slip den her"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:377
-#, fuzzy
 msgid "Open PDF Document"
-msgstr "Ikke gemt dokument"
+msgstr "Åbn PDF-dokument"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:377
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:602
@@ -2246,35 +2232,35 @@ msgstr ""
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:380
 msgid "PDF Documents (*.pdf)"
-msgstr ""
+msgstr "PDF-dokumenter (*.pdf)"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:1365
 msgid "Send to Board"
-msgstr ""
+msgstr "Send til tavle"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:1365
 msgid "Send to PDF"
-msgstr ""
+msgstr "Send til PDF"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:79
 msgid "Éclipse (Dark Pro)"
-msgstr ""
+msgstr "Éclipse (Mørk Pro)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:79
 msgid "Dark Pro"
-msgstr ""
+msgstr "Mørk Pro"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:83
 msgid "Clair Pro (Light)"
-msgstr ""
+msgstr "Clair Pro (Lys)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:83
 msgid "Light"
-msgstr ""
+msgstr "Lys"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:87
 msgid "Océan (Blue)"
-msgstr ""
+msgstr "Océan (Blå)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:87
 msgid "Blue"
@@ -2282,7 +2268,7 @@ msgstr ""
 
 #: ../src/core/gui/SersifSettingsModal.cpp:91
 msgid "Forêt (Green)"
-msgstr ""
+msgstr "Forêt (Grøn)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:91
 msgid "Green"
@@ -2290,31 +2276,31 @@ msgstr ""
 
 #: ../src/core/gui/SersifSettingsModal.cpp:95
 msgid "Sable (Warm)"
-msgstr ""
+msgstr "Sable (Varm)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:95
 msgid "Warm"
-msgstr ""
+msgstr "Varm"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:99
 msgid "Lavande (Purple)"
-msgstr ""
+msgstr "Lavande (Lilla)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:99
 msgid "Purple"
-msgstr ""
+msgstr "Lilla"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:687
 msgid "Folder not set - Select a folder to enable recording"
-msgstr ""
+msgstr "Mappe ikke valgt - Vælg en mappe for at aktivere optagelse"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1110
 msgid "Settings — Sersif Board"
-msgstr ""
+msgstr "Indstillinger — Sersif Board"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1189
 msgid "Sersif Board Settings"
-msgstr ""
+msgstr "Indstillinger for Sersif Board"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1193
 msgid ""
@@ -2324,39 +2310,39 @@ msgstr ""
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1237
 msgid "Appearance & UI"
-msgstr ""
+msgstr "Udseende & brugerflade"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1238
 msgid "Stylus & Input"
-msgstr ""
+msgstr "Pen & input"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1239
 msgid "Canvas & Palette"
-msgstr ""
+msgstr "Lærred & palet"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1240
 msgid "Save & Export"
-msgstr ""
+msgstr "Gem & eksportér"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1241
 msgid "Audio & LaTeX"
-msgstr ""
+msgstr "Lyd & LaTeX"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1242
 msgid "Shortcuts & About"
-msgstr ""
+msgstr "Genveje & om"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1281
 msgid "Theme & Interface"
-msgstr ""
+msgstr "Tema & brugerflade"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1283
 msgid "Applies Live"
-msgstr ""
+msgstr "Anvendes øjeblikkeligt"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1290
 msgid "Choose from 6 studio themes with instant live workspace preview."
-msgstr ""
+msgstr "Vælg mellem 6 studietemaer med øjeblikkelig liveforhåndsvisning af arbejdsområdet."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1384
 msgid "Show Sidebar"
@@ -2364,11 +2350,11 @@ msgstr ""
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1384
 msgid "Toggle Explorer, page thumbnails, and layer controls."
-msgstr ""
+msgstr "Vis eller skjul Stifinder, sideminiaturer og lagstyring."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1395
 msgid "Sidebar Position"
-msgstr ""
+msgstr "Sidepanelets placering"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1400
 msgid "Left"
@@ -2380,11 +2366,11 @@ msgstr ""
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1437
 msgid "Show Annotation Toolbar"
-msgstr ""
+msgstr "Vis annoteringsværktøjslinje"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1437
 msgid "Hide for a distraction-free board during presentations."
-msgstr ""
+msgstr "Skjul for en forstyrrelsesfri tavle under præsentationer."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1447
 msgid "Show Menubar on Startup"
@@ -2392,63 +2378,63 @@ msgstr ""
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1447
 msgid "Display the top menu bar when launching Sersif Board."
-msgstr ""
+msgstr "Vis den øverste menulinje, når Sersif Board startes."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1450
 msgid "Show File Path in Titlebar"
-msgstr ""
+msgstr "Vis filsti i titellinjen"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1453
 msgid "Show Page Number in Titlebar"
-msgstr ""
+msgstr "Vis sidenummer i titellinjen"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1456
 msgid "Show Page Drop Shadow"
-msgstr ""
+msgstr "Vis sideskygge"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1456
 msgid "Render subtle elevation around board pages."
-msgstr ""
+msgstr "Vis en diskret skygge omkring tavlesider."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1464
 msgid "Interface Language (restart to apply)"
-msgstr ""
+msgstr "Grænsefladesprog (genstart for at anvende)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1474
 msgid "Stroke Stabilizer & Pressure Sensitivity"
-msgstr ""
+msgstr "Strøgstabilisator & trykfølsomhed"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1478
 msgid "Stroke Smoothing Presets"
-msgstr ""
+msgstr "Forudindstillinger for strøgudjævning"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1480
 msgid "Select a smoothing preset or fine-tune stabilizer parameters below:"
-msgstr ""
+msgstr "Vælg en udjævningsforudindstilling eller finjustér stabilisatorparametrene nedenfor:"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1497
 msgid "Direct (Raw)"
-msgstr ""
+msgstr "Direkte (rå)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1499
 msgid "Smooth Writing"
-msgstr ""
+msgstr "Jævn skrivning"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1501
 msgid "Calligraphy"
-msgstr ""
+msgstr "Kalligrafi"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1503
 msgid "Math & Diagrams"
-msgstr ""
+msgstr "Matematik & diagrammer"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1523
 msgid "Arithmetic"
-msgstr ""
+msgstr "Aritmetisk"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1524
 msgid "Velocity Gaussian"
-msgstr ""
+msgstr "Hastigheds-gaussisk"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1529
 msgid "Deadzone"
@@ -2460,7 +2446,7 @@ msgstr ""
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1601
 msgid "Averaging Method"
-msgstr ""
+msgstr "Udligningsmetode"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1602
 msgid "Preprocessor"
@@ -2468,63 +2454,63 @@ msgstr ""
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1603
 msgid "Buffer Size"
-msgstr ""
+msgstr "Bufferstørrelse"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1604
 msgid "Sigma"
-msgstr ""
+msgstr "Sigma"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1605
 msgid "Deadzone Radius"
-msgstr ""
+msgstr "Dødzoneradius"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1606
 msgid "Drag"
-msgstr ""
+msgstr "Trækmodstand"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1607
 msgid "Mass"
-msgstr ""
+msgstr "Masse"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1611
 msgid "Enable Cusp Detection"
-msgstr ""
+msgstr "Aktivér spidsdetektering"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1611
 msgid "Preserve sharp corners when using deadzone smoothing."
-msgstr ""
+msgstr "Bevar skarpe hjørner ved brug af dødzone-udjævning."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1614
 msgid "Finalize Stroke Ending"
-msgstr ""
+msgstr "Afslut strøgende"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1614
 msgid "Prevent clipped stroke tails during fast writing."
-msgstr ""
+msgstr "Undgå afklippede strøghaler ved hurtig skrivning."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1631
 msgid "Stylus Pressure Sensitivity"
-msgstr ""
+msgstr "Pentrykfølsomhed"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1631
 msgid "Vary stroke width naturally based on pen pressure."
-msgstr ""
+msgstr "Variér stregtykkelsen naturligt ud fra pentryk."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1637
 msgid "Infer Pressure from Speed"
-msgstr ""
+msgstr "Udled tryk fra hastighed"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1637
 msgid "Simulate pressure variation for mice or non-pressure styluses."
-msgstr ""
+msgstr "Simulér trykvariation for mus eller penne uden tryksensor."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1648
 msgid "Minimum Pressure"
-msgstr ""
+msgstr "Minimumstryk"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1649
 msgid "Pressure Multiplier"
-msgstr ""
+msgstr "Trykmultiplikator"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1657
 msgid "Touch Drawing"
@@ -2532,152 +2518,148 @@ msgstr ""
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1657
 msgid "Allow finger drawing directly on touchscreens."
-msgstr ""
+msgstr "Tillad fingertegning direkte på berøringsskærme."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1660
 msgid "Highlight Cursor Position"
-msgstr ""
+msgstr "Fremhæv markørposition"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1660
 msgid "Show a visible halo around the pointer for audiences."
-msgstr ""
+msgstr "Vis en synlig glorie omkring markøren for publikum."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1665
-#, fuzzy
 msgid "Dot"
-msgstr "Prikket"
+msgstr "Prik"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1666
 msgid "Big"
-msgstr ""
+msgstr "Stor"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1667
-#, fuzzy
 msgid "Arrow"
-msgstr "Tegn Pil"
+msgstr "Pil"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1687
 msgid "Stylus Cursor Type"
-msgstr ""
+msgstr "Penmarkørtype"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1690
 msgid "Never"
-msgstr ""
+msgstr "Aldrig"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1691
 msgid "Always"
-msgstr ""
+msgstr "Altid"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1692
 msgid "Hover"
 msgstr ""
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1693
-#, fuzzy
 msgid "Touch"
-msgstr "berøringsfelt"
+msgstr "Berøring"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1713
 msgid "Eraser Cursor Visibility"
-msgstr ""
+msgstr "Synlighed af viskelædermarkør"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1723
 msgid "Color Palettes, Display Calibration & Page Layout"
-msgstr ""
+msgstr "Farvepaletter, skærmkalibrering & sidelayout"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1727
 msgid "Color Palette"
-msgstr ""
+msgstr "Farvepalet"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1740
 msgid "Display DPI & 100% Zoom Calibration"
-msgstr ""
+msgstr "Skærm-DPI & 100 %-zoomkalibrering"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1745
 msgid "Detect display DPI automatically"
-msgstr ""
+msgstr "Registrér skærm-DPI automatisk"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1791
 msgid "Display DPI"
-msgstr ""
+msgstr "Skærm-DPI"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1799
 msgid "Unlimited Scrolling"
-msgstr ""
+msgstr "Ubegrænset rulning"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1799
 msgid "Allow scrolling freely beyond page margins."
-msgstr ""
+msgstr "Tillad fri rulning ud over sidemargenerne."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1805
 msgid "Add Vertical Margin Space"
-msgstr ""
+msgstr "Tilføj lodret margenplads"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1816
 msgid "Top Space (px)"
-msgstr ""
+msgstr "Plads øverst (px)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1817
 msgid "Bottom Space (px)"
-msgstr ""
+msgstr "Plads nederst (px)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1823
 msgid "Add Horizontal Margin Space"
-msgstr ""
+msgstr "Tilføj vandret margenplads"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1834
 msgid "Left Space (px)"
-msgstr ""
+msgstr "Plads til venstre (px)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1835
 msgid "Right Space (px)"
-msgstr ""
+msgstr "Plads til højre (px)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1840
 msgid "Disabled"
 msgstr ""
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1841
-#, fuzzy
 msgid "When drawing on last page"
-msgstr "Gå til sidste side"
+msgstr "Når der tegnes på sidste side"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1842
 msgid "When scrolling past last page"
-msgstr ""
+msgstr "Når der rulles forbi sidste side"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1855
 msgid "Auto-Append Empty Page"
-msgstr ""
+msgstr "Tilføj automatisk tom side"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1865
 msgid "Autosave, Drafts & PDF Export"
-msgstr ""
+msgstr "Autogem, kladder & PDF-eksport"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1871
 msgid "Crash-Recovery Autosave"
-msgstr ""
+msgstr "Nedbrudssikret autogem"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1871
 msgid "Periodically creates backup copies of open boards."
-msgstr ""
+msgstr "Opretter løbende sikkerhedskopier af åbne tavler."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1874
 msgid "Autosave Interval"
-msgstr ""
+msgstr "Interval for autogem"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1881
 #, c++-format
 msgid "{1} min"
-msgstr ""
+msgstr "{1} min."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1912
 msgid "Workspace Tab Auto-Save"
-msgstr ""
+msgstr "Autogem af arbejdsområdets faner"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1913
 msgid "Automatically save drafts and project tabs when switching or closing."
-msgstr ""
+msgstr "Gem automatisk kladder og projektfaner ved skift eller lukning."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1922
 msgid "Default Save Name"
@@ -2685,56 +2667,56 @@ msgstr ""
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1928
 msgid "Default PDF Export Name"
-msgstr ""
+msgstr "Standardnavn for PDF-eksport"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1931
 msgid "Autoload Companion .srb / .xopp / .xoj for PDFs"
-msgstr ""
+msgstr "Indlæs automatisk tilhørende .srb / .xopp / .xoj til PDF'er"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1932
 msgid "Automatically open matching annotation files when loading a PDF."
-msgstr ""
+msgstr "Åbn automatisk matchende annoteringsfiler ved indlæsning af en PDF."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1935
 msgid "Autoload Most Recent Board on Startup"
-msgstr ""
+msgstr "Indlæs automatisk seneste tavle ved opstart"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1941
 msgid "PDF Rendering & Zoom"
-msgstr ""
+msgstr "PDF-gengivelse & zoom"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1946
 msgid "PDF Re-render Zoom Threshold (%)"
-msgstr ""
+msgstr "Zoomtærskel for PDF-gengivelse (%)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1948
 msgid "Force Zoom to Fit on Document Load"
-msgstr ""
+msgstr "Tilpas zoom automatisk ved indlæsning af dokument"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1959
 msgid "Audio Recording & LaTeX Formula Editor"
-msgstr ""
+msgstr "Lydoptagelse & LaTeX-formeleditor"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1964
 msgid "Audio Devices & Storage"
-msgstr ""
+msgstr "Lydenheder & lagring"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1970
 msgid "Disable Audio Recording & Playback"
-msgstr ""
+msgstr "Deaktivér lydoptagelse & afspilning"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1985
 msgid "Select folder for audio recordings"
-msgstr ""
+msgstr "Vælg mappe til lydoptagelser"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1989
 msgid "Recordings Folder"
-msgstr ""
+msgstr "Optagelsesmappe"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1995
 #: ../src/core/gui/SersifSettingsModal.cpp:2006
 msgid "System default"
-msgstr ""
+msgstr "Systemstandard"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2016
 msgid "Input Device"
@@ -2750,62 +2732,59 @@ msgstr ""
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2046
 msgid "Playback Gain"
-msgstr ""
+msgstr "Afspilningsforstærkning"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2047
 msgid "Default Seek Step (s)"
-msgstr ""
+msgstr "Standard søgetrin (s)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2054
 msgid "Audio"
-msgstr ""
+msgstr "Lyd"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2055
 msgid "Audio recording support is disabled in this build."
-msgstr ""
+msgstr "Understøttelse af lydoptagelse er deaktiveret i denne version."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2061
 msgid "LaTeX Formula Settings"
-msgstr ""
+msgstr "LaTeX-formelindstillinger"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2078
 msgid "Keyboard Shortcuts & Toolbars"
-msgstr ""
+msgstr "Tastaturgenveje & værktøjslinjer"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2082
 msgid "Toggle Fullscreen Mode"
-msgstr ""
+msgstr "Slå fuldskærmstilstand til/fra"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2083
 msgid "Save Active Board"
-msgstr ""
+msgstr "Gem aktiv tavle"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2084
 msgid "Undo or Redo Last Action"
-msgstr ""
+msgstr "Fortryd eller gentag sidste handling"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2085
 msgid "Zoom In or Out on Canvas"
-msgstr ""
+msgstr "Zoom ind eller ud på lærredet"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2086
 msgid "Open Settings"
-msgstr ""
+msgstr "Åbn indstillinger"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2093
-msgid ""
-"Sersif Board — Interactive whiteboard studio. Manage toolbar layouts or view "
-"application information below."
-msgstr ""
+msgid "Sersif Board — Interactive whiteboard studio. Manage toolbar layouts or view application information below."
+msgstr "Sersif Board — Interaktivt whiteboard-studie. Administrér værktøjslinjelayouts eller se programoplysninger nedenfor."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2099
 msgid "Manage Toolbars..."
-msgstr ""
+msgstr "Administrér værktøjslinjer..."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2116
-#, fuzzy
 msgid "Customize Toolbars..."
-msgstr "Tilpas Værktøjslinjer"
+msgstr "Tilpas værktøjslinjer..."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2137
 msgid "About Sersif Board"
@@ -2813,11 +2792,11 @@ msgstr ""
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2161
 msgid "Changes are saved and applied to your workspace when closing."
-msgstr ""
+msgstr "Ændringer gemmes og anvendes på dit arbejdsområde, når du lukker."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2165
 msgid "Done"
-msgstr ""
+msgstr "Færdig"
 
 #: ../src/core/gui/sidebar/indextree/SidebarIndexPage.cpp:169
 msgid "Contents"
@@ -2839,55 +2818,55 @@ msgstr ""
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:253
 #: ../src/core/gui/sidebar/Sidebar.cpp:71
 msgid "Explorer"
-msgstr ""
+msgstr "Stifinder"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:136
 msgid "New board (.srb)"
-msgstr ""
+msgstr "Ny tavle (.srb)"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:138
 msgid "New Folder"
-msgstr ""
+msgstr "Ny mappe"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:141
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:926
 msgid "Refresh"
-msgstr ""
+msgstr "Opdatér"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:142
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:600
 msgid "Open Folder"
-msgstr ""
+msgstr "Åbn mappe"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:469
 msgid "New name..."
-msgstr ""
+msgstr "Nyt navn..."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:473
 msgid "Folder name..."
-msgstr ""
+msgstr "Mappenavn..."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:473
 msgid "Board name..."
-msgstr ""
+msgstr "Tavlenavn..."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:553
 msgid "An item with this name already exists."
-msgstr ""
+msgstr "Et element med dette navn findes allerede."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:562
 #, c++-format
 msgid "Unable to rename: {1}"
-msgstr ""
+msgstr "Kan ikke omdøbe: {1}"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:624
 #, c++-format
 msgid "Permanently delete \"{1}\"?"
-msgstr ""
+msgstr "Vil du slette \"{1}\" permanent?"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:626
 msgid "Confirm"
-msgstr ""
+msgstr "Bekræft"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:627
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:970
@@ -2897,36 +2876,36 @@ msgid "Delete"
 msgstr "Slet"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:643
-#, fuzzy, c++-format
+#, c++-format
 msgid "Unable to delete: {1}"
-msgstr "Mislykkedes at slette fil: {1}"
+msgstr "Kan ikke slette: {1}"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:674
 msgid "Unable to paste a folder inside itself."
-msgstr ""
+msgstr "Kan ikke indsætte en mappe i sig selv."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:706
-#, fuzzy, c++-format
+#, c++-format
 msgid "Unable to paste: {1}"
-msgstr "Mislykkedes at slette fil: {1}"
+msgstr "Kan ikke indsætte: {1}"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:733
 #, c++-format
 msgid "An item named \"{1}\" already exists in this folder."
-msgstr ""
+msgstr "Et element med navnet \"{1}\" findes allerede i denne mappe."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:745
 #, c++-format
 msgid "Unable to move: {1}"
-msgstr ""
+msgstr "Kan ikke flytte: {1}"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:919
 msgid "New Board..."
-msgstr ""
+msgstr "Ny tavle..."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:920
 msgid "New Folder..."
-msgstr ""
+msgstr "Ny mappe..."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:923
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:959
@@ -2937,11 +2916,11 @@ msgstr ""
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:954
 msgid "New Board Here..."
-msgstr ""
+msgstr "Ny tavle her..."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:955
 msgid "New Folder Here..."
-msgstr ""
+msgstr "Ny mappe her..."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:957
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:391
@@ -2950,11 +2929,11 @@ msgstr "Kopiér"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:961
 msgid "Rename..."
-msgstr ""
+msgstr "Omdøb..."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:962
 msgid "Reveal in File Explorer"
-msgstr ""
+msgstr "Vis i Stifinder"
 
 #: ../src/core/gui/sidebar/Sidebar.cpp:72
 msgid "Pages & Layers"
@@ -3064,7 +3043,7 @@ msgstr ""
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:371
 msgid "New Board"
-msgstr ""
+msgstr "Ny tavle"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:375
 msgid "Print"
@@ -3125,7 +3104,7 @@ msgstr "Tilbage"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:426
 msgid "Jump back"
-msgstr ""
+msgstr "Hop tilbage"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:427
 msgid "Go to page"
@@ -3133,7 +3112,7 @@ msgstr "Gå til side"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:429
 msgid "Jump forward"
-msgstr ""
+msgstr "Hop frem"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:430
 msgid "Next"
@@ -3172,28 +3151,24 @@ msgid "Standard"
 msgstr ""
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:460
-#, fuzzy
 msgid "Delete Stroke"
-msgstr "Slet fil"
+msgstr "Slet strøg"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:466
 msgid "Solid Line"
-msgstr ""
+msgstr "Fuldt optrukket linje"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:468
-#, fuzzy
 msgid "Dashed Line"
-msgstr "Tegn Linje"
+msgstr "Stiplet linje"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:470
-#, fuzzy
 msgid "Dash-Dot Line"
-msgstr "Tegn Linje"
+msgstr "Streg-prik-linje"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:472
-#, fuzzy
 msgid "Dotted Line"
-msgstr "Prikket"
+msgstr "Prikket linje"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:479
 msgid "Add/Edit Link"
@@ -3256,19 +3231,19 @@ msgstr ""
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:524
 msgid "Justify text"
-msgstr ""
+msgstr "Lige margener"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:526
 msgid "Align text to the left"
-msgstr ""
+msgstr "Venstrejustér tekst"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:528
 msgid "Center text"
-msgstr ""
+msgstr "Centrér tekst"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:530
 msgid "Align text to the right"
-msgstr ""
+msgstr "Højrejustér tekst"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:533
 msgid "Record Audio / Stop Recording"
@@ -5213,3 +5188,1139 @@ msgstr ""
 #: ../resources-templates/ma.sersifacademie.sersifboard.xml.in:16
 msgid "Sersif Board page template file"
 msgstr ""
+
+#: src/core/control/settings/SettingsEnums.cpp:86
+msgid "Fluent Emoji"
+msgstr "Fluent Emoji"
+
+#: src/core/control/settings/SettingsEnums.cpp:87
+msgid "Vibrant glossy full-color emoji and studio icons"
+msgstr "Levende, blanke fuldfarve-emojier og studieikoner"
+
+#: src/core/control/settings/SettingsEnums.cpp:88
+msgid "Apple SF Pro"
+msgstr "Apple SF Pro"
+
+#: src/core/control/settings/SettingsEnums.cpp:88
+msgid "SF Style"
+msgstr "SF-stil"
+
+#: src/core/control/settings/SettingsEnums.cpp:89
+msgid "Clean Apple SF Symbols-inspired geometric icons"
+msgstr "Rene geometriske ikoner inspireret af Apple SF Symbols"
+
+#: src/core/control/settings/SettingsEnums.cpp:90
+msgid "Studio Color"
+msgstr "Studiefarve"
+
+#: src/core/control/settings/SettingsEnums.cpp:90
+msgid "Duotone"
+msgstr "Duotone"
+
+#: src/core/control/settings/SettingsEnums.cpp:91
+msgid "Bold flat modern geometric vector icons with duotone fills"
+msgstr "Markante, flade moderne vektorikoner med duotone-fyld"
+
+#: src/core/control/settings/SettingsEnums.cpp:92
+msgid "Minimal Line"
+msgstr "Minimal linje"
+
+#: src/core/control/settings/SettingsEnums.cpp:92
+msgid "Outline"
+msgstr "Kontur"
+
+#: src/core/control/settings/SettingsEnums.cpp:93
+msgid "Ultra-clean 2px technical blueprint outline icons"
+msgstr "Ultrarene tekniske 2px-konturikoner i arbejdstegningsstil"
+
+#: src/core/control/settings/SettingsEnums.cpp:94
+msgid "Playful Emoji"
+msgstr "Legende emoji"
+
+#: src/core/control/settings/SettingsEnums.cpp:94
+msgid "Classroom"
+msgstr "Klasseværelse"
+
+#: src/core/control/settings/SettingsEnums.cpp:95
+msgid "Warm classroom-friendly sticker and badge emoji icons"
+msgstr "Varme klistermærke- og badge-emojiikoner til undervisning"
+
+#: src/core/control/BoardTemplateCatalog.cpp:9
+msgid "Greenboard"
+msgstr "Grøn tavle"
+
+#: src/core/control/BoardTemplateCatalog.cpp:10
+msgid "Classic green chalkboard"
+msgstr "Klassisk grøn kridttavle"
+
+#: src/core/control/BoardTemplateCatalog.cpp:19
+msgid "Blackboard"
+msgstr "Sort tavle"
+
+#: src/core/control/BoardTemplateCatalog.cpp:20
+msgid "Dark slate chalkboard"
+msgstr "Mørk skifer-kridttavle"
+
+#: src/core/control/BoardTemplateCatalog.cpp:29
+msgid "Scientific Grid"
+msgstr "Videnskabeligt gitter"
+
+#: src/core/control/BoardTemplateCatalog.cpp:30
+msgid "5mm engineering & math grid"
+msgstr "5 mm ingeniør- og matematikgitter"
+
+#: src/core/control/BoardTemplateCatalog.cpp:39
+msgid "3D Isometric"
+msgstr "3D-isometrisk"
+
+#: src/core/control/BoardTemplateCatalog.cpp:40
+msgid "Triangular 3D geometry grid"
+msgstr "Trekantet 3D-geometrigitter"
+
+#: src/core/control/BoardTemplateCatalog.cpp:49
+msgid "Lined"
+msgstr "Linjeret"
+
+#: src/core/control/BoardTemplateCatalog.cpp:50
+msgid "Ruled notebook with margin"
+msgstr "Linjeret hæfte med margen"
+
+#: src/core/control/BoardTemplateCatalog.cpp:60
+msgid "Minimal 5mm dot matrix"
+msgstr "Minimalt 5 mm prikgitter"
+
+#: src/core/control/BoardTemplateCatalog.cpp:70
+msgid "Clean bright studio surface"
+msgstr "Ren, lys studieoverflade"
+
+#: src/core/control/Control.cpp:3281
+msgid "Sersif Board is up to date"
+msgstr "Sersif Board er opdateret"
+
+#: src/core/control/Control.cpp:3282
+#, c++-format
+msgid "You are running the latest version ({1})."
+msgstr "Du kører den nyeste version ({1})."
+
+#: src/core/control/Control.cpp:3286
+msgid "Update Check Failed"
+msgstr "Opdateringstjek mislykkedes"
+
+#: src/core/control/Control.cpp:3287
+#, c++-format
+msgid "Could not check for updates: {1}"
+msgstr "Kunne ikke søge efter opdateringer: {1}"
+
+#: src/core/gui/dialog/LanguageConfigGui.cpp:717
+msgid "Search languages..."
+msgstr "Søg i sprog..."
+
+#: src/core/gui/dialog/LanguageConfigGui.cpp:720
+msgid "No matching language"
+msgstr "Ingen matchende sprog"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:16
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:19
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:22
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:24
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:27
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:29
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:32
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:35
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:38
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:40
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:43
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:45
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:47
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:50
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:52
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:54
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:56
+msgid "Writing & Ink"
+msgstr "Skrivning & blæk"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:17
+msgid "Draw smooth freehand ink strokes with pressure and stabilizer support"
+msgstr "Tegn glatte frihåndsstrøg med tryk- og stabiliseringsunderstøttelse"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:20
+msgid "Set the pen stroke style to a solid continuous line"
+msgstr "Indstil penstregen til en fuldt optrukket linje"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:23
+msgid "Set the pen stroke style to evenly spaced dashes"
+msgstr "Indstil penstregen til jævnt fordelte stiplet linje"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:25
+msgid "Set the pen stroke style to alternating dashes and dots"
+msgstr "Indstil penstregen til skiftevis streg og prik"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:28
+msgid "Set the pen stroke style to a dotted pattern"
+msgstr "Indstil penstregen til et prikket mønster"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:30
+msgid "Highlight text and diagrams with semi-transparent ink"
+msgstr "Fremhæv tekst og diagrammer med halvgennemsigtigt blæk"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:32
+msgid "Laser Pointer"
+msgstr "Laserpointer"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:33
+msgid "Temporary fading pointer trail for live presentations"
+msgstr "Midlertidigt falmende markørspor til livepræsentationer"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:36
+msgid "Erase parts of strokes or delete entire strokes at once"
+msgstr "Visk dele af strøg ud eller slet hele strøg på én gang"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:39
+msgid "Toggle interior color fill for closed strokes and shapes"
+msgstr "Slå indvendig farveudfyldning til eller fra for lukkede strøg og former"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:41
+msgid "Adjust the transparency level of filled strokes and highlights"
+msgstr "Juster gennemsigtigheden for udfyldte strøg og fremhævninger"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:44
+msgid "Switch active tool to extra-thin stroke width"
+msgstr "Skift aktivt værktøj til ekstra tynd stregtykkelse"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:45
+msgid "Switch active tool to fine stroke width"
+msgstr "Skift aktivt værktøj til fin stregtykkelse"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:48
+msgid "Switch active tool to balanced medium stroke width"
+msgstr "Skift aktivt værktøj til mellemstregtykkelse"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:50
+msgid "Switch active tool to bold thick stroke width"
+msgstr "Skift aktivt værktøj til kraftig stregtykkelse"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:53
+msgid "Switch active tool to extra-thick stroke width"
+msgstr "Skift aktivt værktøj til ekstra kraftig stregtykkelse"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:54
+msgid "Custom Color Picker"
+msgstr "Brugerdefineret farvevælger"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:55
+msgid "Open the full color chooser dialog for any custom ink color"
+msgstr "Åbn den fulde farvevælgerdialog for enhver ønsket blækfarve"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:57
+msgid "Quickly restore your configured default writing tool preset"
+msgstr "Gendan hurtigt din konfigurerede standardforudindstilling til skrivning"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:63
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:66
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:69
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:71
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:73
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:75
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:77
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:80
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:83
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:85
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:88
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:91
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:94
+msgid "Shapes, Geometry & Snapping"
+msgstr "Former, geometri & fastgørelse"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:63
+msgid "Shapes & Drawing Mode"
+msgstr "Former & tegnetilstand"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:64
+msgid "Dropdown selector for rectangles, ellipses, arrows, lines, and splines"
+msgstr "Rullemenu til rektangler, ellipser, pile, linjer og splines"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:67
+msgid "Automatically convert rough hand-drawn shapes into crisp geometry"
+msgstr "Konvertér automatisk rå håndtegnede former til præcis geometri"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:69
+msgid "Ruler / Straight Line"
+msgstr "Lineal / Lige linje"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:70
+msgid "Draw perfectly straight ruled lines between two points"
+msgstr "Tegn helt lige linjer mellem to punkter"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:71
+msgid "Rectangle"
+msgstr "Rektangel"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:72
+msgid "Draw clean axis-aligned rectangles and squares"
+msgstr "Tegn rene aksejusterede rektangler og kvadrater"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:73
+msgid "Ellipse / Circle"
+msgstr "Ellipse / Cirkel"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:74
+msgid "Draw smooth ellipses and circles on the board"
+msgstr "Tegn glatte ellipser og cirkler på tavlen"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:76
+msgid "Draw single-headed directional arrows for diagrams"
+msgstr "Tegn enkeltrettede pile til diagrammer"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:77
+msgid "Double Arrow"
+msgstr "Dobbeltpil"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:78
+msgid "Draw double-headed arrows showing spans or bidirectional links"
+msgstr "Tegn dobbeltpile, der viser spænd eller tovejsforbindelser"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:80
+msgid "Coordinate System"
+msgstr "Koordinatsystem"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:81
+msgid "Insert perpendicular X/Y coordinate axes with one drag"
+msgstr "Indsæt vinkelrette X/Y-koordinatakser med ét træk"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:83
+msgid "Spline Curve"
+msgstr "Spline-kurve"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:84
+msgid "Construct smooth multi-point Bezier spline curves"
+msgstr "Konstruér glatte flerpunkts Bézier-splinekurver"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:85
+msgid "Setsquare & Protractor"
+msgstr "Tegnetrekant & vinkelmåler"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:86
+msgid "On-canvas ruler, setsquare, and protractor overlay for precise angles"
+msgstr "Lineal-, tegnetrekant- og vinkelmåleroverlejring på lærredet til præcise vinkler"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:88
+msgid "Geometry Compass"
+msgstr "Passer"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:89
+msgid "On-canvas compass overlay for drawing exact arcs and circles"
+msgstr "Passeroverlejring på lærredet til at tegne nøjagtige buer og cirkler"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:92
+msgid "Snap rotated selections and geometry guides to standard angles"
+msgstr "Fastgør roterede markeringer og geometristøtter til standardvinkler"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:95
+msgid "Snap drawn points and moved objects to the background grid"
+msgstr "Fastgør tegnede punkter og flyttede objekter til baggrundsgitteret"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:101
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:104
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:107
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:109
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:112
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:115
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:118
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:121
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:123
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:126
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:129
+msgid "Selection, PDF & Space"
+msgstr "Markering, PDF & mellemrum"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:101
+msgid "Selection Modes"
+msgstr "Markeringstilstande"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:102
+msgid "Dropdown selector for rectangle, lasso, multi-layer, and object selection"
+msgstr "Rullemenu til rektangel-, lasso-, flerlag- og objektmarkering"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:105
+msgid "Select strokes and elements inside a rectangular region"
+msgstr "Markér strøg og elementer inden for et rektangulært område"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:107
+msgid "Select Region (Lasso)"
+msgstr "Markér område (lasso)"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:108
+msgid "Draw a freeform lasso boundary to select elements"
+msgstr "Tegn en frihånds-lassokant for at markere elementer"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:110
+msgid "Select elements across all visible layers inside a rectangle"
+msgstr "Markér elementer på tværs af alle synlige lag inden for et rektangel"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:112
+msgid "Select Multi-Layer Lasso"
+msgstr "Markér flerlagslasso"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:113
+msgid "Freeform lasso selection spanning all visible layers"
+msgstr "Frihånds-lassomarkering på tværs af alle synlige lag"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:116
+msgid "Click to select individual images, text boxes, or shapes"
+msgstr "Klik for at markere enkelte billeder, tekstfelter eller former"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:119
+msgid "Insert or remove vertical space by shifting strokes down or up"
+msgstr "Indsæt eller fjern lodret plads ved at flytte strøg ned eller op"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:121
+msgid "Hand / Pan"
+msgstr "Hånd / Panorér"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:122
+msgid "Pan and scroll around the canvas without drawing"
+msgstr "Panorér og rul rundt på lærredet uden at tegne"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:123
+msgid "PDF Text Selection"
+msgstr "PDF-tekstmarkering"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:124
+msgid "Dropdown to select linear or rectangular text from PDF backgrounds"
+msgstr "Rullemenu til lineær eller rektangulær tekstmarkering fra PDF-baggrunde"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:127
+msgid "Highlight and copy text linearly from an underlying PDF page"
+msgstr "Fremhæv og kopiér tekst lineært fra en underliggende PDF-side"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:130
+msgid "Select PDF text enclosed within a rectangular area"
+msgstr "Markér PDF-tekst inden for et rektangulært område"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:136
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:139
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:142
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:144
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:146
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:148
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:150
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:152
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:154
+msgid "Content, Text & LaTeX"
+msgstr "Indhold, tekst & LaTeX"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:136
+msgid "Text Box"
+msgstr "Tekstfelt"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:137
+msgid "Insert and edit formatted text annotations on the board"
+msgstr "Indsæt og redigér formaterede tekstanmærkninger på tavlen"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:139
+msgid "LaTeX Formula"
+msgstr "LaTeX-formel"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:140
+msgid "Render mathematical equations and formulas using LaTeX"
+msgstr "Gengiv matematiske ligninger og formler med LaTeX"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:142
+msgid "Insert Image"
+msgstr "Indsæt billede"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:143
+msgid "Place PNG, JPEG, or SVG images onto the current page"
+msgstr "Placér PNG-, JPEG- eller SVG-billeder på den aktuelle side"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:144
+msgid "Insert Link"
+msgstr "Indsæt link"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:145
+msgid "Attach clickable internal page or web hyperlinks"
+msgstr "Vedhæft klikbare interne sidelinks eller weblinks"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:146
+msgid "Font Selector"
+msgstr "Skrifttypevælger"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:147
+msgid "Choose font family and size for text annotations"
+msgstr "Vælg skrifttype og størrelse til tekstanmærkninger"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:148
+msgid "Align Text Left"
+msgstr "Venstrejustér tekst"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:149
+msgid "Left-align paragraphs in the active text box"
+msgstr "Venstrejustér afsnit i det aktive tekstfelt"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:150
+msgid "Center Text"
+msgstr "Centrér tekst"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:151
+msgid "Center-align paragraphs in the active text box"
+msgstr "Centrér afsnit i det aktive tekstfelt"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:152
+msgid "Align Text Right"
+msgstr "Højrejustér tekst"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:153
+msgid "Right-align paragraphs in the active text box"
+msgstr "Højrejustér afsnit i det aktive tekstfelt"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:154
+msgid "Justify Text"
+msgstr "Lige margener"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:155
+msgid "Justify text evenly across the width of the text box"
+msgstr "Justér tekst jævnt ud til begge sider i tekstfeltet"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:161
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:164
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:167
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:169
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:171
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:173
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:175
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:177
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:180
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:183
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:185
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:187
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:189
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:191
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:194
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:196
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:199
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:202
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:205
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:207
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:210
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:212
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:215
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:217
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:220
+msgid "View, Navigation & Pages"
+msgstr "Visning, navigation & sider"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:161
+msgid "Page Number Spinner"
+msgstr "Sidenummervælger"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:162
+msgid "Display current page count and jump directly to any page number"
+msgstr "Vis aktuelt sideantal og hop direkte til ethvert sidenummer"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:164
+msgid "Layer Selector"
+msgstr "Lagvælger"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:165
+msgid "Switch active drawing layer and toggle layer visibility"
+msgstr "Skift aktivt tegnelag og slå lagsynlighed til eller fra"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:167
+msgid "First Page"
+msgstr "Første side"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:168
+msgid "Jump to the first page of the board"
+msgstr "Hop til tavlens første side"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:169
+msgid "Previous Page"
+msgstr "Forrige side"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:170
+msgid "Navigate to the previous page"
+msgstr "Gå til forrige side"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:171
+msgid "Next Page"
+msgstr "Næste side"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:172
+msgid "Navigate to the next page"
+msgstr "Gå til næste side"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:173
+msgid "Last Page"
+msgstr "Sidste side"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:174
+msgid "Jump to the last page of the board"
+msgstr "Hop til tavlens sidste side"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:176
+msgid "Open a quick dialog to jump to a specific page number"
+msgstr "Åbn en hurtig dialog for at hoppe til et bestemt sidenummer"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:177
+msgid "Next Annotated Page"
+msgstr "Næste side med noter"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:178
+msgid "Jump to the next page that contains ink or annotations"
+msgstr "Hop til den næste side, der indeholder blæk eller anmærkninger"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:180
+msgid "Navigate Back"
+msgstr "Navigér tilbage"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:181
+msgid "Return to the previous location in navigation history"
+msgstr "Vend tilbage til den forrige placering i navigationshistorikken"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:183
+msgid "Navigate Forward"
+msgstr "Navigér frem"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:184
+msgid "Step forward in navigation history"
+msgstr "Gå et trin frem i navigationshistorikken"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:185
+msgid "Previous Layer"
+msgstr "Forrige lag"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:186
+msgid "Activate the layer below the current layer"
+msgstr "Aktivér laget under det aktuelle lag"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:187
+msgid "Next Layer"
+msgstr "Næste lag"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:188
+msgid "Activate the layer above the current layer"
+msgstr "Aktivér laget over det aktuelle lag"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:189
+msgid "Top Layer"
+msgstr "Øverste lag"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:190
+msgid "Jump directly to the topmost layer on the page"
+msgstr "Hop direkte til det øverste lag på siden"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:191
+msgid "Insert Page"
+msgstr "Indsæt side"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:192
+msgid "Insert a new blank or templated page after the current page"
+msgstr "Indsæt en ny tom side eller skabelonside efter den aktuelle side"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:194
+msgid "Delete Page"
+msgstr "Slet side"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:195
+msgid "Remove the current page from the document"
+msgstr "Fjern den aktuelle side fra dokumentet"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:196
+msgid "Paired Pages"
+msgstr "Parrede sider"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:197
+msgid "Display two pages side by side like an open notebook"
+msgstr "Vis to sider side om side som et opslået hæfte"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:199
+msgid "Presentation Mode"
+msgstr "Præsentationstilstand"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:200
+msgid "Switch to clean distraction-free presentation layout"
+msgstr "Skift til et rent præsentationslayout uden forstyrrelser"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:202
+#: src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:639
+msgid "Spotlight Mode"
+msgstr "Spotlight-tilstand"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:203
+msgid "Dim the board around the cursor to highlight focus areas"
+msgstr "Dæmp tavlen omkring markøren for at fremhæve fokusområder"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:205
+msgid "Zoom 100%"
+msgstr "Zoom 100 %"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:206
+msgid "Reset canvas magnification to actual 100% scale"
+msgstr "Nulstil lærredsforstørrelsen til faktisk 100 %-skala"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:207
+msgid "Zoom Fit to Screen"
+msgstr "Tilpas til skærm"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:208
+msgid "Automatically fit the page width within the viewport"
+msgstr "Tilpas automatisk sidebredden til visningsområdet"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:211
+msgid "Decrease canvas zoom level by one step"
+msgstr "Formindsk lærredets zoomniveau med ét trin"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:213
+msgid "Continuous interactive slider for smooth zoom control"
+msgstr "Trinløs interaktiv skyder til jævn zoomstyring"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:216
+msgid "Increase canvas zoom level by one step"
+msgstr "Forøg lærredets zoomniveau med ét trin"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:218
+msgid "Toggle fullscreen mode with floating presenter dock"
+msgstr "Slå fuldskærmstilstand med flydende præsentationsdock til eller fra"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:220
+msgid "Toggle Sidebar"
+msgstr "Vis/skjul sidepanel"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:221
+msgid "Show or hide the explorer, pages, and layers sidebar"
+msgstr "Vis eller skjul sidepanelet med stifinder, sider og lag"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:227
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:229
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:232
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:234
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:237
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:239
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:241
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:243
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:245
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:247
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:249
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:251
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:253
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:256
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:258
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:261
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:264
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:267
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:269
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:272
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:275
+msgid "File, Edit & Audio"
+msgstr "Fil, redigering & lyd"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:228
+msgid "Create a new blank board document"
+msgstr "Opret et nyt tomt tavledokument"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:229
+msgid "Open File"
+msgstr "Åbn fil"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:230
+msgid "Open an existing .srb, .xopp, .xoj, or PDF document"
+msgstr "Åbn et eksisterende .srb-, .xopp-, .xoj- eller PDF-dokument"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:233
+msgid "Save changes to the active board document"
+msgstr "Gem ændringer i det aktive tavledokument"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:235
+msgid "Export the current board and annotations as a PDF file"
+msgstr "Eksportér den aktuelle tavle og anmærkninger som en PDF-fil"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:238
+msgid "Print the current document pages"
+msgstr "Udskriv de aktuelle dokumentsider"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:240
+msgid "Revert the most recent drawing or editing action"
+msgstr "Fortryd den seneste tegne- eller redigeringshandling"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:242
+msgid "Reapply an undone drawing or editing action"
+msgstr "Gentag en fortrudt tegne- eller redigeringshandling"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:244
+msgid "Cut the active selection to the clipboard"
+msgstr "Klip den aktive markering til udklipsholderen"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:246
+msgid "Copy the active selection to the clipboard"
+msgstr "Kopiér den aktive markering til udklipsholderen"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:248
+msgid "Paste strokes, text, or images from the clipboard"
+msgstr "Indsæt strøg, tekst eller billeder fra udklipsholderen"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:250
+msgid "Find text within PDF backgrounds and text annotations"
+msgstr "Find tekst i PDF-baggrunde og tekstanmærkninger"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:251
+msgid "Delete Selection"
+msgstr "Slet markering"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:252
+msgid "Delete the currently selected objects or strokes"
+msgstr "Slet de aktuelt markerede objekter eller strøg"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:254
+msgid "Toggle finger touch input between drawing and panning"
+msgstr "Skift fingerberøring mellem at tegne og panorere"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:257
+msgid "Switch or manage saved toolbar layout presets"
+msgstr "Skift mellem eller administrér gemte værktøjslinjelayouts"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:259
+msgid "Open drag-and-drop toolbar customization dialog"
+msgstr "Åbn dialog til træk-og-slip-tilpasning af værktøjslinjen"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:261
+msgid "Record Audio"
+msgstr "Optag lyd"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:262
+msgid "Start or stop synchronized voice recording for notes"
+msgstr "Start eller stop synkroniseret stemmeoptagelse til noter"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:264
+msgid "Pause / Resume Audio"
+msgstr "Sæt lyd på pause / genoptag"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:265
+msgid "Pause or resume playback of recorded audio notes"
+msgstr "Sæt afspilning af optagede lydnoter på pause eller genoptag den"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:267
+msgid "Stop Audio Playback"
+msgstr "Stop lydafspilning"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:268
+msgid "Stop active audio note playback"
+msgstr "Stop aktiv afspilning af lydnote"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:269
+msgid "Seek Audio Backwards"
+msgstr "Spol lyd tilbage"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:270
+msgid "Jump backwards in the current audio recording"
+msgstr "Hop tilbage i den aktuelle lydoptagelse"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:272
+msgid "Seek Audio Forwards"
+msgstr "Spol lyd frem"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:273
+msgid "Jump forwards in the current audio recording"
+msgstr "Hop frem i den aktuelle lydoptagelse"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:275
+msgid "Play Audio Object"
+msgstr "Afspil lydobjekt"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:276
+msgid "Play the audio clip linked to a selected stroke or note"
+msgstr "Afspil lydklippet knyttet til et markeret strøg eller en note"
+
+#: src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:633
+msgid "Setsquare"
+msgstr "Tegnetrekant"
+
+#: src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:634
+msgid "Compass"
+msgstr "Passer"
+
+#: src/core/gui/FloatingSelectionBar.cpp:201
+msgid "Change Color"
+msgstr "Skift farve"
+
+#: src/core/gui/FloatingSelectionBar.cpp:235
+msgid "Duplicate"
+msgstr "Duplikér"
+
+#: src/core/gui/FloatingSelectionBar.cpp:263
+msgid "Rotate +90°"
+msgstr "Rotér +90°"
+
+#: src/core/gui/FloatingSelectionBar.cpp:306
+msgid "Flip Horizontal"
+msgstr "Vend vandret"
+
+#: src/core/gui/FloatingSelectionBar.cpp:349
+msgid "Flip Vertical"
+msgstr "Vend lodret"
+
+#: src/core/gui/FloatingSelectionBar.cpp:405
+#: src/core/gui/FloatingSelectionBar.cpp:721
+msgid "Lock selection"
+msgstr "Lås markering"
+
+#: src/core/gui/FloatingSelectionBar.cpp:530
+msgid "Custom…"
+msgstr "Brugerdefineret…"
+
+#: src/core/gui/FloatingSelectionBar.cpp:721
+msgid "Unlock selection"
+msgstr "Lås markering op"
+
+#: src/core/gui/MainWindow.cpp:1202 src/core/gui/MainWindow.cpp:1308
+#: src/core/gui/SersifSettingsModal.cpp:2145
+#: src/core/gui/SersifSettingsModal.cpp:2162
+msgid "Spotlight Mode (F8)"
+msgstr "Spotlight-tilstand (F8)"
+
+#: src/core/gui/MainWindow.cpp:2429
+#, c++-format
+msgid "A new version of Sersif Board ({1}) is available! (Current: {2})"
+msgstr "En ny version af Sersif Board ({1}) er tilgængelig! (Aktuel: {2})"
+
+#: src/core/gui/MainWindow.cpp:2436
+msgid "Open Releases Page"
+msgstr "Åbn udgivelsesside"
+
+#: src/core/gui/MainWindow.cpp:2438
+msgid "Dismiss"
+msgstr "Luk"
+
+#: src/core/gui/NewBoardHub.cpp:372
+msgid "New Board & Templates"
+msgstr "Ny tavle & skabeloner"
+
+#: src/core/gui/NewBoardHub.cpp:375
+msgid "Pick a surface template for your new board or reopen a recent file."
+msgstr "Vælg en overfladeskabelon til din nye tavle eller genåbn en seneste fil."
+
+#: src/core/gui/NewBoardHub.cpp:385
+msgid "Start with blank board (Esc)"
+msgstr "Start med tom tavle (Esc)"
+
+#: src/core/gui/NewBoardHub.cpp:406
+msgid "Board Templates"
+msgstr "Tavleskabeloner"
+
+#: src/core/gui/NewBoardHub.cpp:468
+msgid "Recent Files"
+msgstr "Seneste filer"
+
+#: src/core/gui/NewBoardHub.cpp:474
+msgid "Open File..."
+msgstr "Åbn fil..."
+
+#: src/core/gui/NewBoardHub.cpp:558
+msgid "No recent files yet — choose a board template above or open a file."
+msgstr "Ingen seneste filer endnu — vælg en tavleskabelon ovenfor eller åbn en fil."
+
+#: src/core/gui/SersifSettingsModal.cpp:1298
+msgid "Restore Window (F11)"
+msgstr "Gendan vindue (F11)"
+
+#: src/core/gui/SersifSettingsModal.cpp:1315
+#: src/core/gui/SersifSettingsModal.cpp:1674
+msgid "Maximize (F11)"
+msgstr "Maksimér (F11)"
+
+#: src/core/gui/SersifSettingsModal.cpp:1375
+#: src/core/gui/SersifSettingsModal.cpp:2244
+msgid "Visible"
+msgstr "Synlig"
+
+#: src/core/gui/SersifSettingsModal.cpp:1375
+#: src/core/gui/SersifSettingsModal.cpp:2245
+msgid "Hidden"
+msgstr "Skjult"
+
+#: src/core/gui/SersifSettingsModal.cpp:1396
+#, c++-format
+msgid "Visible on toolbar: {1} / {2} tools"
+msgstr "Synlig på værktøjslinje: {1} / {2} værktøjer"
+
+#: src/core/gui/SersifSettingsModal.cpp:1514
+msgid "1 match"
+msgstr "1 resultat"
+
+#: src/core/gui/SersifSettingsModal.cpp:1514
+#, c++-format
+msgid "{1} matches"
+msgstr "{1} resultater"
+
+#: src/core/gui/SersifSettingsModal.cpp:1664
+msgid "Appearance, icon packs, toolbar tools, stylus calibration, canvas & palettes, autosave, audio, LaTeX, and shortcuts"
+msgstr "Udseende, ikonpakker, værktøjslinje, penkalibrering, lærred & paletter, autogem, lyd, LaTeX og genveje"
+
+#: src/core/gui/SersifSettingsModal.cpp:1697
+msgid "Search settings and tools..."
+msgstr "Søg i indstillinger og værktøjer..."
+
+#: src/core/gui/SersifSettingsModal.cpp:1743
+#: src/core/gui/SersifSettingsModal.cpp:2396
+msgid "Toolbar Tools"
+msgstr "Værktøjslinjens værktøjer"
+
+#: src/core/gui/SersifSettingsModal.cpp:1809
+msgid "APPEARANCE & UI"
+msgstr "UDSEENDE & BRUGERFLADE"
+
+#: src/core/gui/SersifSettingsModal.cpp:1926
+#: src/core/gui/SersifSettingsModal.cpp:1947
+msgid "Toolbar Icon & Emoji Pack"
+msgstr "Ikon- & emojipakke til værktøjslinje"
+
+#: src/core/gui/SersifSettingsModal.cpp:1935
+#: src/core/gui/SersifSettingsModal.cpp:1949
+msgid "Switch between crisp Apple SF Symbols-inspired icons, studio vector styles, and emoji packs."
+msgstr "Skift mellem skarpe ikoner inspireret af Apple SF Symbols, studievektorstile og emojipakker."
+
+#: src/core/gui/SersifSettingsModal.cpp:2147
+msgid "Focus audience attention with a soft radial spotlight following the pointer."
+msgstr "Ret publikums opmærksomhed med et blødt radialt spotlight, der følger markøren."
+
+#: src/core/gui/SersifSettingsModal.cpp:2152
+#: src/core/gui/SersifSettingsModal.cpp:2162
+msgid "Spotlight Radius (px)"
+msgstr "Spotlight-radius (px)"
+
+#: src/core/gui/SersifSettingsModal.cpp:2158
+#: src/core/gui/SersifSettingsModal.cpp:2163
+msgid "Background Dim Opacity"
+msgstr "Gennemsigtighed for baggrundsdæmpning"
+
+#: src/core/gui/SersifSettingsModal.cpp:2178
+#: src/core/gui/SersifSettingsModal.cpp:2198
+msgid "Automatically check for updates on startup"
+msgstr "Søg automatisk efter opdateringer ved opstart"
+
+#: src/core/gui/SersifSettingsModal.cpp:2180
+#: src/core/gui/SersifSettingsModal.cpp:2198
+msgid "Check for Updates Now"
+msgstr "Søg efter opdateringer nu"
+
+#: src/core/gui/SersifSettingsModal.cpp:2208
+msgid "TOOLBAR TOOLS"
+msgstr "VÆRKTØJSLINJE"
+
+#: src/core/gui/SersifSettingsModal.cpp:2211
+msgid "Toolbar Tools Visibility"
+msgstr "Synlighed af værktøjslinjens værktøjer"
+
+#: src/core/gui/SersifSettingsModal.cpp:2225
+msgid "Show or hide any tool on the toolbar live — including hidden geometry, snapping, shapes, text, and audio tools."
+msgstr "Vis eller skjul ethvert værktøj på værktøjslinjen direkte — inklusive geometri-, fastgørelses-, form-, tekst- og lydværktøjer."
+
+#: src/core/gui/SersifSettingsModal.cpp:2229
+msgid "Reset to Defaults"
+msgstr "Nulstil til standard"
+
+#: src/core/gui/SersifSettingsModal.cpp:2237
+msgid "Filter:"
+msgstr "Filter:"
+
+#: src/core/gui/SersifSettingsModal.cpp:2326
+msgid "Drawing Bar"
+msgstr "Tegnelinje"
+
+#: src/core/gui/SersifSettingsModal.cpp:2328
+msgid "Top Bar"
+msgstr "Øverste linje"
+
+#: src/core/gui/SersifSettingsModal.cpp:2330
+msgid "Bottom Bar"
+msgstr "Nederste linje"
+
+#: src/core/gui/SersifSettingsModal.cpp:2342
+msgid "Audio Off"
+msgstr "Lyd fra"
+
+#: src/core/gui/SersifSettingsModal.cpp:2436
+msgid "STYLUS & INPUT"
+msgstr "PEN & INPUT"
+
+#: src/core/gui/SersifSettingsModal.cpp:2698
+#: src/core/gui/SersifSettingsModal.cpp:2719
+msgid "Pro Ink Engine"
+msgstr "Pro-blækmotor"
+
+#: src/core/gui/SersifSettingsModal.cpp:2700
+#: src/core/gui/SersifSettingsModal.cpp:2719
+msgid "Adaptive Stroke Smoothing (One-Euro)"
+msgstr "Adaptiv strøgudjævning (One-Euro)"
+
+#: src/core/gui/SersifSettingsModal.cpp:2701
+msgid "Velocity-aware filtering that removes jitter while preserving fast curves."
+msgstr "Hastighedsafhængig filtrering, der fjerner rystelser og bevarer hurtige kurver."
+
+#: src/core/gui/SersifSettingsModal.cpp:2704
+#: src/core/gui/SersifSettingsModal.cpp:2720
+msgid "Predictive Ink Preview"
+msgstr "Forudsigende blækforhåndsvisning"
+
+#: src/core/gui/SersifSettingsModal.cpp:2705
+msgid "Render a low-latency forward tip preview while writing fast."
+msgstr "Gengiv en fremadskuende spidsforhåndsvisning med lav forsinkelse under hurtig skrivning."
+
+#: src/core/gui/SersifSettingsModal.cpp:2708
+#: src/core/gui/SersifSettingsModal.cpp:2720
+msgid "Calligraphy Tapered Endings"
+msgstr "Kalligrafisk tilspidsede ender"
+
+#: src/core/gui/SersifSettingsModal.cpp:2709
+msgid "Smoothly taper pen stroke entry and exit endings."
+msgstr "Tilspids start og slutning på penstrøg jævnt."
+
+#: src/core/gui/SersifSettingsModal.cpp:2712
+#: src/core/gui/SersifSettingsModal.cpp:2721
+msgid "Stylus Tilt Width Modulation"
+msgstr "Breddemodulation ved penhældning"
+
+#: src/core/gui/SersifSettingsModal.cpp:2713
+msgid "Vary stroke thickness dynamically using stylus X/Y tilt axes."
+msgstr "Variér stregtykkelsen dynamisk ved hjælp af pennens X/Y-hældningsakser."
+
+#: src/core/gui/SersifSettingsModal.cpp:2731
+msgid "CANVAS & PALETTE"
+msgstr "LÆRRED & PALET"
+
+#: src/core/gui/SersifSettingsModal.cpp:2888
+msgid "SAVE & EXPORT"
+msgstr "GEM & EKSPORTÉR"
+
+#: src/core/gui/SersifSettingsModal.cpp:2999
+msgid "AUDIO & LATEX"
+msgstr "LYD & LATEX"
+
+#: src/core/gui/SersifSettingsModal.cpp:3134
+msgid "SHORTCUTS & ABOUT"
+msgstr "GENVEJE & OM"
+
+#: src/core/gui/SersifSettingsModal.cpp:3141
+#: src/core/gui/SersifSettingsModal.cpp:3153
+msgid "Toggle Spotlight Mode"
+msgstr "Slå Spotlight-tilstand til/fra"
+
+#: src/core/gui/SersifSettingsModal.cpp:3143
+#: src/core/gui/SersifSettingsModal.cpp:3154
+msgid "New Board & Templates Hub"
+msgstr "Ny tavle & skabelonoversigt"
+
+#: src/core/gui/SersifSettingsModal.cpp:3235
+msgid "No settings or tools match your search."
+msgstr "Ingen indstillinger eller værktøjer matcher din søgning."
+
+#: src/core/gui/SersifSettingsModal.cpp:3239
+msgid "Try another keyword such as \"pen\", \"apple\", \"ruler\", \"autosave\", or \"latex\"."
+msgstr "Prøv et andet søgeord som \"pen\", \"apple\", \"lineal\", \"autogem\" eller \"latex\"."
+
+#: ui/mainmenubar.xml:194
+msgid "_Spotlight Mode"
+msgstr "_Spotlight-tilstand"
+
+#: ui/mainmenubar.xml:870
+msgid "Check for Updates..."
+msgstr "Søg efter opdateringer..."

@@ -264,9 +264,8 @@ msgid "Unsaved Document"
 msgstr "Neshranjen dokument"
 
 #: ../src/core/control/Control.cpp:2928 ../src/core/gui/MainWindow.cpp:1046
-#, fuzzy
 msgid "Export PDF"
-msgstr "Izvozi kot PDF"
+msgstr "Izvozi PDF"
 
 #: ../src/core/control/Control.cpp:2929
 msgid "Exit Without Exporting"
@@ -1586,28 +1585,27 @@ msgstr ""
 
 #: ../src/core/gui/MainWindow.cpp:925
 msgid "● Unsaved…"
-msgstr ""
+msgstr "● Neshranjeno…"
 
 #: ../src/core/gui/MainWindow.cpp:929 ../src/core/gui/MainWindow.cpp:1226
-#, fuzzy
 msgid "✓ Auto-save"
-msgstr "Samodejno shranjevanje"
+msgstr "✓ Samodejno shranjevanje"
 
 #: ../src/core/gui/MainWindow.cpp:1040 ../src/core/gui/MainWindow.cpp:1150
 msgid "Sersif Studio Settings & Themes"
-msgstr ""
+msgstr "Nastavitve in teme Sersif Studio"
 
 #: ../src/core/gui/MainWindow.cpp:1048
 msgid "Export active document to PDF"
-msgstr ""
+msgstr "Izvozi aktivni dokument v PDF"
 
 #: ../src/core/gui/MainWindow.cpp:1059 ../src/core/gui/MainWindow.cpp:1164
 msgid "Open or annotate a PDF side-by-side"
-msgstr ""
+msgstr "Odprite ali komentirajte PDF vzporedno s tablo"
 
 #: ../src/core/gui/MainWindow.cpp:1072
 msgid "Snip and move region (Board ↔ PDF)"
-msgstr ""
+msgstr "Izreži in premakni območje (Tabla ↔ PDF)"
 
 #: ../src/core/gui/MainWindow.cpp:1138
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:384
@@ -1628,7 +1626,7 @@ msgstr "Izvozi kot PDF"
 
 #: ../src/core/gui/MainWindow.cpp:1178
 msgid "Exit"
-msgstr ""
+msgstr "Izhod"
 
 #: ../src/core/gui/MainWindow.cpp:1184
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:407
@@ -1637,19 +1635,19 @@ msgstr "Preklopi na celozaslonski način"
 
 #: ../src/core/gui/MainWindow.cpp:1216
 msgid "New tab / board (Ctrl+N)"
-msgstr ""
+msgstr "Nov zavihek / tabla (Ctrl+N)"
 
 #: ../src/core/gui/MainWindow.cpp:1228
 msgid "Autosave active (every 12 s & on close)"
-msgstr ""
+msgstr "Samodejno shranjevanje aktivno (vsakih 12 s in ob zapiranju)"
 
 #: ../src/core/gui/MainWindow.cpp:2293
 msgid "Draft"
-msgstr ""
+msgstr "Osnutek"
 
 #: ../src/core/gui/MainWindow.cpp:2327
 msgid "Close tab (auto-saved)"
-msgstr ""
+msgstr "Zapri zavihek (samodejno shranjeno)"
 
 #: ../src/core/gui/menus/menubar/Menubar.cpp:52
 #, c++-format
@@ -1703,183 +1701,171 @@ msgstr "Bela"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:54
 msgid "Classic Whiteboard"
-msgstr ""
+msgstr "Klasična bela tabla"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:55
-#, fuzzy
 msgid "Textured"
-msgstr "Besedilo"
+msgstr "Teksturiran"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:55
 msgid "Textured white paper"
-msgstr ""
+msgstr "Teksturiran bel papir"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:56
 msgid "Cream"
-msgstr ""
+msgstr "Krem"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:56
 msgid "Soft anti-glare cream paper"
-msgstr ""
+msgstr "Mehek krem papir proti bleščanju"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:57
-#, fuzzy
 msgid "Sky Blue"
-msgstr "Modra"
+msgstr "Nebesno moder"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:57
 msgid "Soft sky blue paper"
-msgstr ""
+msgstr "Mehek nebesno moder papir"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:58
 msgid "Mint"
-msgstr ""
+msgstr "Metin"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:58
 msgid "Restful mint green paper"
-msgstr ""
+msgstr "Pomirjujoč metino zelen papir"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:59
-#, fuzzy
 msgid "Solid Black"
-msgstr "Črna"
+msgstr "Čista črna"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:59
 msgid "Clean dust-free blackboard"
-msgstr ""
+msgstr "Čista črna tabla brez prahu"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:60
-#, fuzzy
 msgid "Slate"
-msgstr "LaTeX"
+msgstr "Skrilavec"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:60
 msgid "Authentic slate chalkboard texture"
-msgstr ""
+msgstr "Pristna tekstura skrilaste šolske table"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:61
-#, fuzzy
 msgid "Graphite"
-msgstr "Karo"
+msgstr "Grafit"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:61
-#, fuzzy
 msgid "Graphite chalk-dust board"
-msgstr "Karo z obrobo"
+msgstr "Grafitna tabla s krednim prahom"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:62
-#, fuzzy
 msgid "Green Chalk"
-msgstr "Zelena"
+msgstr "Zelena kredna"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:62
 msgid "Realistic green chalkboard texture"
-msgstr ""
+msgstr "Realistična tekstura zelene kredne table"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:63
 msgid "Blue Chalk"
-msgstr ""
+msgstr "Modra kredna"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:63
 msgid "Midnight blue chalkboard texture"
-msgstr ""
+msgstr "Tekstura polnočno modre kredne table"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:106
-#, fuzzy
 msgid "Wide Ruled"
-msgstr "Črtast"
+msgstr "Široke črte"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:109
-#, fuzzy
 msgid "Fine Ruled"
-msgstr "Črtast"
+msgstr "Ozke črte"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:112
 msgid "Dense Math"
-msgstr ""
+msgstr "Gosta matematika"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:115
 msgid "Red Margin"
-msgstr ""
+msgstr "Rdeč rob"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:118
 msgid "Blue Margin"
-msgstr ""
+msgstr "Moder rob"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:121
 msgid "Arabic Margin"
-msgstr ""
+msgstr "Arabski rob"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:124
 msgid "Arabic Wide"
-msgstr ""
+msgstr "Široki arabski"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:127
 msgid "Wide Margin"
-msgstr ""
+msgstr "Širok rob"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:130
-#, fuzzy
 msgid "Music Staves"
 msgstr "Notno črtovje"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:133
 msgid "Grid 5mm"
-msgstr ""
+msgstr "Mreža 5 mm"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:136
 msgid "Grid 4mm"
-msgstr ""
+msgstr "Mreža 4 mm"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:139
 msgid "Grid 7mm"
-msgstr ""
+msgstr "Mreža 7 mm"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:142
 msgid "Grid 10mm"
-msgstr ""
+msgstr "Mreža 10 mm"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:145
 msgid "Seyès"
-msgstr ""
+msgstr "Seyès"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:148
 msgid "Dots 5mm"
-msgstr ""
+msgstr "Pike 5 mm"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:151
 msgid "Dots 4mm"
-msgstr ""
+msgstr "Pike 4 mm"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:154
 msgid "Dots 8mm"
-msgstr ""
+msgstr "Pike 8 mm"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:157
 msgid "Iso. Dots"
-msgstr ""
+msgstr "Izom. pike"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:160
-#, fuzzy
 msgid "Isometric"
-msgstr "Izometričen karo"
+msgstr "Izometrična"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:163
 msgid "Iso. Fine 3D"
-msgstr ""
+msgstr "Fina izom. 3D"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:166
 msgid "Engineer Cyan"
-msgstr ""
+msgstr "Inženirska cian"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:169
-#, fuzzy
 msgid "Bordered Grid"
-msgstr "Širina obrobe"
+msgstr "Mreža z obrobo"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:172
 msgid "Bold 5 + Border"
-msgstr ""
+msgstr "Krepka 5 + obroba"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:658
 msgid "Copy current page"
@@ -1887,50 +1873,45 @@ msgstr ""
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:765
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:862
-#, fuzzy
 msgid "Page Configuration"
-msgstr "Preizkusi konfiguracijo"
+msgstr "Nastavitev strani"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:865
 msgid "Customize page size, ruling, headers, and watermarks"
-msgstr ""
+msgstr "Prilagodite velikost strani, črtovje, glave in vodne žige"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:874
 #: ../src/core/gui/SersifSettingsModal.cpp:1202
-#, fuzzy
 msgid "Close (Esc)"
-msgstr "Zapri"
+msgstr "Zapri (Esc)"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:906
-#, fuzzy
 msgid "Board Background"
-msgstr "O_zadje papirja"
+msgstr "Ozadje table"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:907
 msgid "Paper Ruling"
-msgstr ""
+msgstr "Črtovje papirja"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:908
 msgid "Headers"
-msgstr ""
+msgstr "Glave"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:909
 msgid "Watermarks"
-msgstr ""
+msgstr "Vodni žigi"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:910
 msgid "Special Import"
-msgstr ""
+msgstr "Posebni uvoz"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:961
-#, fuzzy
 msgid "Page Size"
-msgstr "Predogled strani"
+msgstr "Velikost strani"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:981
-#, fuzzy
 msgid "Orientation"
-msgstr "Predstavitveni način"
+msgstr "Usmerjenost"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:984
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1511
@@ -1940,46 +1921,39 @@ msgstr "Pokončno"
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:986
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1511
 msgid "Landscape"
-msgstr ""
+msgstr "Ležeče"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:994
-#, fuzzy
 msgid "Board Surfaces & Colors"
-msgstr "Barva obrobe"
+msgstr "Površine in barve table"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1013
-#, fuzzy
 msgid "Choose a custom board background color"
-msgstr "Izberi barvo ozadja"
+msgstr "Izberite barvo ozadja table po meri"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1077
-#, fuzzy
 msgid "Board Background Color"
-msgstr "Izberi barvo ozadja"
+msgstr "Barva ozadja table"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1114
-msgid ""
-"Tip: ruling lines, margins, and grids automatically adapt to the selected "
-"board contrast."
-msgstr ""
+msgid "Tip: ruling lines, margins, and grids automatically adapt to the selected board contrast."
+msgstr "Namig: črte, robovi in mreže se samodejno prilagodijo izbranemu kontrastu table."
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1128
 msgid "Paper Ruling, Margins & Grids"
-msgstr ""
+msgstr "Črtovje papirja, robovi in mreže"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1130
-msgid ""
-"Primary & fine ruled lines, Arabic & blue margins, 4mm/5mm/10mm grids, "
-"Seyès, millimeter, engineering, dotted, isometric…"
-msgstr ""
+msgid "Primary & fine ruled lines, Arabic & blue margins, 4mm/5mm/10mm grids, Seyès, millimeter, engineering, dotted, isometric…"
+msgstr "Osnovne in ozke črte, arabski in modri robovi, mreže 4 mm/5 mm/10 mm, Seyès, milimetrska, inženirska, pikčasta, izometrična…"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1150
 msgid "Headers — Live Page Preview"
-msgstr ""
+msgstr "Glave — predogled strani v živo"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1152
 msgid "Preview how each header appears at the top of your board sheet."
-msgstr ""
+msgstr "Oglejte si, kako je vsaka glava videti na vrhu lista table."
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1165
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1201
@@ -1993,222 +1967,206 @@ msgstr "Brez"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1165
 msgid "1. Official Pills"
-msgstr ""
+msgstr "1. Uradne kapsule"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1165
-#, fuzzy
 msgid "2. Pro Line"
-msgstr "Nariši črto"
+msgstr "2. Črta Pro"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1165
 msgid "3. Emerald Banner"
-msgstr ""
+msgstr "3. Smaragdni pas"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1166
 msgid "4. Corner Subtle"
-msgstr ""
+msgstr "4. Nežni kot"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1166
 msgid "5. Worksheet / TD"
-msgstr ""
+msgstr "5. Delovni list / Vaje"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1166
 msgid "6. Dual Badge"
-msgstr ""
+msgstr "6. Dvojna značka"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1167
 msgid "7. Bilingual Arabic"
-msgstr ""
+msgstr "7. Dvojezična arabska"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1167
 msgid "8. Double Rule"
-msgstr ""
+msgstr "8. Dvojna črta"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1168
 msgid "Blank sheet"
-msgstr ""
+msgstr "Prazen list"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1168
 msgid "Icon + Contacts"
-msgstr ""
+msgstr "Ikona + stiki"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1168
-#, fuzzy
 msgid "Clean minimalist"
-msgstr "Počisti seznam"
+msgstr "Čist minimalizem"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1168
 msgid "Emerald banner"
-msgstr ""
+msgstr "Smaragdni pas"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1169
 msgid "Compact + Contacts"
-msgstr ""
+msgstr "Kompaktno + stiki"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1169
 msgid "Framed header"
-msgstr ""
+msgstr "Uokvirjena glava"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1169
 msgid "Logo + Contacts"
-msgstr ""
+msgstr "Logotip + stiki"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1170
 msgid "Arabic RTL + Contacts"
-msgstr ""
+msgstr "Arabščina RTL + stiki"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1170
 msgid "Classic readable"
-msgstr ""
+msgstr "Klasična berljiva"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1186
 msgid "Watermarks — Live Page Preview"
-msgstr ""
+msgstr "Vodni žigi — predogled strani v živo"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1188
-msgid ""
-"Preview the exact placement of each watermark on your page before applying."
-msgstr ""
+msgid "Preview the exact placement of each watermark on your page before applying."
+msgstr "Pred uporabo preverite natančno postavitev vsakega vodnega žiga na strani."
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1201
 msgid "1. Center 26°"
-msgstr ""
+msgstr "1. Sredina 26°"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1201
 msgid "2. Tile Pattern"
-msgstr ""
+msgstr "2. Vzorec ploščic"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1201
 msgid "3. Right Margin"
-msgstr ""
+msgstr "3. Desni rob"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1202
 msgid "4. Corner Seal"
-msgstr ""
+msgstr "4. Kotni pečat"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1202
 msgid "5. Pure Logo"
-msgstr ""
+msgstr "5. Čisti logotip"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1202
 msgid "6. Double Band"
-msgstr ""
+msgstr "6. Dvojni trak"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1202
-#, fuzzy
 msgid "7. Page Footer"
-msgstr "Nova stran _Za"
+msgstr "7. Noga strani"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1203
 msgid "8. Gold Frame"
-msgstr ""
+msgstr "8. Zlati okvir"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1204
 msgid "No watermark"
-msgstr ""
+msgstr "Brez vodnega žiga"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1204
 msgid "Soft diagonal"
-msgstr ""
+msgstr "Nežna diagonala"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1204
 msgid "Repeated 3x3"
-msgstr ""
+msgstr "Ponovljen 3x3"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1204
-#, fuzzy
 msgid "Vertical edge"
-msgstr "Navpični prostor"
+msgstr "Navpični rob"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1205
 msgid "Bottom-right stamp"
-msgstr ""
+msgstr "Žig spodaj desno"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1205
 msgid "Centered emblem"
-msgstr ""
+msgstr "Sredinjen emblem"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1205
 msgid "Accent lines"
-msgstr ""
+msgstr "Poudarne črte"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1205
-#, fuzzy
 msgid "Bottom caption"
-msgstr "_Od spodaj navzgor"
+msgstr "Spodnji napis"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1206
-#, fuzzy
 msgid "Border + Logo"
-msgstr "Barva obrobe"
+msgstr "Obroba + logotip"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1221
-#, fuzzy
 msgid "Special Background & Import"
-msgstr "Izberi barvo ozadja"
+msgstr "Posebno ozadje in uvoz"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1223
-msgid ""
-"Import a PDF page or image background, or duplicate the current page layout."
-msgstr ""
+msgid "Import a PDF page or image background, or duplicate the current page layout."
+msgstr "Uvozite stran PDF ali slikovno ozadje oziroma podvojite postavitev trenutne strani."
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1237
-#, fuzzy
 msgid "Copy current page background"
-msgstr "Kopiraj trenutno ozadje"
+msgstr "Kopiraj ozadje trenutne strani"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1254
-#, fuzzy
 msgid "Live Preview"
-msgstr "Predogled sloja"
+msgstr "Predogled v živo"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1301
-#, fuzzy
 msgid "Apply to"
-msgstr "Uporabi za vse strani"
+msgstr "Uporabi za"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1307
 msgid "Current page"
 msgstr "Trenutna stran"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1309
-#, fuzzy
 msgid "New pages only"
-msgstr "Nova stran _Pred"
+msgstr "Samo nove strani"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1325
 msgid "Apply"
 msgstr ""
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1509
-#, fuzzy
 msgid "Current Page"
 msgstr "Trenutna stran"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1521
-#, fuzzy, c++-format
+#, c++-format
 msgid "Background: {1}"
-msgstr "Ozadje"
+msgstr "Ozadje: {1}"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1528
-#, fuzzy
 msgid "Copy Current"
-msgstr "Kopiraj trenutno ozadje"
+msgstr "Kopiraj trenutno"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1530
-#, fuzzy
 msgid "Special Background"
-msgstr "O_zadje papirja"
+msgstr "Posebno ozadje"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1539
-#, fuzzy, c++-format
+#, c++-format
 msgid "Ruling: {1}"
-msgstr "datoteka: {1}"
+msgstr "Črtovje: {1}"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1548
 #, c++-format
 msgid "Header: {1}  •  Watermark: {2}"
-msgstr ""
+msgstr "Glava: {1}  •  Vodni žig: {2}"
 
 #: ../src/core/gui/PageView.cpp:410
 #, c++-format
@@ -2259,43 +2217,40 @@ msgstr "Besedilo ni bilo najdeno, iskano na vseh straneh"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:210
 #: ../src/core/gui/SersifPdfDockPanel.cpp:320
-#, fuzzy
 msgid "Open PDF"
-msgstr "Odpri"
+msgstr "Odpri PDF"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:229
-#, fuzzy
 msgid "Jump to PDF page"
-msgstr "Pojdi na stran"
+msgstr "Skoči na stran PDF"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:239
-#, fuzzy
 msgid "Page:"
-msgstr "Strani:"
+msgstr "Stran:"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:243
 msgid "Go"
-msgstr ""
+msgstr "Pojdi"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:274
-#, fuzzy
 msgid "Export Annotated PDF"
-msgstr "_Komentiraj PDF"
+msgstr "Izvozi PDF z opombami"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:288
 msgid "Close PDF Panel (keeps PDF and annotations)"
-msgstr ""
+msgstr "Zapri ploščo PDF (ohrani PDF in opombe)"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:316
 msgid ""
 "No PDF Open\n"
 "Open a file or drop one here"
 msgstr ""
+"Noben PDF ni odprt\n"
+"Odprite datoteko ali jo spustite sem"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:377
-#, fuzzy
 msgid "Open PDF Document"
-msgstr "Nedavni _Dokumenti"
+msgstr "Odpri dokument PDF"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:377
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:602
@@ -2305,38 +2260,35 @@ msgstr "Odpri"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:380
 msgid "PDF Documents (*.pdf)"
-msgstr ""
+msgstr "Dokumenti PDF (*.pdf)"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:1365
-#, fuzzy
 msgid "Send to Board"
-msgstr "Pomakni v ozadje"
+msgstr "Pošlji na tablo"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:1365
-#, fuzzy
 msgid "Send to PDF"
-msgstr "Pomakni v ozadje"
+msgstr "Pošlji v PDF"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:79
 msgid "Éclipse (Dark Pro)"
-msgstr ""
+msgstr "Éclipse (Temni Pro)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:79
 msgid "Dark Pro"
-msgstr ""
+msgstr "Temni Pro"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:83
 msgid "Clair Pro (Light)"
-msgstr ""
+msgstr "Clair Pro (Svetli)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:83
-#, fuzzy
 msgid "Light"
-msgstr "Višina"
+msgstr "Svetli"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:87
 msgid "Océan (Blue)"
-msgstr ""
+msgstr "Océan (Modri)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:87
 #, fuzzy
@@ -2345,7 +2297,7 @@ msgstr "Modra"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:91
 msgid "Forêt (Green)"
-msgstr ""
+msgstr "Forêt (Zeleni)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:91
 #, fuzzy
@@ -2354,33 +2306,31 @@ msgstr "Zelena"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:95
 msgid "Sable (Warm)"
-msgstr ""
+msgstr "Sable (Topli)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:95
 msgid "Warm"
-msgstr ""
+msgstr "Topli"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:99
 msgid "Lavande (Purple)"
-msgstr ""
+msgstr "Lavande (Vijolični)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:99
 msgid "Purple"
-msgstr ""
+msgstr "Vijolični"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:687
 msgid "Folder not set - Select a folder to enable recording"
-msgstr ""
+msgstr "Mapa ni nastavljena – izberite mapo za omogočanje snemanja"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1110
-#, fuzzy
 msgid "Settings — Sersif Board"
-msgstr "O Sersif Board"
+msgstr "Nastavitve — Sersif Board"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1189
-#, fuzzy
 msgid "Sersif Board Settings"
-msgstr "Sersif Board datoteke"
+msgstr "Nastavitve Sersif Board"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1193
 msgid ""
@@ -2390,42 +2340,39 @@ msgstr ""
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1237
 msgid "Appearance & UI"
-msgstr ""
+msgstr "Videz in vmesnik"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1238
-#, fuzzy
 msgid "Stylus & Input"
-msgstr "Gumbi pisala"
+msgstr "Pisalo in vnos"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1239
-#, fuzzy
 msgid "Canvas & Palette"
-msgstr "Paleta"
+msgstr "Platno in paleta"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1240
-#, fuzzy
 msgid "Save & Export"
-msgstr "Izvozi"
+msgstr "Shranjevanje in izvoz"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1241
 msgid "Audio & LaTeX"
-msgstr ""
+msgstr "Zvok in LaTeX"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1242
 msgid "Shortcuts & About"
-msgstr ""
+msgstr "Bližnjice in o programu"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1281
 msgid "Theme & Interface"
-msgstr ""
+msgstr "Tema in vmesnik"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1283
 msgid "Applies Live"
-msgstr ""
+msgstr "Velja takoj"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1290
 msgid "Choose from 6 studio themes with instant live workspace preview."
-msgstr ""
+msgstr "Izberite med 6 studijskimi temami s takojšnjim predogledom delovnega prostora v živo."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1384
 msgid "Show Sidebar"
@@ -2433,12 +2380,11 @@ msgstr "Prikaži stransko vrstico"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1384
 msgid "Toggle Explorer, page thumbnails, and layer controls."
-msgstr ""
+msgstr "Preklopite Raziskovalca, sličice strani in nadzor plasti."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1395
-#, fuzzy
 msgid "Sidebar Position"
-msgstr "Stranska vrstica"
+msgstr "Položaj stranske vrstice"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1400
 msgid "Left"
@@ -2450,13 +2396,12 @@ msgid "Right"
 msgstr "Višina"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1437
-#, fuzzy
 msgid "Show Annotation Toolbar"
-msgstr "Pokaži plavajočo orodjarno"
+msgstr "Prikaži orodno vrstico opomb"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1437
 msgid "Hide for a distraction-free board during presentations."
-msgstr ""
+msgstr "Skrijte za tablo brez motenj med predstavitvami."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1447
 msgid "Show Menubar on Startup"
@@ -2464,68 +2409,63 @@ msgstr "Pokaži menijsko vrstico ob zagonu"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1447
 msgid "Display the top menu bar when launching Sersif Board."
-msgstr ""
+msgstr "Prikaži zgornjo menijsko vrstico ob zagonu Sersif Board."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1450
-#, fuzzy
 msgid "Show File Path in Titlebar"
 msgstr "Prikaži pot datoteke v naslovni vrstici"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1453
-#, fuzzy
 msgid "Show Page Number in Titlebar"
-msgstr "Pokaži številko strani v naslovni vrstici"
+msgstr "Prikaži številko strani v naslovni vrstici"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1456
 msgid "Show Page Drop Shadow"
-msgstr ""
+msgstr "Prikaži senco strani"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1456
 msgid "Render subtle elevation around board pages."
-msgstr ""
+msgstr "Izriši subtilno senco okoli strani table."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1464
 msgid "Interface Language (restart to apply)"
-msgstr ""
+msgstr "Jezik vmesnika (za uveljavitev znova zaženite)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1474
-#, fuzzy
 msgid "Stroke Stabilizer & Pressure Sensitivity"
-msgstr "Omogoči občutljivost na pritisk"
+msgstr "Stabilizator potez in občutljivost na pritisk"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1478
 msgid "Stroke Smoothing Presets"
-msgstr ""
+msgstr "Prednastavitve glajenja potez"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1480
 msgid "Select a smoothing preset or fine-tune stabilizer parameters below:"
-msgstr ""
+msgstr "Izberite prednastavitev glajenja ali spodaj natančno prilagodite parametre stabilizatorja:"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1497
 msgid "Direct (Raw)"
-msgstr ""
+msgstr "Neposredno (neobdelano)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1499
 msgid "Smooth Writing"
-msgstr ""
+msgstr "Gladko pisanje"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1501
 msgid "Calligraphy"
-msgstr ""
+msgstr "Kaligrafija"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1503
 msgid "Math & Diagrams"
-msgstr ""
+msgstr "Matematika in diagrami"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1523
-#, fuzzy
 msgid "Arithmetic"
-msgstr "Aritmetična sredina"
+msgstr "Aritmetično"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1524
-#, fuzzy
 msgid "Velocity Gaussian"
-msgstr "Gaussova utežitev na podlagi hitrosti"
+msgstr "Hitrostno Gaussovo"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1529
 msgid "Deadzone"
@@ -2536,7 +2476,6 @@ msgid "Inertia"
 msgstr "Vztrajnost"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1601
-#, fuzzy
 msgid "Averaging Method"
 msgstr "Metoda povprečenja"
 
@@ -2545,73 +2484,64 @@ msgid "Preprocessor"
 msgstr "Predobdelava"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1603
-#, fuzzy
 msgid "Buffer Size"
 msgstr "Velikost medpomnilnika"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1604
 msgid "Sigma"
-msgstr ""
+msgstr "Sigma"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1605
-#, fuzzy
 msgid "Deadzone Radius"
-msgstr "Polmer mrtve cone"
+msgstr "Polmer mrtvega območja"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1606
-#, fuzzy
 msgid "Drag"
-msgstr "Povleci"
+msgstr "Upor"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1607
-#, fuzzy
 msgid "Mass"
 msgstr "Masa"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1611
-#, fuzzy
 msgid "Enable Cusp Detection"
-msgstr "Zaznavanje vrhov"
+msgstr "Omogoči zaznavanje ostrih prelomov"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1611
 msgid "Preserve sharp corners when using deadzone smoothing."
-msgstr ""
+msgstr "Ohrani ostre vogale pri uporabi glajenja z mrtvim območjem."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1614
-#, fuzzy
 msgid "Finalize Stroke Ending"
-msgstr "Dokončaj potezo"
+msgstr "Dokončaj zaključek poteze"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1614
 msgid "Prevent clipped stroke tails during fast writing."
-msgstr ""
+msgstr "Prepreči odrezane konce potez pri hitrem pisanju."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1631
-#, fuzzy
 msgid "Stylus Pressure Sensitivity"
-msgstr "Občutljivost na pritisk"
+msgstr "Občutljivost pisala na pritisk"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1631
 msgid "Vary stroke width naturally based on pen pressure."
-msgstr ""
+msgstr "Naravno spreminjaj širino poteze glede na pritisk peresa."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1637
 msgid "Infer Pressure from Speed"
-msgstr ""
+msgstr "Oceni pritisk iz hitrosti"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1637
 msgid "Simulate pressure variation for mice or non-pressure styluses."
-msgstr ""
+msgstr "Simuliraj spreminjanje pritiska za miške ali pisala brez zaznavanja pritiska."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1648
-#, fuzzy
 msgid "Minimum Pressure"
-msgstr "Najmanjši pritisk:"
+msgstr "Najmanjši pritisk"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1649
-#, fuzzy
 msgid "Pressure Multiplier"
-msgstr "Množitelj tlaka: "
+msgstr "Množitelj pritiska"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1657
 msgid "Touch Drawing"
@@ -2619,42 +2549,37 @@ msgstr "Risanje z dotikom"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1657
 msgid "Allow finger drawing directly on touchscreens."
-msgstr ""
+msgstr "Dovoli risanje s prstom neposredno na zaslonih na dotik."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1660
-#, fuzzy
 msgid "Highlight Cursor Position"
 msgstr "Poudari položaj kazalca"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1660
 msgid "Show a visible halo around the pointer for audiences."
-msgstr ""
+msgstr "Prikaži viden sij okoli kazalca za občinstvo."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1665
-#, fuzzy
 msgid "Dot"
-msgstr "Pikčast"
+msgstr "Pika"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1666
 msgid "Big"
-msgstr ""
+msgstr "Velik"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1667
-#, fuzzy
 msgid "Arrow"
-msgstr "Nariši puščico"
+msgstr "Puščica"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1687
 msgid "Stylus Cursor Type"
-msgstr ""
+msgstr "Vrsta kazalca pisala"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1690
-#, fuzzy
 msgid "Never"
 msgstr "Nikoli"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1691
-#, fuzzy
 msgid "Always"
 msgstr "Vedno"
 
@@ -2663,180 +2588,164 @@ msgid "Hover"
 msgstr ""
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1693
-#, fuzzy
 msgid "Touch"
-msgstr "Zaslon na dotik"
+msgstr "Dotik"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1713
-#, fuzzy
 msgid "Eraser Cursor Visibility"
-msgstr "Vidnost radirke"
+msgstr "Vidnost kazalca radirke"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1723
 msgid "Color Palettes, Display Calibration & Page Layout"
-msgstr ""
+msgstr "Barvne palete, umerjanje zaslona in postavitev strani"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1727
-#, fuzzy
 msgid "Color Palette"
-msgstr "Barvne palete"
+msgstr "Barvna paleta"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1740
-#, fuzzy
 msgid "Display DPI & 100% Zoom Calibration"
-msgstr "Pokaži DPI kalibracijo"
+msgstr "Umerjanje DPI zaslona in 100 % povečave"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1745
 msgid "Detect display DPI automatically"
-msgstr ""
+msgstr "Samodejno zaznaj DPI zaslona"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1791
-#, fuzzy
 msgid "Display DPI"
-msgstr "Pokaži DPI kalibracijo"
+msgstr "DPI zaslona"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1799
-#, fuzzy
 msgid "Unlimited Scrolling"
 msgstr "Neomejeno drsenje"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1799
 msgid "Allow scrolling freely beyond page margins."
-msgstr ""
+msgstr "Dovoli prosto drsenje čez robove strani."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1805
-#, fuzzy
 msgid "Add Vertical Margin Space"
-msgstr "nacpični prostor"
+msgstr "Dodaj navpični prostor roba"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1816
 msgid "Top Space (px)"
-msgstr ""
+msgstr "Zgornji prostor (px)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1817
 msgid "Bottom Space (px)"
-msgstr ""
+msgstr "Spodnji prostor (px)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1823
-#, fuzzy
 msgid "Add Horizontal Margin Space"
-msgstr "Dodaj še več vodoravnega prostora"
+msgstr "Dodaj vodoravni prostor roba"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1834
 msgid "Left Space (px)"
-msgstr ""
+msgstr "Levi prostor (px)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1835
 msgid "Right Space (px)"
-msgstr ""
+msgstr "Desni prostor (px)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1840
 msgid "Disabled"
 msgstr "Onemogočeno"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1841
-#, fuzzy
 msgid "When drawing on last page"
-msgstr "pri risanju na zadnji strani"
+msgstr "Pri risanju na zadnji strani"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1842
-#, fuzzy
 msgid "When scrolling past last page"
-msgstr "ko se pomaknete na konec zadnje strani"
+msgstr "Pri drsenju čez zadnjo stran"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1855
 msgid "Auto-Append Empty Page"
-msgstr ""
+msgstr "Samodejno dodaj prazno stran"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1865
 msgid "Autosave, Drafts & PDF Export"
-msgstr ""
+msgstr "Samodejno shranjevanje, osnutki in izvoz PDF"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1871
 msgid "Crash-Recovery Autosave"
-msgstr ""
+msgstr "Samodejno shranjevanje za obnovitev po sesutju"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1871
 msgid "Periodically creates backup copies of open boards."
-msgstr ""
+msgstr "Občasno ustvari varnostne kopije odprtih tabel."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1874
 msgid "Autosave Interval"
-msgstr ""
+msgstr "Interval samodejnega shranjevanja"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1881
 #, c++-format
 msgid "{1} min"
-msgstr ""
+msgstr "{1} min"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1912
 msgid "Workspace Tab Auto-Save"
-msgstr ""
+msgstr "Samodejno shranjevanje zavihkov delovnega prostora"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1913
 msgid "Automatically save drafts and project tabs when switching or closing."
-msgstr ""
+msgstr "Samodejno shrani osnutke in zavihke projektov ob preklopu ali zapiranju."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1922
 msgid "Default Save Name"
 msgstr "Privzeto ime shranjevanja"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1928
-#, fuzzy
 msgid "Default PDF Export Name"
-msgstr "Privzeto ime za PDF izvoz"
+msgstr "Privzeto ime izvoza PDF"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1931
 msgid "Autoload Companion .srb / .xopp / .xoj for PDFs"
-msgstr ""
+msgstr "Samodejno naloži spremljevalne datoteke .srb / .xopp / .xoj za PDF"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1932
 msgid "Automatically open matching annotation files when loading a PDF."
-msgstr ""
+msgstr "Samodejno odpri ujemajoče se datoteke opomb ob nalaganju PDF-ja."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1935
-#, fuzzy
 msgid "Autoload Most Recent Board on Startup"
-msgstr "Pokaži menijsko vrstico ob zagonu"
+msgstr "Samodejno naloži najnovejšo tablo ob zagonu"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1941
 msgid "PDF Rendering & Zoom"
-msgstr ""
+msgstr "Izrisovanje in povečava PDF"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1946
 msgid "PDF Re-render Zoom Threshold (%)"
-msgstr ""
+msgstr "Prag povečave za ponovni izris PDF (%)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1948
 msgid "Force Zoom to Fit on Document Load"
-msgstr ""
+msgstr "Vsili prilagoditev povečave ob nalaganju dokumenta"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1959
 msgid "Audio Recording & LaTeX Formula Editor"
-msgstr ""
+msgstr "Snemanje zvoka in urejevalnik formul LaTeX"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1964
-#, fuzzy
 msgid "Audio Devices & Storage"
-msgstr "Zvočne naprave"
+msgstr "Zvočne naprave in shramba"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1970
-#, fuzzy
 msgid "Disable Audio Recording & Playback"
-msgstr "Zvočni posnetek"
+msgstr "Onemogoči snemanje in predvajanje zvoka"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1985
 msgid "Select folder for audio recordings"
-msgstr ""
+msgstr "Izberite mapo za zvočne posnetke"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1989
-#, fuzzy
 msgid "Recordings Folder"
-msgstr "Kvaliteta snemanja"
+msgstr "Mapa posnetkov"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1995
 #: ../src/core/gui/SersifSettingsModal.cpp:2006
-#, fuzzy
 msgid "System default"
 msgstr "Sistemsko privzeto"
 
@@ -2853,71 +2762,60 @@ msgid "Sample Rate"
 msgstr "Hitrost vzorčenja"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2046
-#, fuzzy
 msgid "Playback Gain"
-msgstr "Nastavitve predvajanja"
+msgstr "Ojačanje predvajanja"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2047
-#, fuzzy
 msgid "Default Seek Step (s)"
-msgstr "Privzeti čas iskanja (v sekundah)"
+msgstr "Privzeti korak previjanja (s)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2054
-#, fuzzy
 msgid "Audio"
 msgstr "Zvok"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2055
 msgid "Audio recording support is disabled in this build."
-msgstr ""
+msgstr "Podpora za snemanje zvoka je v tej različici onemogočena."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2061
-#, fuzzy
 msgid "LaTeX Formula Settings"
-msgstr "Nastavitve izvršljivega programa LaTeX"
+msgstr "Nastavitve formul LaTeX"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2078
 msgid "Keyboard Shortcuts & Toolbars"
-msgstr ""
+msgstr "Tipkovne bližnjice in orodne vrstice"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2082
-#, fuzzy
 msgid "Toggle Fullscreen Mode"
-msgstr "Preklopi na celozaslonski način"
+msgstr "Preklopi celozaslonski način"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2083
-#, fuzzy
 msgid "Save Active Board"
-msgstr "Sersif Board"
+msgstr "Shrani aktivno tablo"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2084
 msgid "Undo or Redo Last Action"
-msgstr ""
+msgstr "Razveljavi ali uveljavi zadnje dejanje"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2085
 msgid "Zoom In or Out on Canvas"
-msgstr ""
+msgstr "Povečaj ali pomanjšaj platno"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2086
-#, fuzzy
 msgid "Open Settings"
-msgstr "Nastavitve:"
+msgstr "Odpri nastavitve"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2093
-msgid ""
-"Sersif Board — Interactive whiteboard studio. Manage toolbar layouts or view "
-"application information below."
-msgstr ""
+msgid "Sersif Board — Interactive whiteboard studio. Manage toolbar layouts or view application information below."
+msgstr "Sersif Board — interaktivni studio bele table. Spodaj upravljajte postavitve orodnih vrstic ali si oglejte informacije o aplikaciji."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2099
-#, fuzzy
 msgid "Manage Toolbars..."
-msgstr "Upravljaj orodne vrstice"
+msgstr "Upravljaj orodne vrstice..."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2116
-#, fuzzy
 msgid "Customize Toolbars..."
-msgstr "Prilagajanje orodnih vrstic"
+msgstr "Prilagodi orodne vrstice..."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2137
 msgid "About Sersif Board"
@@ -2925,11 +2823,11 @@ msgstr "O Sersif Board"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2161
 msgid "Changes are saved and applied to your workspace when closing."
-msgstr ""
+msgstr "Spremembe se ob zapiranju shranijo in uveljavijo v vašem delovnem prostoru."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2165
 msgid "Done"
-msgstr ""
+msgstr "Končano"
 
 #: ../src/core/gui/sidebar/indextree/SidebarIndexPage.cpp:169
 msgid "Contents"
@@ -2951,57 +2849,55 @@ msgstr "Predogled strani"
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:253
 #: ../src/core/gui/sidebar/Sidebar.cpp:71
 msgid "Explorer"
-msgstr ""
+msgstr "Raziskovalec"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:136
 msgid "New board (.srb)"
-msgstr ""
+msgstr "Nova tabla (.srb)"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:138
-#, fuzzy
 msgid "New Folder"
-msgstr "Mapa za shranjevanje"
+msgstr "Nova mapa"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:141
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:926
 msgid "Refresh"
-msgstr ""
+msgstr "Osveži"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:142
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:600
-#, fuzzy
 msgid "Open Folder"
-msgstr "Odpri datoteko"
+msgstr "Odpri mapo"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:469
 msgid "New name..."
-msgstr ""
+msgstr "Novo ime..."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:473
 msgid "Folder name..."
-msgstr ""
+msgstr "Ime mape..."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:473
 msgid "Board name..."
-msgstr ""
+msgstr "Ime table..."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:553
 msgid "An item with this name already exists."
-msgstr ""
+msgstr "Element s tem imenom že obstaja."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:562
-#, fuzzy, c++-format
+#, c++-format
 msgid "Unable to rename: {1}"
-msgstr "Ni mogoče predvajati zvočnega posnetka {1}"
+msgstr "Ni mogoče preimenovati: {1}"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:624
 #, c++-format
 msgid "Permanently delete \"{1}\"?"
-msgstr ""
+msgstr "Trajno izbrišem »{1}«?"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:626
 msgid "Confirm"
-msgstr ""
+msgstr "Potrdi"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:627
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:970
@@ -3011,36 +2907,36 @@ msgid "Delete"
 msgstr "Izbriši"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:643
-#, fuzzy, c++-format
+#, c++-format
 msgid "Unable to delete: {1}"
-msgstr "Neuspešno brisanje datoteke: {1}"
+msgstr "Ni mogoče izbrisati: {1}"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:674
 msgid "Unable to paste a folder inside itself."
-msgstr ""
+msgstr "Mape ni mogoče prilepiti vanjo samo."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:706
-#, fuzzy, c++-format
+#, c++-format
 msgid "Unable to paste: {1}"
-msgstr "Pomaknite se na stran {1}"
+msgstr "Ni mogoče prilepiti: {1}"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:733
 #, c++-format
 msgid "An item named \"{1}\" already exists in this folder."
-msgstr ""
+msgstr "Element z imenom »{1}« že obstaja v tej mapi."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:745
-#, fuzzy, c++-format
+#, c++-format
 msgid "Unable to move: {1}"
-msgstr "Ni mogoče predvajati zvočnega posnetka {1}"
+msgstr "Ni mogoče premakniti: {1}"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:919
 msgid "New Board..."
-msgstr ""
+msgstr "Nova tabla..."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:920
 msgid "New Folder..."
-msgstr ""
+msgstr "Nova mapa..."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:923
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:959
@@ -3051,11 +2947,11 @@ msgstr "Prilepi"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:954
 msgid "New Board Here..."
-msgstr ""
+msgstr "Nova tabla tukaj..."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:955
 msgid "New Folder Here..."
-msgstr ""
+msgstr "Nova mapa tukaj..."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:957
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:391
@@ -3064,11 +2960,11 @@ msgstr "Kopiraj"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:961
 msgid "Rename..."
-msgstr ""
+msgstr "Preimenuj..."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:962
 msgid "Reveal in File Explorer"
-msgstr ""
+msgstr "Prikaži v Raziskovalcu datotek"
 
 #: ../src/core/gui/sidebar/Sidebar.cpp:72
 #, fuzzy
@@ -3178,9 +3074,8 @@ msgstr ""
 "Orodne vrstice ne bodo na voljo"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:371
-#, fuzzy
 msgid "New Board"
-msgstr "Sersif Board"
+msgstr "Nova tabla"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:375
 msgid "Print"
@@ -3241,7 +3136,7 @@ msgstr "Nazaj"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:426
 msgid "Jump back"
-msgstr ""
+msgstr "Skoči nazaj"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:427
 msgid "Go to page"
@@ -3249,7 +3144,7 @@ msgstr "Pojdi na stran"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:429
 msgid "Jump forward"
-msgstr ""
+msgstr "Skoči naprej"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:430
 msgid "Next"
@@ -3288,28 +3183,24 @@ msgid "Standard"
 msgstr "Običajno"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:460
-#, fuzzy
 msgid "Delete Stroke"
 msgstr "Izbriši potezo"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:466
 msgid "Solid Line"
-msgstr ""
+msgstr "Polna črta"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:468
-#, fuzzy
 msgid "Dashed Line"
-msgstr "Črtkano"
+msgstr "Črtkana črta"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:470
-#, fuzzy
 msgid "Dash-Dot Line"
-msgstr "Črtkano-pikčast"
+msgstr "Črta-pika"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:472
-#, fuzzy
 msgid "Dotted Line"
-msgstr "Pikčast"
+msgstr "Pikčasta črta"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:479
 msgid "Add/Edit Link"
@@ -3372,19 +3263,19 @@ msgstr "Predvajaj predmet"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:524
 msgid "Justify text"
-msgstr ""
+msgstr "Obojestransko poravnaj besedilo"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:526
 msgid "Align text to the left"
-msgstr ""
+msgstr "Poravnaj besedilo levo"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:528
 msgid "Center text"
-msgstr ""
+msgstr "Sredini besedilo"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:530
 msgid "Align text to the right"
-msgstr ""
+msgstr "Poravnaj besedilo desno"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:533
 msgid "Record Audio / Stop Recording"
@@ -5389,3 +5280,1139 @@ msgstr "Xournal beležka"
 #: ../resources-templates/ma.sersifacademie.sersifboard.xml.in:16
 msgid "Sersif Board page template file"
 msgstr "Predloga Sersif Board beležke"
+
+#: src/core/control/settings/SettingsEnums.cpp:86
+msgid "Fluent Emoji"
+msgstr "Fluent Emoji"
+
+#: src/core/control/settings/SettingsEnums.cpp:87
+msgid "Vibrant glossy full-color emoji and studio icons"
+msgstr "Živahni sijoči barvni emodžiji in studijske ikone"
+
+#: src/core/control/settings/SettingsEnums.cpp:88
+msgid "Apple SF Pro"
+msgstr "Apple SF Pro"
+
+#: src/core/control/settings/SettingsEnums.cpp:88
+msgid "SF Style"
+msgstr "Slog SF"
+
+#: src/core/control/settings/SettingsEnums.cpp:89
+msgid "Clean Apple SF Symbols-inspired geometric icons"
+msgstr "Čiste geometrijske ikone po navdihu Apple SF Symbols"
+
+#: src/core/control/settings/SettingsEnums.cpp:90
+msgid "Studio Color"
+msgstr "Studijske barve"
+
+#: src/core/control/settings/SettingsEnums.cpp:90
+msgid "Duotone"
+msgstr "Dvotonski"
+
+#: src/core/control/settings/SettingsEnums.cpp:91
+msgid "Bold flat modern geometric vector icons with duotone fills"
+msgstr "Izrazite ploske sodobne vektorske ikone z dvotonskim polnilom"
+
+#: src/core/control/settings/SettingsEnums.cpp:92
+msgid "Minimal Line"
+msgstr "Minimalna črta"
+
+#: src/core/control/settings/SettingsEnums.cpp:92
+msgid "Outline"
+msgstr "Obris"
+
+#: src/core/control/settings/SettingsEnums.cpp:93
+msgid "Ultra-clean 2px technical blueprint outline icons"
+msgstr "Izjemno čiste 2px tehnične obrisne ikone"
+
+#: src/core/control/settings/SettingsEnums.cpp:94
+msgid "Playful Emoji"
+msgstr "Igrivi emodžiji"
+
+#: src/core/control/settings/SettingsEnums.cpp:94
+msgid "Classroom"
+msgstr "Učilnica"
+
+#: src/core/control/settings/SettingsEnums.cpp:95
+msgid "Warm classroom-friendly sticker and badge emoji icons"
+msgstr "Tople učilnici prijazne nalepke in ikone emodžijev"
+
+#: src/core/control/BoardTemplateCatalog.cpp:9
+msgid "Greenboard"
+msgstr "Zelena tabla"
+
+#: src/core/control/BoardTemplateCatalog.cpp:10
+msgid "Classic green chalkboard"
+msgstr "Klasična zelena šolska tabla"
+
+#: src/core/control/BoardTemplateCatalog.cpp:19
+msgid "Blackboard"
+msgstr "Črna tabla"
+
+#: src/core/control/BoardTemplateCatalog.cpp:20
+msgid "Dark slate chalkboard"
+msgstr "Temna skrilasta šolska tabla"
+
+#: src/core/control/BoardTemplateCatalog.cpp:29
+msgid "Scientific Grid"
+msgstr "Znanstvena mreža"
+
+#: src/core/control/BoardTemplateCatalog.cpp:30
+msgid "5mm engineering & math grid"
+msgstr "5 mm inženirska in matematična mreža"
+
+#: src/core/control/BoardTemplateCatalog.cpp:39
+msgid "3D Isometric"
+msgstr "3D izometrična"
+
+#: src/core/control/BoardTemplateCatalog.cpp:40
+msgid "Triangular 3D geometry grid"
+msgstr "Trikotna 3D geometrijska mreža"
+
+#: src/core/control/BoardTemplateCatalog.cpp:49
+msgid "Lined"
+msgstr "Črtasti"
+
+#: src/core/control/BoardTemplateCatalog.cpp:50
+msgid "Ruled notebook with margin"
+msgstr "Črtast zvezek z robom"
+
+#: src/core/control/BoardTemplateCatalog.cpp:60
+msgid "Minimal 5mm dot matrix"
+msgstr "Minimalna 5 mm točkovna mreža"
+
+#: src/core/control/BoardTemplateCatalog.cpp:70
+msgid "Clean bright studio surface"
+msgstr "Čista svetla studijska površina"
+
+#: src/core/control/Control.cpp:3281
+msgid "Sersif Board is up to date"
+msgstr "Sersif Board je posodobljen"
+
+#: src/core/control/Control.cpp:3282
+#, c++-format
+msgid "You are running the latest version ({1})."
+msgstr "Uporabljate najnovejšo različico ({1})."
+
+#: src/core/control/Control.cpp:3286
+msgid "Update Check Failed"
+msgstr "Preverjanje posodobitev ni uspelo"
+
+#: src/core/control/Control.cpp:3287
+#, c++-format
+msgid "Could not check for updates: {1}"
+msgstr "Ni bilo mogoče preveriti posodobitev: {1}"
+
+#: src/core/gui/dialog/LanguageConfigGui.cpp:717
+msgid "Search languages..."
+msgstr "Iskanje jezikov..."
+
+#: src/core/gui/dialog/LanguageConfigGui.cpp:720
+msgid "No matching language"
+msgstr "Ni ujemajočega se jezika"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:16
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:19
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:22
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:24
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:27
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:29
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:32
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:35
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:38
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:40
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:43
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:45
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:47
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:50
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:52
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:54
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:56
+msgid "Writing & Ink"
+msgstr "Pisanje in črnilo"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:17
+msgid "Draw smooth freehand ink strokes with pressure and stabilizer support"
+msgstr "Rišite gladke prostoročne poteze s podporo za pritisk in stabilizator"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:20
+msgid "Set the pen stroke style to a solid continuous line"
+msgstr "Nastavi slog poteze peresa na polno neprekinjeno črto"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:23
+msgid "Set the pen stroke style to evenly spaced dashes"
+msgstr "Nastavi slog poteze peresa na enakomerno razmaknjene črtice"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:25
+msgid "Set the pen stroke style to alternating dashes and dots"
+msgstr "Nastavi slog poteze peresa na izmenične črtice in pike"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:28
+msgid "Set the pen stroke style to a dotted pattern"
+msgstr "Nastavi slog poteze peresa na pikčasti vzorec"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:30
+msgid "Highlight text and diagrams with semi-transparent ink"
+msgstr "Označite besedilo in diagrame s polprosojnim črnilom"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:32
+msgid "Laser Pointer"
+msgstr "Laserski kazalnik"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:33
+msgid "Temporary fading pointer trail for live presentations"
+msgstr "Začasna bledeča sled kazalnika za predstavitve v živo"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:36
+msgid "Erase parts of strokes or delete entire strokes at once"
+msgstr "Izbrišite dele potez ali odstranite celotne poteze hkrati"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:39
+msgid "Toggle interior color fill for closed strokes and shapes"
+msgstr "Preklopi barvno polnilo notranjosti za zaprte poteze in oblike"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:41
+msgid "Adjust the transparency level of filled strokes and highlights"
+msgstr "Prilagodite raven prosojnosti zapolnjenih potez in označb"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:44
+msgid "Switch active tool to extra-thin stroke width"
+msgstr "Preklopi aktivno orodje na zelo tanko debelino poteze"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:45
+msgid "Switch active tool to fine stroke width"
+msgstr "Preklopi aktivno orodje na tanko debelino poteze"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:48
+msgid "Switch active tool to balanced medium stroke width"
+msgstr "Preklopi aktivno orodje na srednjo debelino poteze"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:50
+msgid "Switch active tool to bold thick stroke width"
+msgstr "Preklopi aktivno orodje na debelo debelino poteze"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:53
+msgid "Switch active tool to extra-thick stroke width"
+msgstr "Preklopi aktivno orodje na zelo debelo debelino poteze"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:54
+msgid "Custom Color Picker"
+msgstr "Izbirnik barv po meri"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:55
+msgid "Open the full color chooser dialog for any custom ink color"
+msgstr "Odprite celotno pogovorno okno za izbiro poljubne barve črnila"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:57
+msgid "Quickly restore your configured default writing tool preset"
+msgstr "Hitro obnovite privzeto prednastavitev pisalnega orodja"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:63
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:66
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:69
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:71
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:73
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:75
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:77
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:80
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:83
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:85
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:88
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:91
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:94
+msgid "Shapes, Geometry & Snapping"
+msgstr "Oblike, geometrija in pripenjanje"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:63
+msgid "Shapes & Drawing Mode"
+msgstr "Oblike in način risanja"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:64
+msgid "Dropdown selector for rectangles, ellipses, arrows, lines, and splines"
+msgstr "Spustni meni za pravokotnike, elipse, puščice, črte in krivulje"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:67
+msgid "Automatically convert rough hand-drawn shapes into crisp geometry"
+msgstr "Samodejno pretvorite grobo narisane oblike v natančno geometrijo"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:69
+msgid "Ruler / Straight Line"
+msgstr "Ravnilo / Ravna črta"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:70
+msgid "Draw perfectly straight ruled lines between two points"
+msgstr "Rišite popolnoma ravne črte med dvema točkama"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:71
+msgid "Rectangle"
+msgstr "Pravokotnik"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:72
+msgid "Draw clean axis-aligned rectangles and squares"
+msgstr "Rišite čiste pravokotnike in kvadrate, poravnane z osmi"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:73
+msgid "Ellipse / Circle"
+msgstr "Elipsa / Krog"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:74
+msgid "Draw smooth ellipses and circles on the board"
+msgstr "Rišite gladke elipse in kroge na tabli"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:76
+msgid "Draw single-headed directional arrows for diagrams"
+msgstr "Rišite enosmerne puščice za diagrame"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:77
+msgid "Double Arrow"
+msgstr "Dvojna puščica"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:78
+msgid "Draw double-headed arrows showing spans or bidirectional links"
+msgstr "Rišite dvosmerne puščice za prikaz razponov ali dvosmernih povezav"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:80
+msgid "Coordinate System"
+msgstr "Koordinatni sistem"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:81
+msgid "Insert perpendicular X/Y coordinate axes with one drag"
+msgstr "Vstavite pravokotni koordinatni osi X/Y z enim potegom"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:83
+msgid "Spline Curve"
+msgstr "Zlepna krivulja"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:84
+msgid "Construct smooth multi-point Bezier spline curves"
+msgstr "Ustvarite gladke večtočkovne Bézierjeve krivulje"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:85
+msgid "Setsquare & Protractor"
+msgstr "Trikotnik in kotomer"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:86
+msgid "On-canvas ruler, setsquare, and protractor overlay for precise angles"
+msgstr "Prekrivno ravnilo, trikotnik in kotomer na platnu za natančne kote"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:88
+msgid "Geometry Compass"
+msgstr "Šestilo"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:89
+msgid "On-canvas compass overlay for drawing exact arcs and circles"
+msgstr "Prekrivno šestilo na platnu za risanje natančnih lokov in krogov"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:92
+msgid "Snap rotated selections and geometry guides to standard angles"
+msgstr "Pripni zavrtene izbore in geometrijska vodila na standardne kote"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:95
+msgid "Snap drawn points and moved objects to the background grid"
+msgstr "Pripni narisane točke in premaknjene predmete na mrežo ozadja"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:101
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:104
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:107
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:109
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:112
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:115
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:118
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:121
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:123
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:126
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:129
+msgid "Selection, PDF & Space"
+msgstr "Izbira, PDF in prostor"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:101
+msgid "Selection Modes"
+msgstr "Načini izbire"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:102
+msgid "Dropdown selector for rectangle, lasso, multi-layer, and object selection"
+msgstr "Spustni izbirnik za pravokotni, laso, večplastni in predmetni izbor"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:105
+msgid "Select strokes and elements inside a rectangular region"
+msgstr "Izberite poteze in elemente znotraj pravokotnega območja"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:107
+msgid "Select Region (Lasso)"
+msgstr "Izberi območje (Laso)"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:108
+msgid "Draw a freeform lasso boundary to select elements"
+msgstr "Narišite prostoročni obris z lasom za izbiro elementov"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:110
+msgid "Select elements across all visible layers inside a rectangle"
+msgstr "Izberite elemente na vseh vidnih plasteh znotraj pravokotnika"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:112
+msgid "Select Multi-Layer Lasso"
+msgstr "Večplastna izbira z lasom"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:113
+msgid "Freeform lasso selection spanning all visible layers"
+msgstr "Prostoročna izbira z lasom prek vseh vidnih plasti"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:116
+msgid "Click to select individual images, text boxes, or shapes"
+msgstr "Kliknite za izbiro posameznih slik, besedilnih polj ali oblik"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:119
+msgid "Insert or remove vertical space by shifting strokes down or up"
+msgstr "Vstavite ali odstranite navpični prostor s premikom potez navzdol ali navzgor"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:121
+msgid "Hand / Pan"
+msgstr "Roka / Premik"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:122
+msgid "Pan and scroll around the canvas without drawing"
+msgstr "Premikajte in drsajte po platnu brez risanja"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:123
+msgid "PDF Text Selection"
+msgstr "Izbira besedila PDF"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:124
+msgid "Dropdown to select linear or rectangular text from PDF backgrounds"
+msgstr "Spustni meni za linijsko ali pravokotno izbiro besedila iz ozadja PDF"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:127
+msgid "Highlight and copy text linearly from an underlying PDF page"
+msgstr "Označite in kopirajte besedilo linijsko s spodnje strani PDF"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:130
+msgid "Select PDF text enclosed within a rectangular area"
+msgstr "Izberite besedilo PDF znotraj pravokotnega območja"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:136
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:139
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:142
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:144
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:146
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:148
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:150
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:152
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:154
+msgid "Content, Text & LaTeX"
+msgstr "Vsebina, besedilo in LaTeX"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:136
+msgid "Text Box"
+msgstr "Besedilno polje"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:137
+msgid "Insert and edit formatted text annotations on the board"
+msgstr "Vstavite in urejajte oblikovane besedilne opombe na tabli"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:139
+msgid "LaTeX Formula"
+msgstr "Formula LaTeX"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:140
+msgid "Render mathematical equations and formulas using LaTeX"
+msgstr "Izrišite matematične enačbe in formule z uporabo LaTeXa"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:142
+msgid "Insert Image"
+msgstr "Vstavi sliko"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:143
+msgid "Place PNG, JPEG, or SVG images onto the current page"
+msgstr "Postavite slike PNG, JPEG ali SVG na trenutno stran"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:144
+msgid "Insert Link"
+msgstr "Vstavi povezavo"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:145
+msgid "Attach clickable internal page or web hyperlinks"
+msgstr "Pripnite klikljive notranje povezave strani ali spletne povezave"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:146
+msgid "Font Selector"
+msgstr "Izbirnik pisave"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:147
+msgid "Choose font family and size for text annotations"
+msgstr "Izberite družino in velikost pisave za besedilne opombe"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:148
+msgid "Align Text Left"
+msgstr "Poravnaj besedilo levo"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:149
+msgid "Left-align paragraphs in the active text box"
+msgstr "Poravnaj odstavke levo v aktivnem besedilnem polju"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:150
+msgid "Center Text"
+msgstr "Sredini besedilo"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:151
+msgid "Center-align paragraphs in the active text box"
+msgstr "Sredinsko poravnaj odstavke v aktivnem besedilnem polju"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:152
+msgid "Align Text Right"
+msgstr "Poravnaj besedilo desno"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:153
+msgid "Right-align paragraphs in the active text box"
+msgstr "Poravnaj odstavke desno v aktivnem besedilnem polju"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:154
+msgid "Justify Text"
+msgstr "Obojestransko poravnaj besedilo"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:155
+msgid "Justify text evenly across the width of the text box"
+msgstr "Enakomerno poravnaj besedilo po celotni širini besedilnega polja"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:161
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:164
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:167
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:169
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:171
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:173
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:175
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:177
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:180
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:183
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:185
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:187
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:189
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:191
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:194
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:196
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:199
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:202
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:205
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:207
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:210
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:212
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:215
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:217
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:220
+msgid "View, Navigation & Pages"
+msgstr "Pogled, krmarjenje in strani"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:161
+msgid "Page Number Spinner"
+msgstr "Številčnik strani"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:162
+msgid "Display current page count and jump directly to any page number"
+msgstr "Prikaže trenutno število strani in omogoča neposreden skok na želeno stran"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:164
+msgid "Layer Selector"
+msgstr "Izbirnik plasti"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:165
+msgid "Switch active drawing layer and toggle layer visibility"
+msgstr "Preklopite aktivno risalno plast in njeno vidnost"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:167
+msgid "First Page"
+msgstr "Prva stran"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:168
+msgid "Jump to the first page of the board"
+msgstr "Skoči na prvo stran table"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:169
+msgid "Previous Page"
+msgstr "Prejšnja stran"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:170
+msgid "Navigate to the previous page"
+msgstr "Pomakni se na prejšnjo stran"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:171
+msgid "Next Page"
+msgstr "Naslednja stran"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:172
+msgid "Navigate to the next page"
+msgstr "Pomakni se na naslednjo stran"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:173
+msgid "Last Page"
+msgstr "Zadnja stran"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:174
+msgid "Jump to the last page of the board"
+msgstr "Skoči na zadnjo stran table"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:176
+msgid "Open a quick dialog to jump to a specific page number"
+msgstr "Odpri hitro okno za skok na določeno številko strani"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:177
+msgid "Next Annotated Page"
+msgstr "Naslednja stran z opombami"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:178
+msgid "Jump to the next page that contains ink or annotations"
+msgstr "Skoči na naslednjo stran, ki vsebuje poteze ali opombe"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:180
+msgid "Navigate Back"
+msgstr "Nazaj"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:181
+msgid "Return to the previous location in navigation history"
+msgstr "Vrni se na prejšnje mesto v zgodovini krmarjenja"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:183
+msgid "Navigate Forward"
+msgstr "Naprej"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:184
+msgid "Step forward in navigation history"
+msgstr "Pomakni se naprej v zgodovini krmarjenja"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:185
+msgid "Previous Layer"
+msgstr "Prejšnja plast"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:186
+msgid "Activate the layer below the current layer"
+msgstr "Aktiviraj plast pod trenutno plastjo"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:187
+msgid "Next Layer"
+msgstr "Naslednja plast"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:188
+msgid "Activate the layer above the current layer"
+msgstr "Aktiviraj plast nad trenutno plastjo"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:189
+msgid "Top Layer"
+msgstr "Vrhnja plast"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:190
+msgid "Jump directly to the topmost layer on the page"
+msgstr "Skoči neposredno na vrhnjo plast na strani"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:191
+msgid "Insert Page"
+msgstr "Vstavi stran"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:192
+msgid "Insert a new blank or templated page after the current page"
+msgstr "Vstavi novo prazno ali predložno stran za trenutno stranjo"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:194
+msgid "Delete Page"
+msgstr "Izbriši stran"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:195
+msgid "Remove the current page from the document"
+msgstr "Odstrani trenutno stran iz dokumenta"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:196
+msgid "Paired Pages"
+msgstr "Dve strani skupaj"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:197
+msgid "Display two pages side by side like an open notebook"
+msgstr "Prikaži dve strani drugo ob drugi kot odprt zvezek"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:199
+msgid "Presentation Mode"
+msgstr "Način predstavitve"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:200
+msgid "Switch to clean distraction-free presentation layout"
+msgstr "Preklopi v čist predstavitveni pogled brez motenj"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:202
+#: src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:639
+msgid "Spotlight Mode"
+msgstr "Način žarometa"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:203
+msgid "Dim the board around the cursor to highlight focus areas"
+msgstr "Zatemni tablo okoli kazalca za poudarek izbranega območja"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:205
+msgid "Zoom 100%"
+msgstr "Povečava 100 %"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:206
+msgid "Reset canvas magnification to actual 100% scale"
+msgstr "Ponastavi povečavo platna na dejansko merilo 100 %"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:207
+msgid "Zoom Fit to Screen"
+msgstr "Prilagodi zaslonu"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:208
+msgid "Automatically fit the page width within the viewport"
+msgstr "Samodejno prilagodi širino strani pogledu"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:211
+msgid "Decrease canvas zoom level by one step"
+msgstr "Zmanjšaj povečavo platna za en korak"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:213
+msgid "Continuous interactive slider for smooth zoom control"
+msgstr "Zvezni interaktivni drsnik za gladko prilagajanje povečave"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:216
+msgid "Increase canvas zoom level by one step"
+msgstr "Povečaj povečavo platna za en korak"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:218
+msgid "Toggle fullscreen mode with floating presenter dock"
+msgstr "Preklopi celozaslonski način s plavajočo ploščo za predavatelja"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:220
+msgid "Toggle Sidebar"
+msgstr "Preklopi stransko vrstico"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:221
+msgid "Show or hide the explorer, pages, and layers sidebar"
+msgstr "Prikaži ali skrij stransko vrstico raziskovalca, strani in plasti"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:227
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:229
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:232
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:234
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:237
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:239
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:241
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:243
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:245
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:247
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:249
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:251
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:253
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:256
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:258
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:261
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:264
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:267
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:269
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:272
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:275
+msgid "File, Edit & Audio"
+msgstr "Datoteka, urejanje in zvok"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:228
+msgid "Create a new blank board document"
+msgstr "Ustvari nov prazen dokument table"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:229
+msgid "Open File"
+msgstr "Odpri datoteko"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:230
+msgid "Open an existing .srb, .xopp, .xoj, or PDF document"
+msgstr "Odpri obstoječ dokument .srb, .xopp, .xoj ali PDF"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:233
+msgid "Save changes to the active board document"
+msgstr "Shrani spremembe v aktivni dokument table"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:235
+msgid "Export the current board and annotations as a PDF file"
+msgstr "Izvozi trenutno tablo in opombe kot datoteko PDF"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:238
+msgid "Print the current document pages"
+msgstr "Natisni strani trenutnega dokumenta"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:240
+msgid "Revert the most recent drawing or editing action"
+msgstr "Razveljavi zadnje dejanje risanja ali urejanja"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:242
+msgid "Reapply an undone drawing or editing action"
+msgstr "Uveljavi razveljavljeno dejanje risanja ali urejanja"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:244
+msgid "Cut the active selection to the clipboard"
+msgstr "Izreži aktivni izbor v odložišče"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:246
+msgid "Copy the active selection to the clipboard"
+msgstr "Kopiraj aktivni izbor v odložišče"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:248
+msgid "Paste strokes, text, or images from the clipboard"
+msgstr "Prilepi poteze, besedilo ali slike iz odložišča"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:250
+msgid "Find text within PDF backgrounds and text annotations"
+msgstr "Poišči besedilo v ozadjih PDF in besedilnih opombah"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:251
+msgid "Delete Selection"
+msgstr "Izbriši izbor"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:252
+msgid "Delete the currently selected objects or strokes"
+msgstr "Izbriši trenutno izbrane predmete ali poteze"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:254
+msgid "Toggle finger touch input between drawing and panning"
+msgstr "Preklopi vnos s prstom med risanjem in premikanjem"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:257
+msgid "Switch or manage saved toolbar layout presets"
+msgstr "Preklapljaj ali upravljaj shranjene postavitve orodne vrstice"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:259
+msgid "Open drag-and-drop toolbar customization dialog"
+msgstr "Odpri pogovorno okno za prilagoditev orodne vrstice s povleci in spusti"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:261
+msgid "Record Audio"
+msgstr "Snemaj zvok"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:262
+msgid "Start or stop synchronized voice recording for notes"
+msgstr "Začni ali ustavi sinhronizirano snemanje glasu za opombe"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:264
+msgid "Pause / Resume Audio"
+msgstr "Premor / Nadaljuj zvok"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:265
+msgid "Pause or resume playback of recorded audio notes"
+msgstr "Začasno ustavi ali nadaljuj predvajanje posnetih zvočnih opomb"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:267
+msgid "Stop Audio Playback"
+msgstr "Ustavi predvajanje zvoka"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:268
+msgid "Stop active audio note playback"
+msgstr "Ustavi aktivno predvajanje zvočne opombe"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:269
+msgid "Seek Audio Backwards"
+msgstr "Previj zvok nazaj"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:270
+msgid "Jump backwards in the current audio recording"
+msgstr "Skoči nazaj v trenutnem zvočnem posnetku"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:272
+msgid "Seek Audio Forwards"
+msgstr "Previj zvok naprej"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:273
+msgid "Jump forwards in the current audio recording"
+msgstr "Skoči naprej v trenutnem zvočnem posnetku"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:275
+msgid "Play Audio Object"
+msgstr "Predvajaj zvočni predmet"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:276
+msgid "Play the audio clip linked to a selected stroke or note"
+msgstr "Predvajaj zvočni posnetek, povezan z izbrano potezo ali opombo"
+
+#: src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:633
+msgid "Setsquare"
+msgstr "Trikotnik"
+
+#: src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:634
+msgid "Compass"
+msgstr "Šestilo"
+
+#: src/core/gui/FloatingSelectionBar.cpp:201
+msgid "Change Color"
+msgstr "Spremeni barvo"
+
+#: src/core/gui/FloatingSelectionBar.cpp:235
+msgid "Duplicate"
+msgstr "Podvoji"
+
+#: src/core/gui/FloatingSelectionBar.cpp:263
+msgid "Rotate +90°"
+msgstr "Zavrti za +90°"
+
+#: src/core/gui/FloatingSelectionBar.cpp:306
+msgid "Flip Horizontal"
+msgstr "Zrcali vodoravno"
+
+#: src/core/gui/FloatingSelectionBar.cpp:349
+msgid "Flip Vertical"
+msgstr "Zrcali navpično"
+
+#: src/core/gui/FloatingSelectionBar.cpp:405
+#: src/core/gui/FloatingSelectionBar.cpp:721
+msgid "Lock selection"
+msgstr "Zakleni izbor"
+
+#: src/core/gui/FloatingSelectionBar.cpp:530
+msgid "Custom…"
+msgstr "Po meri…"
+
+#: src/core/gui/FloatingSelectionBar.cpp:721
+msgid "Unlock selection"
+msgstr "Odkleni izbor"
+
+#: src/core/gui/MainWindow.cpp:1202 src/core/gui/MainWindow.cpp:1308
+#: src/core/gui/SersifSettingsModal.cpp:2145
+#: src/core/gui/SersifSettingsModal.cpp:2162
+msgid "Spotlight Mode (F8)"
+msgstr "Način žarometa (F8)"
+
+#: src/core/gui/MainWindow.cpp:2429
+#, c++-format
+msgid "A new version of Sersif Board ({1}) is available! (Current: {2})"
+msgstr "Na voljo je nova različica Sersif Board ({1})! (Trenutna: {2})"
+
+#: src/core/gui/MainWindow.cpp:2436
+msgid "Open Releases Page"
+msgstr "Odpri stran z izdajami"
+
+#: src/core/gui/MainWindow.cpp:2438
+msgid "Dismiss"
+msgstr "Opusti"
+
+#: src/core/gui/NewBoardHub.cpp:372
+msgid "New Board & Templates"
+msgstr "Nova tabla in predloge"
+
+#: src/core/gui/NewBoardHub.cpp:375
+msgid "Pick a surface template for your new board or reopen a recent file."
+msgstr "Izberite predlogo površine za novo tablo ali znova odprite nedavno datoteko."
+
+#: src/core/gui/NewBoardHub.cpp:385
+msgid "Start with blank board (Esc)"
+msgstr "Začni s prazno tablo (Esc)"
+
+#: src/core/gui/NewBoardHub.cpp:406
+msgid "Board Templates"
+msgstr "Predloge tabel"
+
+#: src/core/gui/NewBoardHub.cpp:468
+msgid "Recent Files"
+msgstr "Nedavne datoteke"
+
+#: src/core/gui/NewBoardHub.cpp:474
+msgid "Open File..."
+msgstr "Odpri datoteko..."
+
+#: src/core/gui/NewBoardHub.cpp:558
+msgid "No recent files yet — choose a board template above or open a file."
+msgstr "Še ni nedavnih datotek — izberite predlogo table zgoraj ali odprite datoteko."
+
+#: src/core/gui/SersifSettingsModal.cpp:1298
+msgid "Restore Window (F11)"
+msgstr "Obnovi okno (F11)"
+
+#: src/core/gui/SersifSettingsModal.cpp:1315
+#: src/core/gui/SersifSettingsModal.cpp:1674
+msgid "Maximize (F11)"
+msgstr "Povečaj okno (F11)"
+
+#: src/core/gui/SersifSettingsModal.cpp:1375
+#: src/core/gui/SersifSettingsModal.cpp:2244
+msgid "Visible"
+msgstr "Vidno"
+
+#: src/core/gui/SersifSettingsModal.cpp:1375
+#: src/core/gui/SersifSettingsModal.cpp:2245
+msgid "Hidden"
+msgstr "Skrito"
+
+#: src/core/gui/SersifSettingsModal.cpp:1396
+#, c++-format
+msgid "Visible on toolbar: {1} / {2} tools"
+msgstr "Vidno v orodni vrstici: {1} / {2} orodij"
+
+#: src/core/gui/SersifSettingsModal.cpp:1514
+msgid "1 match"
+msgstr "1 zadetek"
+
+#: src/core/gui/SersifSettingsModal.cpp:1514
+#, c++-format
+msgid "{1} matches"
+msgstr "Zadetki: {1}"
+
+#: src/core/gui/SersifSettingsModal.cpp:1664
+msgid "Appearance, icon packs, toolbar tools, stylus calibration, canvas & palettes, autosave, audio, LaTeX, and shortcuts"
+msgstr "Videz, paketi ikon, orodja vrstice, umerjanje pisala, platno in palete, samodejno shranjevanje, zvok, LaTeX in bližnjice"
+
+#: src/core/gui/SersifSettingsModal.cpp:1697
+msgid "Search settings and tools..."
+msgstr "Iskanje nastavitev in orodij..."
+
+#: src/core/gui/SersifSettingsModal.cpp:1743
+#: src/core/gui/SersifSettingsModal.cpp:2396
+msgid "Toolbar Tools"
+msgstr "Orodja vrstice"
+
+#: src/core/gui/SersifSettingsModal.cpp:1809
+msgid "APPEARANCE & UI"
+msgstr "VIDEZ IN VMESNIK"
+
+#: src/core/gui/SersifSettingsModal.cpp:1926
+#: src/core/gui/SersifSettingsModal.cpp:1947
+msgid "Toolbar Icon & Emoji Pack"
+msgstr "Paket ikon in emodžijev orodne vrstice"
+
+#: src/core/gui/SersifSettingsModal.cpp:1935
+#: src/core/gui/SersifSettingsModal.cpp:1949
+msgid "Switch between crisp Apple SF Symbols-inspired icons, studio vector styles, and emoji packs."
+msgstr "Preklapljajte med ostrimi ikonami po navdihu Apple SF Symbols, studijskimi vektorskimi slogi in paketi emodžijev."
+
+#: src/core/gui/SersifSettingsModal.cpp:2147
+msgid "Focus audience attention with a soft radial spotlight following the pointer."
+msgstr "Usmerite pozornost občinstva z mehkim krožnim žarometom, ki sledi kazalcu."
+
+#: src/core/gui/SersifSettingsModal.cpp:2152
+#: src/core/gui/SersifSettingsModal.cpp:2162
+msgid "Spotlight Radius (px)"
+msgstr "Polmer žarometa (px)"
+
+#: src/core/gui/SersifSettingsModal.cpp:2158
+#: src/core/gui/SersifSettingsModal.cpp:2163
+msgid "Background Dim Opacity"
+msgstr "Motnost zatemnitve ozadja"
+
+#: src/core/gui/SersifSettingsModal.cpp:2178
+#: src/core/gui/SersifSettingsModal.cpp:2198
+msgid "Automatically check for updates on startup"
+msgstr "Samodejno preveri posodobitve ob zagonu"
+
+#: src/core/gui/SersifSettingsModal.cpp:2180
+#: src/core/gui/SersifSettingsModal.cpp:2198
+msgid "Check for Updates Now"
+msgstr "Preveri posodobitve zdaj"
+
+#: src/core/gui/SersifSettingsModal.cpp:2208
+msgid "TOOLBAR TOOLS"
+msgstr "ORODJA VRSTICE"
+
+#: src/core/gui/SersifSettingsModal.cpp:2211
+msgid "Toolbar Tools Visibility"
+msgstr "Vidnost orodij v vrstici"
+
+#: src/core/gui/SersifSettingsModal.cpp:2225
+msgid "Show or hide any tool on the toolbar live — including hidden geometry, snapping, shapes, text, and audio tools."
+msgstr "V živo prikažite ali skrijte katero koli orodje v orodni vrstici — vključno s skritimi orodji za geometrijo, pripenjanje, oblike, besedilo in zvok."
+
+#: src/core/gui/SersifSettingsModal.cpp:2229
+msgid "Reset to Defaults"
+msgstr "Ponastavi na privzeto"
+
+#: src/core/gui/SersifSettingsModal.cpp:2237
+msgid "Filter:"
+msgstr "Filter:"
+
+#: src/core/gui/SersifSettingsModal.cpp:2326
+msgid "Drawing Bar"
+msgstr "Risalna vrstica"
+
+#: src/core/gui/SersifSettingsModal.cpp:2328
+msgid "Top Bar"
+msgstr "Zgornja vrstica"
+
+#: src/core/gui/SersifSettingsModal.cpp:2330
+msgid "Bottom Bar"
+msgstr "Spodnja vrstica"
+
+#: src/core/gui/SersifSettingsModal.cpp:2342
+msgid "Audio Off"
+msgstr "Zvok izključen"
+
+#: src/core/gui/SersifSettingsModal.cpp:2436
+msgid "STYLUS & INPUT"
+msgstr "PISALO IN VNOS"
+
+#: src/core/gui/SersifSettingsModal.cpp:2698
+#: src/core/gui/SersifSettingsModal.cpp:2719
+msgid "Pro Ink Engine"
+msgstr "Pogon Pro Ink"
+
+#: src/core/gui/SersifSettingsModal.cpp:2700
+#: src/core/gui/SersifSettingsModal.cpp:2719
+msgid "Adaptive Stroke Smoothing (One-Euro)"
+msgstr "Prilagodljivo glajenje potez (One-Euro)"
+
+#: src/core/gui/SersifSettingsModal.cpp:2701
+msgid "Velocity-aware filtering that removes jitter while preserving fast curves."
+msgstr "Filtriranje glede na hitrost, ki odstrani tresenje in ohrani hitre krivulje."
+
+#: src/core/gui/SersifSettingsModal.cpp:2704
+#: src/core/gui/SersifSettingsModal.cpp:2720
+msgid "Predictive Ink Preview"
+msgstr "Predvidevani predogled črnila"
+
+#: src/core/gui/SersifSettingsModal.cpp:2705
+msgid "Render a low-latency forward tip preview while writing fast."
+msgstr "Izrišite predogled konice z nizko zakasnitvijo med hitrim pisanjem."
+
+#: src/core/gui/SersifSettingsModal.cpp:2708
+#: src/core/gui/SersifSettingsModal.cpp:2720
+msgid "Calligraphy Tapered Endings"
+msgstr "Kaligrafski zoženi zaključki"
+
+#: src/core/gui/SersifSettingsModal.cpp:2709
+msgid "Smoothly taper pen stroke entry and exit endings."
+msgstr "Gladko zožite začetek in konec poteze peresa."
+
+#: src/core/gui/SersifSettingsModal.cpp:2712
+#: src/core/gui/SersifSettingsModal.cpp:2721
+msgid "Stylus Tilt Width Modulation"
+msgstr "Prilagajanje širine glede na nagib pisala"
+
+#: src/core/gui/SersifSettingsModal.cpp:2713
+msgid "Vary stroke thickness dynamically using stylus X/Y tilt axes."
+msgstr "Dinamično spreminjajte debelino poteze glede na osi nagiba X/Y pisala."
+
+#: src/core/gui/SersifSettingsModal.cpp:2731
+msgid "CANVAS & PALETTE"
+msgstr "PLATNO IN PALETA"
+
+#: src/core/gui/SersifSettingsModal.cpp:2888
+msgid "SAVE & EXPORT"
+msgstr "SHRANJEVANJE IN IZVOZ"
+
+#: src/core/gui/SersifSettingsModal.cpp:2999
+msgid "AUDIO & LATEX"
+msgstr "ZVOK IN LATEX"
+
+#: src/core/gui/SersifSettingsModal.cpp:3134
+msgid "SHORTCUTS & ABOUT"
+msgstr "BLIŽNJICE IN O PROGRAMU"
+
+#: src/core/gui/SersifSettingsModal.cpp:3141
+#: src/core/gui/SersifSettingsModal.cpp:3153
+msgid "Toggle Spotlight Mode"
+msgstr "Preklopi način žarometa"
+
+#: src/core/gui/SersifSettingsModal.cpp:3143
+#: src/core/gui/SersifSettingsModal.cpp:3154
+msgid "New Board & Templates Hub"
+msgstr "Središče za nove table in predloge"
+
+#: src/core/gui/SersifSettingsModal.cpp:3235
+msgid "No settings or tools match your search."
+msgstr "Nobena nastavitev ali orodje ne ustreza vašemu iskanju."
+
+#: src/core/gui/SersifSettingsModal.cpp:3239
+msgid "Try another keyword such as \"pen\", \"apple\", \"ruler\", \"autosave\", or \"latex\"."
+msgstr "Poskusite drugo ključno besedo, na primer »pero«, »apple«, »ravnilo«, »samodejno shranjevanje« ali »latex«."
+
+#: ui/mainmenubar.xml:194
+msgid "_Spotlight Mode"
+msgstr "_Način žarometa"
+
+#: ui/mainmenubar.xml:870
+msgid "Check for Updates..."
+msgstr "Preveri posodobitve..."

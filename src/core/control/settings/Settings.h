@@ -353,6 +353,14 @@ public:
     void setSersifTheme(const std::string& theme);
     const std::string& getSersifTheme() const;
 
+    void setSersifIconPack(const std::string& pack);
+    const std::string& getSersifIconPack() const;
+
+    const std::map<std::string, bool>& getToolbarToolVisibilityOverrides() const;
+    void setToolbarToolVisibilityOverride(const std::string& toolId, bool visible);
+    void clearToolbarToolVisibilityOverride(const std::string& toolId);
+    void resetToolbarToolVisibilityOverrides();
+
     void setLastPdfDockPath(const std::string& path);
     const std::string& getLastPdfDockPath() const;
     void setLastPdfDockPage(int page);
@@ -622,6 +630,27 @@ public:
     void setLaserPointerFadeOutTime(unsigned int timeInMs);
     unsigned int getLaserPointerFadeOutTime() const;
 
+    /**
+     * Pro Ink Engine & Spotlight Mode settings (V1.1 Pro Studio)
+     */
+    bool isProInkSmoothingEnabled() const;
+    void setProInkSmoothingEnabled(bool enabled);
+
+    bool isPredictiveInkEnabled() const;
+    void setPredictiveInkEnabled(bool enabled);
+
+    bool isCalligraphyTaperEnabled() const;
+    void setCalligraphyTaperEnabled(bool enabled);
+
+    bool isTiltSensitivityEnabled() const;
+    void setTiltSensitivityEnabled(bool enabled);
+
+    double getSpotlightRadius() const;
+    void setSpotlightRadius(double radius);
+
+    double getSpotlightDimOpacity() const;
+    void setSpotlightDimOpacity(double opacity);
+
 public:
     // Custom settings
     SElement& getCustomElement(const std::string& name);
@@ -729,6 +758,8 @@ private:
      * "eclipse" | "light" | "ocean" | "forest" | "sand" | "lavender"
      */
     std::string sersifTheme = "eclipse";
+    std::string sersifIconPack = "emoji";
+    std::map<std::string, bool> toolbarToolVisibilityOverrides;
     std::string lastPdfDockPath;
     int lastPdfDockPage = 0;
 
@@ -1244,4 +1275,14 @@ private:
     unsigned int numberOfSpacesForTab{};
 
     unsigned int laserPointerFadeOutTime{};  ///< Time in ms before the laser pointer strokes start fading out
+
+    /**
+     * Pro Ink Engine & Spotlight Mode settings (V1.1 Pro Studio)
+     */
+    bool proInkSmoothingEnabled{true};
+    bool predictiveInkEnabled{true};
+    bool calligraphyTaperEnabled{true};
+    bool tiltSensitivityEnabled{true};
+    double spotlightRadius{140.0};
+    double spotlightDimOpacity{0.70};
 };

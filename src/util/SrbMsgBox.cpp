@@ -199,7 +199,7 @@ void SrbMsgBox::replaceFileQuestion(GtkWindow* win, fs::path file,
     popup.show(win);
 }
 
-constexpr auto* SRB_HELP = "https://taalim.sersifacademie.ma/";
+constexpr auto* SRB_HELP = "https://ridasersif.github.io/sersifBoard/";
 
 void SrbMsgBox::showHelp(GtkWindow* win) { openURL(win, SRB_HELP); }
 

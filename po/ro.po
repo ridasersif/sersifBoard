@@ -271,9 +271,8 @@ msgid "Unsaved Document"
 msgstr "Document nesalvat"
 
 #: ../src/core/control/Control.cpp:2928 ../src/core/gui/MainWindow.cpp:1046
-#, fuzzy
 msgid "Export PDF"
-msgstr "Exportă ca PDF"
+msgstr "Exportă PDF"
 
 #: ../src/core/control/Control.cpp:2929
 msgid "Exit Without Exporting"
@@ -1644,28 +1643,27 @@ msgstr ""
 
 #: ../src/core/gui/MainWindow.cpp:925
 msgid "● Unsaved…"
-msgstr ""
+msgstr "● Nesalvat…"
 
 #: ../src/core/gui/MainWindow.cpp:929 ../src/core/gui/MainWindow.cpp:1226
-#, fuzzy
 msgid "✓ Auto-save"
-msgstr "Salvare automată"
+msgstr "✓ Salvare automată"
 
 #: ../src/core/gui/MainWindow.cpp:1040 ../src/core/gui/MainWindow.cpp:1150
 msgid "Sersif Studio Settings & Themes"
-msgstr ""
+msgstr "Setări și teme Sersif Studio"
 
 #: ../src/core/gui/MainWindow.cpp:1048
 msgid "Export active document to PDF"
-msgstr ""
+msgstr "Exportă documentul activ în PDF"
 
 #: ../src/core/gui/MainWindow.cpp:1059 ../src/core/gui/MainWindow.cpp:1164
 msgid "Open or annotate a PDF side-by-side"
-msgstr ""
+msgstr "Deschide sau adnotează un PDF alăturat"
 
 #: ../src/core/gui/MainWindow.cpp:1072
 msgid "Snip and move region (Board ↔ PDF)"
-msgstr ""
+msgstr "Decupează și mută regiunea (Tablă ↔ PDF)"
 
 #: ../src/core/gui/MainWindow.cpp:1138
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:384
@@ -1686,7 +1684,7 @@ msgstr "Exportă ca PDF"
 
 #: ../src/core/gui/MainWindow.cpp:1178
 msgid "Exit"
-msgstr ""
+msgstr "Ieșire"
 
 #: ../src/core/gui/MainWindow.cpp:1184
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:407
@@ -1695,19 +1693,19 @@ msgstr "Act/Dez Pe tot ecranul"
 
 #: ../src/core/gui/MainWindow.cpp:1216
 msgid "New tab / board (Ctrl+N)"
-msgstr ""
+msgstr "Filă nouă / tablă (Ctrl+N)"
 
 #: ../src/core/gui/MainWindow.cpp:1228
 msgid "Autosave active (every 12 s & on close)"
-msgstr ""
+msgstr "Salvare automată activă (la fiecare 12 s și la închidere)"
 
 #: ../src/core/gui/MainWindow.cpp:2293
 msgid "Draft"
-msgstr ""
+msgstr "Ciornă"
 
 #: ../src/core/gui/MainWindow.cpp:2327
 msgid "Close tab (auto-saved)"
-msgstr ""
+msgstr "Închide fila (salvată automat)"
 
 #: ../src/core/gui/menus/menubar/Menubar.cpp:52
 #, c++-format
@@ -1761,183 +1759,171 @@ msgstr "Alb"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:54
 msgid "Classic Whiteboard"
-msgstr ""
+msgstr "Tablă albă clasică"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:55
-#, fuzzy
 msgid "Textured"
-msgstr "Text"
+msgstr "Texturat"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:55
 msgid "Textured white paper"
-msgstr ""
+msgstr "Hârtie albă texturată"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:56
 msgid "Cream"
-msgstr ""
+msgstr "Crem"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:56
 msgid "Soft anti-glare cream paper"
-msgstr ""
+msgstr "Hârtie crem fină anti-reflexie"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:57
-#, fuzzy
 msgid "Sky Blue"
-msgstr "Albastru"
+msgstr "Albastru cer"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:57
 msgid "Soft sky blue paper"
-msgstr ""
+msgstr "Hârtie albastru cer delicată"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:58
 msgid "Mint"
-msgstr ""
+msgstr "Mentă"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:58
 msgid "Restful mint green paper"
-msgstr ""
+msgstr "Hârtie verde mentă odihnitoare"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:59
-#, fuzzy
 msgid "Solid Black"
-msgstr "Negru"
+msgstr "Negru compact"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:59
 msgid "Clean dust-free blackboard"
-msgstr ""
+msgstr "Tablă neagră curată fără praf"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:60
-#, fuzzy
 msgid "Slate"
-msgstr "LaTeX"
+msgstr "Ardezie"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:60
 msgid "Authentic slate chalkboard texture"
-msgstr ""
+msgstr "Textură autentică de tablă din ardezie"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:61
-#, fuzzy
 msgid "Graphite"
-msgstr "Pătrățele"
+msgstr "Grafit"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:61
-#, fuzzy
 msgid "Graphite chalk-dust board"
-msgstr "Cu pătrățele și margini"
+msgstr "Tablă grafit cu praf de cretă"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:62
-#, fuzzy
 msgid "Green Chalk"
-msgstr "Verde"
+msgstr "Cretă verde"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:62
 msgid "Realistic green chalkboard texture"
-msgstr ""
+msgstr "Textură realistă de tablă verde cu cretă"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:63
 msgid "Blue Chalk"
-msgstr ""
+msgstr "Cretă albastră"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:63
 msgid "Midnight blue chalkboard texture"
-msgstr ""
+msgstr "Textură de tablă albastru nocturn cu cretă"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:106
-#, fuzzy
 msgid "Wide Ruled"
-msgstr "Dictando"
+msgstr "Liniatură largă"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:109
-#, fuzzy
 msgid "Fine Ruled"
-msgstr "Dictando"
+msgstr "Liniatură fină"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:112
 msgid "Dense Math"
-msgstr ""
+msgstr "Matematică deasă"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:115
 msgid "Red Margin"
-msgstr ""
+msgstr "Margine roșie"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:118
 msgid "Blue Margin"
-msgstr ""
+msgstr "Margine albastră"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:121
 msgid "Arabic Margin"
-msgstr ""
+msgstr "Margine arabă"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:124
 msgid "Arabic Wide"
-msgstr ""
+msgstr "Arabă largă"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:127
 msgid "Wide Margin"
-msgstr ""
+msgstr "Margine largă"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:130
-#, fuzzy
 msgid "Music Staves"
-msgstr "Portative"
+msgstr "Portative muzicale"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:133
 msgid "Grid 5mm"
-msgstr ""
+msgstr "Grilă 5 mm"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:136
 msgid "Grid 4mm"
-msgstr ""
+msgstr "Grilă 4 mm"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:139
 msgid "Grid 7mm"
-msgstr ""
+msgstr "Grilă 7 mm"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:142
 msgid "Grid 10mm"
-msgstr ""
+msgstr "Grilă 10 mm"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:145
 msgid "Seyès"
-msgstr ""
+msgstr "Seyès"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:148
 msgid "Dots 5mm"
-msgstr ""
+msgstr "Puncte 5 mm"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:151
 msgid "Dots 4mm"
-msgstr ""
+msgstr "Puncte 4 mm"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:154
 msgid "Dots 8mm"
-msgstr ""
+msgstr "Puncte 8 mm"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:157
 msgid "Iso. Dots"
-msgstr ""
+msgstr "Puncte izom."
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:160
-#, fuzzy
 msgid "Isometric"
-msgstr "Grilă izometrică"
+msgstr "Izometrică"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:163
 msgid "Iso. Fine 3D"
-msgstr ""
+msgstr "Izom. fină 3D"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:166
 msgid "Engineer Cyan"
-msgstr ""
+msgstr "Inginerie cyan"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:169
-#, fuzzy
 msgid "Bordered Grid"
-msgstr "Lățime chenar"
+msgstr "Grilă cu chenar"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:172
 msgid "Bold 5 + Border"
-msgstr ""
+msgstr "Groasă 5 + chenar"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:658
 msgid "Copy current page"
@@ -1945,50 +1931,45 @@ msgstr "Copiază pagina actuală"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:765
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:862
-#, fuzzy
 msgid "Page Configuration"
-msgstr "Testează configurarea"
+msgstr "Configurare pagină"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:865
 msgid "Customize page size, ruling, headers, and watermarks"
-msgstr ""
+msgstr "Personalizează dimensiunea paginii, liniatura, anteturile și filigranele"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:874
 #: ../src/core/gui/SersifSettingsModal.cpp:1202
-#, fuzzy
 msgid "Close (Esc)"
-msgstr "Închide"
+msgstr "Închide (Esc)"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:906
-#, fuzzy
 msgid "Board Background"
-msgstr "Fo_ndul hârtiei"
+msgstr "Fundalul tablei"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:907
 msgid "Paper Ruling"
-msgstr ""
+msgstr "Liniatura hârtiei"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:908
 msgid "Headers"
-msgstr ""
+msgstr "Anteturi"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:909
 msgid "Watermarks"
-msgstr ""
+msgstr "Filigrane"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:910
 msgid "Special Import"
-msgstr ""
+msgstr "Import special"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:961
-#, fuzzy
 msgid "Page Size"
-msgstr "Previzualizare a paginii"
+msgstr "Dimensiune pagină"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:981
-#, fuzzy
 msgid "Orientation"
-msgstr "Prezentare"
+msgstr "Orientare"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:984
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1511
@@ -1998,46 +1979,39 @@ msgstr "Portret"
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:986
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1511
 msgid "Landscape"
-msgstr ""
+msgstr "Peisaj"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:994
-#, fuzzy
 msgid "Board Surfaces & Colors"
-msgstr "Culoare chenar"
+msgstr "Suprafețe și culori ale tablei"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1013
-#, fuzzy
 msgid "Choose a custom board background color"
-msgstr "Alege culoarea fondului"
+msgstr "Alege o culoare personalizată pentru fundalul tablei"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1077
-#, fuzzy
 msgid "Board Background Color"
-msgstr "Alege culoarea fondului"
+msgstr "Culoare fundal tablă"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1114
-msgid ""
-"Tip: ruling lines, margins, and grids automatically adapt to the selected "
-"board contrast."
-msgstr ""
+msgid "Tip: ruling lines, margins, and grids automatically adapt to the selected board contrast."
+msgstr "Sfat: liniile, marginile și grilele se adaptează automat la contrastul selectat al tablei."
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1128
 msgid "Paper Ruling, Margins & Grids"
-msgstr ""
+msgstr "Liniatura hârtiei, margini și grile"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1130
-msgid ""
-"Primary & fine ruled lines, Arabic & blue margins, 4mm/5mm/10mm grids, "
-"Seyès, millimeter, engineering, dotted, isometric…"
-msgstr ""
+msgid "Primary & fine ruled lines, Arabic & blue margins, 4mm/5mm/10mm grids, Seyès, millimeter, engineering, dotted, isometric…"
+msgstr "Linii principale și fine, margini arabe și albastre, grile 4 mm/5 mm/10 mm, Seyès, milimetrică, inginerească, cu puncte, izometrică…"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1150
 msgid "Headers — Live Page Preview"
-msgstr ""
+msgstr "Anteturi — previzualizare live a paginii"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1152
 msgid "Preview how each header appears at the top of your board sheet."
-msgstr ""
+msgstr "Previzualizează cum apare fiecare antet în partea de sus a foii de tablă."
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1165
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1201
@@ -2051,223 +2025,206 @@ msgstr "Niciunul"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1165
 msgid "1. Official Pills"
-msgstr ""
+msgstr "1. Pastile oficiale"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1165
-#, fuzzy
 msgid "2. Pro Line"
-msgstr "Desenează drepte"
+msgstr "2. Linie Pro"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1165
 msgid "3. Emerald Banner"
-msgstr ""
+msgstr "3. Banner smarald"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1166
 msgid "4. Corner Subtle"
-msgstr ""
+msgstr "4. Colț subtil"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1166
 msgid "5. Worksheet / TD"
-msgstr ""
+msgstr "5. Fișă de lucru / Exerciții"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1166
 msgid "6. Dual Badge"
-msgstr ""
+msgstr "6. Insignă dublă"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1167
 msgid "7. Bilingual Arabic"
-msgstr ""
+msgstr "7. Bilingv arabă"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1167
 msgid "8. Double Rule"
-msgstr ""
+msgstr "8. Linie dublă"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1168
 msgid "Blank sheet"
-msgstr ""
+msgstr "Foaie goală"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1168
 msgid "Icon + Contacts"
-msgstr ""
+msgstr "Pictogramă + contacte"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1168
-#, fuzzy
 msgid "Clean minimalist"
-msgstr "Șterge lista"
+msgstr "Minimalist curat"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1168
 msgid "Emerald banner"
-msgstr ""
+msgstr "Banner smarald"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1169
 msgid "Compact + Contacts"
-msgstr ""
+msgstr "Compact + contacte"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1169
 msgid "Framed header"
-msgstr ""
+msgstr "Antet încadrat"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1169
 msgid "Logo + Contacts"
-msgstr ""
+msgstr "Siglă + contacte"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1170
 msgid "Arabic RTL + Contacts"
-msgstr ""
+msgstr "Arabă RTL + contacte"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1170
 msgid "Classic readable"
-msgstr ""
+msgstr "Clasic lizibil"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1186
 msgid "Watermarks — Live Page Preview"
-msgstr ""
+msgstr "Filigrane — previzualizare live a paginii"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1188
-msgid ""
-"Preview the exact placement of each watermark on your page before applying."
-msgstr ""
+msgid "Preview the exact placement of each watermark on your page before applying."
+msgstr "Previzualizează poziționarea exactă a fiecărui filigran pe pagină înainte de aplicare."
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1201
 msgid "1. Center 26°"
-msgstr ""
+msgstr "1. Centru 26°"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1201
 msgid "2. Tile Pattern"
-msgstr ""
+msgstr "2. Model mozaic"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1201
 msgid "3. Right Margin"
-msgstr ""
+msgstr "3. Margine dreapta"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1202
 msgid "4. Corner Seal"
-msgstr ""
+msgstr "4. Sigiliu de colț"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1202
 msgid "5. Pure Logo"
-msgstr ""
+msgstr "5. Siglă pură"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1202
 msgid "6. Double Band"
-msgstr ""
+msgstr "6. Bandă dublă"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1202
-#, fuzzy
 msgid "7. Page Footer"
-msgstr "O pagină nouă _după"
+msgstr "7. Subsol pagină"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1203
 msgid "8. Gold Frame"
-msgstr ""
+msgstr "8. Ramă aurie"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1204
 msgid "No watermark"
-msgstr ""
+msgstr "Fără filigran"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1204
 msgid "Soft diagonal"
-msgstr ""
+msgstr "Diagonală fină"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1204
 msgid "Repeated 3x3"
-msgstr ""
+msgstr "Repetat 3x3"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1204
-#, fuzzy
 msgid "Vertical edge"
-msgstr "Spaţiu vertical"
+msgstr "Margine verticală"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1205
 msgid "Bottom-right stamp"
-msgstr ""
+msgstr "Ștampilă dreapta-jos"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1205
-#, fuzzy
 msgid "Centered emblem"
-msgstr "Centrează textul"
+msgstr "Emblemă centrată"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1205
 msgid "Accent lines"
-msgstr ""
+msgstr "Linii de accent"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1205
-#, fuzzy
 msgid "Bottom caption"
-msgstr "De _jos în sus"
+msgstr "Legendă jos"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1206
-#, fuzzy
 msgid "Border + Logo"
-msgstr "Culoare chenar"
+msgstr "Chenar + siglă"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1221
-#, fuzzy
 msgid "Special Background & Import"
-msgstr "Alege culoarea fondului"
+msgstr "Fundal special și import"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1223
-msgid ""
-"Import a PDF page or image background, or duplicate the current page layout."
-msgstr ""
+msgid "Import a PDF page or image background, or duplicate the current page layout."
+msgstr "Importă o pagină PDF sau o imagine de fundal, ori duplică aspectul paginii curente."
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1237
-#, fuzzy
 msgid "Copy current page background"
-msgstr "Copiază fondul actual"
+msgstr "Copiază fundalul paginii curente"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1254
-#, fuzzy
 msgid "Live Preview"
-msgstr "Previzualizare strat"
+msgstr "Previzualizare live"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1301
-#, fuzzy
 msgid "Apply to"
-msgstr "Aplică"
+msgstr "Aplică la"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1307
 msgid "Current page"
 msgstr "Pagina actuală"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1309
-#, fuzzy
 msgid "New pages only"
-msgstr "O pagină _nouă înainte"
+msgstr "Doar paginile noi"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1325
 msgid "Apply"
 msgstr "Aplică"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1509
-#, fuzzy
 msgid "Current Page"
-msgstr "Pagina actuală"
+msgstr "Pagina curentă"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1521
-#, fuzzy, c++-format
+#, c++-format
 msgid "Background: {1}"
-msgstr "Fond"
+msgstr "Fundal: {1}"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1528
-#, fuzzy
 msgid "Copy Current"
-msgstr "Copiază pagina actuală"
+msgstr "Copiază curentă"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1530
-#, fuzzy
 msgid "Special Background"
-msgstr "Fo_ndul hârtiei"
+msgstr "Fundal special"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1539
-#, fuzzy, c++-format
+#, c++-format
 msgid "Ruling: {1}"
-msgstr "fișier: {1}"
+msgstr "Liniatură: {1}"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1548
 #, c++-format
 msgid "Header: {1}  •  Watermark: {2}"
-msgstr ""
+msgstr "Antet: {1}  •  Filigran: {2}"
 
 #: ../src/core/gui/PageView.cpp:410
 #, c++-format
@@ -2318,43 +2275,40 @@ msgstr "Textul nu a fost găsit, căutat pe toate paginile"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:210
 #: ../src/core/gui/SersifPdfDockPanel.cpp:320
-#, fuzzy
 msgid "Open PDF"
-msgstr "Deschide"
+msgstr "Deschide PDF"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:229
-#, fuzzy
 msgid "Jump to PDF page"
-msgstr "Du-te la pagina"
+msgstr "Sari la pagina PDF"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:239
-#, fuzzy
 msgid "Page:"
-msgstr "Pagini:"
+msgstr "Pagină:"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:243
 msgid "Go"
-msgstr ""
+msgstr "Mergi"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:274
-#, fuzzy
 msgid "Export Annotated PDF"
-msgstr "_Adaugă însemnări pe PDF"
+msgstr "Exportă PDF adnotat"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:288
 msgid "Close PDF Panel (keeps PDF and annotations)"
-msgstr ""
+msgstr "Închide panoul PDF (păstrează PDF-ul și adnotările)"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:316
 msgid ""
 "No PDF Open\n"
 "Open a file or drop one here"
 msgstr ""
+"Niciun PDF deschis\n"
+"Deschide un fișier sau trage unul aici"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:377
-#, fuzzy
 msgid "Open PDF Document"
-msgstr "_Documente recente"
+msgstr "Deschide document PDF"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:377
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:602
@@ -2364,39 +2318,35 @@ msgstr "Deschide"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:380
 msgid "PDF Documents (*.pdf)"
-msgstr ""
+msgstr "Documente PDF (*.pdf)"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:1365
-#, fuzzy
 msgid "Send to Board"
-msgstr "Trimite în ultimul plan"
+msgstr "Trimite pe tablă"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:1365
-#, fuzzy
 msgid "Send to PDF"
-msgstr "Trimite în ultimul plan"
+msgstr "Trimite în PDF"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:79
 msgid "Éclipse (Dark Pro)"
-msgstr ""
+msgstr "Éclipse (Întunecat Pro)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:79
-#, fuzzy
 msgid "Dark Pro"
-msgstr "Culoare închisă"
+msgstr "Întunecat Pro"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:83
 msgid "Clair Pro (Light)"
-msgstr ""
+msgstr "Clair Pro (Luminos)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:83
-#, fuzzy
 msgid "Light"
-msgstr "Dreapta"
+msgstr "Luminos"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:87
 msgid "Océan (Blue)"
-msgstr ""
+msgstr "Océan (Albastru)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:87
 #, fuzzy
@@ -2405,7 +2355,7 @@ msgstr "Albastru"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:91
 msgid "Forêt (Green)"
-msgstr ""
+msgstr "Forêt (Verde)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:91
 #, fuzzy
@@ -2414,19 +2364,19 @@ msgstr "Verde"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:95
 msgid "Sable (Warm)"
-msgstr ""
+msgstr "Sable (Cald)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:95
 msgid "Warm"
-msgstr ""
+msgstr "Cald"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:99
 msgid "Lavande (Purple)"
-msgstr ""
+msgstr "Lavande (Violet)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:99
 msgid "Purple"
-msgstr ""
+msgstr "Violet"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:687
 msgid "Folder not set - Select a folder to enable recording"
@@ -2434,14 +2384,12 @@ msgstr ""
 "Dosarul nu este stabilit - Alege un dosar pentru a activa înregistrarea"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1110
-#, fuzzy
 msgid "Settings — Sersif Board"
-msgstr "Despre Sersif Board"
+msgstr "Setări — Sersif Board"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1189
-#, fuzzy
 msgid "Sersif Board Settings"
-msgstr "Fișiere Sersif Board"
+msgstr "Setări Sersif Board"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1193
 msgid ""
@@ -2451,42 +2399,39 @@ msgstr ""
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1237
 msgid "Appearance & UI"
-msgstr ""
+msgstr "Aspect și interfață"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1238
-#, fuzzy
 msgid "Stylus & Input"
-msgstr "Butoanele creionului electronic"
+msgstr "Stilou și intrare"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1239
-#, fuzzy
 msgid "Canvas & Palette"
-msgstr "Paleta"
+msgstr "Pânză și paletă"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1240
-#, fuzzy
 msgid "Save & Export"
-msgstr "Exportă"
+msgstr "Salvare și export"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1241
 msgid "Audio & LaTeX"
-msgstr ""
+msgstr "Audio și LaTeX"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1242
 msgid "Shortcuts & About"
-msgstr ""
+msgstr "Scurtături și despre"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1281
 msgid "Theme & Interface"
-msgstr ""
+msgstr "Temă și interfață"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1283
 msgid "Applies Live"
-msgstr ""
+msgstr "Se aplică imediat"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1290
 msgid "Choose from 6 studio themes with instant live workspace preview."
-msgstr ""
+msgstr "Alege dintre 6 teme de studio cu previzualizare instantanee a spațiului de lucru."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1384
 msgid "Show Sidebar"
@@ -2494,12 +2439,11 @@ msgstr "Arată Panoul lateral"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1384
 msgid "Toggle Explorer, page thumbnails, and layer controls."
-msgstr ""
+msgstr "Comută Exploratorul, miniaturile paginilor și controalele de straturi."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1395
-#, fuzzy
 msgid "Sidebar Position"
-msgstr "Panoul lateral"
+msgstr "Poziția barei laterale"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1400
 #, fuzzy
@@ -2512,13 +2456,12 @@ msgid "Right"
 msgstr "Dreapta"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1437
-#, fuzzy
 msgid "Show Annotation Toolbar"
-msgstr "Arată caseta cu instrumente mobilă"
+msgstr "Afișează bara de adnotări"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1437
 msgid "Hide for a distraction-free board during presentations."
-msgstr ""
+msgstr "Ascunde pentru o tablă fără distrageri în timpul prezentărilor."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1447
 msgid "Show Menubar on Startup"
@@ -2526,68 +2469,63 @@ msgstr "Arată opțiunile la pornire"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1447
 msgid "Display the top menu bar when launching Sersif Board."
-msgstr ""
+msgstr "Afișează bara de meniu de sus la lansarea Sersif Board."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1450
-#, fuzzy
 msgid "Show File Path in Titlebar"
-msgstr "Arată calea și numele fișierului în banda de sus"
+msgstr "Afișează calea fișierului în bara de titlu"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1453
-#, fuzzy
 msgid "Show Page Number in Titlebar"
-msgstr "Arată numărul paginii în banda de sus"
+msgstr "Afișează numărul paginii în bara de titlu"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1456
 msgid "Show Page Drop Shadow"
-msgstr ""
+msgstr "Afișează umbra paginii"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1456
 msgid "Render subtle elevation around board pages."
-msgstr ""
+msgstr "Randează o umbră subtilă de relief în jurul paginilor tablei."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1464
 msgid "Interface Language (restart to apply)"
-msgstr ""
+msgstr "Limba interfeței (reporniți pentru aplicare)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1474
-#, fuzzy
 msgid "Stroke Stabilizer & Pressure Sensitivity"
-msgstr "Activează sensibilitatea la apăsare"
+msgstr "Stabilizator de trasare și sensibilitate la presiune"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1478
 msgid "Stroke Smoothing Presets"
-msgstr ""
+msgstr "Presetări pentru netezirea trasării"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1480
 msgid "Select a smoothing preset or fine-tune stabilizer parameters below:"
-msgstr ""
+msgstr "Selectează o presetare de netezire sau reglează fin parametrii stabilizatorului mai jos:"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1497
 msgid "Direct (Raw)"
-msgstr ""
+msgstr "Direct (Brut)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1499
 msgid "Smooth Writing"
-msgstr ""
+msgstr "Scriere fluidă"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1501
 msgid "Calligraphy"
-msgstr ""
+msgstr "Caligrafie"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1503
 msgid "Math & Diagrams"
-msgstr ""
+msgstr "Matematică și diagrame"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1523
-#, fuzzy
 msgid "Arithmetic"
-msgstr "Media aritmetică"
+msgstr "Aritmetică"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1524
-#, fuzzy
 msgid "Velocity Gaussian"
-msgstr "Valori Gaussiane bazate pe viteză"
+msgstr "Gaussian după viteză"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1529
 msgid "Deadzone"
@@ -2598,82 +2536,72 @@ msgid "Inertia"
 msgstr "Inerția"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1601
-#, fuzzy
 msgid "Averaging Method"
-msgstr "Metoda mediei"
+msgstr "Metodă de mediere"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1602
 msgid "Preprocessor"
 msgstr "Preprocesor"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1603
-#, fuzzy
 msgid "Buffer Size"
 msgstr "Dimensiune buffer"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1604
 msgid "Sigma"
-msgstr ""
+msgstr "Sigma"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1605
-#, fuzzy
 msgid "Deadzone Radius"
-msgstr "Raza zonei moarte"
+msgstr "Rază zonă moartă"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1606
-#, fuzzy
 msgid "Drag"
-msgstr "Trage"
+msgstr "Rezistență"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1607
-#, fuzzy
 msgid "Mass"
-msgstr "Greutatea"
+msgstr "Masă"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1611
-#, fuzzy
 msgid "Enable Cusp Detection"
-msgstr "Detectarea vârfurilor"
+msgstr "Activează detectarea vârfurilor ascuțite"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1611
 msgid "Preserve sharp corners when using deadzone smoothing."
-msgstr ""
+msgstr "Păstrează colțurile ascuțite când folosești netezirea cu zonă moartă."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1614
-#, fuzzy
 msgid "Finalize Stroke Ending"
-msgstr "Termină linia"
+msgstr "Finalizează capătul trasării"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1614
 msgid "Prevent clipped stroke tails during fast writing."
-msgstr ""
+msgstr "Previne tăierea capetelor de linie în timpul scrierii rapide."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1631
-#, fuzzy
 msgid "Stylus Pressure Sensitivity"
-msgstr "Sensibilitatea la apăsare"
+msgstr "Sensibilitate la presiunea stiloului"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1631
 msgid "Vary stroke width naturally based on pen pressure."
-msgstr ""
+msgstr "Variază grosimea liniei în mod natural pe baza presiunii stiloului."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1637
 msgid "Infer Pressure from Speed"
-msgstr ""
+msgstr "Deduce presiunea din viteză"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1637
 msgid "Simulate pressure variation for mice or non-pressure styluses."
-msgstr ""
+msgstr "Simulează variația de presiune pentru mouse sau stilouri fără senzor de presiune."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1648
-#, fuzzy
 msgid "Minimum Pressure"
-msgstr "Apăsarea minimă:"
+msgstr "Presiune minimă"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1649
-#, fuzzy
 msgid "Pressure Multiplier"
-msgstr "Multiplicatorul forței de apăsare: "
+msgstr "Multiplicator de presiune"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1657
 msgid "Touch Drawing"
@@ -2681,44 +2609,39 @@ msgstr "Desenare prin atingere"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1657
 msgid "Allow finger drawing directly on touchscreens."
-msgstr ""
+msgstr "Permite desenarea cu degetul direct pe ecrane tactile."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1660
-#, fuzzy
 msgid "Highlight Cursor Position"
 msgstr "Evidențiază poziția cursorului"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1660
 msgid "Show a visible halo around the pointer for audiences."
-msgstr ""
+msgstr "Afișează un halou vizibil în jurul indicatorului pentru public."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1665
-#, fuzzy
 msgid "Dot"
-msgstr "Punctată"
+msgstr "Punct"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1666
 msgid "Big"
-msgstr ""
+msgstr "Mare"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1667
-#, fuzzy
 msgid "Arrow"
-msgstr "Desenează săgeți"
+msgstr "Săgeată"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1687
 msgid "Stylus Cursor Type"
-msgstr ""
+msgstr "Tipul cursorului pentru stilou"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1690
-#, fuzzy
 msgid "Never"
 msgstr "Niciodată"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1691
-#, fuzzy
 msgid "Always"
-msgstr "Mereu"
+msgstr "Întotdeauna"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1692
 #, fuzzy
@@ -2726,183 +2649,166 @@ msgid "Hover"
 msgstr "Trecere"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1693
-#, fuzzy
 msgid "Touch"
-msgstr "Ecran tactil"
+msgstr "Atingere"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1713
-#, fuzzy
 msgid "Eraser Cursor Visibility"
-msgstr "Vizibilitatea gumei de șters"
+msgstr "Vizibilitatea cursorului pentru radieră"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1723
 msgid "Color Palettes, Display Calibration & Page Layout"
-msgstr ""
+msgstr "Palete de culori, calibrarea ecranului și aspectul paginii"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1727
-#, fuzzy
 msgid "Color Palette"
-msgstr "Palete de culori"
+msgstr "Paletă de culori"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1740
-#, fuzzy
 msgid "Display DPI & 100% Zoom Calibration"
-msgstr "Calibrarea DPI a ecranului"
+msgstr "Calibrare DPI ecran și zoom 100%"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1745
 msgid "Detect display DPI automatically"
-msgstr ""
+msgstr "Detectează automat DPI-ul ecranului"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1791
-#, fuzzy
 msgid "Display DPI"
-msgstr "Calibrarea DPI a ecranului"
+msgstr "DPI ecran"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1799
-#, fuzzy
 msgid "Unlimited Scrolling"
-msgstr "Răsfoire nelimitată"
+msgstr "Derulare nelimitată"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1799
 msgid "Allow scrolling freely beyond page margins."
-msgstr ""
+msgstr "Permite derularea liberă dincolo de marginile paginii."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1805
-#, fuzzy
 msgid "Add Vertical Margin Space"
-msgstr "Spațiu vertical"
+msgstr "Adaugă spațiu de margine vertical"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1816
 msgid "Top Space (px)"
-msgstr ""
+msgstr "Spațiu sus (px)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1817
 msgid "Bottom Space (px)"
-msgstr ""
+msgstr "Spațiu jos (px)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1823
-#, fuzzy
 msgid "Add Horizontal Margin Space"
-msgstr "Adaugă un spațiu orizontal suplimentar"
+msgstr "Adaugă spațiu de margine orizontal"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1834
 msgid "Left Space (px)"
-msgstr ""
+msgstr "Spațiu stânga (px)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1835
 msgid "Right Space (px)"
-msgstr ""
+msgstr "Spațiu dreapta (px)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1840
 msgid "Disabled"
 msgstr "Dezactivat"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1841
-#, fuzzy
 msgid "When drawing on last page"
-msgstr "când se desenează pe ultima pagină"
+msgstr "La desenarea pe ultima pagină"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1842
-#, fuzzy
 msgid "When scrolling past last page"
-msgstr "când se răsfoiește până la sfârșitul ultimei pagini"
+msgstr "La derularea după ultima pagină"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1855
 msgid "Auto-Append Empty Page"
-msgstr ""
+msgstr "Adaugă automat o pagină goală"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1865
 msgid "Autosave, Drafts & PDF Export"
-msgstr ""
+msgstr "Salvare automată, ciorne și export PDF"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1871
 msgid "Crash-Recovery Autosave"
-msgstr ""
+msgstr "Salvare automată pentru recuperare după erori"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1871
 msgid "Periodically creates backup copies of open boards."
-msgstr ""
+msgstr "Creează periodic copii de rezervă ale tablelor deschise."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1874
 msgid "Autosave Interval"
-msgstr ""
+msgstr "Interval de salvare automată"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1881
 #, c++-format
 msgid "{1} min"
-msgstr ""
+msgstr "{1} min"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1912
 msgid "Workspace Tab Auto-Save"
-msgstr ""
+msgstr "Salvare automată a filelor spațiului de lucru"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1913
 msgid "Automatically save drafts and project tabs when switching or closing."
-msgstr ""
+msgstr "Salvează automat ciornele și filele proiectului la comutare sau închidere."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1922
 msgid "Default Save Name"
 msgstr "Nume prestabilit al fișierului"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1928
-#, fuzzy
 msgid "Default PDF Export Name"
-msgstr "Nume prestabilit pentru PDF"
+msgstr "Nume implicit la exportul PDF"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1931
 msgid "Autoload Companion .srb / .xopp / .xoj for PDFs"
-msgstr ""
+msgstr "Încarcă automat fișierele asociate .srb / .xopp / .xoj pentru PDF-uri"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1932
 msgid "Automatically open matching annotation files when loading a PDF."
-msgstr ""
+msgstr "Deschide automat fișierele de adnotări corespunzătoare la încărcarea unui PDF."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1935
-#, fuzzy
 msgid "Autoload Most Recent Board on Startup"
-msgstr "Arată opțiunile la pornire"
+msgstr "Încarcă automat cea mai recentă tablă la pornire"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1941
 msgid "PDF Rendering & Zoom"
-msgstr ""
+msgstr "Randare PDF și zoom"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1946
 msgid "PDF Re-render Zoom Threshold (%)"
-msgstr ""
+msgstr "Prag de zoom pentru rerandarea PDF (%)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1948
-#, fuzzy
 msgid "Force Zoom to Fit on Document Load"
-msgstr "Potrivește automat documentul la încărcare"
+msgstr "Forțează potrivirea zoomului la încărcarea documentului"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1959
 msgid "Audio Recording & LaTeX Formula Editor"
-msgstr ""
+msgstr "Înregistrare audio și editor de formule LaTeX"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1964
-#, fuzzy
 msgid "Audio Devices & Storage"
-msgstr "Dispozitive audio"
+msgstr "Dispozitive audio și stocare"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1970
-#, fuzzy
 msgid "Disable Audio Recording & Playback"
-msgstr "Înregistrare audio"
+msgstr "Dezactivează înregistrarea și redarea audio"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1985
 msgid "Select folder for audio recordings"
 msgstr "Alege dosarul pentru înregistrări audio"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1989
-#, fuzzy
 msgid "Recordings Folder"
-msgstr "Calitatea înregistrării"
+msgstr "Dosar înregistrări"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1995
 #: ../src/core/gui/SersifSettingsModal.cpp:2006
-#, fuzzy
 msgid "System default"
-msgstr "Limba sistemului"
+msgstr "Implicit sistem"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2016
 msgid "Input Device"
@@ -2917,71 +2823,60 @@ msgid "Sample Rate"
 msgstr "Frecvența de eșantionare"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2046
-#, fuzzy
 msgid "Playback Gain"
-msgstr "Reglări de redare"
+msgstr "Amplificare redare"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2047
-#, fuzzy
 msgid "Default Seek Step (s)"
-msgstr "Timp de căutare prestabilit (în secunde)"
+msgstr "Pas implicit de derulare (s)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2054
-#, fuzzy
 msgid "Audio"
 msgstr "Audio"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2055
 msgid "Audio recording support is disabled in this build."
-msgstr ""
+msgstr "Suportul pentru înregistrare audio este dezactivat în această versiune."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2061
-#, fuzzy
 msgid "LaTeX Formula Settings"
-msgstr "Reglări executabile LaTeX"
+msgstr "Setări formule LaTeX"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2078
 msgid "Keyboard Shortcuts & Toolbars"
-msgstr ""
+msgstr "Scurtături de tastatură și bare de instrumente"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2082
-#, fuzzy
 msgid "Toggle Fullscreen Mode"
-msgstr "Act/Dez Pe tot ecranul"
+msgstr "Comută modul ecran complet"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2083
-#, fuzzy
 msgid "Save Active Board"
-msgstr "Sersif Board"
+msgstr "Salvează tabla activă"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2084
 msgid "Undo or Redo Last Action"
-msgstr ""
+msgstr "Anulează sau refă ultima acțiune"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2085
 msgid "Zoom In or Out on Canvas"
-msgstr ""
+msgstr "Mărește sau micșorează pânza"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2086
-#, fuzzy
 msgid "Open Settings"
-msgstr "Reglări:"
+msgstr "Deschide setările"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2093
-msgid ""
-"Sersif Board — Interactive whiteboard studio. Manage toolbar layouts or view "
-"application information below."
-msgstr ""
+msgid "Sersif Board — Interactive whiteboard studio. Manage toolbar layouts or view application information below."
+msgstr "Sersif Board — studio interactiv de tablă albă. Gestionează aranjamentele barei de instrumente sau consultă informațiile despre aplicație mai jos."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2099
-#, fuzzy
 msgid "Manage Toolbars..."
-msgstr "Gestionare benzi cu instrumente"
+msgstr "Gestionează barele de instrumente..."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2116
-#, fuzzy
 msgid "Customize Toolbars..."
-msgstr "Personalizare Benzi cu instrumente"
+msgstr "Personalizează barele de instrumente..."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2137
 msgid "About Sersif Board"
@@ -2989,11 +2884,11 @@ msgstr "Despre Sersif Board"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2161
 msgid "Changes are saved and applied to your workspace when closing."
-msgstr ""
+msgstr "Modificările sunt salvate și aplicate spațiului de lucru la închidere."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2165
 msgid "Done"
-msgstr ""
+msgstr "Gata"
 
 #: ../src/core/gui/sidebar/indextree/SidebarIndexPage.cpp:169
 msgid "Contents"
@@ -3015,59 +2910,55 @@ msgstr "Previzualizare a paginii"
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:253
 #: ../src/core/gui/sidebar/Sidebar.cpp:71
 msgid "Explorer"
-msgstr ""
+msgstr "Explorator"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:136
 msgid "New board (.srb)"
-msgstr ""
+msgstr "Tablă nouă (.srb)"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:138
-#, fuzzy
 msgid "New Folder"
-msgstr "Alege dosarul"
+msgstr "Dosar nou"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:141
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:926
 msgid "Refresh"
-msgstr ""
+msgstr "Reîmprospătează"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:142
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:600
-#, fuzzy
 msgid "Open Folder"
-msgstr "Deschide un fișier"
+msgstr "Deschide dosar"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:469
 msgid "New name..."
-msgstr ""
+msgstr "Nume nou..."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:473
 msgid "Folder name..."
-msgstr ""
+msgstr "Nume dosar..."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:473
 msgid "Board name..."
-msgstr ""
+msgstr "Nume tablă..."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:553
 msgid "An item with this name already exists."
-msgstr ""
+msgstr "Există deja un element cu acest nume."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:562
-#, fuzzy, c++-format
+#, c++-format
 msgid "Unable to rename: {1}"
-msgstr ""
-"Nu s-a putut deschide legătura: {1}\n"
-"{2}"
+msgstr "Nu s-a putut redenumi: {1}"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:624
 #, c++-format
 msgid "Permanently delete \"{1}\"?"
-msgstr ""
+msgstr "Ștergi definitiv „{1}”?"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:626
 msgid "Confirm"
-msgstr ""
+msgstr "Confirmă"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:627
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:970
@@ -3077,40 +2968,36 @@ msgid "Delete"
 msgstr "Elimină"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:643
-#, fuzzy, c++-format
+#, c++-format
 msgid "Unable to delete: {1}"
-msgstr "Nu s-a putut elimina fișierul: {1}"
+msgstr "Nu s-a putut șterge: {1}"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:674
 msgid "Unable to paste a folder inside itself."
-msgstr ""
+msgstr "Nu se poate lipi un dosar în interiorul lui însuși."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:706
-#, fuzzy, c++-format
+#, c++-format
 msgid "Unable to paste: {1}"
-msgstr ""
-"Nu s-a putut deschide legătura: {1}\n"
-"{2}"
+msgstr "Nu s-a putut lipi: {1}"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:733
 #, c++-format
 msgid "An item named \"{1}\" already exists in this folder."
-msgstr ""
+msgstr "Există deja un element numit „{1}” în acest dosar."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:745
-#, fuzzy, c++-format
+#, c++-format
 msgid "Unable to move: {1}"
-msgstr ""
-"Nu s-a putut deschide legătura: {1}\n"
-"{2}"
+msgstr "Nu s-a putut muta: {1}"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:919
 msgid "New Board..."
-msgstr ""
+msgstr "Tablă nouă..."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:920
 msgid "New Folder..."
-msgstr ""
+msgstr "Dosar nou..."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:923
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:959
@@ -3121,11 +3008,11 @@ msgstr "Lipește"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:954
 msgid "New Board Here..."
-msgstr ""
+msgstr "Tablă nouă aici..."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:955
 msgid "New Folder Here..."
-msgstr ""
+msgstr "Dosar nou aici..."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:957
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:391
@@ -3134,11 +3021,11 @@ msgstr "Copiază"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:961
 msgid "Rename..."
-msgstr ""
+msgstr "Redenumește..."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:962
 msgid "Reveal in File Explorer"
-msgstr ""
+msgstr "Afișează în Explorer"
 
 #: ../src/core/gui/sidebar/Sidebar.cpp:72
 #, fuzzy
@@ -3248,9 +3135,8 @@ msgstr ""
 "Benzile cu instrumente nu vor fi disponibile"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:371
-#, fuzzy
 msgid "New Board"
-msgstr "Sersif Board"
+msgstr "Tablă nouă"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:375
 msgid "Print"
@@ -3358,28 +3244,24 @@ msgid "Standard"
 msgstr "Standard"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:460
-#, fuzzy
 msgid "Delete Stroke"
-msgstr "Elimină linia"
+msgstr "Șterge linia"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:466
 msgid "Solid Line"
-msgstr ""
+msgstr "Linie continuă"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:468
-#, fuzzy
 msgid "Dashed Line"
 msgstr "Linie întreruptă"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:470
-#, fuzzy
 msgid "Dash-Dot Line"
-msgstr "Întreruptă-punctată"
+msgstr "Linie-punct"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:472
-#, fuzzy
 msgid "Dotted Line"
-msgstr "Punctată"
+msgstr "Linie punctată"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:479
 msgid "Add/Edit Link"
@@ -5497,3 +5379,1139 @@ msgstr "Fișier de notițe Xournal"
 #: ../resources-templates/ma.sersifacademie.sersifboard.xml.in:16
 msgid "Sersif Board page template file"
 msgstr "Fișier model de pagină Sersif Board"
+
+#: src/core/control/settings/SettingsEnums.cpp:86
+msgid "Fluent Emoji"
+msgstr "Fluent Emoji"
+
+#: src/core/control/settings/SettingsEnums.cpp:87
+msgid "Vibrant glossy full-color emoji and studio icons"
+msgstr "Emoji lucioase, pline de culoare și pictograme de studio vibrante"
+
+#: src/core/control/settings/SettingsEnums.cpp:88
+msgid "Apple SF Pro"
+msgstr "Apple SF Pro"
+
+#: src/core/control/settings/SettingsEnums.cpp:88
+msgid "SF Style"
+msgstr "Stil SF"
+
+#: src/core/control/settings/SettingsEnums.cpp:89
+msgid "Clean Apple SF Symbols-inspired geometric icons"
+msgstr "Pictograme geometrice curate inspirate din Apple SF Symbols"
+
+#: src/core/control/settings/SettingsEnums.cpp:90
+msgid "Studio Color"
+msgstr "Culoare Studio"
+
+#: src/core/control/settings/SettingsEnums.cpp:90
+msgid "Duotone"
+msgstr "Bicolor"
+
+#: src/core/control/settings/SettingsEnums.cpp:91
+msgid "Bold flat modern geometric vector icons with duotone fills"
+msgstr "Pictograme vectoriale geometrice moderne, plate și expresive, cu umplere bicoloră"
+
+#: src/core/control/settings/SettingsEnums.cpp:92
+msgid "Minimal Line"
+msgstr "Linie minimală"
+
+#: src/core/control/settings/SettingsEnums.cpp:92
+msgid "Outline"
+msgstr "Contur"
+
+#: src/core/control/settings/SettingsEnums.cpp:93
+msgid "Ultra-clean 2px technical blueprint outline icons"
+msgstr "Pictograme de contur tehnice ultra-curate de 2px"
+
+#: src/core/control/settings/SettingsEnums.cpp:94
+msgid "Playful Emoji"
+msgstr "Emoji jucăușe"
+
+#: src/core/control/settings/SettingsEnums.cpp:94
+msgid "Classroom"
+msgstr "Sală de clasă"
+
+#: src/core/control/settings/SettingsEnums.cpp:95
+msgid "Warm classroom-friendly sticker and badge emoji icons"
+msgstr "Autocolante și pictograme emoji prietenoase pentru sala de clasă"
+
+#: src/core/control/BoardTemplateCatalog.cpp:9
+msgid "Greenboard"
+msgstr "Tablă verde"
+
+#: src/core/control/BoardTemplateCatalog.cpp:10
+msgid "Classic green chalkboard"
+msgstr "Tablă școlară verde clasică"
+
+#: src/core/control/BoardTemplateCatalog.cpp:19
+msgid "Blackboard"
+msgstr "Tablă neagră"
+
+#: src/core/control/BoardTemplateCatalog.cpp:20
+msgid "Dark slate chalkboard"
+msgstr "Tablă de cretă din ardezie închisă"
+
+#: src/core/control/BoardTemplateCatalog.cpp:29
+msgid "Scientific Grid"
+msgstr "Grilă științifică"
+
+#: src/core/control/BoardTemplateCatalog.cpp:30
+msgid "5mm engineering & math grid"
+msgstr "Grilă de inginerie și matematică de 5 mm"
+
+#: src/core/control/BoardTemplateCatalog.cpp:39
+msgid "3D Isometric"
+msgstr "Izometric 3D"
+
+#: src/core/control/BoardTemplateCatalog.cpp:40
+msgid "Triangular 3D geometry grid"
+msgstr "Grilă geometrică 3D triunghiulară"
+
+#: src/core/control/BoardTemplateCatalog.cpp:49
+msgid "Lined"
+msgstr "Liniat"
+
+#: src/core/control/BoardTemplateCatalog.cpp:50
+msgid "Ruled notebook with margin"
+msgstr "Caiet liniat cu margine"
+
+#: src/core/control/BoardTemplateCatalog.cpp:60
+msgid "Minimal 5mm dot matrix"
+msgstr "Matrice minimală de puncte de 5 mm"
+
+#: src/core/control/BoardTemplateCatalog.cpp:70
+msgid "Clean bright studio surface"
+msgstr "Suprafață de studio curată și luminoasă"
+
+#: src/core/control/Control.cpp:3281
+msgid "Sersif Board is up to date"
+msgstr "Sersif Board este la zi"
+
+#: src/core/control/Control.cpp:3282
+#, c++-format
+msgid "You are running the latest version ({1})."
+msgstr "Rulezi cea mai recentă versiune ({1})."
+
+#: src/core/control/Control.cpp:3286
+msgid "Update Check Failed"
+msgstr "Verificarea actualizărilor a eșuat"
+
+#: src/core/control/Control.cpp:3287
+#, c++-format
+msgid "Could not check for updates: {1}"
+msgstr "Nu s-au putut verifica actualizările: {1}"
+
+#: src/core/gui/dialog/LanguageConfigGui.cpp:717
+msgid "Search languages..."
+msgstr "Caută limbi..."
+
+#: src/core/gui/dialog/LanguageConfigGui.cpp:720
+msgid "No matching language"
+msgstr "Nicio limbă potrivită"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:16
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:19
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:22
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:24
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:27
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:29
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:32
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:35
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:38
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:40
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:43
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:45
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:47
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:50
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:52
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:54
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:56
+msgid "Writing & Ink"
+msgstr "Scris și cerneală"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:17
+msgid "Draw smooth freehand ink strokes with pressure and stabilizer support"
+msgstr "Desenează linii fluide cu mâna liberă cu suport pentru presiune și stabilizator"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:20
+msgid "Set the pen stroke style to a solid continuous line"
+msgstr "Setează stilul trasării stiloului la o linie continuă plină"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:23
+msgid "Set the pen stroke style to evenly spaced dashes"
+msgstr "Setează stilul trasării stiloului la linii întrerupte egal distanțate"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:25
+msgid "Set the pen stroke style to alternating dashes and dots"
+msgstr "Setează stilul trasării stiloului la linii și puncte alternate"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:28
+msgid "Set the pen stroke style to a dotted pattern"
+msgstr "Setează stilul trasării stiloului la un model punctat"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:30
+msgid "Highlight text and diagrams with semi-transparent ink"
+msgstr "Evidențiază text și diagrame cu cerneală semitransparentă"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:32
+msgid "Laser Pointer"
+msgstr "Indicator laser"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:33
+msgid "Temporary fading pointer trail for live presentations"
+msgstr "Urmă temporară cu estompare a indicatorului pentru prezentări live"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:36
+msgid "Erase parts of strokes or delete entire strokes at once"
+msgstr "Șterge fragmente de linii sau elimină linii întregi dintr-o dată"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:39
+msgid "Toggle interior color fill for closed strokes and shapes"
+msgstr "Comută umplerea interioară cu culoare pentru liniile și formele închise"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:41
+msgid "Adjust the transparency level of filled strokes and highlights"
+msgstr "Ajustează nivelul de transparență al liniilor umplute și al evidențierilor"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:44
+msgid "Switch active tool to extra-thin stroke width"
+msgstr "Comută instrumentul activ la o grosime de linie foarte subțire"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:45
+msgid "Switch active tool to fine stroke width"
+msgstr "Comută instrumentul activ la o grosime de linie subțire"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:48
+msgid "Switch active tool to balanced medium stroke width"
+msgstr "Comută instrumentul activ la o grosime de linie medie echilibrată"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:50
+msgid "Switch active tool to bold thick stroke width"
+msgstr "Comută instrumentul activ la o grosime de linie groasă"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:53
+msgid "Switch active tool to extra-thick stroke width"
+msgstr "Comută instrumentul activ la o grosime de linie foarte groasă"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:54
+msgid "Custom Color Picker"
+msgstr "Selector de culori personalizat"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:55
+msgid "Open the full color chooser dialog for any custom ink color"
+msgstr "Deschide fereastra completă de alegere a culorii pentru orice cerneală personalizată"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:57
+msgid "Quickly restore your configured default writing tool preset"
+msgstr "Restabilește rapid presetarea implicită a instrumentului de scris"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:63
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:66
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:69
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:71
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:73
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:75
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:77
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:80
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:83
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:85
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:88
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:91
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:94
+msgid "Shapes, Geometry & Snapping"
+msgstr "Forme, geometrie și aliniere"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:63
+msgid "Shapes & Drawing Mode"
+msgstr "Forme și mod de desenare"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:64
+msgid "Dropdown selector for rectangles, ellipses, arrows, lines, and splines"
+msgstr "Meniu derulant pentru dreptunghiuri, elipse, săgeți, linii și curbe spline"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:67
+msgid "Automatically convert rough hand-drawn shapes into crisp geometry"
+msgstr "Convertește automat formele schițate manual în geometrie precisă"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:69
+msgid "Ruler / Straight Line"
+msgstr "Riglă / Linie dreaptă"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:70
+msgid "Draw perfectly straight ruled lines between two points"
+msgstr "Desenează linii perfect drepte între două puncte"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:71
+msgid "Rectangle"
+msgstr "Dreptunghi"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:72
+msgid "Draw clean axis-aligned rectangles and squares"
+msgstr "Desenează dreptunghiuri și pătrate aliniate pe axe"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:73
+msgid "Ellipse / Circle"
+msgstr "Elipsă / Cerc"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:74
+msgid "Draw smooth ellipses and circles on the board"
+msgstr "Desenează elipse și cercuri netede pe tablă"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:76
+msgid "Draw single-headed directional arrows for diagrams"
+msgstr "Desenează săgeți unidirecționale pentru diagrame"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:77
+msgid "Double Arrow"
+msgstr "Săgeată dublă"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:78
+msgid "Draw double-headed arrows showing spans or bidirectional links"
+msgstr "Desenează săgeți bidirecționale pentru intervale sau legături în ambele sensuri"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:80
+msgid "Coordinate System"
+msgstr "Sistem de coordonate"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:81
+msgid "Insert perpendicular X/Y coordinate axes with one drag"
+msgstr "Inserează axe de coordonate perpendiculare X/Y printr-o singură glisare"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:83
+msgid "Spline Curve"
+msgstr "Curbă spline"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:84
+msgid "Construct smooth multi-point Bezier spline curves"
+msgstr "Construiește curbe spline Bézier netede din mai multe puncte"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:85
+msgid "Setsquare & Protractor"
+msgstr "Echer și raportor"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:86
+msgid "On-canvas ruler, setsquare, and protractor overlay for precise angles"
+msgstr "Riglă, echer și raportor suprapuse pe pânză pentru unghiuri exacte"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:88
+msgid "Geometry Compass"
+msgstr "Compas geometric"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:89
+msgid "On-canvas compass overlay for drawing exact arcs and circles"
+msgstr "Compas suprapus pe pânză pentru trasarea arcelor și cercurilor exacte"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:92
+msgid "Snap rotated selections and geometry guides to standard angles"
+msgstr "Aliniază selecțiile rotite și ghidajele geometrice la unghiuri standard"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:95
+msgid "Snap drawn points and moved objects to the background grid"
+msgstr "Aliniază punctele desenate și obiectele mutate la grila de fundal"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:101
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:104
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:107
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:109
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:112
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:115
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:118
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:121
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:123
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:126
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:129
+msgid "Selection, PDF & Space"
+msgstr "Selecție, PDF și spațiu"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:101
+msgid "Selection Modes"
+msgstr "Moduri de selecție"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:102
+msgid "Dropdown selector for rectangle, lasso, multi-layer, and object selection"
+msgstr "Meniu derulant pentru selecție dreptunghiulară, lasou, multi-strat și de obiecte"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:105
+msgid "Select strokes and elements inside a rectangular region"
+msgstr "Selectează liniile și elementele dintr-o regiune dreptunghiulară"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:107
+msgid "Select Region (Lasso)"
+msgstr "Selectare regiune (Lasou)"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:108
+msgid "Draw a freeform lasso boundary to select elements"
+msgstr "Desenează un contur liber de lasou pentru a selecta elemente"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:110
+msgid "Select elements across all visible layers inside a rectangle"
+msgstr "Selectează elemente din toate straturile vizibile într-un dreptunghi"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:112
+msgid "Select Multi-Layer Lasso"
+msgstr "Selecție lasou multi-strat"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:113
+msgid "Freeform lasso selection spanning all visible layers"
+msgstr "Selecție liberă cu lasoul pe toate straturile vizibile"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:116
+msgid "Click to select individual images, text boxes, or shapes"
+msgstr "Fă clic pentru a selecta imagini, casete de text sau forme individuale"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:119
+msgid "Insert or remove vertical space by shifting strokes down or up"
+msgstr "Inserează sau elimină spațiu vertical deplasând liniile în jos sau în sus"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:121
+msgid "Hand / Pan"
+msgstr "Mână / Deplasare"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:122
+msgid "Pan and scroll around the canvas without drawing"
+msgstr "Deplasează și derulează pânza fără a desena"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:123
+msgid "PDF Text Selection"
+msgstr "Selecție text PDF"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:124
+msgid "Dropdown to select linear or rectangular text from PDF backgrounds"
+msgstr "Meniu derulant pentru selectarea liniară sau dreptunghiulară a textului din fundaluri PDF"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:127
+msgid "Highlight and copy text linearly from an underlying PDF page"
+msgstr "Evidențiază și copiază textul liniar de pe o pagină PDF de dedesubt"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:130
+msgid "Select PDF text enclosed within a rectangular area"
+msgstr "Selectează textul PDF cuprins într-o zonă dreptunghiulară"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:136
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:139
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:142
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:144
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:146
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:148
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:150
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:152
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:154
+msgid "Content, Text & LaTeX"
+msgstr "Conținut, text și LaTeX"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:136
+msgid "Text Box"
+msgstr "Casetă de text"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:137
+msgid "Insert and edit formatted text annotations on the board"
+msgstr "Inserează și editează adnotări de text formatat pe tablă"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:139
+msgid "LaTeX Formula"
+msgstr "Formulă LaTeX"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:140
+msgid "Render mathematical equations and formulas using LaTeX"
+msgstr "Randează ecuații și formule matematice folosind LaTeX"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:142
+msgid "Insert Image"
+msgstr "Inserează imagine"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:143
+msgid "Place PNG, JPEG, or SVG images onto the current page"
+msgstr "Plasează imagini PNG, JPEG sau SVG pe pagina curentă"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:144
+msgid "Insert Link"
+msgstr "Inserează link"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:145
+msgid "Attach clickable internal page or web hyperlinks"
+msgstr "Atașează linkuri interactive către pagini interne sau pagini web"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:146
+msgid "Font Selector"
+msgstr "Selector de font"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:147
+msgid "Choose font family and size for text annotations"
+msgstr "Alege familia și dimensiunea fontului pentru adnotările text"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:148
+msgid "Align Text Left"
+msgstr "Aliniază textul la stânga"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:149
+msgid "Left-align paragraphs in the active text box"
+msgstr "Aliniază paragrafele la stânga în caseta de text activă"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:150
+msgid "Center Text"
+msgstr "Centrează textul"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:151
+msgid "Center-align paragraphs in the active text box"
+msgstr "Aliniază paragrafele pe centru în caseta de text activă"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:152
+msgid "Align Text Right"
+msgstr "Aliniază textul la dreapta"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:153
+msgid "Right-align paragraphs in the active text box"
+msgstr "Aliniază paragrafele la dreapta în caseta de text activă"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:154
+msgid "Justify Text"
+msgstr "Aliniază textul stânga-dreapta"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:155
+msgid "Justify text evenly across the width of the text box"
+msgstr "Aliniază textul uniform pe toată lățimea casetei de text"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:161
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:164
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:167
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:169
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:171
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:173
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:175
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:177
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:180
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:183
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:185
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:187
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:189
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:191
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:194
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:196
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:199
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:202
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:205
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:207
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:210
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:212
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:215
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:217
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:220
+msgid "View, Navigation & Pages"
+msgstr "Vizualizare, navigare și pagini"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:161
+msgid "Page Number Spinner"
+msgstr "Selector număr pagină"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:162
+msgid "Display current page count and jump directly to any page number"
+msgstr "Afișează numărul curent de pagini și sare direct la orice număr de pagină"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:164
+msgid "Layer Selector"
+msgstr "Selector de straturi"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:165
+msgid "Switch active drawing layer and toggle layer visibility"
+msgstr "Schimbă stratul activ de desenare și comută vizibilitatea straturilor"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:167
+msgid "First Page"
+msgstr "Prima pagină"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:168
+msgid "Jump to the first page of the board"
+msgstr "Sari la prima pagină a tablei"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:169
+msgid "Previous Page"
+msgstr "Pagina anterioară"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:170
+msgid "Navigate to the previous page"
+msgstr "Navighează la pagina anterioară"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:171
+msgid "Next Page"
+msgstr "Pagina următoare"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:172
+msgid "Navigate to the next page"
+msgstr "Navighează la pagina următoare"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:173
+msgid "Last Page"
+msgstr "Ultima pagină"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:174
+msgid "Jump to the last page of the board"
+msgstr "Sari la ultima pagină a tablei"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:176
+msgid "Open a quick dialog to jump to a specific page number"
+msgstr "Deschide o fereastră rapidă pentru a sări la un anumit număr de pagină"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:177
+msgid "Next Annotated Page"
+msgstr "Următoarea pagină adnotată"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:178
+msgid "Jump to the next page that contains ink or annotations"
+msgstr "Sari la următoarea pagină care conține cerneală sau adnotări"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:180
+msgid "Navigate Back"
+msgstr "Navigare înapoi"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:181
+msgid "Return to the previous location in navigation history"
+msgstr "Revino la locația anterioară din istoricul de navigare"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:183
+msgid "Navigate Forward"
+msgstr "Navigare înainte"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:184
+msgid "Step forward in navigation history"
+msgstr "Avansează în istoricul de navigare"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:185
+msgid "Previous Layer"
+msgstr "Stratul anterior"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:186
+msgid "Activate the layer below the current layer"
+msgstr "Activează stratul de sub stratul curent"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:187
+msgid "Next Layer"
+msgstr "Stratul următor"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:188
+msgid "Activate the layer above the current layer"
+msgstr "Activează stratul de deasupra stratului curent"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:189
+msgid "Top Layer"
+msgstr "Stratul superior"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:190
+msgid "Jump directly to the topmost layer on the page"
+msgstr "Sari direct la stratul cel mai de sus de pe pagină"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:191
+msgid "Insert Page"
+msgstr "Inserează pagină"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:192
+msgid "Insert a new blank or templated page after the current page"
+msgstr "Inserează o pagină nouă goală sau cu șablon după pagina curentă"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:194
+msgid "Delete Page"
+msgstr "Șterge pagina"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:195
+msgid "Remove the current page from the document"
+msgstr "Elimină pagina curentă din document"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:196
+msgid "Paired Pages"
+msgstr "Pagini alăturate"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:197
+msgid "Display two pages side by side like an open notebook"
+msgstr "Afișează două pagini una lângă alta ca într-un caiet deschis"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:199
+msgid "Presentation Mode"
+msgstr "Mod prezentare"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:200
+msgid "Switch to clean distraction-free presentation layout"
+msgstr "Comută la un aspect de prezentare curat, fără elemente care distrag atenția"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:202
+#: src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:639
+msgid "Spotlight Mode"
+msgstr "Mod reflector"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:203
+msgid "Dim the board around the cursor to highlight focus areas"
+msgstr "Întunecă tabla în jurul cursorului pentru a evidenția zonele de interes"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:205
+msgid "Zoom 100%"
+msgstr "Zoom 100%"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:206
+msgid "Reset canvas magnification to actual 100% scale"
+msgstr "Resetează mărirea pânzei la scara reală de 100%"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:207
+msgid "Zoom Fit to Screen"
+msgstr "Potrivire la ecran"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:208
+msgid "Automatically fit the page width within the viewport"
+msgstr "Potrivește automat lățimea paginii în fereastra de vizualizare"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:211
+msgid "Decrease canvas zoom level by one step"
+msgstr "Micșorează nivelul de zoom al pânzei cu un pas"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:213
+msgid "Continuous interactive slider for smooth zoom control"
+msgstr "Glisor interactiv continuu pentru control fluid al zoomului"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:216
+msgid "Increase canvas zoom level by one step"
+msgstr "Mărește nivelul de zoom al pânzei cu un pas"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:218
+msgid "Toggle fullscreen mode with floating presenter dock"
+msgstr "Comută modul ecran complet cu bară plutitoare pentru prezentator"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:220
+msgid "Toggle Sidebar"
+msgstr "Comută bara laterală"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:221
+msgid "Show or hide the explorer, pages, and layers sidebar"
+msgstr "Afișează sau ascunde bara laterală pentru explorator, pagini și straturi"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:227
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:229
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:232
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:234
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:237
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:239
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:241
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:243
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:245
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:247
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:249
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:251
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:253
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:256
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:258
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:261
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:264
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:267
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:269
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:272
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:275
+msgid "File, Edit & Audio"
+msgstr "Fișier, editare și audio"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:228
+msgid "Create a new blank board document"
+msgstr "Creează un document nou de tablă goală"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:229
+msgid "Open File"
+msgstr "Deschide fișier"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:230
+msgid "Open an existing .srb, .xopp, .xoj, or PDF document"
+msgstr "Deschide un document existent .srb, .xopp, .xoj sau PDF"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:233
+msgid "Save changes to the active board document"
+msgstr "Salvează modificările în documentul activ al tablei"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:235
+msgid "Export the current board and annotations as a PDF file"
+msgstr "Exportă tabla curentă și adnotările ca fișier PDF"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:238
+msgid "Print the current document pages"
+msgstr "Tipărește paginile documentului curent"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:240
+msgid "Revert the most recent drawing or editing action"
+msgstr "Anulează cea mai recentă acțiune de desenare sau editare"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:242
+msgid "Reapply an undone drawing or editing action"
+msgstr "Refă o acțiune de desenare sau editare anulată"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:244
+msgid "Cut the active selection to the clipboard"
+msgstr "Decupează selecția activă în clipboard"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:246
+msgid "Copy the active selection to the clipboard"
+msgstr "Copiază selecția activă în clipboard"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:248
+msgid "Paste strokes, text, or images from the clipboard"
+msgstr "Lipește linii, text sau imagini din clipboard"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:250
+msgid "Find text within PDF backgrounds and text annotations"
+msgstr "Găsește text în fundalurile PDF și în adnotările text"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:251
+msgid "Delete Selection"
+msgstr "Șterge selecția"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:252
+msgid "Delete the currently selected objects or strokes"
+msgstr "Șterge obiectele sau liniile selectate curent"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:254
+msgid "Toggle finger touch input between drawing and panning"
+msgstr "Comută atingerea cu degetul între desenare și deplasare"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:257
+msgid "Switch or manage saved toolbar layout presets"
+msgstr "Comută sau gestionează presetările salvate ale barei de instrumente"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:259
+msgid "Open drag-and-drop toolbar customization dialog"
+msgstr "Deschide fereastra de personalizare a barei de instrumente prin glisare și plasare"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:261
+msgid "Record Audio"
+msgstr "Înregistrează audio"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:262
+msgid "Start or stop synchronized voice recording for notes"
+msgstr "Pornește sau oprește înregistrarea vocală sincronizată pentru notițe"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:264
+msgid "Pause / Resume Audio"
+msgstr "Pauză / Reluare audio"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:265
+msgid "Pause or resume playback of recorded audio notes"
+msgstr "Pune în pauză sau reia redarea notițelor audio înregistrate"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:267
+msgid "Stop Audio Playback"
+msgstr "Oprește redarea audio"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:268
+msgid "Stop active audio note playback"
+msgstr "Oprește redarea activă a notiței audio"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:269
+msgid "Seek Audio Backwards"
+msgstr "Derulează audio înapoi"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:270
+msgid "Jump backwards in the current audio recording"
+msgstr "Sari înapoi în înregistrarea audio curentă"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:272
+msgid "Seek Audio Forwards"
+msgstr "Derulează audio înainte"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:273
+msgid "Jump forwards in the current audio recording"
+msgstr "Sari înainte în înregistrarea audio curentă"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:275
+msgid "Play Audio Object"
+msgstr "Redă obiectul audio"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:276
+msgid "Play the audio clip linked to a selected stroke or note"
+msgstr "Redă clipul audio asociat unei linii sau notițe selectate"
+
+#: src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:633
+msgid "Setsquare"
+msgstr "Echer"
+
+#: src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:634
+msgid "Compass"
+msgstr "Compas"
+
+#: src/core/gui/FloatingSelectionBar.cpp:201
+msgid "Change Color"
+msgstr "Schimbă culoarea"
+
+#: src/core/gui/FloatingSelectionBar.cpp:235
+msgid "Duplicate"
+msgstr "Duplică"
+
+#: src/core/gui/FloatingSelectionBar.cpp:263
+msgid "Rotate +90°"
+msgstr "Rotește +90°"
+
+#: src/core/gui/FloatingSelectionBar.cpp:306
+msgid "Flip Horizontal"
+msgstr "Răstoarnă orizontal"
+
+#: src/core/gui/FloatingSelectionBar.cpp:349
+msgid "Flip Vertical"
+msgstr "Răstoarnă vertical"
+
+#: src/core/gui/FloatingSelectionBar.cpp:405
+#: src/core/gui/FloatingSelectionBar.cpp:721
+msgid "Lock selection"
+msgstr "Blochează selecția"
+
+#: src/core/gui/FloatingSelectionBar.cpp:530
+msgid "Custom…"
+msgstr "Personalizat…"
+
+#: src/core/gui/FloatingSelectionBar.cpp:721
+msgid "Unlock selection"
+msgstr "Deblochează selecția"
+
+#: src/core/gui/MainWindow.cpp:1202 src/core/gui/MainWindow.cpp:1308
+#: src/core/gui/SersifSettingsModal.cpp:2145
+#: src/core/gui/SersifSettingsModal.cpp:2162
+msgid "Spotlight Mode (F8)"
+msgstr "Mod reflector (F8)"
+
+#: src/core/gui/MainWindow.cpp:2429
+#, c++-format
+msgid "A new version of Sersif Board ({1}) is available! (Current: {2})"
+msgstr "Este disponibilă o nouă versiune de Sersif Board ({1})! (Curentă: {2})"
+
+#: src/core/gui/MainWindow.cpp:2436
+msgid "Open Releases Page"
+msgstr "Deschide pagina versiunilor"
+
+#: src/core/gui/MainWindow.cpp:2438
+msgid "Dismiss"
+msgstr "Închide"
+
+#: src/core/gui/NewBoardHub.cpp:372
+msgid "New Board & Templates"
+msgstr "Tablă nouă și șabloane"
+
+#: src/core/gui/NewBoardHub.cpp:375
+msgid "Pick a surface template for your new board or reopen a recent file."
+msgstr "Alege un șablon de suprafață pentru noua tablă sau redeschide un fișier recent."
+
+#: src/core/gui/NewBoardHub.cpp:385
+msgid "Start with blank board (Esc)"
+msgstr "Începe cu o tablă goală (Esc)"
+
+#: src/core/gui/NewBoardHub.cpp:406
+msgid "Board Templates"
+msgstr "Șabloane de tablă"
+
+#: src/core/gui/NewBoardHub.cpp:468
+msgid "Recent Files"
+msgstr "Fișiere recente"
+
+#: src/core/gui/NewBoardHub.cpp:474
+msgid "Open File..."
+msgstr "Deschide fișier..."
+
+#: src/core/gui/NewBoardHub.cpp:558
+msgid "No recent files yet — choose a board template above or open a file."
+msgstr "Încă nu există fișiere recente — alege un șablon de tablă mai sus sau deschide un fișier."
+
+#: src/core/gui/SersifSettingsModal.cpp:1298
+msgid "Restore Window (F11)"
+msgstr "Restabilește fereastra (F11)"
+
+#: src/core/gui/SersifSettingsModal.cpp:1315
+#: src/core/gui/SersifSettingsModal.cpp:1674
+msgid "Maximize (F11)"
+msgstr "Maximizează (F11)"
+
+#: src/core/gui/SersifSettingsModal.cpp:1375
+#: src/core/gui/SersifSettingsModal.cpp:2244
+msgid "Visible"
+msgstr "Vizibil"
+
+#: src/core/gui/SersifSettingsModal.cpp:1375
+#: src/core/gui/SersifSettingsModal.cpp:2245
+msgid "Hidden"
+msgstr "Ascuns"
+
+#: src/core/gui/SersifSettingsModal.cpp:1396
+#, c++-format
+msgid "Visible on toolbar: {1} / {2} tools"
+msgstr "Vizibile în bara de instrumente: {1} / {2} instrumente"
+
+#: src/core/gui/SersifSettingsModal.cpp:1514
+msgid "1 match"
+msgstr "1 rezultat"
+
+#: src/core/gui/SersifSettingsModal.cpp:1514
+#, c++-format
+msgid "{1} matches"
+msgstr "{1} rezultate"
+
+#: src/core/gui/SersifSettingsModal.cpp:1664
+msgid "Appearance, icon packs, toolbar tools, stylus calibration, canvas & palettes, autosave, audio, LaTeX, and shortcuts"
+msgstr "Aspect, pachete de pictograme, instrumente ale barei, calibrare stilou, pânză și palete, salvare automată, audio, LaTeX și scurtături"
+
+#: src/core/gui/SersifSettingsModal.cpp:1697
+msgid "Search settings and tools..."
+msgstr "Caută setări și instrumente..."
+
+#: src/core/gui/SersifSettingsModal.cpp:1743
+#: src/core/gui/SersifSettingsModal.cpp:2396
+msgid "Toolbar Tools"
+msgstr "Instrumente ale barei"
+
+#: src/core/gui/SersifSettingsModal.cpp:1809
+msgid "APPEARANCE & UI"
+msgstr "ASPECT ȘI INTERFAȚĂ"
+
+#: src/core/gui/SersifSettingsModal.cpp:1926
+#: src/core/gui/SersifSettingsModal.cpp:1947
+msgid "Toolbar Icon & Emoji Pack"
+msgstr "Pachet de pictograme și emoji pentru bara de instrumente"
+
+#: src/core/gui/SersifSettingsModal.cpp:1935
+#: src/core/gui/SersifSettingsModal.cpp:1949
+msgid "Switch between crisp Apple SF Symbols-inspired icons, studio vector styles, and emoji packs."
+msgstr "Comută între pictograme clare inspirate de Apple SF Symbols, stiluri vectoriale de studio și pachete de emoji."
+
+#: src/core/gui/SersifSettingsModal.cpp:2147
+msgid "Focus audience attention with a soft radial spotlight following the pointer."
+msgstr "Concentrează atenția publicului cu un reflector radial fin care urmărește indicatorul."
+
+#: src/core/gui/SersifSettingsModal.cpp:2152
+#: src/core/gui/SersifSettingsModal.cpp:2162
+msgid "Spotlight Radius (px)"
+msgstr "Raza reflectorului (px)"
+
+#: src/core/gui/SersifSettingsModal.cpp:2158
+#: src/core/gui/SersifSettingsModal.cpp:2163
+msgid "Background Dim Opacity"
+msgstr "Opacitatea întunecării fundalului"
+
+#: src/core/gui/SersifSettingsModal.cpp:2178
+#: src/core/gui/SersifSettingsModal.cpp:2198
+msgid "Automatically check for updates on startup"
+msgstr "Verifică automat actualizările la pornire"
+
+#: src/core/gui/SersifSettingsModal.cpp:2180
+#: src/core/gui/SersifSettingsModal.cpp:2198
+msgid "Check for Updates Now"
+msgstr "Verifică actualizările acum"
+
+#: src/core/gui/SersifSettingsModal.cpp:2208
+msgid "TOOLBAR TOOLS"
+msgstr "INSTRUMENTE ALE BAREI"
+
+#: src/core/gui/SersifSettingsModal.cpp:2211
+msgid "Toolbar Tools Visibility"
+msgstr "Vizibilitatea instrumentelor din bară"
+
+#: src/core/gui/SersifSettingsModal.cpp:2225
+msgid "Show or hide any tool on the toolbar live — including hidden geometry, snapping, shapes, text, and audio tools."
+msgstr "Afișează sau ascunde în timp real orice instrument din bară — inclusiv instrumentele ascunse de geometrie, aliniere, forme, text și audio."
+
+#: src/core/gui/SersifSettingsModal.cpp:2229
+msgid "Reset to Defaults"
+msgstr "Resetează la valorile implicite"
+
+#: src/core/gui/SersifSettingsModal.cpp:2237
+msgid "Filter:"
+msgstr "Filtru:"
+
+#: src/core/gui/SersifSettingsModal.cpp:2326
+msgid "Drawing Bar"
+msgstr "Bara de desenare"
+
+#: src/core/gui/SersifSettingsModal.cpp:2328
+msgid "Top Bar"
+msgstr "Bara de sus"
+
+#: src/core/gui/SersifSettingsModal.cpp:2330
+msgid "Bottom Bar"
+msgstr "Bara de jos"
+
+#: src/core/gui/SersifSettingsModal.cpp:2342
+msgid "Audio Off"
+msgstr "Audio oprit"
+
+#: src/core/gui/SersifSettingsModal.cpp:2436
+msgid "STYLUS & INPUT"
+msgstr "STILOU ȘI INTRARE"
+
+#: src/core/gui/SersifSettingsModal.cpp:2698
+#: src/core/gui/SersifSettingsModal.cpp:2719
+msgid "Pro Ink Engine"
+msgstr "Motor Pro Ink"
+
+#: src/core/gui/SersifSettingsModal.cpp:2700
+#: src/core/gui/SersifSettingsModal.cpp:2719
+msgid "Adaptive Stroke Smoothing (One-Euro)"
+msgstr "Netezire adaptivă a trasării (One-Euro)"
+
+#: src/core/gui/SersifSettingsModal.cpp:2701
+msgid "Velocity-aware filtering that removes jitter while preserving fast curves."
+msgstr "Filtrare sensibilă la viteză care elimină tremurul păstrând curbele rapide."
+
+#: src/core/gui/SersifSettingsModal.cpp:2704
+#: src/core/gui/SersifSettingsModal.cpp:2720
+msgid "Predictive Ink Preview"
+msgstr "Previzualizare predictivă a cernelii"
+
+#: src/core/gui/SersifSettingsModal.cpp:2705
+msgid "Render a low-latency forward tip preview while writing fast."
+msgstr "Randează o previzualizare anticipată a vârfului cu latență redusă în timpul scrierii rapide."
+
+#: src/core/gui/SersifSettingsModal.cpp:2708
+#: src/core/gui/SersifSettingsModal.cpp:2720
+msgid "Calligraphy Tapered Endings"
+msgstr "Capete caligrafice subțiate"
+
+#: src/core/gui/SersifSettingsModal.cpp:2709
+msgid "Smoothly taper pen stroke entry and exit endings."
+msgstr "Subțiază lin capetele de intrare și ieșire ale trasării stiloului."
+
+#: src/core/gui/SersifSettingsModal.cpp:2712
+#: src/core/gui/SersifSettingsModal.cpp:2721
+msgid "Stylus Tilt Width Modulation"
+msgstr "Modularea grosimii după înclinarea stiloului"
+
+#: src/core/gui/SersifSettingsModal.cpp:2713
+msgid "Vary stroke thickness dynamically using stylus X/Y tilt axes."
+msgstr "Variază dinamic grosimea liniei folosind axele de înclinare X/Y ale stiloului."
+
+#: src/core/gui/SersifSettingsModal.cpp:2731
+msgid "CANVAS & PALETTE"
+msgstr "PÂNZĂ ȘI PALETĂ"
+
+#: src/core/gui/SersifSettingsModal.cpp:2888
+msgid "SAVE & EXPORT"
+msgstr "SALVARE ȘI EXPORT"
+
+#: src/core/gui/SersifSettingsModal.cpp:2999
+msgid "AUDIO & LATEX"
+msgstr "AUDIO ȘI LATEX"
+
+#: src/core/gui/SersifSettingsModal.cpp:3134
+msgid "SHORTCUTS & ABOUT"
+msgstr "SCURTĂTURI ȘI DESPRE"
+
+#: src/core/gui/SersifSettingsModal.cpp:3141
+#: src/core/gui/SersifSettingsModal.cpp:3153
+msgid "Toggle Spotlight Mode"
+msgstr "Comută modul reflector"
+
+#: src/core/gui/SersifSettingsModal.cpp:3143
+#: src/core/gui/SersifSettingsModal.cpp:3154
+msgid "New Board & Templates Hub"
+msgstr "Centru tablă nouă și șabloane"
+
+#: src/core/gui/SersifSettingsModal.cpp:3235
+msgid "No settings or tools match your search."
+msgstr "Nicio setare sau instrument nu corespunde căutării."
+
+#: src/core/gui/SersifSettingsModal.cpp:3239
+msgid "Try another keyword such as \"pen\", \"apple\", \"ruler\", \"autosave\", or \"latex\"."
+msgstr "Încearcă un alt cuvânt cheie precum „stilou”, „apple”, „riglă”, „salvare automată” sau „latex”."
+
+#: ui/mainmenubar.xml:194
+msgid "_Spotlight Mode"
+msgstr "_Mod reflector"
+
+#: ui/mainmenubar.xml:870
+msgid "Check for Updates..."
+msgstr "Verifică actualizările..."

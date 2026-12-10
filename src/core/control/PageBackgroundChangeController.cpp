@@ -45,12 +45,8 @@
 
 
 PageBackgroundChangeController::PageBackgroundChangeController(Control* control):
-        control(control), pageTypeForNewPages(control->getSettings()->getPageTemplateSettings().getPageInsertType()) {
+        control(control), pageTypeForNewPages(std::nullopt) {
     const auto& tpl = control->getSettings()->getPageTemplateSettings();
-    if (!tpl.isCopyLastPageSize()) {
-        this->paperSizeForNewPages = PaperSize(tpl);
-    }
-    this->boardColorForNewPages = tpl.getBackgroundColor();
     this->headerStyleForNewPages = tpl.getHeaderStyle();
     this->wmStyleForNewPages = tpl.getWmStyle();
     registerListener(control);
@@ -206,7 +202,9 @@ void PageBackgroundChangeController::applyBoardColorToPage(size_t pageNum, Color
     }
     doc->unlock();
 
-    this->boardColorForNewPages = color;
+    if (this->pageTypeForNewPages.has_value()) {
+        this->boardColorForNewPages = color;
+    }
     if (pageNum == control->getCurrentPageNo()) {
         control->applyAdaptivePaletteForBoardColor(color, true);
     }
@@ -520,9 +518,6 @@ void PageBackgroundChangeController::insertNewPage(size_t position, bool automat
 
     if (!pageTypeForNewPages) {
         copyBackgroundFromOtherPage(page, current);
-        if (boardColorForNewPages && !page->getBackgroundType().isSpecial()) {
-            page->setBackgroundColor(*boardColorForNewPages);
-        }
         afterConfigured(std::move(page));
     } else if (pageTypeForNewPages->isImagePage()) {
         askForImageBackground([after = std::move(afterConfigured), page = std::move(page)](BackgroundImage img) {
@@ -546,7 +541,13 @@ void PageBackgroundChangeController::insertNewPage(size_t position, bool automat
     }
 }
 
-void PageBackgroundChangeController::documentChanged(DocumentChangeType type) {}
+void PageBackgroundChangeController::documentChanged(DocumentChangeType type) {
+    if (type == DOCUMENT_CHANGE_COMPLETE) {
+        this->pageTypeForNewPages = std::nullopt;
+        this->paperSizeForNewPages = std::nullopt;
+        this->boardColorForNewPages = std::nullopt;
+    }
+}
 
 void PageBackgroundChangeController::pageSizeChanged(size_t page) {}
 

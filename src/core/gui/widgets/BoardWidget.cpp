@@ -296,12 +296,14 @@ static auto gtk_sersif_board_draw(GtkWidget* widget, cairo_t* cr) -> gboolean {
 
     GtkSersifBoard* board = GTK_SERSIF_BOARD(widget);
 
+    cairo_save(cr);
     cairo_translate(cr, -gtk_adjustment_get_value(board->hadjustment),
                     -gtk_adjustment_get_value(board->vadjustment));
 
     Range rawClip;
     cairo_clip_extents(cr, &rawClip.minX, &rawClip.minY, &rawClip.maxX, &rawClip.maxY);
     if (rawClip.empty()) {
+        cairo_restore(cr);
         return true;
     }
 
@@ -378,6 +380,12 @@ static auto gtk_sersif_board_draw(GtkWidget* widget, cairo_t* cr) -> gboolean {
 
     if (recolor) {
         recolor->recolorCurrentCairoRegion(cr);
+    }
+    cairo_restore(cr);
+
+    if (board->view && board->view->isSpotlightEnabled()) {
+        board->view->drawSpotlight(cr, gtk_widget_get_allocated_width(widget),
+                                   gtk_widget_get_allocated_height(widget));
     }
 
     return true;

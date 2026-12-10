@@ -11,8 +11,9 @@
 
 #pragma once
 
-#include <cstddef>   // for size_t
-#include <memory>    // for unique_ptr
+#include <cstddef>     // for size_t
+#include <functional>  // for function
+#include <memory>      // for unique_ptr
 #include <optional>  // for optional
 #include <string>    // for string, allocator
 #include <vector>    // for vector
@@ -73,6 +74,7 @@ class SrbPdfRectangle;
 class ActionDatabase;
 class NavigationHistory;
 class UpdateCheckService;
+struct BoardTemplateSpec;
 
 class Control:
         public ToolListener,
@@ -232,12 +234,16 @@ public:
     void setShowSidebar(bool enabled);
     void setShowToolbar(bool enabled);
     void setShowMenubar(bool enabled);
+    void setSpotlightMode(bool enabled);
+    bool isSpotlightMode() const { return spotlightMode; }
+    void setSpotlightModeListener(std::function<void(bool)> listener);
 
     void gotoPage();
 
     void setToolDrawingType(DrawingType type);
 
     void paperTemplate();
+    void applyBoardTemplate(const BoardTemplateSpec& spec);
     void paperFormat();
     void changePageBackgroundColor();
     void updateBackgroundSizeButton();
@@ -620,4 +626,7 @@ private:
 
     std::unique_ptr<UpdateCheckService> updateCheckService;
     guint startupUpdateTimeoutId = 0;
+
+    bool spotlightMode = false;
+    std::function<void(bool)> spotlightModeListener;
 };

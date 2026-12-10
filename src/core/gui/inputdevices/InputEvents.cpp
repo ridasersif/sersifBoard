@@ -4,6 +4,9 @@
 
 #include "InputEvents.h"
 
+#include <algorithm>  // for clamp
+#include <cmath>      // for isfinite
+
 #include "control/settings/Settings.h"       // for Settings
 #include "control/settings/SettingsEnums.h"  // for InputDeviceTypeOption
 #include "util/Point.h"
@@ -101,11 +104,25 @@ auto InputEvents::translateEvent(GdkEvent* sourceEvent, Settings* settings,
     // Copy the pressure data
     gdk_event_get_axis(sourceEvent, GDK_AXIS_PRESSURE, &targetEvent.pressure);
 
-    // Copy the event sequence if there is any, and report no pressure
+    // Copy stylus tilt data if available
+    gdouble tx = 0.0;
+    gdouble ty = 0.0;
+    const gboolean hasX = gdk_event_get_axis(sourceEvent, GDK_AXIS_XTILT, &tx) && std::isfinite(tx);
+    const gboolean hasY = gdk_event_get_axis(sourceEvent, GDK_AXIS_YTILT, &ty) && std::isfinite(ty);
+    if (hasX || hasY) {
+        targetEvent.tiltX = hasX ? std::clamp(static_cast<double>(tx), -1.0, 1.0) : 0.0;
+        targetEvent.tiltY = hasY ? std::clamp(static_cast<double>(ty), -1.0, 1.0) : 0.0;
+        targetEvent.hasTilt = true;
+    }
+
+    // Copy the event sequence if there is any, and report no pressure or tilt
     if (sourceEventType == GDK_TOUCH_BEGIN || sourceEventType == GDK_TOUCH_UPDATE || sourceEventType == GDK_TOUCH_END ||
         sourceEventType == GDK_TOUCH_CANCEL) {
         targetEvent.sequence = gdk_event_get_event_sequence(sourceEvent);
         targetEvent.pressure = Point::NO_PRESSURE;
+        targetEvent.tiltX = 0.0;
+        targetEvent.tiltY = 0.0;
+        targetEvent.hasTilt = false;
     }
 
     return targetEvent;

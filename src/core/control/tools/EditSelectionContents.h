@@ -125,7 +125,20 @@ public:
     void updateContent(srb::util::Rectangle<double> bounds, srb::util::Rectangle<double> snappedBounds, double rotation,
                        Layer* layer, const PageRef& targetPage, UndoRedoHandler* undo, CursorSelectionType type);
 
+    auto commitPendingTransform(const srb::util::Rectangle<double>& bounds,
+                                const srb::util::Rectangle<double>& snappedBounds, double selectionRotation)
+            -> std::pair<srb::util::Rectangle<double>, srb::util::Rectangle<double>>;
+
+    auto rotateElementsInPlace(double cx, double cy, double radians, UndoRedoHandler* undo)
+            -> std::pair<srb::util::Rectangle<double>, srb::util::Rectangle<double>>;
+
+    auto flipElementsInPlace(double cx, double cy, bool horizontal, UndoRedoHandler* undo)
+            -> std::pair<srb::util::Rectangle<double>, srb::util::Rectangle<double>>;
+
+    void setElementsLocked(bool locked);
+
 private:
+    auto recomputeAndSyncBounds() -> std::pair<srb::util::Rectangle<double>, srb::util::Rectangle<double>>;
     /**
      * Delete our internal View buffer,
      * it will be recreated when the selection is painted next time

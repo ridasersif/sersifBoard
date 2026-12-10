@@ -74,8 +74,16 @@ BoardView::BoardView(GtkWidget* parent, Control* control, ScrollHandling* scroll
     doc->lock_shared();
     if (doc->getPdfPageCount() != 0) {
         this->cache = std::make_unique<PdfCache>(doc->getPdfDocument(), control->getSettings());
+        this->cache->setAutoPrefetchEnabled(true);
     }
     doc->unlock_shared();
+
+    if (auto* settings = control->getSettings()) {
+        this->spotlightOverlay.setRadius(settings->getSpotlightRadius());
+        this->spotlightOverlay.setDimOpacity(settings->getSpotlightDimOpacity());
+        this->spotlightOverlay.setEnabled(control->isSpotlightMode());
+    }
+    control->setSpotlightModeListener([this](bool enabled) { this->setSpotlightEnabled(enabled); });
 
     registerListener(control);
 
@@ -110,6 +118,9 @@ BoardView::BoardView(GtkWidget* parent, Control* control, ScrollHandling* scroll
 }
 
 BoardView::~BoardView() {
+    if (this->control) {
+        this->control->setSpotlightModeListener(nullptr);
+    }
     setMemoryCleanupActive(false);
 
     gtk_widget_destroy(this->widget);
@@ -436,6 +447,13 @@ void BoardView::onSettingsChanged() {
     if (this->cache) {
         this->cache->updateSettings(control->getSettings());
     }
+    if (auto* settings = control->getSettings()) {
+        this->spotlightOverlay.setRadius(settings->getSpotlightRadius());
+        this->spotlightOverlay.setDimOpacity(settings->getSpotlightDimOpacity());
+        if (this->spotlightOverlay.isEnabled() && this->widget) {
+            gtk_widget_queue_draw(this->widget);
+        }
+    }
 }
 
 // send the focus back to the appropriate widget
@@ -470,7 +488,11 @@ void BoardView::pageSelected(size_t page) {
         return;
     }
 
-    control->getWindow()->getPdfToolbox()->userCancelSelection();
+    if (auto* win = control->getWindow()) {
+        if (auto* pt = win->getPdfToolbox()) {
+            pt->userCancelSelection();
+        }
+    }
 
     if (this->lastSelectedPage != npos && this->lastSelectedPage < this->viewPages.size()) {
         this->viewPages[this->lastSelectedPage]->setSelected(false);
@@ -503,6 +525,21 @@ void BoardView::pageSelected(size_t page) {
     for (size_t i = pagesLower; i < pagesUpper; i++) {
         if (!this->viewPages[i]->hasBuffer()) {
             this->viewPages[i]->rerenderPage();
+        }
+    }
+
+    if (this->cache) {
+        const double z = this->getZoom();
+        const double dpiScale = static_cast<double>(std::max(1, this->widget ? this->getDpiScaleFactor() : 1));
+        Document* doc = control->getDocument();
+        doc->lock_shared();
+        const size_t pdfCount = doc->getPdfPageCount();
+        doc->unlock_shared();
+        for (size_t i = pagesLower; i < pagesUpper; ++i) {
+            const size_t pNo = this->viewPages[i]->getPage()->getPdfPageNr();
+            if (pNo != npos && pNo < pdfCount) {
+                this->cache->prefetchPage(pNo, z * dpiScale, 1, dpiScale, dpiScale);
+            }
         }
     }
 }
@@ -611,6 +648,7 @@ void BoardView::recreatePdfCache() {
     doc->lock_shared();
     if (doc->getPdfPageCount() != 0) {
         this->cache = std::make_unique<PdfCache>(doc->getPdfDocument(), control->getSettings());
+        this->cache->setAutoPrefetchEnabled(true);
     }
     doc->unlock_shared();
 }
@@ -651,11 +689,32 @@ void BoardView::zoomChanged() {
 
     // if we changed the zoom of the page, we should hide the pdf floating toolbox
     // and if user clicked the selection again, the floating toolbox shows again
-    control->getWindow()->getPdfToolbox()->hide();
+    if (auto* win = control->getWindow()) {
+        if (auto* pt = win->getPdfToolbox()) {
+            pt->hide();
+        }
+    }
+
+    if (this->cache && this->currentPage != npos && this->currentPage < this->viewPages.size()) {
+        const auto [pagesLower, pagesUpper] = preloadPageBounds(this->currentPage, this->viewPages.size());
+        const double z = this->getZoom();
+        const double dpiScale = static_cast<double>(std::max(1, this->widget ? this->getDpiScaleFactor() : 1));
+        Document* doc = control->getDocument();
+        doc->lock_shared();
+        const size_t pdfCount = doc->getPdfPageCount();
+        doc->unlock_shared();
+        for (size_t i = pagesLower; i < pagesUpper; ++i) {
+            const size_t pNo = this->viewPages[i]->getPage()->getPdfPageNr();
+            if (pNo != npos && pNo < pdfCount) {
+                this->cache->prefetchPage(pNo, z * dpiScale, 1, dpiScale, dpiScale);
+            }
+        }
+    }
 
     this->control->getScheduler()->blockRerenderZoom();
 
     gtk_widget_queue_draw(getWidget());
+    notifySelectionChanged();
 }
 
 void BoardView::pageSizeChanged(size_t page) {
@@ -724,11 +783,16 @@ void BoardView::clearSelection() {
 
     getCursor()->setMouseSelectionType(CURSOR_SELECTION_NONE);
     control->getToolHandler()->setSelectionEditTools(false, false, false, false);
+    notifySelectionChanged();
 }
 
 void BoardView::deleteSelection(EditSelection* sel) {
     if (sel == nullptr) {
         sel = getSelection();
+    }
+
+    if (sel && sel->hasLockedElements()) {
+        return;
     }
 
     if (sel) {
@@ -786,6 +850,65 @@ void BoardView::setSelection(EditSelection* selection) {
     control->getToolHandler()->setSelectionEditTools(canChangeColor, canChangeSize, canChangeFill, canChangeLineStyle);
 
     repaintSelection();
+    notifySelectionChanged();
+}
+
+void BoardView::setSelectionChangedListener(std::function<void(EditSelection*)> listener) {
+    this->selectionChangedListener = std::move(listener);
+}
+
+void BoardView::notifySelectionChanged() {
+    if (this->selectionChangedListener) {
+        this->selectionChangedListener(getSelection());
+    }
+}
+
+void BoardView::setSpotlightEnabled(bool enabled) {
+    if (this->spotlightOverlay.isEnabled() == enabled) {
+        return;
+    }
+    this->spotlightOverlay.setEnabled(enabled);
+    if (this->control) {
+        this->control->setSpotlightMode(enabled);
+        if (auto* win = this->control->getWindow()) {
+            win->syncSpotlightButtonState(enabled);
+        }
+    }
+    if (this->widget) {
+        gtk_widget_queue_draw(this->widget);
+    }
+}
+
+bool BoardView::isSpotlightEnabled() const { return this->spotlightOverlay.isEnabled(); }
+
+void BoardView::updateSpotlightPointer(double widgetX, double widgetY) {
+    if (!this->spotlightOverlay.isEnabled() || !this->widget) {
+        return;
+    }
+    const auto dirty = this->spotlightOverlay.updatePointer(widgetX, widgetY);
+    const int allocW = gtk_widget_get_allocated_width(this->widget);
+    const int allocH = gtk_widget_get_allocated_height(this->widget);
+    if (allocW <= 0 || allocH <= 0) {
+        return;
+    }
+    const int x1 = std::max(0, dirty.x);
+    const int y1 = std::max(0, dirty.y);
+    const int x2 = std::min(allocW, dirty.x + dirty.width);
+    const int y2 = std::min(allocH, dirty.y + dirty.height);
+    if (x2 > x1 && y2 > y1) {
+        gtk_widget_queue_draw_area(this->widget, x1, y1, x2 - x1, y2 - y1);
+    }
+}
+
+void BoardView::clearSpotlightPointer() {
+    this->spotlightOverlay.clearPointer();
+    if (this->spotlightOverlay.isEnabled() && this->widget) {
+        gtk_widget_queue_draw(this->widget);
+    }
+}
+
+void BoardView::drawSpotlight(cairo_t* cr, int viewportWidth, int viewportHeight) const {
+    this->spotlightOverlay.draw(cr, viewportWidth, viewportHeight);
 }
 
 void BoardView::repaintSelection(bool evenWithoutSelection) {
@@ -866,6 +989,9 @@ void BoardView::documentChanged(DocumentChangeType type) {
 }
 
 auto BoardView::cut() -> bool {
+    if (EditSelection* sel = getSelection(); sel && sel->hasLockedElements()) {
+        return true;
+    }
     size_t p = getCurrentPage();
     if (p == npos || p >= viewPages.size()) {
         return false;
@@ -896,6 +1022,9 @@ auto BoardView::paste() -> bool {
 }
 
 auto BoardView::actionDelete() -> bool {
+    if (EditSelection* sel = getSelection(); sel && sel->hasLockedElements()) {
+        return true;
+    }
     size_t p = getCurrentPage();
     if (p == npos || p >= viewPages.size()) {
         return false;

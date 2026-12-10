@@ -1345,10 +1345,18 @@ void PageTypeSelectionPopover::showModal(GtkWidget*) const {
                 const int wmStyle = self->selectedWmStyle;
                 gtk_widget_destroy(ctx->modalWin);
 
-                // Sync defaults for newly inserted pages & persist across app restarts
-                self->controller->setPageTypeForNewPages(selectedPTCopy);
-                self->controller->setPaperSizeForNewPages(selectedSizeCopy);
-                self->controller->setBoardColorForNewPages(boardColor);
+                // Keep newly inserted pages inheriting the current page unless the user explicitly chose "New pages only"
+                if (scope == 2) {
+                    const PageType newPagePT = selectedPTCopy.value_or(
+                            currentPage ? currentPage->getBackgroundType() : PageType(PageTypeFormat::Plain));
+                    self->controller->setPageTypeForNewPages(newPagePT);
+                    self->controller->setPaperSizeForNewPages(selectedSizeCopy);
+                    self->controller->setBoardColorForNewPages(boardColor);
+                } else {
+                    self->controller->setPageTypeForNewPages(std::nullopt);
+                    self->controller->setPaperSizeForNewPages(std::nullopt);
+                    self->controller->setBoardColorForNewPages(std::nullopt);
+                }
                 self->controller->setHeaderStyleForNewPages(hdrStyle);
                 self->controller->setWmStyleForNewPages(wmStyle);
 
@@ -1360,16 +1368,15 @@ void PageTypeSelectionPopover::showModal(GtkWidget*) const {
                     if (selectedSizeCopy) {
                         persisted.setPageWidth(selectedSizeCopy->width);
                         persisted.setPageHeight(selectedSizeCopy->height);
-                        persisted.setCopyLastPageSize(false);
                     }
                     if (selectedPTCopy && !selectedPTCopy->isSpecial()) {
                         persisted.setBackgroundType(*selectedPTCopy);
-                        persisted.setCopyLastPageSettings(false);
                     } else if (!selectedPTCopy.has_value() && currentPage &&
                                !currentPage->getBackgroundType().isSpecial()) {
                         persisted.setBackgroundType(currentPage->getBackgroundType());
-                        persisted.setCopyLastPageSettings(false);
                     }
+                    persisted.setCopyLastPageSize(scope != 2);
+                    persisted.setCopyLastPageSettings(scope != 2);
                     self->settings->setPageTemplateSettings(persisted);
                 }
 

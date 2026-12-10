@@ -12,17 +12,20 @@
 #pragma once
 
 #include <cstddef>  // for size_t
+#include <functional>
 #include <limits>   // for numeric_limits
 #include <memory>   // for unique_ptr
 #include <string>   // for string
 #include <utility>  // for pair
 #include <vector>   // for vector
 
+#include <cairo.h>    // for cairo_t
 #include <gdk/gdk.h>  // for GdkEventKey, GdkEventExpose
 #include <glib.h>     // for gboolean
 #include <gtk/gtk.h>  // for GtkWidget, GtkAllocation
 
 #include "control/zoom/ZoomListener.h"     // for ZoomListener
+#include "gui/SpotlightOverlay.h"          // for SpotlightOverlay
 #include "gui/inputdevices/InputEvents.h"  // for KeyEvent
 #include "model/DocumentChangeType.h"      // for DocumentChangeType
 #include "model/DocumentListener.h"        // for DocumentListener
@@ -100,6 +103,14 @@ public:
     EditSelection* getSelection() const;
     void deleteSelection(EditSelection* sel = nullptr);
     void repaintSelection(bool evenWithoutSelection = false);
+    void setSelectionChangedListener(std::function<void(EditSelection*)> listener);
+    void notifySelectionChanged();
+
+    void setSpotlightEnabled(bool enabled);
+    bool isSpotlightEnabled() const;
+    void updateSpotlightPointer(double widgetX, double widgetY);
+    void clearSpotlightPointer();
+    void drawSpotlight(cairo_t* cr, int viewportWidth, int viewportHeight) const;
 
     TextEditor* getTextEditor() const;
     std::vector<std::unique_ptr<SrbPageView>> const& getViewPages() const;
@@ -199,6 +210,9 @@ private:
      * Memory cleanup timeout
      */
     guint cleanupTimeout = std::numeric_limits<guint>::max();
+
+    SpotlightOverlay spotlightOverlay;
+    std::function<void(EditSelection*)> selectionChangedListener;
 
     friend class Layout;
 };

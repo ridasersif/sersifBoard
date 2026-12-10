@@ -37,9 +37,11 @@ class ToolMenuHandler;
 class ToolbarData;
 class ToolbarModel;
 class BoardView;
+class FloatingSelectionBar;
 class PdfFloatingToolbox;
 class FloatingToolbox;
 class GladeSearchpath;
+class NewBoardHub;
 class SersifPdfDockPanel;
 
 namespace srb::update {
@@ -142,6 +144,11 @@ public:
     GtkWidget* getMainOverlay() const;
     GtkWidget* getSersifCanvasOverlay() const { return sersifCanvasOverlay; }
     void syncCaptureButtonState(bool active);
+    void syncSpotlightButtonState(bool active);
+    FloatingSelectionBar* getFloatingSelectionBar() const { return floatingSelectionBar.get(); }
+    void showNewBoardHub();
+    void hideNewBoardHub();
+    NewBoardHub* getNewBoardHub() const { return newBoardHub.get(); }
     void showSersifSettingsModal();
     void showUpdateAvailableBanner(const srb::update::UpdateCheckResult& result);
 
@@ -152,6 +159,7 @@ private:
     void setPdfPanelVisible(bool visible);
     void onPdfDockButtonToggled(GtkToggleButton* sourceBtn);
     void applySersifTheme(const std::string& themeId, bool updateCanvasBg);
+    void applySersifIconPack(const std::string& rawPackId);
 
     void createToolbar();
 
@@ -221,16 +229,21 @@ private:
     bool sersifTabsBarInitialized = false;
     GtkWidget* sersifSidebarRevealer = nullptr;
     GtkWidget* sersifCaptureBtn = nullptr;
+    GtkWidget* sersifSpotlightBtn = nullptr;
+    GtkWidget* sersifFsSpotlightBtn = nullptr;
     GtkCssProvider* sersifGlobalThemeProvider = nullptr;
     std::string lastAppliedThemeCssId;
     std::string lastUnifiedIconsPath;
     bool sersifSyncingPdfBtns = false;
     bool sersifSyncingCaptureBtn = false;
+    bool sersifSyncingSpotlightBtn = false;
     std::unique_ptr<SersifPdfDockPanel> sersifPdfPanel;
     srb::util::WidgetSPtr sersifPdfPanedWidget;
     guint pdfPanedResizeTimerId = 0;
     bool pdfPanelVisible = false;
     GtkWidget* sersifCanvasOverlay = nullptr;
+    std::unique_ptr<FloatingSelectionBar> floatingSelectionBar;
+    std::unique_ptr<NewBoardHub> newBoardHub;
     GtkWidget* updateBanner = nullptr;
 
     // Toolbars

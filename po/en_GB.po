@@ -5180,3 +5180,1094 @@ msgstr "Check for Updates Now"
 #: ui/mainmenubar.xml:865
 msgid "Check for Updates..."
 msgstr "Check for Updates..."
+
+#: src/core/control/settings/SettingsEnums.cpp:86
+msgid "Fluent Emoji"
+msgstr "Fluent Emoji"
+
+#: src/core/control/settings/SettingsEnums.cpp:87
+msgid "Vibrant glossy full-color emoji and studio icons"
+msgstr "Vibrant glossy full-colour emoji and studio icons"
+
+#: src/core/control/settings/SettingsEnums.cpp:88
+msgid "Apple SF Pro"
+msgstr "Apple SF Pro"
+
+#: src/core/control/settings/SettingsEnums.cpp:88
+msgid "SF Style"
+msgstr "SF Style"
+
+#: src/core/control/settings/SettingsEnums.cpp:89
+msgid "Clean Apple SF Symbols-inspired geometric icons"
+msgstr "Clean Apple SF Symbols-inspired geometric icons"
+
+#: src/core/control/settings/SettingsEnums.cpp:90
+msgid "Studio Color"
+msgstr "Studio Colour"
+
+#: src/core/control/settings/SettingsEnums.cpp:90
+msgid "Duotone"
+msgstr "Duotone"
+
+#: src/core/control/settings/SettingsEnums.cpp:91
+msgid "Bold flat modern geometric vector icons with duotone fills"
+msgstr "Bold flat modern geometric vector icons with duotone fills"
+
+#: src/core/control/settings/SettingsEnums.cpp:92
+msgid "Minimal Line"
+msgstr "Minimal Line"
+
+#: src/core/control/settings/SettingsEnums.cpp:92
+msgid "Outline"
+msgstr "Outline"
+
+#: src/core/control/settings/SettingsEnums.cpp:93
+msgid "Ultra-clean 2px technical blueprint outline icons"
+msgstr "Ultra-clean 2px technical blueprint outline icons"
+
+#: src/core/control/settings/SettingsEnums.cpp:94
+msgid "Playful Emoji"
+msgstr "Playful Emoji"
+
+#: src/core/control/settings/SettingsEnums.cpp:94
+msgid "Classroom"
+msgstr "Classroom"
+
+#: src/core/control/settings/SettingsEnums.cpp:95
+msgid "Warm classroom-friendly sticker and badge emoji icons"
+msgstr "Warm classroom-friendly sticker and badge emoji icons"
+
+#: src/core/control/BoardTemplateCatalog.cpp:9
+msgid "Greenboard"
+msgstr "Greenboard"
+
+#: src/core/control/BoardTemplateCatalog.cpp:10
+msgid "Classic green chalkboard"
+msgstr "Classic green chalkboard"
+
+#: src/core/control/BoardTemplateCatalog.cpp:19
+msgid "Blackboard"
+msgstr "Blackboard"
+
+#: src/core/control/BoardTemplateCatalog.cpp:20
+msgid "Dark slate chalkboard"
+msgstr "Dark slate chalkboard"
+
+#: src/core/control/BoardTemplateCatalog.cpp:29
+msgid "Scientific Grid"
+msgstr "Scientific Grid"
+
+#: src/core/control/BoardTemplateCatalog.cpp:30
+msgid "5mm engineering & math grid"
+msgstr "5mm engineering & math grid"
+
+#: src/core/control/BoardTemplateCatalog.cpp:39
+msgid "3D Isometric"
+msgstr "3D Isometric"
+
+#: src/core/control/BoardTemplateCatalog.cpp:40
+msgid "Triangular 3D geometry grid"
+msgstr "Triangular 3D geometry grid"
+
+#: src/core/control/BoardTemplateCatalog.cpp:49
+msgid "Lined"
+msgstr "Lined"
+
+#: src/core/control/BoardTemplateCatalog.cpp:50
+msgid "Ruled notebook with margin"
+msgstr "Ruled notebook with margin"
+
+#: src/core/control/BoardTemplateCatalog.cpp:60
+msgid "Minimal 5mm dot matrix"
+msgstr "Minimal 5mm dot matrix"
+
+#: src/core/control/BoardTemplateCatalog.cpp:70
+msgid "Clean bright studio surface"
+msgstr "Clean bright studio surface"
+
+#: src/core/gui/dialog/LanguageConfigGui.cpp:717
+msgid "Search languages..."
+msgstr "Search languages..."
+
+#: src/core/gui/dialog/LanguageConfigGui.cpp:720
+msgid "No matching language"
+msgstr "No matching language"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:16
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:19
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:22
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:24
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:27
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:29
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:32
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:35
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:38
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:40
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:43
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:45
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:47
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:50
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:52
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:54
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:56
+msgid "Writing & Ink"
+msgstr "Writing & Ink"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:17
+msgid "Draw smooth freehand ink strokes with pressure and stabilizer support"
+msgstr "Draw smooth freehand ink strokes with pressure and stabiliser support"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:20
+msgid "Set the pen stroke style to a solid continuous line"
+msgstr "Set the pen stroke style to a solid continuous line"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:23
+msgid "Set the pen stroke style to evenly spaced dashes"
+msgstr "Set the pen stroke style to evenly spaced dashes"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:25
+msgid "Set the pen stroke style to alternating dashes and dots"
+msgstr "Set the pen stroke style to alternating dashes and dots"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:28
+msgid "Set the pen stroke style to a dotted pattern"
+msgstr "Set the pen stroke style to a dotted pattern"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:30
+msgid "Highlight text and diagrams with semi-transparent ink"
+msgstr "Highlight text and diagrams with semi-transparent ink"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:32
+msgid "Laser Pointer"
+msgstr "Laser Pointer"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:33
+msgid "Temporary fading pointer trail for live presentations"
+msgstr "Temporary fading pointer trail for live presentations"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:36
+msgid "Erase parts of strokes or delete entire strokes at once"
+msgstr "Erase parts of strokes or delete entire strokes at once"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:39
+msgid "Toggle interior color fill for closed strokes and shapes"
+msgstr "Toggle interior colour fill for closed strokes and shapes"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:41
+msgid "Adjust the transparency level of filled strokes and highlights"
+msgstr "Adjust the transparency level of filled strokes and highlights"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:44
+msgid "Switch active tool to extra-thin stroke width"
+msgstr "Switch active tool to extra-thin stroke width"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:45
+msgid "Switch active tool to fine stroke width"
+msgstr "Switch active tool to fine stroke width"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:48
+msgid "Switch active tool to balanced medium stroke width"
+msgstr "Switch active tool to balanced medium stroke width"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:50
+msgid "Switch active tool to bold thick stroke width"
+msgstr "Switch active tool to bold thick stroke width"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:53
+msgid "Switch active tool to extra-thick stroke width"
+msgstr "Switch active tool to extra-thick stroke width"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:54
+msgid "Custom Color Picker"
+msgstr "Custom Colour Picker"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:55
+msgid "Open the full color chooser dialog for any custom ink color"
+msgstr "Open the full colour chooser dialogue for any custom ink colour"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:57
+msgid "Quickly restore your configured default writing tool preset"
+msgstr "Quickly restore your configured default writing tool preset"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:63
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:66
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:69
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:71
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:73
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:75
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:77
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:80
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:83
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:85
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:88
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:91
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:94
+msgid "Shapes, Geometry & Snapping"
+msgstr "Shapes, Geometry & Snapping"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:63
+msgid "Shapes & Drawing Mode"
+msgstr "Shapes & Drawing Mode"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:64
+msgid "Dropdown selector for rectangles, ellipses, arrows, lines, and splines"
+msgstr "Dropdown selector for rectangles, ellipses, arrows, lines, and splines"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:67
+msgid "Automatically convert rough hand-drawn shapes into crisp geometry"
+msgstr "Automatically convert rough hand-drawn shapes into crisp geometry"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:69
+msgid "Ruler / Straight Line"
+msgstr "Ruler / Straight Line"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:70
+msgid "Draw perfectly straight ruled lines between two points"
+msgstr "Draw perfectly straight ruled lines between two points"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:71
+msgid "Rectangle"
+msgstr "Rectangle"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:72
+msgid "Draw clean axis-aligned rectangles and squares"
+msgstr "Draw clean axis-aligned rectangles and squares"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:73
+msgid "Ellipse / Circle"
+msgstr "Ellipse / Circle"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:74
+msgid "Draw smooth ellipses and circles on the board"
+msgstr "Draw smooth ellipses and circles on the board"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:76
+msgid "Draw single-headed directional arrows for diagrams"
+msgstr "Draw single-headed directional arrows for diagrams"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:77
+msgid "Double Arrow"
+msgstr "Double Arrow"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:78
+msgid "Draw double-headed arrows showing spans or bidirectional links"
+msgstr "Draw double-headed arrows showing spans or bidirectional links"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:80
+msgid "Coordinate System"
+msgstr "Coordinate System"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:81
+msgid "Insert perpendicular X/Y coordinate axes with one drag"
+msgstr "Insert perpendicular X/Y coordinate axes with one drag"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:83
+msgid "Spline Curve"
+msgstr "Spline Curve"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:84
+msgid "Construct smooth multi-point Bezier spline curves"
+msgstr "Construct smooth multi-point Bezier spline curves"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:85
+msgid "Setsquare & Protractor"
+msgstr "Setsquare & Protractor"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:86
+msgid "On-canvas ruler, setsquare, and protractor overlay for precise angles"
+msgstr "On-canvas ruler, setsquare, and protractor overlay for precise angles"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:88
+msgid "Geometry Compass"
+msgstr "Geometry Compass"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:89
+msgid "On-canvas compass overlay for drawing exact arcs and circles"
+msgstr "On-canvas compass overlay for drawing exact arcs and circles"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:92
+msgid "Snap rotated selections and geometry guides to standard angles"
+msgstr "Snap rotated selections and geometry guides to standard angles"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:95
+msgid "Snap drawn points and moved objects to the background grid"
+msgstr "Snap drawn points and moved objects to the background grid"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:101
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:104
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:107
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:109
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:112
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:115
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:118
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:121
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:123
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:126
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:129
+msgid "Selection, PDF & Space"
+msgstr "Selection, PDF & Space"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:101
+msgid "Selection Modes"
+msgstr "Selection Modes"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:102
+msgid "Dropdown selector for rectangle, lasso, multi-layer, and object selection"
+msgstr "Dropdown selector for rectangle, lasso, multi-layer, and object selection"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:105
+msgid "Select strokes and elements inside a rectangular region"
+msgstr "Select strokes and elements inside a rectangular region"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:107
+msgid "Select Region (Lasso)"
+msgstr "Select Region (Lasso)"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:108
+msgid "Draw a freeform lasso boundary to select elements"
+msgstr "Draw a freeform lasso boundary to select elements"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:110
+msgid "Select elements across all visible layers inside a rectangle"
+msgstr "Select elements across all visible layers inside a rectangle"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:112
+msgid "Select Multi-Layer Lasso"
+msgstr "Select Multi-Layer Lasso"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:113
+msgid "Freeform lasso selection spanning all visible layers"
+msgstr "Freeform lasso selection spanning all visible layers"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:116
+msgid "Click to select individual images, text boxes, or shapes"
+msgstr "Click to select individual images, text boxes, or shapes"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:119
+msgid "Insert or remove vertical space by shifting strokes down or up"
+msgstr "Insert or remove vertical space by shifting strokes down or up"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:121
+msgid "Hand / Pan"
+msgstr "Hand / Pan"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:122
+msgid "Pan and scroll around the canvas without drawing"
+msgstr "Pan and scroll around the canvas without drawing"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:123
+msgid "PDF Text Selection"
+msgstr "PDF Text Selection"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:124
+msgid "Dropdown to select linear or rectangular text from PDF backgrounds"
+msgstr "Dropdown to select linear or rectangular text from PDF backgrounds"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:127
+msgid "Highlight and copy text linearly from an underlying PDF page"
+msgstr "Highlight and copy text linearly from an underlying PDF page"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:130
+msgid "Select PDF text enclosed within a rectangular area"
+msgstr "Select PDF text enclosed within a rectangular area"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:136
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:139
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:142
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:144
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:146
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:148
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:150
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:152
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:154
+msgid "Content, Text & LaTeX"
+msgstr "Content, Text & LaTeX"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:136
+msgid "Text Box"
+msgstr "Text Box"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:137
+msgid "Insert and edit formatted text annotations on the board"
+msgstr "Insert and edit formatted text annotations on the board"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:139
+msgid "LaTeX Formula"
+msgstr "LaTeX Formula"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:140
+msgid "Render mathematical equations and formulas using LaTeX"
+msgstr "Render mathematical equations and formulas using LaTeX"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:142
+msgid "Insert Image"
+msgstr "Insert Image"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:143
+msgid "Place PNG, JPEG, or SVG images onto the current page"
+msgstr "Place PNG, JPEG, or SVG images onto the current page"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:144
+msgid "Insert Link"
+msgstr "Insert Link"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:145
+msgid "Attach clickable internal page or web hyperlinks"
+msgstr "Attach clickable internal page or web hyperlinks"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:146
+msgid "Font Selector"
+msgstr "Font Selector"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:147
+msgid "Choose font family and size for text annotations"
+msgstr "Choose font family and size for text annotations"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:148
+msgid "Align Text Left"
+msgstr "Align Text Left"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:149
+msgid "Left-align paragraphs in the active text box"
+msgstr "Left-align paragraphs in the active text box"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:150
+msgid "Center Text"
+msgstr "Centre Text"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:151
+msgid "Center-align paragraphs in the active text box"
+msgstr "Centre-align paragraphs in the active text box"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:152
+msgid "Align Text Right"
+msgstr "Align Text Right"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:153
+msgid "Right-align paragraphs in the active text box"
+msgstr "Right-align paragraphs in the active text box"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:154
+msgid "Justify Text"
+msgstr "Justify Text"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:155
+msgid "Justify text evenly across the width of the text box"
+msgstr "Justify text evenly across the width of the text box"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:161
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:164
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:167
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:169
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:171
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:173
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:175
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:177
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:180
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:183
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:185
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:187
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:189
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:191
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:194
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:196
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:199
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:202
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:205
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:207
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:210
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:212
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:215
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:217
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:220
+msgid "View, Navigation & Pages"
+msgstr "View, Navigation & Pages"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:161
+msgid "Page Number Spinner"
+msgstr "Page Number Spinner"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:162
+msgid "Display current page count and jump directly to any page number"
+msgstr "Display current page count and jump directly to any page number"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:164
+msgid "Layer Selector"
+msgstr "Layer Selector"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:165
+msgid "Switch active drawing layer and toggle layer visibility"
+msgstr "Switch active drawing layer and toggle layer visibility"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:167
+msgid "First Page"
+msgstr "First Page"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:168
+msgid "Jump to the first page of the board"
+msgstr "Jump to the first page of the board"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:169
+msgid "Previous Page"
+msgstr "Previous Page"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:170
+msgid "Navigate to the previous page"
+msgstr "Navigate to the previous page"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:171
+msgid "Next Page"
+msgstr "Next Page"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:172
+msgid "Navigate to the next page"
+msgstr "Navigate to the next page"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:173
+msgid "Last Page"
+msgstr "Last Page"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:174
+msgid "Jump to the last page of the board"
+msgstr "Jump to the last page of the board"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:176
+msgid "Open a quick dialog to jump to a specific page number"
+msgstr "Open a quick dialogue to jump to a specific page number"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:177
+msgid "Next Annotated Page"
+msgstr "Next Annotated Page"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:178
+msgid "Jump to the next page that contains ink or annotations"
+msgstr "Jump to the next page that contains ink or annotations"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:180
+msgid "Navigate Back"
+msgstr "Navigate Back"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:181
+msgid "Return to the previous location in navigation history"
+msgstr "Return to the previous location in navigation history"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:183
+msgid "Navigate Forward"
+msgstr "Navigate Forward"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:184
+msgid "Step forward in navigation history"
+msgstr "Step forward in navigation history"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:185
+msgid "Previous Layer"
+msgstr "Previous Layer"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:186
+msgid "Activate the layer below the current layer"
+msgstr "Activate the layer below the current layer"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:187
+msgid "Next Layer"
+msgstr "Next Layer"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:188
+msgid "Activate the layer above the current layer"
+msgstr "Activate the layer above the current layer"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:189
+msgid "Top Layer"
+msgstr "Top Layer"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:190
+msgid "Jump directly to the topmost layer on the page"
+msgstr "Jump directly to the topmost layer on the page"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:191
+msgid "Insert Page"
+msgstr "Insert Page"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:192
+msgid "Insert a new blank or templated page after the current page"
+msgstr "Insert a new blank or templated page after the current page"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:194
+msgid "Delete Page"
+msgstr "Delete Page"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:195
+msgid "Remove the current page from the document"
+msgstr "Remove the current page from the document"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:196
+msgid "Paired Pages"
+msgstr "Paired Pages"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:197
+msgid "Display two pages side by side like an open notebook"
+msgstr "Display two pages side by side like an open notebook"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:199
+msgid "Presentation Mode"
+msgstr "Presentation Mode"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:200
+msgid "Switch to clean distraction-free presentation layout"
+msgstr "Switch to clean distraction-free presentation layout"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:202
+#: src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:639
+msgid "Spotlight Mode"
+msgstr "Spotlight Mode"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:203
+msgid "Dim the board around the cursor to highlight focus areas"
+msgstr "Dim the board around the cursor to highlight focus areas"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:205
+msgid "Zoom 100%"
+msgstr "Zoom 100%"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:206
+msgid "Reset canvas magnification to actual 100% scale"
+msgstr "Reset canvas magnification to actual 100% scale"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:207
+msgid "Zoom Fit to Screen"
+msgstr "Zoom Fit to Screen"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:208
+msgid "Automatically fit the page width within the viewport"
+msgstr "Automatically fit the page width within the viewport"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:211
+msgid "Decrease canvas zoom level by one step"
+msgstr "Decrease canvas zoom level by one step"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:213
+msgid "Continuous interactive slider for smooth zoom control"
+msgstr "Continuous interactive slider for smooth zoom control"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:216
+msgid "Increase canvas zoom level by one step"
+msgstr "Increase canvas zoom level by one step"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:218
+msgid "Toggle fullscreen mode with floating presenter dock"
+msgstr "Toggle fullscreen mode with floating presenter dock"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:220
+msgid "Toggle Sidebar"
+msgstr "Toggle Sidebar"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:221
+msgid "Show or hide the explorer, pages, and layers sidebar"
+msgstr "Show or hide the explorer, pages, and layers sidebar"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:227
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:229
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:232
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:234
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:237
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:239
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:241
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:243
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:245
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:247
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:249
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:251
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:253
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:256
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:258
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:261
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:264
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:267
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:269
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:272
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:275
+msgid "File, Edit & Audio"
+msgstr "File, Edit & Audio"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:228
+msgid "Create a new blank board document"
+msgstr "Create a new blank board document"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:229
+msgid "Open File"
+msgstr "Open File"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:230
+msgid "Open an existing .srb, .xopp, .xoj, or PDF document"
+msgstr "Open an existing .srb, .xopp, .xoj, or PDF document"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:233
+msgid "Save changes to the active board document"
+msgstr "Save changes to the active board document"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:235
+msgid "Export the current board and annotations as a PDF file"
+msgstr "Export the current board and annotations as a PDF file"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:238
+msgid "Print the current document pages"
+msgstr "Print the current document pages"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:240
+msgid "Revert the most recent drawing or editing action"
+msgstr "Revert the most recent drawing or editing action"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:242
+msgid "Reapply an undone drawing or editing action"
+msgstr "Reapply an undone drawing or editing action"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:244
+msgid "Cut the active selection to the clipboard"
+msgstr "Cut the active selection to the clipboard"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:246
+msgid "Copy the active selection to the clipboard"
+msgstr "Copy the active selection to the clipboard"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:248
+msgid "Paste strokes, text, or images from the clipboard"
+msgstr "Paste strokes, text, or images from the clipboard"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:250
+msgid "Find text within PDF backgrounds and text annotations"
+msgstr "Find text within PDF backgrounds and text annotations"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:251
+msgid "Delete Selection"
+msgstr "Delete Selection"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:252
+msgid "Delete the currently selected objects or strokes"
+msgstr "Delete the currently selected objects or strokes"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:254
+msgid "Toggle finger touch input between drawing and panning"
+msgstr "Toggle finger touch input between drawing and panning"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:257
+msgid "Switch or manage saved toolbar layout presets"
+msgstr "Switch or manage saved toolbar layout presets"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:259
+msgid "Open drag-and-drop toolbar customization dialog"
+msgstr "Open drag-and-drop toolbar customisation dialogue"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:261
+msgid "Record Audio"
+msgstr "Record Audio"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:262
+msgid "Start or stop synchronized voice recording for notes"
+msgstr "Start or stop synchronized voice recording for notes"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:264
+msgid "Pause / Resume Audio"
+msgstr "Pause / Resume Audio"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:265
+msgid "Pause or resume playback of recorded audio notes"
+msgstr "Pause or resume playback of recorded audio notes"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:267
+msgid "Stop Audio Playback"
+msgstr "Stop Audio Playback"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:268
+msgid "Stop active audio note playback"
+msgstr "Stop active audio note playback"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:269
+msgid "Seek Audio Backwards"
+msgstr "Seek Audio Backwards"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:270
+msgid "Jump backwards in the current audio recording"
+msgstr "Jump backwards in the current audio recording"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:272
+msgid "Seek Audio Forwards"
+msgstr "Seek Audio Forwards"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:273
+msgid "Jump forwards in the current audio recording"
+msgstr "Jump forwards in the current audio recording"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:275
+msgid "Play Audio Object"
+msgstr "Play Audio Object"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:276
+msgid "Play the audio clip linked to a selected stroke or note"
+msgstr "Play the audio clip linked to a selected stroke or note"
+
+#: src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:633
+msgid "Setsquare"
+msgstr "Setsquare"
+
+#: src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:634
+msgid "Compass"
+msgstr "Compass"
+
+#: src/core/gui/FloatingSelectionBar.cpp:201
+msgid "Change Color"
+msgstr "Change Colour"
+
+#: src/core/gui/FloatingSelectionBar.cpp:235
+msgid "Duplicate"
+msgstr "Duplicate"
+
+#: src/core/gui/FloatingSelectionBar.cpp:263
+msgid "Rotate +90°"
+msgstr "Rotate +90°"
+
+#: src/core/gui/FloatingSelectionBar.cpp:306
+msgid "Flip Horizontal"
+msgstr "Flip Horizontal"
+
+#: src/core/gui/FloatingSelectionBar.cpp:349
+msgid "Flip Vertical"
+msgstr "Flip Vertical"
+
+#: src/core/gui/FloatingSelectionBar.cpp:405
+#: src/core/gui/FloatingSelectionBar.cpp:721
+msgid "Lock selection"
+msgstr "Lock selection"
+
+#: src/core/gui/FloatingSelectionBar.cpp:530
+msgid "Custom…"
+msgstr "Custom…"
+
+#: src/core/gui/FloatingSelectionBar.cpp:721
+msgid "Unlock selection"
+msgstr "Unlock selection"
+
+#: src/core/gui/MainWindow.cpp:1202 src/core/gui/MainWindow.cpp:1308
+#: src/core/gui/SersifSettingsModal.cpp:2145
+#: src/core/gui/SersifSettingsModal.cpp:2162
+msgid "Spotlight Mode (F8)"
+msgstr "Spotlight Mode (F8)"
+
+#: src/core/gui/NewBoardHub.cpp:372
+msgid "New Board & Templates"
+msgstr "New Board & Templates"
+
+#: src/core/gui/NewBoardHub.cpp:375
+msgid "Pick a surface template for your new board or reopen a recent file."
+msgstr "Pick a surface template for your new board or reopen a recent file."
+
+#: src/core/gui/NewBoardHub.cpp:385
+msgid "Start with blank board (Esc)"
+msgstr "Start with blank board (Esc)"
+
+#: src/core/gui/NewBoardHub.cpp:406
+msgid "Board Templates"
+msgstr "Board Templates"
+
+#: src/core/gui/NewBoardHub.cpp:468
+msgid "Recent Files"
+msgstr "Recent Files"
+
+#: src/core/gui/NewBoardHub.cpp:474
+msgid "Open File..."
+msgstr "Open File..."
+
+#: src/core/gui/NewBoardHub.cpp:558
+msgid "No recent files yet — choose a board template above or open a file."
+msgstr "No recent files yet — choose a board template above or open a file."
+
+#: src/core/gui/SersifSettingsModal.cpp:1298
+msgid "Restore Window (F11)"
+msgstr "Restore Window (F11)"
+
+#: src/core/gui/SersifSettingsModal.cpp:1315
+#: src/core/gui/SersifSettingsModal.cpp:1674
+msgid "Maximize (F11)"
+msgstr "Maximise (F11)"
+
+#: src/core/gui/SersifSettingsModal.cpp:1375
+#: src/core/gui/SersifSettingsModal.cpp:2244
+msgid "Visible"
+msgstr "Visible"
+
+#: src/core/gui/SersifSettingsModal.cpp:1375
+#: src/core/gui/SersifSettingsModal.cpp:2245
+msgid "Hidden"
+msgstr "Hidden"
+
+#: src/core/gui/SersifSettingsModal.cpp:1396
+#, c++-format
+msgid "Visible on toolbar: {1} / {2} tools"
+msgstr "Visible on toolbar: {1} / {2} tools"
+
+#: src/core/gui/SersifSettingsModal.cpp:1514
+msgid "1 match"
+msgstr "1 match"
+
+#: src/core/gui/SersifSettingsModal.cpp:1514
+#, c++-format
+msgid "{1} matches"
+msgstr "{1} matches"
+
+#: src/core/gui/SersifSettingsModal.cpp:1664
+msgid "Appearance, icon packs, toolbar tools, stylus calibration, canvas & palettes, autosave, audio, LaTeX, and shortcuts"
+msgstr "Appearance, icon packs, toolbar tools, stylus calibration, canvas & palettes, autosave, audio, LaTeX, and shortcuts"
+
+#: src/core/gui/SersifSettingsModal.cpp:1697
+msgid "Search settings and tools..."
+msgstr "Search settings and tools..."
+
+#: src/core/gui/SersifSettingsModal.cpp:1743
+#: src/core/gui/SersifSettingsModal.cpp:2396
+msgid "Toolbar Tools"
+msgstr "Toolbar Tools"
+
+#: src/core/gui/SersifSettingsModal.cpp:1809
+msgid "APPEARANCE & UI"
+msgstr "APPEARANCE & UI"
+
+#: src/core/gui/SersifSettingsModal.cpp:1926
+#: src/core/gui/SersifSettingsModal.cpp:1947
+msgid "Toolbar Icon & Emoji Pack"
+msgstr "Toolbar Icon & Emoji Pack"
+
+#: src/core/gui/SersifSettingsModal.cpp:1935
+#: src/core/gui/SersifSettingsModal.cpp:1949
+msgid "Switch between crisp Apple SF Symbols-inspired icons, studio vector styles, and emoji packs."
+msgstr "Switch between crisp Apple SF Symbols-inspired icons, studio vector styles, and emoji packs."
+
+#: src/core/gui/SersifSettingsModal.cpp:2147
+msgid "Focus audience attention with a soft radial spotlight following the pointer."
+msgstr "Focus audience attention with a soft radial spotlight following the pointer."
+
+#: src/core/gui/SersifSettingsModal.cpp:2152
+#: src/core/gui/SersifSettingsModal.cpp:2162
+msgid "Spotlight Radius (px)"
+msgstr "Spotlight Radius (px)"
+
+#: src/core/gui/SersifSettingsModal.cpp:2158
+#: src/core/gui/SersifSettingsModal.cpp:2163
+msgid "Background Dim Opacity"
+msgstr "Background Dim Opacity"
+
+#: src/core/gui/SersifSettingsModal.cpp:2208
+msgid "TOOLBAR TOOLS"
+msgstr "TOOLBAR TOOLS"
+
+#: src/core/gui/SersifSettingsModal.cpp:2211
+msgid "Toolbar Tools Visibility"
+msgstr "Toolbar Tools Visibility"
+
+#: src/core/gui/SersifSettingsModal.cpp:2225
+msgid "Show or hide any tool on the toolbar live — including hidden geometry, snapping, shapes, text, and audio tools."
+msgstr "Show or hide any tool on the toolbar live — including hidden geometry, snapping, shapes, text, and audio tools."
+
+#: src/core/gui/SersifSettingsModal.cpp:2229
+msgid "Reset to Defaults"
+msgstr "Reset to Defaults"
+
+#: src/core/gui/SersifSettingsModal.cpp:2237
+msgid "Filter:"
+msgstr "Filter:"
+
+#: src/core/gui/SersifSettingsModal.cpp:2326
+msgid "Drawing Bar"
+msgstr "Drawing Bar"
+
+#: src/core/gui/SersifSettingsModal.cpp:2328
+msgid "Top Bar"
+msgstr "Top Bar"
+
+#: src/core/gui/SersifSettingsModal.cpp:2330
+msgid "Bottom Bar"
+msgstr "Bottom Bar"
+
+#: src/core/gui/SersifSettingsModal.cpp:2342
+msgid "Audio Off"
+msgstr "Audio Off"
+
+#: src/core/gui/SersifSettingsModal.cpp:2436
+msgid "STYLUS & INPUT"
+msgstr "STYLUS & INPUT"
+
+#: src/core/gui/SersifSettingsModal.cpp:2698
+#: src/core/gui/SersifSettingsModal.cpp:2719
+msgid "Pro Ink Engine"
+msgstr "Pro Ink Engine"
+
+#: src/core/gui/SersifSettingsModal.cpp:2700
+#: src/core/gui/SersifSettingsModal.cpp:2719
+msgid "Adaptive Stroke Smoothing (One-Euro)"
+msgstr "Adaptive Stroke Smoothing (One-Euro)"
+
+#: src/core/gui/SersifSettingsModal.cpp:2701
+msgid "Velocity-aware filtering that removes jitter while preserving fast curves."
+msgstr "Velocity-aware filtering that removes jitter while preserving fast curves."
+
+#: src/core/gui/SersifSettingsModal.cpp:2704
+#: src/core/gui/SersifSettingsModal.cpp:2720
+msgid "Predictive Ink Preview"
+msgstr "Predictive Ink Preview"
+
+#: src/core/gui/SersifSettingsModal.cpp:2705
+msgid "Render a low-latency forward tip preview while writing fast."
+msgstr "Render a low-latency forward tip preview while writing fast."
+
+#: src/core/gui/SersifSettingsModal.cpp:2708
+#: src/core/gui/SersifSettingsModal.cpp:2720
+msgid "Calligraphy Tapered Endings"
+msgstr "Calligraphy Tapered Endings"
+
+#: src/core/gui/SersifSettingsModal.cpp:2709
+msgid "Smoothly taper pen stroke entry and exit endings."
+msgstr "Smoothly taper pen stroke entry and exit endings."
+
+#: src/core/gui/SersifSettingsModal.cpp:2712
+#: src/core/gui/SersifSettingsModal.cpp:2721
+msgid "Stylus Tilt Width Modulation"
+msgstr "Stylus Tilt Width Modulation"
+
+#: src/core/gui/SersifSettingsModal.cpp:2713
+msgid "Vary stroke thickness dynamically using stylus X/Y tilt axes."
+msgstr "Vary stroke thickness dynamically using stylus X/Y tilt axes."
+
+#: src/core/gui/SersifSettingsModal.cpp:2731
+msgid "CANVAS & PALETTE"
+msgstr "CANVAS & PALETTE"
+
+#: src/core/gui/SersifSettingsModal.cpp:2888
+msgid "SAVE & EXPORT"
+msgstr "SAVE & EXPORT"
+
+#: src/core/gui/SersifSettingsModal.cpp:2999
+msgid "AUDIO & LATEX"
+msgstr "AUDIO & LATEX"
+
+#: src/core/gui/SersifSettingsModal.cpp:3134
+msgid "SHORTCUTS & ABOUT"
+msgstr "SHORTCUTS & ABOUT"
+
+#: src/core/gui/SersifSettingsModal.cpp:3141
+#: src/core/gui/SersifSettingsModal.cpp:3153
+msgid "Toggle Spotlight Mode"
+msgstr "Toggle Spotlight Mode"
+
+#: src/core/gui/SersifSettingsModal.cpp:3143
+#: src/core/gui/SersifSettingsModal.cpp:3154
+msgid "New Board & Templates Hub"
+msgstr "New Board & Templates Hub"
+
+#: src/core/gui/SersifSettingsModal.cpp:3235
+msgid "No settings or tools match your search."
+msgstr "No settings or tools match your search."
+
+#: src/core/gui/SersifSettingsModal.cpp:3239
+msgid "Try another keyword such as \"pen\", \"apple\", \"ruler\", \"autosave\", or \"latex\"."
+msgstr "Try another keyword such as \"pen\", \"apple\", \"ruler\", \"autosave\", or \"latex\"."
+
+#: ui/mainmenubar.xml:194
+msgid "_Spotlight Mode"
+msgstr "_Spotlight Mode"

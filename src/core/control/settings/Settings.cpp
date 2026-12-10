@@ -124,6 +124,9 @@ void Settings::loadDefault() {
     this->iconTheme = ICON_THEME_EMOJI;
     this->themeVariant = THEME_VARIANT_USE_SYSTEM;
     this->sersifTheme = "eclipse";
+    this->sersifIconPack = "emoji";
+    this->toolbarToolVisibilityOverrides.clear();
+    this->data.erase("toolbarToolVisibility");
     this->lastPdfDockPath.clear();
     this->lastPdfDockPage = 0;
     {
@@ -232,7 +235,7 @@ void Settings::loadDefault() {
     this->backgroundColor = Color{0x141C29U};
 
     // clang-format off
-	this->pageTemplateSettings.parse("xoj/template\ncopyLastPageSize=false\ncopyLastPageSettings=false\nsize=841.889764x595.275591\nbackgroundType=plain\nbackgroundColor=#ffffff\n");
+	this->pageTemplateSettings.parse("xoj/template\ncopyLastPageSize=true\ncopyLastPageSettings=true\nsize=841.889764x595.275591\nbackgroundType=plain\nbackgroundColor=#ffffff\n");
     // clang-format on
 
 #ifdef ENABLE_AUDIO
@@ -273,7 +276,7 @@ void Settings::loadDefault() {
     /**
      * Stabilizer related settings (smooth comfortable tablet handwriting default)
      */
-    this->stabilizerAveragingMethod = StrokeStabilizer::AveragingMethod::VELOCITY_GAUSSIAN;
+    this->stabilizerAveragingMethod = StrokeStabilizer::AveragingMethod::NONE;
     this->stabilizerPreprocessor = StrokeStabilizer::Preprocessor::NONE;
     this->stabilizerBuffersize = 3;
     this->stabilizerSigma = 0.65;
@@ -288,6 +291,13 @@ void Settings::loadDefault() {
     this->numberOfSpacesForTab = 4;
 
     this->laserPointerFadeOutTime = 500;
+
+    this->proInkSmoothingEnabled = true;
+    this->predictiveInkEnabled = true;
+    this->calligraphyTaperEnabled = true;
+    this->tiltSensitivityEnabled = true;
+    this->spotlightRadius = 140.0;
+    this->spotlightDimOpacity = 0.70;
 
     this->colorPaletteSetting = Util::getBuiltInPaletteDirectoryPath() / DEFAULT_PALETTE_FILE;
 }
@@ -541,6 +551,8 @@ void Settings::parseItem(xmlDocPtr doc, xmlNodePtr cur) {
         this->themeVariant = themeVariantFromString(reinterpret_cast<const char*>(value));
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("sersifTheme")) == 0) {
         this->sersifTheme = normalizeSersifTheme(reinterpret_cast<const char*>(value));
+    } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("sersifIconPack")) == 0) {
+        this->sersifIconPack = normalizeSersifIconPack(reinterpret_cast<const char*>(value));
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("lastPdfDockPath")) == 0) {
         this->lastPdfDockPath = reinterpret_cast<const char*>(value);
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("lastPdfDockPage")) == 0) {
@@ -801,6 +813,19 @@ void Settings::parseItem(xmlDocPtr doc, xmlNodePtr cur) {
         if (!paletteConfig.empty()) {
             this->colorPaletteSetting = fs::path(srb::util::utf8(paletteConfig));
         }
+    } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("proInkSmoothingEnabled")) == 0) {
+        this->proInkSmoothingEnabled = xmlStrcmp(value, reinterpret_cast<const xmlChar*>("true")) == 0;
+    } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("predictiveInkEnabled")) == 0) {
+        this->predictiveInkEnabled = xmlStrcmp(value, reinterpret_cast<const xmlChar*>("true")) == 0;
+    } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("calligraphyTaperEnabled")) == 0) {
+        this->calligraphyTaperEnabled = xmlStrcmp(value, reinterpret_cast<const xmlChar*>("true")) == 0;
+    } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("tiltSensitivityEnabled")) == 0) {
+        this->tiltSensitivityEnabled = xmlStrcmp(value, reinterpret_cast<const xmlChar*>("true")) == 0;
+    } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("spotlightRadius")) == 0) {
+        this->spotlightRadius = std::clamp(tempg_ascii_strtod(reinterpret_cast<const char*>(value), nullptr), 60.0, 360.0);
+    } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("spotlightDimOpacity")) == 0) {
+        this->spotlightDimOpacity =
+                std::clamp(tempg_ascii_strtod(reinterpret_cast<const char*>(value), nullptr), 0.25, 0.92);
     }
     /**/
 
@@ -925,6 +950,9 @@ auto Settings::load() -> bool {
         return false;
     }
 
+    this->toolbarToolVisibilityOverrides.clear();
+    this->data.erase("toolbarToolVisibility");
+
     cur = xmlDocGetRootElement(doc);
     cur = cur->xmlChildrenNode;
 
@@ -935,6 +963,19 @@ auto Settings::load() -> bool {
     }
 
     xmlFreeDoc(doc);
+
+    if (auto it = this->data.find("toolbarToolVisibility"); it != this->data.end()) {
+        auto& elem = it->second;
+        for (const auto& [attrName, attrib]: elem.attributes()) {
+            if (attrib.type != ATTRIBUTE_TYPE_BOOLEAN) {
+                continue;
+            }
+            bool val = false;
+            if (elem.getBool(attrName, val)) {
+                this->toolbarToolVisibilityOverrides.emplace(attrName, val);
+            }
+        }
+    }
 
     loadButtonConfig();
     loadDeviceClasses();
@@ -1065,6 +1106,16 @@ void Settings::save() {
     saveButtonConfig();
     saveDeviceClasses();
 
+    if (this->toolbarToolVisibilityOverrides.empty()) {
+        this->data.erase("toolbarToolVisibility");
+    } else {
+        auto& elem = this->data["toolbarToolVisibility"];
+        elem.clear();
+        for (const auto& [toolId, visible]: this->toolbarToolVisibilityOverrides) {
+            elem.setBool(toolId, visible);
+        }
+    }
+
     /* Create metadata root */
     root = xmlNewDocNode(doc, nullptr, reinterpret_cast<const xmlChar*>("settings"), nullptr);
     xmlDocSetRootElement(doc, root);
@@ -1143,6 +1194,7 @@ void Settings::save() {
 
     xmlNode = saveProperty("themeVariant", themeVariantToString(this->themeVariant), root);
     SAVE_STRING_PROP(sersifTheme);
+    SAVE_STRING_PROP(sersifIconPack);
     SAVE_STRING_PROP(lastPdfDockPath);
     SAVE_INT_PROP(lastPdfDockPage);
     SAVE_STRING_PROP(sersifWorkspaceFolder);
@@ -1266,6 +1318,13 @@ void Settings::save() {
     SAVE_UINT_PROP(numberOfSpacesForTab);
 
     SAVE_UINT_PROP(laserPointerFadeOutTime);
+
+    SAVE_BOOL_PROP(proInkSmoothingEnabled);
+    SAVE_BOOL_PROP(predictiveInkEnabled);
+    SAVE_BOOL_PROP(calligraphyTaperEnabled);
+    SAVE_BOOL_PROP(tiltSensitivityEnabled);
+    SAVE_DOUBLE_PROP(spotlightRadius);
+    SAVE_DOUBLE_PROP(spotlightDimOpacity);
 
     /**
      * Stabilizer related settings
@@ -1614,6 +1673,52 @@ void Settings::setSersifTheme(const std::string& theme) {
     }
     this->sersifTheme = normalized;
     save();
+}
+
+auto Settings::getSersifIconPack() const -> const std::string& { return this->sersifIconPack; }
+
+void Settings::setSersifIconPack(const std::string& pack) {
+    const std::string normalized = normalizeSersifIconPack(pack);
+    if (this->sersifIconPack == normalized) {
+        return;
+    }
+    this->sersifIconPack = normalized;
+    save();
+}
+
+auto Settings::getToolbarToolVisibilityOverrides() const -> const std::map<std::string, bool>& {
+    return this->toolbarToolVisibilityOverrides;
+}
+
+void Settings::setToolbarToolVisibilityOverride(const std::string& toolId, bool visible) {
+    if (toolId.empty()) {
+        return;
+    }
+    auto it = this->toolbarToolVisibilityOverrides.find(toolId);
+    if (it != this->toolbarToolVisibilityOverrides.end() && it->second == visible) {
+        return;
+    }
+    this->toolbarToolVisibilityOverrides[toolId] = visible;
+    save();
+}
+
+void Settings::clearToolbarToolVisibilityOverride(const std::string& toolId) {
+    auto it = this->toolbarToolVisibilityOverrides.find(toolId);
+    if (it == this->toolbarToolVisibilityOverrides.end()) {
+        return;
+    }
+    this->toolbarToolVisibilityOverrides.erase(it);
+    save();
+}
+
+void Settings::resetToolbarToolVisibilityOverrides() {
+    const bool hadOverrides =
+            !this->toolbarToolVisibilityOverrides.empty() || this->data.find("toolbarToolVisibility") != this->data.end();
+    this->toolbarToolVisibilityOverrides.clear();
+    this->data.erase("toolbarToolVisibility");
+    if (hadOverrides) {
+        save();
+    }
 }
 
 auto Settings::getLastPdfDockPath() const -> const std::string& { return this->lastPdfDockPath; }
@@ -2905,3 +3010,65 @@ void Settings::setLaserPointerFadeOutTime(unsigned int timeInMs) {
 }
 
 unsigned int Settings::getLaserPointerFadeOutTime() const { return this->laserPointerFadeOutTime; }
+
+auto Settings::isProInkSmoothingEnabled() const -> bool { return this->proInkSmoothingEnabled; }
+
+void Settings::setProInkSmoothingEnabled(bool enabled) {
+    if (this->proInkSmoothingEnabled == enabled) {
+        return;
+    }
+    this->proInkSmoothingEnabled = enabled;
+    save();
+}
+
+auto Settings::isPredictiveInkEnabled() const -> bool { return this->predictiveInkEnabled; }
+
+void Settings::setPredictiveInkEnabled(bool enabled) {
+    if (this->predictiveInkEnabled == enabled) {
+        return;
+    }
+    this->predictiveInkEnabled = enabled;
+    save();
+}
+
+auto Settings::isCalligraphyTaperEnabled() const -> bool { return this->calligraphyTaperEnabled; }
+
+void Settings::setCalligraphyTaperEnabled(bool enabled) {
+    if (this->calligraphyTaperEnabled == enabled) {
+        return;
+    }
+    this->calligraphyTaperEnabled = enabled;
+    save();
+}
+
+auto Settings::isTiltSensitivityEnabled() const -> bool { return this->tiltSensitivityEnabled; }
+
+void Settings::setTiltSensitivityEnabled(bool enabled) {
+    if (this->tiltSensitivityEnabled == enabled) {
+        return;
+    }
+    this->tiltSensitivityEnabled = enabled;
+    save();
+}
+
+auto Settings::getSpotlightRadius() const -> double { return this->spotlightRadius; }
+
+void Settings::setSpotlightRadius(double radius) {
+    const double clamped = std::clamp(radius, 60.0, 360.0);
+    if (this->spotlightRadius == clamped) {
+        return;
+    }
+    this->spotlightRadius = clamped;
+    save();
+}
+
+auto Settings::getSpotlightDimOpacity() const -> double { return this->spotlightDimOpacity; }
+
+void Settings::setSpotlightDimOpacity(double opacity) {
+    const double clamped = std::clamp(opacity, 0.25, 0.92);
+    if (this->spotlightDimOpacity == clamped) {
+        return;
+    }
+    this->spotlightDimOpacity = clamped;
+    save();
+}

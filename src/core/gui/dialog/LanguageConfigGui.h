@@ -11,27 +11,50 @@
 
 #pragma once
 
-#include <string>  // for string, basic_string
-#include <vector>  // for vector
+#include <string>
+#include <vector>
 
-#include <gtk/gtk.h>  // for GtkWidget, GtkBox
+#include <gtk/gtk.h>
 
 #include "util/raii/GObjectSPtr.h"
 
 class Settings;
-class GladeSearchpath;
 
 class LanguageConfigGui {
 public:
     LanguageConfigGui(GtkBox* parent, Settings* settings);
+    ~LanguageConfigGui();
 
-public:
     void saveSettings();
+    bool isPopoverVisible() const;
+    void popdownPopover();
 
 private:
-    std::vector<std::string> availableLocales;
+    struct LocaleEntry {
+        std::string locale;
+        std::string nativeName;
+        std::string englishName;
+        std::string searchBlob;
+        GtkWidget* row = nullptr;
+        GtkWidget* checkLabel = nullptr;
+    };
 
-    srb::util::WidgetSPtr comboBox;
+    void selectLocale(const std::string& locale, bool persistNow, bool closePopover);
+    void filterRows(const char* rawQuery);
+    void refreshTriggerButton();
 
-    Settings* settings;
+    Settings* settings = nullptr;
+    std::string selectedLocale;
+    std::vector<LocaleEntry> entries;
+
+    srb::util::WidgetSPtr menuButton;
+    GtkWidget* triggerFlagImg = nullptr;
+    GtkWidget* triggerNameLbl = nullptr;
+    GtkWidget* triggerCodeLbl = nullptr;
+    GtkWidget* popover = nullptr;
+    GtkWidget* searchEntry = nullptr;
+    GtkWidget* scrollWidget = nullptr;
+    GtkWidget* listBox = nullptr;
+    GtkWidget* noMatchLbl = nullptr;
+    bool syncGuard = false;
 };

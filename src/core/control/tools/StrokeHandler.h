@@ -11,12 +11,14 @@
 
 #pragma once
 
-#include <memory>  // for unique_ptr
+#include <cstdint>  // for uint32_t
+#include <memory>   // for unique_ptr
 
 #include <gdk/gdk.h>  // for GdkEventKey
 
-#include "model/PageRef.h"  // for PageRef
-#include "model/Point.h"    // for Point
+#include "control/tools/ProInkEngine.h"  // for OneEuroFilter
+#include "model/PageRef.h"               // for PageRef
+#include "model/Point.h"                 // for Point
 
 #include "InputHandler.h"            // for InputHandler
 #include "SnapToGridInputHandler.h"  // for SnapToGridInputHandler
@@ -101,6 +103,18 @@ private:
     std::unique_ptr<StrokeStabilizer::Base> stabilizer;
 
     std::shared_ptr<srb::util::DispatchPool<srb::view::StrokeToolView>> viewPool;
+
+    ProInkEngine::OneEuroFilter oneEuroFilter;
+    bool useProInkSmoothing = false;
+    bool usePredictiveInk = false;
+    double currentZoom = 1.0;
+    double lastRawPageX = 0.0;
+    double lastRawPageY = 0.0;
+    double lastDirX = 0.0;
+    double lastDirY = 0.0;
+    uint32_t lastMotionTimestamp = 0;
+    double lastTiltFactor = 1.0;
+    double lastExitSpeed = 0.0;
 
     friend class StrokeStabilizer::Active;
 

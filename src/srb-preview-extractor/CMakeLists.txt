@@ -22,7 +22,7 @@ add_executable (sersif-board-thumbnailer
         "${PROJECT_SOURCE_DIR}/src/util/SrbPreviewExtractor.cpp"
         )
 
-target_compile_features (sersif-board-thumbnailer PRIVATE cxx_std_20)
+target_compile_features (sersif-board-thumbnailer PRIVATE cxx_std_23)
 target_link_libraries (sersif-board-thumbnailer
   util
   ${ZLIB_LIBRARIES}

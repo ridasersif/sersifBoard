@@ -27,6 +27,9 @@ public:
     double x;  ///< in pixel coordinates, relative to the page's upper-left corner
     double y;  ///< in pixel coordinates, relative to the page's upper-left corner
     double pressure;
+    double tiltX{0.0};
+    double tiltY{0.0};
+    bool hasTilt{false};
     guint32 timestamp;
     DeviceId deviceId;
 

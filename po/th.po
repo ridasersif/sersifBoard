@@ -247,9 +247,8 @@ msgid "Unsaved Document"
 msgstr "เอกสารไม่บันทึก"
 
 #: ../src/core/control/Control.cpp:2928 ../src/core/gui/MainWindow.cpp:1046
-#, fuzzy
 msgid "Export PDF"
-msgstr "ส่งออกเป็น PDF"
+msgstr "ส่งออก PDF"
 
 #: ../src/core/control/Control.cpp:2929
 msgid "Exit Without Exporting"
@@ -1522,28 +1521,27 @@ msgstr ""
 
 #: ../src/core/gui/MainWindow.cpp:925
 msgid "● Unsaved…"
-msgstr ""
+msgstr "● ยังไม่บันทึก…"
 
 #: ../src/core/gui/MainWindow.cpp:929 ../src/core/gui/MainWindow.cpp:1226
-#, fuzzy
 msgid "✓ Auto-save"
-msgstr "กำลังบันทึกอัตโนมัติ"
+msgstr "✓ บันทึกอัตโนมัติ"
 
 #: ../src/core/gui/MainWindow.cpp:1040 ../src/core/gui/MainWindow.cpp:1150
 msgid "Sersif Studio Settings & Themes"
-msgstr ""
+msgstr "การตั้งค่าและธีม Sersif Studio"
 
 #: ../src/core/gui/MainWindow.cpp:1048
 msgid "Export active document to PDF"
-msgstr ""
+msgstr "ส่งออกเอกสารที่ใช้งานเป็น PDF"
 
 #: ../src/core/gui/MainWindow.cpp:1059 ../src/core/gui/MainWindow.cpp:1164
 msgid "Open or annotate a PDF side-by-side"
-msgstr ""
+msgstr "เปิดหรือเขียนคำอธิบายประกอบ PDF แบบเคียงข้าง"
 
 #: ../src/core/gui/MainWindow.cpp:1072
 msgid "Snip and move region (Board ↔ PDF)"
-msgstr ""
+msgstr "ตัดและย้ายพื้นที่ (กระดาน ↔ PDF)"
 
 #: ../src/core/gui/MainWindow.cpp:1138
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:384
@@ -1564,7 +1562,7 @@ msgstr "ส่งออกเป็น PDF"
 
 #: ../src/core/gui/MainWindow.cpp:1178
 msgid "Exit"
-msgstr ""
+msgstr "ออก"
 
 #: ../src/core/gui/MainWindow.cpp:1184
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:407
@@ -1573,19 +1571,19 @@ msgstr ""
 
 #: ../src/core/gui/MainWindow.cpp:1216
 msgid "New tab / board (Ctrl+N)"
-msgstr ""
+msgstr "แท็บ / กระดานใหม่ (Ctrl+N)"
 
 #: ../src/core/gui/MainWindow.cpp:1228
 msgid "Autosave active (every 12 s & on close)"
-msgstr ""
+msgstr "การบันทึกอัตโนมัติทำงานอยู่ (ทุก 12 วินาทีและเมื่อปิด)"
 
 #: ../src/core/gui/MainWindow.cpp:2293
 msgid "Draft"
-msgstr ""
+msgstr "แบบร่าง"
 
 #: ../src/core/gui/MainWindow.cpp:2327
 msgid "Close tab (auto-saved)"
-msgstr ""
+msgstr "ปิดแท็บ (บันทึกอัตโนมัติแล้ว)"
 
 #: ../src/core/gui/menus/menubar/Menubar.cpp:52
 #, c++-format
@@ -1637,172 +1635,171 @@ msgstr ""
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:54
 msgid "Classic Whiteboard"
-msgstr ""
+msgstr "ไวต์บอร์ดคลาสสิก"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:55
 msgid "Textured"
-msgstr ""
+msgstr "มีผิวสัมผัส"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:55
 msgid "Textured white paper"
-msgstr ""
+msgstr "กระดาษขาวมีผิวสัมผัส"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:56
 msgid "Cream"
-msgstr ""
+msgstr "สีครีม"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:56
 msgid "Soft anti-glare cream paper"
-msgstr ""
+msgstr "กระดาษสีครีมนุ่มนวลลดแสงสะท้อน"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:57
 msgid "Sky Blue"
-msgstr ""
+msgstr "สีฟ้า"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:57
 msgid "Soft sky blue paper"
-msgstr ""
+msgstr "กระดาษสีฟ้าอ่อนสบายตา"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:58
 msgid "Mint"
-msgstr ""
+msgstr "สีเขียวมินต์"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:58
 msgid "Restful mint green paper"
-msgstr ""
+msgstr "กระดาษสีเขียวมินต์ผ่อนคลายสายตา"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:59
 msgid "Solid Black"
-msgstr ""
+msgstr "สีดำล้วน"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:59
 msgid "Clean dust-free blackboard"
-msgstr ""
+msgstr "กระดานดำสะอาดปราศจากฝุ่น"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:60
 msgid "Slate"
-msgstr ""
+msgstr "หินชนวน"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:60
 msgid "Authentic slate chalkboard texture"
-msgstr ""
+msgstr "พื้นผิวกระดานหินชนวนสมจริง"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:61
-#, fuzzy
 msgid "Graphite"
-msgstr "กราฟ"
+msgstr "กราไฟต์"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:61
 msgid "Graphite chalk-dust board"
-msgstr ""
+msgstr "กระดานชอล์กสีกราไฟต์"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:62
 msgid "Green Chalk"
-msgstr ""
+msgstr "กระดานชอล์กเขียว"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:62
 msgid "Realistic green chalkboard texture"
-msgstr ""
+msgstr "พื้นผิวกระดานชอล์กสีเขียวสมจริง"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:63
 msgid "Blue Chalk"
-msgstr ""
+msgstr "กระดานชอล์กน้ำเงิน"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:63
 msgid "Midnight blue chalkboard texture"
-msgstr ""
+msgstr "พื้นผิวกระดานชอล์กสีน้ำเงินเข้ม"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:106
 msgid "Wide Ruled"
-msgstr ""
+msgstr "เส้นบรรทัดห่าง"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:109
 msgid "Fine Ruled"
-msgstr ""
+msgstr "เส้นบรรทัดถี่"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:112
 msgid "Dense Math"
-msgstr ""
+msgstr "ตารางคณิตศาสตร์ถี่"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:115
 msgid "Red Margin"
-msgstr ""
+msgstr "เส้นขอบแดง"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:118
 msgid "Blue Margin"
-msgstr ""
+msgstr "เส้นขอบน้ำเงิน"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:121
 msgid "Arabic Margin"
-msgstr ""
+msgstr "เส้นขอบภาษาอาหรับ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:124
 msgid "Arabic Wide"
-msgstr ""
+msgstr "บรรทัดห่างภาษาอาหรับ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:127
 msgid "Wide Margin"
-msgstr ""
+msgstr "เส้นขอบกว้าง"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:130
 msgid "Music Staves"
-msgstr ""
+msgstr "บรรทัดห้าเส้นดนตรี"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:133
 msgid "Grid 5mm"
-msgstr ""
+msgstr "ตาราง 5 มม."
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:136
 msgid "Grid 4mm"
-msgstr ""
+msgstr "ตาราง 4 มม."
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:139
 msgid "Grid 7mm"
-msgstr ""
+msgstr "ตาราง 7 มม."
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:142
 msgid "Grid 10mm"
-msgstr ""
+msgstr "ตาราง 10 มม."
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:145
 msgid "Seyès"
-msgstr ""
+msgstr "Seyès"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:148
 msgid "Dots 5mm"
-msgstr ""
+msgstr "จุด 5 มม."
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:151
 msgid "Dots 4mm"
-msgstr ""
+msgstr "จุด 4 มม."
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:154
 msgid "Dots 8mm"
-msgstr ""
+msgstr "จุด 8 มม."
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:157
 msgid "Iso. Dots"
-msgstr ""
+msgstr "จุดไอโซเมตริก"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:160
 msgid "Isometric"
-msgstr ""
+msgstr "ไอโซเมตริก"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:163
 msgid "Iso. Fine 3D"
-msgstr ""
+msgstr "ไอโซเมตริก 3 มิติละเอียด"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:166
 msgid "Engineer Cyan"
-msgstr ""
+msgstr "ฟ้าวิศวกรรม"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:169
 msgid "Bordered Grid"
-msgstr ""
+msgstr "ตารางมีกรอบ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:172
 msgid "Bold 5 + Border"
-msgstr ""
+msgstr "ตาราง 5 มม. เส้นหนาพร้อมกรอบ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:658
 msgid "Copy current page"
@@ -1811,47 +1808,44 @@ msgstr ""
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:765
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:862
 msgid "Page Configuration"
-msgstr ""
+msgstr "การตั้งค่าหน้า"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:865
 msgid "Customize page size, ruling, headers, and watermarks"
-msgstr ""
+msgstr "ปรับแต่งขนาดหน้า เส้นบรรทัด ส่วนหัว และลายน้ำ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:874
 #: ../src/core/gui/SersifSettingsModal.cpp:1202
 msgid "Close (Esc)"
-msgstr ""
+msgstr "ปิด (Esc)"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:906
-#, fuzzy
 msgid "Board Background"
-msgstr "ภาพพื้นหลัง"
+msgstr "พื้นหลังกระดาน"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:907
 msgid "Paper Ruling"
-msgstr ""
+msgstr "เส้นตารางกระดาษ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:908
 msgid "Headers"
-msgstr ""
+msgstr "ส่วนหัว"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:909
 msgid "Watermarks"
-msgstr ""
+msgstr "ลายน้ำ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:910
 msgid "Special Import"
-msgstr ""
+msgstr "นำเข้าพิเศษ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:961
-#, fuzzy
 msgid "Page Size"
-msgstr "หน้า"
+msgstr "ขนาดหน้า"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:981
-#, fuzzy
 msgid "Orientation"
-msgstr "โหมดการนำเสนอ"
+msgstr "การวางแนว"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:984
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1511
@@ -1861,44 +1855,39 @@ msgstr ""
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:986
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1511
 msgid "Landscape"
-msgstr ""
+msgstr "แนวนอน"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:994
 msgid "Board Surfaces & Colors"
-msgstr ""
+msgstr "พื้นผิวและสีของกระดาน"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1013
 msgid "Choose a custom board background color"
-msgstr ""
+msgstr "เลือกสีพื้นหลังกระดานที่กำหนดเอง"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1077
-#, fuzzy
 msgid "Board Background Color"
-msgstr "ภาพพื้นหลัง"
+msgstr "สีพื้นหลังกระดาน"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1114
-msgid ""
-"Tip: ruling lines, margins, and grids automatically adapt to the selected "
-"board contrast."
-msgstr ""
+msgid "Tip: ruling lines, margins, and grids automatically adapt to the selected board contrast."
+msgstr "เคล็ดลับ: เส้นบรรทัด เส้นขอบ และตารางจะปรับตามความต่างระดับสีของกระดานที่เลือกโดยอัตโนมัติ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1128
 msgid "Paper Ruling, Margins & Grids"
-msgstr ""
+msgstr "เส้นบรรทัด เส้นขอบ และตารางกระดาษ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1130
-msgid ""
-"Primary & fine ruled lines, Arabic & blue margins, 4mm/5mm/10mm grids, "
-"Seyès, millimeter, engineering, dotted, isometric…"
-msgstr ""
+msgid "Primary & fine ruled lines, Arabic & blue margins, 4mm/5mm/10mm grids, Seyès, millimeter, engineering, dotted, isometric…"
+msgstr "เส้นบรรทัดหลักและถี่ เส้นขอบอาหรับและน้ำเงิน ตาราง 4/5/10 มม. Seyès มิลลิเมตร วิศวกรรม จุด ไอโซเมตริก…"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1150
 msgid "Headers — Live Page Preview"
-msgstr ""
+msgstr "ส่วนหัว — ตัวอย่างหน้าแบบสด"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1152
 msgid "Preview how each header appears at the top of your board sheet."
-msgstr ""
+msgstr "ดูตัวอย่างลักษณะของส่วนหัวแต่ละแบบที่ด้านบนของแผ่นกระดาน"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1165
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1201
@@ -1912,173 +1901,167 @@ msgstr ""
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1165
 msgid "1. Official Pills"
-msgstr ""
+msgstr "1. แคปซูลทางการ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1165
-#, fuzzy
 msgid "2. Pro Line"
-msgstr "ลากเส้น"
+msgstr "2. เส้นโปร"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1165
 msgid "3. Emerald Banner"
-msgstr ""
+msgstr "3. แบนเนอร์มรกต"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1166
 msgid "4. Corner Subtle"
-msgstr ""
+msgstr "4. มุมเรียบหรู"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1166
 msgid "5. Worksheet / TD"
-msgstr ""
+msgstr "5. ใบงาน / แบบฝึกหัด"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1166
 msgid "6. Dual Badge"
-msgstr ""
+msgstr "6. ป้ายคู่"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1167
 msgid "7. Bilingual Arabic"
-msgstr ""
+msgstr "7. สองภาษาอาหรับ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1167
 msgid "8. Double Rule"
-msgstr ""
+msgstr "8. เส้นคู่"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1168
 msgid "Blank sheet"
-msgstr ""
+msgstr "แผ่นเปล่า"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1168
 msgid "Icon + Contacts"
-msgstr ""
+msgstr "ไอคอน + ข้อมูลติดต่อ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1168
 msgid "Clean minimalist"
-msgstr ""
+msgstr "มินิมอลสะอาดตา"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1168
 msgid "Emerald banner"
-msgstr ""
+msgstr "แบนเนอร์มรกต"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1169
 msgid "Compact + Contacts"
-msgstr ""
+msgstr "กะทัดรัด + ข้อมูลติดต่อ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1169
 msgid "Framed header"
-msgstr ""
+msgstr "ส่วนหัวมีกรอบ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1169
 msgid "Logo + Contacts"
-msgstr ""
+msgstr "โลโก้ + ข้อมูลติดต่อ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1170
 msgid "Arabic RTL + Contacts"
-msgstr ""
+msgstr "อาหรับ RTL + ข้อมูลติดต่อ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1170
 msgid "Classic readable"
-msgstr ""
+msgstr "คลาสสิกอ่านง่าย"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1186
 msgid "Watermarks — Live Page Preview"
-msgstr ""
+msgstr "ลายน้ำ — ตัวอย่างหน้าแบบสด"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1188
-msgid ""
-"Preview the exact placement of each watermark on your page before applying."
-msgstr ""
+msgid "Preview the exact placement of each watermark on your page before applying."
+msgstr "ดูตัวอย่างตำแหน่งที่แน่นอนของลายน้ำแต่ละแบบบนหน้าก่อนใช้งาน"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1201
 msgid "1. Center 26°"
-msgstr ""
+msgstr "1. กึ่งกลาง 26°"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1201
 msgid "2. Tile Pattern"
-msgstr ""
+msgstr "2. ลายกระเบื้อง"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1201
 msgid "3. Right Margin"
-msgstr ""
+msgstr "3. ขอบขวา"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1202
 msgid "4. Corner Seal"
-msgstr ""
+msgstr "4. ตราประทับมุม"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1202
 msgid "5. Pure Logo"
-msgstr ""
+msgstr "5. โลโก้ล้วน"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1202
 msgid "6. Double Band"
-msgstr ""
+msgstr "6. แถบคู่"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1202
 msgid "7. Page Footer"
-msgstr ""
+msgstr "7. ท้ายหน้า"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1203
 msgid "8. Gold Frame"
-msgstr ""
+msgstr "8. กรอบทอง"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1204
 msgid "No watermark"
-msgstr ""
+msgstr "ไม่มีลายน้ำ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1204
 msgid "Soft diagonal"
-msgstr ""
+msgstr "แนวทแยงนุ่มนวล"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1204
 msgid "Repeated 3x3"
-msgstr ""
+msgstr "ทำซ้ำ 3x3"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1204
 msgid "Vertical edge"
-msgstr ""
+msgstr "ขอบแนวตั้ง"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1205
 msgid "Bottom-right stamp"
-msgstr ""
+msgstr "ตราประทับมุมขวาล่าง"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1205
 msgid "Centered emblem"
-msgstr ""
+msgstr "ตราสัญลักษณ์กึ่งกลาง"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1205
 msgid "Accent lines"
-msgstr ""
+msgstr "เส้นเน้น"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1205
 msgid "Bottom caption"
-msgstr ""
+msgstr "คำบรรยายด้านล่าง"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1206
 msgid "Border + Logo"
-msgstr ""
+msgstr "เส้นขอบ + โลโก้"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1221
 msgid "Special Background & Import"
-msgstr ""
+msgstr "พื้นหลังพิเศษและการนำเข้า"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1223
-msgid ""
-"Import a PDF page or image background, or duplicate the current page layout."
-msgstr ""
+msgid "Import a PDF page or image background, or duplicate the current page layout."
+msgstr "นำเข้าหน้า PDF หรือรูปภาพพื้นหลัง หรือทำสำเนาเลย์เอาต์หน้าปัจจุบัน"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1237
-#, fuzzy
 msgid "Copy current page background"
-msgstr "ใช้กับหน้าปัจจุบัน"
+msgstr "คัดลอกพื้นหลังหน้าปัจจุบัน"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1254
-#, fuzzy
 msgid "Live Preview"
-msgstr "ดูตัวอย่างเลเยอร์"
+msgstr "ตัวอย่างแบบสด"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1301
-#, fuzzy
 msgid "Apply to"
-msgstr "ใช้กับทุกหน้า"
+msgstr "นำไปใช้กับ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1307
 msgid "Current page"
@@ -2086,40 +2069,38 @@ msgstr ""
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1309
 msgid "New pages only"
-msgstr ""
+msgstr "หน้าใหม่เท่านั้น"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1325
 msgid "Apply"
 msgstr ""
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1509
-#, fuzzy
 msgid "Current Page"
-msgstr "ลบหน้าปัจจุบัน"
+msgstr "หน้าปัจจุบัน"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1521
-#, fuzzy, c++-format
+#, c++-format
 msgid "Background: {1}"
-msgstr "ภาพพื้นหลัง"
+msgstr "พื้นหลัง: {1}"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1528
 msgid "Copy Current"
-msgstr ""
+msgstr "คัดลอกหน้าปัจจุบัน"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1530
-#, fuzzy
 msgid "Special Background"
-msgstr "ภาพพื้นหลัง"
+msgstr "พื้นหลังพิเศษ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1539
-#, fuzzy, c++-format
+#, c++-format
 msgid "Ruling: {1}"
-msgstr "ไฟล์: {1}"
+msgstr "เส้นตาราง: {1}"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1548
 #, c++-format
 msgid "Header: {1}  •  Watermark: {2}"
-msgstr ""
+msgstr "ส่วนหัว: {1}  •  ลายน้ำ: {2}"
 
 #: ../src/core/gui/PageView.cpp:410
 #, c++-format
@@ -2171,41 +2152,39 @@ msgstr ""
 #: ../src/core/gui/SersifPdfDockPanel.cpp:210
 #: ../src/core/gui/SersifPdfDockPanel.cpp:320
 msgid "Open PDF"
-msgstr ""
+msgstr "เปิด PDF"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:229
-#, fuzzy
 msgid "Jump to PDF page"
-msgstr "ไปที่หน้าต่อไป"
+msgstr "ข้ามไปยังหน้า PDF"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:239
-#, fuzzy
 msgid "Page:"
-msgstr "หน้า"
+msgstr "หน้า:"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:243
 msgid "Go"
-msgstr ""
+msgstr "ไป"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:274
-#, fuzzy
 msgid "Export Annotated PDF"
-msgstr "ส่งออกเป็น PDF"
+msgstr "ส่งออก PDF ที่มีคำอธิบายประกอบ"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:288
 msgid "Close PDF Panel (keeps PDF and annotations)"
-msgstr ""
+msgstr "ปิดแผง PDF (เก็บ PDF และคำอธิบายประกอบไว้)"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:316
 msgid ""
 "No PDF Open\n"
 "Open a file or drop one here"
 msgstr ""
+"ไม่ได้เปิด PDF\n"
+"เปิดไฟล์หรือลากมาวางที่นี่"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:377
-#, fuzzy
 msgid "Open PDF Document"
-msgstr "เอกสารไม่บันทึก"
+msgstr "เปิดเอกสาร PDF"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:377
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:602
@@ -2215,38 +2194,35 @@ msgstr ""
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:380
 msgid "PDF Documents (*.pdf)"
-msgstr ""
+msgstr "เอกสาร PDF (*.pdf)"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:1365
-#, fuzzy
 msgid "Send to Board"
-msgstr "ส่งไปข้างหลัง"
+msgstr "ส่งไปยังกระดาน"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:1365
-#, fuzzy
 msgid "Send to PDF"
-msgstr "ส่งไปข้างหลัง"
+msgstr "ส่งไปยัง PDF"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:79
 msgid "Éclipse (Dark Pro)"
-msgstr ""
+msgstr "Éclipse (มืดระดับโปร)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:79
 msgid "Dark Pro"
-msgstr ""
+msgstr "มืดระดับโปร"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:83
 msgid "Clair Pro (Light)"
-msgstr ""
+msgstr "Clair Pro (สว่าง)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:83
-#, fuzzy
 msgid "Light"
-msgstr "ความสูง"
+msgstr "สว่าง"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:87
 msgid "Océan (Blue)"
-msgstr ""
+msgstr "Océan (น้ำเงิน)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:87
 msgid "Blue"
@@ -2254,7 +2230,7 @@ msgstr ""
 
 #: ../src/core/gui/SersifSettingsModal.cpp:91
 msgid "Forêt (Green)"
-msgstr ""
+msgstr "Forêt (เขียว)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:91
 msgid "Green"
@@ -2262,33 +2238,31 @@ msgstr ""
 
 #: ../src/core/gui/SersifSettingsModal.cpp:95
 msgid "Sable (Warm)"
-msgstr ""
+msgstr "Sable (โทนอุ่น)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:95
 msgid "Warm"
-msgstr ""
+msgstr "โทนอุ่น"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:99
 msgid "Lavande (Purple)"
-msgstr ""
+msgstr "Lavande (ม่วง)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:99
 msgid "Purple"
-msgstr ""
+msgstr "ม่วง"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:687
 msgid "Folder not set - Select a folder to enable recording"
-msgstr ""
+msgstr "ยังไม่ได้ตั้งค่าโฟลเดอร์ - เลือกโฟลเดอร์เพื่อเปิดใช้งานการบันทึกเสียง"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1110
-#, fuzzy
 msgid "Settings — Sersif Board"
-msgstr "เกี่ยวกับ Sersif Board"
+msgstr "การตั้งค่า — Sersif Board"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1189
-#, fuzzy
 msgid "Sersif Board Settings"
-msgstr "เกี่ยวกับ Sersif Board"
+msgstr "การตั้งค่า Sersif Board"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1193
 msgid ""
@@ -2298,41 +2272,39 @@ msgstr ""
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1237
 msgid "Appearance & UI"
-msgstr ""
+msgstr "รูปลักษณ์และส่วนติดต่อผู้ใช้"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1238
-#, fuzzy
 msgid "Stylus & Input"
-msgstr "ปุ่มปากกาสไตลัส"
+msgstr "สไตลัสและอินพุต"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1239
 msgid "Canvas & Palette"
-msgstr ""
+msgstr "ผืนผ้าใบและจานสี"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1240
-#, fuzzy
 msgid "Save & Export"
-msgstr "ส่งออก"
+msgstr "การบันทึกและการส่งออก"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1241
 msgid "Audio & LaTeX"
-msgstr ""
+msgstr "เสียงและ LaTeX"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1242
 msgid "Shortcuts & About"
-msgstr ""
+msgstr "ปุ่มลัดและเกี่ยวกับ"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1281
 msgid "Theme & Interface"
-msgstr ""
+msgstr "ธีมและส่วนติดต่อผู้ใช้"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1283
 msgid "Applies Live"
-msgstr ""
+msgstr "มีผลทันที"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1290
 msgid "Choose from 6 studio themes with instant live workspace preview."
-msgstr ""
+msgstr "เลือกจากธีมสตูดิโอ 6 แบบพร้อมตัวอย่างพื้นที่ทำงานแบบสดทันที"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1384
 msgid "Show Sidebar"
@@ -2340,11 +2312,11 @@ msgstr ""
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1384
 msgid "Toggle Explorer, page thumbnails, and layer controls."
-msgstr ""
+msgstr "สลับการแสดงตัวสำรวจไฟล์ ภาพย่อหน้า และตัวควบคุมเลเยอร์"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1395
 msgid "Sidebar Position"
-msgstr ""
+msgstr "ตำแหน่งแถบด้านข้าง"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1400
 msgid "Left"
@@ -2357,11 +2329,11 @@ msgstr "ความสูง"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1437
 msgid "Show Annotation Toolbar"
-msgstr ""
+msgstr "แสดงแถบเครื่องมือคำอธิบายประกอบ"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1437
 msgid "Hide for a distraction-free board during presentations."
-msgstr ""
+msgstr "ซ่อนไว้เพื่อกระดานที่ไร้สิ่งรบกวนระหว่างการนำเสนอ"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1447
 msgid "Show Menubar on Startup"
@@ -2369,63 +2341,63 @@ msgstr ""
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1447
 msgid "Display the top menu bar when launching Sersif Board."
-msgstr ""
+msgstr "แสดงแถบเมนูด้านบนเมื่อเปิด Sersif Board"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1450
 msgid "Show File Path in Titlebar"
-msgstr ""
+msgstr "แสดงเส้นทางไฟล์ในแถบชื่อเรื่อง"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1453
 msgid "Show Page Number in Titlebar"
-msgstr ""
+msgstr "แสดงหมายเลขหน้าในแถบชื่อเรื่อง"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1456
 msgid "Show Page Drop Shadow"
-msgstr ""
+msgstr "แสดงเงาตกกระทบของหน้า"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1456
 msgid "Render subtle elevation around board pages."
-msgstr ""
+msgstr "แสดงมิติความสูงเล็กน้อยรอบหน้ากระดาน"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1464
 msgid "Interface Language (restart to apply)"
-msgstr ""
+msgstr "ภาษาของส่วนติดต่อผู้ใช้ (รีสตาร์ตเพื่อใช้งาน)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1474
 msgid "Stroke Stabilizer & Pressure Sensitivity"
-msgstr ""
+msgstr "ระบบกันเส้นสั่นและความไวต่อแรงกด"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1478
 msgid "Stroke Smoothing Presets"
-msgstr ""
+msgstr "พรีเซ็ตความเรียบของเส้น"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1480
 msgid "Select a smoothing preset or fine-tune stabilizer parameters below:"
-msgstr ""
+msgstr "เลือกพรีเซ็ตความเรียบหรือปรับแต่งพารามิเตอร์กันสั่นอย่างละเอียดด้านล่าง:"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1497
 msgid "Direct (Raw)"
-msgstr ""
+msgstr "โดยตรง (ดิบ)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1499
 msgid "Smooth Writing"
-msgstr ""
+msgstr "เขียนลื่นไหล"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1501
 msgid "Calligraphy"
-msgstr ""
+msgstr "อักษรวิจิตร"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1503
 msgid "Math & Diagrams"
-msgstr ""
+msgstr "คณิตศาสตร์และแผนภาพ"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1523
 msgid "Arithmetic"
-msgstr ""
+msgstr "เลขคณิต"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1524
 msgid "Velocity Gaussian"
-msgstr ""
+msgstr "เกาส์เซียนตามความเร็ว"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1529
 msgid "Deadzone"
@@ -2437,7 +2409,7 @@ msgstr ""
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1601
 msgid "Averaging Method"
-msgstr ""
+msgstr "วิธีการหาค่าเฉลี่ย"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1602
 msgid "Preprocessor"
@@ -2445,63 +2417,63 @@ msgstr ""
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1603
 msgid "Buffer Size"
-msgstr ""
+msgstr "ขนาดบัฟเฟอร์"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1604
 msgid "Sigma"
-msgstr ""
+msgstr "ซิกมา"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1605
 msgid "Deadzone Radius"
-msgstr ""
+msgstr "รัศมีเดดโซน"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1606
 msgid "Drag"
-msgstr ""
+msgstr "แรงต้าน"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1607
 msgid "Mass"
-msgstr ""
+msgstr "มวล"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1611
 msgid "Enable Cusp Detection"
-msgstr ""
+msgstr "เปิดใช้การตรวจจับมุมแหลม"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1611
 msgid "Preserve sharp corners when using deadzone smoothing."
-msgstr ""
+msgstr "รักษามุมแหลมไว้เมื่อใช้ความเรียบแบบเดดโซน"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1614
 msgid "Finalize Stroke Ending"
-msgstr ""
+msgstr "เก็บรายละเอียดปลายเส้น"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1614
 msgid "Prevent clipped stroke tails during fast writing."
-msgstr ""
+msgstr "ป้องกันหางเส้นขาดหายระหว่างการเขียนอย่างรวดเร็ว"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1631
 msgid "Stylus Pressure Sensitivity"
-msgstr ""
+msgstr "ความไวต่อแรงกดของสไตลัส"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1631
 msgid "Vary stroke width naturally based on pen pressure."
-msgstr ""
+msgstr "เปลี่ยนความกว้างเส้นอย่างเป็นธรรมชาติตามแรงกดปากกา"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1637
 msgid "Infer Pressure from Speed"
-msgstr ""
+msgstr "อนุมานแรงกดจากความเร็ว"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1637
 msgid "Simulate pressure variation for mice or non-pressure styluses."
-msgstr ""
+msgstr "จำลองการเปลี่ยนแปลงแรงกดสำหรับเมาส์หรือสไตลัสที่ไม่รองรับแรงกด"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1648
 msgid "Minimum Pressure"
-msgstr ""
+msgstr "แรงกดต่ำสุด"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1649
 msgid "Pressure Multiplier"
-msgstr ""
+msgstr "ตัวคูณแรงกด"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1657
 msgid "Touch Drawing"
@@ -2509,210 +2481,205 @@ msgstr ""
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1657
 msgid "Allow finger drawing directly on touchscreens."
-msgstr ""
+msgstr "อนุญาตให้ใช้นิ้ววาดบนหน้าจอสัมผัสโดยตรง"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1660
 msgid "Highlight Cursor Position"
-msgstr ""
+msgstr "เน้นตำแหน่งเคอร์เซอร์"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1660
 msgid "Show a visible halo around the pointer for audiences."
-msgstr ""
+msgstr "แสดงวงแสงรอบตัวชี้ให้ผู้ชมเห็นชัดเจน"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1665
 msgid "Dot"
-msgstr ""
+msgstr "จุด"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1666
 msgid "Big"
-msgstr ""
+msgstr "ใหญ่"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1667
-#, fuzzy
 msgid "Arrow"
-msgstr "วาดลูกศร"
+msgstr "ลูกศร"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1687
 msgid "Stylus Cursor Type"
-msgstr ""
+msgstr "ประเภทเคอร์เซอร์สไตลัส"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1690
 msgid "Never"
-msgstr ""
+msgstr "ไม่แสดงเลย"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1691
 msgid "Always"
-msgstr ""
+msgstr "แสดงเสมอ"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1692
 msgid "Hover"
 msgstr ""
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1693
-#, fuzzy
 msgid "Touch"
-msgstr "แป้นสัมผัส"
+msgstr "เมื่อสัมผัส"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1713
 msgid "Eraser Cursor Visibility"
-msgstr ""
+msgstr "การแสดงเคอร์เซอร์ยางลบ"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1723
 msgid "Color Palettes, Display Calibration & Page Layout"
-msgstr ""
+msgstr "จานสี การปรับเทียบจอแสดงผล และเลย์เอาต์หน้า"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1727
 msgid "Color Palette"
-msgstr ""
+msgstr "จานสี"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1740
 msgid "Display DPI & 100% Zoom Calibration"
-msgstr ""
+msgstr "การปรับเทียบ DPI จอแสดงผลและซูม 100%"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1745
 msgid "Detect display DPI automatically"
-msgstr ""
+msgstr "ตรวจหา DPI ของจอแสดงผลโดยอัตโนมัติ"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1791
 msgid "Display DPI"
-msgstr ""
+msgstr "DPI ของจอแสดงผล"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1799
 msgid "Unlimited Scrolling"
-msgstr ""
+msgstr "การเลื่อนไม่จำกัด"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1799
 msgid "Allow scrolling freely beyond page margins."
-msgstr ""
+msgstr "อนุญาตให้เลื่อนเกินขอบหน้าได้อย่างอิสระ"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1805
 msgid "Add Vertical Margin Space"
-msgstr ""
+msgstr "เพิ่มพื้นที่ขอบแนวตั้ง"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1816
 msgid "Top Space (px)"
-msgstr ""
+msgstr "พื้นที่ด้านบน (px)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1817
 msgid "Bottom Space (px)"
-msgstr ""
+msgstr "พื้นที่ด้านล่าง (px)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1823
 msgid "Add Horizontal Margin Space"
-msgstr ""
+msgstr "เพิ่มพื้นที่ขอบแนวนอน"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1834
 msgid "Left Space (px)"
-msgstr ""
+msgstr "พื้นที่ด้านซ้าย (px)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1835
 msgid "Right Space (px)"
-msgstr ""
+msgstr "พื้นที่ด้านขวา (px)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1840
 msgid "Disabled"
 msgstr "ปิดใช้งาน"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1841
-#, fuzzy
 msgid "When drawing on last page"
-msgstr "ไปที่หน้าสุดท้าย"
+msgstr "เมื่อวาดบนหน้าสุดท้าย"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1842
 msgid "When scrolling past last page"
-msgstr ""
+msgstr "เมื่อเลื่อนเลยหน้าสุดท้าย"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1855
 msgid "Auto-Append Empty Page"
-msgstr ""
+msgstr "เพิ่มหน้าว่างต่อท้ายอัตโนมัติ"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1865
 msgid "Autosave, Drafts & PDF Export"
-msgstr ""
+msgstr "บันทึกอัตโนมัติ แบบร่าง และส่งออก PDF"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1871
 msgid "Crash-Recovery Autosave"
-msgstr ""
+msgstr "บันทึกอัตโนมัติเพื่อกู้คืนเมื่อขัดข้อง"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1871
 msgid "Periodically creates backup copies of open boards."
-msgstr ""
+msgstr "สร้างสำเนาสำรองของกระดานที่เปิดอยู่เป็นระยะ"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1874
 msgid "Autosave Interval"
-msgstr ""
+msgstr "ช่วงเวลาบันทึกอัตโนมัติ"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1881
 #, c++-format
 msgid "{1} min"
-msgstr ""
+msgstr "{1} นาที"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1912
 msgid "Workspace Tab Auto-Save"
-msgstr ""
+msgstr "บันทึกแท็บพื้นที่ทำงานอัตโนมัติ"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1913
 msgid "Automatically save drafts and project tabs when switching or closing."
-msgstr ""
+msgstr "บันทึกแบบร่างและแท็บโปรเจกต์โดยอัตโนมัติเมื่อสลับหรือปิด"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1922
 msgid "Default Save Name"
 msgstr ""
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1928
-#, fuzzy
 msgid "Default PDF Export Name"
-msgstr "ส่งออกเป็น PDF"
+msgstr "ชื่อเริ่มต้นเมื่อส่งออก PDF"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1931
 msgid "Autoload Companion .srb / .xopp / .xoj for PDFs"
-msgstr ""
+msgstr "โหลดไฟล์คู่ .srb / .xopp / .xoj สำหรับ PDF อัตโนมัติ"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1932
 msgid "Automatically open matching annotation files when loading a PDF."
-msgstr ""
+msgstr "เปิดไฟล์คำอธิบายประกอบที่ตรงกันโดยอัตโนมัติเมื่อโหลด PDF"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1935
 msgid "Autoload Most Recent Board on Startup"
-msgstr ""
+msgstr "โหลดกระดานล่าสุดอัตโนมัติเมื่อเริ่มต้น"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1941
 msgid "PDF Rendering & Zoom"
-msgstr ""
+msgstr "การแสดงผล PDF และการซูม"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1946
 msgid "PDF Re-render Zoom Threshold (%)"
-msgstr ""
+msgstr "เกณฑ์การซูมเพื่อเรนเดอร์ PDF ใหม่ (%)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1948
 msgid "Force Zoom to Fit on Document Load"
-msgstr ""
+msgstr "บังคับซูมพอดีหน้าจอเมื่อโหลดเอกสาร"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1959
 msgid "Audio Recording & LaTeX Formula Editor"
-msgstr ""
+msgstr "การบันทึกเสียงและตัวแก้ไขสูตร LaTeX"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1964
 msgid "Audio Devices & Storage"
-msgstr ""
+msgstr "อุปกรณ์เสียงและที่จัดเก็บ"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1970
 msgid "Disable Audio Recording & Playback"
-msgstr ""
+msgstr "ปิดใช้งานการบันทึกและเล่นเสียง"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1985
 msgid "Select folder for audio recordings"
-msgstr ""
+msgstr "เลือกโฟลเดอร์สำหรับไฟล์บันทึกเสียง"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1989
-#, fuzzy
 msgid "Recordings Folder"
-msgstr "คุณภาพการบันทึก"
+msgstr "โฟลเดอร์บันทึกเสียง"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1995
 #: ../src/core/gui/SersifSettingsModal.cpp:2006
 msgid "System default"
-msgstr ""
+msgstr "ค่าเริ่มต้นของระบบ"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2016
 msgid "Input Device"
@@ -2728,64 +2695,59 @@ msgstr ""
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2046
 msgid "Playback Gain"
-msgstr ""
+msgstr "เกนการเล่นเสียง"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2047
 msgid "Default Seek Step (s)"
-msgstr ""
+msgstr "ระยะกรอเสียงเริ่มต้น (วินาที)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2054
 msgid "Audio"
-msgstr ""
+msgstr "เสียง"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2055
 msgid "Audio recording support is disabled in this build."
-msgstr ""
+msgstr "การรองรับการบันทึกเสียงถูกปิดใช้งานในบิลด์นี้"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2061
-#, fuzzy
 msgid "LaTeX Formula Settings"
-msgstr "การตั้งค่าภาษา"
+msgstr "การตั้งค่าสูตร LaTeX"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2078
 msgid "Keyboard Shortcuts & Toolbars"
-msgstr ""
+msgstr "ปุ่มลัดแป้นพิมพ์และแถบเครื่องมือ"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2082
 msgid "Toggle Fullscreen Mode"
-msgstr ""
+msgstr "สลับโหมดเต็มหน้าจอ"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2083
 msgid "Save Active Board"
-msgstr ""
+msgstr "บันทึกกระดานที่ใช้งานอยู่"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2084
 msgid "Undo or Redo Last Action"
-msgstr ""
+msgstr "เลิกทำหรือทำซ้ำการกระทำล่าสุด"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2085
 msgid "Zoom In or Out on Canvas"
-msgstr ""
+msgstr "ซูมเข้าหรือออกบนผืนผ้าใบ"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2086
-#, fuzzy
 msgid "Open Settings"
-msgstr "การตั้งค่า:"
+msgstr "เปิดการตั้งค่า"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2093
-msgid ""
-"Sersif Board — Interactive whiteboard studio. Manage toolbar layouts or view "
-"application information below."
-msgstr ""
+msgid "Sersif Board — Interactive whiteboard studio. Manage toolbar layouts or view application information below."
+msgstr "Sersif Board — สตูดิโอไวต์บอร์ดแบบโต้ตอบ จัดการเลย์เอาต์แถบเครื่องมือหรือดูข้อมูลแอปพลิเคชันด้านล่าง"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2099
 msgid "Manage Toolbars..."
-msgstr ""
+msgstr "จัดการแถบเครื่องมือ..."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2116
-#, fuzzy
 msgid "Customize Toolbars..."
-msgstr "ปรับแต่งแถบเครื่องมือ"
+msgstr "ปรับแต่งแถบเครื่องมือ..."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2137
 msgid "About Sersif Board"
@@ -2793,11 +2755,11 @@ msgstr "เกี่ยวกับ Sersif Board"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2161
 msgid "Changes are saved and applied to your workspace when closing."
-msgstr ""
+msgstr "การเปลี่ยนแปลงจะถูกบันทึกและนำไปใช้กับพื้นที่ทำงานของคุณเมื่อปิด"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2165
 msgid "Done"
-msgstr ""
+msgstr "เสร็จสิ้น"
 
 #: ../src/core/gui/sidebar/indextree/SidebarIndexPage.cpp:169
 msgid "Contents"
@@ -2819,56 +2781,55 @@ msgstr ""
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:253
 #: ../src/core/gui/sidebar/Sidebar.cpp:71
 msgid "Explorer"
-msgstr ""
+msgstr "ตัวสำรวจไฟล์"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:136
 msgid "New board (.srb)"
-msgstr ""
+msgstr "กระดานใหม่ (.srb)"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:138
 msgid "New Folder"
-msgstr ""
+msgstr "โฟลเดอร์ใหม่"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:141
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:926
 msgid "Refresh"
-msgstr ""
+msgstr "รีเฟรช"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:142
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:600
-#, fuzzy
 msgid "Open Folder"
-msgstr "เปิดไฟล์"
+msgstr "เปิดโฟลเดอร์"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:469
 msgid "New name..."
-msgstr ""
+msgstr "ชื่อใหม่..."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:473
 msgid "Folder name..."
-msgstr ""
+msgstr "ชื่อโฟลเดอร์..."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:473
 msgid "Board name..."
-msgstr ""
+msgstr "ชื่อกระดาน..."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:553
 msgid "An item with this name already exists."
-msgstr ""
+msgstr "มีรายการชื่อนี้อยู่แล้ว"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:562
 #, c++-format
 msgid "Unable to rename: {1}"
-msgstr ""
+msgstr "ไม่สามารถเปลี่ยนชื่อได้: {1}"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:624
 #, c++-format
 msgid "Permanently delete \"{1}\"?"
-msgstr ""
+msgstr "ลบ \"{1}\" อย่างถาวรหรือไม่?"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:626
 msgid "Confirm"
-msgstr ""
+msgstr "ยืนยัน"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:627
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:970
@@ -2878,36 +2839,36 @@ msgid "Delete"
 msgstr "ลบ"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:643
-#, fuzzy, c++-format
+#, c++-format
 msgid "Unable to delete: {1}"
-msgstr "การลบไฟล์ล้มเหลว: {1}"
+msgstr "ไม่สามารถลบได้: {1}"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:674
 msgid "Unable to paste a folder inside itself."
-msgstr ""
+msgstr "ไม่สามารถวางโฟลเดอร์ไว้ภายในตัวมันเองได้"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:706
-#, fuzzy, c++-format
+#, c++-format
 msgid "Unable to paste: {1}"
-msgstr "การลบไฟล์ล้มเหลว: {1}"
+msgstr "ไม่สามารถวางได้: {1}"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:733
 #, c++-format
 msgid "An item named \"{1}\" already exists in this folder."
-msgstr ""
+msgstr "มีรายการชื่อ \"{1}\" อยู่ในโฟลเดอร์นี้แล้ว"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:745
 #, c++-format
 msgid "Unable to move: {1}"
-msgstr ""
+msgstr "ไม่สามารถย้ายได้: {1}"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:919
 msgid "New Board..."
-msgstr ""
+msgstr "กระดานใหม่..."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:920
 msgid "New Folder..."
-msgstr ""
+msgstr "โฟลเดอร์ใหม่..."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:923
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:959
@@ -2918,11 +2879,11 @@ msgstr "วาง"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:954
 msgid "New Board Here..."
-msgstr ""
+msgstr "สร้างกระดานใหม่ที่นี่..."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:955
 msgid "New Folder Here..."
-msgstr ""
+msgstr "สร้างโฟลเดอร์ใหม่ที่นี่..."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:957
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:391
@@ -2931,11 +2892,11 @@ msgstr "คัดลอก"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:961
 msgid "Rename..."
-msgstr ""
+msgstr "เปลี่ยนชื่อ..."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:962
 msgid "Reveal in File Explorer"
-msgstr ""
+msgstr "แสดงใน File Explorer"
 
 #: ../src/core/gui/sidebar/Sidebar.cpp:72
 msgid "Pages & Layers"
@@ -3041,7 +3002,7 @@ msgstr ""
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:371
 msgid "New Board"
-msgstr ""
+msgstr "กระดานใหม่"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:375
 msgid "Print"
@@ -3102,7 +3063,7 @@ msgstr "ย้อนกลับ"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:426
 msgid "Jump back"
-msgstr ""
+msgstr "ย้อนกลับ"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:427
 msgid "Go to page"
@@ -3110,7 +3071,7 @@ msgstr "ไปที่หน้าต่อไป"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:429
 msgid "Jump forward"
-msgstr ""
+msgstr "ไปข้างหน้า"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:430
 msgid "Next"
@@ -3149,28 +3110,24 @@ msgid "Standard"
 msgstr ""
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:460
-#, fuzzy
 msgid "Delete Stroke"
-msgstr "ลบไฟล์"
+msgstr "ลบเส้น"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:466
 msgid "Solid Line"
-msgstr ""
+msgstr "เส้นทึบ"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:468
-#, fuzzy
 msgid "Dashed Line"
-msgstr "ลากเส้น"
+msgstr "เส้นประ"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:470
-#, fuzzy
 msgid "Dash-Dot Line"
-msgstr "ลากเส้น"
+msgstr "เส้นประสลับจุด"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:472
-#, fuzzy
 msgid "Dotted Line"
-msgstr "ลากเส้น"
+msgstr "เส้นจุด"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:479
 msgid "Add/Edit Link"
@@ -3233,19 +3190,19 @@ msgstr ""
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:524
 msgid "Justify text"
-msgstr ""
+msgstr "จัดข้อความเต็มแนว"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:526
 msgid "Align text to the left"
-msgstr ""
+msgstr "จัดข้อความชิดซ้าย"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:528
 msgid "Center text"
-msgstr ""
+msgstr "จัดข้อความกึ่งกลาง"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:530
 msgid "Align text to the right"
-msgstr ""
+msgstr "จัดข้อความชิดขวา"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:533
 msgid "Record Audio / Stop Recording"
@@ -5181,3 +5138,1139 @@ msgstr ""
 #: ../resources-templates/ma.sersifacademie.sersifboard.xml.in:16
 msgid "Sersif Board page template file"
 msgstr ""
+
+#: src/core/control/settings/SettingsEnums.cpp:86
+msgid "Fluent Emoji"
+msgstr "Fluent Emoji"
+
+#: src/core/control/settings/SettingsEnums.cpp:87
+msgid "Vibrant glossy full-color emoji and studio icons"
+msgstr "อีโมจิสีสันสดใสเงางามและไอคอนสตูดิโอ"
+
+#: src/core/control/settings/SettingsEnums.cpp:88
+msgid "Apple SF Pro"
+msgstr "Apple SF Pro"
+
+#: src/core/control/settings/SettingsEnums.cpp:88
+msgid "SF Style"
+msgstr "สไตล์ SF"
+
+#: src/core/control/settings/SettingsEnums.cpp:89
+msgid "Clean Apple SF Symbols-inspired geometric icons"
+msgstr "ไอคอนเรขาคณิตสะอาดตาที่ได้แรงบันดาลใจจาก Apple SF Symbols"
+
+#: src/core/control/settings/SettingsEnums.cpp:90
+msgid "Studio Color"
+msgstr "สีสตูดิโอ"
+
+#: src/core/control/settings/SettingsEnums.cpp:90
+msgid "Duotone"
+msgstr "ดูโอโทน"
+
+#: src/core/control/settings/SettingsEnums.cpp:91
+msgid "Bold flat modern geometric vector icons with duotone fills"
+msgstr "ไอคอนเวกเตอร์เรขาคณิตสมัยใหม่แบบเรียบเส้นหนาพร้อมสีดูโอโทน"
+
+#: src/core/control/settings/SettingsEnums.cpp:92
+msgid "Minimal Line"
+msgstr "เส้นมินิมอล"
+
+#: src/core/control/settings/SettingsEnums.cpp:92
+msgid "Outline"
+msgstr "เส้นขอบ"
+
+#: src/core/control/settings/SettingsEnums.cpp:93
+msgid "Ultra-clean 2px technical blueprint outline icons"
+msgstr "ไอคอนเส้นขอบแบบพิมพ์เขียวทางเทคนิคขนาด 2px สะอาดตาเป็นพิเศษ"
+
+#: src/core/control/settings/SettingsEnums.cpp:94
+msgid "Playful Emoji"
+msgstr "อีโมจิขี้เล่น"
+
+#: src/core/control/settings/SettingsEnums.cpp:94
+msgid "Classroom"
+msgstr "ห้องเรียน"
+
+#: src/core/control/settings/SettingsEnums.cpp:95
+msgid "Warm classroom-friendly sticker and badge emoji icons"
+msgstr "ไอคอนอีโมจิสติกเกอร์และป้ายสัญลักษณ์ที่เป็นมิตรกับห้องเรียน"
+
+#: src/core/control/BoardTemplateCatalog.cpp:9
+msgid "Greenboard"
+msgstr "กระดานเขียว"
+
+#: src/core/control/BoardTemplateCatalog.cpp:10
+msgid "Classic green chalkboard"
+msgstr "กระดานดำสีเขียวคลาสสิก"
+
+#: src/core/control/BoardTemplateCatalog.cpp:19
+msgid "Blackboard"
+msgstr "กระดานดำ"
+
+#: src/core/control/BoardTemplateCatalog.cpp:20
+msgid "Dark slate chalkboard"
+msgstr "กระดานชนวนสีเข้ม"
+
+#: src/core/control/BoardTemplateCatalog.cpp:29
+msgid "Scientific Grid"
+msgstr "ตารางวิทยาศาสตร์"
+
+#: src/core/control/BoardTemplateCatalog.cpp:30
+msgid "5mm engineering & math grid"
+msgstr "ตารางวิศวกรรมและคณิตศาสตร์ 5 มม."
+
+#: src/core/control/BoardTemplateCatalog.cpp:39
+msgid "3D Isometric"
+msgstr "ไอโซเมตริก 3 มิติ"
+
+#: src/core/control/BoardTemplateCatalog.cpp:40
+msgid "Triangular 3D geometry grid"
+msgstr "ตารางเรขาคณิตสามเหลี่ยม 3 มิติ"
+
+#: src/core/control/BoardTemplateCatalog.cpp:49
+msgid "Lined"
+msgstr "มีเส้นบรรทัด"
+
+#: src/core/control/BoardTemplateCatalog.cpp:50
+msgid "Ruled notebook with margin"
+msgstr "สมุดมีเส้นบรรทัดพร้อมเส้นขอบ"
+
+#: src/core/control/BoardTemplateCatalog.cpp:60
+msgid "Minimal 5mm dot matrix"
+msgstr "ตารางจุดมินิมอล 5 มม."
+
+#: src/core/control/BoardTemplateCatalog.cpp:70
+msgid "Clean bright studio surface"
+msgstr "พื้นผิวสตูดิโอสว่างสะอาดตา"
+
+#: src/core/control/Control.cpp:3281
+msgid "Sersif Board is up to date"
+msgstr "Sersif Board เป็นเวอร์ชันล่าสุดแล้ว"
+
+#: src/core/control/Control.cpp:3282
+#, c++-format
+msgid "You are running the latest version ({1})."
+msgstr "คุณกำลังใช้งานเวอร์ชันล่าสุด ({1})"
+
+#: src/core/control/Control.cpp:3286
+msgid "Update Check Failed"
+msgstr "การตรวจสอบการอัปเดตล้มเหลว"
+
+#: src/core/control/Control.cpp:3287
+#, c++-format
+msgid "Could not check for updates: {1}"
+msgstr "ไม่สามารถตรวจสอบการอัปเดตได้: {1}"
+
+#: src/core/gui/dialog/LanguageConfigGui.cpp:717
+msgid "Search languages..."
+msgstr "ค้นหาภาษา..."
+
+#: src/core/gui/dialog/LanguageConfigGui.cpp:720
+msgid "No matching language"
+msgstr "ไม่พบภาษาที่ตรงกัน"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:16
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:19
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:22
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:24
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:27
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:29
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:32
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:35
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:38
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:40
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:43
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:45
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:47
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:50
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:52
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:54
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:56
+msgid "Writing & Ink"
+msgstr "การเขียนและหมึก"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:17
+msgid "Draw smooth freehand ink strokes with pressure and stabilizer support"
+msgstr "วาดเส้นหมึกอิสระอย่างลื่นไหลพร้อมรองรับแรงกดและระบบกันสั่น"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:20
+msgid "Set the pen stroke style to a solid continuous line"
+msgstr "ตั้งค่ารูปแบบเส้นปากกาเป็นเส้นทึบต่อเนื่อง"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:23
+msgid "Set the pen stroke style to evenly spaced dashes"
+msgstr "ตั้งค่ารูปแบบเส้นปากกาเป็นเส้นประระยะห่างเท่ากัน"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:25
+msgid "Set the pen stroke style to alternating dashes and dots"
+msgstr "ตั้งค่ารูปแบบเส้นปากกาเป็นเส้นประสลับจุด"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:28
+msgid "Set the pen stroke style to a dotted pattern"
+msgstr "ตั้งค่ารูปแบบเส้นปากกาเป็นรูปแบบจุด"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:30
+msgid "Highlight text and diagrams with semi-transparent ink"
+msgstr "เน้นข้อความและแผนภาพด้วยหมึกกึ่งโปร่งใส"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:32
+msgid "Laser Pointer"
+msgstr "ตัวชี้เลเซอร์"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:33
+msgid "Temporary fading pointer trail for live presentations"
+msgstr "เส้นตัวชี้แบบจางหายชั่วคราวสำหรับการนำเสนอสด"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:36
+msgid "Erase parts of strokes or delete entire strokes at once"
+msgstr "ลบบางส่วนของเส้นหรือลบทั้งเส้นในครั้งเดียว"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:39
+msgid "Toggle interior color fill for closed strokes and shapes"
+msgstr "สลับการเติมสีภายในสำหรับเส้นปิดและรูปร่าง"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:41
+msgid "Adjust the transparency level of filled strokes and highlights"
+msgstr "ปรับระดับความโปร่งใสของเส้นที่เติมสีและไฮไลต์"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:44
+msgid "Switch active tool to extra-thin stroke width"
+msgstr "สลับเครื่องมือที่ใช้อยู่เป็นความกว้างเส้นบางพิเศษ"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:45
+msgid "Switch active tool to fine stroke width"
+msgstr "สลับเครื่องมือที่ใช้อยู่เป็นความกว้างเส้นละเอียด"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:48
+msgid "Switch active tool to balanced medium stroke width"
+msgstr "สลับเครื่องมือที่ใช้อยู่เป็นความกว้างเส้นปานกลาง"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:50
+msgid "Switch active tool to bold thick stroke width"
+msgstr "สลับเครื่องมือที่ใช้อยู่เป็นความกว้างเส้นหนา"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:53
+msgid "Switch active tool to extra-thick stroke width"
+msgstr "สลับเครื่องมือที่ใช้อยู่เป็นความกว้างเส้นหนาพิเศษ"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:54
+msgid "Custom Color Picker"
+msgstr "ตัวเลือกสีกำหนดเอง"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:55
+msgid "Open the full color chooser dialog for any custom ink color"
+msgstr "เปิดหน้าต่างเลือกสีแบบเต็มสำหรับสีหมึกที่กำหนดเอง"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:57
+msgid "Quickly restore your configured default writing tool preset"
+msgstr "คืนค่าชุดเครื่องมือเขียนเริ่มต้นที่ตั้งค่าไว้อย่างรวดเร็ว"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:63
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:66
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:69
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:71
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:73
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:75
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:77
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:80
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:83
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:85
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:88
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:91
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:94
+msgid "Shapes, Geometry & Snapping"
+msgstr "รูปร่าง เรขาคณิต และการดึงดูด"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:63
+msgid "Shapes & Drawing Mode"
+msgstr "รูปร่างและโหมดการวาด"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:64
+msgid "Dropdown selector for rectangles, ellipses, arrows, lines, and splines"
+msgstr "เมนูเลือกรูปสี่เหลี่ยม วงรี ลูกศร เส้นตรง และเส้นโค้งสไปลน์"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:67
+msgid "Automatically convert rough hand-drawn shapes into crisp geometry"
+msgstr "แปลงรูปร่างที่วาดด้วยมือให้เป็นรูปทรงเรขาคณิตคมชัดโดยอัตโนมัติ"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:69
+msgid "Ruler / Straight Line"
+msgstr "ไม้บรรทัด / เส้นตรง"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:70
+msgid "Draw perfectly straight ruled lines between two points"
+msgstr "วาดเส้นตรงแม่นยำระหว่างสองจุด"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:71
+msgid "Rectangle"
+msgstr "สี่เหลี่ยมผืนผ้า"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:72
+msgid "Draw clean axis-aligned rectangles and squares"
+msgstr "วาดสี่เหลี่ยมผืนผ้าและสี่เหลี่ยมจัตุรัสตรงแนวแกนอย่างเรียบร้อย"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:73
+msgid "Ellipse / Circle"
+msgstr "วงรี / วงกลม"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:74
+msgid "Draw smooth ellipses and circles on the board"
+msgstr "วาดวงรีและวงกลมเรียบเนียนบนกระดาน"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:76
+msgid "Draw single-headed directional arrows for diagrams"
+msgstr "วาดลูกศรหัวเดียวบอกทิศทางสำหรับแผนภาพ"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:77
+msgid "Double Arrow"
+msgstr "ลูกศรสองหัว"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:78
+msgid "Draw double-headed arrows showing spans or bidirectional links"
+msgstr "วาดลูกศรสองหัวเพื่อแสดงช่วงหรือการเชื่อมโยงสองทิศทาง"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:80
+msgid "Coordinate System"
+msgstr "ระบบพิกัด"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:81
+msgid "Insert perpendicular X/Y coordinate axes with one drag"
+msgstr "แทรกแกนพิกัด X/Y ตั้งฉากด้วยการลากครั้งเดียว"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:83
+msgid "Spline Curve"
+msgstr "เส้นโค้งสไปลน์"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:84
+msgid "Construct smooth multi-point Bezier spline curves"
+msgstr "สร้างเส้นโค้งเบซิเยร์สไปลน์หลายจุดอย่างลื่นไหล"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:85
+msgid "Setsquare & Protractor"
+msgstr "ไม้ฉากและไม้โปรแทรกเตอร์"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:86
+msgid "On-canvas ruler, setsquare, and protractor overlay for precise angles"
+msgstr "ไม้บรรทัด ไม้ฉาก และไม้โปรแทรกเตอร์ซ้อนบนผืนผ้าใบเพื่อวัดมุมอย่างแม่นยำ"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:88
+msgid "Geometry Compass"
+msgstr "วงเวียนเรขาคณิต"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:89
+msgid "On-canvas compass overlay for drawing exact arcs and circles"
+msgstr "วงเวียนซ้อนบนผืนผ้าใบสำหรับวาดส่วนโค้งและวงกลมอย่างแม่นยำ"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:92
+msgid "Snap rotated selections and geometry guides to standard angles"
+msgstr "ดึงดูดสิ่งที่เลือกที่หมุนและเส้นช่วยเรขาคณิตเข้าสู่มุมมาตรฐาน"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:95
+msgid "Snap drawn points and moved objects to the background grid"
+msgstr "ดึงดูดจุดที่วาดและวัตถุที่ย้ายเข้าสู่ตารางพื้นหลัง"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:101
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:104
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:107
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:109
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:112
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:115
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:118
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:121
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:123
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:126
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:129
+msgid "Selection, PDF & Space"
+msgstr "การเลือก PDF และพื้นที่"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:101
+msgid "Selection Modes"
+msgstr "โหมดการเลือก"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:102
+msgid "Dropdown selector for rectangle, lasso, multi-layer, and object selection"
+msgstr "เมนูเลือกการเลือกแบบสี่เหลี่ยม บ่วง หลายเลเยอร์ และวัตถุ"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:105
+msgid "Select strokes and elements inside a rectangular region"
+msgstr "เลือกเส้นและองค์ประกอบภายในพื้นที่สี่เหลี่ยม"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:107
+msgid "Select Region (Lasso)"
+msgstr "เลือกพื้นที่ (บ่วงอิสระ)"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:108
+msgid "Draw a freeform lasso boundary to select elements"
+msgstr "วาดขอบเขตบ่วงอิสระเพื่อเลือกองค์ประกอบ"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:110
+msgid "Select elements across all visible layers inside a rectangle"
+msgstr "เลือกองค์ประกอบข้ามทุกเลเยอร์ที่มองเห็นภายในสี่เหลี่ยม"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:112
+msgid "Select Multi-Layer Lasso"
+msgstr "เลือกด้วยบ่วงหลายเลเยอร์"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:113
+msgid "Freeform lasso selection spanning all visible layers"
+msgstr "การเลือกด้วยบ่วงอิสระครอบคลุมทุกเลเยอร์ที่มองเห็น"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:116
+msgid "Click to select individual images, text boxes, or shapes"
+msgstr "คลิกเพื่อเลือกรูปภาพ กล่องข้อความ หรือรูปร่างแต่ละรายการ"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:119
+msgid "Insert or remove vertical space by shifting strokes down or up"
+msgstr "แทรกหรือลบพื้นที่แนวตั้งโดยเลื่อนเส้นลงหรือขึ้น"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:121
+msgid "Hand / Pan"
+msgstr "มือจับ / เลื่อนกระดาน"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:122
+msgid "Pan and scroll around the canvas without drawing"
+msgstr "เลื่อนดูและขยับไปรอบๆ ผืนผ้าใบโดยไม่วาดเส้น"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:123
+msgid "PDF Text Selection"
+msgstr "การเลือกข้อความ PDF"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:124
+msgid "Dropdown to select linear or rectangular text from PDF backgrounds"
+msgstr "เมนูเลือกข้อความแบบตามแนวบรรทัดหรือแบบกรอบสี่เหลี่ยมจากพื้นหลัง PDF"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:127
+msgid "Highlight and copy text linearly from an underlying PDF page"
+msgstr "ไฮไลต์และคัดลอกข้อความตามแนวบรรทัดจากหน้า PDF ด้านล่าง"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:130
+msgid "Select PDF text enclosed within a rectangular area"
+msgstr "เลือกข้อความ PDF ที่อยู่ภายในพื้นที่สี่เหลี่ยม"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:136
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:139
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:142
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:144
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:146
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:148
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:150
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:152
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:154
+msgid "Content, Text & LaTeX"
+msgstr "เนื้อหา ข้อความ และ LaTeX"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:136
+msgid "Text Box"
+msgstr "กล่องข้อความ"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:137
+msgid "Insert and edit formatted text annotations on the board"
+msgstr "แทรกและแก้ไขคำอธิบายประกอบข้อความที่จัดรูปแบบบนกระดาน"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:139
+msgid "LaTeX Formula"
+msgstr "สูตร LaTeX"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:140
+msgid "Render mathematical equations and formulas using LaTeX"
+msgstr "แสดงผลสมการและสูตรคณิตศาสตร์โดยใช้ LaTeX"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:142
+msgid "Insert Image"
+msgstr "แทรกรูปภาพ"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:143
+msgid "Place PNG, JPEG, or SVG images onto the current page"
+msgstr "วางรูปภาพ PNG, JPEG หรือ SVG ลงในหน้าปัจจุบัน"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:144
+msgid "Insert Link"
+msgstr "แทรกลิงก์"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:145
+msgid "Attach clickable internal page or web hyperlinks"
+msgstr "แนบไฮเปอร์ลิงก์ไปยังหน้าภายในหรือเว็บไซต์ที่คลิกได้"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:146
+msgid "Font Selector"
+msgstr "ตัวเลือกแบบอักษร"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:147
+msgid "Choose font family and size for text annotations"
+msgstr "เลือกตระกูลแบบอักษรและขนาดสำหรับคำอธิบายประกอบข้อความ"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:148
+msgid "Align Text Left"
+msgstr "จัดข้อความชิดซ้าย"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:149
+msgid "Left-align paragraphs in the active text box"
+msgstr "จัดย่อหน้าชิดซ้ายในกล่องข้อความที่ใช้งานอยู่"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:150
+msgid "Center Text"
+msgstr "จัดข้อความกึ่งกลาง"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:151
+msgid "Center-align paragraphs in the active text box"
+msgstr "จัดย่อหน้ากึ่งกลางในกล่องข้อความที่ใช้งานอยู่"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:152
+msgid "Align Text Right"
+msgstr "จัดข้อความชิดขวา"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:153
+msgid "Right-align paragraphs in the active text box"
+msgstr "จัดย่อหน้าชิดขวาในกล่องข้อความที่ใช้งานอยู่"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:154
+msgid "Justify Text"
+msgstr "จัดข้อความเต็มแนว"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:155
+msgid "Justify text evenly across the width of the text box"
+msgstr "กระจายข้อความให้เต็มความกว้างของกล่องข้อความอย่างสม่ำเสมอ"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:161
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:164
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:167
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:169
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:171
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:173
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:175
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:177
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:180
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:183
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:185
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:187
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:189
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:191
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:194
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:196
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:199
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:202
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:205
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:207
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:210
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:212
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:215
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:217
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:220
+msgid "View, Navigation & Pages"
+msgstr "มุมมอง การนำทาง และหน้า"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:161
+msgid "Page Number Spinner"
+msgstr "ตัวปรับเลขหน้า"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:162
+msgid "Display current page count and jump directly to any page number"
+msgstr "แสดงจำนวนหน้าปัจจุบันและข้ามไปยังเลขหน้าใดก็ได้โดยตรง"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:164
+msgid "Layer Selector"
+msgstr "ตัวเลือกเลเยอร์"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:165
+msgid "Switch active drawing layer and toggle layer visibility"
+msgstr "สลับเลเยอร์การวาดที่ใช้งานและเปิด/ปิดการแสดงผลเลเยอร์"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:167
+msgid "First Page"
+msgstr "หน้าแรก"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:168
+msgid "Jump to the first page of the board"
+msgstr "ข้ามไปยังหน้าแรกของกระดาน"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:169
+msgid "Previous Page"
+msgstr "หน้าก่อนหน้า"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:170
+msgid "Navigate to the previous page"
+msgstr "ไปยังหน้าก่อนหน้า"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:171
+msgid "Next Page"
+msgstr "หน้าถัดไป"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:172
+msgid "Navigate to the next page"
+msgstr "ไปยังหน้าถัดไป"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:173
+msgid "Last Page"
+msgstr "หน้าสุดท้าย"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:174
+msgid "Jump to the last page of the board"
+msgstr "ข้ามไปยังหน้าสุดท้ายของกระดาน"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:176
+msgid "Open a quick dialog to jump to a specific page number"
+msgstr "เปิดหน้าต่างด่วนเพื่อข้ามไปยังหมายเลขหน้าที่ต้องการ"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:177
+msgid "Next Annotated Page"
+msgstr "หน้าที่มีคำอธิบายถัดไป"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:178
+msgid "Jump to the next page that contains ink or annotations"
+msgstr "ข้ามไปยังหน้าถัดไปที่มีหมึกหรือคำอธิบายประกอบ"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:180
+msgid "Navigate Back"
+msgstr "ย้อนกลับ"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:181
+msgid "Return to the previous location in navigation history"
+msgstr "กลับไปยังตำแหน่งก่อนหน้าในประวัติการนำทาง"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:183
+msgid "Navigate Forward"
+msgstr "ไปข้างหน้า"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:184
+msgid "Step forward in navigation history"
+msgstr "เลื่อนไปข้างหน้าในประวัติการนำทาง"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:185
+msgid "Previous Layer"
+msgstr "เลเยอร์ก่อนหน้า"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:186
+msgid "Activate the layer below the current layer"
+msgstr "เปิดใช้งานเลเยอร์ที่อยู่ใต้เลเยอร์ปัจจุบัน"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:187
+msgid "Next Layer"
+msgstr "เลเยอร์ถัดไป"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:188
+msgid "Activate the layer above the current layer"
+msgstr "เปิดใช้งานเลเยอร์ที่อยู่เหนือเลเยอร์ปัจจุบัน"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:189
+msgid "Top Layer"
+msgstr "เลเยอร์บนสุด"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:190
+msgid "Jump directly to the topmost layer on the page"
+msgstr "ข้ามไปยังเลเยอร์บนสุดของหน้าโดยตรง"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:191
+msgid "Insert Page"
+msgstr "แทรกหน้า"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:192
+msgid "Insert a new blank or templated page after the current page"
+msgstr "แทรกหน้าว่างใหม่หรือหน้าจากเทมเพลตหลังหน้าปัจจุบัน"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:194
+msgid "Delete Page"
+msgstr "ลบหน้า"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:195
+msgid "Remove the current page from the document"
+msgstr "ลบหน้าปัจจุบันออกจากเอกสาร"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:196
+msgid "Paired Pages"
+msgstr "หน้าคู่"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:197
+msgid "Display two pages side by side like an open notebook"
+msgstr "แสดงสองหน้าเคียงข้างกันเหมือนสมุดบันทึกที่เปิดอยู่"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:199
+msgid "Presentation Mode"
+msgstr "โหมดนำเสนอ"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:200
+msgid "Switch to clean distraction-free presentation layout"
+msgstr "สลับไปยังเลย์เอาต์การนำเสนอที่สะอาดตาไร้สิ่งรบกวน"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:202
+#: src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:639
+msgid "Spotlight Mode"
+msgstr "โหมดสปอตไลต์"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:203
+msgid "Dim the board around the cursor to highlight focus areas"
+msgstr "หรี่แสงกระดานรอบเคอร์เซอร์เพื่อเน้นจุดสนใจ"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:205
+msgid "Zoom 100%"
+msgstr "ซูม 100%"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:206
+msgid "Reset canvas magnification to actual 100% scale"
+msgstr "รีเซ็ตการขยายผืนผ้าใบเป็นขนาดจริง 100%"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:207
+msgid "Zoom Fit to Screen"
+msgstr "ซูมพอดีหน้าจอ"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:208
+msgid "Automatically fit the page width within the viewport"
+msgstr "ปรับความกว้างหน้าให้พอดีกับมุมมองโดยอัตโนมัติ"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:211
+msgid "Decrease canvas zoom level by one step"
+msgstr "ลดระดับการซูมผืนผ้าใบลงหนึ่งขั้น"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:213
+msgid "Continuous interactive slider for smooth zoom control"
+msgstr "แถบเลื่อนแบบต่อเนื่องเพื่อควบคุมการซูมอย่างลื่นไหล"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:216
+msgid "Increase canvas zoom level by one step"
+msgstr "เพิ่มระดับการซูมผืนผ้าใบขึ้นหนึ่งขั้น"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:218
+msgid "Toggle fullscreen mode with floating presenter dock"
+msgstr "สลับโหมดเต็มหน้าจอพร้อมแถบเครื่องมือนำเสนอแบบลอย"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:220
+msgid "Toggle Sidebar"
+msgstr "สลับแถบด้านข้าง"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:221
+msgid "Show or hide the explorer, pages, and layers sidebar"
+msgstr "แสดงหรือซ่อนแถบด้านข้างตัวสำรวจไฟล์ หน้า และเลเยอร์"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:227
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:229
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:232
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:234
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:237
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:239
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:241
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:243
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:245
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:247
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:249
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:251
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:253
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:256
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:258
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:261
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:264
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:267
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:269
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:272
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:275
+msgid "File, Edit & Audio"
+msgstr "ไฟล์ แก้ไข และเสียง"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:228
+msgid "Create a new blank board document"
+msgstr "สร้างเอกสารกระดานเปล่าใหม่"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:229
+msgid "Open File"
+msgstr "เปิดไฟล์"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:230
+msgid "Open an existing .srb, .xopp, .xoj, or PDF document"
+msgstr "เปิดเอกสาร .srb, .xopp, .xoj หรือ PDF ที่มีอยู่"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:233
+msgid "Save changes to the active board document"
+msgstr "บันทึกการเปลี่ยนแปลงลงในเอกสารกระดานที่ใช้งานอยู่"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:235
+msgid "Export the current board and annotations as a PDF file"
+msgstr "ส่งออกกระดานปัจจุบันและคำอธิบายประกอบเป็นไฟล์ PDF"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:238
+msgid "Print the current document pages"
+msgstr "พิมพ์หน้าเอกสารปัจจุบัน"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:240
+msgid "Revert the most recent drawing or editing action"
+msgstr "ย้อนกลับการวาดหรือการแก้ไขล่าสุด"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:242
+msgid "Reapply an undone drawing or editing action"
+msgstr "ทำซ้ำการวาดหรือการแก้ไขที่ถูกเลิกทำ"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:244
+msgid "Cut the active selection to the clipboard"
+msgstr "ตัดสิ่งที่เลือกไปยังคลิปบอร์ด"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:246
+msgid "Copy the active selection to the clipboard"
+msgstr "คัดลอกสิ่งที่เลือกไปยังคลิปบอร์ด"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:248
+msgid "Paste strokes, text, or images from the clipboard"
+msgstr "วางเส้น ข้อความ หรือรูปภาพจากคลิปบอร์ด"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:250
+msgid "Find text within PDF backgrounds and text annotations"
+msgstr "ค้นหาข้อความภายในพื้นหลัง PDF และคำอธิบายประกอบข้อความ"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:251
+msgid "Delete Selection"
+msgstr "ลบสิ่งที่เลือก"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:252
+msgid "Delete the currently selected objects or strokes"
+msgstr "ลบวัตถุหรือเส้นที่เลือกอยู่ในปัจจุบัน"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:254
+msgid "Toggle finger touch input between drawing and panning"
+msgstr "สลับการสัมผัสด้วยนิ้วระหว่างการวาดและการเลื่อนกระดาน"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:257
+msgid "Switch or manage saved toolbar layout presets"
+msgstr "สลับหรือจัดการพรีเซ็ตเลย์เอาต์แถบเครื่องมือที่บันทึกไว้"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:259
+msgid "Open drag-and-drop toolbar customization dialog"
+msgstr "เปิดหน้าต่างปรับแต่งแถบเครื่องมือแบบลากและวาง"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:261
+msgid "Record Audio"
+msgstr "บันทึกเสียง"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:262
+msgid "Start or stop synchronized voice recording for notes"
+msgstr "เริ่มหรือหยุดการบันทึกเสียงที่ซิงโครไนซ์กับบันทึกย่อ"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:264
+msgid "Pause / Resume Audio"
+msgstr "หยุดชั่วคราว / เล่นเสียงต่อ"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:265
+msgid "Pause or resume playback of recorded audio notes"
+msgstr "หยุดชั่วคราวหรือเล่นบันทึกเสียงที่บันทึกไว้ต่อ"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:267
+msgid "Stop Audio Playback"
+msgstr "หยุดเล่นเสียง"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:268
+msgid "Stop active audio note playback"
+msgstr "หยุดการเล่นบันทึกเสียงที่กำลังเล่นอยู่"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:269
+msgid "Seek Audio Backwards"
+msgstr "กรอเสียงถอยหลัง"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:270
+msgid "Jump backwards in the current audio recording"
+msgstr "ข้ามถอยหลังในไฟล์บันทึกเสียงปัจจุบัน"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:272
+msgid "Seek Audio Forwards"
+msgstr "กรอเสียงไปข้างหน้า"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:273
+msgid "Jump forwards in the current audio recording"
+msgstr "ข้ามไปข้างหน้าในไฟล์บันทึกเสียงปัจจุบัน"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:275
+msgid "Play Audio Object"
+msgstr "เล่นวัตถุเสียง"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:276
+msgid "Play the audio clip linked to a selected stroke or note"
+msgstr "เล่นคลิปเสียงที่เชื่อมโยงกับเส้นหรือบันทึกที่เลือก"
+
+#: src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:633
+msgid "Setsquare"
+msgstr "ไม้ฉาก"
+
+#: src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:634
+msgid "Compass"
+msgstr "วงเวียน"
+
+#: src/core/gui/FloatingSelectionBar.cpp:201
+msgid "Change Color"
+msgstr "เปลี่ยนสี"
+
+#: src/core/gui/FloatingSelectionBar.cpp:235
+msgid "Duplicate"
+msgstr "ทำซ้ำ"
+
+#: src/core/gui/FloatingSelectionBar.cpp:263
+msgid "Rotate +90°"
+msgstr "หมุน +90°"
+
+#: src/core/gui/FloatingSelectionBar.cpp:306
+msgid "Flip Horizontal"
+msgstr "พลิกแนวนอน"
+
+#: src/core/gui/FloatingSelectionBar.cpp:349
+msgid "Flip Vertical"
+msgstr "พลิกแนวตั้ง"
+
+#: src/core/gui/FloatingSelectionBar.cpp:405
+#: src/core/gui/FloatingSelectionBar.cpp:721
+msgid "Lock selection"
+msgstr "ล็อกสิ่งที่เลือก"
+
+#: src/core/gui/FloatingSelectionBar.cpp:530
+msgid "Custom…"
+msgstr "กำหนดเอง…"
+
+#: src/core/gui/FloatingSelectionBar.cpp:721
+msgid "Unlock selection"
+msgstr "ปลดล็อกสิ่งที่เลือก"
+
+#: src/core/gui/MainWindow.cpp:1202 src/core/gui/MainWindow.cpp:1308
+#: src/core/gui/SersifSettingsModal.cpp:2145
+#: src/core/gui/SersifSettingsModal.cpp:2162
+msgid "Spotlight Mode (F8)"
+msgstr "โหมดสปอตไลต์ (F8)"
+
+#: src/core/gui/MainWindow.cpp:2429
+#, c++-format
+msgid "A new version of Sersif Board ({1}) is available! (Current: {2})"
+msgstr "มี Sersif Board เวอร์ชันใหม่ ({1}) พร้อมให้ใช้งานแล้ว! (ปัจจุบัน: {2})"
+
+#: src/core/gui/MainWindow.cpp:2436
+msgid "Open Releases Page"
+msgstr "เปิดหน้าเผยแพร่"
+
+#: src/core/gui/MainWindow.cpp:2438
+msgid "Dismiss"
+msgstr "ปิด"
+
+#: src/core/gui/NewBoardHub.cpp:372
+msgid "New Board & Templates"
+msgstr "กระดานใหม่และเทมเพลต"
+
+#: src/core/gui/NewBoardHub.cpp:375
+msgid "Pick a surface template for your new board or reopen a recent file."
+msgstr "เลือกเทมเพลตพื้นผิวสำหรับกระดานใหม่ของคุณหรือเปิดไฟล์ล่าสุดอีกครั้ง"
+
+#: src/core/gui/NewBoardHub.cpp:385
+msgid "Start with blank board (Esc)"
+msgstr "เริ่มต้นด้วยกระดานเปล่า (Esc)"
+
+#: src/core/gui/NewBoardHub.cpp:406
+msgid "Board Templates"
+msgstr "เทมเพลตกระดาน"
+
+#: src/core/gui/NewBoardHub.cpp:468
+msgid "Recent Files"
+msgstr "ไฟล์ล่าสุด"
+
+#: src/core/gui/NewBoardHub.cpp:474
+msgid "Open File..."
+msgstr "เปิดไฟล์..."
+
+#: src/core/gui/NewBoardHub.cpp:558
+msgid "No recent files yet — choose a board template above or open a file."
+msgstr "ยังไม่มีไฟล์ล่าสุด — เลือกเทมเพลตกระดานด้านบนหรือเปิดไฟล์"
+
+#: src/core/gui/SersifSettingsModal.cpp:1298
+msgid "Restore Window (F11)"
+msgstr "คืนค่าหน้าต่าง (F11)"
+
+#: src/core/gui/SersifSettingsModal.cpp:1315
+#: src/core/gui/SersifSettingsModal.cpp:1674
+msgid "Maximize (F11)"
+msgstr "ขยายเต็มจอ (F11)"
+
+#: src/core/gui/SersifSettingsModal.cpp:1375
+#: src/core/gui/SersifSettingsModal.cpp:2244
+msgid "Visible"
+msgstr "แสดง"
+
+#: src/core/gui/SersifSettingsModal.cpp:1375
+#: src/core/gui/SersifSettingsModal.cpp:2245
+msgid "Hidden"
+msgstr "ซ่อน"
+
+#: src/core/gui/SersifSettingsModal.cpp:1396
+#, c++-format
+msgid "Visible on toolbar: {1} / {2} tools"
+msgstr "แสดงบนแถบเครื่องมือ: {1} / {2} เครื่องมือ"
+
+#: src/core/gui/SersifSettingsModal.cpp:1514
+msgid "1 match"
+msgstr "ตรงกัน 1 รายการ"
+
+#: src/core/gui/SersifSettingsModal.cpp:1514
+#, c++-format
+msgid "{1} matches"
+msgstr "ตรงกัน {1} รายการ"
+
+#: src/core/gui/SersifSettingsModal.cpp:1664
+msgid "Appearance, icon packs, toolbar tools, stylus calibration, canvas & palettes, autosave, audio, LaTeX, and shortcuts"
+msgstr "รูปลักษณ์ ชุดไอคอน เครื่องมือบนแถบเครื่องมือ การปรับเทียบสไตลัส ผืนผ้าใบและจานสี การบันทึกอัตโนมัติ เสียง LaTeX และปุ่มลัด"
+
+#: src/core/gui/SersifSettingsModal.cpp:1697
+msgid "Search settings and tools..."
+msgstr "ค้นหาการตั้งค่าและเครื่องมือ..."
+
+#: src/core/gui/SersifSettingsModal.cpp:1743
+#: src/core/gui/SersifSettingsModal.cpp:2396
+msgid "Toolbar Tools"
+msgstr "เครื่องมือบนแถบเครื่องมือ"
+
+#: src/core/gui/SersifSettingsModal.cpp:1809
+msgid "APPEARANCE & UI"
+msgstr "รูปลักษณ์และส่วนติดต่อผู้ใช้"
+
+#: src/core/gui/SersifSettingsModal.cpp:1926
+#: src/core/gui/SersifSettingsModal.cpp:1947
+msgid "Toolbar Icon & Emoji Pack"
+msgstr "ชุดไอคอนและอีโมจิของแถบเครื่องมือ"
+
+#: src/core/gui/SersifSettingsModal.cpp:1935
+#: src/core/gui/SersifSettingsModal.cpp:1949
+msgid "Switch between crisp Apple SF Symbols-inspired icons, studio vector styles, and emoji packs."
+msgstr "สลับระหว่างไอคอนคมชัดสไตล์ Apple SF Symbols สไตล์เวกเตอร์สตูดิโอ และชุดอีโมจิ"
+
+#: src/core/gui/SersifSettingsModal.cpp:2147
+msgid "Focus audience attention with a soft radial spotlight following the pointer."
+msgstr "ดึงดูดความสนใจของผู้ชมด้วยสปอตไลต์ทรงกลมนุ่มนวลที่เคลื่อนตามตัวชี้"
+
+#: src/core/gui/SersifSettingsModal.cpp:2152
+#: src/core/gui/SersifSettingsModal.cpp:2162
+msgid "Spotlight Radius (px)"
+msgstr "รัศมีสปอตไลต์ (px)"
+
+#: src/core/gui/SersifSettingsModal.cpp:2158
+#: src/core/gui/SersifSettingsModal.cpp:2163
+msgid "Background Dim Opacity"
+msgstr "ความทึบแสงในการหรี่พื้นหลัง"
+
+#: src/core/gui/SersifSettingsModal.cpp:2178
+#: src/core/gui/SersifSettingsModal.cpp:2198
+msgid "Automatically check for updates on startup"
+msgstr "ตรวจสอบการอัปเดตอัตโนมัติเมื่อเริ่มต้น"
+
+#: src/core/gui/SersifSettingsModal.cpp:2180
+#: src/core/gui/SersifSettingsModal.cpp:2198
+msgid "Check for Updates Now"
+msgstr "ตรวจสอบการอัปเดตทันที"
+
+#: src/core/gui/SersifSettingsModal.cpp:2208
+msgid "TOOLBAR TOOLS"
+msgstr "เครื่องมือบนแถบเครื่องมือ"
+
+#: src/core/gui/SersifSettingsModal.cpp:2211
+msgid "Toolbar Tools Visibility"
+msgstr "การแสดงผลเครื่องมือบนแถบเครื่องมือ"
+
+#: src/core/gui/SersifSettingsModal.cpp:2225
+msgid "Show or hide any tool on the toolbar live — including hidden geometry, snapping, shapes, text, and audio tools."
+msgstr "แสดงหรือซ่อนเครื่องมือใดก็ได้บนแถบเครื่องมือแบบสด — รวมถึงเครื่องมือเรขาคณิต การดึงดูด รูปร่าง ข้อความ และเสียงที่ซ่อนอยู่"
+
+#: src/core/gui/SersifSettingsModal.cpp:2229
+msgid "Reset to Defaults"
+msgstr "รีเซ็ตเป็นค่าเริ่มต้น"
+
+#: src/core/gui/SersifSettingsModal.cpp:2237
+msgid "Filter:"
+msgstr "ตัวกรอง:"
+
+#: src/core/gui/SersifSettingsModal.cpp:2326
+msgid "Drawing Bar"
+msgstr "แถบวาดภาพ"
+
+#: src/core/gui/SersifSettingsModal.cpp:2328
+msgid "Top Bar"
+msgstr "แถบด้านบน"
+
+#: src/core/gui/SersifSettingsModal.cpp:2330
+msgid "Bottom Bar"
+msgstr "แถบด้านล่าง"
+
+#: src/core/gui/SersifSettingsModal.cpp:2342
+msgid "Audio Off"
+msgstr "ปิดเสียงอยู่"
+
+#: src/core/gui/SersifSettingsModal.cpp:2436
+msgid "STYLUS & INPUT"
+msgstr "สไตลัสและอินพุต"
+
+#: src/core/gui/SersifSettingsModal.cpp:2698
+#: src/core/gui/SersifSettingsModal.cpp:2719
+msgid "Pro Ink Engine"
+msgstr "เอนจินหมึกระดับมืออาชีพ"
+
+#: src/core/gui/SersifSettingsModal.cpp:2700
+#: src/core/gui/SersifSettingsModal.cpp:2719
+msgid "Adaptive Stroke Smoothing (One-Euro)"
+msgstr "ปรับเส้นให้เรียบอัตโนมัติแบบปรับตัว (One-Euro)"
+
+#: src/core/gui/SersifSettingsModal.cpp:2701
+msgid "Velocity-aware filtering that removes jitter while preserving fast curves."
+msgstr "ตัวกรองที่คำนึงถึงความเร็ว ช่วยลดการสั่นไหวโดยยังคงความโค้งที่รวดเร็วไว้"
+
+#: src/core/gui/SersifSettingsModal.cpp:2704
+#: src/core/gui/SersifSettingsModal.cpp:2720
+msgid "Predictive Ink Preview"
+msgstr "แสดงตัวอย่างหมึกล่วงหน้า"
+
+#: src/core/gui/SersifSettingsModal.cpp:2705
+msgid "Render a low-latency forward tip preview while writing fast."
+msgstr "แสดงตัวอย่างปลายปากกาล่วงหน้าที่มีความหน่วงต่ำขณะเขียนเร็ว"
+
+#: src/core/gui/SersifSettingsModal.cpp:2708
+#: src/core/gui/SersifSettingsModal.cpp:2720
+msgid "Calligraphy Tapered Endings"
+msgstr "ปลายเส้นเรียวแบบอักษรวิจิตร"
+
+#: src/core/gui/SersifSettingsModal.cpp:2709
+msgid "Smoothly taper pen stroke entry and exit endings."
+msgstr "ทำให้จุดเริ่มต้นและปลายเส้นปากกาเรียวลงอย่างนุ่มนวล"
+
+#: src/core/gui/SersifSettingsModal.cpp:2712
+#: src/core/gui/SersifSettingsModal.cpp:2721
+msgid "Stylus Tilt Width Modulation"
+msgstr "ปรับความกว้างตามความเอียงสไตลัส"
+
+#: src/core/gui/SersifSettingsModal.cpp:2713
+msgid "Vary stroke thickness dynamically using stylus X/Y tilt axes."
+msgstr "ปรับเปลี่ยนความหนาของเส้นแบบไดนามิกตามแกนเอียง X/Y ของสไตลัส"
+
+#: src/core/gui/SersifSettingsModal.cpp:2731
+msgid "CANVAS & PALETTE"
+msgstr "ผืนผ้าใบและจานสี"
+
+#: src/core/gui/SersifSettingsModal.cpp:2888
+msgid "SAVE & EXPORT"
+msgstr "การบันทึกและการส่งออก"
+
+#: src/core/gui/SersifSettingsModal.cpp:2999
+msgid "AUDIO & LATEX"
+msgstr "เสียงและ LATEX"
+
+#: src/core/gui/SersifSettingsModal.cpp:3134
+msgid "SHORTCUTS & ABOUT"
+msgstr "ปุ่มลัดและเกี่ยวกับ"
+
+#: src/core/gui/SersifSettingsModal.cpp:3141
+#: src/core/gui/SersifSettingsModal.cpp:3153
+msgid "Toggle Spotlight Mode"
+msgstr "สลับโหมดสปอตไลต์"
+
+#: src/core/gui/SersifSettingsModal.cpp:3143
+#: src/core/gui/SersifSettingsModal.cpp:3154
+msgid "New Board & Templates Hub"
+msgstr "ศูนย์รวมกระดานใหม่และเทมเพลต"
+
+#: src/core/gui/SersifSettingsModal.cpp:3235
+msgid "No settings or tools match your search."
+msgstr "ไม่พบการตั้งค่าหรือเครื่องมือที่ตรงกับการค้นหาของคุณ"
+
+#: src/core/gui/SersifSettingsModal.cpp:3239
+msgid "Try another keyword such as \"pen\", \"apple\", \"ruler\", \"autosave\", or \"latex\"."
+msgstr "ลองใช้คำค้นหาอื่น เช่น \"pen\", \"apple\", \"ruler\", \"autosave\" หรือ \"latex\""
+
+#: ui/mainmenubar.xml:194
+msgid "_Spotlight Mode"
+msgstr "_โหมดสปอตไลต์"
+
+#: ui/mainmenubar.xml:870
+msgid "Check for Updates..."
+msgstr "ตรวจสอบการอัปเดต..."

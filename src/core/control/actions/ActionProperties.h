@@ -1161,3 +1161,14 @@ struct ActionProperties<Action::POSITION_HIGHLIGHTING> {
         ctrl->getSettings()->setHighlightPosition(enable);
     }
 };
+
+template <>
+struct ActionProperties<Action::SPOTLIGHT_MODE> {
+    using state_type = bool;
+    static state_type initialState(Control* ctrl) { return ctrl->isSpotlightMode(); }
+    static void callback(GSimpleAction* ga, GVariant* p, Control* ctrl) {
+        g_simple_action_set_state(ga, p);
+        bool enable = g_variant_get_boolean(p);
+        ctrl->setSpotlightMode(enable);
+    }
+};

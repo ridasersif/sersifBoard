@@ -12,6 +12,7 @@
 #pragma once
 
 #include <cstddef>  // for size_t
+#include <memory>   // for unique_ptr
 #include <string>   // for string
 
 #include <glib.h>  // for GError, gpointer, gsize
@@ -40,6 +41,7 @@ public:
     virtual SrbPdfPageSPtr getPage(size_t page) const = 0;
     virtual size_t getPageCount() const = 0;
     virtual SrbPdfBookmarkIterator* getContentsIter() const = 0;
+    virtual auto cloneForWorker() const -> std::unique_ptr<SrbPdfDocumentInterface> = 0;
 
 private:
 };

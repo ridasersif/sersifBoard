@@ -61,6 +61,9 @@ struct InputEvent final {
     guint button{0};
     GdkModifierType state{};
     gdouble pressure{Point::NO_PRESSURE};
+    double tiltX{0.0};
+    double tiltY{0.0};
+    bool hasTilt{false};
 
     GdkEventSequence* sequence{};
     guint32 timestamp{0};

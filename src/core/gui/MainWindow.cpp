@@ -16,8 +16,10 @@
 #include "control/settings/Settings.h"                  // for Settings
 #include "control/settings/SettingsEnums.h"             // for SCROLLBAR_HIDE_HO...
 #include "control/zoom/ZoomControl.h"                   // for ZoomControl
+#include "gui/FloatingSelectionBar.h"                     // for FloatingSelectionBar
 #include "gui/FloatingToolbox.h"                        // for FloatingToolbox
 #include "gui/GladeGui.h"                               // for GladeGui
+#include "gui/NewBoardHub.h"                            // for NewBoardHub
 #include "gui/PdfFloatingToolbox.h"                     // for PdfFloatingToolbox
 #include "gui/SearchBar.h"                              // for SearchBar
 #include "gui/SersifPdfDockPanel.h"                     // for SersifPdfDockPanel
@@ -118,11 +120,24 @@ MainWindow::MainWindow(GladeSearchpath* gladeSearchPath, Control* control, GtkAp
             this);
 
     // "watch over" all key events
-    auto keyPropagate = +[](GtkWidget* w, GdkEvent* e, gpointer) {
+    auto keyPropagate = +[](GtkWidget* w, GdkEvent* e, gpointer selfPtr) -> gboolean {
+        auto* mw = static_cast<MainWindow*>(selfPtr);
+        if (mw && mw->newBoardHub && mw->newBoardHub->isVisible()) {
+            if (e && e->type == GDK_KEY_PRESS && e->key.keyval == GDK_KEY_Escape) {
+                mw->newBoardHub->hide();
+                return TRUE;
+            }
+            if (e && (e->type == GDK_KEY_PRESS || e->type == GDK_KEY_RELEASE)) {
+                const guint mods = e->key.state & gtk_accelerator_get_default_mod_mask();
+                if ((mods & (GDK_CONTROL_MASK | GDK_MOD1_MASK | GDK_META_MASK)) == 0) {
+                    return TRUE;
+                }
+            }
+        }
         return gtk_window_propagate_key_event(GTK_WINDOW(w), (GdkEventKey*)(e));
     };
-    g_signal_connect(this->window, "key-press-event", G_CALLBACK(keyPropagate), nullptr);
-    g_signal_connect(this->window, "key-release-event", G_CALLBACK(keyPropagate), nullptr);
+    g_signal_connect(this->window, "key-press-event", G_CALLBACK(keyPropagate), this);
+    g_signal_connect(this->window, "key-release-event", G_CALLBACK(keyPropagate), this);
 
     updateScrollbarSidebarPosition();
 
@@ -175,6 +190,8 @@ void MainWindow::populate(GladeSearchpath* gladeSearchPath) {
 GMenuModel* MainWindow::getMenuModel() const { return menubar->getModel(); }
 
 MainWindow::~MainWindow() {
+    this->newBoardHub.reset();
+    this->floatingSelectionBar.reset();
     if (this->pdfPanedResizeTimerId != 0) {
         g_source_remove(this->pdfPanedResizeTimerId);
         this->pdfPanedResizeTimerId = 0;
@@ -210,35 +227,47 @@ void MainWindow::updateColorscheme() {
     const std::string sersifTheme = normalizeSersifTheme(control->getSettings()->getSersifTheme());
     this->darkMode = !isLightSersifTheme(sersifTheme);
 
-    // Unified full-color emoji icon search path (ui/icons)
+    // Active Sersif Icon Pack search path (<uiPath>/icon-packs/<packId> -> <uiPath>/icons)
     {
+        const std::string packId = normalizeSersifIconPack(control->getSettings()->getSersifIconPack());
         const auto uiPath = this->getGladeSearchPath()->getFirstSearchPath();
         const auto unifiedIcons = (uiPath / "icons");
         const std::string unifiedIconsStr = char_cast(unifiedIcons.u8string().c_str());
+
+        std::error_code packEc;
+        const auto packIcons = (uiPath / "icon-packs" / packId);
+        const bool useCustomPack =
+                (packId != "emoji") && fs::exists(packIcons, packEc) && fs::is_directory(packIcons, packEc);
+        const std::string packIconsStr = char_cast(packIcons.u8string().c_str());
+        const std::string primaryIconsStr = useCustomPack ? packIconsStr : unifiedIconsStr;
 
         GtkIconTheme* iconTheme = gtk_icon_theme_get_default();
         gchar** existingPaths = nullptr;
         gint existingCount = 0;
         gtk_icon_theme_get_search_path(iconTheme, &existingPaths, &existingCount);
         std::vector<std::string> rebuiltPaths;
+        if (useCustomPack) {
+            rebuiltPaths.push_back(packIconsStr);
+        }
         rebuiltPaths.push_back(unifiedIconsStr);
         if (existingPaths) {
             std::error_code ec;
             for (gint i = 0; i < existingCount; ++i) {
                 std::string p(existingPaths[i]);
-                if (p.find("iconsLucide-") != std::string::npos) {
+                if (p.find("iconsLucide-") != std::string::npos || p.find("icon-packs") != std::string::npos) {
                     continue;
                 }
                 fs::path pFs(std::u8string_view(reinterpret_cast<const char8_t*>(p.data()), p.size()));
+                ec.clear();
                 if (p == unifiedIconsStr ||
-                    (!ec && fs::exists(unifiedIcons, ec) && fs::exists(pFs, ec) &&
-                     fs::equivalent(pFs, unifiedIcons, ec))) {
+                    (fs::exists(unifiedIcons, ec) && !ec && fs::exists(pFs, ec) && !ec &&
+                     fs::equivalent(pFs, unifiedIcons, ec) && !ec)) {
                     continue;
                 }
                 rebuiltPaths.emplace_back(std::move(p));
             }
         }
-        bool matchesExisting = (this->lastUnifiedIconsPath == unifiedIconsStr) && existingPaths != nullptr &&
+        bool matchesExisting = (this->lastUnifiedIconsPath == primaryIconsStr) && existingPaths != nullptr &&
                                existingCount >= 0 && static_cast<size_t>(existingCount) == rebuiltPaths.size();
         if (matchesExisting) {
             for (gint i = 0; i < existingCount; ++i) {
@@ -258,7 +287,11 @@ void MainWindow::updateColorscheme() {
                 cPaths.push_back(s.c_str());
             }
             gtk_icon_theme_set_search_path(iconTheme, cPaths.data(), static_cast<gint>(cPaths.size()));
-            this->lastUnifiedIconsPath = unifiedIconsStr;
+            gtk_icon_theme_rescan_if_needed(iconTheme);
+            this->lastUnifiedIconsPath = primaryIconsStr;
+            if (this->window) {
+                gtk_widget_queue_draw(this->window);
+            }
         }
     }
 
@@ -1139,6 +1172,49 @@ void MainWindow::initSersifStudioChrome() {
                      this);
     gtk_header_bar_pack_end(GTK_HEADER_BAR(headerBar), this->sersifCaptureBtn);
 
+    auto makeSpotlightIcon = []() -> GtkWidget* {
+        GtkWidget* area = gtk_drawing_area_new();
+        gtk_widget_set_size_request(area, 16, 16);
+        g_signal_connect(area, "draw",
+                         G_CALLBACK(+[](GtkWidget* w, cairo_t* cr, gpointer) -> gboolean {
+                             GdkRGBA fg{};
+                             GtkStyleContext* ctx = gtk_widget_get_style_context(w);
+                             gtk_style_context_get_color(ctx, gtk_style_context_get_state(ctx), &fg);
+                             gdk_cairo_set_source_rgba(cr, &fg);
+                             cairo_set_line_width(cr, 1.5);
+                             cairo_arc(cr, 8.0, 8.0, 5.5, 0.0, 2.0 * G_PI);
+                             cairo_stroke(cr);
+                             cairo_arc(cr, 8.0, 8.0, 2.4, 0.0, 2.0 * G_PI);
+                             cairo_fill(cr);
+                             return TRUE;
+                         }),
+                         nullptr);
+        gtk_widget_show(area);
+        return area;
+    };
+
+    this->sersifSpotlightBtn = gtk_toggle_button_new();
+    gtk_widget_set_name(this->sersifSpotlightBtn, "sersifSpotlightBtn");
+    gtk_container_add(GTK_CONTAINER(this->sersifSpotlightBtn), makeSpotlightIcon());
+    gtk_widget_set_can_focus(this->sersifSpotlightBtn, FALSE);
+    gtk_widget_add_css_class(this->sersifSpotlightBtn, "sersif-pdf-toggle-btn");
+    gtk_widget_add_css_class(this->sersifSpotlightBtn, "sersif-spotlight-btn");
+    gtk_widget_set_tooltip_text(this->sersifSpotlightBtn, _("Spotlight Mode (F8)"));
+    gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(this->sersifSpotlightBtn),
+                                 (this->control && this->control->isSpotlightMode()) ? TRUE : FALSE);
+    g_signal_connect(this->sersifSpotlightBtn, "toggled",
+                     G_CALLBACK(+[](GtkToggleButton* b, gpointer selfPtr) {
+                         auto* mw = static_cast<MainWindow*>(selfPtr);
+                         if (!mw || mw->sersifSyncingSpotlightBtn) {
+                             return;
+                         }
+                         if (mw->control) {
+                             mw->control->setSpotlightMode(gtk_toggle_button_get_active(b) != FALSE);
+                         }
+                     }),
+                     this);
+    gtk_header_bar_pack_end(GTK_HEADER_BAR(headerBar), this->sersifSpotlightBtn);
+
     this->sersifDocLabel = nullptr;
 
     // Wrap #tbTop2 in a horizontal row to house the Fullscreen dock (visible only in F11 mode)
@@ -1226,6 +1302,29 @@ void MainWindow::initSersifStudioChrome() {
                              }),
                              this);
 
+            GtkWidget* fsSpotBtn = gtk_toggle_button_new();
+            gtk_container_add(GTK_CONTAINER(fsSpotBtn), makeSpotlightIcon());
+            gtk_widget_set_can_focus(fsSpotBtn, FALSE);
+            gtk_widget_set_tooltip_text(fsSpotBtn, _("Spotlight Mode (F8)"));
+            gtk_widget_add_css_class(fsSpotBtn, "sersif-pdf-toggle-btn");
+            gtk_widget_add_css_class(fsSpotBtn, "sersif-spotlight-btn");
+            gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(fsSpotBtn),
+                                         (this->control && this->control->isSpotlightMode()) ? TRUE : FALSE);
+            gtk_widget_show(fsSpotBtn);
+            gtk_box_pack_start(GTK_BOX(fsDock), fsSpotBtn, FALSE, FALSE, 0);
+            this->sersifFsSpotlightBtn = fsSpotBtn;
+            g_signal_connect(fsSpotBtn, "toggled",
+                             G_CALLBACK(+[](GtkToggleButton* btn, gpointer selfPtr) {
+                                 auto* mw = static_cast<MainWindow*>(selfPtr);
+                                 if (!mw || mw->sersifSyncingSpotlightBtn) {
+                                     return;
+                                 }
+                                 if (mw->control) {
+                                     mw->control->setSpotlightMode(gtk_toggle_button_get_active(btn) != FALSE);
+                                 }
+                             }),
+                             this);
+
             GtkWidget* fsExitBtn = gtk_button_new_with_label(_("Exit"));
             GtkWidget* fsExitImg = gtk_image_new_from_icon_name("srb-fullscreen", GTK_ICON_SIZE_MENU);
             gtk_widget_show(fsExitImg);
@@ -1269,6 +1368,7 @@ void MainWindow::initSersifStudioChrome() {
                                      G_CALLBACK(+[](MainWindow* mw) {
                                          if (mw && mw->control) {
                                              mw->control->createNewProjectTab();
+                                             mw->showNewBoardHub();
                                          }
                                      }),
                                      this);
@@ -1398,7 +1498,42 @@ void MainWindow::initSersifStudioChrome() {
         }
     }
 
+    if (this->sersifCanvasOverlay && this->boardView && !this->floatingSelectionBar) {
+        this->floatingSelectionBar = std::make_unique<FloatingSelectionBar>(
+                this, GTK_OVERLAY(this->sersifCanvasOverlay), this->boardView.get());
+    }
+    if (this->sersifCanvasOverlay && !this->newBoardHub) {
+        this->newBoardHub =
+                std::make_unique<NewBoardHub>(this, GTK_OVERLAY(this->sersifCanvasOverlay), this->control);
+    }
+
     applySersifTheme(this->control->getSettings()->getSersifTheme(), false);
+}
+
+void MainWindow::showNewBoardHub() {
+    if (this->newBoardHub) {
+        this->newBoardHub->show();
+    }
+}
+
+void MainWindow::hideNewBoardHub() {
+    if (this->newBoardHub) {
+        this->newBoardHub->hide();
+    }
+}
+
+void MainWindow::syncSpotlightButtonState(bool active) {
+    if (this->sersifSyncingSpotlightBtn) {
+        return;
+    }
+    this->sersifSyncingSpotlightBtn = true;
+    if (this->sersifSpotlightBtn && GTK_IS_TOGGLE_BUTTON(this->sersifSpotlightBtn)) {
+        gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(this->sersifSpotlightBtn), active ? TRUE : FALSE);
+    }
+    if (this->sersifFsSpotlightBtn && GTK_IS_TOGGLE_BUTTON(this->sersifFsSpotlightBtn)) {
+        gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(this->sersifFsSpotlightBtn), active ? TRUE : FALSE);
+    }
+    this->sersifSyncingSpotlightBtn = false;
 }
 
 namespace {
@@ -1538,6 +1673,21 @@ void MainWindow::applySersifTheme(const std::string& rawThemeId, bool updateCanv
     }
 
     applySersifGlobalThemeCss(themeId);
+    if (this->floatingSelectionBar) {
+        this->floatingSelectionBar->updateTheme(pal.isLight);
+    }
+}
+
+void MainWindow::applySersifIconPack(const std::string& rawPackId) {
+    if (!this->control || !this->control->getSettings()) {
+        return;
+    }
+    this->control->getSettings()->setSersifIconPack(normalizeSersifIconPack(rawPackId));
+    updateColorscheme();
+    reloadToolbars();
+    if (this->window) {
+        gtk_widget_queue_draw(this->window);
+    }
 }
 
 void MainWindow::applySersifGlobalThemeCss(const std::string& rawThemeId) {
@@ -1952,26 +2102,51 @@ void MainWindow::applySersifGlobalThemeCss(const std::string& rawThemeId) {
     css += "window#sersifSettingsModal, window#sersifPageConfigModal { background-color: transparent; border: none; box-shadow: none; }\n";
     css += std::string(".sersif-modal-root { background-color: ") + p.surface + "; border: 1px solid " + p.border +
            "; color: " + p.text + "; }\n";
+    css += "window#sersifSettingsModal.sersif-modal-maximized .sersif-modal-root { margin: 0px; border-radius: 0px; border-width: 0px; }\n";
+    css += "window#sersifSettingsModal.sersif-modal-maximized #sersifModalHeader { border-top-left-radius: 0px; border-top-right-radius: 0px; }\n";
+    css += "window#sersifSettingsModal.sersif-modal-maximized #sersifModalFooter { border-bottom-left-radius: 0px; border-bottom-right-radius: 0px; }\n";
     css += std::string("#sersifModalHeader { background-color: ") + p.headerBg +
            "; background-image: none; border-bottom: 1px solid " + p.border + "; }\n";
     css += std::string(".sersif-modal-hdr-ico { background-color: ") + p.pillWell + "; border: 1px solid " + p.border +
            "; color: " + p.accent + "; }\n";
     css += std::string(".sersif-modal-title { color: ") + p.text + "; }\n";
     css += std::string(".sersif-modal-subtitle { color: ") + p.mutedText + "; }\n";
-    css += std::string("#sersifModalCloseBtn { color: ") + p.mutedText + "; }\n";
-    css += std::string("#sersifModalCloseBtn:hover { background-color: ") + p.hoverBg + "; color: " + p.text + "; }\n";
+    css += std::string("#sersifModalCloseBtn, #sersifModalMaxBtn { background-color: transparent; background-image: none; border: 1px solid transparent; color: ") +
+           p.mutedText + "; }\n";
+    css += std::string("#sersifModalCloseBtn:hover, #sersifModalMaxBtn:hover { background-color: ") + p.hoverBg +
+           "; border-color: " + p.border + "; color: " + p.text + "; }\n";
+    css += std::string("#sersifModalSearchBar { background-color: ") + p.surfaceAlt +
+           "; border-bottom: 1px solid " + p.border + "; }\n";
+    css += std::string("window#sersifSettingsModal entry#sersifSettingsSearchEntry { background-color: ") + p.inputBg +
+           "; background-image: none; border: 1px solid " + p.border + "; color: " + p.text +
+           "; caret-color: " + p.text + "; }\n";
+    css += std::string("window#sersifSettingsModal entry#sersifSettingsSearchEntry:focus { border-color: ") +
+           p.accent + "; }\n";
+    css += std::string("window#sersifSettingsModal label.sersif-search-badge { background-color: ") + p.pillWell +
+           "; border: 1px solid " + p.border + "; color: " + p.text + "; }\n";
     css += std::string("#sersifModalNav { background-color: ") + p.surfaceAlt + "; border-right: 1px solid " + p.border +
+           "; }\n";
+    css += std::string("#sersifModalNav:dir(rtl) { border-right: none; border-left: 1px solid ") + p.border +
            "; }\n";
     css += std::string("#sersifModalFooter { background-color: ") + p.surfaceAlt + "; border-top: 1px solid " + p.border +
            "; }\n";
-    css += std::string(".sersif-modal-page { background-color: ") + p.surface + "; color: " + p.text + "; }\n";
+    css += std::string(".sersif-modal-page, #sersifModalPagesHost { background-color: ") + p.surface + "; color: " + p.text + "; }\n";
     css += std::string("window#sersifSettingsModal .sersif-modal-page label, "
                        "window#sersifPageConfigModal .sersif-modal-page label, "
                        "window#sersifSettingsModal .sersif-pop-inline-lbl, "
                        "window#sersifPageConfigModal .sersif-pop-inline-lbl { color: ") +
            p.text + "; }\n";
-    css += std::string("window#sersifSettingsModal .sersif-pen-sub, window#sersifPageConfigModal .sersif-pen-sub { color: ") +
+    css += std::string("window#sersifSettingsModal .sersif-pen-sub, "
+                       "window#sersifPageConfigModal .sersif-pen-sub, "
+                       "window#sersifSettingsModal .sersif-modal-page label.sersif-pen-sub, "
+                       "window#sersifPageConfigModal .sersif-modal-page label.sersif-pen-sub { color: ") +
            p.mutedText + "; }\n";
+    css += std::string("window#sersifSettingsModal .sersif-modal-page label.sersif-search-cat-hdr { background-color: ") +
+           p.pillWell + "; border: 1px solid " + p.border + "; color: " + p.accent + "; }\n";
+    css += std::string(".sersif-search-empty { background-color: ") + p.surfaceAlt + "; border: 1px solid " + p.border +
+           "; color: " + p.mutedText + "; }\n";
+    css += std::string("window#sersifSettingsModal .sersif-search-empty label { color: ") + p.text + "; }\n";
+    css += std::string("window#sersifSettingsModal .sersif-search-empty label.sersif-pen-sub { color: ") + p.mutedText + "; }\n";
     css += std::string(".sersif-modal-card { background-color: ") + p.surfaceAlt + "; border: 1px solid " + p.border +
            "; color: " + p.text + "; }\n";
     css += std::string(".sersif-theme-card { background-color: ") + p.surfaceAlt +
@@ -1980,17 +2155,73 @@ void MainWindow::applySersifGlobalThemeCss(const std::string& rawThemeId) {
            "; }\n";
     css += std::string(".sersif-theme-card:checked { background-color: ") + p.activeToolBg + "; border: 2px solid " +
            p.activeToolBorder + "; }\n";
-    css += std::string(".sersif-theme-title { color: ") + p.text + "; }\n";
-    css += std::string(".sersif-theme-badge { background-color: ") + p.pillWell + "; color: " + p.mutedText + "; }\n";
-    css += std::string(".sersif-theme-card:checked .sersif-theme-badge { background-color: ") + p.accent +
-           "; color: " + p.accentText + "; }\n";
+    css += std::string("window#sersifSettingsModal .sersif-modal-page label.sersif-theme-title { color: ") + p.text + "; }\n";
+    css += std::string("window#sersifSettingsModal .sersif-modal-page label.sersif-theme-badge { background-color: ") +
+           p.pillWell + "; color: " + p.mutedText + "; }\n";
+    css += std::string("window#sersifSettingsModal .sersif-modal-page .sersif-theme-card:checked label.sersif-theme-badge { background-color: ") +
+           p.accent + "; color: " + p.accentText + "; }\n";
+    css += std::string(".sersif-iconpack-card { background-color: ") + p.surfaceAlt +
+           "; background-image: none; border: 1px solid " + p.border + "; color: " + p.text + "; }\n";
+    css += std::string(".sersif-iconpack-card:hover { background-color: ") + p.hoverBg + "; border-color: " + p.accent +
+           "; }\n";
+    css += std::string(".sersif-iconpack-card:checked { background-color: ") + p.activeToolBg + "; border: 2px solid " +
+           p.activeToolBorder + "; }\n";
+    css += std::string(".sersif-iconpack-strip { background-color: ") + p.pillWell + "; border: 1px solid " + p.border +
+           "; }\n";
+    css += std::string("window#sersifSettingsModal .sersif-modal-page label.sersif-iconpack-title { color: ") + p.text + "; }\n";
+    css += std::string("window#sersifSettingsModal .sersif-modal-page label.sersif-iconpack-badge { background-color: ") +
+           p.pillWell + "; border: 1px solid " + p.border + "; color: " + p.mutedText + "; }\n";
+    css += std::string("window#sersifSettingsModal .sersif-modal-page .sersif-iconpack-card:checked label.sersif-iconpack-badge { background-color: ") +
+           p.accent + "; border-color: " + p.accent + "; color: " + p.accentText + "; }\n";
+    css += std::string(".sersif-tool-row { background-color: ") + p.surfaceAlt + "; border: 1px solid " + p.border +
+           "; color: " + p.text + "; }\n";
+    css += std::string(".sersif-tool-row:hover { border-color: ") + p.accent + "; }\n";
+    css += std::string("window#sersifSettingsModal .sersif-modal-page label.sersif-tool-badge { background-color: ") +
+           p.pillWell + "; border: 1px solid " + p.border + "; color: " + p.mutedText + "; }\n";
+    css += std::string("window#sersifSettingsModal .sersif-modal-page label.sersif-tool-status-on { background-color: ") +
+           (p.isLight ? "#ecfdf5" : "rgba(16, 185, 129, 0.18)") + "; border: 1px solid " +
+           (p.isLight ? "#a7f3d0" : "rgba(110, 231, 183, 0.35)") + "; color: " +
+           (p.isLight ? "#047857" : "#6ee7b7") + "; }\n";
+    css += std::string("window#sersifSettingsModal .sersif-modal-page label.sersif-tool-status-off { background-color: ") +
+           p.pillWell + "; border: 1px solid " + p.border + "; color: " + p.mutedText + "; }\n";
+    css += std::string("window#sersifSettingsModal button.sersif-lang-btn { background-color: ") + p.inputBg +
+           "; background-image: none; border: 1px solid " + p.border + "; color: " + p.text + "; }\n";
+    css += std::string("window#sersifSettingsModal button.sersif-lang-btn:hover { background-color: ") + p.hoverBg +
+           "; border-color: " + p.accent + "; }\n";
+    css += std::string("window#sersifSettingsModal .sersif-modal-page label.sersif-lang-code, "
+                       "popover.sersif-lang-popover label.sersif-lang-code { background-color: ") +
+           p.pillWell + "; border: 1px solid " + p.border + "; color: " + p.mutedText + "; }\n";
+    css += std::string("popover.sersif-lang-popover { background-color: ") + p.surface +
+           "; background-image: none; border: 1px solid " + p.border + "; color: " + p.text + "; }\n";
+    css += std::string("popover.sersif-lang-popover entry.sersif-lang-search { background-color: ") + p.inputBg +
+           "; background-image: none; border: 1px solid " + p.border + "; color: " + p.text +
+           "; caret-color: " + p.text + "; }\n";
+    css += std::string("popover.sersif-lang-popover entry.sersif-lang-search:focus { border-color: ") + p.accent +
+           "; }\n";
+    css += std::string("popover.sersif-lang-popover list.sersif-lang-list { background-color: transparent; color: ") +
+           p.text + "; }\n";
+    css += std::string("popover.sersif-lang-popover row.sersif-lang-row { background-color: transparent; color: ") +
+           p.text + "; }\n";
+    css += std::string("popover.sersif-lang-popover row.sersif-lang-row label { color: ") + p.text + "; }\n";
+    css += std::string("popover.sersif-lang-popover row.sersif-lang-row:hover { background-color: ") + p.hoverBg +
+           "; }\n";
+    css += std::string("popover.sersif-lang-popover row.sersif-lang-row:selected { background-color: ") +
+           p.activeToolBg + "; color: " + p.text + "; }\n";
+    css += std::string("popover.sersif-lang-popover row.sersif-lang-row:selected label { color: ") + p.text + "; }\n";
+    css += std::string("popover.sersif-lang-popover row.sersif-lang-row:selected label.sersif-lang-code { background-color: ") +
+           p.accent + "; border-color: " + p.accent + "; color: " + p.accentText + "; }\n";
+    css += std::string("popover.sersif-lang-popover label.sersif-lang-check { color: ") + p.accent + "; }\n";
+    css += std::string("popover.sersif-lang-popover label.sersif-pen-sub { color: ") + p.mutedText + "; }\n";
     css += std::string(".sersif-modal-nav-btn { color: ") + p.text + "; }\n";
     css += std::string(".sersif-modal-nav-btn:hover { background-color: ") + p.hoverBg + "; color: " + p.text + "; }\n";
     css += std::string(".sersif-modal-nav-btn:checked { background-color: ") + p.activeToolBg + "; border-color: " +
            p.activeToolBorder + "; color: " + p.text + "; }\n";
-    css += std::string(".sersif-modal-check-badge { background-color: ") + p.accent + "; color: " + p.accentText +
-           "; }\n";
-    css += std::string(".sersif-modal-sec-lbl { color: ") + p.text + "; }\n";
+    css += std::string("window#sersifSettingsModal .sersif-modal-page label.sersif-modal-check-badge, "
+                       ".sersif-modal-check-badge { background-color: ") +
+           p.accent + "; color: " + p.accentText + "; }\n";
+    css += std::string("window#sersifSettingsModal .sersif-modal-page label.sersif-modal-sec-lbl, "
+                       ".sersif-modal-sec-lbl { color: ") +
+           p.text + "; }\n";
     css += std::string(".sersif-modal-sec-ico { color: ") + p.accent + "; }\n";
     css += std::string(".sersif-modal-cfg-btn, .sersif-modal-btn-cancel { background-color: ") + p.surfaceAlt +
            "; background-image: none; border: 1px solid " + p.border + "; color: " + p.text + "; }\n";
@@ -2109,6 +2340,38 @@ void MainWindow::applySersifGlobalThemeCss(const std::string& rawThemeId) {
     css += "#sersifUpdateBanner button.suggested-action label, infobar.sersif-update-banner button.suggested-action label { "
            "color: #ffffff; font-weight: 700; }\n";
 
+    // 12. New Board & Templates Hub + Spotlight Button
+    css += std::string("#sersifNewBoardHub { background-color: ") + p.surface + "; border: 1px solid " + p.border +
+           "; color: " + p.text + "; }\n";
+    css += std::string("#sersifNewBoardHub .sersif-hub-title, #sersifNewBoardHub .sersif-hub-section-lbl, "
+                       "#sersifNewBoardHub .sersif-hub-card-title, #sersifNewBoardHub .sersif-hub-recent-name { color: ") +
+           p.text + "; }\n";
+    css += std::string("#sersifNewBoardHub .sersif-hub-subtitle, #sersifNewBoardHub .sersif-hub-card-sub, "
+                       "#sersifNewBoardHub .sersif-hub-recent-path, #sersifNewBoardHub .sersif-hub-empty-lbl { color: ") +
+           p.mutedText + "; }\n";
+    css += std::string("#sersifNewBoardHub .sersif-hub-close-btn { color: ") + p.mutedText + "; }\n";
+    css += std::string("#sersifNewBoardHub .sersif-hub-close-btn:hover { background-color: ") + p.hoverBg +
+           "; color: " + p.text + "; }\n";
+    css += std::string("#sersifNewBoardHub .sersif-hub-card { background-color: ") + p.surfaceAlt +
+           "; background-image: none; border: 1px solid " + p.border + "; color: " + p.text + "; }\n";
+    css += std::string("#sersifNewBoardHub .sersif-hub-card:hover { background-color: ") + p.hoverBg +
+           "; border-color: " + p.accent + "; }\n";
+    css += std::string("#sersifNewBoardHub .sersif-hub-recent-row, #sersifNewBoardHub .sersif-hub-open-btn { "
+                       "background-color: ") +
+           p.surfaceAlt + "; background-image: none; border: 1px solid " + p.border + "; color: " + p.text + "; }\n";
+    css += std::string("#sersifNewBoardHub .sersif-hub-recent-row:hover, #sersifNewBoardHub .sersif-hub-open-btn:hover { "
+                       "background-color: ") +
+           p.hoverBg + "; border-color: " + p.accent + "; }\n";
+    css += std::string("#sersifSpotlightBtn, headerbar#sersifHeaderBar togglebutton#sersifSpotlightBtn { "
+                       "background-color: ") +
+           p.surface + "; background-image: none; border: 1px solid " + p.border + "; color: " + p.text + "; }\n";
+    css += std::string("#sersifSpotlightBtn:hover, headerbar#sersifHeaderBar togglebutton#sersifSpotlightBtn:hover { "
+                       "background-color: ") +
+           p.hoverBg + "; border-color: " + p.accent + "; }\n";
+    css += std::string("#sersifSpotlightBtn:checked, headerbar#sersifHeaderBar togglebutton#sersifSpotlightBtn:checked { "
+                       "background-color: ") +
+           p.accent + "; border-color: " + p.accent + "; color: " + p.accentText + "; }\n";
+
     if (!this->sersifGlobalThemeProvider) {
         this->sersifGlobalThemeProvider = gtk_css_provider_new();
         if (GdkScreen* screen = gdk_screen_get_default()) {
@@ -2138,7 +2401,9 @@ void MainWindow::showSersifSettingsModal() {
                     this->control->showAbout();
                 }
             },
-            [this]() { this->updateScrollbarSidebarPosition(); });
+            [this]() { this->updateScrollbarSidebarPosition(); },
+            [this](const std::string& packId) { this->applySersifIconPack(packId); },
+            [this]() { this->reloadToolbars(); });
 }
 
 void MainWindow::showUpdateAvailableBanner(const srb::update::UpdateCheckResult& result) {
@@ -2459,6 +2724,9 @@ void MainWindow::refreshSersifProjectTabsBar() {
                 G_CALLBACK(+[](GtkButton*, gpointer d) {
                     auto* p = static_cast<TabAction*>(d);
                     if (p->first) {
+                        if (auto* mw = p->first->getWindow()) {
+                            mw->hideNewBoardHub();
+                        }
                         p->first->openProjectTab(p->second);
                     }
                 }),
@@ -2475,6 +2743,9 @@ void MainWindow::refreshSersifProjectTabsBar() {
                 G_CALLBACK(+[](GtkButton*, gpointer d) {
                     auto* p = static_cast<TabAction*>(d);
                     if (p->first) {
+                        if (auto* mw = p->first->getWindow()) {
+                            mw->hideNewBoardHub();
+                        }
                         p->first->closeProjectTab(p->second);
                     }
                 }),

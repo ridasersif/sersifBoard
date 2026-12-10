@@ -1036,18 +1036,38 @@ window#sersifSettingsModal {
 .sersif-modal-root {
 	background-color: #ffffff;
 	border: 1px solid #e1e4e8;
-	border-radius: 8px;
+	border-radius: 10px;
 	margin: 8px;
 	box-shadow: none;
+}
+
+window#sersifSettingsModal.sersif-modal-maximized .sersif-modal-root {
+	margin: 0px;
+	border-radius: 0px;
+	border-width: 0px;
+}
+
+window#sersifSettingsModal.sersif-modal-maximized #sersifModalHeader {
+	border-top-left-radius: 0px;
+	border-top-right-radius: 0px;
+}
+
+window#sersifSettingsModal.sersif-modal-maximized #sersifModalFooter {
+	border-bottom-left-radius: 0px;
+	border-bottom-right-radius: 0px;
 }
 
 #sersifModalHeader {
 	background-color: #f8f8f8;
 	background-image: none;
 	border-bottom: 1px solid #e1e4e8;
-	border-top-left-radius: 7px;
-	border-top-right-radius: 7px;
+	border-top-left-radius: 9px;
+	border-top-right-radius: 9px;
 	padding: 12px 16px;
+}
+
+window#sersifSettingsModal #sersifModalHeader {
+	padding: 14px 20px;
 }
 
 .sersif-modal-color-wheel-btn {
@@ -1069,8 +1089,8 @@ window#sersifSettingsModal {
 .sersif-modal-hdr-ico {
 	background-color: #e8f2fc;
 	border: 1px solid #e1e4e8;
-	border-radius: 6px;
-	padding: 6px;
+	border-radius: 8px;
+	padding: 8px;
 	color: #007acc;
 }
 
@@ -1080,45 +1100,103 @@ window#sersifSettingsModal {
 	color: #1f2328;
 }
 
+window#sersifSettingsModal .sersif-modal-title {
+	font-size: 19px;
+}
+
 .sersif-modal-subtitle {
 	font-size: 13px;
 	color: #656d76;
 }
 
-#sersifModalCloseBtn {
+window#sersifSettingsModal .sersif-modal-subtitle {
+	font-size: 13.5px;
+}
+
+#sersifModalCloseBtn,
+#sersifModalMaxBtn {
 	background-color: transparent;
 	background-image: none;
 	color: #656d76;
 	border: 1px solid transparent;
-	border-radius: 4px;
-	min-width: 28px;
-	min-height: 28px;
+	border-radius: 6px;
+	min-width: 32px;
+	min-height: 32px;
 	padding: 0px;
 	font-weight: 700;
-	font-size: 13px;
+	font-size: 14px;
 	box-shadow: none;
 }
 
-#sersifModalCloseBtn:hover {
+#sersifModalCloseBtn:hover,
+#sersifModalMaxBtn:hover {
 	background-color: #e8eaed;
 	color: #1f2328;
+}
+
+#sersifModalSearchBar {
+	padding: 12px 20px;
+	background-color: #f3f3f3;
+	border-bottom: 1px solid #e1e4e8;
+}
+
+#sersifSettingsSearchEntry {
+	min-height: 38px;
+	font-size: 14.5px;
+	border-radius: 8px;
+	padding: 4px 12px;
+}
+
+.sersif-search-badge {
+	border-radius: 999px;
+	padding: 4px 12px;
+	font-size: 12.5px;
+	font-weight: 600;
+	background-color: #e8eaed;
+	border: 1px solid #e1e4e8;
+	color: #1f2328;
+}
+
+.sersif-search-cat-hdr {
+	border-radius: 6px;
+	padding: 6px 12px;
+	font-size: 12.5px;
+	font-weight: 700;
+	letter-spacing: 0.45px;
+	margin-top: 6px;
+	background-color: #e8f2fc;
+	border: 1px solid #e1e4e8;
+	color: #0062a3;
+}
+
+.sersif-search-empty {
+	border-radius: 10px;
+	padding: 32px 24px;
+	margin: 20px 28px;
+	background-color: #f8f8f8;
+	border: 1px solid #e1e4e8;
 }
 
 #sersifModalNav {
 	background-color: #f3f3f3;
 	border-right: 1px solid #e1e4e8;
-	padding: 12px 10px;
+	padding: 14px 12px;
+}
+
+#sersifModalNav:dir(rtl) {
+	border-right: none;
+	border-left: 1px solid #e1e4e8;
 }
 
 .sersif-modal-nav-btn {
 	background-color: transparent;
 	background-image: none;
 	border: 1px solid transparent;
-	border-radius: 4px;
-	padding: 8px 10px;
+	border-radius: 6px;
+	padding: 10px 14px;
 	color: #1f2328;
 	font-weight: 600;
-	font-size: 14px;
+	font-size: 14.5px;
 	box-shadow: none;
 }
 
@@ -1144,11 +1222,20 @@ window#sersifSettingsModal {
 	background-color: #ffffff;
 }
 
+window#sersifSettingsModal .sersif-modal-page {
+	padding: 22px 28px;
+}
+
 .sersif-modal-card {
 	background-color: #f8f8f8;
 	border: 1px solid #e1e4e8;
 	border-radius: 6px;
 	padding: 12px 14px;
+}
+
+window#sersifSettingsModal .sersif-modal-card {
+	padding: 16px 18px;
+	border-radius: 10px;
 }
 
 .sersif-modal-sec-ico {
@@ -1159,6 +1246,19 @@ window#sersifSettingsModal {
 	font-weight: 700;
 	font-size: 14px;
 	color: #1f2328;
+}
+
+window#sersifSettingsModal .sersif-modal-sec-lbl {
+	font-size: 18px;
+}
+
+window#sersifSettingsModal .sersif-pop-inline-lbl {
+	font-size: 14.5px;
+	font-weight: 600;
+}
+
+window#sersifSettingsModal .sersif-pen-sub {
+	font-size: 13px;
 }
 
 .sersif-modal-orient-pill {
@@ -1605,6 +1705,180 @@ image.flying-icon.TR {
 .sersif-theme-card:checked .sersif-theme-badge {
 	background-color: #007acc;
 	color: #ffffff;
+}
+
+/* =========================================================
+ * 9B. ICON PACK CARDS & TOOLBAR TOOLS ROWS (Settings Modal)
+ * ========================================================= */
+.sersif-iconpack-card {
+	background-color: #f8f8f8;
+	background-image: none;
+	border: 1px solid #e1e4e8;
+	border-radius: 10px;
+	padding: 12px 14px;
+	box-shadow: none;
+}
+
+.sersif-iconpack-card:hover {
+	border-color: #007acc;
+	background-color: #e8eaed;
+}
+
+.sersif-iconpack-card:checked {
+	border: 2px solid #007acc;
+	background-color: #e8f2fc;
+	box-shadow: none;
+}
+
+.sersif-iconpack-strip {
+	background-color: #eef4fb;
+	border: 1px solid #e1e4e8;
+	border-radius: 8px;
+	padding: 8px 10px;
+}
+
+.sersif-iconpack-title {
+	font-size: 14.5px;
+	font-weight: 700;
+	color: #1f2328;
+}
+
+.sersif-iconpack-badge {
+	background-color: #e8eaed;
+	color: #656d76;
+	border: 1px solid #e1e4e8;
+	border-radius: 4px;
+	padding: 2px 8px;
+	font-size: 11.5px;
+	font-weight: 600;
+}
+
+.sersif-iconpack-card:checked .sersif-iconpack-badge {
+	background-color: #007acc;
+	border-color: #007acc;
+	color: #ffffff;
+}
+
+.sersif-tool-row {
+	background-color: #f8f8f8;
+	border: 1px solid #e1e4e8;
+	border-radius: 10px;
+	padding: 12px 16px;
+}
+
+.sersif-tool-row:hover {
+	border-color: #007acc;
+}
+
+.sersif-tool-badge {
+	background-color: #e8eaed;
+	color: #656d76;
+	border: 1px solid #e1e4e8;
+	border-radius: 5px;
+	padding: 2px 8px;
+	font-size: 11.5px;
+	font-weight: 600;
+}
+
+.sersif-tool-status-on {
+	background-color: #ecfdf5;
+	color: #047857;
+	border: 1px solid #a7f3d0;
+	border-radius: 999px;
+	padding: 2px 9px;
+	font-size: 11.5px;
+	font-weight: 700;
+}
+
+.sersif-tool-status-off {
+	background-color: #e8eaed;
+	color: #656d76;
+	border: 1px solid #e1e4e8;
+	border-radius: 999px;
+	padding: 2px 9px;
+	font-size: 11.5px;
+	font-weight: 600;
+}
+
+/* =========================================================
+ * 9C. MODERN LANGUAGE SELECTOR (.sersif-lang-*)
+ * ========================================================= */
+.sersif-lang-btn {
+	background-color: #ffffff;
+	background-image: none;
+	border: 1px solid #e1e4e8;
+	border-radius: 8px;
+	padding: 6px 12px;
+	min-height: 36px;
+	min-width: 260px;
+	font-size: 14px;
+	font-weight: 600;
+	color: #1f2328;
+	box-shadow: none;
+}
+
+.sersif-lang-btn:hover {
+	border-color: #007acc;
+	background-color: #f3f3f3;
+}
+
+.sersif-lang-popover {
+	background-color: #ffffff;
+	border: 1px solid #e1e4e8;
+	border-radius: 10px;
+	padding: 4px;
+	box-shadow: none;
+}
+
+.sersif-lang-search {
+	min-height: 34px;
+	font-size: 13.5px;
+	border-radius: 7px;
+	padding: 3px 10px;
+}
+
+.sersif-lang-list {
+	background-color: transparent;
+}
+
+.sersif-lang-row {
+	border-radius: 7px;
+	padding: 7px 10px;
+	margin: 1px 0px;
+	font-size: 13.5px;
+	font-weight: 500;
+	color: #1f2328;
+}
+
+.sersif-lang-row:hover {
+	background-color: #e8eaed;
+}
+
+.sersif-lang-row:selected {
+	background-color: #e8f2fc;
+	color: #0062a3;
+}
+
+.sersif-lang-code {
+	background-color: #e8eaed;
+	color: #656d76;
+	border: 1px solid #e1e4e8;
+	border-radius: 4px;
+	padding: 1px 6px;
+	font-size: 11px;
+	font-weight: 700;
+}
+
+.sersif-lang-check {
+	color: #007acc;
+	font-size: 13px;
+	font-weight: 800;
+	margin-left: 4px;
+}
+
+.sersif-lang-check:dir(rtl) {
+	margin-left: 0px;
+	margin-right: 4px;
 }
 
 /* =========================================================
@@ -2349,4 +2623,153 @@ switch slider {
 	min-width: 15px;
 	min-height: 15px;
 	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.30);
+}
+
+/* =========================================================
+ * 14. NEW BOARD & TEMPLATES HUB, FLOATING SELECTION BAR & SPOTLIGHT
+ * ========================================================= */
+#sersifNewBoardHubBackdrop {
+	background-color: rgba(8, 13, 24, 0.52);
+}
+
+#sersifNewBoardHub {
+	background-color: #252526;
+	border: 1px solid #3c3c3c;
+	border-radius: 14px;
+	padding: 20px 22px;
+	color: #f1f5f9;
+	box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
+}
+
+.sersif-hub-header {
+	padding-bottom: 4px;
+}
+
+.sersif-hub-title {
+	font-size: 18px;
+	font-weight: 700;
+}
+
+.sersif-hub-subtitle {
+	font-size: 13px;
+	color: #94a3b8;
+}
+
+.sersif-hub-close-btn {
+	background-color: transparent;
+	background-image: none;
+	border: 1px solid transparent;
+	border-radius: 8px;
+	min-width: 28px;
+	min-height: 28px;
+	padding: 2px 6px;
+	font-size: 14px;
+	font-weight: 600;
+	box-shadow: none;
+}
+
+.sersif-hub-close-btn:hover {
+	background-color: #37373d;
+}
+
+.sersif-hub-section-lbl {
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: 0.25px;
+}
+
+.sersif-hub-card {
+	background-color: #1e1e1e;
+	background-image: none;
+	border: 1px solid #3c3c3c;
+	border-radius: 10px;
+	padding: 10px;
+	box-shadow: none;
+	transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.sersif-hub-card:hover {
+	background-color: #2d2d30;
+	border-color: #007acc;
+}
+
+.sersif-hub-card-title {
+	font-size: 13px;
+	font-weight: 700;
+}
+
+.sersif-hub-card-sub {
+	font-size: 11px;
+	color: #94a3b8;
+}
+
+.sersif-hub-recent-list {
+	padding-top: 2px;
+}
+
+.sersif-hub-recent-row {
+	background-color: #1e1e1e;
+	background-image: none;
+	border: 1px solid #3c3c3c;
+	border-radius: 8px;
+	padding: 7px 10px;
+	box-shadow: none;
+	transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.sersif-hub-recent-row:hover {
+	background-color: #2d2d30;
+	border-color: #007acc;
+}
+
+.sersif-hub-recent-name {
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.sersif-hub-recent-path {
+	font-size: 11px;
+	color: #94a3b8;
+}
+
+.sersif-hub-open-btn {
+	background-color: #2d2d30;
+	background-image: none;
+	border: 1px solid #3c3c3c;
+	border-radius: 7px;
+	padding: 4px 12px;
+	font-size: 12px;
+	font-weight: 600;
+	box-shadow: none;
+}
+
+.sersif-hub-open-btn:hover {
+	border-color: #007acc;
+}
+
+.sersif-hub-empty-lbl {
+	font-size: 12px;
+	padding: 6px 2px;
+}
+
+#sersifFloatingSelectionBar {
+	border-radius: 999px;
+	padding: 4px 8px;
+}
+
+#sersifFloatingSelectionBar .sersif-fsb-btn {
+	border-radius: 999px;
+	padding: 3px 8px;
+	min-height: 26px;
+	min-width: 26px;
+	font-weight: 600;
+	font-size: 12px;
+}
+
+#sersifSpotlightBtn,
+.sersif-spotlight-btn {
+	border-radius: 8px;
+	padding: 3px 9px;
+	min-height: 26px;
+	min-width: 30px;
 }

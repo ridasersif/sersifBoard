@@ -38,7 +38,7 @@ auto Selector::finalize(PageRef page, bool disableMultilayer, Document* doc) -> 
             bool selectionOnLayer = false;
             Element::Index pos = 0;
             for (const auto& e: l->getElementsView()) {
-                if (e->isInSelection(this)) {
+                if (!e->isLocked() && e->isInSelection(this)) {
                     this->selectedElements.emplace_back(e, pos);
                     selectionOnLayer = true;
                 }
@@ -54,7 +54,7 @@ auto Selector::finalize(PageRef page, bool disableMultilayer, Document* doc) -> 
         const Layer* l = page->getSelectedLayer();
         Element::Index pos = 0;
         for (const auto& e: l->getElementsView()) {
-            if (e->isInSelection(this)) {
+            if (!e->isLocked() && e->isInSelection(this)) {
                 this->selectedElements.emplace_back(e, pos);
                 layerId = page->getSelectedLayerId();
             }

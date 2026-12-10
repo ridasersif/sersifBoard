@@ -283,6 +283,14 @@ public:
 
     void copySelection();
 
+    bool hasLockedElements() const;
+    bool areAllLocked() const;
+    void setElementsLocked(bool locked);
+
+    void rotateSelectionBy(double radians);
+    void flipSelection(bool horizontal);
+    void duplicateSelection(double offsetX = 18.0, double offsetY = 18.0);
+
 public:
     SrbPageView* getView();
 
@@ -311,6 +319,7 @@ private:
      * Draws an indicator where you can delete the selection
      */
     void drawDeleteRect(cairo_t* cr, double x, double y, double zoom) const;
+    void drawLockBadge(cairo_t* cr, double x, double y, double zoom) const;
 
 
     /**

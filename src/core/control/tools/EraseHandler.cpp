@@ -53,7 +53,7 @@ void EraseHandler::erase(double x, double y) {
     Layer* l = page->getSelectedLayer();
 
     for (Element* e: srb::refElementContainer(l->getElements())) {
-        if (e->getType() == ELEMENT_STROKE && e->getBoundingBox().intersects(eraserRect)) {
+        if (!e->isLocked() && e->getType() == ELEMENT_STROKE && e->getBoundingBox().intersects(eraserRect)) {
             eraseStroke(l, dynamic_cast<Stroke*>(e), x, y, rerenderRange);
         }
     }

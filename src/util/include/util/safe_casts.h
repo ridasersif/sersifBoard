@@ -101,10 +101,14 @@ inline auto floor_cast(Float f) -> Integral {
 }
 
 namespace srb {
+#if defined(__cpp_lib_to_underlying) && __cpp_lib_to_underlying >= 202102L
+using std::to_underlying;
+#else
 template <class Enum>
 constexpr std::underlying_type_t<Enum> to_underlying(Enum e) noexcept {
     return static_cast<std::underlying_type_t<Enum>>(e);
 }
+#endif
 }  // namespace srb
 
 #if defined __has_include && !defined(SRB_USE_STD_BIT_CAST)

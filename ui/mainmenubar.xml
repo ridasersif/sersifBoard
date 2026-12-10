@@ -190,6 +190,11 @@
      <attribute name="action">win.fullscreen</attribute>
      <attribute name="accel">F11</attribute>
     </item>
+    <item>
+     <attribute name="label" translatable="yes">_Spotlight Mode</attribute>
+     <attribute name="action">win.spotlight-mode</attribute>
+     <attribute name="accel">F8</attribute>
+    </item>
    </section>
    <section>
     <item>

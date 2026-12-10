@@ -85,6 +85,10 @@ auto AbstractInputHandler::getInputDataRelativeToCurrentPage(SrbPageView* page, 
         pos.pressure = event.pressure;
     }
 
+    pos.tiltX = event.tiltX;
+    pos.tiltY = event.tiltY;
+    pos.hasTilt = event.hasTilt;
+
     pos.state = event.state;
     pos.timestamp = event.timestamp;
 

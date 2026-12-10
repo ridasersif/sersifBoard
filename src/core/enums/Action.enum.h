@@ -177,6 +177,7 @@ enum class Action : size_t {
 
     // Miscellaneous
     POSITION_HIGHLIGHTING,
+    SPOTLIGHT_MODE,
 
     // Keep this last value
     ENUMERATOR_COUNT

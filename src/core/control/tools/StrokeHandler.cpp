@@ -17,7 +17,9 @@
 #include "control/settings/SettingsEnums.h"           // for EmptyLastPageAppendType
 #include "control/shaperecognizer/ShapeRecognizer.h"  // for ShapeRecognizer
 #include "control/tools/InputHandler.h"               // for InputHandler::P...
+#include "control/tools/ProInkEngine.h"               // for ProInkEngine
 #include "control/tools/SnapToGridInputHandler.h"     // for SnapToGridInput...
+#include "control/tools/StrokeStabilizerEnum.h"       // for AveragingMethod...
 #include "gui/inputdevices/PositionInputData.h"       // for PositionInputData
 #include "model/Document.h"                           // for Document
 #include "model/Element.h"
@@ -58,15 +60,89 @@ auto StrokeHandler::onMotionNotifyEvent(const PositionInputData& pos, double zoo
         return false;
     }
 
-    if (pos.pressure == 0) {
+    if (!std::isfinite(pos.x) || !std::isfinite(pos.y) || !std::isfinite(pos.pressure)) {
+        return true;
+    }
+
+    if (pos.pressure == 0 || (pos.pressure < 0.0 && pos.pressure != Point::NO_PRESSURE)) {
         /**
          * Some devices emit a move event with pressure 0 when lifting the stylus tip
-         * Ignore those events
+         * Ignore those events (and negative non-NO_PRESSURE values)
          */
         return true;
     }
 
-    stabilizer->processEvent(pos);
+    const double safeZoom = (std::isfinite(zoom) && zoom > 0.0) ? zoom : 1.0;
+    this->currentZoom = safeZoom;
+    const double rawPageX = pos.x / safeZoom;
+    const double rawPageY = pos.y / safeZoom;
+
+    const double stepDx = rawPageX - this->lastRawPageX;
+    const double stepDy = rawPageY - this->lastRawPageY;
+    const double stepDist = std::hypot(stepDx, stepDy);
+    if (stepDist >= 0.25) {
+        this->lastDirX = stepDx / stepDist;
+        this->lastDirY = stepDy / stepDist;
+    }
+    const double rawDt = (pos.timestamp > this->lastMotionTimestamp)
+                                 ? static_cast<double>(pos.timestamp - this->lastMotionTimestamp) * 0.001
+                                 : 0.008;
+    const double dtSeconds = std::clamp(rawDt, 0.002, 0.1);
+    this->lastExitSpeed = stepDist / dtSeconds;
+    this->lastRawPageX = rawPageX;
+    this->lastRawPageY = rawPageY;
+    this->lastMotionTimestamp = pos.timestamp;
+
+    Settings* settings = control->getSettings();
+    double effectivePressure = pos.pressure;
+    if (this->hasPressure && (effectivePressure == Point::NO_PRESSURE || effectivePressure <= 0.0)) {
+        const double fallbackP =
+                (this->oneEuroFilter.isInitialized() && this->oneEuroFilter.getLastRawPressure() > 0.0)
+                        ? this->oneEuroFilter.getLastRawPressure()
+                        : 0.5;
+        effectivePressure = fallbackP;
+    }
+    if (this->hasPressure && stroke->getToolType() == StrokeTool::PEN && settings->isTiltSensitivityEnabled() &&
+        pos.hasTilt) {
+        this->lastTiltFactor =
+                ProInkEngine::computeTiltWidthFactor(pos.tiltX, pos.tiltY, this->lastDirX, this->lastDirY, true);
+        if (effectivePressure > 0.0) {
+            effectivePressure *= this->lastTiltFactor;
+        }
+    } else {
+        this->lastTiltFactor = 1.0;
+    }
+
+    const size_t countBeforePaint = stroke->getPointCount();
+    if (this->useProInkSmoothing) {
+        const Point filtered = this->oneEuroFilter.filter(rawPageX, rawPageY, effectivePressure, pos.timestamp);
+        paintTo(filtered);
+    } else {
+        PositionInputData effectivePos = pos;
+        effectivePos.pressure = effectivePressure;
+        stabilizer->processEvent(effectivePos);
+    }
+    const bool addedPoint = stroke->getPointCount() > countBeforePaint;
+
+    if (this->usePredictiveInk) {
+        const size_t n = stroke->getPointCount();
+        srb::view::StrokeToolView::PredictedTail msg{};
+        if (addedPoint && stepDist >= 0.25 && rawDt <= 0.08 && n >= 2) {
+            const auto& pts = stroke->getPointVector();
+            const auto lookahead =
+                    ProInkEngine::predictTail(pts[n - 2], pts[n - 1], dtSeconds, safeZoom, this->hasPressure);
+            if (lookahead.count >= 1) {
+                msg.pts[0] = pts[n - 1];
+                const size_t copyCount = std::min(lookahead.count, size_t{3});
+                for (size_t i = 0; i < copyCount; ++i) {
+                    msg.pts[i + 1] = lookahead.pts[i];
+                }
+                msg.count = copyCount + 1;
+            }
+        }
+        this->viewPool->dispatch(srb::view::StrokeToolView::PREDICTED_PATH_REQUEST, msg);
+    }
+
     return true;
 }
 
@@ -137,6 +213,22 @@ void StrokeHandler::finalizeStroke(double pressure) {
         return;
     }
 
+    if (this->usePredictiveInk) {
+        srb::view::StrokeToolView::PredictedTail emptyMsg{};
+        this->viewPool->dispatch(srb::view::StrokeToolView::PREDICTED_PATH_REQUEST, emptyMsg);
+    }
+
+    if (this->useProInkSmoothing && this->oneEuroFilter.isInitialized() && stroke->getPointCount() >= 1) {
+        const double flushPressure = (this->hasPressure && std::isfinite(pressure) && pressure > 0.0)
+                                             ? pressure * this->lastTiltFactor
+                                             : this->oneEuroFilter.getLastRawPressure();
+        const Point rawEnd(this->oneEuroFilter.getLastRawX(), this->oneEuroFilter.getLastRawY(), flushPressure);
+        const Point& lastPt = stroke->getPointVector().back();
+        if (rawEnd.lineLengthTo(lastPt) >= PIXEL_MOTION_THRESHOLD) {
+            paintTo(rawEnd);
+        }
+    }
+
     /**
      * The stabilizer may have added a gap between the end of the stroke and the input device
      * Fill this gap.
@@ -150,9 +242,12 @@ void StrokeHandler::finalizeStroke(double pressure) {
         const Point pt = pv.front();  // Make a copy, otherwise stroke->addPoint(pt); in UB
         if (this->hasPressure) {
             // Pressure inference provides a pressure value to the last event. Most devices set this value to 0.
-            const double newPressure = std::max(pt.z, pressure * this->stroke->getWidth());
-            this->stroke->setLastPressure(newPressure);
-            this->viewPool->dispatch(srb::view::StrokeToolView::THICKEN_FIRST_POINT_REQUEST, newPressure);
+            const double validReleaseP = (std::isfinite(pressure) && pressure > 0.0) ? pressure : 0.0;
+            const double newPressure = std::max(pt.z, validReleaseP * this->lastTiltFactor * this->stroke->getWidth());
+            if (newPressure > 0.0) {
+                this->stroke->setLastPressure(newPressure);
+                this->viewPool->dispatch(srb::view::StrokeToolView::THICKEN_FIRST_POINT_REQUEST, newPressure);
+            }
         }
         stroke->addPoint(pt);
     }
@@ -199,15 +294,32 @@ void StrokeHandler::onButtonReleaseEvent(const PositionInputData& pos, double zo
         }
     }
 
+    bool tapered = false;
+    Range repaintRange;
+    if (settings->isCalligraphyTaperEnabled() && stroke->getToolType() == StrokeTool::PEN) {
+        const Range oldRange(stroke->getBoundingBox());
+        ProInkEngine::TaperConfig taperCfg{};
+        taperCfg.exitSpeedBoost = std::clamp(1.0 + (this->lastExitSpeed / 1200.0) * 0.4, 1.0, 1.4);
+        if (ProInkEngine::applyCalligraphyTaper(*stroke, stroke->getWidth(), taperCfg)) {
+            tapered = true;
+            repaintRange = oldRange.unite(Range(stroke->getBoundingBox()));
+        }
+    }
+
     auto ptr = stroke.get();
     Document* doc = control->getDocument();
     doc->lock();
     layer->addElement(std::move(stroke));
     doc->unlock();
 
-    // Blitt the stroke to the page's buffer and delete all views.
-    // Passing the empty Range() as no actual redrawing is necessary at this point
-    this->viewPool->dispatchAndClear(srb::view::StrokeToolView::FINALIZATION_REQUEST, Range());
+    if (tapered) {
+        this->viewPool->dispatch(srb::view::StrokeToolView::STROKE_REPLACEMENT_REQUEST, *ptr);
+        this->viewPool->dispatchAndClear(srb::view::StrokeToolView::FINALIZATION_REQUEST, repaintRange);
+    } else {
+        // Blitt the stroke to the page's buffer and delete all views.
+        // Passing the empty Range() as no actual redrawing is necessary at this point
+        this->viewPool->dispatchAndClear(srb::view::StrokeToolView::FINALIZATION_REQUEST, Range());
+    }
 
     page->fireElementChanged(ptr);
 }
@@ -258,17 +370,50 @@ void StrokeHandler::strokeRecognizerDetected(std::unique_ptr<Stroke> recognized,
 void StrokeHandler::onButtonPressEvent(const PositionInputData& pos, double zoom) {
     srb_assert(!stroke);
 
-    this->buttonDownPoint.x = pos.x / zoom;
-    this->buttonDownPoint.y = pos.y / zoom;
+    this->currentZoom = (std::isfinite(zoom) && zoom > 0.0) ? zoom : 1.0;
+    const double safeX = std::isfinite(pos.x) ? pos.x : 0.0;
+    const double safeY = std::isfinite(pos.y) ? pos.y : 0.0;
+    this->buttonDownPoint.x = safeX / this->currentZoom;
+    this->buttonDownPoint.y = safeY / this->currentZoom;
 
     stroke = createStroke(this->control);
 
-    this->hasPressure = this->stroke->getToolType().isPressureSensitive() && pos.pressure != Point::NO_PRESSURE;
+    this->hasPressure =
+            this->stroke->getToolType().isPressureSensitive() && std::isfinite(pos.pressure) && pos.pressure > 0.0;
 
-    const double width = this->hasPressure ? pos.pressure * stroke->getWidth() : Point::NO_PRESSURE;
+    Settings* settings = control->getSettings();
+    const ToolType activeTool = control->getToolHandler()->getToolType();
+    const bool isPenOrHighlighter = (activeTool == TOOL_PEN || activeTool == TOOL_HIGHLIGHTER);
+    const bool userStabilizerActive =
+            settings->getStabilizerAveragingMethod() != StrokeStabilizer::AveragingMethod::NONE ||
+            settings->getStabilizerPreprocessor() != StrokeStabilizer::Preprocessor::NONE;
+    this->useProInkSmoothing = settings->isProInkSmoothingEnabled() && isPenOrHighlighter && !userStabilizerActive;
+    this->usePredictiveInk =
+            settings->isPredictiveInkEnabled() && (activeTool == TOOL_PEN) && (stroke->getFill() == -1);
+
+    this->lastTiltFactor = 1.0;
+    if (this->hasPressure && stroke->getToolType() == StrokeTool::PEN && settings->isTiltSensitivityEnabled() &&
+        pos.hasTilt) {
+        this->lastTiltFactor = ProInkEngine::computeTiltWidthFactor(pos.tiltX, pos.tiltY, 0.0, 0.0, true);
+    }
+
+    const double effectivePressure = this->hasPressure ? pos.pressure * this->lastTiltFactor : Point::NO_PRESSURE;
+    const double width = this->hasPressure ? effectivePressure * stroke->getWidth() : Point::NO_PRESSURE;
     stroke->addPoint(Point(this->buttonDownPoint.x, this->buttonDownPoint.y, width));
 
-    stabilizer->initialize(this, zoom, pos);
+    this->lastRawPageX = this->buttonDownPoint.x;
+    this->lastRawPageY = this->buttonDownPoint.y;
+    this->lastDirX = 0.0;
+    this->lastDirY = 0.0;
+    this->lastMotionTimestamp = pos.timestamp;
+    this->lastExitSpeed = 0.0;
+    this->oneEuroFilter.reset(this->buttonDownPoint.x, this->buttonDownPoint.y, effectivePressure, pos.timestamp);
+
+    PositionInputData stabilizerPos = pos;
+    if (this->hasPressure) {
+        stabilizerPos.pressure = effectivePressure;
+    }
+    stabilizer->initialize(this, this->currentZoom, stabilizerPos);
 }
 
 void StrokeHandler::onButtonDoublePressEvent(const PositionInputData&, double) {

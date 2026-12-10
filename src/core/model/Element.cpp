@@ -37,6 +37,10 @@ void Element::setColor(Color color) { this->color = color; }
 
 auto Element::getColor() const -> Color { return this->color; }
 
+auto Element::isLocked() const -> bool { return this->locked; }
+
+void Element::setLocked(bool locked) { this->locked = locked; }
+
 auto Element::intersectsArea(double x, double y, double width, double height) const -> bool {
     return this->getBoundingBox().intersects(srb::util::Rectangle<double>(x, y, width, height)).has_value();
 }

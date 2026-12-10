@@ -380,6 +380,9 @@ auto EditSelection::getSourceLayer() const -> Layer* { return this->sourceLayer;
  * (or nullptr if nothing is done)
  */
 auto EditSelection::setSize(double thicknessPen, double thicknessHighlighter, double thicknessEraser) -> UndoActionPtr {
+    if (hasLockedElements()) {
+        return nullptr;
+    }
     return this->contents->setSize(thicknessPen, thicknessHighlighter, thicknessEraser);
 }
 
@@ -388,6 +391,9 @@ auto EditSelection::setSize(double thicknessPen, double thicknessHighlighter, do
  * (Or nullptr if nothing done, e.g. because there is only an image)
  */
 auto EditSelection::setFill(int alphaPen, int alphaHighligther) -> UndoActionPtr {
+    if (hasLockedElements()) {
+        return nullptr;
+    }
     return this->contents->setFill(alphaPen, alphaHighligther);
 }
 
@@ -395,19 +401,34 @@ auto EditSelection::setFill(int alphaPen, int alphaHighligther) -> UndoActionPtr
  * Set the line style of all elements, return an undo action
  * (Or nullptr if nothing done)
  */
-auto EditSelection::setLineStyle(LineStyle style) -> UndoActionPtr { return this->contents->setLineStyle(style); }
+auto EditSelection::setLineStyle(LineStyle style) -> UndoActionPtr {
+    if (hasLockedElements()) {
+        return nullptr;
+    }
+    return this->contents->setLineStyle(style);
+}
 
 /**
  * Set the color of all elements, return an undo action
  * (Or nullptr if nothing done, e.g. because there is only an image)
  */
-auto EditSelection::setColor(Color color) -> UndoActionPtr { return this->contents->setColor(color); }
+auto EditSelection::setColor(Color color) -> UndoActionPtr {
+    if (hasLockedElements()) {
+        return nullptr;
+    }
+    return this->contents->setColor(color);
+}
 
 /**
  * Sets the font of all containing text elements, return an undo action
  * (or nullptr if there are no Text elements)
  */
-auto EditSelection::setFont(const SrbFont& font) -> UndoActionPtr { return this->contents->setFont(font); }
+auto EditSelection::setFont(const SrbFont& font) -> UndoActionPtr {
+    if (hasLockedElements()) {
+        return nullptr;
+    }
+    return this->contents->setFont(font);
+}
 
 /**
  * Fills de undo item if the selection is deleted
@@ -440,6 +461,9 @@ void EditSelection::forEachElement(std::function<void(const Element*)> f) const 
 auto EditSelection::getInsertionOrder() const -> const InsertionOrder& { return this->contents->getInsertionOrder(); }
 
 auto EditSelection::rearrangeInsertionOrder(const OrderChange change) -> UndoActionPtr {
+    if (this->hasLockedElements()) {
+        return nullptr;
+    }
     InsertionOrder orderOwned = this->contents->stealInsertionOrder();
     auto oldOrd = refInsertionOrder(orderOwned);
     std::string desc = _("Arrange");
@@ -493,6 +517,12 @@ auto EditSelection::rearrangeInsertionOrder(const OrderChange change) -> UndoAct
  * (should be called in the mouse-button-released event handler)
  */
 void EditSelection::mouseUp() {
+    if (hasLockedElements()) {
+        this->mouseDownType = CURSOR_SELECTION_NONE;
+        this->setEdgePan(false);
+        return;
+    }
+
     if (this->mouseDownType == CURSOR_SELECTION_DELETE) {
         this->view->getBoard()->deleteSelection();
         return;
@@ -517,9 +547,17 @@ void EditSelection::mouseUp() {
     if (wasEdgePanning) {
         this->ensureWithinVisibleArea();
     }
+    if (this->view && this->view->getBoard()) {
+        this->view->getBoard()->notifySelectionChanged();
+    }
 }
 
 void EditSelection::mouseDown(CursorSelectionType type, double x, double y) {
+    if (hasLockedElements()) {
+        this->mouseDownType = CURSOR_SELECTION_NONE;
+        return;
+    }
+
     double zoom = this->view->getBoard()->getZoom();
 
     this->mouseDownType = type;
@@ -533,9 +571,16 @@ void EditSelection::mouseDown(CursorSelectionType type, double x, double y) {
     cairo_matrix_transform_point(&this->cmatrix, &x, &y);
     this->relMousePosRotX = x / zoom - this->snappedBounds.x;
     this->relMousePosRotY = y / zoom - this->snappedBounds.y;
+
+    if (this->view && this->view->getBoard()) {
+        this->view->getBoard()->notifySelectionChanged();
+    }
 }
 
 void EditSelection::mouseMove(double mouseX, double mouseY, bool alt) {
+    if (hasLockedElements() || this->mouseDownType == CURSOR_SELECTION_NONE) {
+        return;
+    }
     double zoom = this->view->getBoard()->getZoom();
 
     if (this->mouseDownType == CURSOR_SELECTION_MOVE) {
@@ -745,6 +790,9 @@ void EditSelection::translateToView(SrbPageView* v) {
 }
 
 void EditSelection::copySelection() {
+    if (this->hasLockedElements()) {
+        return;
+    }
     // clone elements in the insert order
     auto const& orig = getInsertionOrder();
     InsertionOrder clonedInsertionOrder;
@@ -790,6 +838,10 @@ void EditSelection::updateMatrix() {
 }
 
 void EditSelection::moveSelection(double dx, double dy, bool addMoveUndo) {
+    if (hasLockedElements()) {
+        return;
+    }
+
     this->x += dx;
     this->y += dy;
     this->snappedBounds.x += dx;
@@ -813,7 +865,185 @@ void EditSelection::moveSelection(double dx, double dy, bool addMoveUndo) {
                                       CURSOR_SELECTION_MOVE);
     }
 
-    this->view->getBoard()->repaintSelection();
+    if (this->view && this->view->getBoard()) {
+        this->view->getBoard()->repaintSelection();
+        if (addMoveUndo) {
+            this->view->getBoard()->notifySelectionChanged();
+        }
+    }
+}
+
+auto EditSelection::hasLockedElements() const -> bool {
+    if (!this->contents) {
+        return false;
+    }
+    for (const Element* e: this->contents->getElementsView()) {
+        if (e && e->isLocked()) {
+            return true;
+        }
+    }
+    return false;
+}
+
+auto EditSelection::areAllLocked() const -> bool {
+    if (!this->contents) {
+        return false;
+    }
+    const auto elems = this->contents->getElementsView();
+    if (elems.size() == 0) {
+        return false;
+    }
+    for (const Element* e: elems) {
+        if (!e || !e->isLocked()) {
+            return false;
+        }
+    }
+    return true;
+}
+
+void EditSelection::setElementsLocked(bool locked) {
+    if (!this->contents) {
+        return;
+    }
+    this->contents->setElementsLocked(locked);
+    if (locked) {
+        this->mouseDownType = CURSOR_SELECTION_NONE;
+        this->setEdgePan(false);
+    }
+    if (this->view && this->view->getBoard()) {
+        this->view->getBoard()->repaintSelection();
+        this->view->getBoard()->notifySelectionChanged();
+    }
+}
+
+void EditSelection::rotateSelectionBy(double radians) {
+    if (hasLockedElements() || !this->contents || this->contents->getElementsView().size() == 0) {
+        return;
+    }
+
+    auto [commBounds, commSnapped] =
+            this->contents->commitPendingTransform(this->getRect(), this->snappedBounds, this->rotation);
+    this->x = commBounds.x;
+    this->y = commBounds.y;
+    this->width = commBounds.width;
+    this->height = commBounds.height;
+    this->snappedBounds = commSnapped;
+    this->rotation = 0.0;
+
+    const double cx = this->snappedBounds.x + this->snappedBounds.width / 2.0;
+    const double cy = this->snappedBounds.y + this->snappedBounds.height / 2.0;
+    auto [newBounds, newSnapped] = this->contents->rotateElementsInPlace(cx, cy, radians, this->undo);
+    this->x = newBounds.x;
+    this->y = newBounds.y;
+    this->width = newBounds.width;
+    this->height = newBounds.height;
+    this->snappedBounds = newSnapped;
+    this->rotation = 0.0;
+    this->updateMatrix();
+
+    if (this->view && this->view->getBoard()) {
+        this->view->getBoard()->repaintSelection();
+        this->view->getBoard()->notifySelectionChanged();
+    }
+}
+
+void EditSelection::flipSelection(bool horizontal) {
+    if (hasLockedElements() || !this->contents || this->contents->getElementsView().size() == 0) {
+        return;
+    }
+
+    auto [commBounds, commSnapped] =
+            this->contents->commitPendingTransform(this->getRect(), this->snappedBounds, this->rotation);
+    this->x = commBounds.x;
+    this->y = commBounds.y;
+    this->width = commBounds.width;
+    this->height = commBounds.height;
+    this->snappedBounds = commSnapped;
+    this->rotation = 0.0;
+
+    const double cx = this->snappedBounds.x + this->snappedBounds.width / 2.0;
+    const double cy = this->snappedBounds.y + this->snappedBounds.height / 2.0;
+    auto [newBounds, newSnapped] = this->contents->flipElementsInPlace(cx, cy, horizontal, this->undo);
+    this->x = newBounds.x;
+    this->y = newBounds.y;
+    this->width = newBounds.width;
+    this->height = newBounds.height;
+    this->snappedBounds = newSnapped;
+    this->rotation = 0.0;
+    this->updateMatrix();
+
+    if (this->view && this->view->getBoard()) {
+        this->view->getBoard()->repaintSelection();
+        this->view->getBoard()->notifySelectionChanged();
+    }
+}
+
+void EditSelection::duplicateSelection(double offsetX, double offsetY) {
+    if (hasLockedElements() || !this->contents || this->contents->getElementsView().size() == 0 || !this->view) {
+        return;
+    }
+
+    BoardView* boardView = this->view->getBoard();
+    Control* ctrl = boardView ? boardView->getControl() : nullptr;
+    if (!boardView || !ctrl) {
+        return;
+    }
+
+    auto [commBounds, commSnapped] =
+            this->contents->commitPendingTransform(this->getRect(), this->snappedBounds, this->rotation);
+    this->x = commBounds.x;
+    this->y = commBounds.y;
+    this->width = commBounds.width;
+    this->height = commBounds.height;
+    this->snappedBounds = commSnapped;
+    this->rotation = 0.0;
+
+    PageRef page = this->sourcePage;
+    Layer* layer = this->sourceLayer;
+    SrbPageView* pv = this->view;
+    UndoRedoHandler* undoHandler = this->undo;
+
+    double dx = offsetX;
+    double dy = offsetY;
+    if (page) {
+        const double pw = page->getWidth();
+        const double ph = page->getHeight();
+        if (this->snappedBounds.x + this->snappedBounds.width + dx > pw) {
+            dx = std::max(-this->snappedBounds.x, pw - (this->snappedBounds.x + this->snappedBounds.width));
+        }
+        if (this->snappedBounds.y + this->snappedBounds.height + dy > ph) {
+            dy = std::max(-this->snappedBounds.y, ph - (this->snappedBounds.y + this->snappedBounds.height));
+        }
+        if (this->snappedBounds.x + dx < 0.0) {
+            dx = -this->snappedBounds.x;
+        }
+        if (this->snappedBounds.y + dy < 0.0) {
+            dy = -this->snappedBounds.y;
+        }
+    }
+
+    InsertionOrder clonedOrder;
+    std::vector<const Element*> clonedPtrs;
+    const auto elems = this->getElementsView();
+    clonedOrder.reserve(elems.size());
+    clonedPtrs.reserve(elems.size());
+    for (const Element* e: elems) {
+        ElementPtr clone = e->clone();
+        clone->setLocked(false);
+        clone->move(dx, dy);
+        clonedPtrs.push_back(clone.get());
+        clonedOrder.emplace_back(std::move(clone), Element::InvalidIndex);
+    }
+
+    auto [newSel, newBounds] =
+            SelectionFactory::createFromFloatingElements(ctrl, page, layer, pv, std::move(clonedOrder));
+    if (undoHandler) {
+        undoHandler->addUndoAction(std::make_unique<InsertsUndoAction>(page, layer, std::move(clonedPtrs)));
+    }
+    boardView->setSelection(newSel.release());
+    if (page) {
+        page->fireRangeChanged(newBounds);
+    }
 }
 
 void EditSelection::setEdgePan(bool pan) {
@@ -968,6 +1198,12 @@ auto EditSelection::getSelectionTypeForPos(double x, double y, double zoom) -> C
 
     cairo_matrix_transform_point(&this->cmatrix, &x, &y);
 
+    if (hasLockedElements()) {
+        if (xmin <= x && x <= xmax && ymin <= y && y <= ymax) {
+            return CURSOR_SELECTION_MOVE;
+        }
+        return CURSOR_SELECTION_NONE;
+    }
 
     const int EDGE_PADDING = (this->btnWidth / 2) + 2;
     const int BORDER_PADDING = (this->btnWidth / 2);
@@ -988,11 +1224,7 @@ auto EditSelection::getSelectionTypeForPos(double x, double y, double zoom) -> C
         return CURSOR_SELECTION_BOTTOM_RIGHT;
     }
 
-    if (xmin - (DELETE_PADDING + this->btnWidth) - BORDER_PADDING <= x &&
-        x <= xmin - (DELETE_PADDING + this->btnWidth) + BORDER_PADDING && y1 - BORDER_PADDING <= y &&
-        y <= y1 + BORDER_PADDING) {
-        return CURSOR_SELECTION_DELETE;
-    }
+    // Legacy top-left red-X delete square removed; deletion is handled cleanly via FloatingSelectionBar trash icon or Delete key.
 
 
     if (xmax - BORDER_PADDING + ROTATE_PADDING + this->btnWidth <= x &&
@@ -1080,7 +1312,10 @@ void EditSelection::paint(cairo_t* cr, double zoom) {
     cairo_fill(cr);
 
     ToolHandler* toolHandler = view->getBoard()->getControl()->getToolHandler();
-    if (toolHandler->getToolType() != TOOL_HAND) {
+    if (hasLockedElements()) {
+        cairo_set_dash(cr, nullptr, 0, 0);
+        drawLockBadge(cr, std::min(x, x + width), std::min(y, y + height), zoom);
+    } else if (toolHandler->getToolType() != TOOL_HAND) {
         cairo_set_dash(cr, nullptr, 0, 0);
         // top
         drawAnchorRect(cr, x + width / 2, y, zoom);
@@ -1098,8 +1333,6 @@ void EditSelection::paint(cairo_t* cr, double zoom) {
         drawAnchorRect(cr, x, y + height, zoom);
         // bottom right
         drawAnchorRect(cr, x + width, y + height, zoom);
-
-        drawDeleteRect(cr, std::min(x, x + width) - (DELETE_PADDING + this->btnWidth) / zoom, y, zoom);
 
         // rotation handle
         drawAnchorRotation(cr, std::min(x, x + width) + std::abs(width) + (ROTATE_PADDING + this->btnWidth) / zoom,
@@ -1146,6 +1379,23 @@ void EditSelection::drawDeleteRect(cairo_t* cr, double x, double y, double zoom)
     cairo_rel_move_to(cr, this->btnWidth, 0);
     cairo_rel_line_to(cr, -this->btnWidth, -this->btnWidth);
     cairo_stroke(cr);
+}
+
+void EditSelection::drawLockBadge(cairo_t* cr, double x, double y, double zoom) const {
+    const double bx = x * zoom - 6.0;
+    const double by = y * zoom - 6.0;
+    cairo_save(cr);
+    cairo_set_source_rgba(cr, 0.96, 0.62, 0.04, 0.95);
+    cairo_rectangle(cr, bx, by, 12.0, 12.0);
+    cairo_fill_preserve(cr);
+    cairo_set_source_rgb(cr, 1.0, 1.0, 1.0);
+    cairo_set_line_width(cr, 1.2);
+    cairo_stroke(cr);
+    cairo_arc(cr, bx + 6.0, by + 5.0, 2.2, M_PI, 0.0);
+    cairo_stroke(cr);
+    cairo_rectangle(cr, bx + 3.5, by + 5.5, 5.0, 4.0);
+    cairo_fill(cr);
+    cairo_restore(cr);
 }
 
 

@@ -259,9 +259,8 @@ msgid "Unsaved Document"
 msgstr "സേവ് ചെയ്യാത്ത ഡോക്യുമെന്റ്"
 
 #: ../src/core/control/Control.cpp:2928 ../src/core/gui/MainWindow.cpp:1046
-#, fuzzy
 msgid "Export PDF"
-msgstr "പിഡിഎഫ് ആയി എക്സ്പോർട്ട് ചെയ്യുക"
+msgstr "PDF എക്സ്പോർട്ട് ചെയ്യുക"
 
 #: ../src/core/control/Control.cpp:2929
 msgid "Exit Without Exporting"
@@ -1577,28 +1576,27 @@ msgstr ""
 
 #: ../src/core/gui/MainWindow.cpp:925
 msgid "● Unsaved…"
-msgstr ""
+msgstr "● സംരക്ഷിക്കാത്തത്…"
 
 #: ../src/core/gui/MainWindow.cpp:929 ../src/core/gui/MainWindow.cpp:1226
-#, fuzzy
 msgid "✓ Auto-save"
-msgstr "ഓട്ടോസേവ് ചെയ്യുന്നു"
+msgstr "✓ ഓട്ടോ-സേവ്"
 
 #: ../src/core/gui/MainWindow.cpp:1040 ../src/core/gui/MainWindow.cpp:1150
 msgid "Sersif Studio Settings & Themes"
-msgstr ""
+msgstr "Sersif Studio ക്രമീകരണങ്ങളും തീമുകളും"
 
 #: ../src/core/gui/MainWindow.cpp:1048
 msgid "Export active document to PDF"
-msgstr ""
+msgstr "സജീവ രേഖ PDF-ലേക്ക് എക്സ്പോർട്ട് ചെയ്യുക"
 
 #: ../src/core/gui/MainWindow.cpp:1059 ../src/core/gui/MainWindow.cpp:1164
 msgid "Open or annotate a PDF side-by-side"
-msgstr ""
+msgstr "ഒരു PDF അടുത്തടുത്ത് തുറക്കുകയോ കുറിപ്പുകൾ ചേർക്കുകയോ ചെയ്യുക"
 
 #: ../src/core/gui/MainWindow.cpp:1072
 msgid "Snip and move region (Board ↔ PDF)"
-msgstr ""
+msgstr "ഭാഗം മുറിച്ച് നീക്കുക (ബോർഡ് ↔ PDF)"
 
 #: ../src/core/gui/MainWindow.cpp:1138
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:384
@@ -1619,7 +1617,7 @@ msgstr "പിഡിഎഫ് ആയി എക്സ്പോർട്ട് ച
 
 #: ../src/core/gui/MainWindow.cpp:1178
 msgid "Exit"
-msgstr ""
+msgstr "പുറത്തുകടക്കുക"
 
 #: ../src/core/gui/MainWindow.cpp:1184
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:407
@@ -1628,19 +1626,19 @@ msgstr "പൂർണ്ണസ്‌ക്രീൻ ടോഗിൾ ചെയ്�
 
 #: ../src/core/gui/MainWindow.cpp:1216
 msgid "New tab / board (Ctrl+N)"
-msgstr ""
+msgstr "പുതിയ ടാബ് / ബോർഡ് (Ctrl+N)"
 
 #: ../src/core/gui/MainWindow.cpp:1228
 msgid "Autosave active (every 12 s & on close)"
-msgstr ""
+msgstr "ഓട്ടോസേവ് സജീവമാണ് (ഓരോ 12 സെക്കൻഡിലും അടയ്ക്കുമ്പോഴും)"
 
 #: ../src/core/gui/MainWindow.cpp:2293
 msgid "Draft"
-msgstr ""
+msgstr "ഡ്രാഫ്റ്റ്"
 
 #: ../src/core/gui/MainWindow.cpp:2327
 msgid "Close tab (auto-saved)"
-msgstr ""
+msgstr "ടാബ് അടയ്ക്കുക (സ്വയമേവ സംരക്ഷിച്ചു)"
 
 #: ../src/core/gui/menus/menubar/Menubar.cpp:52
 #, c++-format
@@ -1693,179 +1691,171 @@ msgstr "വൈറ്റ്ഔട്ട്"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:54
 msgid "Classic Whiteboard"
-msgstr ""
+msgstr "ക്ലാസിക് വൈറ്റ്ബോർഡ്"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:55
-#, fuzzy
 msgid "Textured"
-msgstr "ടെക്സ്റ്റ്"
+msgstr "ടെക്സ്ചർ ചെയ്തത്"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:55
 msgid "Textured white paper"
-msgstr ""
+msgstr "ടെക്സ്ചർ ചെയ്ത വെളുത്ത പേപ്പർ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:56
 msgid "Cream"
-msgstr ""
+msgstr "ക്രീം"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:56
 msgid "Soft anti-glare cream paper"
-msgstr ""
+msgstr "തിളക്കം കുറഞ്ഞ മൃദുവായ ക്രീം പേപ്പർ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:57
 msgid "Sky Blue"
-msgstr ""
+msgstr "ആകാശനീല"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:57
 msgid "Soft sky blue paper"
-msgstr ""
+msgstr "മൃദുവായ ആകാശനീല പേപ്പർ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:58
 msgid "Mint"
-msgstr ""
+msgstr "മിന്റ്"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:58
 msgid "Restful mint green paper"
-msgstr ""
+msgstr "കണ്ണുകൾക്ക് സുഖകരമായ മിന്റ് പച്ച പേപ്പർ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:59
 msgid "Solid Black"
-msgstr ""
+msgstr "കടും കറുപ്പ്"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:59
 msgid "Clean dust-free blackboard"
-msgstr ""
+msgstr "പൊടിയില്ലാത്ത വൃത്തിയുള്ള ബ്ലാക്ക്ബോർഡ്"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:60
-#, fuzzy
 msgid "Slate"
-msgstr "ലാറ്റെക് (LaTeX)"
+msgstr "സ്ലേറ്റ്"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:60
 msgid "Authentic slate chalkboard texture"
-msgstr ""
+msgstr "യഥാർത്ഥ സ്ലേറ്റ് ചോക്ക്ബോർഡ് ടെക്സ്ചർ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:61
-#, fuzzy
 msgid "Graphite"
-msgstr "ഗ്രാഫ്"
+msgstr "ഗ്രാഫൈറ്റ്"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:61
 msgid "Graphite chalk-dust board"
-msgstr ""
+msgstr "ഗ്രാഫൈറ്റ് ചോക്ക്-പൊടി ബോർഡ്"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:62
 msgid "Green Chalk"
-msgstr ""
+msgstr "പച്ച ചോക്ക്"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:62
 msgid "Realistic green chalkboard texture"
-msgstr ""
+msgstr "യാഥാർത്ഥ്യബോധമുള്ള പച്ച ചോക്ക്ബോർഡ് ടെക്സ്ചർ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:63
 msgid "Blue Chalk"
-msgstr ""
+msgstr "നീല ചോക്ക്"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:63
 msgid "Midnight blue chalkboard texture"
-msgstr ""
+msgstr "അർദ്ധരാത്രി നീല ചോക്ക്ബോർഡ് ടെക്സ്ചർ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:106
-#, fuzzy
 msgid "Wide Ruled"
-msgstr "റൂൾഡ്"
+msgstr "അകന്ന വരകൾ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:109
-#, fuzzy
 msgid "Fine Ruled"
-msgstr "റൂൾഡ്"
+msgstr "നേർത്ത വരകൾ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:112
 msgid "Dense Math"
-msgstr ""
+msgstr "സാന്ദ്രമായ ഗണിതം"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:115
 msgid "Red Margin"
-msgstr ""
+msgstr "ചുവന്ന മാർജിൻ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:118
 msgid "Blue Margin"
-msgstr ""
+msgstr "നീല മാർജിൻ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:121
 msgid "Arabic Margin"
-msgstr ""
+msgstr "അറബിക് മാർജിൻ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:124
 msgid "Arabic Wide"
-msgstr ""
+msgstr "അറബിക് വീതിയുള്ള വരകൾ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:127
 msgid "Wide Margin"
-msgstr ""
+msgstr "വീതിയുള്ള മാർജിൻ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:130
-#, fuzzy
 msgid "Music Staves"
-msgstr "സ്റ്റേവ്സ്"
+msgstr "സംഗീത സ്റ്റേവുകൾ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:133
 msgid "Grid 5mm"
-msgstr ""
+msgstr "5mm ഗ്രിഡ്"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:136
 msgid "Grid 4mm"
-msgstr ""
+msgstr "4mm ഗ്രിഡ്"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:139
 msgid "Grid 7mm"
-msgstr ""
+msgstr "7mm ഗ്രിഡ്"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:142
 msgid "Grid 10mm"
-msgstr ""
+msgstr "10mm ഗ്രിഡ്"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:145
 msgid "Seyès"
-msgstr ""
+msgstr "Seyès"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:148
 msgid "Dots 5mm"
-msgstr ""
+msgstr "5mm കുത്തുകൾ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:151
 msgid "Dots 4mm"
-msgstr ""
+msgstr "4mm കുത്തുകൾ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:154
 msgid "Dots 8mm"
-msgstr ""
+msgstr "8mm കുത്തുകൾ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:157
 msgid "Iso. Dots"
-msgstr ""
+msgstr "ഐസോ. കുത്തുകൾ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:160
-#, fuzzy
 msgid "Isometric"
-msgstr "ഐസോമെട്രിക് ഗ്രാഫ്"
+msgstr "ഐസോമെട്രിക്"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:163
 msgid "Iso. Fine 3D"
-msgstr ""
+msgstr "സൂക്ഷ്മ 3D ഐസോമെട്രിക്"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:166
 msgid "Engineer Cyan"
-msgstr ""
+msgstr "എഞ്ചിനീയർ സിയാൻ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:169
-#, fuzzy
 msgid "Bordered Grid"
-msgstr "അതിര് വീതി"
+msgstr "ബോർഡറുള്ള ഗ്രിഡ്"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:172
 msgid "Bold 5 + Border"
-msgstr ""
+msgstr "ബോൾഡ് 5 + ബോർഡർ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:658
 msgid "Copy current page"
@@ -1873,49 +1863,45 @@ msgstr ""
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:765
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:862
-#, fuzzy
 msgid "Page Configuration"
-msgstr "പരിശോധന സജ്ജീകരണം"
+msgstr "പേജ് ക്രമീകരണം"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:865
 msgid "Customize page size, ruling, headers, and watermarks"
-msgstr ""
+msgstr "പേജ് വലുപ്പം, വരകൾ, ഹെഡറുകൾ, വാട്ടർമാർക്കുകൾ എന്നിവ ഇഷ്ടാനുസൃതമാക്കുക"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:874
 #: ../src/core/gui/SersifSettingsModal.cpp:1202
 msgid "Close (Esc)"
-msgstr ""
+msgstr "അടയ്ക്കുക (Esc)"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:906
-#, fuzzy
 msgid "Board Background"
-msgstr "പശ്ചാത്തലം"
+msgstr "ബോർഡ് പശ്ചാത്തലം"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:907
 msgid "Paper Ruling"
-msgstr ""
+msgstr "പേപ്പർ വരകൾ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:908
 msgid "Headers"
-msgstr ""
+msgstr "ഹെഡറുകൾ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:909
 msgid "Watermarks"
-msgstr ""
+msgstr "വാട്ടർമാർക്കുകൾ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:910
 msgid "Special Import"
-msgstr ""
+msgstr "പ്രത്യേക ഇറക്കുമതി"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:961
-#, fuzzy
 msgid "Page Size"
-msgstr "താളിന്റെ പ്രീവ്യൂ"
+msgstr "പേജ് വലുപ്പം"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:981
-#, fuzzy
 msgid "Orientation"
-msgstr "അവതരണ മട്ട്‌"
+msgstr "ദിശ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:984
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1511
@@ -1925,46 +1911,39 @@ msgstr ""
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:986
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1511
 msgid "Landscape"
-msgstr ""
+msgstr "ലാൻഡ്സ്കേപ്പ്"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:994
-#, fuzzy
 msgid "Board Surfaces & Colors"
-msgstr "അതിര് നിറം"
+msgstr "ബോർഡ് പ്രതലങ്ങളും നിറങ്ങളും"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1013
-#, fuzzy
 msgid "Choose a custom board background color"
-msgstr "പശ്ചാത്തല നിറം തിരഞ്ഞെടുക്കുക"
+msgstr "ഇഷ്ടാനുസൃത ബോർഡ് പശ്ചാത്തല നിറം തിരഞ്ഞെടുക്കുക"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1077
-#, fuzzy
 msgid "Board Background Color"
-msgstr "പശ്ചാത്തല നിറം തിരഞ്ഞെടുക്കുക"
+msgstr "ബോർഡ് പശ്ചാത്തല നിറം"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1114
-msgid ""
-"Tip: ruling lines, margins, and grids automatically adapt to the selected "
-"board contrast."
-msgstr ""
+msgid "Tip: ruling lines, margins, and grids automatically adapt to the selected board contrast."
+msgstr "സൂചന: തിരഞ്ഞെടുത്ത ബോർഡ് കോൺട്രാസ്റ്റിന് അനുസരിച്ച് വരകളും മാർജിനുകളും ഗ്രിഡുകളും സ്വയമേവ ക്രമീകരിക്കപ്പെടും."
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1128
 msgid "Paper Ruling, Margins & Grids"
-msgstr ""
+msgstr "പേപ്പർ വരകൾ, മാർജിനുകൾ & ഗ്രിഡുകൾ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1130
-msgid ""
-"Primary & fine ruled lines, Arabic & blue margins, 4mm/5mm/10mm grids, "
-"Seyès, millimeter, engineering, dotted, isometric…"
-msgstr ""
+msgid "Primary & fine ruled lines, Arabic & blue margins, 4mm/5mm/10mm grids, Seyès, millimeter, engineering, dotted, isometric…"
+msgstr "പ്രാഥമികവും നേർത്തതുമായ വരകൾ, അറബിക് & നീല മാർജിനുകൾ, 4mm/5mm/10mm ഗ്രിഡുകൾ, Seyès, മില്ലിമീറ്റർ, എഞ്ചിനീയറിംഗ്, കുത്തുകൾ, ഐസോമെട്രിക്…"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1150
 msgid "Headers — Live Page Preview"
-msgstr ""
+msgstr "ഹെഡറുകൾ — തത്സമയ പേജ് പ്രിവ്യൂ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1152
 msgid "Preview how each header appears at the top of your board sheet."
-msgstr ""
+msgstr "നിങ്ങളുടെ ബോർഡ് ഷീറ്റിന്റെ മുകളിൽ ഓരോ ഹെഡറും എങ്ങനെ ദൃശ്യമാകുന്നു എന്ന് പ്രിവ്യൂ ചെയ്യുക."
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1165
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1201
@@ -1978,178 +1957,167 @@ msgstr "ഒന്നുമില്ല"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1165
 msgid "1. Official Pills"
-msgstr ""
+msgstr "1. ഔദ്യോഗിക പിൽസ്"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1165
-#, fuzzy
 msgid "2. Pro Line"
-msgstr "ലൈൻ വരയ്ക്കുക"
+msgstr "2. പ്രോ ലൈൻ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1165
 msgid "3. Emerald Banner"
-msgstr ""
+msgstr "3. മരതക ബാനർ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1166
 msgid "4. Corner Subtle"
-msgstr ""
+msgstr "4. മൃദുവായ മൂല"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1166
 msgid "5. Worksheet / TD"
-msgstr ""
+msgstr "5. വർക്ക്ഷീറ്റ് / TD"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1166
 msgid "6. Dual Badge"
-msgstr ""
+msgstr "6. ഇരട്ട ബാഡ്ജ്"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1167
 msgid "7. Bilingual Arabic"
-msgstr ""
+msgstr "7. ദ്വിഭാഷാ അറബിക്"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1167
 msgid "8. Double Rule"
-msgstr ""
+msgstr "8. ഇരട്ട വര"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1168
 msgid "Blank sheet"
-msgstr ""
+msgstr "ശൂന്യ ഷീറ്റ്"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1168
 msgid "Icon + Contacts"
-msgstr ""
+msgstr "ഐക്കൺ + കോൺടാക്റ്റുകൾ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1168
-#, fuzzy
 msgid "Clean minimalist"
-msgstr "പട്ടിക നീക്കം ചെയ്യുക"
+msgstr "വൃത്തിയുള്ള മിനിമലിസ്റ്റ്"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1168
 msgid "Emerald banner"
-msgstr ""
+msgstr "മരതക ബാനർ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1169
 msgid "Compact + Contacts"
-msgstr ""
+msgstr "ഒതുക്കമുള്ളത് + കോൺടാക്റ്റുകൾ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1169
 msgid "Framed header"
-msgstr ""
+msgstr "ഫ്രെയിം ചെയ്ത ഹെഡർ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1169
 msgid "Logo + Contacts"
-msgstr ""
+msgstr "ലോഗോ + കോൺടാക്റ്റുകൾ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1170
 msgid "Arabic RTL + Contacts"
-msgstr ""
+msgstr "അറബിക് RTL + കോൺടാക്റ്റുകൾ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1170
 msgid "Classic readable"
-msgstr ""
+msgstr "ക്ലാസിക് വായിക്കാൻ എളുപ്പമുള്ളത്"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1186
 msgid "Watermarks — Live Page Preview"
-msgstr ""
+msgstr "വാട്ടർമാർക്കുകൾ — തത്സമയ പേജ് പ്രിവ്യൂ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1188
-msgid ""
-"Preview the exact placement of each watermark on your page before applying."
-msgstr ""
+msgid "Preview the exact placement of each watermark on your page before applying."
+msgstr "പ്രയോഗിക്കുന്നതിന് മുമ്പ് നിങ്ങളുടെ പേജിൽ ഓരോ വാട്ടർമാർക്കിന്റെയും കൃത്യമായ സ്ഥാനം പ്രിവ്യൂ ചെയ്യുക."
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1201
 msgid "1. Center 26°"
-msgstr ""
+msgstr "1. മധ്യം 26°"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1201
 msgid "2. Tile Pattern"
-msgstr ""
+msgstr "2. ടൈൽ പാറ്റേൺ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1201
 msgid "3. Right Margin"
-msgstr ""
+msgstr "3. വലത് മാർജിൻ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1202
 msgid "4. Corner Seal"
-msgstr ""
+msgstr "4. മൂല മുദ്ര"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1202
 msgid "5. Pure Logo"
-msgstr ""
+msgstr "5. ശുദ്ധമായ ലോഗോ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1202
 msgid "6. Double Band"
-msgstr ""
+msgstr "6. ഇരട്ട ബാൻഡ്"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1202
 msgid "7. Page Footer"
-msgstr ""
+msgstr "7. പേജ് ഫൂട്ടർ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1203
 msgid "8. Gold Frame"
-msgstr ""
+msgstr "8. സ്വർണ്ണ ഫ്രെയിം"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1204
 msgid "No watermark"
-msgstr ""
+msgstr "വാട്ടർമാർക്കില്ല"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1204
 msgid "Soft diagonal"
-msgstr ""
+msgstr "മൃദുവായ വികർണ്ണം"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1204
 msgid "Repeated 3x3"
-msgstr ""
+msgstr "ആവർത്തിച്ചുള്ള 3x3"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1204
-#, fuzzy
 msgid "Vertical edge"
-msgstr "കുത്തനെയുള്ള വ്യാപ്തി"
+msgstr "ലംബ അരിക്"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1205
 msgid "Bottom-right stamp"
-msgstr ""
+msgstr "താഴെ-വലത് സ്റ്റാമ്പ്"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1205
 msgid "Centered emblem"
-msgstr ""
+msgstr "കേന്ദ്രീകരിച്ച ചിഹ്നം"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1205
 msgid "Accent lines"
-msgstr ""
+msgstr "ആക്സന്റ് വരകൾ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1205
-#, fuzzy
 msgid "Bottom caption"
-msgstr "കറക്കം"
+msgstr "താഴെയുള്ള അടിക്കുറിപ്പ്"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1206
-#, fuzzy
 msgid "Border + Logo"
-msgstr "അതിര് നിറം"
+msgstr "ബോർഡർ + ലോഗോ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1221
-#, fuzzy
 msgid "Special Background & Import"
-msgstr "പശ്ചാത്തല നിറം തിരഞ്ഞെടുക്കുക"
+msgstr "പ്രത്യേക പശ്ചാത്തലവും ഇറക്കുമതിയും"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1223
-msgid ""
-"Import a PDF page or image background, or duplicate the current page layout."
-msgstr ""
+msgid "Import a PDF page or image background, or duplicate the current page layout."
+msgstr "ഒരു PDF പേജോ ചിത്ര പശ്ചാത്തലമോ ഇറക്കുമതി ചെയ്യുക, അല്ലെങ്കിൽ നിലവിലെ പേജ് ലേഔട്ട് പകർത്തുക."
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1237
-#, fuzzy
 msgid "Copy current page background"
-msgstr "നിലവിലെ താളിന്റെ പശ്ചാത്തലം പകരം പകർത്തുക"
+msgstr "നിലവിലെ പേജ് പശ്ചാത്തലം പകർത്തുക"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1254
-#, fuzzy
 msgid "Live Preview"
-msgstr "പാളിയുടെ പ്രീവ്യൂ"
+msgstr "തത്സമയ പ്രിവ്യൂ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1301
-#, fuzzy
 msgid "Apply to"
-msgstr "എല്ലാ താളുകൾക്കും ബാധകമാകുക"
+msgstr "ഇതിലേക്ക് പ്രയോഗിക്കുക"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1307
 msgid "Current page"
@@ -2157,40 +2125,38 @@ msgstr "നിലവിലെ താൾ"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1309
 msgid "New pages only"
-msgstr ""
+msgstr "പുതിയ പേജുകൾക്ക് മാത്രം"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1325
 msgid "Apply"
 msgstr ""
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1509
-#, fuzzy
 msgid "Current Page"
-msgstr "നിലവിലെ താൾ"
+msgstr "നിലവിലെ പേജ്"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1521
-#, fuzzy, c++-format
+#, c++-format
 msgid "Background: {1}"
-msgstr "പശ്ചാത്തലം"
+msgstr "പശ്ചാത്തലം: {1}"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1528
 msgid "Copy Current"
-msgstr ""
+msgstr "നിലവിലേത് പകർത്തുക"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1530
-#, fuzzy
 msgid "Special Background"
-msgstr "പശ്ചാത്തലം"
+msgstr "പ്രത്യേക പശ്ചാത്തലം"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1539
-#, fuzzy, c++-format
+#, c++-format
 msgid "Ruling: {1}"
-msgstr "ഫയൽ: {1}"
+msgstr "വരകൾ: {1}"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1548
 #, c++-format
 msgid "Header: {1}  •  Watermark: {2}"
-msgstr ""
+msgstr "ഹെഡർ: {1}  •  വാട്ടർമാർക്ക്: {2}"
 
 #: ../src/core/gui/PageView.cpp:410
 #, c++-format
@@ -2241,43 +2207,40 @@ msgstr "ടെക്സ്റ്റ് കണ്ടെത്തിയില്�
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:210
 #: ../src/core/gui/SersifPdfDockPanel.cpp:320
-#, fuzzy
 msgid "Open PDF"
-msgstr "_തുറക്കുക"
+msgstr "PDF തുറക്കുക"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:229
-#, fuzzy
 msgid "Jump to PDF page"
-msgstr "താളിലേക്ക് പോകുക"
+msgstr "PDF പേജിലേക്ക് പോകുക"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:239
-#, fuzzy
 msgid "Page:"
-msgstr "താളുകൾ:"
+msgstr "പേജ്:"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:243
 msgid "Go"
-msgstr ""
+msgstr "പോകുക"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:274
-#, fuzzy
 msgid "Export Annotated PDF"
-msgstr "പിഡിഎഫ് ആയി എക്സ്പോർട്ട് ചെയ്യുക"
+msgstr "കുറിപ്പുകളുള്ള PDF എക്സ്പോർട്ട് ചെയ്യുക"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:288
 msgid "Close PDF Panel (keeps PDF and annotations)"
-msgstr ""
+msgstr "PDF പാനൽ അടയ്ക്കുക (PDF-ഉം കുറിപ്പുകളും സൂക്ഷിക്കും)"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:316
 msgid ""
 "No PDF Open\n"
 "Open a file or drop one here"
 msgstr ""
+"PDF തുറന്നിട്ടില്ല\n"
+"ഒരു ഫയൽ തുറക്കുകയോ ഇവിടെ ഇടുകയോ ചെയ്യുക"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:377
-#, fuzzy
 msgid "Open PDF Document"
-msgstr "സേവ് ചെയ്യാത്ത ഡോക്യുമെന്റ്"
+msgstr "PDF രേഖ തുറക്കുക"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:377
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:602
@@ -2287,38 +2250,35 @@ msgstr ""
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:380
 msgid "PDF Documents (*.pdf)"
-msgstr ""
+msgstr "PDF രേഖകൾ (*.pdf)"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:1365
-#, fuzzy
 msgid "Send to Board"
-msgstr "പിന്നോട്ടയക്കുക"
+msgstr "ബോർഡിലേക്ക് അയയ്ക്കുക"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:1365
-#, fuzzy
 msgid "Send to PDF"
-msgstr "പിന്നോട്ടയക്കുക"
+msgstr "PDF-ലേക്ക് അയയ്ക്കുക"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:79
 msgid "Éclipse (Dark Pro)"
-msgstr ""
+msgstr "Éclipse (ഡാർക്ക് പ്രോ)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:79
 msgid "Dark Pro"
-msgstr ""
+msgstr "ഡാർക്ക് പ്രോ"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:83
 msgid "Clair Pro (Light)"
-msgstr ""
+msgstr "Clair Pro (ലൈറ്റ്)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:83
-#, fuzzy
 msgid "Light"
-msgstr "ഉയരം"
+msgstr "ലൈറ്റ്"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:87
 msgid "Océan (Blue)"
-msgstr ""
+msgstr "Océan (നീല)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:87
 msgid "Blue"
@@ -2326,7 +2286,7 @@ msgstr ""
 
 #: ../src/core/gui/SersifSettingsModal.cpp:91
 msgid "Forêt (Green)"
-msgstr ""
+msgstr "Forêt (പച്ച)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:91
 msgid "Green"
@@ -2334,33 +2294,31 @@ msgstr ""
 
 #: ../src/core/gui/SersifSettingsModal.cpp:95
 msgid "Sable (Warm)"
-msgstr ""
+msgstr "Sable (ഊഷ്മളം)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:95
 msgid "Warm"
-msgstr ""
+msgstr "ഊഷ്മളം"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:99
 msgid "Lavande (Purple)"
-msgstr ""
+msgstr "Lavande (പർപ്പിൾ)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:99
 msgid "Purple"
-msgstr ""
+msgstr "പർപ്പിൾ"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:687
 msgid "Folder not set - Select a folder to enable recording"
-msgstr ""
+msgstr "ഫോൾഡർ സജ്ജീകരിച്ചിട്ടില്ല - റെക്കോർഡിംഗ് പ്രവർത്തനക്ഷമമാക്കാൻ ഒരു ഫോൾഡർ തിരഞ്ഞെടുക്കുക"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1110
-#, fuzzy
 msgid "Settings — Sersif Board"
-msgstr "Sersif Board-നെ കുറിച്ച്"
+msgstr "ക്രമീകരണങ്ങൾ — Sersif Board"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1189
-#, fuzzy
 msgid "Sersif Board Settings"
-msgstr "Sersif Board ഇച്ഛാനുസൃതങ്ങൾ"
+msgstr "Sersif Board ക്രമീകരണങ്ങൾ"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1193
 msgid ""
@@ -2370,41 +2328,39 @@ msgstr ""
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1237
 msgid "Appearance & UI"
-msgstr ""
+msgstr "രൂപവും UI-യും"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1238
-#, fuzzy
 msgid "Stylus & Input"
-msgstr "സ്റ്റൈലസ് ബട്ടണുകൾ"
+msgstr "സ്റ്റൈലസും ഇൻപുട്ടും"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1239
 msgid "Canvas & Palette"
-msgstr ""
+msgstr "ക്യാൻവാസും പാലറ്റും"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1240
-#, fuzzy
 msgid "Save & Export"
-msgstr "എക്സ്പോര്‍ട്ട്‌"
+msgstr "സംരക്ഷിക്കലും എക്സ്പോർട്ടും"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1241
 msgid "Audio & LaTeX"
-msgstr ""
+msgstr "ഓഡിയോയും LaTeX-ഉം"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1242
 msgid "Shortcuts & About"
-msgstr ""
+msgstr "കുറുക്കുവഴികളും വിവരങ്ങളും"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1281
 msgid "Theme & Interface"
-msgstr ""
+msgstr "തീമും ഇന്റർഫേസും"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1283
 msgid "Applies Live"
-msgstr ""
+msgstr "തത്സമയം ബാധകമാകുന്നു"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1290
 msgid "Choose from 6 studio themes with instant live workspace preview."
-msgstr ""
+msgstr "തൽക്ഷണ തത്സമയ വർക്ക്സ്പേസ് പ്രിവ്യൂവോടെ 6 സ്റ്റുഡിയോ തീമുകളിൽ നിന്ന് തിരഞ്ഞെടുക്കുക."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1384
 msgid "Show Sidebar"
@@ -2412,12 +2368,11 @@ msgstr ""
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1384
 msgid "Toggle Explorer, page thumbnails, and layer controls."
-msgstr ""
+msgstr "എക്സ്പ്ലോറർ, പേജ് ലഘുചിത്രങ്ങൾ, ലെയർ നിയന്ത്രണങ്ങൾ എന്നിവ മാറ്റുക."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1395
-#, fuzzy
 msgid "Sidebar Position"
-msgstr "സൈഡ്ബാർ"
+msgstr "സൈഡ്ബാർ സ്ഥാനം"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1400
 msgid "Left"
@@ -2429,13 +2384,12 @@ msgid "Right"
 msgstr "ഉയരം"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1437
-#, fuzzy
 msgid "Show Annotation Toolbar"
-msgstr "ടൂൾബാർ കാണിക്കുക"
+msgstr "അനോട്ടേഷൻ ടൂൾബാർ കാണിക്കുക"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1437
 msgid "Hide for a distraction-free board during presentations."
-msgstr ""
+msgstr "അവതരണ വേളയിൽ ശ്രദ്ധ തിരിക്കാത്ത ബോർഡിനായി മറയ്ക്കുക."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1447
 msgid "Show Menubar on Startup"
@@ -2443,67 +2397,63 @@ msgstr ""
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1447
 msgid "Display the top menu bar when launching Sersif Board."
-msgstr ""
+msgstr "Sersif Board ആരംഭിക്കുമ്പോൾ മുകളിലെ മെനു ബാർ കാണിക്കുക."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1450
-#, fuzzy
 msgid "Show File Path in Titlebar"
-msgstr "ടൈറ്റിൽ ബാറിൽ ഫയലിന്റെ പാത കാണിക്കുക"
+msgstr "ടൈറ്റിൽബാറിൽ ഫയൽ പാത കാണിക്കുക"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1453
-#, fuzzy
 msgid "Show Page Number in Titlebar"
-msgstr "ടൈറ്റിൽ ബാറിൽ താൾ സംഖ്യ കാണിക്കുക"
+msgstr "ടൈറ്റിൽബാറിൽ പേജ് നമ്പർ കാണിക്കുക"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1456
 msgid "Show Page Drop Shadow"
-msgstr ""
+msgstr "പേജ് ഡ്രോപ്പ് ഷാഡോ കാണിക്കുക"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1456
 msgid "Render subtle elevation around board pages."
-msgstr ""
+msgstr "ബോർഡ് പേജുകൾക്ക് ചുറ്റും നേരിയ ഉയർച്ച നൽകുക."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1464
 msgid "Interface Language (restart to apply)"
-msgstr ""
+msgstr "ഇന്റർഫേസ് ഭാഷ (ബാധകമാക്കാൻ പുനരാരംഭിക്കുക)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1474
-#, fuzzy
 msgid "Stroke Stabilizer & Pressure Sensitivity"
-msgstr "സമ്മർദ്ദം തിരിച്ചറിയുന്നത് പ്രവർത്തനക്ഷമമാക്കുക"
+msgstr "വര സ്റ്റെബിലൈസറും മർദ്ദ സംവേദനക്ഷമതയും"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1478
 msgid "Stroke Smoothing Presets"
-msgstr ""
+msgstr "വര മിനുസപ്പെടുത്തൽ പ്രീസെറ്റുകൾ"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1480
 msgid "Select a smoothing preset or fine-tune stabilizer parameters below:"
-msgstr ""
+msgstr "ഒരു മിനുസപ്പെടുത്തൽ പ്രീസെറ്റ് തിരഞ്ഞെടുക്കുക അല്ലെങ്കിൽ താഴെ സ്റ്റെബിലൈസർ പാരാമീറ്ററുകൾ ക്രമീകരിക്കുക:"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1497
 msgid "Direct (Raw)"
-msgstr ""
+msgstr "നേരിട്ട് (റോ)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1499
 msgid "Smooth Writing"
-msgstr ""
+msgstr "സുഗമമായ എഴുത്ത്"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1501
 msgid "Calligraphy"
-msgstr ""
+msgstr "കാലിഗ്രാഫി"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1503
 msgid "Math & Diagrams"
-msgstr ""
+msgstr "ഗണിതവും ഡയഗ്രമുകളും"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1523
-#, fuzzy
 msgid "Arithmetic"
-msgstr "ശരാശരി"
+msgstr "അങ്കഗണിതം"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1524
 msgid "Velocity Gaussian"
-msgstr ""
+msgstr "വേഗത ഗൗസിയൻ"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1529
 msgid "Deadzone"
@@ -2514,82 +2464,72 @@ msgid "Inertia"
 msgstr "അചേതനശക്തി"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1601
-#, fuzzy
 msgid "Averaging Method"
-msgstr "ശരാശരി നിർണയിക്കുന്ന വിധം"
+msgstr "ശരാശരി രീതി"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1602
 msgid "Preprocessor"
 msgstr ""
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1603
-#, fuzzy
 msgid "Buffer Size"
-msgstr "ബഫർ വലിപ്പം"
+msgstr "ബഫർ വലുപ്പം"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1604
 msgid "Sigma"
-msgstr ""
+msgstr "സിഗ്മ"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1605
-#, fuzzy
 msgid "Deadzone Radius"
-msgstr "ഡെഡ്സോണിന്റെ ആരം"
+msgstr "ഡെഡ്സോൺ ആരം"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1606
-#, fuzzy
 msgid "Drag"
-msgstr "വലിക്കുക"
+msgstr "വലിച്ചിൽ"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1607
-#, fuzzy
 msgid "Mass"
-msgstr "സാന്ദ്രത"
+msgstr "പിണ്ഡം"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1611
-#, fuzzy
 msgid "Enable Cusp Detection"
-msgstr "കസ്പ് കണ്ടെത്തൽ"
+msgstr "കൂർത്ത മൂല കണ്ടെത്തൽ പ്രവർത്തനക്ഷമമാക്കുക"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1611
 msgid "Preserve sharp corners when using deadzone smoothing."
-msgstr ""
+msgstr "ഡെഡ്സോൺ മിനുസപ്പെടുത്തൽ ഉപയോഗിക്കുമ്പോൾ മൂർച്ചയുള്ള മൂലകൾ സംരക്ഷിക്കുക."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1614
-#, fuzzy
 msgid "Finalize Stroke Ending"
-msgstr "സ്ട്രോക്ക് അന്തിമമായി തീരുമാനിക്കുക"
+msgstr "വരയുടെ അറ്റം പൂർത്തിയാക്കുക"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1614
 msgid "Prevent clipped stroke tails during fast writing."
-msgstr ""
+msgstr "വേഗത്തിലുള്ള എഴുത്തിൽ വരകളുടെ അറ്റം മുറിഞ്ഞുപോകുന്നത് തടയുക."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1631
-#, fuzzy
 msgid "Stylus Pressure Sensitivity"
-msgstr "സമ്മർദ്ദം തിരിച്ചറിയുന്നത് പ്രവർത്തനക്ഷമമാക്കുക"
+msgstr "സ്റ്റൈലസ് മർദ്ദ സംവേദനക്ഷമത"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1631
 msgid "Vary stroke width naturally based on pen pressure."
-msgstr ""
+msgstr "പേനയുടെ മർദ്ദത്തെ അടിസ്ഥാനമാക്കി വരയുടെ വീതി സ്വാഭാവികമായി മാറ്റുക."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1637
 msgid "Infer Pressure from Speed"
-msgstr ""
+msgstr "വേഗതയിൽ നിന്ന് മർദ്ദം കണക്കാക്കുക"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1637
 msgid "Simulate pressure variation for mice or non-pressure styluses."
-msgstr ""
+msgstr "മൗസിനോ മർദ്ദമില്ലാത്ത സ്റ്റൈലസിനോ വേണ്ടി മർദ്ദ വ്യതിയാനം അനുകരിക്കുക."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1648
-#, fuzzy
 msgid "Minimum Pressure"
-msgstr "ഏറ്റവും കുറഞ്ഞ സമ്മർദ്ദം:"
+msgstr "കുറഞ്ഞ മർദ്ദം"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1649
-#, fuzzy
 msgid "Pressure Multiplier"
-msgstr "ഏറ്റവും വലിയ ഗുണിതസംഖ്യ"
+msgstr "മർദ്ദ ഗുണിതം"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1657
 msgid "Touch Drawing"
@@ -2597,42 +2537,37 @@ msgstr ""
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1657
 msgid "Allow finger drawing directly on touchscreens."
-msgstr ""
+msgstr "ടച്ച്സ്ക്രീനുകളിൽ നേരിട്ട് വിരൽ കൊണ്ട് വരയ്ക്കാൻ അനുവദിക്കുക."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1660
-#, fuzzy
 msgid "Highlight Cursor Position"
-msgstr "കഴ്സർ നിൽക്കുന്നിടം ഹൈലൈറ്റ് ചെയ്യുക"
+msgstr "കഴ്സർ സ്ഥാനം ഹൈലൈറ്റ് ചെയ്യുക"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1660
 msgid "Show a visible halo around the pointer for audiences."
-msgstr ""
+msgstr "പ്രേക്ഷകർക്കായി പോയിന്ററിന് ചുറ്റും ദൃശ്യമായ വലയം കാണിക്കുക."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1665
-#, fuzzy
 msgid "Dot"
-msgstr "ഡോട്ട് ഇട്ടത്"
+msgstr "കുത്ത്"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1666
 msgid "Big"
-msgstr ""
+msgstr "വലുത്"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1667
-#, fuzzy
 msgid "Arrow"
-msgstr "അമ്പ് വരയ്ക്കുക"
+msgstr "അമ്പടയാളം"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1687
 msgid "Stylus Cursor Type"
-msgstr ""
+msgstr "സ്റ്റൈലസ് കഴ്സർ തരം"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1690
-#, fuzzy
 msgid "Never"
-msgstr "ഒരിക്കലും ചെയ്യരുത്"
+msgstr "ഒരിക്കലുമില്ല"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1691
-#, fuzzy
 msgid "Always"
 msgstr "എപ്പോഴും"
 
@@ -2641,178 +2576,166 @@ msgid "Hover"
 msgstr ""
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1693
-#, fuzzy
 msgid "Touch"
-msgstr "ടച്ച്സ്ക്രീൻ"
+msgstr "സ്പർശനം"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1713
-#, fuzzy
 msgid "Eraser Cursor Visibility"
-msgstr "ഇറേസർ ദൃശ്യത"
+msgstr "ഇറേസർ കഴ്സർ ദൃശ്യത"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1723
 msgid "Color Palettes, Display Calibration & Page Layout"
-msgstr ""
+msgstr "വർണ്ണ പാലറ്റുകൾ, ഡിസ്പ്ലേ കാലിബ്രേഷൻ & പേജ് ലേഔട്ട്"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1727
 msgid "Color Palette"
-msgstr ""
+msgstr "വർണ്ണ പാലറ്റ്"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1740
-#, fuzzy
 msgid "Display DPI & 100% Zoom Calibration"
-msgstr "ഡിസ്‌പ്ലേയുടെ ഡിപിഐ (DPI) സജ്ജീകരണം"
+msgstr "ഡിസ്പ്ലേ DPI & 100% സൂം കാലിബ്രേഷൻ"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1745
 msgid "Detect display DPI automatically"
-msgstr ""
+msgstr "ഡിസ്പ്ലേ DPI സ്വയമേവ കണ്ടെത്തുക"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1791
-#, fuzzy
 msgid "Display DPI"
-msgstr "ഡിസ്‌പ്ലേയുടെ ഡിപിഐ (DPI) സജ്ജീകരണം"
+msgstr "ഡിസ്പ്ലേ DPI"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1799
 msgid "Unlimited Scrolling"
-msgstr ""
+msgstr "പരിധിയില്ലാത്ത സ്ക്രോളിംഗ്"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1799
 msgid "Allow scrolling freely beyond page margins."
-msgstr ""
+msgstr "പേജ് മാർജിനുകൾക്കപ്പുറത്തേക്ക് സ്വതന്ത്രമായി സ്ക്രോൾ ചെയ്യാൻ അനുവദിക്കുക."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1805
-#, fuzzy
 msgid "Add Vertical Margin Space"
-msgstr "കുത്തനെയുള്ള വ്യാപ്തി"
+msgstr "ലംബ മാർജിൻ ഇടം ചേർക്കുക"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1816
 msgid "Top Space (px)"
-msgstr ""
+msgstr "മുകളിലെ ഇടം (px)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1817
 msgid "Bottom Space (px)"
-msgstr ""
+msgstr "താഴത്തെ ഇടം (px)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1823
 msgid "Add Horizontal Margin Space"
-msgstr ""
+msgstr "തിരശ്ചീന മാർജിൻ ഇടം ചേർക്കുക"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1834
 msgid "Left Space (px)"
-msgstr ""
+msgstr "ഇടത് ഇടം (px)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1835
 msgid "Right Space (px)"
-msgstr ""
+msgstr "വലത് ഇടം (px)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1840
 msgid "Disabled"
 msgstr "പ്രവർത്തന രഹിതമായത്"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1841
-#, fuzzy
 msgid "When drawing on last page"
-msgstr "അവസാനത്തെ താളിലേക്ക് പോകുക"
+msgstr "അവസാന പേജിൽ വരയ്ക്കുമ്പോൾ"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1842
-#, fuzzy
 msgid "When scrolling past last page"
-msgstr "താളിനു പുറത്ത് സ്ക്രോൾ ചെയ്യുക"
+msgstr "അവസാന പേജിന് അപ്പുറത്തേക്ക് സ്ക്രോൾ ചെയ്യുമ്പോൾ"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1855
 msgid "Auto-Append Empty Page"
-msgstr ""
+msgstr "ശൂന്യ പേജ് സ്വയമേവ ചേർക്കുക"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1865
 msgid "Autosave, Drafts & PDF Export"
-msgstr ""
+msgstr "ഓട്ടോസേവ്, ഡ്രാഫ്റ്റുകൾ & PDF എക്സ്പോർട്ട്"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1871
 msgid "Crash-Recovery Autosave"
-msgstr ""
+msgstr "തകരാർ-വീണ്ടെടുക്കൽ ഓട്ടോസേവ്"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1871
 msgid "Periodically creates backup copies of open boards."
-msgstr ""
+msgstr "തുറന്ന ബോർഡുകളുടെ ബാക്കപ്പ് പകർപ്പുകൾ ഇടയ്ക്കിടെ സൃഷ്ടിക്കുന്നു."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1874
 msgid "Autosave Interval"
-msgstr ""
+msgstr "ഓട്ടോസേവ് ഇടവേള"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1881
 #, c++-format
 msgid "{1} min"
-msgstr ""
+msgstr "{1} മിനിറ്റ്"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1912
 msgid "Workspace Tab Auto-Save"
-msgstr ""
+msgstr "വർക്ക്സ്പേസ് ടാബ് ഓട്ടോ-സേവ്"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1913
 msgid "Automatically save drafts and project tabs when switching or closing."
-msgstr ""
+msgstr "മാറ്റുമ്പോഴോ അടയ്ക്കുമ്പോഴോ ഡ്രാഫ്റ്റുകളും പ്രോജക്റ്റ് ടാബുകളും സ്വയമേവ സംരക്ഷിക്കുക."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1922
 msgid "Default Save Name"
 msgstr "സ്ഥിരസ്ഥിതിയിലുള്ള സേവ് നാമം"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1928
-#, fuzzy
 msgid "Default PDF Export Name"
-msgstr "സ്ഥിരസ്ഥിതിയിലുള്ള പിഡിഎഫ് എക്സ്പോർട്ട് നാമം"
+msgstr "ഡിഫോൾട്ട് PDF എക്സ്പോർട്ട് പേര്"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1931
 msgid "Autoload Companion .srb / .xopp / .xoj for PDFs"
-msgstr ""
+msgstr "PDF-കൾക്കായി സഹായ .srb / .xopp / .xoj സ്വയമേവ ലോഡ് ചെയ്യുക"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1932
 msgid "Automatically open matching annotation files when loading a PDF."
-msgstr ""
+msgstr "PDF ലോഡ് ചെയ്യുമ്പോൾ പൊരുത്തപ്പെടുന്ന കുറിപ്പ് ഫയലുകൾ സ്വയമേവ തുറക്കുക."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1935
 msgid "Autoload Most Recent Board on Startup"
-msgstr ""
+msgstr "ആരംഭിക്കുമ്പോൾ ഏറ്റവും പുതിയ ബോർഡ് സ്വയമേവ ലോഡ് ചെയ്യുക"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1941
 msgid "PDF Rendering & Zoom"
-msgstr ""
+msgstr "PDF റെൻഡറിംഗും സൂമും"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1946
 msgid "PDF Re-render Zoom Threshold (%)"
-msgstr ""
+msgstr "PDF റീ-റെൻഡർ സൂം പരിധി (%)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1948
 msgid "Force Zoom to Fit on Document Load"
-msgstr ""
+msgstr "രേഖ ലോഡ് ചെയ്യുമ്പോൾ സ്ക്രീനിന് അനുയോജ്യമായ സൂം നിർബന്ധമാക്കുക"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1959
 msgid "Audio Recording & LaTeX Formula Editor"
-msgstr ""
+msgstr "ഓഡിയോ റെക്കോർഡിംഗും LaTeX സൂത്രവാക്യ എഡിറ്ററും"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1964
-#, fuzzy
 msgid "Audio Devices & Storage"
-msgstr "ഓഡിയോ ഉപകരണങ്ങൾ"
+msgstr "ഓഡിയോ ഉപകരണങ്ങളും സംഭരണവും"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1970
-#, fuzzy
 msgid "Disable Audio Recording & Playback"
-msgstr "ഓഡിയോ റെക്കോർഡിങ്"
+msgstr "ഓഡിയോ റെക്കോർഡിംഗും പ്ലേബാക്കും പ്രവർത്തനരഹിതമാക്കുക"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1985
 msgid "Select folder for audio recordings"
-msgstr ""
+msgstr "ഓഡിയോ റെക്കോർഡിംഗുകൾക്കായി ഫോൾഡർ തിരഞ്ഞെടുക്കുക"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1989
-#, fuzzy
 msgid "Recordings Folder"
-msgstr "റെക്കോർഡിംഗ് ഗുണമേന്മ"
+msgstr "റെക്കോർഡിംഗ് ഫോൾഡർ"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1995
 #: ../src/core/gui/SersifSettingsModal.cpp:2006
-#, fuzzy
 msgid "System default"
-msgstr "സിസ്റ്റം സ്ഥിരസ്ഥിതി"
+msgstr "സിസ്റ്റം ഡിഫോൾട്ട്"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2016
 msgid "Input Device"
@@ -2828,67 +2751,59 @@ msgstr ""
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2046
 msgid "Playback Gain"
-msgstr ""
+msgstr "പ്ലേബാക്ക് ഗെയിൻ"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2047
-#, fuzzy
 msgid "Default Seek Step (s)"
-msgstr "സ്ഥിരസ്ഥിതിയിലുള്ള തിരച്ചിൽ സമയം (സെക്കന്റുകളിൽ)"
+msgstr "ഡിഫോൾട്ട് സീക്ക് ഘട്ടം (സെ.)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2054
 msgid "Audio"
-msgstr ""
+msgstr "ഓഡിയോ"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2055
 msgid "Audio recording support is disabled in this build."
-msgstr ""
+msgstr "ഈ ബിൽഡിൽ ഓഡിയോ റെക്കോർഡിംഗ് പിന്തുണ പ്രവർത്തനരഹിതമാണ്."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2061
-#, fuzzy
 msgid "LaTeX Formula Settings"
-msgstr "ലാറ്റെക് (LaTeX) പ്രവർത്തനശേഷിയുള്ള ക്രമീകരണങ്ങൾ"
+msgstr "LaTeX സൂത്രവാക്യ ക്രമീകരണങ്ങൾ"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2078
 msgid "Keyboard Shortcuts & Toolbars"
-msgstr ""
+msgstr "കീബോർഡ് കുറുക്കുവഴികളും ടൂൾബാറുകളും"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2082
-#, fuzzy
 msgid "Toggle Fullscreen Mode"
-msgstr "പൂർണ്ണസ്‌ക്രീൻ ടോഗിൾ ചെയ്യുക"
+msgstr "ഫുൾസ്ക്രീൻ മോഡ് മാറ്റുക"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2083
 msgid "Save Active Board"
-msgstr ""
+msgstr "സജീവ ബോർഡ് സംരക്ഷിക്കുക"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2084
 msgid "Undo or Redo Last Action"
-msgstr ""
+msgstr "അവസാന പ്രവൃത്തി പഴയപടിയാക്കുക അല്ലെങ്കിൽ വീണ്ടും ചെയ്യുക"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2085
 msgid "Zoom In or Out on Canvas"
-msgstr ""
+msgstr "ക്യാൻവാസിൽ സൂം ഇൻ അല്ലെങ്കിൽ സൂം ഔട്ട് ചെയ്യുക"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2086
-#, fuzzy
 msgid "Open Settings"
-msgstr "ക്രമീകരണങ്ങള്‍:"
+msgstr "ക്രമീകരണങ്ങൾ തുറക്കുക"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2093
-msgid ""
-"Sersif Board — Interactive whiteboard studio. Manage toolbar layouts or view "
-"application information below."
-msgstr ""
+msgid "Sersif Board — Interactive whiteboard studio. Manage toolbar layouts or view application information below."
+msgstr "Sersif Board — ഇന്ററാക്ടീവ് വൈറ്റ്ബോർഡ് സ്റ്റുடியோ. താഴെ ടൂൾബാർ ലേഔട്ടുകൾ നിയന്ത്രിക്കുക അല്ലെങ്കിൽ ആപ്ലിക്കേഷൻ വിവരങ്ങൾ കാണുക."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2099
-#, fuzzy
 msgid "Manage Toolbars..."
-msgstr "ടൂൾബാറുകൾ ക്രമീകരിക്കുക"
+msgstr "ടൂൾബാറുകൾ നിയന്ത്രിക്കുക..."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2116
-#, fuzzy
 msgid "Customize Toolbars..."
-msgstr "ടൂൾബാറുകൾ ഇഷ്ടാനുസൃതമാക്കുക"
+msgstr "ടൂൾബാറുകൾ ഇഷ്ടാനുസൃതമാക്കുക..."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2137
 msgid "About Sersif Board"
@@ -2896,11 +2811,11 @@ msgstr "Sersif Board-നെ കുറിച്ച്"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2161
 msgid "Changes are saved and applied to your workspace when closing."
-msgstr ""
+msgstr "അടയ്ക്കുമ്പോൾ മാറ്റങ്ങൾ സംരക്ഷിച്ച് നിങ്ങളുടെ വർക്ക്സ്പേസിൽ പ്രയോഗിക്കും."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2165
 msgid "Done"
-msgstr ""
+msgstr "പൂർത്തിയായി"
 
 #: ../src/core/gui/sidebar/indextree/SidebarIndexPage.cpp:169
 msgid "Contents"
@@ -2922,56 +2837,55 @@ msgstr "താളിന്റെ പ്രീവ്യൂ"
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:253
 #: ../src/core/gui/sidebar/Sidebar.cpp:71
 msgid "Explorer"
-msgstr ""
+msgstr "എക്സ്പ്ലോറർ"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:136
 msgid "New board (.srb)"
-msgstr ""
+msgstr "പുതിയ ബോർഡ് (.srb)"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:138
 msgid "New Folder"
-msgstr ""
+msgstr "പുതിയ ഫോൾഡർ"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:141
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:926
 msgid "Refresh"
-msgstr ""
+msgstr "പുതുക്കുക"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:142
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:600
-#, fuzzy
 msgid "Open Folder"
-msgstr "ഫയൽ തുറക്കുക"
+msgstr "ഫോൾഡർ തുറക്കുക"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:469
 msgid "New name..."
-msgstr ""
+msgstr "പുതിയ പേര്..."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:473
 msgid "Folder name..."
-msgstr ""
+msgstr "ഫോൾഡർ പേര്..."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:473
 msgid "Board name..."
-msgstr ""
+msgstr "ബോർഡ് പേര്..."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:553
 msgid "An item with this name already exists."
-msgstr ""
+msgstr "ഈ പേരിലുള്ള ഒരു ഇനം ഇതിനകം നിലവിലുണ്ട്."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:562
-#, fuzzy, c++-format
+#, c++-format
 msgid "Unable to rename: {1}"
-msgstr "ഓഡിയോ റെക്കോർഡിങ് പ്രവർത്തിപ്പിക്കാൻ സാധിക്കുന്നില്ല {1}"
+msgstr "പേര് മാറ്റാനായില്ല: {1}"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:624
 #, c++-format
 msgid "Permanently delete \"{1}\"?"
-msgstr ""
+msgstr "\"{1}\" എന്നെന്നേക്കുമായി ഇല്ലാതാക്കണോ?"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:626
 msgid "Confirm"
-msgstr ""
+msgstr "സ്ഥിരീകരിക്കുക"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:627
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:970
@@ -2981,36 +2895,36 @@ msgid "Delete"
 msgstr "നീക്കം ചെയ്യുക"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:643
-#, fuzzy, c++-format
+#, c++-format
 msgid "Unable to delete: {1}"
-msgstr "ഫയൽ നീക്കം ചെയ്യുന്നതിൽ പരാജയപ്പെട്ടു: {1}"
+msgstr "ഇല്ലാതാക്കാനായില്ല: {1}"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:674
 msgid "Unable to paste a folder inside itself."
-msgstr ""
+msgstr "ഒരു ഫോൾഡർ അതിനുള്ളിൽ തന്നെ ഒട്ടിക്കാൻ കഴിയില്ല."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:706
-#, fuzzy, c++-format
+#, c++-format
 msgid "Unable to paste: {1}"
-msgstr "{1}-ആം താളിലേക്ക് സ്ക്രോൾ ചെയ്യുക"
+msgstr "ഒട്ടിക്കാനായില്ല: {1}"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:733
 #, c++-format
 msgid "An item named \"{1}\" already exists in this folder."
-msgstr ""
+msgstr "\"{1}\" എന്ന പേരിലുള്ള ഒരു ഇനം ഈ ഫോൾഡറിൽ ഇതിനകം ഉണ്ട്."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:745
-#, fuzzy, c++-format
+#, c++-format
 msgid "Unable to move: {1}"
-msgstr "ഓഡിയോ റെക്കോർഡിങ് പ്രവർത്തിപ്പിക്കാൻ സാധിക്കുന്നില്ല {1}"
+msgstr "നീക്കാനായില്ല: {1}"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:919
 msgid "New Board..."
-msgstr ""
+msgstr "പുതിയ ബോർഡ്..."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:920
 msgid "New Folder..."
-msgstr ""
+msgstr "പുതിയ ഫോൾഡർ..."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:923
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:959
@@ -3021,11 +2935,11 @@ msgstr "ഒട്ടിക്കുക"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:954
 msgid "New Board Here..."
-msgstr ""
+msgstr "ഇവിടെ പുതിയ ബോർഡ്..."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:955
 msgid "New Folder Here..."
-msgstr ""
+msgstr "ഇവിടെ പുതിയ ഫോൾഡർ..."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:957
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:391
@@ -3034,11 +2948,11 @@ msgstr "പകർത്തുക"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:961
 msgid "Rename..."
-msgstr ""
+msgstr "പേര് മാറ്റുക..."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:962
 msgid "Reveal in File Explorer"
-msgstr ""
+msgstr "ഫയൽ എക്സ്പ്ലോററിൽ കാണിക്കുക"
 
 #: ../src/core/gui/sidebar/Sidebar.cpp:72
 msgid "Pages & Layers"
@@ -3143,9 +3057,8 @@ msgid ""
 msgstr "ടൂൾബാർ.ഐഎൻഐ (toolbar.ini) ഫയൽ വിശകലനം ചെയ്യാൻ സാധിച്ചില്ല: {1}"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:371
-#, fuzzy
 msgid "New Board"
-msgstr "പുതിയ Sersif Board"
+msgstr "പുതിയ ബോർഡ്"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:375
 msgid "Print"
@@ -3206,7 +3119,7 @@ msgstr "പിന്നോട്ട്"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:426
 msgid "Jump back"
-msgstr ""
+msgstr "പിന്നോട്ട് പോകുക"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:427
 msgid "Go to page"
@@ -3214,7 +3127,7 @@ msgstr "താളിലേക്ക് പോകുക"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:429
 msgid "Jump forward"
-msgstr ""
+msgstr "മുന്നോട്ട് പോകുക"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:430
 msgid "Next"
@@ -3253,28 +3166,24 @@ msgid "Standard"
 msgstr ""
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:460
-#, fuzzy
 msgid "Delete Stroke"
-msgstr "സ്ട്രോക്ക് നീക്കം ചെയ്യുക"
+msgstr "വര നീക്കം ചെയ്യുക"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:466
 msgid "Solid Line"
-msgstr ""
+msgstr "നേർരേഖ"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:468
-#, fuzzy
 msgid "Dashed Line"
-msgstr "ലൈൻ വരയ്ക്കുക"
+msgstr "ഡാഷ് രേഖ"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:470
-#, fuzzy
 msgid "Dash-Dot Line"
-msgstr "ലൈൻ വരയ്ക്കുക"
+msgstr "ഡാഷ്-ഡോട്ട് രേഖ"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:472
-#, fuzzy
 msgid "Dotted Line"
-msgstr "ഡോട്ട് ഇട്ടത്"
+msgstr "ഡോട്ട് രേഖ"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:479
 msgid "Add/Edit Link"
@@ -3337,19 +3246,19 @@ msgstr "വസ്തു പ്രവർത്തിപ്പിക്കുക"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:524
 msgid "Justify text"
-msgstr ""
+msgstr "ടെക്സ്റ്റ് ഇരുവശവും ക്രമീകരിക്കുക"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:526
 msgid "Align text to the left"
-msgstr ""
+msgstr "ടെക്സ്റ്റ് ഇടത്തോട്ട് ക്രമീകരിക്കുക"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:528
 msgid "Center text"
-msgstr ""
+msgstr "ടെക്സ്റ്റ് മധ്യത്തിൽ ക്രമീകരിക്കുക"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:530
 msgid "Align text to the right"
-msgstr ""
+msgstr "ടെക്സ്റ്റ് വലത്തോട്ട് ക്രമീകരിക്കുക"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:533
 msgid "Record Audio / Stop Recording"
@@ -5320,3 +5229,1139 @@ msgstr ""
 #: ../resources-templates/ma.sersifacademie.sersifboard.xml.in:16
 msgid "Sersif Board page template file"
 msgstr ""
+
+#: src/core/control/settings/SettingsEnums.cpp:86
+msgid "Fluent Emoji"
+msgstr "Fluent Emoji"
+
+#: src/core/control/settings/SettingsEnums.cpp:87
+msgid "Vibrant glossy full-color emoji and studio icons"
+msgstr "തിളക്കമാർന്ന പൂർണ്ണ വർണ്ണ ഇമോജിയും സ്റ്റുഡിയോ ഐക്കണുകളും"
+
+#: src/core/control/settings/SettingsEnums.cpp:88
+msgid "Apple SF Pro"
+msgstr "Apple SF Pro"
+
+#: src/core/control/settings/SettingsEnums.cpp:88
+msgid "SF Style"
+msgstr "SF ശൈലി"
+
+#: src/core/control/settings/SettingsEnums.cpp:89
+msgid "Clean Apple SF Symbols-inspired geometric icons"
+msgstr "Apple SF Symbols-ൽ നിന്ന് പ്രചോദനം ഉൾക്കൊണ്ട വൃത്തിയുള്ള ജ്യാമിതീയ ഐക്കണുകൾ"
+
+#: src/core/control/settings/SettingsEnums.cpp:90
+msgid "Studio Color"
+msgstr "സ്റ്റുഡിയോ വർണ്ണം"
+
+#: src/core/control/settings/SettingsEnums.cpp:90
+msgid "Duotone"
+msgstr "ഡ്യുവോടോൺ"
+
+#: src/core/control/settings/SettingsEnums.cpp:91
+msgid "Bold flat modern geometric vector icons with duotone fills"
+msgstr "ഡ്യുവോടോൺ നിറങ്ങളോടുകൂടിയ കട്ടിയുള്ള ഫ്ലാറ്റ് ആധുനിക ജ്യാമിതീയ വെക്റ്റർ ഐക്കണുകൾ"
+
+#: src/core/control/settings/SettingsEnums.cpp:92
+msgid "Minimal Line"
+msgstr "ലളിത രേഖ"
+
+#: src/core/control/settings/SettingsEnums.cpp:92
+msgid "Outline"
+msgstr "ഔട്ട്‌ലൈൻ"
+
+#: src/core/control/settings/SettingsEnums.cpp:93
+msgid "Ultra-clean 2px technical blueprint outline icons"
+msgstr "അതിവൃത്തിയുള്ള 2px സാങ്കേതിക ബ്ലൂപ്രിന്റ് ഔട്ട്‌ലൈൻ ഐക്കണുകൾ"
+
+#: src/core/control/settings/SettingsEnums.cpp:94
+msgid "Playful Emoji"
+msgstr "രസകരമായ ഇമോജി"
+
+#: src/core/control/settings/SettingsEnums.cpp:94
+msgid "Classroom"
+msgstr "ക്ലാസ്സ്‌റൂം"
+
+#: src/core/control/settings/SettingsEnums.cpp:95
+msgid "Warm classroom-friendly sticker and badge emoji icons"
+msgstr "ക്ലാസ്സ്‌റൂമിന് അനുയോജ്യമായ സ്റ്റിക്കർ, ബാഡ്ജ് ഇമോജി ഐക്കണുകൾ"
+
+#: src/core/control/BoardTemplateCatalog.cpp:9
+msgid "Greenboard"
+msgstr "ഗ്രീൻബോർഡ്"
+
+#: src/core/control/BoardTemplateCatalog.cpp:10
+msgid "Classic green chalkboard"
+msgstr "ക്ലാസിക് പച്ച ചോക്ക്ബോർഡ്"
+
+#: src/core/control/BoardTemplateCatalog.cpp:19
+msgid "Blackboard"
+msgstr "ബ്ലാക്ക്ബോർഡ്"
+
+#: src/core/control/BoardTemplateCatalog.cpp:20
+msgid "Dark slate chalkboard"
+msgstr "ഇരുണ്ട സ്ലേറ്റ് ചോക്ക്ബോർഡ്"
+
+#: src/core/control/BoardTemplateCatalog.cpp:29
+msgid "Scientific Grid"
+msgstr "ശാസ്ത്രീയ ഗ്രിഡ്"
+
+#: src/core/control/BoardTemplateCatalog.cpp:30
+msgid "5mm engineering & math grid"
+msgstr "5mm എഞ്ചിനീയറിംഗ് & ഗണിത ഗ്രിഡ്"
+
+#: src/core/control/BoardTemplateCatalog.cpp:39
+msgid "3D Isometric"
+msgstr "3D ഐസോമെട്രിക്"
+
+#: src/core/control/BoardTemplateCatalog.cpp:40
+msgid "Triangular 3D geometry grid"
+msgstr "ത്രികോണാകൃതിയിലുള്ള 3D ജ്യാമിതി ഗ്രിഡ്"
+
+#: src/core/control/BoardTemplateCatalog.cpp:49
+msgid "Lined"
+msgstr "വരകളുള്ളത്"
+
+#: src/core/control/BoardTemplateCatalog.cpp:50
+msgid "Ruled notebook with margin"
+msgstr "മാർജിനോടുകൂടിയ വരയിട്ട നോട്ട്ബുക്ക്"
+
+#: src/core/control/BoardTemplateCatalog.cpp:60
+msgid "Minimal 5mm dot matrix"
+msgstr "ലളിതമായ 5mm ഡോട്ട് മാട്രിക്സ്"
+
+#: src/core/control/BoardTemplateCatalog.cpp:70
+msgid "Clean bright studio surface"
+msgstr "വൃത്തിയുള്ള തിളക്കമാർന്ന സ്റ്റുഡിയോ പ്രതലം"
+
+#: src/core/control/Control.cpp:3281
+msgid "Sersif Board is up to date"
+msgstr "Sersif Board ഏറ്റവും പുതിയ പതിപ്പാണ്"
+
+#: src/core/control/Control.cpp:3282
+#, c++-format
+msgid "You are running the latest version ({1})."
+msgstr "നിങ്ങൾ ഏറ്റവും പുതിയ പതിപ്പാണ് ({1}) ഉപയോഗിക്കുന്നത്."
+
+#: src/core/control/Control.cpp:3286
+msgid "Update Check Failed"
+msgstr "അപ്ഡേറ്റ് പരിശോധന പരാജയപ്പെട്ടു"
+
+#: src/core/control/Control.cpp:3287
+#, c++-format
+msgid "Could not check for updates: {1}"
+msgstr "അപ്ഡേറ്റുകൾ പരിശോധിക്കാൻ കഴിഞ്ഞില്ല: {1}"
+
+#: src/core/gui/dialog/LanguageConfigGui.cpp:717
+msgid "Search languages..."
+msgstr "ഭാഷകൾ തിരയുക..."
+
+#: src/core/gui/dialog/LanguageConfigGui.cpp:720
+msgid "No matching language"
+msgstr "പൊരുത്തപ്പെടുന്ന ഭാഷയില്ല"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:16
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:19
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:22
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:24
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:27
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:29
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:32
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:35
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:38
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:40
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:43
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:45
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:47
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:50
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:52
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:54
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:56
+msgid "Writing & Ink"
+msgstr "എഴുത്തും മഷിയും"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:17
+msgid "Draw smooth freehand ink strokes with pressure and stabilizer support"
+msgstr "മർദ്ദവും സ്റ്റെബിലൈസർ പിന്തുണയുമുള്ള സുഗമമായ ഫ്രീഹാൻഡ് മഷി വരകൾ വരയ്ക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:20
+msgid "Set the pen stroke style to a solid continuous line"
+msgstr "പേന വരയുടെ ശൈലി തുടർച്ചയായ നേർരേഖയാക്കി സജ്ജമാക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:23
+msgid "Set the pen stroke style to evenly spaced dashes"
+msgstr "പേന വരയുടെ ശൈലി തുല്യ അകലത്തിലുള്ള ഡാഷുകളാക്കി സജ്ജമാക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:25
+msgid "Set the pen stroke style to alternating dashes and dots"
+msgstr "പേന വരയുടെ ശൈലി ഇടവിട്ടുള്ള ഡാഷുകളും കുത്തുകളുമാക്കി സജ്ജമാക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:28
+msgid "Set the pen stroke style to a dotted pattern"
+msgstr "പേന വരയുടെ ശൈലി കുത്തുകളുള്ള പാറ്റേണാക്കി സജ്ജമാക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:30
+msgid "Highlight text and diagrams with semi-transparent ink"
+msgstr "അർദ്ധ-സുതാര്യ മഷി ഉപയോഗിച്ച് വാചകവും ചിത്രങ്ങളും ഹൈലൈറ്റ് ചെയ്യുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:32
+msgid "Laser Pointer"
+msgstr "ലേസർ പോയിന്റർ"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:33
+msgid "Temporary fading pointer trail for live presentations"
+msgstr "തത്സമയ അവതരണങ്ങൾക്കായി താൽക്കാലികമായി മങ്ങുന്ന പോയിന്റർ പാത"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:36
+msgid "Erase parts of strokes or delete entire strokes at once"
+msgstr "വരകളുടെ ഭാഗങ്ങൾ മായ്ക്കുകയോ മുഴുവൻ വരകളും ഒറ്റയടിക്ക് നീക്കം ചെയ്യുകയോ ചെയ്യുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:39
+msgid "Toggle interior color fill for closed strokes and shapes"
+msgstr "അടഞ്ഞ വരകൾക്കും രൂപങ്ങൾക്കും ഉള്ളിലെ നിറം നിറയ്ക്കൽ മാറ്റുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:41
+msgid "Adjust the transparency level of filled strokes and highlights"
+msgstr "നിറം നിറച്ച വരകളുടെയും ഹൈലൈറ്റുകളുടെയും സുതാര്യത ക്രമീകരിക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:44
+msgid "Switch active tool to extra-thin stroke width"
+msgstr "സജീവ ഉപകരണം അതിനേർത്ത വര വീതിയിലേക്ക് മാറ്റുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:45
+msgid "Switch active tool to fine stroke width"
+msgstr "സജീവ ഉപകരണം നേർത്ത വര വീതിയിലേക്ക് മാറ്റുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:48
+msgid "Switch active tool to balanced medium stroke width"
+msgstr "സജീവ ഉപകരണം സന്തുലിത ഇടത്തരം വര വീതിയിലേക്ക് മാറ്റുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:50
+msgid "Switch active tool to bold thick stroke width"
+msgstr "സജീവ ഉപകരണം കട്ടിയുള്ള വര വീതിയിലേക്ക് മാറ്റുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:53
+msgid "Switch active tool to extra-thick stroke width"
+msgstr "സജീവ ഉപകരണം അതികട്ടിയുള്ള വര വീതിയിലേക്ക് മാറ്റുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:54
+msgid "Custom Color Picker"
+msgstr "ഇഷ്ടാനുസൃത വർണ്ണ സെലക്ടർ"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:55
+msgid "Open the full color chooser dialog for any custom ink color"
+msgstr "ഏതൊരു ഇഷ്ടാനുസൃത മഷി നിറത്തിനും പൂർണ്ണ വർണ്ണ ഡയലോഗ് തുറക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:57
+msgid "Quickly restore your configured default writing tool preset"
+msgstr "ക്രമീകരിച്ച ഡിഫോൾട്ട് എഴുത്ത് ഉപകരണ പ്രീസെറ്റ് വേഗത്തിൽ പുനഃസ്ഥാപിക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:63
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:66
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:69
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:71
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:73
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:75
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:77
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:80
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:83
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:85
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:88
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:91
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:94
+msgid "Shapes, Geometry & Snapping"
+msgstr "രൂപങ്ങൾ, ജ്യാമിതി & സ്നാപ്പിംഗ്"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:63
+msgid "Shapes & Drawing Mode"
+msgstr "രൂപങ്ങളും വരയ്ക്കൽ മോഡും"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:64
+msgid "Dropdown selector for rectangles, ellipses, arrows, lines, and splines"
+msgstr "ചതുരങ്ങൾ, ദീർഘവൃത്തങ്ങൾ, അമ്പടയാളങ്ങൾ, രേഖകൾ, സ്പ്ലൈൻ എന്നിവയ്ക്കുള്ള ഡ്രോപ്പ്ഡൗൺ സെലക്ടർ"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:67
+msgid "Automatically convert rough hand-drawn shapes into crisp geometry"
+msgstr "കൈകൊണ്ട് വരച്ച പരുക്കൻ രൂപങ്ങളെ സ്വയമേവ കൃത്യമായ ജ്യാമിതിയാക്കി മാറ്റുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:69
+msgid "Ruler / Straight Line"
+msgstr "റൂളർ / നേർരേഖ"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:70
+msgid "Draw perfectly straight ruled lines between two points"
+msgstr "രണ്ട് ബിന്ദുക്കൾക്കിടയിൽ കൃത്യമായ നേർരേഖകൾ വരയ്ക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:71
+msgid "Rectangle"
+msgstr "ചതുരം"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:72
+msgid "Draw clean axis-aligned rectangles and squares"
+msgstr "അക്ഷത്തിന് നേരെയുള്ള വൃത്തിയുള്ള ദീർഘചതുരങ്ങളും സമചതുരങ്ങളും വരയ്ക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:73
+msgid "Ellipse / Circle"
+msgstr "ദീർഘവൃത്തം / വൃത്തം"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:74
+msgid "Draw smooth ellipses and circles on the board"
+msgstr "ബോർഡിൽ സുഗമമായ ദീർഘവൃത്തങ്ങളും വൃത്തങ്ങളും വരയ്ക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:76
+msgid "Draw single-headed directional arrows for diagrams"
+msgstr "ഡയഗ്രമുകൾക്കായി ഒറ്റത്തലയുള്ള ദിശാ അമ്പടയാളങ്ങൾ വരയ്ക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:77
+msgid "Double Arrow"
+msgstr "ഇരട്ട അമ്പടയാളം"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:78
+msgid "Draw double-headed arrows showing spans or bidirectional links"
+msgstr "ഇടവേളകളോ ഇരുവഴി ബന്ധങ്ങളോ കാണിക്കുന്ന ഇരട്ടത്തല അമ്പടയാളങ്ങൾ വരയ്ക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:80
+msgid "Coordinate System"
+msgstr "നിർദ്ദേശാങ്ക വ്യവസ്ഥ"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:81
+msgid "Insert perpendicular X/Y coordinate axes with one drag"
+msgstr "ഒരൊറ്റ വലിക്കലിലൂടെ ലംബമായ X/Y നിർദ്ദേശാങ്ക അക്ഷങ്ങൾ ചേർക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:83
+msgid "Spline Curve"
+msgstr "സ്പ്ലൈൻ വക്രം"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:84
+msgid "Construct smooth multi-point Bezier spline curves"
+msgstr "സുഗമമായ മൾട്ടി-പോയിന്റ് ബെസിയർ സ്പ്ലൈൻ വക്രങ്ങൾ നിർമ്മിക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:85
+msgid "Setsquare & Protractor"
+msgstr "സെറ്റ്സ്ക്വയറും പ്രൊട്രാക്ടറും"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:86
+msgid "On-canvas ruler, setsquare, and protractor overlay for precise angles"
+msgstr "കൃത്യമായ കോണുകൾക്കായി ക്യാൻവാസിൽ റൂളർ, സെറ്റ്സ്ക്വയർ, പ്രൊട്രാക്ടർ ഓവർലേ"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:88
+msgid "Geometry Compass"
+msgstr "ജ്യാമിതി കോമ്പസ്"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:89
+msgid "On-canvas compass overlay for drawing exact arcs and circles"
+msgstr "കൃത്യമായ ചാപങ്ങളും വൃത്തങ്ങളും വരയ്ക്കാൻ ക്യാൻവാസിൽ കോമ്പസ് ഓവർലേ"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:92
+msgid "Snap rotated selections and geometry guides to standard angles"
+msgstr "തിരിച്ച തിരഞ്ഞെടുപ്പുകളും ജ്യാമിതി ഗൈഡുകളും സാധാരണ കോണുകളിലേക്ക് സ്നാപ്പ് ചെയ്യുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:95
+msgid "Snap drawn points and moved objects to the background grid"
+msgstr "വരച്ച ബിന്ദുക്കളും നീക്കിയ വസ്തുക്കളും പശ്ചാത്തല ഗ്രിഡിലേക്ക് സ്നാപ്പ് ചെയ്യുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:101
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:104
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:107
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:109
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:112
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:115
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:118
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:121
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:123
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:126
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:129
+msgid "Selection, PDF & Space"
+msgstr "തിരഞ്ഞെടുക്കൽ, PDF & ഇടം"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:101
+msgid "Selection Modes"
+msgstr "തിരഞ്ഞെടുക്കൽ മോഡുകൾ"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:102
+msgid "Dropdown selector for rectangle, lasso, multi-layer, and object selection"
+msgstr "ചതുരം, ലാസോ, മൾട്ടി-ലെയർ, വസ്തു തിരഞ്ഞെടുക്കലിനുള്ള ഡ്രോപ്പ്ഡൗൺ സെലക്ടർ"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:105
+msgid "Select strokes and elements inside a rectangular region"
+msgstr "ചതുരാകൃതിയിലുള്ള പ്രദേശത്തിനുള്ളിലെ വരകളും ഘടകങ്ങളും തിരഞ്ഞെടുക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:107
+msgid "Select Region (Lasso)"
+msgstr "പ്രദേശം തിരഞ്ഞെടുക്കുക (ലാസോ)"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:108
+msgid "Draw a freeform lasso boundary to select elements"
+msgstr "ഘടകങ്ങൾ തിരഞ്ഞെടുക്കാൻ സ്വതന്ത്ര ലാസോ അതിർത്തി വരയ്ക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:110
+msgid "Select elements across all visible layers inside a rectangle"
+msgstr "ചതുരത്തിനുള്ളിലെ ദൃശ്യമായ എല്ലാ പാളികളിലുമുള്ള ഘടകങ്ങൾ തിരഞ്ഞെടുക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:112
+msgid "Select Multi-Layer Lasso"
+msgstr "മൾട്ടി-ലെയർ ലാസോ തിരഞ്ഞെടുക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:113
+msgid "Freeform lasso selection spanning all visible layers"
+msgstr "ദൃശ്യമായ എല്ലാ പാളികളിലും വ്യാപിക്കുന്ന സ്വതന്ത്ര ലാസോ തിരഞ്ഞെടുക്കൽ"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:116
+msgid "Click to select individual images, text boxes, or shapes"
+msgstr "വ്യക്തിഗത ചിത്രങ്ങളോ ടെക്സ്റ്റ് ബോക്സുകളോ രൂപങ്ങളോ തിരഞ്ഞെടുക്കാൻ ക്ലിക്ക് ചെയ്യുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:119
+msgid "Insert or remove vertical space by shifting strokes down or up"
+msgstr "വരകൾ താഴോട്ടോ മുകളിലോട്ടോ നീക്കി ലംബ ഇടം ചേർക്കുകയോ നീക്കം ചെയ്യുകയോ ചെയ്യുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:121
+msgid "Hand / Pan"
+msgstr "കൈ / പാൻ"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:122
+msgid "Pan and scroll around the canvas without drawing"
+msgstr "വരയ്ക്കാതെ ക്യാൻവാസിലൂടെ നീക്കുകയും സ്ക്രോൾ ചെയ്യുകയും ചെയ്യുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:123
+msgid "PDF Text Selection"
+msgstr "PDF ടെക്സ്റ്റ് തിരഞ്ഞെടുക്കൽ"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:124
+msgid "Dropdown to select linear or rectangular text from PDF backgrounds"
+msgstr "PDF പശ്ചാത്തലങ്ങളിൽ നിന്ന് രേഖീയമോ ചതുരാകൃതിയിലുള്ളതോ ആയ ടെക്സ്റ്റ് തിരഞ്ഞെടുക്കാനുള്ള ഡ്രോപ്പ്ഡൗൺ"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:127
+msgid "Highlight and copy text linearly from an underlying PDF page"
+msgstr "താഴെയുള്ള PDF പേജിൽ നിന്ന് രേഖീയമായി ടെക്സ്റ്റ് ഹൈലൈറ്റ് ചെയ്ത് പകർത്തുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:130
+msgid "Select PDF text enclosed within a rectangular area"
+msgstr "ചതുരാകൃതിയിലുള്ള പ്രദേശത്തിനുള്ളിലെ PDF ടെക്സ്റ്റ് തിരഞ്ഞെടുക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:136
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:139
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:142
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:144
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:146
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:148
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:150
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:152
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:154
+msgid "Content, Text & LaTeX"
+msgstr "ഉള്ളടക്കം, ടെക്സ്റ്റ് & LaTeX"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:136
+msgid "Text Box"
+msgstr "ടെക്സ്റ്റ് ബോക്സ്"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:137
+msgid "Insert and edit formatted text annotations on the board"
+msgstr "ബോർഡിൽ ഫോർമാറ്റ് ചെയ്ത ടെക്സ്റ്റ് കുറിപ്പുകൾ ചേർക്കുകയും എഡിറ്റ് ചെയ്യുകയും ചെയ്യുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:139
+msgid "LaTeX Formula"
+msgstr "LaTeX സൂത്രവാക്യം"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:140
+msgid "Render mathematical equations and formulas using LaTeX"
+msgstr "LaTeX ഉപയോഗിച്ച് ഗണിത സമവാക്യങ്ങളും സൂത്രവാക്യങ്ങളും റെൻഡർ ചെയ്യുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:142
+msgid "Insert Image"
+msgstr "ചിത്രം ചേർക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:143
+msgid "Place PNG, JPEG, or SVG images onto the current page"
+msgstr "നിലവിലെ പേജിലേക്ക് PNG, JPEG, അല്ലെങ്കിൽ SVG ചിത്രങ്ങൾ ചേർക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:144
+msgid "Insert Link"
+msgstr "ലിങ്ക് ചേർക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:145
+msgid "Attach clickable internal page or web hyperlinks"
+msgstr "ക്ലിക്ക് ചെയ്യാവുന്ന ആന്തരിക പേജ് അല്ലെങ്കിൽ വെബ് ഹൈപ്പർലിങ്കുകൾ ചേർക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:146
+msgid "Font Selector"
+msgstr "ഫോണ്ട് സെലക്ടർ"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:147
+msgid "Choose font family and size for text annotations"
+msgstr "ടെക്സ്റ്റ് കുറിപ്പുകൾക്കായി ഫോണ്ട് കുടുംബവും വലുപ്പവും തിരഞ്ഞെടുക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:148
+msgid "Align Text Left"
+msgstr "ടെക്സ്റ്റ് ഇടത്തോട്ട് ക്രമീകരിക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:149
+msgid "Left-align paragraphs in the active text box"
+msgstr "സജീവ ടെക്സ്റ്റ് ബോക്സിലെ ഖണ്ഡികകൾ ഇടത്തോട്ട് ക്രമീകരിക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:150
+msgid "Center Text"
+msgstr "ടെക്സ്റ്റ് മധ്യത്തിൽ ക്രമീകരിക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:151
+msgid "Center-align paragraphs in the active text box"
+msgstr "സജീവ ടെക്സ്റ്റ് ബോക്സിലെ ഖണ്ഡികകൾ മധ്യത്തിൽ ക്രമീകരിക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:152
+msgid "Align Text Right"
+msgstr "ടെക്സ്റ്റ് വലത്തോട്ട് ക്രമീകരിക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:153
+msgid "Right-align paragraphs in the active text box"
+msgstr "സജീവ ടെക്സ്റ്റ് ബോക്സിലെ ഖണ്ഡികകൾ വലത്തോട്ട് ക്രമീകരിക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:154
+msgid "Justify Text"
+msgstr "ടെക്സ്റ്റ് ഇരുവശവും ക്രമീകരിക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:155
+msgid "Justify text evenly across the width of the text box"
+msgstr "ടെക്സ്റ്റ് ബോക്സിന്റെ വീതിയിൽ ടെക്സ്റ്റ് തുല്യമായി ക്രമീകരിക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:161
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:164
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:167
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:169
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:171
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:173
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:175
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:177
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:180
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:183
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:185
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:187
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:189
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:191
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:194
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:196
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:199
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:202
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:205
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:207
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:210
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:212
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:215
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:217
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:220
+msgid "View, Navigation & Pages"
+msgstr "കാഴ്ച, നാവിഗേഷൻ & പേജുകൾ"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:161
+msgid "Page Number Spinner"
+msgstr "പേജ് നമ്പർ സ്പിന്നർ"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:162
+msgid "Display current page count and jump directly to any page number"
+msgstr "നിലവിലെ പേജ് എണ്ണം കാണിക്കുകയും ഏത് പേജ് നമ്പറിലേക്കും നേരിട്ട് പോകുകയും ചെയ്യുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:164
+msgid "Layer Selector"
+msgstr "ലെയർ സെലക്ടർ"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:165
+msgid "Switch active drawing layer and toggle layer visibility"
+msgstr "സജീവ വരയ്ക്കൽ പാളി മാറ്റുകയും പാളി ദൃശ്യത മാറ്റുകയും ചെയ്യുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:167
+msgid "First Page"
+msgstr "ആദ്യ പേജ്"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:168
+msgid "Jump to the first page of the board"
+msgstr "ബോർഡിന്റെ ആദ്യ പേജിലേക്ക് പോകുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:169
+msgid "Previous Page"
+msgstr "മുൻ പേജ്"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:170
+msgid "Navigate to the previous page"
+msgstr "മുൻ പേജിലേക്ക് പോകുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:171
+msgid "Next Page"
+msgstr "അടുത്ത പേജ്"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:172
+msgid "Navigate to the next page"
+msgstr "അടുത്ത പേജിലേക്ക് പോകുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:173
+msgid "Last Page"
+msgstr "അവസാന പേജ്"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:174
+msgid "Jump to the last page of the board"
+msgstr "ബോർഡിന്റെ അവസാന പേജിലേക്ക് പോകുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:176
+msgid "Open a quick dialog to jump to a specific page number"
+msgstr "ഒരു പ്രത്യേക പേജ് നമ്പറിലേക്ക് പോകാൻ വേഗത്തിലുള്ള ഡയലോഗ് തുറക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:177
+msgid "Next Annotated Page"
+msgstr "കുറിപ്പുകളുള്ള അടുത്ത പേജ്"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:178
+msgid "Jump to the next page that contains ink or annotations"
+msgstr "മഷിയോ കുറിപ്പുകളോ അടങ്ങിയ അടുത്ത പേജിലേക്ക് പോകുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:180
+msgid "Navigate Back"
+msgstr "പിന്നോട്ട് പോകുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:181
+msgid "Return to the previous location in navigation history"
+msgstr "നാവിഗേഷൻ ചരിത്രത്തിലെ മുൻ സ്ഥാനത്തേക്ക് മടങ്ങുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:183
+msgid "Navigate Forward"
+msgstr "മുന്നോട്ട് പോകുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:184
+msgid "Step forward in navigation history"
+msgstr "നാവിഗേഷൻ ചരിത്രത്തിൽ ഒരു പടി മുന്നോട്ട് പോകുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:185
+msgid "Previous Layer"
+msgstr "മുൻ പാളി"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:186
+msgid "Activate the layer below the current layer"
+msgstr "നിലവിലെ പാളിക്ക് താഴെയുള്ള പാളി സജീവമാക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:187
+msgid "Next Layer"
+msgstr "അടുത്ത പാളി"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:188
+msgid "Activate the layer above the current layer"
+msgstr "നിലവിലെ പാളിക്ക് മുകളിലുള്ള പാളി സജീവമാക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:189
+msgid "Top Layer"
+msgstr "ഏറ്റവും മുകളിലെ പാളി"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:190
+msgid "Jump directly to the topmost layer on the page"
+msgstr "പേജിലെ ഏറ്റവും മുകളിലുള്ള പാളിയിലേക്ക് നേരിട്ട് പോകുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:191
+msgid "Insert Page"
+msgstr "പേജ് ചേർക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:192
+msgid "Insert a new blank or templated page after the current page"
+msgstr "നിലവിലെ പേജിന് ശേഷം പുതിയ ശൂന്യമായതോ ടെംപ്ലേറ്റ് ചെയ്തതോ ആയ പേജ് ചേർക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:194
+msgid "Delete Page"
+msgstr "പേജ് നീക്കം ചെയ്യുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:195
+msgid "Remove the current page from the document"
+msgstr "രേഖയിൽ നിന്ന് നിലവിലെ പേജ് നീക്കം ചെയ്യുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:196
+msgid "Paired Pages"
+msgstr "ജോഡി പേജുകൾ"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:197
+msgid "Display two pages side by side like an open notebook"
+msgstr "തുറന്ന നോട്ട്ബുക്ക് പോലെ രണ്ട് പേജുകൾ അടുത്തടുത്ത് കാണിക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:199
+msgid "Presentation Mode"
+msgstr "അവതരണ മോഡ്"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:200
+msgid "Switch to clean distraction-free presentation layout"
+msgstr "ശ്രദ്ധ തിരിക്കാത്ത വൃത്തിയുള്ള അവതരണ ലേഔട്ടിലേക്ക് മാറുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:202
+#: src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:639
+msgid "Spotlight Mode"
+msgstr "സ്പോട്ട്ലൈറ്റ് മോഡ്"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:203
+msgid "Dim the board around the cursor to highlight focus areas"
+msgstr "ശ്രദ്ധാകേന്ദ്രങ്ങൾ എടുത്തുകാണിക്കാൻ കഴ്സറിന് ചുറ്റുമുള്ള ബോർഡ് മങ്ങിക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:205
+msgid "Zoom 100%"
+msgstr "സൂം 100%"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:206
+msgid "Reset canvas magnification to actual 100% scale"
+msgstr "ക്യാൻവാസ് വലുപ്പം യഥാർത്ഥ 100% സ്കെയിലിലേക്ക് പുനഃസജ്ജമാക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:207
+msgid "Zoom Fit to Screen"
+msgstr "സ്ക്രീനിന് അനുയോജ്യമായി സൂം ചെയ്യുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:208
+msgid "Automatically fit the page width within the viewport"
+msgstr "വ്യൂപോർട്ടിനുള്ളിൽ പേജ് വീതി സ്വയമേവ ക്രമീകരിക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:211
+msgid "Decrease canvas zoom level by one step"
+msgstr "ക്യാൻവാസ് സൂം നില ഒരു പടി കുറയ്ക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:213
+msgid "Continuous interactive slider for smooth zoom control"
+msgstr "സുഗമമായ സൂം നിയന്ത്രണത്തിനായുള്ള തുടർച്ചയായ ഇന്ററാക്ടീവ് സ്ലൈഡർ"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:216
+msgid "Increase canvas zoom level by one step"
+msgstr "ക്യാൻവാസ് സൂം നില ഒരു പടി കൂട്ടുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:218
+msgid "Toggle fullscreen mode with floating presenter dock"
+msgstr "ഫ്ലോട്ടിംഗ് പ്രെസന്റർ ഡോക്കിനൊപ്പം ഫുൾസ്ക്രീൻ മോഡ് മാറ്റുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:220
+msgid "Toggle Sidebar"
+msgstr "സൈഡ്ബാർ മാറ്റുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:221
+msgid "Show or hide the explorer, pages, and layers sidebar"
+msgstr "എക്സ്പ്ലോറർ, പേജുകൾ, പാളികൾ സൈഡ്ബാർ കാണിക്കുകയോ മറയ്ക്കുകയോ ചെയ്യുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:227
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:229
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:232
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:234
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:237
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:239
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:241
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:243
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:245
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:247
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:249
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:251
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:253
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:256
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:258
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:261
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:264
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:267
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:269
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:272
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:275
+msgid "File, Edit & Audio"
+msgstr "ഫയൽ, എഡിറ്റ് & ഓഡിയോ"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:228
+msgid "Create a new blank board document"
+msgstr "പുതിയ ശൂന്യ ബോർഡ് രേഖ സൃഷ്ടിക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:229
+msgid "Open File"
+msgstr "ഫയൽ തുറക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:230
+msgid "Open an existing .srb, .xopp, .xoj, or PDF document"
+msgstr "നിലവിലുള്ള .srb, .xopp, .xoj, അല്ലെങ്കിൽ PDF രേഖ തുറക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:233
+msgid "Save changes to the active board document"
+msgstr "സജീവ ബോർഡ് രേഖയിലേക്കുള്ള മാറ്റങ്ങൾ സംരക്ഷിക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:235
+msgid "Export the current board and annotations as a PDF file"
+msgstr "നിലവിലെ ബോർഡും കുറിപ്പുകളും PDF ഫയലായി എക്സ്പോർട്ട് ചെയ്യുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:238
+msgid "Print the current document pages"
+msgstr "നിലവിലെ രേഖയുടെ പേജുകൾ പ്രിന്റ് ചെയ്യുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:240
+msgid "Revert the most recent drawing or editing action"
+msgstr "ഏറ്റവും പുതിയ വരയ്ക്കൽ അല്ലെങ്കിൽ എഡിറ്റിംഗ് പ്രവൃത്തി പഴയപടിയാക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:242
+msgid "Reapply an undone drawing or editing action"
+msgstr "പഴയപടിയാക്കിയ വരയ്ക്കൽ അല്ലെങ്കിൽ എഡിറ്റിംഗ് പ്രവൃത്തി വീണ്ടും ചെയ്യുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:244
+msgid "Cut the active selection to the clipboard"
+msgstr "സജീവ തിരഞ്ഞെടുപ്പ് ക്ലിപ്പ്ബോർഡിലേക്ക് മുറിക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:246
+msgid "Copy the active selection to the clipboard"
+msgstr "സജീവ തിരഞ്ഞെടുപ്പ് ക്ലിപ്പ്ബോർഡിലേക്ക് പകർത്തുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:248
+msgid "Paste strokes, text, or images from the clipboard"
+msgstr "ക്ലിപ്പ്ബോർഡിൽ നിന്ന് വരകളോ ടെക്സ്റ്റോ ചിത്രങ്ങളോ ഒട്ടിക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:250
+msgid "Find text within PDF backgrounds and text annotations"
+msgstr "PDF പശ്ചാത്തലങ്ങളിലും ടെക്സ്റ്റ് കുറിപ്പുകളിലും ടെക്സ്റ്റ് കണ്ടെത്തുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:251
+msgid "Delete Selection"
+msgstr "തിരഞ്ഞെടുത്തത് നീക്കം ചെയ്യുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:252
+msgid "Delete the currently selected objects or strokes"
+msgstr "നിലവിൽ തിരഞ്ഞെടുത്ത വസ്തുക്കളോ വരകളോ നീക്കം ചെയ്യുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:254
+msgid "Toggle finger touch input between drawing and panning"
+msgstr "വിരൽ സ്പർശന ഇൻപുട്ട് വരയ്ക്കുന്നതിനും പാൻ ചെയ്യുന്നതിനും ഇടയിൽ മാറ്റുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:257
+msgid "Switch or manage saved toolbar layout presets"
+msgstr "സംരക്ഷിച്ച ടൂൾബാർ ലേഔട്ട് പ്രീസെറ്റുകൾ മാറ്റുകയോ നിയന്ത്രിക്കുകയോ ചെയ്യുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:259
+msgid "Open drag-and-drop toolbar customization dialog"
+msgstr "ഡ്രാഗ്-ആൻഡ്-ഡ്രോപ്പ് ടൂൾബാർ ഇഷ്ടാനുസൃതമാക്കൽ ഡയലോഗ് തുറക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:261
+msgid "Record Audio"
+msgstr "ഓഡിയോ റെക്കോർഡ് ചെയ്യുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:262
+msgid "Start or stop synchronized voice recording for notes"
+msgstr "കുറിപ്പുകൾക്കായി സിൻക്രൊണൈസ് ചെയ്ത ശബ്ദ റെക്കോർഡിംഗ് ആരംഭിക്കുകയോ നിർത്തുകയോ ചെയ്യുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:264
+msgid "Pause / Resume Audio"
+msgstr "ഓഡിയോ താൽക്കാലികമായി നിർത്തുക / തുടരുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:265
+msgid "Pause or resume playback of recorded audio notes"
+msgstr "റെക്കോർഡ് ചെയ്ത ഓഡിയോ കുറിപ്പുകളുടെ പ്ലേബാക്ക് നിർത്തുകയോ തുടരുകയോ ചെയ്യുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:267
+msgid "Stop Audio Playback"
+msgstr "ഓഡിയോ പ്ലേബാക്ക് നിർത്തുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:268
+msgid "Stop active audio note playback"
+msgstr "സജീവ ഓഡിയോ കുറിപ്പ് പ്ലേബാക്ക് നിർത്തുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:269
+msgid "Seek Audio Backwards"
+msgstr "ഓഡിയോ പിന്നോട്ട് നീക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:270
+msgid "Jump backwards in the current audio recording"
+msgstr "നിലവിലെ ഓഡിയോ റെക്കോർഡിംഗിൽ പിന്നോട്ട് പോകുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:272
+msgid "Seek Audio Forwards"
+msgstr "ഓഡിയോ മുന്നോട്ട് നീക്കുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:273
+msgid "Jump forwards in the current audio recording"
+msgstr "നിലവിലെ ഓഡിയോ റെക്കോർഡിംഗിൽ മുന്നോട്ട് പോകുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:275
+msgid "Play Audio Object"
+msgstr "ഓഡിയോ ഒബ്ജക്റ്റ് പ്ലേ ചെയ്യുക"
+
+#: src/core/gui/toolbarMenubar/ToolbarToolsCatalog.cpp:276
+msgid "Play the audio clip linked to a selected stroke or note"
+msgstr "തിരഞ്ഞെടുത്ത വരയുമായോ കുറിപ്പുമായോ ബന്ധിപ്പിച്ച ഓഡിയോ ക്ലിപ്പ് പ്ലേ ചെയ്യുക"
+
+#: src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:633
+msgid "Setsquare"
+msgstr "സെറ്റ്സ്ക്വയർ"
+
+#: src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:634
+msgid "Compass"
+msgstr "കോമ്പസ്"
+
+#: src/core/gui/FloatingSelectionBar.cpp:201
+msgid "Change Color"
+msgstr "നിറം മാറ്റുക"
+
+#: src/core/gui/FloatingSelectionBar.cpp:235
+msgid "Duplicate"
+msgstr "പകർപ്പ് ഉണ്ടാക്കുക"
+
+#: src/core/gui/FloatingSelectionBar.cpp:263
+msgid "Rotate +90°"
+msgstr "+90° തിരിക്കുക"
+
+#: src/core/gui/FloatingSelectionBar.cpp:306
+msgid "Flip Horizontal"
+msgstr "തിരശ്ചീനമായി മറിക്കുക"
+
+#: src/core/gui/FloatingSelectionBar.cpp:349
+msgid "Flip Vertical"
+msgstr "ലംബമായി മറിക്കുക"
+
+#: src/core/gui/FloatingSelectionBar.cpp:405
+#: src/core/gui/FloatingSelectionBar.cpp:721
+msgid "Lock selection"
+msgstr "തിരഞ്ഞെടുപ്പ് ലോക്ക് ചെയ്യുക"
+
+#: src/core/gui/FloatingSelectionBar.cpp:530
+msgid "Custom…"
+msgstr "ഇഷ്ടാനുസൃതം…"
+
+#: src/core/gui/FloatingSelectionBar.cpp:721
+msgid "Unlock selection"
+msgstr "തിരഞ്ഞെടുപ്പ് അൺലോക്ക് ചെയ്യുക"
+
+#: src/core/gui/MainWindow.cpp:1202 src/core/gui/MainWindow.cpp:1308
+#: src/core/gui/SersifSettingsModal.cpp:2145
+#: src/core/gui/SersifSettingsModal.cpp:2162
+msgid "Spotlight Mode (F8)"
+msgstr "സ്പോട്ട്ലൈറ്റ് മോഡ് (F8)"
+
+#: src/core/gui/MainWindow.cpp:2429
+#, c++-format
+msgid "A new version of Sersif Board ({1}) is available! (Current: {2})"
+msgstr "Sersif Board-ന്റെ പുതിയ പതിപ്പ് ({1}) ലഭ്യമാണ്! (നിലവിലുള്ളത്: {2})"
+
+#: src/core/gui/MainWindow.cpp:2436
+msgid "Open Releases Page"
+msgstr "റിലീസുകൾ പേജ് തുറക്കുക"
+
+#: src/core/gui/MainWindow.cpp:2438
+msgid "Dismiss"
+msgstr "നിരസിക്കുക"
+
+#: src/core/gui/NewBoardHub.cpp:372
+msgid "New Board & Templates"
+msgstr "പുതിയ ബോർഡും ടെംപ്ലേറ്റുകളും"
+
+#: src/core/gui/NewBoardHub.cpp:375
+msgid "Pick a surface template for your new board or reopen a recent file."
+msgstr "നിങ്ങളുടെ പുതിയ ബോർഡിനായി ഒരു പ്രതല ടെംപ്ലേറ്റ് തിരഞ്ഞെടുക്കുക അല്ലെങ്കിൽ അടുത്തിടെയുള്ള ഫയൽ വീണ്ടും തുറക്കുക."
+
+#: src/core/gui/NewBoardHub.cpp:385
+msgid "Start with blank board (Esc)"
+msgstr "ശൂന്യമായ ബോർഡിൽ ആരംഭിക്കുക (Esc)"
+
+#: src/core/gui/NewBoardHub.cpp:406
+msgid "Board Templates"
+msgstr "ബോർഡ് ടെംപ്ലേറ്റുകൾ"
+
+#: src/core/gui/NewBoardHub.cpp:468
+msgid "Recent Files"
+msgstr "അടുത്തിടെയുള്ള ഫയലുകൾ"
+
+#: src/core/gui/NewBoardHub.cpp:474
+msgid "Open File..."
+msgstr "ഫയൽ തുറക്കുക..."
+
+#: src/core/gui/NewBoardHub.cpp:558
+msgid "No recent files yet — choose a board template above or open a file."
+msgstr "ഇതുവരെ അടുത്തിടെയുള്ള ഫയലുകളൊന്നുമില്ല — മുകളിൽ ഒരു ബോർഡ് ടെംപ്ലേറ്റ് തിരഞ്ഞെടുക്കുകയോ ഫയൽ തുറക്കുകയോ ചെയ്യുക."
+
+#: src/core/gui/SersifSettingsModal.cpp:1298
+msgid "Restore Window (F11)"
+msgstr "ജാലകം പുനഃസ്ഥാപിക്കുക (F11)"
+
+#: src/core/gui/SersifSettingsModal.cpp:1315
+#: src/core/gui/SersifSettingsModal.cpp:1674
+msgid "Maximize (F11)"
+msgstr "വലുതാക്കുക (F11)"
+
+#: src/core/gui/SersifSettingsModal.cpp:1375
+#: src/core/gui/SersifSettingsModal.cpp:2244
+msgid "Visible"
+msgstr "ദൃശ്യമാണ്"
+
+#: src/core/gui/SersifSettingsModal.cpp:1375
+#: src/core/gui/SersifSettingsModal.cpp:2245
+msgid "Hidden"
+msgstr "മറഞ്ഞിരിക്കുന്നു"
+
+#: src/core/gui/SersifSettingsModal.cpp:1396
+#, c++-format
+msgid "Visible on toolbar: {1} / {2} tools"
+msgstr "ടൂൾബാറിൽ ദൃശ്യമായത്: {1} / {2} ഉപകരണങ്ങൾ"
+
+#: src/core/gui/SersifSettingsModal.cpp:1514
+msgid "1 match"
+msgstr "1 പൊരുത്തം"
+
+#: src/core/gui/SersifSettingsModal.cpp:1514
+#, c++-format
+msgid "{1} matches"
+msgstr "{1} പൊരുത്തങ്ങൾ"
+
+#: src/core/gui/SersifSettingsModal.cpp:1664
+msgid "Appearance, icon packs, toolbar tools, stylus calibration, canvas & palettes, autosave, audio, LaTeX, and shortcuts"
+msgstr "രൂപം, ഐക്കൺ പായ്ക്കുകൾ, ടൂൾബാർ ഉപകരണങ്ങൾ, സ്റ്റൈലസ് കാലിബ്രേഷൻ, ക്യാൻവാസും പാലറ്റുകളും, ഓട്ടോസേവ്, ഓഡിയോ, LaTeX, കുറുക്കുവഴികൾ"
+
+#: src/core/gui/SersifSettingsModal.cpp:1697
+msgid "Search settings and tools..."
+msgstr "ക്രമീകരണങ്ങളും ഉപകരണങ്ങളും തിരയുക..."
+
+#: src/core/gui/SersifSettingsModal.cpp:1743
+#: src/core/gui/SersifSettingsModal.cpp:2396
+msgid "Toolbar Tools"
+msgstr "ടൂൾബാർ ഉപകരണങ്ങൾ"
+
+#: src/core/gui/SersifSettingsModal.cpp:1809
+msgid "APPEARANCE & UI"
+msgstr "രൂപവും UI-യും"
+
+#: src/core/gui/SersifSettingsModal.cpp:1926
+#: src/core/gui/SersifSettingsModal.cpp:1947
+msgid "Toolbar Icon & Emoji Pack"
+msgstr "ടൂൾബാർ ഐക്കണും ഇമോജി പായ്ക്കും"
+
+#: src/core/gui/SersifSettingsModal.cpp:1935
+#: src/core/gui/SersifSettingsModal.cpp:1949
+msgid "Switch between crisp Apple SF Symbols-inspired icons, studio vector styles, and emoji packs."
+msgstr "വൃത്തിയുള്ള Apple SF Symbols-പ്രചോദിത ഐക്കണുകൾ, സ്റ്റുഡിയോ വെക്റ്റർ ശൈലികൾ, ഇമോജി പായ്ക്കുകൾ എന്നിവയ്ക്കിടയിൽ മാറുക."
+
+#: src/core/gui/SersifSettingsModal.cpp:2147
+msgid "Focus audience attention with a soft radial spotlight following the pointer."
+msgstr "പോയിന്ററിനെ പിന്തുടരുന്ന മൃദുവായ റേഡിയൽ സ്പോട്ട്ലൈറ്റ് ഉപയോഗിച്ച് പ്രേക്ഷകരുടെ ശ്രദ്ധ കേന്ദ്രീകരിക്കുക."
+
+#: src/core/gui/SersifSettingsModal.cpp:2152
+#: src/core/gui/SersifSettingsModal.cpp:2162
+msgid "Spotlight Radius (px)"
+msgstr "സ്പോട്ട്ലൈറ്റ് ആരം (px)"
+
+#: src/core/gui/SersifSettingsModal.cpp:2158
+#: src/core/gui/SersifSettingsModal.cpp:2163
+msgid "Background Dim Opacity"
+msgstr "പശ്ചാത്തല മങ്ങൽ അതാര്യത"
+
+#: src/core/gui/SersifSettingsModal.cpp:2178
+#: src/core/gui/SersifSettingsModal.cpp:2198
+msgid "Automatically check for updates on startup"
+msgstr "ആരംഭിക്കുമ്പോൾ സ്വയമേവ അപ്ഡേറ്റുകൾ പരിശോധിക്കുക"
+
+#: src/core/gui/SersifSettingsModal.cpp:2180
+#: src/core/gui/SersifSettingsModal.cpp:2198
+msgid "Check for Updates Now"
+msgstr "ഇപ്പോൾ അപ്ഡേറ്റുകൾ പരിശോധിക്കുക"
+
+#: src/core/gui/SersifSettingsModal.cpp:2208
+msgid "TOOLBAR TOOLS"
+msgstr "ടൂൾബാർ ഉപകരണങ്ങൾ"
+
+#: src/core/gui/SersifSettingsModal.cpp:2211
+msgid "Toolbar Tools Visibility"
+msgstr "ടൂൾബാർ ഉപകരണങ്ങളുടെ ദൃശ്യത"
+
+#: src/core/gui/SersifSettingsModal.cpp:2225
+msgid "Show or hide any tool on the toolbar live — including hidden geometry, snapping, shapes, text, and audio tools."
+msgstr "മറഞ്ഞിരിക്കുന്ന ജ്യാമിതി, സ്നാപ്പിംഗ്, രൂപങ്ങൾ, ടെക്സ്റ്റ്, ഓഡിയോ ഉപകരണങ്ങൾ ഉൾപ്പെടെ ടൂൾബാറിലെ ഏത് ഉപകരണവും തത്സമയം കാണിക്കുകയോ മറയ്ക്കുകയോ ചെയ്യുക."
+
+#: src/core/gui/SersifSettingsModal.cpp:2229
+msgid "Reset to Defaults"
+msgstr "ഡിഫോൾട്ടിലേക്ക് പുനഃസജ്ജമാക്കുക"
+
+#: src/core/gui/SersifSettingsModal.cpp:2237
+msgid "Filter:"
+msgstr "ഫിൽട്ടർ:"
+
+#: src/core/gui/SersifSettingsModal.cpp:2326
+msgid "Drawing Bar"
+msgstr "വരയ്ക്കൽ ബാർ"
+
+#: src/core/gui/SersifSettingsModal.cpp:2328
+msgid "Top Bar"
+msgstr "മുകൾ ബാർ"
+
+#: src/core/gui/SersifSettingsModal.cpp:2330
+msgid "Bottom Bar"
+msgstr "താഴെ ബാർ"
+
+#: src/core/gui/SersifSettingsModal.cpp:2342
+msgid "Audio Off"
+msgstr "ഓഡിയോ ഓഫ്"
+
+#: src/core/gui/SersifSettingsModal.cpp:2436
+msgid "STYLUS & INPUT"
+msgstr "സ്റ്റൈലസും ഇൻപുട്ടും"
+
+#: src/core/gui/SersifSettingsModal.cpp:2698
+#: src/core/gui/SersifSettingsModal.cpp:2719
+msgid "Pro Ink Engine"
+msgstr "പ്രോ ഇങ്ക് എഞ്ചിൻ"
+
+#: src/core/gui/SersifSettingsModal.cpp:2700
+#: src/core/gui/SersifSettingsModal.cpp:2719
+msgid "Adaptive Stroke Smoothing (One-Euro)"
+msgstr "അഡാപ്റ്റീവ് വര മിനുസപ്പെടുത്തൽ (One-Euro)"
+
+#: src/core/gui/SersifSettingsModal.cpp:2701
+msgid "Velocity-aware filtering that removes jitter while preserving fast curves."
+msgstr "വേഗത്തിലുള്ള വളവുകൾ നിലനിർത്തിക്കൊണ്ട് വിറയൽ നീക്കം ചെയ്യുന്ന വേഗത-അവബോധ ഫിൽട്ടറിംഗ്."
+
+#: src/core/gui/SersifSettingsModal.cpp:2704
+#: src/core/gui/SersifSettingsModal.cpp:2720
+msgid "Predictive Ink Preview"
+msgstr "പ്രവചനാത്മക മഷി പ്രിവ്യൂ"
+
+#: src/core/gui/SersifSettingsModal.cpp:2705
+msgid "Render a low-latency forward tip preview while writing fast."
+msgstr "വേഗത്തിൽ എഴുതുമ്പോൾ കുറഞ്ഞ ലേറ്റൻസിയുള്ള മുൻകൂർ മുന പ്രിവ്യൂ കാണിക്കുക."
+
+#: src/core/gui/SersifSettingsModal.cpp:2708
+#: src/core/gui/SersifSettingsModal.cpp:2720
+msgid "Calligraphy Tapered Endings"
+msgstr "കാലിഗ്രാഫി കൂർത്ത അറ്റങ്ങൾ"
+
+#: src/core/gui/SersifSettingsModal.cpp:2709
+msgid "Smoothly taper pen stroke entry and exit endings."
+msgstr "പേന വരയുടെ തുടക്കവും ഒടുക്കവും സുഗമമായി കൂർപ്പിക്കുക."
+
+#: src/core/gui/SersifSettingsModal.cpp:2712
+#: src/core/gui/SersifSettingsModal.cpp:2721
+msgid "Stylus Tilt Width Modulation"
+msgstr "സ്റ്റൈലസ് ചരിവ് വീതി ക്രമീകരണം"
+
+#: src/core/gui/SersifSettingsModal.cpp:2713
+msgid "Vary stroke thickness dynamically using stylus X/Y tilt axes."
+msgstr "സ്റ്റൈലസ് X/Y ചരിവ് അക്ഷങ്ങൾ ഉപയോഗിച്ച് വരയുടെ കനം ചലനാത്മകമായി മാറ്റുക."
+
+#: src/core/gui/SersifSettingsModal.cpp:2731
+msgid "CANVAS & PALETTE"
+msgstr "ക്യാൻവാസും പാലറ്റും"
+
+#: src/core/gui/SersifSettingsModal.cpp:2888
+msgid "SAVE & EXPORT"
+msgstr "സംരക്ഷിക്കലും എക്സ്പോർട്ടും"
+
+#: src/core/gui/SersifSettingsModal.cpp:2999
+msgid "AUDIO & LATEX"
+msgstr "ഓഡിയോയും LATEX-ഉം"
+
+#: src/core/gui/SersifSettingsModal.cpp:3134
+msgid "SHORTCUTS & ABOUT"
+msgstr "കുറുക്കുവഴികളും വിവരങ്ങളും"
+
+#: src/core/gui/SersifSettingsModal.cpp:3141
+#: src/core/gui/SersifSettingsModal.cpp:3153
+msgid "Toggle Spotlight Mode"
+msgstr "സ്പോട്ട്ലൈറ്റ് മോഡ് മാറ്റുക"
+
+#: src/core/gui/SersifSettingsModal.cpp:3143
+#: src/core/gui/SersifSettingsModal.cpp:3154
+msgid "New Board & Templates Hub"
+msgstr "പുതിയ ബോർഡ് & ടെംപ്ലേറ്റ് കേന്ദ്രം"
+
+#: src/core/gui/SersifSettingsModal.cpp:3235
+msgid "No settings or tools match your search."
+msgstr "നിങ്ങളുടെ തിരയലുമായി പൊരുത്തപ്പെടുന്ന ക്രമീകരണങ്ങളോ ഉപകരണങ്ങളോ ഇല്ല."
+
+#: src/core/gui/SersifSettingsModal.cpp:3239
+msgid "Try another keyword such as \"pen\", \"apple\", \"ruler\", \"autosave\", or \"latex\"."
+msgstr "\"pen\", \"apple\", \"ruler\", \"autosave\", അല്ലെങ്കിൽ \"latex\" പോലുള്ള മറ്റൊരു കീവേഡ് ശ്രമിക്കുക."
+
+#: ui/mainmenubar.xml:194
+msgid "_Spotlight Mode"
+msgstr "_സ്പോട്ട്ലൈറ്റ് മോഡ്"
+
+#: ui/mainmenubar.xml:870
+msgid "Check for Updates..."
+msgstr "അപ്ഡേറ്റുകൾ പരിശോധിക്കുക..."

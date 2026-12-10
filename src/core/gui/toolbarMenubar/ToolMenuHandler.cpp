@@ -1,6 +1,8 @@
 #include "ToolMenuHandler.h"
 
 #include <algorithm>    // for max
+#include <map>          // for map
+#include <set>          // for set
 #include <sstream>      // for istringstream
 #include <string_view>  // for string_view
 
@@ -40,6 +42,7 @@
 #include "SpacerItem.h"
 #include "StylePopoverFactory.h"     // for ToolButtonWithStylePopover
 #include "ToolButton.h"              // for ToolButton
+#include "ToolbarToolsCatalog.h"     // for ToolbarToolsCatalog
 #include "ToolPageLayer.h"           // for ToolPageLayer
 #include "ToolPageSpinner.h"         // for ToolPageSpinner
 #include "ToolPdfCombocontrol.h"     // for ToolPdfCombocontrol
@@ -100,72 +103,198 @@ void ToolMenuHandler::unloadToolbar(GtkWidget* toolbar) {
     gtk_widget_hide(toolbar);
 }
 
+auto ToolMenuHandler::toolbarDataContainsTool(const ToolbarData* d, std::string_view toolId) -> bool {
+    if (d == nullptr || toolId.empty()) {
+        return false;
+    }
+    for (const ToolbarEntry& e: d->contents) {
+        for (const ToolbarItem& item: e.getItems()) {
+            if (item.getName() == toolId) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
 void ToolMenuHandler::load(const ToolbarData* d, GtkWidget* toolbar, const char* toolbarName, bool horizontal) {
+    if (!toolbar || !toolbarName) {
+        return;
+    }
+
     int count = 0;
     const auto palette = this->control->getPalette();
+    const auto* settings = this->control ? this->control->getSettings() : nullptr;
 
-    const auto& recolorParams = control->getSettings()->getRecolorParameters();
-    auto recolor = recolorParams.recolorizeMainView ? std::make_optional(recolorParams.recolor) : std::nullopt;
+    std::optional<Recolor> recolor;
+    if (settings) {
+        const auto& recolorParams = settings->getRecolorParameters();
+        if (recolorParams.recolorizeMainView) {
+            recolor = recolorParams.recolor;
+        }
+    }
 
-    for (const ToolbarEntry& e: d->contents) {
-        if (e.getName() == toolbarName) {
-            for (const ToolbarItem& dataItem: e.getItems()) {
-                std::string name = dataItem.getName();
+    static const std::map<std::string, bool> emptyOverrides;
+    const auto& overrides = settings ? settings->getToolbarToolVisibilityOverrides() : emptyOverrides;
+    const bool audioAvailable = (this->control->getAudioController() != nullptr);
 
-                if (name.empty() || name == "COMPASS" || name == "SETSQUARE" || name == "ROTATION_SNAPPING" ||
-                    name == "GRID_SNAPPING" || StringUtils::startsWith(name, "Plugin::")) {
-                    continue;
-                }
+    auto getOverride = [&overrides](std::string_view id) -> std::optional<bool> {
+        if (id == "SEPARATOR" || id == "SPACER") {
+            return std::nullopt;
+        }
+        if (auto it = overrides.find(std::string(id)); it != overrides.end()) {
+            return it->second;
+        }
+        return std::nullopt;
+    };
 
-                if (!this->control->getAudioController() &&
-                    (name == "AUDIO_RECORDING" || name == "AUDIO_SEEK_BACKWARDS" || name == "AUDIO_PAUSE_PLAYBACK" ||
-                     name == "AUDIO_STOP_PLAYBACK" || name == "AUDIO_SEEK_FORWARDS" || name == "PLAY_OBJECT")) {
-                    continue;
-                }
+    auto findToolItem = [this](std::string_view id) -> AbstractToolItem* {
+        for (auto& item: this->toolItems) {
+            if (item->getId() == id) {
+                return item.get();
+            }
+        }
+        return nullptr;
+    };
 
-                if (StringUtils::startsWith(name, "COLOR(") && StringUtils::endsWith(name, ")")) {
-                    std::string arg = name.substr(6, name.length() - 7);
+    bool hasVisibleNonSepItem = false;
+    bool pendingSeparator = false;
+    bool endedWithSpacer = false;
+    std::set<std::string> insertedToolIds;
 
-                    size_t paletteIndex{};
-                    std::istringstream colorStream(arg);
-                    colorStream >> paletteIndex;
-                    if (!colorStream.eof() || colorStream.fail()) {
-                        g_warning("Toolbar:COLOR(N) has wrong format: %s", arg.c_str());
+    auto flushPendingSeparator = [&]() {
+        if (pendingSeparator && hasVisibleNonSepItem && !endedWithSpacer) {
+            if (auto* sepItem = findToolItem("SEPARATOR")) {
+                auto it = sepItem->createToolItem(horizontal);
+                gtk_toolbar_insert(GTK_TOOLBAR(toolbar), GTK_TOOL_ITEM(it.get()), -1);
+                ToolitemDragDrop::attachMetadata(it.get(), -1, sepItem);
+            }
+        }
+        pendingSeparator = false;
+    };
+
+    auto insertRegisteredTool = [&](AbstractToolItem* item, int itemId) {
+        flushPendingSeparator();
+        count++;
+        auto it = item->createToolItem(horizontal);
+        gtk_toolbar_insert(GTK_TOOLBAR(toolbar), GTK_TOOL_ITEM(it.get()), -1);
+        ToolitemDragDrop::attachMetadata(it.get(), itemId, item);
+        hasVisibleNonSepItem = true;
+        endedWithSpacer = false;
+    };
+
+    if (d != nullptr) {
+        for (const ToolbarEntry& e: d->contents) {
+            if (e.getName() == toolbarName) {
+                for (const ToolbarItem& dataItem: e.getItems()) {
+                    std::string name = dataItem.getName();
+
+                    if (name.empty() || StringUtils::startsWith(name, "Plugin::")) {
                         continue;
                     }
 
-                    count++;
-                    const NamedColor& namedColor = palette.getColorAt(paletteIndex);
-                    auto& item =
-                            this->toolbarColorItems.emplace_back(std::make_unique<ColorToolItem>(namedColor, recolor));
+                    if (name == "SEPARATOR") {
+                        if (hasVisibleNonSepItem && !endedWithSpacer) {
+                            pendingSeparator = true;
+                        }
+                        continue;
+                    }
 
-                    auto it = item->createToolItem(horizontal);
-                    gtk_toolbar_insert(GTK_TOOLBAR(toolbar), GTK_TOOL_ITEM(it.get()), -1);
+                    if (name == "SPACER") {
+                        pendingSeparator = false;
+                        if (auto* spacerItem = findToolItem("SPACER")) {
+                            auto it = spacerItem->createToolItem(horizontal);
+                            gtk_toolbar_insert(GTK_TOOLBAR(toolbar), GTK_TOOL_ITEM(it.get()), -1);
+                            ToolitemDragDrop::attachMetadata(it.get(), dataItem.getId(), spacerItem);
+                            endedWithSpacer = true;
+                        }
+                        continue;
+                    }
 
-                    ToolitemDragDrop::attachMetadataColor(it.get(), dataItem.getId(), paletteIndex, item.get());
+                    const auto ov = getOverride(name);
+                    if (ov.has_value() && !(*ov)) {
+                        continue;
+                    }
+                    if (ToolbarToolsCatalog::isDefaultExcludedTool(name) && !(ov.has_value() && *ov)) {
+                        continue;
+                    }
 
-                    continue;
-                }
+                    if (!audioAvailable &&
+                        (name == "AUDIO_RECORDING" || name == "AUDIO_SEEK_BACKWARDS" ||
+                         name == "AUDIO_PAUSE_PLAYBACK" || name == "AUDIO_STOP_PLAYBACK" ||
+                         name == "AUDIO_SEEK_FORWARDS" || name == "PLAY_OBJECT")) {
+                        continue;
+                    }
 
-                bool found = false;
-                for (auto& item: this->toolItems) {
-                    if (name == item->getId()) {
+                    if (StringUtils::startsWith(name, "COLOR(") && StringUtils::endsWith(name, ")")) {
+                        std::string arg = name.substr(6, name.length() - 7);
+
+                        size_t paletteIndex{};
+                        std::istringstream colorStream(arg);
+                        colorStream >> paletteIndex;
+                        if (!colorStream.eof() || colorStream.fail()) {
+                            g_warning("Toolbar:COLOR(N) has wrong format: %s", arg.c_str());
+                            continue;
+                        }
+
+                        flushPendingSeparator();
                         count++;
+                        const NamedColor& namedColor = palette.getColorAt(paletteIndex);
+                        auto& item = this->toolbarColorItems.emplace_back(
+                                std::make_unique<ColorToolItem>(namedColor, recolor));
+
                         auto it = item->createToolItem(horizontal);
                         gtk_toolbar_insert(GTK_TOOLBAR(toolbar), GTK_TOOL_ITEM(it.get()), -1);
 
-                        ToolitemDragDrop::attachMetadata(it.get(), dataItem.getId(), item.get());
+                        ToolitemDragDrop::attachMetadataColor(it.get(), dataItem.getId(), paletteIndex, item.get());
+                        hasVisibleNonSepItem = true;
+                        endedWithSpacer = false;
 
-                        found = true;
-                        break;
+                        continue;
+                    }
+
+                    if (auto* item = findToolItem(name)) {
+                        insertRegisteredTool(item, dataItem.getId());
+                        insertedToolIds.insert(name);
+                    } else {
+                        g_warning("Toolbar item \"%s\" not found!", name.c_str());
                     }
                 }
-                if (!found) {
-                    g_warning("Toolbar item \"%s\" not found!", name.c_str());
-                }
-            }
 
-            break;
+                break;
+            }
+        }
+    }
+
+    // Force-Enabled Append Pass: runs outside preset entry match so presets omitting toolbarTop2 / toolbarBottom1
+    // still receive explicitly force-enabled catalog tools.
+    bool insertedAnyForced = false;
+    for (const auto& toolMeta: ToolbarToolsCatalog::getAllTools()) {
+        if (std::string_view(toolMeta.defaultToolbar) != toolbarName) {
+            continue;
+        }
+        const auto ov = getOverride(toolMeta.id);
+        if (!ov.has_value() || !(*ov)) {
+            continue;
+        }
+        if (toolMeta.requiresAudio && !audioAvailable) {
+            continue;
+        }
+        if (insertedToolIds.count(toolMeta.id) > 0) {
+            continue;
+        }
+        if (d != nullptr && !ToolbarToolsCatalog::isDefaultExcludedTool(toolMeta.id) &&
+            toolbarDataContainsTool(d, toolMeta.id)) {
+            continue;
+        }
+
+        if (auto* item = findToolItem(toolMeta.id)) {
+            if (!insertedAnyForced && hasVisibleNonSepItem && !endedWithSpacer) {
+                pendingSeparator = true;
+            }
+            insertRegisteredTool(item, -1);
+            insertedToolIds.insert(toolMeta.id);
+            insertedAnyForced = true;
         }
     }
 
@@ -501,6 +630,13 @@ void ToolMenuHandler::initToolItems() {
                          "draw-coordinate-system", _("Draw Coordinate System"));
     emplaceCustomItemTgl("RULER", Cat::TOOLS, Action::TOOL_DRAW_LINE, "draw-line", _("Draw Line"));
     emplaceCustomItemTgl("DRAW_SPLINE", Cat::TOOLS, Action::TOOL_DRAW_SPLINE, "draw-spline", _("Draw Spline"));
+    emplaceStockItemTgl("SETSQUARE", Cat::TOOLS, Action::SETSQUARE, "sersif-tool-setsquare", _("Setsquare"));
+    emplaceStockItemTgl("COMPASS", Cat::TOOLS, Action::COMPASS, "sersif-tool-compass", _("Compass"));
+    emplaceStockItemTgl("ROTATION_SNAPPING", Cat::TOOLS, Action::ROTATION_SNAPPING, "sersif-snap-rotation",
+                        _("Rotation Snapping"));
+    emplaceStockItemTgl("GRID_SNAPPING", Cat::TOOLS, Action::GRID_SNAPPING, "sersif-snap-grid", _("Grid Snapping"));
+    emplaceStockItemTgl("SPOTLIGHT_MODE", Cat::NAVIGATION, Action::SPOTLIGHT_MODE, "sersif-tool-spotlight",
+                        _("Spotlight Mode"));
 
     emplaceCustomItemWithTarget("SELECT_REGION", Cat::SELECTION, Action::SELECT_TOOL, TOOL_SELECT_REGION,
                                 "select-lasso", _("Select Region"));

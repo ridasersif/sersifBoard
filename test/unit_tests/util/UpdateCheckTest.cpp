@@ -363,6 +363,18 @@ TEST(UtilUpdateCheck, v100ReleaseContract) {
         EXPECT_EQ(res.releaseUrl, "https://github.com/ridasersif/sersifBoard/releases/tag/v1.0.0");
     }
 
+    {
+        constexpr std::string_view legacySuffixedJson = R"json({
+            "tag_name": "v1.3.8-sersif",
+            "name": "Legacy 1.3.8-sersif",
+            "html_url": "https://github.com/ridasersif/sersifBoard/releases/tag/v1.3.8-sersif",
+            "draft": false,
+            "prerelease": false
+        })json";
+        const auto res = evaluateReleaseResponse("1.0.0", legacySuffixedJson);
+        EXPECT_EQ(res.status, UpdateStatus::SkippedPrereleaseOrDraft);
+    }
+
     struct UpdateCase {
         std::string_view tag;
         std::string_view expectedLatest;

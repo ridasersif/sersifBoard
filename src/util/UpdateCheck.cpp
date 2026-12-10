@@ -942,9 +942,16 @@ UpdateCheckResult evaluateReleaseResponse(std::string_view currentVersion, std::
         return res;
     }
 
-    if (!parseVersion(parsed->tagName).valid) {
+    const auto candidateVer = parseVersion(parsed->tagName);
+    if (!candidateVer.valid) {
         res.status = UpdateStatus::NetworkOrParseError;
         res.errorMessage = "Unrecognized release version tag";
+        return res;
+    }
+
+    const auto currentVer = parseVersion(res.currentVersion);
+    if (!candidateVer.prerelease.empty() && currentVer.valid && currentVer.prerelease.empty()) {
+        res.status = UpdateStatus::SkippedPrereleaseOrDraft;
         return res;
     }
 

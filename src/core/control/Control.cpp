@@ -13,6 +13,7 @@
 #include <utility>     // for move
 
 #include "control/AudioController.h"                             // for Audi...
+#include "control/BoardTemplateCatalog.h"                        // for Boar...
 #include "control/ClipboardHandler.h"                            // for Clip...
 #include "control/CompassController.h"                           // for Comp...
 #include "control/NavigationHistory.h"                           // for Navi...
@@ -66,6 +67,7 @@
 #include "gui/inputdevices/HandRecognition.h"                    // for Hand...
 #include "gui/inputdevices/SetsquareInputHandler.h"              // for Sets...
 #include "gui/menus/menubar/Menubar.h"                           // for Menubar
+#include "gui/menus/menubar/PageTypeSubmenu.h"                   // for PageTypeSubmenu
 #include "gui/sidebar/Sidebar.h"                                 // for Sidebar
 #include "gui/toolbarMenubar/ToolMenuHandler.h"                  // for Tool...
 #include "gui/toolbarMenubar/model/ToolbarData.h"                // for Tool...
@@ -267,6 +269,9 @@ void Control::syncActionDatabaseState() {
         bool hasSel = xv->getSelection() != nullptr;
         db->enableAction(Action::CUT, hasSel);
         db->enableAction(Action::COPY, hasSel);
+    }
+    if (!this->secondaryWorkspace) {
+        db->setActionState(Action::SPOTLIGHT_MODE, this->spotlightMode);
     }
     updatePageActions();
     updateBackgroundSizeButton();
@@ -900,6 +905,23 @@ void Control::setShowMenubar(bool enabled) {
     actionDB->setActionState(Action::SHOW_MENUBAR, enabled);
 }
 
+void Control::setSpotlightMode(bool enabled) {
+    if (this->spotlightMode == enabled) {
+        return;
+    }
+    this->spotlightMode = enabled;
+    if (auto* db = getActionDatabase()) {
+        db->setActionState(Action::SPOTLIGHT_MODE, enabled);
+    }
+    if (this->spotlightModeListener) {
+        this->spotlightModeListener(enabled);
+    }
+}
+
+void Control::setSpotlightModeListener(std::function<void(bool)> listener) {
+    this->spotlightModeListener = std::move(listener);
+}
+
 void Control::disableSidebarTmp(bool disabled) {
     if (this->sidebar) {
         this->sidebar->setTmpDisabled(disabled);
@@ -1204,6 +1226,92 @@ void Control::paperTemplate() {
     auto popup = srb::popup::PopupWindowWrapper<srb::popup::PageTemplateDialog>(this->gladeSearchPath, settings,
                                                                                 win->getToolMenuHandler(), pageTypes);
     popup.show(GTK_WINDOW(this->win->getWindow()));
+}
+
+namespace {
+bool atomicWriteDocumentSync(Document* doc, const fs::path& targetPath);
+}  // namespace
+
+void Control::applyBoardTemplate(const BoardTemplateSpec& spec) {
+    if (!this->doc) {
+        return;
+    }
+
+    if (this->win) {
+        clearSelectionEndText();
+    }
+
+    PageType pt(spec.format);
+    pt.config = spec.config;
+
+    this->doc->lock();
+    if (this->doc->getPageCount() == 0) {
+        this->doc->unlock();
+        this->addDefaultPage(std::nullopt);
+        this->doc->lock();
+    }
+
+    const size_t pageCount = this->doc->getPageCount();
+    const size_t curPageNo = this->getCurrentPageNo();
+    if (PageRef p0 = this->doc->getPage(0)) {
+        p0->setBackgroundType(pt);
+        p0->setBackgroundColor(spec.backgroundColor);
+    }
+    if (curPageNo != npos && curPageNo != 0 && curPageNo < pageCount) {
+        if (PageRef curP = this->doc->getPage(curPageNo)) {
+            curP->setBackgroundType(pt);
+            curP->setBackgroundColor(spec.backgroundColor);
+        }
+    }
+    this->doc->unlock();
+
+    if (this->settings) {
+        PageTemplateSettings tpl = this->settings->getPageTemplateSettings();
+        tpl.setCopyLastPageSettings(false);
+        tpl.setBackgroundType(pt);
+        tpl.setBackgroundColor(spec.backgroundColor);
+        this->settings->setPageTemplateSettings(tpl);
+    }
+
+    if (this->pageBackgroundChangeController) {
+        this->pageBackgroundChangeController->setPageTypeForNewPages(std::nullopt);
+        this->pageBackgroundChangeController->setPaperSizeForNewPages(std::nullopt);
+        this->pageBackgroundChangeController->setBoardColorForNewPages(std::nullopt);
+    }
+
+    this->applyAdaptivePaletteForBoardColor(spec.backgroundColor, true);
+
+    if (auto* th = this->getToolHandler()) {
+        th->getTool(TOOL_PEN).setColor(spec.defaultPenColor);
+        th->getTool(TOOL_TEXT).setColor(spec.defaultPenColor);
+        if (th->getToolType() == TOOL_PEN || th->getToolType() == TOOL_TEXT) {
+            th->setColor(spec.defaultPenColor, false);
+        }
+        this->toolColorChanged();
+    }
+
+    this->firePageChanged(0);
+    if (curPageNo != npos && curPageNo != 0 && curPageNo < pageCount) {
+        this->firePageChanged(curPageNo);
+    }
+
+    if (this->win && this->win->getMenubar()) {
+        this->win->getMenubar()->getPageTypeSubmenu().setSelectedPT(pt);
+    }
+    this->updateBackgroundSizeButton();
+
+    if (this->win && !this->secondaryWorkspace && this->settings && this->settings->isSersifVscodeAutoSave()) {
+        const fs::path draftTarget = this->getEffectiveProjectPath();
+        if (!draftTarget.empty()) {
+            if (atomicWriteDocumentSync(this->doc, draftTarget)) {
+                if (this->undoRedo) {
+                    this->undoRedo->documentAutosaved();
+                    this->undoRedo->documentSaved();
+                }
+                this->notifyProjectUiRefresh();
+            }
+        }
+    }
 }
 
 void Control::paperFormat() {
@@ -1702,14 +1810,21 @@ static std::unique_ptr<Document> createNewDocument(Control* ctrl, fs::path filep
 }
 
 void Control::newFile(fs::path filepath) {
-    if (filepath.empty() && !this->secondaryWorkspace && this->settings && this->settings->isSersifVscodeAutoSave()) {
+    const bool showHub = filepath.empty() && !this->secondaryWorkspace;
+    if (showHub && this->settings && this->settings->isSersifVscodeAutoSave()) {
         this->createNewProjectTab();
+        if (this->win) {
+            this->win->showNewBoardHub();
+        }
         return;
     }
     this->close(
-            [ctrl = this, filepath = std::move(filepath)](bool closed) {
+            [ctrl = this, filepath = std::move(filepath), showHub](bool closed) {
                 if (closed) {
                     ctrl->replaceDocument(createNewDocument(ctrl, std::move(filepath), std::nullopt), -1);
+                    if (showHub && ctrl->win) {
+                        ctrl->win->showNewBoardHub();
+                    }
                 }
             },
             true);
@@ -2722,6 +2837,9 @@ void Control::openProjectTab(const fs::path& projectPath, std::function<void(boo
         callback(false);
         return;
     }
+    if (this->win) {
+        this->win->hideNewBoardHub();
+    }
     std::error_code ec;
     fs::path cur = getEffectiveProjectPath();
     if (!cur.empty() && fs::equivalent(cur, projectPath, ec)) {
@@ -3539,7 +3657,7 @@ void Control::moveSelectionToLayer(size_t layerNo) {
     }
     auto* xv = getBoardView();
     auto selection = xv ? xv->getSelection() : nullptr;
-    if (!selection) {
+    if (!selection || selection->hasLockedElements()) {
         return;
     }
 

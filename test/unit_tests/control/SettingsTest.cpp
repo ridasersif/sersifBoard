@@ -16,6 +16,7 @@
 #include <gtest/gtest.h>
 
 #include "control/settings/Settings.h"
+#include "control/settings/SettingsEnums.h"
 
 namespace {
 struct TempFileGuard {
@@ -209,5 +210,162 @@ TEST(SettingsTest, checkForUpdatesOnStartupRoundTrip) {
         Settings reloaded(outPath);
         ASSERT_TRUE(reloaded.load());
         EXPECT_TRUE(reloaded.isCheckForUpdatesOnStartup());
+    }
+}
+
+TEST(SettingsTest, sersifIconPackDefaultAndNormalization) {
+    const fs::path outPath = fs::temp_directory_path() / "sersifboard-iconpack-norm.xml";
+    TempFileGuard guard{outPath};
+    if (fs::exists(outPath)) {
+        fs::remove(outPath);
+    }
+
+    EXPECT_EQ(normalizeSersifIconPack("emoji"), "emoji");
+    EXPECT_EQ(normalizeSersifIconPack("apple"), "apple");
+    EXPECT_EQ(normalizeSersifIconPack("studio-color"), "studio-color");
+    EXPECT_EQ(normalizeSersifIconPack("monoline"), "monoline");
+    EXPECT_EQ(normalizeSersifIconPack("playful-emoji"), "playful-emoji");
+    EXPECT_EQ(normalizeSersifIconPack(""), "emoji");
+    EXPECT_EQ(normalizeSersifIconPack("lucide"), "emoji");
+    EXPECT_EQ(normalizeSersifIconPack("unknown-pack"), "emoji");
+
+    {
+        Settings settings(outPath);
+        EXPECT_EQ(settings.getSersifIconPack(), "emoji");
+
+        settings.setSersifIconPack("apple");
+        EXPECT_EQ(settings.getSersifIconPack(), "apple");
+
+        settings.setSersifIconPack("nonexistent-pack");
+        EXPECT_EQ(settings.getSersifIconPack(), "emoji");
+    }
+
+    {
+        std::ofstream ofs(outPath, std::ios::binary | std::ios::trunc);
+        ASSERT_TRUE(ofs.is_open());
+        ofs << "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
+               "<settings>\n"
+               "  <property name=\"sersifIconPack\" value=\"bogus-pack\"/>\n"
+               "</settings>\n";
+        ofs.close();
+
+        Settings loaded(outPath);
+        ASSERT_TRUE(loaded.load());
+        EXPECT_EQ(loaded.getSersifIconPack(), "emoji");
+    }
+}
+
+TEST(SettingsTest, sersifIconPackRoundTripAllFivePacks) {
+    const std::array<std::string, 5> packs = {
+            "emoji", "apple", "studio-color", "monoline", "playful-emoji",
+    };
+
+    for (const auto& pack: packs) {
+        const fs::path outPath = fs::temp_directory_path() / ("sersifboard-iconpack-roundtrip-" + pack + ".xml");
+        TempFileGuard guard{outPath};
+        if (fs::exists(outPath)) {
+            fs::remove(outPath);
+        }
+
+        Settings settings(outPath);
+        settings.setSersifIconPack(pack);
+        settings.save();
+        EXPECT_EQ(settings.getSersifIconPack(), pack);
+
+        Settings loaded(outPath);
+        ASSERT_TRUE(loaded.load()) << "Failed to load saved settings for icon pack: " << pack;
+        EXPECT_EQ(loaded.getSersifIconPack(), pack);
+    }
+}
+
+TEST(SettingsTest, toolbarToolVisibilityOverridesRoundTripResetAndResilience) {
+    const fs::path outPath = fs::temp_directory_path() / "sersifboard-toolbar-visibility-overrides.xml";
+    TempFileGuard guard{outPath};
+    if (fs::exists(outPath)) {
+        fs::remove(outPath);
+    }
+
+    // 1. Set overrides, save, and reload roundtrip
+    {
+        Settings settings(outPath);
+        EXPECT_TRUE(settings.getToolbarToolVisibilityOverrides().empty());
+
+        settings.setToolbarToolVisibilityOverride("COMPASS", true);
+        settings.setToolbarToolVisibilityOverride("SETSQUARE", true);
+        settings.setToolbarToolVisibilityOverride("PEN", false);
+        settings.setToolbarToolVisibilityOverride("", true);  // empty ID ignored
+
+        const auto& overrides = settings.getToolbarToolVisibilityOverrides();
+        ASSERT_EQ(overrides.size(), 3U);
+        EXPECT_TRUE(overrides.at("COMPASS"));
+        EXPECT_TRUE(overrides.at("SETSQUARE"));
+        EXPECT_FALSE(overrides.at("PEN"));
+    }
+
+    {
+        Settings loaded(outPath);
+        ASSERT_TRUE(loaded.load());
+        const auto& overrides = loaded.getToolbarToolVisibilityOverrides();
+        ASSERT_EQ(overrides.size(), 3U);
+        EXPECT_TRUE(overrides.at("COMPASS"));
+        EXPECT_TRUE(overrides.at("SETSQUARE"));
+        EXPECT_FALSE(overrides.at("PEN"));
+
+        // 2. Clear single override -> stale attribute must not survive save/reload
+        loaded.clearToolbarToolVisibilityOverride("SETSQUARE");
+        EXPECT_EQ(loaded.getToolbarToolVisibilityOverrides().count("SETSQUARE"), 0U);
+    }
+
+    {
+        Settings reloaded(outPath);
+        ASSERT_TRUE(reloaded.load());
+        const auto& overrides = reloaded.getToolbarToolVisibilityOverrides();
+        ASSERT_EQ(overrides.size(), 2U);
+        EXPECT_TRUE(overrides.at("COMPASS"));
+        EXPECT_FALSE(overrides.at("PEN"));
+        EXPECT_EQ(overrides.count("SETSQUARE"), 0U);
+
+        // 3. Reset all overrides -> stale <data name="toolbarToolVisibility"> must be cleared from XML
+        reloaded.resetToolbarToolVisibilityOverrides();
+        EXPECT_TRUE(reloaded.getToolbarToolVisibilityOverrides().empty());
+    }
+
+    {
+        std::ifstream ifs(outPath, std::ios::binary);
+        ASSERT_TRUE(ifs.is_open());
+        const std::string xmlContent((std::istreambuf_iterator<char>(ifs)), std::istreambuf_iterator<char>());
+        EXPECT_EQ(xmlContent.find("toolbarToolVisibility"), std::string::npos)
+                << "Resetting overrides should remove stale toolbarToolVisibility element from XML";
+
+        Settings afterReset(outPath);
+        ASSERT_TRUE(afterReset.load());
+        EXPECT_TRUE(afterReset.getToolbarToolVisibilityOverrides().empty());
+    }
+
+    // 4. Non-boolean attribute resilience on load
+    {
+        std::ofstream ofs(outPath, std::ios::binary | std::ios::trunc);
+        ASSERT_TRUE(ofs.is_open());
+        ofs << "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
+               "<settings>\n"
+               "  <data name=\"toolbarToolVisibility\">\n"
+               "    <attribute name=\"COMPASS\" type=\"boolean\" value=\"true\"/>\n"
+               "    <attribute name=\"ERASER\" type=\"boolean\" value=\"false\"/>\n"
+               "    <attribute name=\"BAD_STR\" type=\"string\" value=\"true\"/>\n"
+               "    <attribute name=\"BAD_INT\" type=\"int\" value=\"1\"/>\n"
+               "    <attribute name=\"BAD_DBL\" type=\"double\" value=\"1.0\"/>\n"
+               "  </data>\n"
+               "</settings>\n";
+        ofs.close();
+
+        Settings loaded(outPath);
+        ASSERT_TRUE(loaded.load());
+        const auto& overrides = loaded.getToolbarToolVisibilityOverrides();
+        ASSERT_EQ(overrides.size(), 2U);
+        EXPECT_TRUE(overrides.at("COMPASS"));
+        EXPECT_FALSE(overrides.at("ERASER"));
+        EXPECT_EQ(overrides.count("BAD_STR"), 0U);
+        EXPECT_EQ(overrides.count("BAD_INT"), 0U);
+        EXPECT_EQ(overrides.count("BAD_DBL"), 0U);
     }
 }

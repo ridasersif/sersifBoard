@@ -46,8 +46,12 @@ public:
     SrbPdfPageSPtr getPage(size_t page) const override;
     size_t getPageCount() const override;
     SrbPdfBookmarkIterator* getContentsIter() const override;
+    auto cloneForWorker() const -> std::unique_ptr<SrbPdfDocumentInterface> override;
 
 private:
     PopplerDocument* document = nullptr;
     std::shared_ptr<std::mutex> mutex;
+    fs::path sourcePath;
+    std::shared_ptr<const std::string> sourceBytes;
+    std::string sourcePassword;
 };

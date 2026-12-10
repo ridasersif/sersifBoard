@@ -67,6 +67,9 @@ public:
     void setColor(Color color);
     Color getColor() const;
 
+    bool isLocked() const;
+    void setLocked(bool locked);
+
     const srb::util::Rectangle<double>& getSnappedBounds() const;
 
     const srb::util::Rectangle<double>& getBoundingBox() const;
@@ -106,6 +109,9 @@ private:
 
     /// The color in RGB format
     Color color{0U};
+
+    /// Whether the element is locked against editing/erasing/moving
+    bool locked = false;
 };
 
 namespace srb {

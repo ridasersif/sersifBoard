@@ -10,10 +10,13 @@
  */
 #pragma once
 
+#include <array>
+#include <cstddef>
 #include <vector>
 
 #include <cairo.h>
 
+#include "control/tools/ProInkEngine.h"
 #include "util/DispatchPool.h"
 #include "util/Range.h"
 #include "view/Mask.h"
@@ -43,6 +46,12 @@ public:
     static constexpr struct AddPointRequest {
     } ADD_POINT_REQUEST = {};
     virtual void on(AddPointRequest, const Point& p);
+
+    using PredictedTail = ProInkEngine::PredictedTail;
+
+    static constexpr struct PredictedPathRequest {
+    } PREDICTED_PATH_REQUEST = {};
+    virtual void on(PredictedPathRequest, const PredictedTail& tail);
 
     static constexpr struct ThickenFirstPointRequest {
     } THICKEN_FIRST_POINT_REQUEST = {};
@@ -105,6 +114,12 @@ protected:
     mutable std::vector<Point> pointBuffer;  // Todo: implement a lock-free fifo?
     mutable std::vector<Point> drawScratch;
     mutable Range drawnRange;
+
+    mutable std::array<Point, 4> predictedTail{};
+    mutable size_t predictedCount = 0;
+    mutable Range predictedDirtyRange;
+    mutable Range pendingSegmentRange;
+    mutable std::vector<Point> predictedScratch;
 
     /**
      * @brief Drawing mask.

@@ -437,6 +437,114 @@ void EditSelectionContents::updateContent(Rectangle<double> bounds, Rectangle<do
     this->sourcePage = targetPage;
 }
 
+auto EditSelectionContents::recomputeAndSyncBounds() -> std::pair<Rectangle<double>, Rectangle<double>> {
+    Range bbox;
+    Range snapBox;
+    for (const Element* e: this->selected) {
+        bbox = bbox.unite(Range(e->getBoundingBox()));
+        snapBox = snapBox.unite(Range(e->getSnappedBounds()));
+    }
+    constexpr double PADDING = 12.0;
+    const Rectangle<double> newBounds{bbox.minX - PADDING, bbox.minY - PADDING,
+                                      bbox.getWidth() + 2.0 * PADDING, bbox.getHeight() + 2.0 * PADDING};
+    const Rectangle<double> newSnapped{snapBox};
+
+    this->originalBounds = newBounds;
+    this->lastBounds = newBounds;
+    this->lastSnappedBounds = newSnapped;
+    this->rotation = 0.0;
+    this->lastRotation = 0.0;
+    this->relativeX = -9999999999;
+    this->relativeY = -9999999999;
+    this->deleteViewBuffer();
+
+    return {newBounds, newSnapped};
+}
+
+auto EditSelectionContents::commitPendingTransform(const Rectangle<double>& bounds,
+                                                   const Rectangle<double>& snappedBounds,
+                                                   double selectionRotation)
+        -> std::pair<Rectangle<double>, Rectangle<double>> {
+    if (this->selected.empty()) {
+        return {bounds, snappedBounds};
+    }
+
+    const double mx = bounds.x - this->originalBounds.x;
+    const double my = bounds.y - this->originalBounds.y;
+    const double fx =
+            (std::abs(this->originalBounds.width) > 1e-9) ? (bounds.width / this->originalBounds.width) : 1.0;
+    const double fy =
+            (std::abs(this->originalBounds.height) > 1e-9) ? (bounds.height / this->originalBounds.height) : 1.0;
+
+    const bool move = (mx != 0.0 || my != 0.0);
+    const bool scale = (bounds.width != this->originalBounds.width || bounds.height != this->originalBounds.height);
+    const bool rotate = (std::abs(selectionRotation) > std::numeric_limits<double>::epsilon());
+
+    if (move || scale || rotate) {
+        const double rotCx = snappedBounds.x + snappedBounds.width / 2.0;
+        const double rotCy = snappedBounds.y + snappedBounds.height / 2.0;
+        for (Element* e: this->selected) {
+            if (move) {
+                e->move(mx, my);
+            }
+            if (scale) {
+                e->scale(bounds.x, bounds.y, fx, fy, 0.0, this->restoreLineWidth);
+            }
+            if (rotate) {
+                e->rotate(rotCx, rotCy, selectionRotation);
+            }
+        }
+        return recomputeAndSyncBounds();
+    }
+
+    return {bounds, snappedBounds};
+}
+
+auto EditSelectionContents::rotateElementsInPlace(double cx, double cy, double radians, UndoRedoHandler* undo)
+        -> std::pair<Rectangle<double>, Rectangle<double>> {
+    if (this->selected.empty()) {
+        return {this->originalBounds, this->lastSnappedBounds};
+    }
+
+    for (Element* e: this->selected) {
+        e->rotate(cx, cy, radians);
+    }
+
+    if (undo) {
+        undo->addUndoAction(std::make_unique<RotateUndoAction>(this->sourcePage, &this->selected, cx, cy, radians));
+    }
+
+    return recomputeAndSyncBounds();
+}
+
+auto EditSelectionContents::flipElementsInPlace(double cx, double cy, bool horizontal, UndoRedoHandler* undo)
+        -> std::pair<Rectangle<double>, Rectangle<double>> {
+    if (this->selected.empty()) {
+        return {this->originalBounds, this->lastSnappedBounds};
+    }
+
+    const double fx = horizontal ? -1.0 : 1.0;
+    const double fy = horizontal ? 1.0 : -1.0;
+    for (Element* e: this->selected) {
+        e->scale(cx, cy, fx, fy, 0.0, true);
+    }
+
+    if (undo) {
+        undo->addUndoAction(
+                std::make_unique<ScaleUndoAction>(this->sourcePage, &this->selected, cx, cy, fx, fy, 0.0, true));
+    }
+
+    return recomputeAndSyncBounds();
+}
+
+void EditSelectionContents::setElementsLocked(bool locked) {
+    for (Element* e: this->selected) {
+        if (e) {
+            e->setLocked(locked);
+        }
+    }
+}
+
 /**
  * paints the selection
  */

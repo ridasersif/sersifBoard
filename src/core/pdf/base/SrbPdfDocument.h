@@ -12,9 +12,9 @@
 #pragma once
 
 #include <cstddef>  // for size_t
-#include <string>   // for string
+#include <memory>   // for unique_ptr
 #include <optional>
-#include <string>
+#include <string>   // for string
 #include <vector>
 
 #include <glib.h>  // for GError, gpointer, gsize
@@ -26,29 +26,38 @@
 class SrbPdfBookmarkIterator;
 
 
-class SrbPdfDocument: SrbPdfDocumentInterface {
+class SrbPdfDocument {
 public:
     SrbPdfDocument();
     SrbPdfDocument(const SrbPdfDocument& doc);
-    ~SrbPdfDocument() override;
+    SrbPdfDocument(SrbPdfDocument&& doc) noexcept;
+    ~SrbPdfDocument();
 
 public:
     SrbPdfDocument& operator=(const SrbPdfDocument& doc);
+    SrbPdfDocument& operator=(SrbPdfDocument&& doc) noexcept;
     bool operator==(SrbPdfDocument& doc) const;
-    void assign(SrbPdfDocumentInterface* doc) override;
-    bool equals(SrbPdfDocumentInterface* doc) const override;
+    void assign(SrbPdfDocumentInterface* doc);
+    bool equals(SrbPdfDocumentInterface* doc) const;
 
 public:
-    bool save(fs::path const& file, GError** error) const override;
-    bool load(fs::path const& file, std::string password, GError** error) override;
-    bool load(std::unique_ptr<std::string> data, std::string password, GError** error) override;
-    bool isLoaded() const override;
-    void reset() override;
+    bool save(fs::path const& file, GError** error) const;
+    bool load(fs::path const& file, std::string password, GError** error);
+    bool load(std::unique_ptr<std::string> data, std::string password, GError** error);
+    bool isLoaded() const;
+    void reset();
 
-    SrbPdfPageSPtr getPage(size_t page) const override;
-    size_t getPageCount() const override;
-    SrbPdfBookmarkIterator* getContentsIter() const override;
+    SrbPdfPageSPtr getPage(size_t page) const;
+    size_t getPageCount() const;
+    SrbPdfBookmarkIterator* getContentsIter() const;
+
+    /**
+     * @brief Create an independent worker-thread document instance backed by its own PopplerDocument* and mutex.
+     */
+    SrbPdfDocument cloneForWorker() const;
 
 private:
+    explicit SrbPdfDocument(std::unique_ptr<SrbPdfDocumentInterface> impl);
+
     SrbPdfDocumentInterface* doc;
 };
