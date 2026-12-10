@@ -1,8 +1,31 @@
-# <img src="ui/pixmaps/ma.sersifacademie.sersifboard.svg" align="left" width="100" height="100"> <br> Sersif Board
+# <img src="ui/pixmaps/ma.sersifacademie.sersifboard.svg" align="left" width="100" height="100" alt="Sersif Board logo"> <br> Sersif Board
 
-**Sersif Board** is a fast, modern, cross-platform interactive whiteboard, scientific teaching studio, and PDF annotation suite developed by **Rida Sersif** in **2026** for **Sersif Académie** (`taalim.sersifacademie.ma`).
+**Sersif Board** (`1.3.8+sersif`) is a fast, modern, cross-platform interactive whiteboard, scientific teaching studio, and PDF annotation suite developed by **Rida Sersif** in **2026** for **Sersif Académie** (`taalim.sersifacademie.ma`).
 
 **Copyright © 2026 Rida Sersif — Developed by Rida Sersif in 2026** · Licensed under the **GNU General Public License v2.0 or later (GNU GPLv2+)**.
+
+- **Documentation Website:** [ridasersif.github.io/sersifBoard](https://ridasersif.github.io/sersifBoard/) ([local static site](docs/index.html))
+- **Downloads & Releases:** [github.com/ridasersif/sersifBoard/releases](https://github.com/ridasersif/sersifBoard/releases)
+- **Source Repository:** [github.com/ridasersif/sersifBoard](https://github.com/ridasersif/sersifBoard)
+
+---
+
+## Downloads & Supported Platforms
+
+Pre-built installers and portable packages are published automatically via GitHub Actions on [GitHub Releases](https://github.com/ridasersif/sersifBoard/releases):
+
+| Platform | Available Packages | Notes |
+|---|---|---|
+| **Windows** (x64) | **NSIS Installer** (`sersif-board-*-windows-setup-*.exe`) & **Portable ZIP** (`sersif-board-*-windows-portable-*.zip`) | Built with MSYS2 UCRT64; includes bundled GTK3 runtime & translations |
+| **Linux** (x86_64 / ARM64) | **`sersif-board-*.AppImage`**, **`sersif-board-*.deb`** (Debian/Ubuntu), **`sersif-board-*.rpm`** (Fedora) | Portable AppImage + native system packages |
+| **macOS** (Apple Silicon & Intel) | **`sersif-board-*-macOS-*.dmg`** Disk Image (`SersifBoard.app`) | Self-contained macOS bundle |
+
+### Automatic & Manual In-App Updates
+
+Sersif Board includes a built-in update checker powered by [GitHub Releases](https://github.com/ridasersif/sersifBoard/releases):
+
+- **Startup Check:** Checks quietly in the background on startup (configurable in **Settings → Automatically check for updates on startup**). When a newer release is published, a non-blocking banner appears with a direct **Open Releases Page** action.
+- **Manual Check:** Trigger an immediate check anytime from **Help → Check for Updates...** or from the **Check for Updates Now** button in Settings.
 
 ---
 
@@ -30,7 +53,17 @@ Engineered in C++20 with GTK3 for Windows, Linux, and macOS, **Sersif Board** co
 - **LaTeX Formula Editor** — Built-in resizable LaTeX editor with syntax highlighting and customizable templates (requires a local TeX distribution).
 - **Rich Backgrounds & Templates** — Ruled, graph, dotted, isometric, and chalkboard/studio backgrounds with custom page templates and `.gpl` color palettes (`sersif-board.gpl`).
 - **Text, Images & Audio** — Add styled text and images, and record/play back audio synchronized with handwritten notes.
-- **Export & Scripting** — Export boards to **PDF**, **SVG**, **PNG**, or legacy **`.xoj`** via GUI or CLI; extend workflows with **Lua** plugins; multilingual interface support.
+- **Export & Scripting** — Export boards to **PDF**, **SVG**, **PNG**, or legacy **`.xoj`** via GUI or CLI; extend workflows with **Lua** plugins.
+
+### Supported UI Languages
+
+Sersif Board provides **100% core UI translation coverage** across its primary studio languages alongside 35+ community localizations:
+
+- **English** (US & British English `en_GB`)
+- **Français** (`fr`)
+- **Español** (`es`)
+- **العربية / Arabic** (`ar`, with RTL layout support)
+- Plus 35+ additional languages under `po/`
 
 ---
 
@@ -42,37 +75,37 @@ Engineered in C++20 with GTK3 for Windows, Linux, and macOS, **Sersif Board** co
 
 ### GNU/Linux
 
-<img src="readme/main.png" width="100%" title="Sersif Board on GNU/Linux"/>
+<img src="readme/main.png" width="100%" alt="Sersif Board on GNU/Linux" title="Sersif Board on GNU/Linux"/>
 
 </td><td>
 
 ### Windows
 
-<img src="readme/main-win.png" width="100%" title="Sersif Board on Windows"/>
+<img src="readme/main-win.png" width="100%" alt="Sersif Board on Windows" title="Sersif Board on Windows"/>
 
 </td></tr><tr><td>
 
 ### macOS
 
-<img src="readme/main-mac.png" width="100%" title="Sersif Board on macOS"/>
+<img src="readme/main-mac.png" width="100%" alt="Sersif Board on macOS" title="Sersif Board on macOS"/>
 
 </td><td>
 
 ### Page Backgrounds & Templates
 
-<img src="readme/background.png" width="100%" title="Page backgrounds in Sersif Board"/>
+<img src="readme/background.png" width="100%" alt="Page backgrounds in Sersif Board" title="Page backgrounds in Sersif Board"/>
 
 </td></tr><tr><td>
 
 ### Layer Sidebar & Controls
 
-<img src="readme/layer.png" width="100%" title="Layers in Sersif Board"/>
+<img src="readme/layer.png" width="100%" alt="Layers in Sersif Board" title="Layers in Sersif Board"/>
 
 </td><td>
 
 ### Customizable Studio Toolbars
 
-<img src="readme/toolbar.png" width="100%" title="Custom toolbars in Sersif Board"/>
+<img src="readme/toolbar.png" width="100%" alt="Custom toolbars in Sersif Board" title="Custom toolbars in Sersif Board"/>
 
 </td></tr></table>
 

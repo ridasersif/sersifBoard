@@ -41,6 +41,7 @@ auto StylusInputHandler::handleImpl(InputEvent const& event) -> bool {
             this->eventsToIgnore = this->inputContext->getSettings()->getIgnoredStylusEvents();
             if (this->eventsToIgnore > 0) {
                 this->eventsToIgnore--;  // This is already the first ignored event
+                board->view->getCursor()->setInsidePage(getPageAtCurrentPosition(event) != nullptr);
             } else {
                 this->eventsToIgnore = -1;
                 this->actionStart(event);
@@ -57,6 +58,7 @@ auto StylusInputHandler::handleImpl(InputEvent const& event) -> bool {
             changeTool(event);
 
             SrbPageView* currentPage = getPageAtCurrentPosition(event);
+            board->view->getCursor()->setInsidePage(currentPage != nullptr);
             if (currentPage) {
                 PositionInputData pos = this->getInputDataRelativeToCurrentPage(currentPage, event);
                 currentPage->onButtonClickEvent(pos);
@@ -75,6 +77,7 @@ auto StylusInputHandler::handleImpl(InputEvent const& event) -> bool {
     {
         if (this->eventsToIgnore > 0) {
             this->eventsToIgnore--;
+            board->view->getCursor()->setInsidePage(getPageAtCurrentPosition(event) != nullptr);
         } else if (this->eventsToIgnore == 0) {
             this->eventsToIgnore = -1;
             this->actionStart(event);
@@ -98,9 +101,11 @@ auto StylusInputHandler::handleImpl(InputEvent const& event) -> bool {
 
     // Notify if pen enters/leaves widget
     if (event.type == ENTER_EVENT && !this->inputRunning) {
+        board->view->getCursor()->setInsidePage(getPageAtCurrentPosition(event) != nullptr);
         this->actionEnterWindow(event);
     }
     if (event.type == LEAVE_EVENT) {
+        board->view->getCursor()->setInsidePage(false);
         this->inputContext->getHandRecognition()->unblock();
         this->actionLeaveWindow(event);
         this->modifier2 = false;
@@ -114,6 +119,7 @@ auto StylusInputHandler::handleImpl(InputEvent const& event) -> bool {
                 this->actionEnd(event);
             } else {
                 this->eventsToIgnore = -1;
+                board->view->getCursor()->setInsidePage(getPageAtCurrentPosition(event) != nullptr);
             }
             return true;
         }
@@ -124,6 +130,7 @@ auto StylusInputHandler::handleImpl(InputEvent const& event) -> bool {
         } else {
             // No input running but modifier key was pressed
             // Change the tool depending on the key
+            board->view->getCursor()->setInsidePage(getPageAtCurrentPosition(event) != nullptr);
             changeTool(event);
         }
     }
@@ -139,10 +146,6 @@ auto StylusInputHandler::handleImpl(InputEvent const& event) -> bool {
 }
 
 void StylusInputHandler::setPressedState(InputEvent const& event) {
-    SrbPageView* currentPage = getPageAtCurrentPosition(event);
-
-    this->inputContext->getBoard()->view->getCursor()->setInsidePage(currentPage != nullptr);
-
     if (event.type == BUTTON_PRESS_EVENT)  // mouse button pressed or pen touching surface
     {
         switch (event.button) {

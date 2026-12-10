@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("color-scheme") ?? "light dark";
+    } catch {}
+  </script>
+  <title>Getting Started &amp; User Guide | Sersif Board</title>
+  <meta name="description" content="Install Sersif Board on Windows, Linux, or macOS, configure automatic updates, and work with .srb boards and studio tools.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/sersifboard-logo.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/site.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+    <div class="container header-inner">
+      <a class="site-logo" href="index.html">
+        <img src="assets/img/sersifboard-logo.svg" alt="" width="32" height="32">
+        <span>Sersif Board</span>
+      </a>
+
+      <div class="header-controls">
+        <nav class="site-nav" aria-label="Primary">
+          <button
+            class="menu-button"
+            type="button"
+            popovertarget="site-menu"
+            popovertargetaction="toggle"
+            aria-controls="site-menu"
+          >
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="4" y1="6" x2="20" y2="6"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="18" x2="20" y2="18"></line>
+            </svg>
+            <span>Menu</span>
+          </button>
+
+          <ul id="site-menu" class="site-menu" popover="auto">
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="getting-started.html" aria-current="page">Getting Started</a></li>
+            <li><a href="building.html">Building &amp; License</a></li>
+            <li><a href="https://github.com/ridasersif/sersifBoard/releases">Releases</a></li>
+          </ul>
+        </nav>
+
+        <button class="theme-toggle" type="button" data-theme-toggle>
+          <span class="theme-label-dark">Dark theme</span>
+          <span class="theme-label-light">Light theme</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="section">
+      <div class="container">
+        <span class="badge">User Documentation</span>
+        <h1>Getting Started with Sersif Board</h1>
+        <p class="lead">
+          Install Sersif Board on your desktop, keep your studio up to date automatically, and master the <code>.srb</code> file format and split PDF workflow.
+        </p>
+
+        <h2>1. Installation by Platform</h2>
+        <div class="grid-cards">
+          <article class="card" id="install-windows">
+            <h3>Windows (NSIS &amp; Portable)</h3>
+            <ul>
+              <li>Download <code>sersif-board-*-windows-setup-*.exe</code> from <a href="https://github.com/ridasersif/sersifBoard/releases">GitHub Releases</a> and run the installer to register <code>.srb</code> file associations and Start Menu shortcuts.</li>
+              <li>Or download <code>sersif-board-*-windows-portable-*.zip</code>, extract it anywhere, and launch <code>bin\SersifBoard.exe</code> directly with zero system modification.</li>
+            </ul>
+          </article>
+
+          <article class="card" id="install-linux">
+            <h3>Linux (AppImage, DEB, RPM)</h3>
+            <ul>
+              <li><strong>AppImage:</strong> Make executable with <code>chmod +x sersif-board-*.AppImage</code> and run it on any modern distribution.</li>
+              <li><strong>Debian / Ubuntu:</strong> Install with <code>sudo apt install ./sersif-board-*.deb</code>.</li>
+              <li><strong>Fedora:</strong> Install with <code>sudo dnf install ./sersif-board-*.rpm</code>.</li>
+            </ul>
+          </article>
+
+          <article class="card" id="install-macos">
+            <h3>macOS (DMG Bundle)</h3>
+            <ul>
+              <li>Download <code>sersif-board-*-macOS-*.dmg</code> for your Mac architecture from GitHub Releases.</li>
+              <li>Open the disk image and drag <code>SersifBoard.app</code> into your <strong>Applications</strong> folder.</li>
+            </ul>
+          </article>
+        </div>
+
+        <h2>2. Automatic &amp; Manual Update Checking</h2>
+        <p>
+          Sersif Board queries the GitHub Releases endpoint for <code>ridasersif/sersifBoard</code> over HTTPS without blocking the drawing canvas:
+        </p>
+        <ul>
+          <li><strong>Startup check:</strong> Enabled by default. When a newer stable release is found, a non-intrusive banner appears at the top of the workspace with an <strong>Open Releases Page</strong> button.</li>
+          <li><strong>Manual check:</strong> Choose <strong>Help → Check for Updates...</strong> from the menu bar, or open <strong>Settings</strong> and click <strong>Check for Updates Now</strong>.</li>
+          <li><strong>Privacy &amp; control:</strong> Uncheck <em>Automatically check for updates on startup</em> in Settings at any time to disable background startup checks.</li>
+        </ul>
+
+        <h2>3. Native <code>.srb</code> Format &amp; Legacy Compatibility</h2>
+        <div class="table-wrap">
+          <table>
+            <caption>Supported Document &amp; Companion File Extensions</caption>
+            <thead>
+              <tr>
+                <th scope="col">Extension</th>
+                <th scope="col">Role</th>
+                <th scope="col">Compatibility Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>.srb</code></td>
+                <td>Native Sersif Board document (<code>application/x-srb</code>)</td>
+                <td>Gzipped XML archive using <code>&lt;sersifboard&gt;</code> root element; default for new boards and <em>Save As</em>.</td>
+              </tr>
+              <tr>
+                <td><code>.srb.bg.pdf</code></td>
+                <td>Attached PDF background</td>
+                <td>Stored automatically alongside the board when annotating a copy of a source PDF.</td>
+              </tr>
+              <tr>
+                <td><code>.autosave.srb</code> / <code>emergencysave.srb</code></td>
+                <td>Autosave &amp; crash recovery</td>
+                <td>Written automatically so work is preserved across unexpected interruptions.</td>
+              </tr>
+              <tr>
+                <td><code>.xopp</code> / <code>.xoj</code></td>
+                <td>Legacy Xournal++ / Xournal files</td>
+                <td>Opened seamlessly; saving an existing <code>.xopp</code> file in place preserves its <code>&lt;xournal&gt;</code> root tag for interchange.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>4. Essential Studio Workflows &amp; Shortcuts</h2>
+        <div class="table-wrap">
+          <table>
+            <caption>Common Actions and Keyboard Shortcuts</caption>
+            <thead>
+              <tr>
+                <th scope="col">Action</th>
+                <th scope="col">Shortcut</th>
+                <th scope="col">Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>New / Open / Save</td>
+                <td><kbd>Ctrl</kbd>+<kbd>N</kbd>, <kbd>Ctrl</kbd>+<kbd>O</kbd>, <kbd>Ctrl</kbd>+<kbd>S</kbd></td>
+                <td>Create, open, and save <code>.srb</code> boards (use <kbd>Cmd</kbd> on macOS).</td>
+              </tr>
+              <tr>
+                <td>Undo / Redo</td>
+                <td><kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Ctrl</kbd>+<kbd>Y</kbd></td>
+                <td>Step backward or forward through strokes, edits, and deletions.</td>
+              </tr>
+              <tr>
+                <td>Pen / Eraser / Highlighter</td>
+                <td>Toolbar or Stylus buttons</td>
+                <td>Configure pen tablet barrel buttons in Settings for instant eraser or selection switching.</td>
+              </tr>
+              <tr>
+                <td>Split PDF Dock</td>
+                <td>Workspace PDF Dock panel</td>
+                <td>Keep an exam or textbook open beside the board and crop regions straight onto your canvas.</td>
+              </tr>
+              <tr>
+                <td>Switch Studio Theme</td>
+                <td>Settings → Appearance &amp; UI</td>
+                <td>Choose Eclipse, Light, Ocean, Forest, Sand, or Lavender with live preview.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="mt-0">
+          <strong>Sersif Board</strong> — Copyright © 2026 Rida Sersif (<a href="https://taalim.sersifacademie.ma/">Sersif Académie</a>).
+        </p>
+        <p class="mt-0">
+          Licensed under GNU GPLv2+. Built upon the open-source Xournal++ and Xournal projects.
+        </p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="building.html">Building &amp; License</a></li>
+        <li><a href="https://github.com/ridasersif/sersifBoard">GitHub Repository</a></li>
+        <li><a href="https://github.com/ridasersif/sersifBoard/issues">Report Issue</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

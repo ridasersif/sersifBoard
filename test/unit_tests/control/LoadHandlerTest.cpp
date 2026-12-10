@@ -11,6 +11,7 @@
 
 #include <algorithm>
 #include <array>
+#include <atomic>
 #include <cmath>
 #include <cstddef>
 #include <filesystem>
@@ -279,8 +280,12 @@ struct DeleteFileUponReturn {
 
 /// Saves the document to a temporary location, reloads it and compares with the original
 static void checkSaveAndReload(const std::unique_ptr<Document>& doc) {
-    const fs::path outPath = fs::temp_directory_path() / "sersif-board-test-units.xopp";
-    ASSERT_TRUE(!fs::exists(outPath));
+    static std::atomic<size_t> seq{0};
+    const fs::path outPath =
+            Util::getTmpDirSubfolder() / ("sersif-board-test-units_" + std::to_string(seq.fetch_add(1)) + ".xopp");
+    if (fs::exists(outPath)) {
+        fs::remove(outPath);
+    }
 
     {
         SaveHandler saver;
@@ -806,7 +811,7 @@ TEST(ControlLoadHandler, imageLoadJpeg) {
 TEST(ControlLoadHandler, imageSavePreservesFormat) {
     // FIXME: use a path in CMAKE_BINARY_DIR or CMAKE_CURRENT_BINARY_DIR
     const fs::path outPath =
-            fs::temp_directory_path() / "sersif-board-test-units_ControlLoaderHandler_imageSavePreservesFormat.xopp";
+            Util::getTmpDirSubfolder() / "sersif-board-test-units_ControlLoaderHandler_imageSavePreservesFormat.xopp";
     ASSERT_TRUE(!fs::exists(outPath));
     DeleteFileUponReturn safeguard(outPath);
 
@@ -843,7 +848,7 @@ TEST(ControlLoadHandler, imageSavePreservesFormat) {
 }
 
 TEST(ControlLoadHandler, xojExportEncodesImagesAsPng) {
-    const fs::path outPath = fs::temp_directory_path() / "sersif-board-test-units_ControlLoaderHandler_xojExport.xoj";
+    const fs::path outPath = Util::getTmpDirSubfolder() / "sersif-board-test-units_ControlLoaderHandler_xojExport.xoj";
     ASSERT_TRUE(!fs::exists(outPath));
     DeleteFileUponReturn safeguard(outPath);
 
@@ -934,7 +939,7 @@ TEST(ControlLoadHandler, testLatex_v5) {
 TEST(ControlLoadHandler, linebreaksLatex) {
     // FIXME: use a path in CMAKE_BINARY_DIR or CMAKE_CURRENT_BINARY_DIR
     const fs::path outPath =
-            fs::temp_directory_path() / "sersif-board-test-units_ControlLoaderHandler_linebreaksLatex.xopp";
+            Util::getTmpDirSubfolder() / "sersif-board-test-units_ControlLoaderHandler_linebreaksLatex.xopp";
     ASSERT_TRUE(!fs::exists(outPath));
 
     // save journal containing latex object with linebreaks.
@@ -1097,8 +1102,11 @@ TEST(ControlLoadHandler, testRelativePath) {
     };
 
     auto saveReloadTest = [&](const fs::path& dir) {
-        std::cout << "Test saving in " << dir.string() << std::endl;
-        const fs::path outPath = dir / "sersif-board-test-units_ControlLoaderHandler_testRelativePath.xopp";
+        std::cout << "Test saving in " << dir << std::endl;
+        static std::atomic<size_t> relSeq{0};
+        const fs::path outPath =
+                dir / ("sersif-board-test-units_ControlLoaderHandler_testRelativePath_" +
+                       std::to_string(Util::getPid()) + "_" + std::to_string(relSeq.fetch_add(1)) + ".xopp");
         ASSERT_TRUE(!fs::exists(outPath));
 
         SaveHandler saver;
@@ -1114,13 +1122,13 @@ TEST(ControlLoadHandler, testRelativePath) {
     doc->setPathStorageMode(Util::PathStorageMode::AS_ABSOLUTE_PATH);
     std::cout << "Mode PathStorageMode::AS_ABSOLUTE_PATH" << std::endl;
 
-    saveReloadTest(fs::temp_directory_path());
+    saveReloadTest(Util::getTmpDirSubfolder());
     saveReloadTest(fs::current_path());
 
     doc->setPathStorageMode(Util::PathStorageMode::AS_RELATIVE_PATH);
     std::cout << "Mode PathStorageMode::AS_RELATIVE_PATH" << std::endl;
 
-    saveReloadTest(fs::temp_directory_path());
+    saveReloadTest(Util::getTmpDirSubfolder());
     saveReloadTest(fs::current_path());
 }
 
@@ -1190,7 +1198,7 @@ struct DeleteFileIfExistsUponReturn {
 };
 
 TEST(ControlLoadHandler, testSrbRoundTripAndRootTag) {
-    const fs::path outPath = fs::temp_directory_path() / "sersifboard-test-units_srb_roundtrip.srb";
+    const fs::path outPath = Util::getTmpDirSubfolder() / "sersifboard-test-units_srb_roundtrip.srb";
     {
         std::error_code ec;
         fs::remove(outPath, ec);
@@ -1226,7 +1234,7 @@ TEST(ControlLoadHandler, testSrbRoundTripAndRootTag) {
 }
 
 TEST(ControlLoadHandler, testLegacyXoppInPlaceKeepsXournalRootTag) {
-    const fs::path outPath = fs::temp_directory_path() / "sersifboard-test-units_legacy_inplace.xopp";
+    const fs::path outPath = Util::getTmpDirSubfolder() / "sersifboard-test-units_legacy_inplace.xopp";
     {
         std::error_code ec;
         fs::remove(outPath, ec);
@@ -1257,7 +1265,7 @@ TEST(ControlLoadHandler, testLegacyXoppInPlaceKeepsXournalRootTag) {
 }
 
 TEST(ControlLoadHandler, testXojExportKeepsXournalRootTag) {
-    const fs::path outPath = fs::temp_directory_path() / "sersifboard-test-units_xoj_export_root.xoj";
+    const fs::path outPath = Util::getTmpDirSubfolder() / "sersifboard-test-units_xoj_export_root.xoj";
     {
         std::error_code ec;
         fs::remove(outPath, ec);
@@ -1281,9 +1289,10 @@ TEST(ControlLoadHandler, testXojExportKeepsXournalRootTag) {
 }
 
 TEST(ControlLoadHandler, testSrbAttachedPdfAndLegacyFallback) {
-    const fs::path srbPath = fs::temp_directory_path() / "sersifboard-test-units_attached_pdf.srb";
+    const fs::path tmpDir = Util::getTmpDirSubfolder();
+    const fs::path srbPath = tmpDir / "sersifboard-test-units_attached_pdf.srb";
     const fs::path srbBgPdf = fs::path(srbPath) += ".bg.pdf";
-    const fs::path legacyBgPdf = fs::temp_directory_path() / "sersifboard-test-units_attached_pdf.xopp.bg.pdf";
+    const fs::path legacyBgPdf = tmpDir / "sersifboard-test-units_attached_pdf.xopp.bg.pdf";
     {
         std::error_code ec;
         fs::remove(srbPath, ec);

@@ -1,10 +1,22 @@
 #include "console.h"
 
+#include <cstdio>
+
 #include <windows.h>
 
 void attachConsole() {
     if (GetConsoleWindow() != NULL) {
         // Console is already attached.
+        return;
+    }
+
+    HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);
+    const bool stdoutValid =
+            (hOut != nullptr && hOut != INVALID_HANDLE_VALUE && GetFileType(hOut) != FILE_TYPE_UNKNOWN);
+    if (!stdoutValid && AttachConsole(ATTACH_PARENT_PROCESS)) {
+        FILE* fp = nullptr;
+        freopen_s(&fp, "CONOUT$", "w", stdout);
+        freopen_s(&fp, "CONOUT$", "w", stderr);
         return;
     }
 
@@ -38,12 +50,12 @@ void attachConsole() {
             } else {
                 // It takes a short time before the console becomes ready to be attached, unfortunately
                 // there is no API that would let us wait for it.
-                for (unsigned short i = 0; i < 20; i++) {
+                for (unsigned short i = 0; i < 50; i++) {
                     if (AttachConsole(processInformation.dwProcessId)) {
                         consoleAttached = true;
                         break;
                     }
-                    Sleep(50);
+                    Sleep(10);
                 }
             }
         } else {

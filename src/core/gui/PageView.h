@@ -131,6 +131,7 @@ public:
 
     GdkRGBA getSelectionColor() override;
     bool hasBuffer() const;
+    size_t getBufferMemoryBytes() const;
 
     TextEditor* getTextEditor();
 
@@ -265,7 +266,7 @@ private:
     bool selected = false;
 
     srb::view::Mask buffer;
-    std::mutex drawingMutex;
+    mutable std::mutex drawingMutex;
 
     bool inEraser = false;
     bool startEditingOnButtonRelease = false;

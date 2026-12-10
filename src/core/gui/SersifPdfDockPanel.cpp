@@ -16,6 +16,7 @@
 #include <glib.h>
 
 #include "control/Control.h"
+#include "control/PdfCache.h"
 #include "control/ScrollHandler.h"
 #include "control/settings/Settings.h"
 #include "control/zoom/ZoomControl.h"
@@ -131,6 +132,9 @@ SersifPdfDockPanel::SersifPdfDockPanel(MainWindow* mainWindow, Control* boardCon
                     static_cast<SersifPdfDockPanel*>(data)->pdfScrolledWin = nullptr;
                 }),
                 this);
+    }
+    if (this->pdfBoardView && this->pdfBoardView->getCache()) {
+        this->pdfBoardView->getCache()->setMaxMemoryBytes(64ULL * 1024ULL * 1024ULL);
     }
     buildUi();
 }
@@ -419,6 +423,9 @@ bool SersifPdfDockPanel::loadPdf(const fs::path& filepath, int scrollToPage) {
     if (!ok) {
         return false;
     }
+    if (this->pdfBoardView && this->pdfBoardView->getCache()) {
+        this->pdfBoardView->getCache()->setMaxMemoryBytes(64ULL * 1024ULL * 1024ULL);
+    }
 
     this->currentPdfPath = filepath;
     this->documentLoaded = true;
@@ -675,10 +682,23 @@ void SersifPdfDockPanel::cancelActiveCrop() {
     }
 }
 
+void SersifPdfDockPanel::onPdfDockShown() {
+    if (this->pdfBoardView) {
+        if (auto* cache = this->pdfBoardView->getCache()) {
+            cache->setMaxMemoryBytes(64ULL * 1024ULL * 1024ULL);
+        }
+        this->pdfBoardView->setMemoryCleanupActive(true);
+    }
+}
+
 void SersifPdfDockPanel::onPdfDockHidden() {
     cancelActiveCrop();
     if (this->transferAnimator) {
         this->transferAnimator->flushDirection(TransferDirection::BoardToPdf, true);
+    }
+    if (this->pdfBoardView) {
+        this->pdfBoardView->releaseAllBuffersAndCaches();
+        this->pdfBoardView->setMemoryCleanupActive(false);
     }
 }
 

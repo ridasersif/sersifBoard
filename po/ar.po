@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: sersif-board 1.3.8+sersif\n"
-"Report-Msgid-Bugs-To: https://github.com/ridasersif/sersif-board/issues\n"
+"Report-Msgid-Bugs-To: https://github.com/ridasersif/sersifBoard/issues\n"
 "POT-Creation-Date: 2026-12-10 11:21+0000\n"
 "PO-Revision-Date: 2026-12-10 11:30+0000\n"
 "Last-Translator: Sersif Board Team\n"
@@ -163,7 +163,8 @@ msgid ""
 "Error messages:\n"
 "<tt>{1}</tt>"
 msgstr ""
-"حدثت بعض الأخطاء أثناء تحميل الملف، وقد تكون بعض البيانات قد فُقدت. لا تستبدل ملفك القديم إلا بعد التأكد من تحميل كل ما تحتاجه بشكل صحيح.\n"
+"حدثت بعض الأخطاء أثناء تحميل الملف، وقد تكون بعض البيانات قد فُقدت. لا تستبدل "
+"ملفك القديم إلا بعد التأكد من تحميل كل ما تحتاجه بشكل صحيح.\n"
 "\n"
 "رسائل الخطأ:\n"
 "<tt>{1}</tt>"
@@ -709,7 +710,8 @@ msgid ""
 msgstr ""
 "استخدام المحرّك المحدد لتصدير PDF.\n"
 "                                       المحرّكات المتاحة: {1}\n"
-"                                       لا تأثير له بدون -p/--create-pdf=foo.pdf"
+"                                       لا تأثير له بدون -p/--create-"
+"pdf=foo.pdf"
 
 #: ../src/core/control/SersifMain.cpp:740
 msgid "Export FILE as PDF"
@@ -723,7 +725,8 @@ msgid ""
 "                                       Supported formats: .png, .svg"
 msgstr ""
 "تصدير FILE كملفات صور (صورة لكل صفحة)\n"
-"                                       يُستنتج تنسيق الإخراج من امتداد IMGFILE\n"
+"                                       يُستنتج تنسيق الإخراج من امتداد "
+"IMGFILE\n"
 "                                       التنسيقات المدعومة: .png، .svg"
 
 #: ../src/core/control/SersifMain.cpp:749
@@ -735,7 +738,8 @@ msgid ""
 "supports\n"
 msgstr ""
 "تصدير بدون خلفية\n"
-"                                       يكون للملف المُصدَّر خلفية شفافة أو بيضاء،\n"
+"                                       يكون للملف المُصدَّر خلفية شفافة أو "
+"بيضاء،\n"
 "                                       حسب ما يدعمه التنسيق المختار\n"
 
 #: ../src/core/control/SersifMain.cpp:754
@@ -760,10 +764,13 @@ msgid ""
 "for a presentation.\n"
 msgstr ""
 "تصدير الطبقات تدريجيًا\n"
-"                                       عند تصدير PDF، تُعرض الطبقات تدريجيًا طبقة تلو الأخرى.\n"
-"                                       ينتج عن ذلك N صفحة مُصدَّرة لكل صفحة تحتوي على N طبقة،\n"
+"                                       عند تصدير PDF، تُعرض الطبقات تدريجيًا "
+"طبقة تلو الأخرى.\n"
+"                                       ينتج عن ذلك N صفحة مُصدَّرة لكل صفحة "
+"تحتوي على N طبقة،\n"
 "                                       مع بناء تكديس الطبقات تدريجيًا.\n"
-"                                       يمكن استخدام ملف PDF الناتج للعرض التقديمي.\n"
+"                                       يمكن استخدام ملف PDF الناتج للعرض "
+"التقديمي.\n"
 
 #: ../src/core/control/SersifMain.cpp:768
 msgid ""
@@ -772,7 +779,8 @@ msgid ""
 "-i/--create-img"
 msgstr ""
 "تصدير الصفحات المحددة في RANGE فقط (مثال: \"2-3,5,7-\")\n"
-"                                       لا تأثير له بدون -p/--create-pdf أو -i/--create-img"
+"                                       لا تأثير له بدون -p/--create-pdf أو "
+"-i/--create-img"
 
 #: ../src/core/control/SersifMain.cpp:773
 msgid ""
@@ -781,7 +789,8 @@ msgid ""
 "-i/--create-img"
 msgstr ""
 "تصدير الطبقات المحددة في RANGE فقط (مثال: \"2-3,5,7-\")\n"
-"                                       لا تأثير له بدون -p/--create-pdf أو -i/--create-img"
+"                                       لا تأثير له بدون -p/--create-pdf أو "
+"-i/--create-img"
 
 #: ../src/core/control/SersifMain.cpp:777
 msgid ""
@@ -790,7 +799,8 @@ msgid ""
 "img=foo.png"
 msgstr ""
 "تعيين الدقة (DPI) لتصدير PNG. القيمة الافتراضية هي 300\n"
-"                                       لا تأثير له بدون -i/--create-img=foo.png"
+"                                       لا تأثير له بدون -i/--create-"
+"img=foo.png"
 
 #: ../src/core/control/SersifMain.cpp:781
 msgid ""
@@ -800,7 +810,8 @@ msgid ""
 "                                       Ignored if --export-png-dpi is used"
 msgstr ""
 "تعيين عرض الصفحة لتصدير PNG\n"
-"                                       لا تأثير له بدون -i/--create-img=foo.png\n"
+"                                       لا تأثير له بدون -i/--create-"
+"img=foo.png\n"
 "                                       يُتجاهل في حال استخدام --export-png-dpi"
 
 #: ../src/core/control/SersifMain.cpp:786
@@ -812,8 +823,10 @@ msgid ""
 "export-png-width is used"
 msgstr ""
 "تعيين ارتفاع الصفحة لتصدير PNG\n"
-"                                       لا تأثير له بدون -i/--create-img=foo.png\n"
-"                                       يُتجاهل في حال استخدام --export-png-dpi أو --export-png-width"
+"                                       لا تأثير له بدون -i/--create-"
+"img=foo.png\n"
+"                                       يُتجاهل في حال استخدام --export-png-"
+"dpi أو --export-png-width"
 
 #: ../src/core/control/SersifMain.cpp:794
 msgid "Advanced export options"
@@ -872,14 +885,16 @@ msgstr "تعذرت قراءة الصورة: {1}. رسالة خطأ: {2}"
 #, c++-format
 msgid ""
 "Cloned pixmap page background on page {1} references inexistent page {2}"
-msgstr "تشير خلفية الصورة النقطية المستنسخة في الصفحة {1} إلى صفحة غير موجودة {2}"
+msgstr ""
+"تشير خلفية الصورة النقطية المستنسخة في الصفحة {1} إلى صفحة غير موجودة {2}"
 
 #: ../src/core/control/srbfile/LoadHandler.cpp:556
 #, c++-format
 msgid ""
 "The file \"{1}\" is no valid .srb/.xopp file (Mimetype missing). Error "
 "message: {2}"
-msgstr "الملف «{1}» ليس ملف ‎.srb/.xopp صالحًا (نوع MIME مفقود). رسالة الخطأ: {2}"
+msgstr ""
+"الملف «{1}» ليس ملف ‎.srb/.xopp صالحًا (نوع MIME مفقود). رسالة الخطأ: {2}"
 
 #: ../src/core/control/srbfile/LoadHandler.cpp:568
 #, c++-format
@@ -891,7 +906,8 @@ msgstr "الملف «{1}» ليس ملف ‎.srb/.xopp صالحًا (نوع MIME
 msgid ""
 "The file \"{1}\" is no valid .srb/.xopp file (Version missing). Error "
 "message: {2}"
-msgstr "الملف «{1}» ليس ملف ‎.srb/.xopp صالحًا (رقم الإصدار مفقود). رسالة الخطأ: {2}"
+msgstr ""
+"الملف «{1}» ليس ملف ‎.srb/.xopp صالحًا (رقم الإصدار مفقود). رسالة الخطأ: {2}"
 
 #: ../src/core/control/srbfile/LoadHandler.cpp:589
 #, c++-format
@@ -925,7 +941,8 @@ msgid ""
 "may have been discarded, and the end of the file is likely missing."
 msgstr ""
 "المستند غير مكتمل.\n"
-"حاولنا استرداد البيانات التي أمكن قراءتها، ولكن ربما تم تجاهل العنصر الأخير، ومن المرجح أن نهاية الملف مفقودة."
+"حاولنا استرداد البيانات التي أمكن قراءتها، ولكن ربما تم تجاهل العنصر الأخير، "
+"ومن المرجح أن نهاية الملف مفقودة."
 
 #: ../src/core/control/srbfile/LoadHandler.cpp:654
 msgid "Document is corrupted (no document tag found in file)"
@@ -972,7 +989,8 @@ msgstr "لم يُعثر على السمة \"type\" في وسم الخلفية. �
 #: ../src/core/control/srbfile/XmlParser.cpp:317
 msgid ""
 "Domain \"clone\" is invalid for PDF backgrounds. Using \"absolute\" instead"
-msgstr "النطاق \"clone\" غير صالح لخلفيات PDF. سيتم استخدام \"absolute\" بدلًا منه"
+msgstr ""
+"النطاق \"clone\" غير صالح لخلفيات PDF. سيتم استخدام \"absolute\" بدلًا منه"
 
 #: ../src/core/control/srbfile/XmlParser.cpp:327
 msgid "PDF background filename is empty"
@@ -987,21 +1005,27 @@ msgstr "تجاهل عنصر طابع زمني صوتي غير مستخدم. اس
 msgid ""
 "Found stroke that contains an odd number of valid coordinates. Discarding "
 "the last value"
-msgstr "تم العثور على خط يحتوي على عدد فردي من الإحداثيات الصالحة. سيتم تجاهل القيمة الأخيرة"
+msgstr ""
+"تم العثور على خط يحتوي على عدد فردي من الإحداثيات الصالحة. سيتم تجاهل القيمة "
+"الأخيرة"
 
 #: ../src/core/control/srbfile/XmlParser.cpp:435
 #, c++-format
 msgid ""
 "Found stroke with more coordinates than pressure points: {1}, expected {2}. "
 "Shrinking stroke to match pressure point count"
-msgstr "تم العثور على خط يحتوي على إحداثيات أكثر من نقاط الضغط: {1}، المتوقع {2}. سيتم تقليص الخط ليطابق عدد نقاط الضغط"
+msgstr ""
+"تم العثور على خط يحتوي على إحداثيات أكثر من نقاط الضغط: {1}، المتوقع {2}. "
+"سيتم تقليص الخط ليطابق عدد نقاط الضغط"
 
 #: ../src/core/control/srbfile/XmlParser.cpp:441
 #, c++-format
 msgid ""
 "Found stroke with too many pressure points: {1}, expected {2}. Discarding "
 "remaining pressure points"
-msgstr "تم العثور على خط يحتوي على نقاط ضغط زائدة: {1}، المتوقع {2}. سيتم تجاهل نقاط الضغط الزائدة"
+msgstr ""
+"تم العثور على خط يحتوي على نقاط ضغط زائدة: {1}، المتوقع {2}. سيتم تجاهل نقاط "
+"الضغط الزائدة"
 
 #: ../src/core/control/srbfile/XmlParser.cpp:576
 #, c++-format
@@ -1446,7 +1470,8 @@ msgid ""
 "<i>The palettes shown below are obtained from the <a href=\"{1}\">Built-in "
 "palettes</a> and <a href=\"{2}\">User palettes</a> directories:</i>\n"
 msgstr ""
-"<i>تُجلب لوحات الألوان المعروضة أدناه من مجلدي <a href=\"{1}\">لوحات الألوان المدمجة</a> و<a href=\"{2}\">لوحات ألوان المستخدم</a>:</i>\n"
+"<i>تُجلب لوحات الألوان المعروضة أدناه من مجلدي <a href=\"{1}\">لوحات الألوان "
+"المدمجة</a> و<a href=\"{2}\">لوحات ألوان المستخدم</a>:</i>\n"
 
 #: ../src/core/gui/dialog/SettingsDialogPaletteTab.cpp:117
 msgid ""
@@ -1956,7 +1981,9 @@ msgstr "لون خلفية السبورة"
 msgid ""
 "Tip: ruling lines, margins, and grids automatically adapt to the selected "
 "board contrast."
-msgstr "تلميح: تتكيف خطوط التسطير والهوامش والشبكات تلقائيًا مع تباين السبورة المختارة."
+msgstr ""
+"تلميح: تتكيف خطوط التسطير والهوامش والشبكات تلقائيًا مع تباين السبورة "
+"المختارة."
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1128
 msgid "Paper Ruling, Margins & Grids"
@@ -1966,7 +1993,9 @@ msgstr "تسطير الورق والهوامش والشبكات"
 msgid ""
 "Primary & fine ruled lines, Arabic & blue margins, 4mm/5mm/10mm grids, "
 "Seyès, millimeter, engineering, dotted, isometric…"
-msgstr "خطوط مسطرة أساسية ودقيقة، هوامش عربية وزرقاء، شبكات 4 مم/5 مم/10 مم، تسطير Seyès، مليمتري، هندسي، منقط، أيزومتري…"
+msgstr ""
+"خطوط مسطرة أساسية ودقيقة، هوامش عربية وزرقاء، شبكات 4 مم/5 مم/10 مم، تسطير "
+"Seyès، مليمتري، هندسي، منقط، أيزومتري…"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1150
 msgid "Headers — Live Page Preview"
@@ -2357,7 +2386,9 @@ msgstr "إعدادات Sersif Board"
 msgid ""
 "Appearance, stylus calibration, canvas & palettes, autosave, audio, LaTeX, "
 "and shortcuts"
-msgstr "المظهر، معايرة القلم، اللوحة ولوحات الألوان، الحفظ التلقائي، الصوت، LaTeX، والاختصارات"
+msgstr ""
+"المظهر، معايرة القلم، اللوحة ولوحات الألوان، الحفظ التلقائي، الصوت، LaTeX، "
+"والاختصارات"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1237
 msgid "Appearance & UI"
@@ -2829,7 +2860,9 @@ msgstr "فتح الإعدادات"
 msgid ""
 "Sersif Board — Interactive whiteboard studio. Manage toolbar layouts or view "
 "application information below."
-msgstr "Sersif Board — استوديو السبورة التفاعلية. أدر تخطيطات أشرطة الأدوات أو استعرض معلومات التطبيق أدناه."
+msgstr ""
+"Sersif Board — استوديو السبورة التفاعلية. أدر تخطيطات أشرطة الأدوات أو "
+"استعرض معلومات التطبيق أدناه."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2099
 msgid "Manage Toolbars..."
@@ -3444,7 +3477,9 @@ msgstr "رقم صفحة PDF خارج النطاق"
 #, c++-format
 msgid ""
 "Unknown pdf backend: {1}. Available backends are: {2}. Using default backend."
-msgstr "محرّك PDF غير معروف: {1}. المحرّكات المتاحة هي: {2}. سيتم استخدام المحرّك الافتراضي."
+msgstr ""
+"محرّك PDF غير معروف: {1}. المحرّكات المتاحة هي: {2}. سيتم استخدام المحرّك "
+"الافتراضي."
 
 #: ../src/core/pdf/base/PdfExportBackend.cpp:39
 msgid "Default"
@@ -3661,7 +3696,9 @@ msgstr "sersif-board-thumbnailer: الملف «{1}» لا يحتوي على مع
 #: ../src/srb-preview-extractor/sersifboard-thumbnailer.cpp:154
 msgid ""
 "sersif-board-thumbnailer: no preview and page found, maybe an invalid file?"
-msgstr "sersif-board-thumbnailer: لم يتم العثور على معاينة أو صفحة، ربما الملف غير صالح؟"
+msgstr ""
+"sersif-board-thumbnailer: لم يتم العثور على معاينة أو صفحة، ربما الملف غير "
+"صالح؟"
 
 #: ../src/srb-preview-extractor/sersifboard-thumbnailer.cpp:194
 #, c++-format
@@ -3867,7 +3904,9 @@ msgstr "عذرًا... واجه Sersif Board خطأً فادحًا"
 msgid ""
 "Please consider filling a bug report (see button below). Attach the "
 "following log to your report."
-msgstr "يرجى التفكير في تقديم بلاغ عن العلة (انظر الزر أدناه)، وأرفق السجل التالي ببلاغك."
+msgstr ""
+"يرجى التفكير في تقديم بلاغ عن العلة (انظر الزر أدناه)، وأرفق السجل التالي "
+"ببلاغك."
 
 #: ../ui/crashDialog.glade:56
 msgid "Your document has been saved in:"
@@ -3986,9 +4025,11 @@ msgid ""
 "Unselect this option if the \"Tip\" sign is on while the stylus is hovering "
 "(but not touching the screen or tablet)."
 msgstr ""
-"حدد هذا الخيار إذا لم تضيء علامة «رأس القلم» عند استخدام القلم الرقمي والضغط على أحد أزراره.\n"
+"حدد هذا الخيار إذا لم تضيء علامة «رأس القلم» عند استخدام القلم الرقمي والضغط "
+"على أحد أزراره.\n"
 "\n"
-"ألغِ تحديد هذا الخيار إذا بقيت علامة «رأس القلم» مضاءة أثناء تحويم القلم دون لمس الشاشة أو اللوح."
+"ألغِ تحديد هذا الخيار إذا بقيت علامة «رأس القلم» مضاءة أثناء تحويم القلم دون "
+"لمس الشاشة أو اللوح."
 
 #: ../ui/deviceTestingArea.glade:528
 msgid "Emulate stylus tip contact on button press"
@@ -3998,7 +4039,9 @@ msgstr "محاكاة تلامس رأس القلم عند الضغط على ال�
 msgid ""
 "<i>Change the device class below if your device is not correctly recognized "
 "(e.g. your active stylus shows up as touchscreen)</i>"
-msgstr "<i>غيّر فئة الجهاز أدناه إذا لم يتم التعرف على جهازك بشكل صحيح (مثل ظهور القلم النشط كشاشة لمس)</i>"
+msgstr ""
+"<i>غيّر فئة الجهاز أدناه إذا لم يتم التعرف على جهازك بشكل صحيح (مثل ظهور "
+"القلم النشط كشاشة لمس)</i>"
 
 #: ../ui/deviceTestingArea.glade:596
 msgid "Last device used:"
@@ -4241,7 +4284,12 @@ msgid ""
 "and potential error message instead of the normal one with a built-in "
 "editor. The environment variable XPP_TEXT_COLOR is set to the current Text "
 "Tool color in hex RGB format."
-msgstr "يمكنك اختياريًا استخدام برنامج محرّر خارجي بدلًا من المحرّر المدمج. عند تفعيل الخيار أدناه، سيبدأ أمر المحرّر المحدد (والافتراضي هو $EDITOR) مع نافذة منبثقة تعرض المعاينة وأي رسائل خطأ محتملة فقط بدلًا من النافذة المعتادة ذات المحرّر المدمج. يُعيَّن متغير البيئة XPP_TEXT_COLOR إلى لون أداة النص الحالي بصيغة RGB الست عشرية."
+msgstr ""
+"يمكنك اختياريًا استخدام برنامج محرّر خارجي بدلًا من المحرّر المدمج. عند تفعيل "
+"الخيار أدناه، سيبدأ أمر المحرّر المحدد (والافتراضي هو $EDITOR) مع نافذة "
+"منبثقة تعرض المعاينة وأي رسائل خطأ محتملة فقط بدلًا من النافذة المعتادة ذات "
+"المحرّر المدمج. يُعيَّن متغير البيئة XPP_TEXT_COLOR إلى لون أداة النص الحالي "
+"بصيغة RGB الست عشرية."
 
 #: ../ui/latexSettings.glade:548
 msgid "Use external Editor"
@@ -5098,7 +5146,8 @@ msgstr "كتابة ملاحظات باليد"
 #: ../desktop/ma.sersifacademie.sersifboard.desktop.in:7
 msgid ""
 "tablet;Wacom;pen input;PDF Annotation;markup;journal;handwriting;diary;notes;"
-msgstr "لوحي;Wacom;إدخال بالقلم;تعليق على PDF;سبورة;كتابة يدوية;مفكرة;ملاحظات;تدوين;"
+msgstr ""
+"لوحي;Wacom;إدخال بالقلم;تعليق على PDF;سبورة;كتابة يدوية;مفكرة;ملاحظات;تدوين;"
 
 #: ../resources-templates/ma.sersifacademie.sersifboard.appdata.xml.in:8
 msgid "Sersif Academie"
@@ -5111,7 +5160,12 @@ msgid ""
 "are based on Xournal Code, which you can find at sourceforge. It supports "
 "GNU/Linux (e.g. Ubuntu, Debian, Arch, SUSE), macOS and Windows. Supports pen "
 "input from devices such as Wacom Tablets."
-msgstr "برنامج Sersif Board هو برنامج لتدوين الملاحظات باليد مكتوب بلغة C++، يهدف إلى المرونة والقدرة والسرعة. وتستند أجزاء منه، مثل متعرّف الأشكال، إلى شيفرة إكسورنال الأصلية المتاحة على موقع SourceForge. يدعم البرنامج أنظمة GNU/Linux (مثل Ubuntu وDebian وArch وSUSE) وmacOS وWindows، كما يدعم الإدخال بالقلم الرقمي مثل ألواح Wacom."
+msgstr ""
+"برنامج Sersif Board هو برنامج لتدوين الملاحظات باليد مكتوب بلغة C++، يهدف "
+"إلى المرونة والقدرة والسرعة. وتستند أجزاء منه، مثل متعرّف الأشكال، إلى شيفرة "
+"إكسورنال الأصلية المتاحة على موقع SourceForge. يدعم البرنامج أنظمة GNU/Linux "
+"(مثل Ubuntu وDebian وArch وSUSE) وmacOS وWindows، كما يدعم الإدخال بالقلم "
+"الرقمي مثل ألواح Wacom."
 
 #: ../resources-templates/ma.sersifacademie.sersifboard.appdata.xml.in:17
 msgid "Sersif Board features:"
@@ -5279,3 +5333,46 @@ msgstr "ملف ملاحظات XOPP"
 #: ../resources-templates/ma.sersifacademie.sersifboard.xml.in:16
 msgid "Sersif Board page template file"
 msgstr "ملف قالب صفحة Sersif Board"
+
+#: ../src/core/control/Control.cpp:3163
+msgid "Sersif Board is up to date"
+msgstr "Sersif Board محدّث إلى آخر إصدار"
+
+#: ../src/core/control/Control.cpp:3164
+#, c++-format
+msgid "You are running the latest version ({1})."
+msgstr "أنت تستخدم أحدث إصدار ({1})."
+
+#: ../src/core/control/Control.cpp:3168
+msgid "Update Check Failed"
+msgstr "فشل التحقق من التحديثات"
+
+#: ../src/core/control/Control.cpp:3169
+#, c++-format
+msgid "Could not check for updates: {1}"
+msgstr "تعذّر التحقق من التحديثات: {1}"
+
+#: ../src/core/gui/MainWindow.cpp:2164
+#, c++-format
+msgid "A new version of Sersif Board ({1}) is available! (Current: {2})"
+msgstr "يتوفّر إصدار جديد من Sersif Board ({1})! (الحالي: {2})"
+
+#: ../src/core/gui/MainWindow.cpp:2171
+msgid "Open Releases Page"
+msgstr "فتح صفحة الإصدارات"
+
+#: ../src/core/gui/MainWindow.cpp:2173
+msgid "Dismiss"
+msgstr "تجاهل"
+
+#: ../src/core/gui/SersifSettingsModal.cpp:1474
+msgid "Automatically check for updates on startup"
+msgstr "التحقق من التحديثات تلقائياً عند بدء التشغيل"
+
+#: ../src/core/gui/SersifSettingsModal.cpp:1476
+msgid "Check for Updates Now"
+msgstr "التحقق من التحديثات الآن"
+
+#: ui/mainmenubar.xml:865
+msgid "Check for Updates..."
+msgstr "التحقق من التحديثات..."

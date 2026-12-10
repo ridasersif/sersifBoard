@@ -150,6 +150,7 @@ enum class Action : size_t {
     HELP,
     DEMO,
     ABOUT,
+    CHECK_FOR_UPDATES,
 
     // Generic tool config, for the toolbar
     TOOL_SIZE,

@@ -34,6 +34,7 @@ SidebarPreviewBase::SidebarPreviewBase(Control* control, const char* menuId, con
     doc->lock_shared();
     if (doc->getPdfPageCount() != 0) {
         this->cache = std::make_unique<PdfCache>(doc->getPdfDocument(), control->getSettings());
+        configurePdfCache();
     }
     doc->unlock_shared();
 
@@ -67,7 +68,21 @@ void SidebarPreviewBase::enableSidebar() {
     }
 }
 
-void SidebarPreviewBase::disableSidebar() { enabled = false; }
+void SidebarPreviewBase::disableSidebar() {
+    enabled = false;
+    if (this->cache) {
+        this->cache->clear();
+    }
+}
+
+void SidebarPreviewBase::configurePdfCache() {
+    if (this->cache) {
+        this->cache->setMaxSize(4);
+        this->cache->setMaxMemoryBytes(16ULL * 1024ULL * 1024ULL);
+        this->cache->setMinRenderZoom(0.25);
+        this->cache->setMaxRenderZoom(0.5);
+    }
+}
 
 void SidebarPreviewBase::newWidth(double width) {
     static constexpr double TRIGGER = 20.;
@@ -100,6 +115,7 @@ void SidebarPreviewBase::documentChanged(DocumentChangeType type) {
         doc->lock_shared();
         if (doc->getPdfPageCount() != 0) {
             this->cache = std::make_unique<PdfCache>(doc->getPdfDocument(), control->getSettings());
+            configurePdfCache();
         }
         doc->unlock_shared();
         updatePreviews();

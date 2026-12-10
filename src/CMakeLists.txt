@@ -177,3 +177,11 @@ install(TARGETS sersif-board
         )
 
 add_subdirectory(srb-preview-extractor)
+
+if (CMAKE_BUILD_TYPE STREQUAL "Release" AND NOT MSVC AND NOT APPLE)
+  target_link_options(sersif-board PRIVATE "-Wl,-s")
+  target_link_options(sersif-board-wrapper PRIVATE "-Wl,-s")
+  if (TARGET sersif-board-thumbnailer)
+    target_link_options(sersif-board-thumbnailer PRIVATE "-Wl,-s")
+  endif ()
+endif ()

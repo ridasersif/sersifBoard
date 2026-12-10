@@ -35,6 +35,7 @@ public:
 public:
     void enableSidebar() override;
     void disableSidebar() override;
+    bool isSidebarEnabled() const { return this->enabled; }
 
     /**
      * Layout the pages to the current size of the sidebar
@@ -80,6 +81,9 @@ protected:
 
     /// The width of the sidebar has changed
     void newWidth(double width);
+
+private:
+    void configurePdfCache();
 
 public:
     /**

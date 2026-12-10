@@ -22,7 +22,9 @@ void srb::view::StrokeViewHelper::drawNoPressure(cairo_t* cr, const std::vector<
     cairo_set_line_width(cr, strokeWidth);
 
     const auto& dashes = lineStyle.getDashes();
-    Util::cairo_set_dash_from_vector(cr, dashes, dashOffset);
+    if (!dashes.empty() || cairo_get_dash_count(cr) != 0) {
+        Util::cairo_set_dash_from_vector(cr, dashes, dashOffset);
+    }
 
     pathToCairo(cr, pts);
     cairo_stroke(cr);

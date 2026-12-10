@@ -6,8 +6,12 @@
 
 #pragma once
 
+#include <atomic>
+#include <cstdint>
+#include <memory>
 #include <set>
 #include <string>
+#include <vector>
 
 #include <gtk/gtk.h>
 
@@ -39,8 +43,17 @@ public:
 
 private:
     enum class InlineMode { NONE, NEW_FILE, NEW_FOLDER, RENAME };
+    struct TreeNodeSnapshot;
+    struct TreeSnapshot;
 
-    void populateDirectory(GtkTreeIter* parentIter, const fs::path& dirPath, const fs::path& activePath);
+    static void collectDirectorySnapshot(const fs::path& dirPath, const fs::path& activePath,
+                                         const std::set<std::string>& expandedFolders,
+                                         std::vector<TreeNodeSnapshot>& outNodes,
+                                         const std::shared_ptr<std::atomic_bool>& alive,
+                                         const std::shared_ptr<std::atomic<uint64_t>>& genPtr, uint64_t myGen);
+    void applyTreeSnapshot(const TreeSnapshot& snapshot);
+    void appendSnapshotNodes(GtkTreeIter* parentIter, const std::vector<TreeNodeSnapshot>& nodes,
+                             const char* activeFileColor);
     void restoreExpandedRows(GtkTreeIter* parentIter);
     fs::path getSelectedTargetDirectory() const;
     void toggleProjectsSection();
@@ -98,4 +111,8 @@ private:
     bool pressOnRow = false;
     bool pressWasExpanded = false;
     std::string pressRowPathStr;
+    bool sidebarEnabled = false;
+    bool pendingRefresh = true;
+    std::shared_ptr<std::atomic_bool> aliveToken = std::make_shared<std::atomic_bool>(true);
+    std::shared_ptr<std::atomic<uint64_t>> refreshGeneration = std::make_shared<std::atomic<uint64_t>>(0);
 };

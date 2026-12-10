@@ -11,11 +11,17 @@
 
 #pragma once
 
-#include <gdk/gdk.h>  // for GdkCursor
-#include <glib.h>     // for guint, gulong
+#include <cstdint>
+#include <optional>
 
+#include <gdk/gdk.h>  // for GdkCursor
+#include <glib.h>     // for guint
+
+#include "control/ToolEnums.h"                  // for ToolType
+#include "control/settings/SettingsEnums.h"     // for StylusCursorType, EraserVisibility
 #include "control/tools/CursorSelectionType.h"  // for CursorSelectionType
 #include "gui/inputdevices/InputEvents.h"       // for InputDeviceClass, INP...
+#include "util/Color.h"                         // for Color
 
 class Control;
 
@@ -30,6 +36,7 @@ public:
     void setMouseSelectionType(CursorSelectionType selectionType);
 
     void setMouseDown(bool mouseDown);
+    inline bool isMouseDown() const { return this->mouseDown; }
     void setInvisible(bool invisible);
     void setInsidePage(bool insidePage);
     void setIsLinkHighlighted(bool higlighted);
@@ -68,9 +75,28 @@ private:
     bool drawDirCtrl = false;
 
     // avoid re-assigning same cursor
-    guint currentCursor = 0;        // enum AVAILABLECURSORS
-    gulong currentCursorFlavour{};  // for different flavours of a cursor (i.e. drawdir, pen and highlighter custom
-                                    // cursors)
+    guint currentCursor = 0;         // enum AVAILABLECURSORS
+    uint64_t currentCursorFlavour{};  // for different flavours of a cursor (i.e. drawdir, pen and highlighter custom
+                                     // cursors)
+
+    bool dirty = true;
+    std::optional<bool> lastBusy;
+
+    struct CachedCursorState {
+        ToolType toolType = TOOL_NONE;
+        Color color{0U};
+        double thickness = -1.0;
+        double zoom = -1.0;
+        StylusCursorType stylusCursorType = STYLUS_CURSOR_DOT;
+        bool highlightPosition = false;
+        EraserVisibility eraserVisibility = ERASER_VISIBILITY_ALWAYS;
+        bool recolorizeMainView = false;
+        Color highlightColor{0U};
+        double highlightRadius = 0.0;
+        Color highlightBorderColor{0U};
+        double highlightBorderWidth = 0.0;
+        bool initialized = false;
+    } cachedState;
 
     // for resizing rotated/mirrored selections
     double angle = 0;

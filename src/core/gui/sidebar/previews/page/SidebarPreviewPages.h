@@ -13,9 +13,10 @@
 
 #include <cstddef>  // for size_t
 #include <memory>   // for unique_ptr
-#include <string>   // for string
-#include <tuple>    // for tuple
-#include <vector>   // for vector
+#include <string>         // for string
+#include <tuple>          // for tuple
+#include <unordered_set>  // for unordered_set
+#include <vector>         // for vector
 
 #include <glib.h>     // for gulong
 #include <gtk/gtk.h>  // for GtkWidget
@@ -73,4 +74,5 @@ private:
 
 private:
     IconNameHelper iconNameHelper;
+    std::unordered_set<size_t> dirtyRepaintPages;
 };

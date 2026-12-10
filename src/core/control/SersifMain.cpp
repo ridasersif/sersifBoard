@@ -595,6 +595,10 @@ void on_startup(GApplication* application, XMPtr app_data) {
                 // This fixes it, see #405
                 Util::execInUiThread([ctrl]() { ctrl->getWindow()->getBoard()->layoutPages(); });
                 gtk_application_add_window(app, ctrl->getGtkWindow());
+
+                if (ctrl->getSettings()->isCheckForUpdatesOnStartup()) {
+                    ctrl->scheduleStartupUpdateCheck();
+                }
             });
 }
 

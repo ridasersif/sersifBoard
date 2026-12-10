@@ -2,9 +2,9 @@
 
 #include <algorithm>  // for min
 #include <cmath>      // for hypot, sqrt, abs, exp
+#include <cstddef>    // for size_t
 #include <iterator>   // for begin, end
 #include <limits>     // for numeric_limits
-#include <list>       // for list, operator!=
 #include <numeric>    // for accumulate
 #include <vector>     // for vector
 
@@ -153,12 +153,11 @@ void StrokeStabilizer::Active::quadraticSplineTo(const Event& ev) {
     /**
      * TODO Add support for spline segments in Stroke and replace this point sequence by a single spline segment
      */
-    std::list<Point> pointsToPaint = spline.toPointSequence(usePressure);
+    std::vector<Point> pointsToPaint = spline.toPointVector(usePressure);
 
-    pointsToPaint.pop_front();  // Point B has already been painted
-
-    for (auto&& point: pointsToPaint) {
-        strokeHandler->drawSegmentTo(point);
+    // Point B (pointsToPaint.front()) has already been painted
+    for (size_t i = 1; i < pointsToPaint.size(); ++i) {
+        strokeHandler->drawSegmentTo(pointsToPaint[i]);
     }
     strokeHandler->drawSegmentTo(C);
 }

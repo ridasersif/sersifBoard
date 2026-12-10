@@ -8,6 +8,7 @@
 #include "model/Stroke.h"    // for Stroke, StrokeTool::HIGHLIGHTER
 #include "util/Assert.h"     // for srb_assert
 #include "util/Color.h"      // for cairo_set_source_rgbi
+#include "util/Range.h"      // for Range
 #include "util/Rectangle.h"  // for Rectangle
 #include "view/Mask.h"       // for Mask
 #include "view/View.h"       // for Context, OPACITY_NO_AUDIO, view
@@ -70,9 +71,19 @@ void StrokeView::draw(const Context& ctx) const {
         const double zoom = std::max(matrix.xx, matrix.yy);
 
         /**
-         * Create a mask tailored to the stroke's bounding box
+         * Create a mask tailored to the stroke's bounding box clipped to the target context's clip extents
          */
-        mask = Mask(cairo_get_target(ctx.cr), Range(s->getBoundingBox()), zoom);
+        Range maskRange(s->getBoundingBox());
+        double clipX1 = 0.0, clipY1 = 0.0, clipX2 = 0.0, clipY2 = 0.0;
+        cairo_clip_extents(ctx.cr, &clipX1, &clipY1, &clipX2, &clipY2);
+        if (clipX2 > clipX1 && clipY2 > clipY1) {
+            Range clipRange(clipX1 - 1.0, clipY1 - 1.0, clipX2 + 1.0, clipY2 + 1.0);
+            maskRange = maskRange.intersect(clipRange);
+            if (maskRange.empty()) {
+                return;
+            }
+        }
+        mask = Mask(cairo_get_target(ctx.cr), maskRange, zoom);
         cr = mask.get();
     }
 

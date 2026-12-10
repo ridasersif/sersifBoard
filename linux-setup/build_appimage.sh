@@ -54,7 +54,7 @@ echo "Use the icon file $ICON_FILE and the desktop file $DESKTOP_FILE"
 filename_pattern="sersif-board-*$ARCH.AppImage.zsync"
 # See https://github.com/AppImage/AppImageSpec/blob/master/draft.md#update-information
 
-if [[ $VERSION = *dev ]]; then
+if [[ $VERSION == *dev* || "${OUTPUT:-}" == *nightly* ]]; then
   gh_tag='nightly'  # latest development version
 else
   gh_tag='latest'   # latest stable version

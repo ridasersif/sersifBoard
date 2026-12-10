@@ -136,6 +136,7 @@ void Settings::loadDefault() {
     this->sersifActiveProject.clear();
     this->sersifOpenProjectsStr.clear();
     this->sersifVscodeAutoSave = true;
+    this->checkForUpdatesOnStartup = true;
     this->highlightPosition = false;
     this->cursorHighlightColor = 0x80FFFF00;  // Yellow with 50% opacity
     this->cursorHighlightRadius = 30.0;
@@ -218,8 +219,8 @@ void Settings::loadDefault() {
 
     this->pageRerenderThreshold = 5.0;
     this->pdfPageCacheSize = 10;
-    this->preloadPagesBefore = 3U;
-    this->preloadPagesAfter = 5U;
+    this->preloadPagesBefore = 1U;
+    this->preloadPagesAfter = 2U;
     this->eagerPageCleanup = true;
 
     this->selectionBorderColor = Color{0x0189F9U};
@@ -555,6 +556,8 @@ void Settings::parseItem(xmlDocPtr doc, xmlNodePtr cur) {
         this->sersifOpenProjectsStr = reinterpret_cast<const char*>(value);
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("sersifVscodeAutoSave")) == 0) {
         this->sersifVscodeAutoSave = xmlStrcmp(value, reinterpret_cast<const xmlChar*>("true")) == 0;
+    } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("checkForUpdatesOnStartup")) == 0) {
+        this->checkForUpdatesOnStartup = xmlStrcmp(value, reinterpret_cast<const xmlChar*>("true")) == 0;
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("highlightPosition")) == 0) {
         this->highlightPosition = xmlStrcmp(value, reinterpret_cast<const xmlChar*>("true")) == 0;
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("cursorHighlightColor")) == 0) {
@@ -1146,6 +1149,7 @@ void Settings::save() {
     SAVE_STRING_PROP(sersifActiveProject);
     SAVE_STRING_PROP(sersifOpenProjectsStr);
     SAVE_BOOL_PROP(sersifVscodeAutoSave);
+    SAVE_BOOL_PROP(checkForUpdatesOnStartup);
     ATTACH_COMMENT("Dark/light mode, allowed values are \"useSystem\", \"forceLight\", \"forceDark\"");
 
     SAVE_BOOL_PROP(highlightPosition);
@@ -1696,6 +1700,16 @@ void Settings::setSersifVscodeAutoSave(bool enabled) {
         return;
     }
     this->sersifVscodeAutoSave = enabled;
+    save();
+}
+
+auto Settings::isCheckForUpdatesOnStartup() const -> bool { return this->checkForUpdatesOnStartup; }
+
+void Settings::setCheckForUpdatesOnStartup(bool enabled) {
+    if (this->checkForUpdatesOnStartup == enabled) {
+        return;
+    }
+    this->checkForUpdatesOnStartup = enabled;
     save();
 }
 

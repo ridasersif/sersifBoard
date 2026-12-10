@@ -18,6 +18,7 @@
 #include "gui/BoardView.h"                // for BoardView
 #include "gui/inputdevices/InputContext.h"  // for InputContext
 #include "gui/scroll/ScrollHandling.h"      // for ScrollHandling
+#include "model/SrbPage.h"                  // for SrbPage
 #include "util/Color.h"                     // for cairo_set_source_rgbi
 #include "util/Rectangle.h"                 // for Rectangle
 
@@ -298,35 +299,66 @@ static auto gtk_sersif_board_draw(GtkWidget* widget, cairo_t* cr) -> gboolean {
     cairo_translate(cr, -gtk_adjustment_get_value(board->hadjustment),
                     -gtk_adjustment_get_value(board->vadjustment));
 
-    Range clip;
-    cairo_clip_extents(cr, &clip.minX, &clip.minY, &clip.maxX, &clip.maxY);
+    Range rawClip;
+    cairo_clip_extents(cr, &rawClip.minX, &rawClip.minY, &rawClip.maxX, &rawClip.maxY);
+    if (rawClip.empty()) {
+        return true;
+    }
 
-    // Draw background
-    Settings* settings = board->view->getControl()->getSettings();
-    Util::cairo_set_source_rgbi(cr, settings->getBackgroundColor());
-    cairo_paint(cr);
-
-    // Add a padding for the shadow of the pages
-    clip.addPadding(10);
+    // Add padding for the shadow and border of the pages
+    Range queryClip = rawClip;
+    queryClip.addPadding(Shadow::getShadowBottomRightSize() + 4);
 
     const auto& views = board->view->getViewPages();
     // Store the pages to release the layout mutex ASAP
     std::vector<std::pair<size_t, srb::util::Point<int>>> pages;
     board->layout->forEachEntriesIntersectingRange(
-            clip, [&](size_t index, const Range&, srb::util::Point<int> pos) { pages.emplace_back(index, pos); });
+            queryClip, [&](size_t index, const Range&, srb::util::Point<int> pos) { pages.emplace_back(index, pos); });
+
+    Settings* settings = board->view->getControl()->getSettings();
+
+    // Skip background cairo_paint strictly when clip is contained inside a single opaque non-special SrbPageView
+    bool skipBoardBackground = false;
+    if (pages.size() == 1) {
+        const auto [index, pos] = pages[0];
+        const auto& pv = views[index];
+        const int pw = pv->getDisplayWidth();
+        const int ph = pv->getDisplayHeight();
+        if (rawClip.minX >= static_cast<double>(pos.x) && rawClip.minY >= static_cast<double>(pos.y) &&
+            rawClip.maxX <= static_cast<double>(pos.x + pw) && rawClip.maxY <= static_cast<double>(pos.y + ph) &&
+            pv->hasBuffer() && !pv->getPage()->getBackgroundType().isSpecial()) {
+            skipBoardBackground = true;
+        }
+    }
+
+    if (!skipBoardBackground) {
+        Util::cairo_set_source_rgbi(cr, settings->getBackgroundColor());
+        cairo_paint(cr);
+    }
 
     for (auto [index, pos]: pages) {
         const auto& pv = views[index];
-        int pw = pv->getDisplayWidth();
-        int ph = pv->getDisplayHeight();
+        const int pw = pv->getDisplayWidth();
+        const int ph = pv->getDisplayHeight();
 
-        gtk_sersif_board_draw_shadow(board, cr, pos.x, pos.y, pw, ph, pv->isSelected());
+        const bool clipStrictlyInsidePage =
+                rawClip.minX >= static_cast<double>(pos.x) && rawClip.minY >= static_cast<double>(pos.y) &&
+                rawClip.maxX <= static_cast<double>(pos.x + pw) && rawClip.maxY <= static_cast<double>(pos.y + ph);
 
-        cairo_save(cr);
-        cairo_translate(cr, pos.x, pos.y);
+        if (!clipStrictlyInsidePage) {
+            gtk_sersif_board_draw_shadow(board, cr, pos.x, pos.y, pw, ph, pv->isSelected());
+        }
 
-        pv->paintPage(cr, nullptr);
-        cairo_restore(cr);
+        const bool intersectsPageInterior =
+                rawClip.maxX > static_cast<double>(pos.x) && rawClip.minX < static_cast<double>(pos.x + pw) &&
+                rawClip.maxY > static_cast<double>(pos.y) && rawClip.minY < static_cast<double>(pos.y + ph);
+        if (intersectsPageInterior) {
+            cairo_save(cr);
+            cairo_translate(cr, pos.x, pos.y);
+
+            pv->paintPage(cr, nullptr);
+            cairo_restore(cr);
+        }
     }
 
     if (board->selection) {

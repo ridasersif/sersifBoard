@@ -1,5 +1,6 @@
 #include "Mask.h"
 
+#include <cmath>
 #include <iostream>
 
 #include <cairo.h>
@@ -63,8 +64,8 @@ void Mask::constructorImpl(DPIInfoType dpiInfo, const Range& extent, double zoom
                                                  " -- " + std::to_string(extent.maxY));
     srb_assert(zoom > 0.0);
 
-    const int width = ceil_cast<int>(extent.maxX * zoom) - xOffset;
-    const int height = ceil_cast<int>(extent.maxY * zoom) - yOffset;
+    this->width = ceil_cast<int>(extent.maxX * zoom) - xOffset;
+    this->height = ceil_cast<int>(extent.maxY * zoom) - yOffset;
 
     /*
      * Create the most suitable kind of surface.
@@ -73,7 +74,7 @@ void Mask::constructorImpl(DPIInfoType dpiInfo, const Range& extent, double zoom
      * If `dpiInfo` asks for a device scaling, then the number of pixels in the resulting surface will be multiplied
      * accordingly, and the scaling is applied to the new surface.
      */
-    cairo_surface_t* surf = SurfaceCreator<DPIInfoType>::create(dpiInfo, contentType, width, height);
+    cairo_surface_t* surf = SurfaceCreator<DPIInfoType>::create(dpiInfo, contentType, this->width, this->height);
 
     IF_DBG_MASKS({
         std::cout << "Creating mask of type: " << getSurfaceTypeName(surf) << std::endl;
@@ -102,18 +103,62 @@ auto Mask::get() -> cairo_t* { return cr.get(); }
 
 bool Mask::isInitialized() const { return cr; }
 
+static inline bool is1to1Blit(cairo_t* targetCr, cairo_surface_t* srcSurf) {
+    cairo_matrix_t ctm;
+    cairo_get_matrix(targetCr, &ctm);
+    if (std::abs(ctm.xx - 1.0) >= 1e-6 || std::abs(ctm.yy - 1.0) >= 1e-6 || std::abs(ctm.xy) >= 1e-6 ||
+        std::abs(ctm.yx) >= 1e-6) {
+        return false;
+    }
+    double sx = 1.0, sy = 1.0, tx = 1.0, ty = 1.0;
+    cairo_surface_get_device_scale(srcSurf, &sx, &sy);
+    cairo_surface_get_device_scale(cairo_get_target(targetCr), &tx, &ty);
+    return std::abs(sx - tx) < 1e-6 && std::abs(sy - ty) < 1e-6;
+}
+
 void Mask::blitTo(cairo_t* targetCr) const {
     srb_assert(isInitialized());
     srb::util::CairoSaveGuard guard(targetCr);
     cairo_scale(targetCr, 1. / zoom, 1. / zoom);
-    cairo_mask_surface(targetCr, cairo_get_target(const_cast<cairo_t*>(cr.get())), xOffset, yOffset);
+    double cx1 = 0.0, cy1 = 0.0, cx2 = 0.0, cy2 = 0.0;
+    cairo_clip_extents(targetCr, &cx1, &cy1, &cx2, &cy2);
+    if (cx1 < static_cast<double>(xOffset) || cy1 < static_cast<double>(yOffset) ||
+        cx2 > static_cast<double>(xOffset + width) || cy2 > static_cast<double>(yOffset + height)) {
+        cairo_rectangle(targetCr, static_cast<double>(xOffset), static_cast<double>(yOffset),
+                        static_cast<double>(width), static_cast<double>(height));
+        cairo_clip(targetCr);
+    }
+
+    cairo_surface_t* srcSurf = cairo_get_target(const_cast<cairo_t*>(cr.get()));
+    cairo_pattern_t* pat = cairo_pattern_create_for_surface(srcSurf);
+    if (is1to1Blit(targetCr, srcSurf)) {
+        cairo_pattern_set_filter(pat, CAIRO_FILTER_NEAREST);
+    }
+    cairo_matrix_t mat;
+    cairo_matrix_init_translate(&mat, -static_cast<double>(xOffset), -static_cast<double>(yOffset));
+    cairo_pattern_set_matrix(pat, &mat);
+    cairo_mask(targetCr, pat);
+    cairo_pattern_destroy(pat);
 }
 
 void Mask::paintTo(cairo_t* targetCr) const {
     srb_assert(isInitialized());
     srb::util::CairoSaveGuard guard(targetCr);
     cairo_scale(targetCr, 1. / zoom, 1. / zoom);
-    cairo_set_source_surface(targetCr, cairo_get_target(const_cast<cairo_t*>(cr.get())), xOffset, yOffset);
+    double cx1 = 0.0, cy1 = 0.0, cx2 = 0.0, cy2 = 0.0;
+    cairo_clip_extents(targetCr, &cx1, &cy1, &cx2, &cy2);
+    if (cx1 < static_cast<double>(xOffset) || cy1 < static_cast<double>(yOffset) ||
+        cx2 > static_cast<double>(xOffset + width) || cy2 > static_cast<double>(yOffset + height)) {
+        cairo_rectangle(targetCr, static_cast<double>(xOffset), static_cast<double>(yOffset),
+                        static_cast<double>(width), static_cast<double>(height));
+        cairo_clip(targetCr);
+    }
+
+    cairo_surface_t* srcSurf = cairo_get_target(const_cast<cairo_t*>(cr.get()));
+    cairo_set_source_surface(targetCr, srcSurf, static_cast<double>(xOffset), static_cast<double>(yOffset));
+    if (is1to1Blit(targetCr, srcSurf)) {
+        cairo_pattern_set_filter(cairo_get_source(targetCr), CAIRO_FILTER_NEAREST);
+    }
     cairo_paint(targetCr);
 }
 
@@ -121,7 +166,20 @@ void Mask::paintToWithAlpha(cairo_t* targetCr, uint8_t alpha) const {
     srb_assert(isInitialized());
     srb::util::CairoSaveGuard guard(targetCr);
     cairo_scale(targetCr, 1. / zoom, 1. / zoom);
-    cairo_set_source_surface(targetCr, cairo_get_target(const_cast<cairo_t*>(cr.get())), xOffset, yOffset);
+    double cx1 = 0.0, cy1 = 0.0, cx2 = 0.0, cy2 = 0.0;
+    cairo_clip_extents(targetCr, &cx1, &cy1, &cx2, &cy2);
+    if (cx1 < static_cast<double>(xOffset) || cy1 < static_cast<double>(yOffset) ||
+        cx2 > static_cast<double>(xOffset + width) || cy2 > static_cast<double>(yOffset + height)) {
+        cairo_rectangle(targetCr, static_cast<double>(xOffset), static_cast<double>(yOffset),
+                        static_cast<double>(width), static_cast<double>(height));
+        cairo_clip(targetCr);
+    }
+
+    cairo_surface_t* srcSurf = cairo_get_target(const_cast<cairo_t*>(cr.get()));
+    cairo_set_source_surface(targetCr, srcSurf, static_cast<double>(xOffset), static_cast<double>(yOffset));
+    if (is1to1Blit(targetCr, srcSurf)) {
+        cairo_pattern_set_filter(cairo_get_source(targetCr), CAIRO_FILTER_NEAREST);
+    }
     cairo_paint_with_alpha(targetCr, alpha / 255.0);
 }
 
@@ -145,7 +203,13 @@ void Mask::wipeRange(const Range& rg) {
     wipe();
 }
 
-void Mask::reset() { cr.reset(); }
+void Mask::reset() {
+    cr.reset();
+    xOffset = 0;
+    yOffset = 0;
+    width = 0;
+    height = 0;
+}
 
 #ifdef DEBUG_MASKS
 namespace {

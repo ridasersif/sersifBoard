@@ -2,7 +2,7 @@ name: Check Lua definition file up to date
 
 on:
   pull_request:
-    branches: [ "master", "release-*" ]
+    branches: [ "main", "master", "release-*" ]
     paths:
       - 'src/core/control/ToolEnums.h'
       - 'src/core/control/tools/EditSelection.h'
@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     name: 'Check that lua definitions file is up-to-date'
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v4
       - name: 'Install python3'
         shell: bash
         run: |

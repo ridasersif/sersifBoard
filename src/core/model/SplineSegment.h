@@ -13,6 +13,7 @@
 
 #include <list>     // for list
 #include <utility>  // for pair
+#include <vector>   // for vector
 
 #include <cairo.h>  // for cairo_t
 
@@ -62,6 +63,13 @@ public:
     std::list<Point> toPointSequence(bool usePressure = false) const;
 
     /**
+     * @brief Convert the spline segment to a contiguous vector of points.
+     * @param usePressure If true, interpolate the pressure along the spline. Default: false
+     * @return A point vector which represents the spline segment without the end point.
+     */
+    std::vector<Point> toPointVector(bool usePressure = false) const;
+
+    /**
      * @brief Subdivide the spline into two parts with respect to parameter t.
      * @param t the parameter between 0 and 1, which corresponds to the point where the spline is split
      * @param usePressure If true, infer pressure values for the resulting SplineSegments' endpoints. Default: false.
@@ -106,4 +114,7 @@ public:
      * @brief The second control point of the spline segment.
      */
     Point secondControlPoint;
+
+private:
+    void appendToPointVector(std::vector<Point>& out, bool usePressure) const;
 };

@@ -29,6 +29,23 @@ auto SplineSegment::toPointSequence(bool usePressure) const -> std::list<Point> 
     return left_points;
 }
 
+void SplineSegment::appendToPointVector(std::vector<Point>& out, bool usePressure) const {
+    if (isFlatEnough(usePressure)) {
+        out.push_back(firstKnot);
+        return;
+    }
+    auto childSegments = subdivide(0.5f, usePressure);
+    childSegments.first.appendToPointVector(out, usePressure);
+    childSegments.second.appendToPointVector(out, usePressure);
+}
+
+auto SplineSegment::toPointVector(bool usePressure) const -> std::vector<Point> {
+    std::vector<Point> points;
+    points.reserve(16);
+    appendToPointVector(points, usePressure);
+    return points;
+}
+
 auto SplineSegment::subdivide(float t, bool usePressure) const -> std::pair<SplineSegment, SplineSegment> {
 
     Point b0 = SplineSegment::linearInterpolate(firstKnot, firstControlPoint, t);  // Same as evaluating a Bezier

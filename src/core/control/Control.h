@@ -72,6 +72,7 @@ class SrbFont;
 class SrbPdfRectangle;
 class ActionDatabase;
 class NavigationHistory;
+class UpdateCheckService;
 
 class Control:
         public ToolListener,
@@ -93,6 +94,7 @@ public:
 
     bool isSecondary() const { return secondaryWorkspace; }
     bool isActiveWorkspace() const;
+    bool isActivelyDrawing() const;
     Control* getActiveControl();
     BoardView* getBoardView() const;
     void setSecondaryToolListener(ToolListener* listener) { secondaryToolListener = listener; }
@@ -182,6 +184,8 @@ public:
     // Menu Help
     void showAbout();
     void showGtkDemo();
+    void checkForUpdates(bool userInitiated);
+    void scheduleStartupUpdateCheck();
 
     /**
      * @brief Update the Cursor and the Toolbar based on the active color
@@ -416,6 +420,7 @@ protected:
 
     static bool checkChangedDocument(Control* control);
     static bool autosaveCallback(Control* control);
+    void scheduleDeferredAutosave();
 
     /**
      * Load metadata later, md will be deleted
@@ -561,9 +566,15 @@ private:
      * The autosave handler ID
      */
     guint autosaveTimeout = 0;
+    guint autosaveDeferTimeout = 0;
+    bool autosaveRequested = false;
     fs::path lastAutosaveFilename;
+    fs::path lastRecentAddedPath;
     fs::path activeDraftSessionPath;
     std::function<void()> projectUiRefreshCb;
+    bool lastTitleDirty = false;
+    fs::path lastTitleRefPath;
+    bool hasLastTitleState = false;
 
     SersifScheduler* scheduler;
 
@@ -606,4 +617,7 @@ private:
 
     // Keep after the ActionDatabase so it is destroyed first: ~AudioController refers to the ActionDatabase
     std::unique_ptr<AudioController> audioController;
+
+    std::unique_ptr<UpdateCheckService> updateCheckService;
+    guint startupUpdateTimeoutId = 0;
 };

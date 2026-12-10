@@ -62,9 +62,11 @@ auto MouseInputHandler::handleImpl(InputEvent const& event) -> bool {
 
     // Notify if mouse enters/leaves widget
     if (event.type == ENTER_EVENT) {
+        board->view->getCursor()->setInsidePage(getPageAtCurrentPosition(event) != nullptr);
         this->actionEnterWindow(event);
     }
     if (event.type == LEAVE_EVENT) {
+        board->view->getCursor()->setInsidePage(false);
         // this->inputContext->unblockDevice(InputContext::TOUCHSCREEN);
         // this->inputContext->getHandRecognition()->unblock();
         this->actionLeaveWindow(event);
@@ -75,6 +77,8 @@ auto MouseInputHandler::handleImpl(InputEvent const& event) -> bool {
         if (event.button == pressedButton) {
             pressedButton = BUTTON_NONE;
             this->actionEnd(event);
+        } else {
+            board->view->getCursor()->setInsidePage(getPageAtCurrentPosition(event) != nullptr);
         }
         return true;
     }
@@ -91,10 +95,6 @@ auto MouseInputHandler::handleImpl(InputEvent const& event) -> bool {
 }
 
 void MouseInputHandler::setPressedState(InputEvent const& event) {
-    SrbPageView* currentPage = getPageAtCurrentPosition(event);
-
-    this->inputContext->getBoard()->view->getCursor()->setInsidePage(currentPage != nullptr);
-
     if (event.type == BUTTON_PRESS_EVENT)  // mouse button pressed or pen touching surface
     {
         this->deviceClassPressed = true;

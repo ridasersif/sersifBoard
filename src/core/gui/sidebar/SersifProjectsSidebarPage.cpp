@@ -4,6 +4,7 @@
 #include <cctype>
 #include <cstring>
 #include <system_error>
+#include <thread>
 #include <vector>
 
 #include <gio/gio.h>
@@ -240,15 +241,37 @@ SersifProjectsSidebarPage::SersifProjectsSidebarPage(Control* control): Abstract
     gtk_box_append(GTK_BOX(this->rootBox), this->projScroll);
 
     gtk_widget_show_all(this->rootBox);
-    refreshTree();
+    if (this->control && this->control->getSettings() && this->projFolderLbl) {
+        fs::path wsPath = fromUtf8(this->control->getSettings()->getSersifWorkspaceFolder());
+        std::string dispName = wsPath.filename().empty() ? toUtf8(wsPath) : toUtf8(wsPath.filename());
+        if (gchar* upper = g_utf8_strup(dispName.c_str(), static_cast<gssize>(dispName.size()))) {
+            dispName = upper;
+            g_free(upper);
+        }
+        gtk_label_set_text(GTK_LABEL(this->projFolderLbl), dispName.c_str());
+        gtk_widget_set_tooltip_text(this->projFolderLbl, toUtf8(wsPath).c_str());
+    }
+    this->pendingRefresh = true;
     registerListener(control);
 }
 
-SersifProjectsSidebarPage::~SersifProjectsSidebarPage() = default;
+SersifProjectsSidebarPage::~SersifProjectsSidebarPage() {
+    *this->aliveToken = false;
+    this->refreshGeneration->fetch_add(1, std::memory_order_relaxed);
+}
 
-void SersifProjectsSidebarPage::enableSidebar() { refreshTree(); }
-void SersifProjectsSidebarPage::disableSidebar() {}
-void SersifProjectsSidebarPage::layout() { refreshTree(); }
+void SersifProjectsSidebarPage::enableSidebar() {
+    this->sidebarEnabled = true;
+    if (this->pendingRefresh) {
+        refreshTree();
+    }
+}
+void SersifProjectsSidebarPage::disableSidebar() { this->sidebarEnabled = false; }
+void SersifProjectsSidebarPage::layout() {
+    if (this->sidebarEnabled && this->pendingRefresh) {
+        refreshTree();
+    }
+}
 
 std::string SersifProjectsSidebarPage::getName() { return _("Explorer"); }
 std::string SersifProjectsSidebarPage::getIconName() { return "sersif-act-explorer"; }
@@ -257,6 +280,10 @@ GtkWidget* SersifProjectsSidebarPage::getWidget() { return this->rootBox; }
 
 void SersifProjectsSidebarPage::documentChanged(DocumentChangeType type) {
     if (type == DOCUMENT_CHANGE_PDF_BOOKMARKS) {
+        return;
+    }
+    if (!this->sidebarEnabled) {
+        this->pendingRefresh = true;
         return;
     }
     refreshTree();
@@ -268,77 +295,32 @@ void SersifProjectsSidebarPage::toggleProjectsSection() {
     gtk_widget_set_visible(this->projScroll, this->projExpanded);
 }
 
-void SersifProjectsSidebarPage::refreshTree() {
-    if (!this->treeStore || !this->control || !this->control->getSettings()) {
+struct SersifProjectsSidebarPage::TreeNodeSnapshot {
+    std::string name;
+    std::string pathUtf8;
+    bool isDir = false;
+    bool isExpanded = false;
+    bool isActive = false;
+    std::vector<TreeNodeSnapshot> children;
+};
+
+struct SersifProjectsSidebarPage::TreeSnapshot {
+    fs::path wsPath;
+    std::string dispName;
+    std::string activeFileColor;
+    std::set<std::string> autoExpandedFolders;
+    std::vector<TreeNodeSnapshot> roots;
+};
+
+void SersifProjectsSidebarPage::collectDirectorySnapshot(const fs::path& dirPath, const fs::path& activePath,
+                                                         const std::set<std::string>& expandedFolders,
+                                                         std::vector<TreeNodeSnapshot>& outNodes,
+                                                         const std::shared_ptr<std::atomic_bool>& alive,
+                                                         const std::shared_ptr<std::atomic<uint64_t>>& genPtr,
+                                                         uint64_t myGen) {
+    if (!alive->load(std::memory_order_acquire) || genPtr->load(std::memory_order_acquire) != myGen) {
         return;
     }
-
-    const std::string& wsStr = this->control->getSettings()->getSersifWorkspaceFolder();
-    fs::path wsPath = fromUtf8(wsStr);
-    std::error_code ec;
-    if (!wsPath.empty() && !fs::exists(wsPath, ec)) {
-        fs::create_directories(wsPath, ec);
-    }
-
-    if (this->projFolderLbl) {
-        std::string dispName = wsPath.filename().empty() ? toUtf8(wsPath) : toUtf8(wsPath.filename());
-        if (gchar* upper = g_utf8_strup(dispName.c_str(), static_cast<gssize>(dispName.size()))) {
-            dispName = upper;
-            g_free(upper);
-        }
-        gtk_label_set_text(GTK_LABEL(this->projFolderLbl), dispName.c_str());
-        gtk_widget_set_tooltip_text(this->projFolderLbl, toUtf8(wsPath).c_str());
-    }
-
-    fs::path activePath = this->control->getEffectiveProjectPath();
-    if (!activePath.empty() && !wsPath.empty()) {
-        // Ensure parent chain of active file is expanded so active project is visible
-        for (fs::path p = activePath.parent_path(); !p.empty() && p != p.parent_path(); p = p.parent_path()) {
-            this->expandedFolderPaths.insert(toUtf8(p));
-            if (fs::equivalent(p, wsPath, ec)) {
-                break;
-            }
-        }
-    }
-
-    this->restoringExpansion = true;
-    gtk_tree_store_clear(this->treeStore);
-    if (!wsPath.empty() && fs::exists(wsPath, ec) && fs::is_directory(wsPath, ec)) {
-        populateDirectory(nullptr, wsPath, activePath);
-        GtkTreeIter rootIter;
-        if (gtk_tree_model_get_iter_first(GTK_TREE_MODEL(this->treeStore), &rootIter)) {
-            restoreExpandedRows(&rootIter);
-        }
-    }
-    this->restoringExpansion = false;
-}
-
-void SersifProjectsSidebarPage::restoreExpandedRows(GtkTreeIter* iter) {
-    GtkTreeModel* model = GTK_TREE_MODEL(this->treeStore);
-    do {
-        gchar* rawPath = nullptr;
-        gboolean isDir = FALSE;
-        gtk_tree_model_get(model, iter, COL_PATH, &rawPath, COL_IS_DIR, &isDir, -1);
-        if (rawPath) {
-            std::string pStr(rawPath);
-            g_free(rawPath);
-            if (isDir && this->expandedFolderPaths.count(pStr) > 0) {
-                if (GtkTreePath* tp = gtk_tree_model_get_path(model, iter)) {
-                    gtk_tree_view_expand_row(GTK_TREE_VIEW(this->treeView), tp, FALSE);
-                    gtk_tree_store_set(this->treeStore, iter, COL_ICON, "sersif-explorer-folder-open", -1);
-                    gtk_tree_path_free(tp);
-                }
-                GtkTreeIter childIter;
-                if (gtk_tree_model_iter_children(model, &childIter, iter)) {
-                    restoreExpandedRows(&childIter);
-                }
-            }
-        }
-    } while (gtk_tree_model_iter_next(model, iter));
-}
-
-void SersifProjectsSidebarPage::populateDirectory(GtkTreeIter* parentIter, const fs::path& dirPath,
-                                                  const fs::path& activePath) {
     std::error_code ec;
     std::vector<fs::path> subdirs;
     std::vector<fs::path> files;
@@ -365,24 +347,60 @@ void SersifProjectsSidebarPage::populateDirectory(GtkTreeIter* parentIter, const
     std::sort(subdirs.begin(), subdirs.end(), alphaCmp);
     std::sort(files.begin(), files.end(), alphaCmp);
 
+    outNodes.reserve(subdirs.size() + files.size());
     for (const auto& d: subdirs) {
-        GtkTreeIter iter;
-        gtk_tree_store_append(this->treeStore, &iter, parentIter);
-        std::string dName = toUtf8(d.filename());
-        std::string dPath = toUtf8(d);
-        const bool isExp = this->expandedFolderPaths.count(dPath) > 0;
-        gtk_tree_store_set(this->treeStore, &iter, COL_ICON,
-                           isExp ? "sersif-explorer-folder-open" : "sersif-explorer-folder", COL_NAME, dName.c_str(),
-                           COL_PATH, dPath.c_str(), COL_IS_DIR, TRUE, COL_WEIGHT, PANGO_WEIGHT_NORMAL, COL_COLOR,
-                           nullptr, -1);
-        populateDirectory(&iter, d, activePath);
+        if (!alive->load(std::memory_order_acquire) || genPtr->load(std::memory_order_acquire) != myGen) {
+            return;
+        }
+        TreeNodeSnapshot node;
+        node.name = toUtf8(d.filename());
+        node.pathUtf8 = toUtf8(d);
+        node.isDir = true;
+        node.isExpanded = expandedFolders.count(node.pathUtf8) > 0;
+        collectDirectorySnapshot(d, activePath, expandedFolders, node.children, alive, genPtr, myGen);
+        outNodes.push_back(std::move(node));
     }
 
-    const std::string themeId =
-            (this->control && this->control->getSettings()) ?
-                    normalizeSersifTheme(this->control->getSettings()->getSersifTheme()) :
-                    std::string("eclipse");
-    const char* activeFileColor = "#0189F9";
+    for (const auto& f: files) {
+        if (!alive->load(std::memory_order_acquire) || genPtr->load(std::memory_order_acquire) != myGen) {
+            return;
+        }
+        TreeNodeSnapshot node;
+        node.name = toUtf8(f.stem());
+        node.pathUtf8 = toUtf8(f);
+        node.isDir = false;
+        node.isActive = !activePath.empty() && fs::equivalent(f, activePath, ec);
+        outNodes.push_back(std::move(node));
+    }
+}
+
+void SersifProjectsSidebarPage::refreshTree() {
+    if (!this->treeStore || !this->control || !this->control->getSettings()) {
+        return;
+    }
+    if (!this->sidebarEnabled) {
+        this->pendingRefresh = true;
+        return;
+    }
+    this->pendingRefresh = false;
+
+    const std::string& wsStr = this->control->getSettings()->getSersifWorkspaceFolder();
+    fs::path wsPath = fromUtf8(wsStr);
+    std::string dispName = wsPath.filename().empty() ? toUtf8(wsPath) : toUtf8(wsPath.filename());
+    if (gchar* upper = g_utf8_strup(dispName.c_str(), static_cast<gssize>(dispName.size()))) {
+        dispName = upper;
+        g_free(upper);
+    }
+    if (this->projFolderLbl) {
+        gtk_label_set_text(GTK_LABEL(this->projFolderLbl), dispName.c_str());
+        gtk_widget_set_tooltip_text(this->projFolderLbl, toUtf8(wsPath).c_str());
+    }
+
+    fs::path activePath = this->control->getEffectiveProjectPath();
+    std::set<std::string> expandedCopy = this->expandedFolderPaths;
+
+    const std::string themeId = normalizeSersifTheme(this->control->getSettings()->getSersifTheme());
+    std::string activeFileColor = "#0189F9";
     if (themeId == "light") {
         activeFileColor = "#038AFF";
     } else if (themeId == "ocean") {
@@ -395,17 +413,124 @@ void SersifProjectsSidebarPage::populateDirectory(GtkTreeIter* parentIter, const
         activeFileColor = "#7856E0";
     }
 
-    for (const auto& f: files) {
+    const uint64_t myGen = this->refreshGeneration->fetch_add(1, std::memory_order_acq_rel) + 1;
+    auto alive = this->aliveToken;
+    auto genPtr = this->refreshGeneration;
+
+    std::thread([this, alive, genPtr, myGen, wsPath = std::move(wsPath), activePath = std::move(activePath),
+                 expandedCopy = std::move(expandedCopy), dispName = std::move(dispName),
+                 activeFileColor = std::move(activeFileColor)]() mutable {
+        if (!alive->load(std::memory_order_acquire) || genPtr->load(std::memory_order_acquire) != myGen) {
+            return;
+        }
+        std::error_code ec;
+        if (!wsPath.empty() && !fs::exists(wsPath, ec)) {
+            fs::create_directories(wsPath, ec);
+        }
+
+        TreeSnapshot snapshot;
+        snapshot.wsPath = wsPath;
+        snapshot.dispName = std::move(dispName);
+        snapshot.activeFileColor = std::move(activeFileColor);
+
+        if (!activePath.empty() && !wsPath.empty()) {
+            for (fs::path p = activePath.parent_path(); !p.empty() && p != p.parent_path(); p = p.parent_path()) {
+                std::string pUtf8 = toUtf8(p);
+                snapshot.autoExpandedFolders.insert(pUtf8);
+                expandedCopy.insert(std::move(pUtf8));
+                if (fs::equivalent(p, wsPath, ec)) {
+                    break;
+                }
+            }
+        }
+
+        if (!wsPath.empty() && fs::exists(wsPath, ec) && fs::is_directory(wsPath, ec)) {
+            collectDirectorySnapshot(wsPath, activePath, expandedCopy, snapshot.roots, alive, genPtr, myGen);
+        }
+
+        if (!alive->load(std::memory_order_acquire) || genPtr->load(std::memory_order_acquire) != myGen) {
+            return;
+        }
+
+        Util::execInUiThread([this, alive, genPtr, myGen, snapshot = std::move(snapshot)]() {
+            if (!alive->load(std::memory_order_acquire) || genPtr->load(std::memory_order_acquire) != myGen) {
+                return;
+            }
+            this->applyTreeSnapshot(snapshot);
+        });
+    }).detach();
+}
+
+void SersifProjectsSidebarPage::applyTreeSnapshot(const TreeSnapshot& snapshot) {
+    if (!this->treeStore || !this->treeView) {
+        return;
+    }
+
+    for (const auto& exp: snapshot.autoExpandedFolders) {
+        this->expandedFolderPaths.insert(exp);
+    }
+
+    if (this->projFolderLbl) {
+        gtk_label_set_text(GTK_LABEL(this->projFolderLbl), snapshot.dispName.c_str());
+        gtk_widget_set_tooltip_text(this->projFolderLbl, toUtf8(snapshot.wsPath).c_str());
+    }
+
+    this->restoringExpansion = true;
+    gtk_tree_store_clear(this->treeStore);
+    appendSnapshotNodes(nullptr, snapshot.roots, snapshot.activeFileColor.c_str());
+    GtkTreeIter rootIter;
+    if (gtk_tree_model_get_iter_first(GTK_TREE_MODEL(this->treeStore), &rootIter)) {
+        restoreExpandedRows(&rootIter);
+    }
+    this->restoringExpansion = false;
+}
+
+void SersifProjectsSidebarPage::appendSnapshotNodes(GtkTreeIter* parentIter,
+                                                    const std::vector<TreeNodeSnapshot>& nodes,
+                                                    const char* activeFileColor) {
+    for (const auto& node: nodes) {
         GtkTreeIter iter;
         gtk_tree_store_append(this->treeStore, &iter, parentIter);
-        std::string fStem = toUtf8(f.stem());
-        std::string fPath = toUtf8(f);
-        const bool isActive = !activePath.empty() && fs::equivalent(f, activePath, ec);
-        gtk_tree_store_set(this->treeStore, &iter, COL_ICON, "sersif-tab-doc", COL_NAME, fStem.c_str(), COL_PATH,
-                           fPath.c_str(), COL_IS_DIR, FALSE, COL_WEIGHT,
-                           isActive ? PANGO_WEIGHT_SEMIBOLD : PANGO_WEIGHT_NORMAL, COL_COLOR,
-                           isActive ? activeFileColor : nullptr, -1);
+        if (node.isDir) {
+            const bool isExp = node.isExpanded || this->expandedFolderPaths.count(node.pathUtf8) > 0;
+            gtk_tree_store_set(this->treeStore, &iter, COL_ICON,
+                               isExp ? "sersif-explorer-folder-open" : "sersif-explorer-folder", COL_NAME,
+                               node.name.c_str(), COL_PATH, node.pathUtf8.c_str(), COL_IS_DIR, TRUE, COL_WEIGHT,
+                               PANGO_WEIGHT_NORMAL, COL_COLOR, nullptr, -1);
+            if (!node.children.empty()) {
+                appendSnapshotNodes(&iter, node.children, activeFileColor);
+            }
+        } else {
+            gtk_tree_store_set(this->treeStore, &iter, COL_ICON, "sersif-tab-doc", COL_NAME, node.name.c_str(),
+                               COL_PATH, node.pathUtf8.c_str(), COL_IS_DIR, FALSE, COL_WEIGHT,
+                               node.isActive ? PANGO_WEIGHT_SEMIBOLD : PANGO_WEIGHT_NORMAL, COL_COLOR,
+                               node.isActive ? activeFileColor : nullptr, -1);
+        }
     }
+}
+
+void SersifProjectsSidebarPage::restoreExpandedRows(GtkTreeIter* iter) {
+    GtkTreeModel* model = GTK_TREE_MODEL(this->treeStore);
+    do {
+        gchar* rawPath = nullptr;
+        gboolean isDir = FALSE;
+        gtk_tree_model_get(model, iter, COL_PATH, &rawPath, COL_IS_DIR, &isDir, -1);
+        if (rawPath) {
+            std::string pStr(rawPath);
+            g_free(rawPath);
+            if (isDir && this->expandedFolderPaths.count(pStr) > 0) {
+                if (GtkTreePath* tp = gtk_tree_model_get_path(model, iter)) {
+                    gtk_tree_view_expand_row(GTK_TREE_VIEW(this->treeView), tp, FALSE);
+                    gtk_tree_store_set(this->treeStore, iter, COL_ICON, "sersif-explorer-folder-open", -1);
+                    gtk_tree_path_free(tp);
+                }
+                GtkTreeIter childIter;
+                if (gtk_tree_model_iter_children(model, &childIter, iter)) {
+                    restoreExpandedRows(&childIter);
+                }
+            }
+        }
+    } while (gtk_tree_model_iter_next(model, iter));
 }
 
 fs::path SersifProjectsSidebarPage::getSelectedTargetDirectory() const {

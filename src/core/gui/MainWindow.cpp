@@ -35,7 +35,9 @@
 #include "util/GListView.h"                             // for GListView, GListV...
 #include "util/GtkUtil.h"                               // for getWidgetDPI
 #include "util/PathUtil.h"                              // for getConfigFile
+#include "util/PlaceholderString.h"                     // for PlaceholderString
 #include "util/StringUtils.h"                           // for char_cast
+#include "util/UpdateCheck.h"                           // for UpdateCheckResult
 #include "util/Util.h"                                  // for execInUiThread, npos
 #include "util/SrbMsgBox.h"                             // for SrbMsgBox
 #include "util/glib_casts.h"                            // for wrap_for_once_v
@@ -173,10 +175,19 @@ void MainWindow::populate(GladeSearchpath* gladeSearchPath) {
 GMenuModel* MainWindow::getMenuModel() const { return menubar->getModel(); }
 
 MainWindow::~MainWindow() {
+    if (this->pdfPanedResizeTimerId != 0) {
+        g_source_remove(this->pdfPanedResizeTimerId);
+        this->pdfPanedResizeTimerId = 0;
+    }
     if (this->sersifActiveTabLabel) {
         g_object_remove_weak_pointer(G_OBJECT(this->sersifActiveTabLabel),
                                      reinterpret_cast<gpointer*>(&this->sersifActiveTabLabel));
         this->sersifActiveTabLabel = nullptr;
+    }
+    if (this->updateBanner) {
+        g_object_remove_weak_pointer(G_OBJECT(this->updateBanner),
+                                     reinterpret_cast<gpointer*>(&this->updateBanner));
+        this->updateBanner = nullptr;
     }
     this->sersifPdfPanel.reset();
     this->pdfBoard.reset();
@@ -226,23 +237,49 @@ void MainWindow::updateColorscheme() {
                 }
                 rebuiltPaths.emplace_back(std::move(p));
             }
+        }
+        bool matchesExisting = (this->lastUnifiedIconsPath == unifiedIconsStr) && existingPaths != nullptr &&
+                               existingCount >= 0 && static_cast<size_t>(existingCount) == rebuiltPaths.size();
+        if (matchesExisting) {
+            for (gint i = 0; i < existingCount; ++i) {
+                if (rebuiltPaths[static_cast<size_t>(i)] != existingPaths[i]) {
+                    matchesExisting = false;
+                    break;
+                }
+            }
+        }
+        if (existingPaths) {
             g_strfreev(existingPaths);
         }
-        std::vector<const gchar*> cPaths;
-        cPaths.reserve(rebuiltPaths.size());
-        for (const auto& s: rebuiltPaths) {
-            cPaths.push_back(s.c_str());
+        if (!matchesExisting) {
+            std::vector<const gchar*> cPaths;
+            cPaths.reserve(rebuiltPaths.size());
+            for (const auto& s: rebuiltPaths) {
+                cPaths.push_back(s.c_str());
+            }
+            gtk_icon_theme_set_search_path(iconTheme, cPaths.data(), static_cast<gint>(cPaths.size()));
+            this->lastUnifiedIconsPath = unifiedIconsStr;
         }
-        gtk_icon_theme_set_search_path(iconTheme, cPaths.data(), static_cast<gint>(cPaths.size()));
     }
 
     GtkStyleContext* context = gtk_widget_get_style_context(GTK_WIDGET(this->window));
+    GtkSettings* gtkSettings = gtk_widget_get_settings(this->window);
+    gboolean curPreferDark = FALSE;
+    g_object_get(gtkSettings, "gtk-application-prefer-dark-theme", &curPreferDark, nullptr);
     if (this->darkMode) {
-        gtk_style_context_add_class(context, "darkMode");
-        g_object_set(gtk_widget_get_settings(this->window), "gtk-application-prefer-dark-theme", TRUE, nullptr);
+        if (!gtk_style_context_has_class(context, "darkMode")) {
+            gtk_style_context_add_class(context, "darkMode");
+        }
+        if (!curPreferDark) {
+            g_object_set(gtkSettings, "gtk-application-prefer-dark-theme", TRUE, nullptr);
+        }
     } else {
-        gtk_style_context_remove_class(context, "darkMode");
-        g_object_set(gtk_widget_get_settings(this->window), "gtk-application-prefer-dark-theme", FALSE, nullptr);
+        if (gtk_style_context_has_class(context, "darkMode")) {
+            gtk_style_context_remove_class(context, "darkMode");
+        }
+        if (curPreferDark) {
+            g_object_set(gtkSettings, "gtk-application-prefer-dark-theme", FALSE, nullptr);
+        }
     }
 
     g_debug("Sersif theme: %s (%s), icon theme: %s", sersifTheme.c_str(), this->darkMode ? "dark" : "light",
@@ -352,8 +389,22 @@ void MainWindow::initPdfWorkspace() {
                              if (!mw || !mw->pdfPanelVisible) {
                                  return;
                              }
-                             fitControlToPaneWidth(mw->control);
-                             fitControlToPaneWidth(mw->pdfControl.get());
+                             if (mw->pdfPanedResizeTimerId != 0) {
+                                 g_source_remove(mw->pdfPanedResizeTimerId);
+                                 mw->pdfPanedResizeTimerId = 0;
+                             }
+                             mw->pdfPanedResizeTimerId = g_timeout_add(
+                                     45,
+                                     +[](gpointer data) -> gboolean {
+                                         auto* self = static_cast<MainWindow*>(data);
+                                         self->pdfPanedResizeTimerId = 0;
+                                         if (self->pdfPanelVisible) {
+                                             fitControlToPaneWidth(self->control);
+                                             fitControlToPaneWidth(self->pdfControl.get());
+                                         }
+                                         return G_SOURCE_REMOVE;
+                                     },
+                                     mw);
                          }),
                          this);
     }
@@ -1490,7 +1541,11 @@ void MainWindow::applySersifTheme(const std::string& rawThemeId, bool updateCanv
 }
 
 void MainWindow::applySersifGlobalThemeCss(const std::string& rawThemeId) {
-    const auto& p = getSersifThemePalette(rawThemeId);
+    const std::string normalizedId = normalizeSersifTheme(rawThemeId);
+    if (this->sersifGlobalThemeProvider != nullptr && this->lastAppliedThemeCssId == normalizedId) {
+        return;
+    }
+    const auto& p = getSersifThemePalette(normalizedId);
     const char* wellBorder = p.isLight ? "rgba(15, 23, 42, 0.12)" : "rgba(255, 255, 255, 0.13)";
     const char* colorHoverBg = p.isLight ? "rgba(15, 23, 42, 0.06)" : "rgba(255, 255, 255, 0.08)";
     const std::string ringShadow = p.isLight ?
@@ -2033,6 +2088,27 @@ void MainWindow::applySersifGlobalThemeCss(const std::string& rawThemeId) {
     css += std::string("dialog scrollbar slider, window#sersifSettingsModal scrollbar slider, window#sersifPageConfigModal scrollbar slider { background-color: ") +
            p.border + "; border-radius: 999px; }\n";
 
+    // 11. Update Notification Banner
+    css += std::string("#sersifUpdateBanner, infobar.sersif-update-banner, infobar.sersif-update-banner > box { "
+                       "background-color: ") +
+           p.surfaceAlt + "; background-image: none; border-bottom: 1px solid " + p.border + "; color: " + p.text +
+           "; }\n";
+    css += std::string("#sersifUpdateBanner label, infobar.sersif-update-banner label { color: ") + p.text +
+           "; font-weight: 600; }\n";
+    css += std::string("#sersifUpdateBanner button, infobar.sersif-update-banner button { background-color: ") +
+           p.surface + "; background-image: none; border: 1px solid " + p.border + "; color: " + p.text +
+           "; border-radius: 6px; padding: 4px 10px; }\n";
+    css += std::string("#sersifUpdateBanner button:hover, infobar.sersif-update-banner button:hover { background-color: ") +
+           p.hoverBg + "; border-color: " + p.accent + "; }\n";
+    css += std::string("#sersifUpdateBanner button.suggested-action, infobar.sersif-update-banner button.suggested-action { "
+                       "background-color: ") +
+           p.accent + "; background-image: none; border-color: " + p.accent + "; color: " + p.accentText + "; }\n";
+    css += std::string("#sersifUpdateBanner button.suggested-action:hover, infobar.sersif-update-banner button.suggested-action:hover { "
+                       "background-color: ") +
+           p.accentHover + "; border-color: " + p.accentHover + "; }\n";
+    css += "#sersifUpdateBanner button.suggested-action label, infobar.sersif-update-banner button.suggested-action label { "
+           "color: #ffffff; font-weight: 700; }\n";
+
     if (!this->sersifGlobalThemeProvider) {
         this->sersifGlobalThemeProvider = gtk_css_provider_new();
         if (GdkScreen* screen = gdk_screen_get_default()) {
@@ -2047,6 +2123,8 @@ void MainWindow::applySersifGlobalThemeCss(const std::string& rawThemeId) {
             g_warning("Sersif global theme CSS load error: %s", err->message);
             g_error_free(err);
         }
+    } else {
+        this->lastAppliedThemeCssId = normalizedId;
     }
 }
 
@@ -2061,6 +2139,56 @@ void MainWindow::showSersifSettingsModal() {
                 }
             },
             [this]() { this->updateScrollbarSidebarPosition(); });
+}
+
+void MainWindow::showUpdateAvailableBanner(const srb::update::UpdateCheckResult& result) {
+    if (!this->boxContainerWidget || !GTK_IS_BOX(this->boxContainerWidget.get())) {
+        return;
+    }
+    if (this->updateBanner) {
+        GtkWidget* prev = this->updateBanner;
+        g_object_remove_weak_pointer(G_OBJECT(prev), reinterpret_cast<gpointer*>(&this->updateBanner));
+        this->updateBanner = nullptr;
+        gtk_widget_destroy(prev);
+    }
+
+    GtkWidget* infoBar = gtk_info_bar_new();
+    gtk_info_bar_set_message_type(GTK_INFO_BAR(infoBar), GTK_MESSAGE_INFO);
+    gtk_widget_set_name(infoBar, "sersifUpdateBanner");
+    gtk_widget_add_css_class(infoBar, "sersif-update-banner");
+
+    this->updateBanner = infoBar;
+    g_object_add_weak_pointer(G_OBJECT(infoBar), reinterpret_cast<gpointer*>(&this->updateBanner));
+
+    GtkWidget* contentArea = gtk_info_bar_get_content_area(GTK_INFO_BAR(infoBar));
+    const std::string msg = FS(_F("A new version of Sersif Board ({1}) is available! (Current: {2})") %
+                               result.latestVersion % result.currentVersion);
+    GtkWidget* label = gtk_label_new(msg.c_str());
+    gtk_label_set_line_wrap(GTK_LABEL(label), TRUE);
+    gtk_widget_set_halign(label, GTK_ALIGN_START);
+    gtk_container_add(GTK_CONTAINER(contentArea), label);
+
+    GtkWidget* openBtn = gtk_info_bar_add_button(GTK_INFO_BAR(infoBar), _("Open Releases Page"), GTK_RESPONSE_ACCEPT);
+    gtk_widget_add_css_class(openBtn, "suggested-action");
+    gtk_info_bar_add_button(GTK_INFO_BAR(infoBar), _("Dismiss"), GTK_RESPONSE_CLOSE);
+
+    using BannerCtx = std::pair<MainWindow*, std::string>;
+    const std::string safeUrl = srb::update::sanitizeReleaseUrl(result.releaseUrl);
+    g_signal_connect_data(
+            infoBar, "response",
+            G_CALLBACK(+[](GtkInfoBar* bar, gint responseId, gpointer data) {
+                auto* ctx = static_cast<BannerCtx*>(data);
+                if (responseId == GTK_RESPONSE_ACCEPT && ctx && ctx->first && ctx->first->window) {
+                    SrbMsgBox::openURL(GTK_WINDOW(ctx->first->window), ctx->second.c_str());
+                } else if (responseId == GTK_RESPONSE_CLOSE) {
+                    gtk_widget_destroy(GTK_WIDGET(bar));
+                }
+            }),
+            new BannerCtx(this, safeUrl), +[](gpointer data, GClosure*) { delete static_cast<BannerCtx*>(data); },
+            GConnectFlags(0));
+
+    gtk_box_prepend(GTK_BOX(this->boxContainerWidget.get()), infoBar);
+    gtk_widget_show_all(infoBar);
 }
 
 GtkWidget* MainWindow::getMainOverlay() const { return const_cast<MainWindow*>(this)->get("mainOverlay"); }
@@ -2117,6 +2245,10 @@ void MainWindow::setPdfPanelVisible(bool visible) {
             this->maximized || (this->window && gtk_window_is_maximized(GTK_WINDOW(this->window)));
 
     if (!visible) {
+        if (this->pdfPanedResizeTimerId != 0) {
+            g_source_remove(this->pdfPanedResizeTimerId);
+            this->pdfPanedResizeTimerId = 0;
+        }
         this->sersifPdfPanel->onPdfDockHidden();
     }
 
@@ -2153,6 +2285,7 @@ void MainWindow::setPdfPanelVisible(bool visible) {
         const int targetDivPos = static_cast<int>(totalW * 0.62);
         gtk_paned_set_position(GTK_PANED(pdfPaned), targetDivPos);
         this->pdfPanelVisible = true;
+        this->sersifPdfPanel->onPdfDockShown();
         Util::execInUiThread([this, panedPtr = pdfPaned, targetDivPos]() {
             if (GTK_IS_PANED(panedPtr)) {
                 int curW = gtk_widget_get_allocated_width(panedPtr);
@@ -2242,6 +2375,25 @@ void MainWindow::refreshSersifProjectTabsBar() {
 
     auto* settings = this->control->getSettings();
     const bool isDirty = this->control->getUndoRedoHandler() && this->control->getUndoRedoHandler()->isChanged();
+
+    const fs::path activeEff = this->control->getEffectiveProjectPath();
+    auto tabs = settings->getSersifOpenProjects();
+    if (tabs.empty() && !activeEff.empty()) {
+        auto u8 = activeEff.u8string();
+        tabs.emplace_back(reinterpret_cast<const char*>(u8.data()), u8.size());
+    }
+    auto activeU8 = activeEff.u8string();
+    std::string activeEffStr(reinterpret_cast<const char*>(activeU8.data()), activeU8.size());
+
+    if (this->sersifTabsBarInitialized && this->sersifLastRenderedTabs == tabs &&
+        this->sersifLastRenderedActiveTab == activeEffStr) {
+        this->syncSersifDirtyUiState(isDirty);
+        return;
+    }
+    this->sersifTabsBarInitialized = true;
+    this->sersifLastRenderedTabs = tabs;
+    this->sersifLastRenderedActiveTab = activeEffStr;
+
     this->sersifLastDirtyUiState = -1;
 
     if (this->sersifActiveTabLabel) {
@@ -2256,13 +2408,6 @@ void MainWindow::refreshSersifProjectTabsBar() {
         gtk_widget_destroy(GTK_WIDGET(it->data));
     }
     g_list_free(oldChildren);
-
-    const fs::path activeEff = this->control->getEffectiveProjectPath();
-    auto tabs = settings->getSersifOpenProjects();
-    if (tabs.empty() && !activeEff.empty()) {
-        auto u8 = activeEff.u8string();
-        tabs.emplace_back(reinterpret_cast<const char*>(u8.data()), u8.size());
-    }
 
     std::error_code ec;
     for (const auto& tStr: tabs) {

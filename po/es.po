@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: sersif-board 1.3.8+sersif\n"
-"Report-Msgid-Bugs-To: https://github.com/ridasersif/sersif-board/issues\n"
+"Report-Msgid-Bugs-To: https://github.com/ridasersif/sersifBoard/issues\n"
 "POT-Creation-Date: 2026-12-10 11:21+0000\n"
 "PO-Revision-Date: 2026-11-29 04:22\n"
 "Last-Translator: \n"
@@ -13,9 +13,8 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: ../src/core/control/actions/ActionProperties.h:871
-#, fuzzy
 msgid "Recorder could not be started."
-msgstr "No se pudo cargar la imagen."
+msgstr "No se pudo iniciar la grabadora de audio."
 
 #: ../src/core/control/AudioController.cpp:120
 msgid ""
@@ -36,10 +35,8 @@ msgid "Could not remove old autosave file \"{1}\": {2}"
 msgstr "No se pudo eliminar el antiguo archivo de autoguardado \"{1}\": {2}"
 
 #: ../src/core/control/Control.cpp:431
-msgid ""
-"Initialization of audio devices failed. You can disable audio support in "
-"Settings->Audio"
-msgstr ""
+msgid "Initialization of audio devices failed. You can disable audio support in Settings->Audio"
+msgstr "Error al inicializar los dispositivos de audio. Puede desactivar el soporte de audio en Ajustes -> Audio."
 
 #: ../src/core/control/Control.cpp:741
 msgid "You deleted the active toolbar. Falling back to the default toolbar."
@@ -83,7 +80,7 @@ msgstr "Insertar al final"
 
 #: ../src/core/control/Control.cpp:1017
 msgid "_Board"
-msgstr ""
+msgstr "_Pizarra"
 
 #: ../src/core/control/Control.cpp:1017
 msgid "Paper B_ackground"
@@ -138,12 +135,12 @@ msgstr "archivo: {1}"
 #: ../src/core/control/Control.cpp:1709
 #, c++-format
 msgid "<i>Above error repeated {1} times</i>"
-msgstr ""
+msgstr "<i>El error anterior se repitió {1} veces</i>"
 
 #: ../src/core/control/Control.cpp:1721
 #, c++-format
 msgid "<i>&lt;{1} more lines of error messages&gt;</i>"
-msgstr ""
+msgstr "<i>&lt;{1} líneas más de mensajes de error&gt;</i>"
 
 #: ../src/core/control/Control.cpp:1760
 #, c++-format
@@ -153,17 +150,23 @@ msgid ""
 "<tt>{2}</tt>\n"
 "<b>{3}</b>"
 msgstr ""
+"Error al abrir el archivo «{1}».\n"
+"\n"
+"<tt>{2}</tt>\n"
+"<b>{3}</b>"
 
 #: ../src/core/control/Control.cpp:1774
 #, c++-format
 msgid ""
-"There were some errors while loading the file. Some information might have "
-"been lost. Do not overwrite your old file unless you are sure everything you "
-"need was loaded correctly.\n"
+"There were some errors while loading the file. Some information might have been lost. Do not overwrite your old file unless you are sure everything you need was loaded correctly.\n"
 "\n"
 "Error messages:\n"
 "<tt>{1}</tt>"
 msgstr ""
+"Se produjeron algunos errores al cargar el archivo. Es posible que se haya perdido parte de la información. No sobrescriba el archivo antiguo a menos que esté seguro de que todo lo necesario se cargó correctamente.\n"
+"\n"
+"Mensajes de error:\n"
+"<tt>{1}</tt>"
 
 #: ../src/core/control/Control.cpp:1792
 msgid "File version mismatch"
@@ -270,17 +273,16 @@ msgid "Unsaved Document"
 msgstr "Documento no guardado"
 
 #: ../src/core/control/Control.cpp:2928 ../src/core/gui/MainWindow.cpp:1046
-#, fuzzy
 msgid "Export PDF"
-msgstr "Exportar como PDF"
+msgstr "Exportar a PDF"
 
 #: ../src/core/control/Control.cpp:2929
 msgid "Exit Without Exporting"
-msgstr ""
+msgstr "Salir sin exportar"
 
 #: ../src/core/control/Control.cpp:2933
 msgid "The side-by-side PDF document has unexported annotations."
-msgstr ""
+msgstr "El documento PDF en paralelo tiene anotaciones sin exportar."
 
 #: ../src/core/control/Control.cpp:2964
 msgid "Document file was removed."
@@ -520,15 +522,12 @@ msgid "Error reading PDF: {1}"
 msgstr "Error al leer el PDF: {1}"
 
 #: ../src/core/control/PageBackgroundChangeController.cpp:453
-#, fuzzy
 msgid ""
 "You don't have any PDF pages to select from. Cancel operation.\n"
-"Please select another background type: Menu \"Board\" → \"Configure Page "
-"Template\"."
+"Please select another background type: Menu \"Board\" → \"Configure Page Template\"."
 msgstr ""
-"No hay ninguna página seleccionable de PDF. Se cancela la operación.\n"
-"Seleccione otro tipo de fondo: diríjase al menú Cuaderno ▸ Configurar "
-"plantilla de página."
+"No hay páginas PDF disponibles para seleccionar. Operación cancelada.\n"
+"Seleccione otro tipo de fondo: Menú «Pizarra» → «Configurar plantilla de página»."
 
 #: ../src/core/control/pagetype/PageTypeHandler.cpp:28
 msgid "Could not load pagetemplates.ini file"
@@ -697,7 +696,6 @@ msgid "Jump to Page (first Page: 1)"
 msgstr "Ir a la página (primera página: 1)"
 
 #: ../src/core/control/SersifMain.cpp:718
-#, fuzzy
 msgid "Get version of Sersif Board"
 msgstr "Obtener la versión de Sersif Board"
 
@@ -715,9 +713,8 @@ msgstr ""
 "archivo PDF."
 
 #: ../src/core/control/SersifMain.cpp:726
-#, fuzzy
 msgid "Save Sersif Board file with the background PDF specified as FILE"
-msgstr "Guardar el archivo xopp con el PDF de fondo especificado como ARCHIVO"
+msgstr "Guardar el archivo de Sersif Board con el PDF de fondo especificado como ARCHIVO"
 
 #: ../src/core/control/SersifMain.cpp:731
 #, c++-format
@@ -883,7 +880,7 @@ msgstr ""
 
 #: ../src/core/control/srbfile/LoadHandler.cpp:152
 msgid "Unable to create temporary file for audio attachment"
-msgstr ""
+msgstr "No se pudo crear el archivo temporal para el adjunto de audio"
 
 #: ../src/core/control/srbfile/LoadHandler.cpp:164
 #, c++-format
@@ -894,9 +891,8 @@ msgstr ""
 
 #: ../src/core/control/srbfile/LoadHandler.cpp:171
 #, c++-format
-msgid ""
-"Could not open attachment: {1}. Error message: Could not write temporary file"
-msgstr ""
+msgid "Could not open attachment: {1}. Error message: Could not write temporary file"
+msgstr "No se pudo abrir el adjunto: {1}. Mensaje de error: No se pudo escribir el archivo temporal"
 
 #: ../src/core/control/srbfile/LoadHandler.cpp:204
 #: ../src/core/control/srbfile/LoadHandler.cpp:229
@@ -906,35 +902,28 @@ msgstr "No se pudo leer la imagen: {1}. Mensaje de error: {2}"
 
 #: ../src/core/control/srbfile/LoadHandler.cpp:239
 #, c++-format
-msgid ""
-"Cloned pixmap page background on page {1} references inexistent page {2}"
-msgstr ""
+msgid "Cloned pixmap page background on page {1} references inexistent page {2}"
+msgstr "El fondo de mapa de bits clonado en la página {1} hace referencia a la página inexistente {2}"
 
 #: ../src/core/control/srbfile/LoadHandler.cpp:556
 #, c++-format
-msgid ""
-"The file \"{1}\" is no valid .srb/.xopp file (Mimetype missing). Error "
-"message: {2}"
-msgstr ""
+msgid "The file \"{1}\" is no valid .srb/.xopp file (Mimetype missing). Error message: {2}"
+msgstr "El archivo «{1}» no es un archivo .srb/.xopp válido (falta el tipo MIME). Mensaje de error: {2}"
 
 #: ../src/core/control/srbfile/LoadHandler.cpp:568
 #, c++-format
 msgid "The file \"{1}\" is no valid .srb/.xopp file (Mimetype wrong): \"{2}\""
-msgstr ""
+msgstr "El archivo «{1}» no es un archivo .srb/.xopp válido (tipo MIME incorrecto): «{2}»"
 
 #: ../src/core/control/srbfile/LoadHandler.cpp:576
 #, c++-format
-msgid ""
-"The file \"{1}\" is no valid .srb/.xopp file (Version missing). Error "
-"message: {2}"
-msgstr ""
+msgid "The file \"{1}\" is no valid .srb/.xopp file (Version missing). Error message: {2}"
+msgstr "El archivo «{1}» no es un archivo .srb/.xopp válido (falta la versión). Mensaje de error: {2}"
 
 #: ../src/core/control/srbfile/LoadHandler.cpp:589
 #, c++-format
-msgid ""
-"The file \"{1}\" is not a valid .srb/.xopp file (Version string corrupted): "
-"\"{2}\""
-msgstr ""
+msgid "The file \"{1}\" is not a valid .srb/.xopp file (Version string corrupted): \"{2}\""
+msgstr "El archivo «{1}» no es un archivo .srb/.xopp válido (cadena de versión dañada): «{2}»"
 
 #: ../src/core/control/srbfile/LoadHandler.cpp:598
 #, c++-format
@@ -948,22 +937,23 @@ msgstr "Error del procesador de PDF: {1}"
 
 #: ../src/core/control/srbfile/LoadHandler.cpp:624
 msgid "Failed to read from compressed file"
-msgstr ""
+msgstr "Error al leer el archivo comprimido"
 
 #: ../src/core/control/srbfile/LoadHandler.cpp:633
 msgid "Invalid XML data read"
-msgstr ""
+msgstr "Se leyeron datos XML no válidos"
 
 #: ../src/core/control/srbfile/LoadHandler.cpp:647
 msgid ""
 "Document is not complete.\n"
-"We have tried recovering the data that could be read, but the last element "
-"may have been discarded, and the end of the file is likely missing."
+"We have tried recovering the data that could be read, but the last element may have been discarded, and the end of the file is likely missing."
 msgstr ""
+"El documento está incompleto.\n"
+"Se ha intentado recuperar los datos que se pudieron leer, pero es posible que se haya descartado el último elemento y probablemente falte el final del archivo."
 
 #: ../src/core/control/srbfile/LoadHandler.cpp:654
 msgid "Document is corrupted (no document tag found in file)"
-msgstr ""
+msgstr "El documento está dañado (no se encontró la etiqueta de documento en el archivo)"
 
 #: ../src/core/control/srbfile/LoadHandler.cpp:657
 msgid "Document is corrupted (no pages found in file)"
@@ -987,60 +977,53 @@ msgstr "No se pudo escribir el fondo «{1}». Se continúa de todos modos."
 #: ../src/core/control/srbfile/XmlParser.cpp:126
 #, c++-format
 msgid "Ignoring unexpected {1} tag inside unrecognized document structure"
-msgstr ""
+msgstr "Se omite la etiqueta inesperada {1} dentro de una estructura de documento no reconocida"
 
 #: ../src/core/control/srbfile/XmlParser.cpp:131
 #, c++-format
 msgid "Ignoring unexpected {1} tag under {2}"
-msgstr ""
+msgstr "Se omite la etiqueta inesperada {1} bajo {2}"
 
 #: ../src/core/control/srbfile/XmlParser.cpp:180
 #, c++-format
 msgid "Unexpected text in {1} node: \"{2}\""
-msgstr ""
+msgstr "Texto inesperado en el nodo {1}: «{2}»"
 
 #: ../src/core/control/srbfile/XmlParser.cpp:278
 msgid "Attribute \"type\" not found in background tag. Ignoring tag"
-msgstr ""
+msgstr "No se encontró el atributo \"type\" en la etiqueta de fondo. Se omite la etiqueta"
 
 #: ../src/core/control/srbfile/XmlParser.cpp:317
-msgid ""
-"Domain \"clone\" is invalid for PDF backgrounds. Using \"absolute\" instead"
-msgstr ""
+msgid "Domain \"clone\" is invalid for PDF backgrounds. Using \"absolute\" instead"
+msgstr "El dominio \"clone\" no es válido para fondos PDF. Se usará \"absolute\" en su lugar"
 
 #: ../src/core/control/srbfile/XmlParser.cpp:327
 msgid "PDF background filename is empty"
-msgstr ""
+msgstr "El nombre de archivo del fondo PDF está vacío"
 
 #: ../src/core/control/srbfile/XmlParser.cpp:347
 #, c++-format
 msgid "Discarding unused audio timestamp element. Filename: {1}"
-msgstr ""
+msgstr "Se descarta el elemento de marca de tiempo de audio sin usar. Archivo: {1}"
 
 #: ../src/core/control/srbfile/XmlParser.cpp:424
-msgid ""
-"Found stroke that contains an odd number of valid coordinates. Discarding "
-"the last value"
-msgstr ""
+msgid "Found stroke that contains an odd number of valid coordinates. Discarding the last value"
+msgstr "Se encontró un trazo con un número impar de coordenadas válidas. Se descarta el último valor"
 
 #: ../src/core/control/srbfile/XmlParser.cpp:435
 #, c++-format
-msgid ""
-"Found stroke with more coordinates than pressure points: {1}, expected {2}. "
-"Shrinking stroke to match pressure point count"
-msgstr ""
+msgid "Found stroke with more coordinates than pressure points: {1}, expected {2}. Shrinking stroke to match pressure point count"
+msgstr "Se encontró un trazo con más coordenadas que puntos de presión: {1}, se esperaban {2}. Se reduce el trazo para igualar los puntos de presión"
 
 #: ../src/core/control/srbfile/XmlParser.cpp:441
 #, c++-format
-msgid ""
-"Found stroke with too many pressure points: {1}, expected {2}. Discarding "
-"remaining pressure points"
-msgstr ""
+msgid "Found stroke with too many pressure points: {1}, expected {2}. Discarding remaining pressure points"
+msgstr "Se encontró un trazo con demasiados puntos de presión: {1}, se esperaban {2}. Se descartan los puntos restantes"
 
 #: ../src/core/control/srbfile/XmlParser.cpp:576
 #, c++-format
 msgid "Ignoring attachment tag under {1}"
-msgstr ""
+msgstr "Se omite la etiqueta de adjunto bajo {1}"
 
 #: ../src/core/control/tools/EditSelection.cpp:445
 msgid "Arrange"
@@ -1233,11 +1216,11 @@ msgstr "Seleccionar el área de texto desde el PDF"
 
 #: ../src/core/gui/dialog/ButtonConfigGui.cpp:119
 msgid "Color - don't change"
-msgstr ""
+msgstr "Color: no cambiar"
 
 #: ../src/core/gui/dialog/ButtonConfigGui.cpp:121
 msgid "Custom color"
-msgstr ""
+msgstr "Color personalizado"
 
 #: ../src/core/gui/dialog/ButtonConfigGui.cpp:127
 msgid "Drawing Type - don't change"
@@ -1339,43 +1322,39 @@ msgstr "Archivos de imagen"
 
 #: ../src/core/gui/dialog/FileChooserFiltersHelper.cpp:53
 msgid "Latex files"
-msgstr ""
+msgstr "Archivos LaTeX"
 
 #: ../src/core/gui/dialog/FileChooserFiltersHelper.h:30
-#, fuzzy
 msgid "PDF files"
 msgstr "Archivos PDF"
 
 #: ../src/core/gui/dialog/FileChooserFiltersHelper.h:31
-#, fuzzy
 msgid "Sersif Board files"
-msgstr "Archivos Sersif Board"
+msgstr "Archivos de Sersif Board"
 
 #: ../src/core/gui/dialog/FileChooserFiltersHelper.h:32
-#, fuzzy
 msgid "Xournal files"
-msgstr "Archivo de notas Xournal"
+msgstr "Archivos de Xournal"
 
 #: ../src/core/gui/dialog/FileChooserFiltersHelper.h:33
 msgid "Xournal++ files (legacy)"
-msgstr ""
+msgstr "Archivos de Xournal++ (heredados)"
 
 #: ../src/core/gui/dialog/FileChooserFiltersHelper.h:34
-#, fuzzy
 msgid "Sersif Board template"
-msgstr "Archivo de plantilla de Sersif Board"
+msgstr "Plantilla de Sersif Board"
 
 #: ../src/core/gui/dialog/FileChooserFiltersHelper.h:35
 msgid "SVG graphics"
-msgstr ""
+msgstr "Gráficos SVG"
 
 #: ../src/core/gui/dialog/FileChooserFiltersHelper.h:36
 msgid "PNG graphics"
-msgstr ""
+msgstr "Gráficos PNG"
 
 #: ../src/core/gui/dialog/FileChooserFiltersHelper.h:37
 msgid "ZIP archive"
-msgstr ""
+msgstr "Archivo ZIP"
 
 #: ../src/core/gui/dialog/FormatDialog.cpp:50
 #: ../src/core/gui/dialog/PageTemplateDialog.cpp:94
@@ -1512,9 +1491,8 @@ msgid "Palette has no Name"
 msgstr "La paleta no tiene Nombre"
 
 #: ../src/core/gui/dialog/SrbOpenDlg.cpp:65
-#, fuzzy
 msgid "Attach file to the board"
-msgstr "Adjuntar archivo al cuaderno"
+msgstr "Adjuntar archivo a la pizarra"
 
 #: ../src/core/gui/dialog/SrbOpenDlg.cpp:82
 msgid "_Open"
@@ -1522,7 +1500,7 @@ msgstr "_Abrir"
 
 #: ../src/core/gui/dialog/SrbOpenDlg.cpp:82
 msgid "Select folder"
-msgstr ""
+msgstr "Seleccionar carpeta"
 
 #: ../src/core/gui/dialog/SrbOpenDlg.cpp:82
 #: ../src/core/gui/dialog/SrbSaveDlg.cpp:20
@@ -1550,7 +1528,7 @@ msgstr "Seleccionar archivo de imagen"
 
 #: ../src/core/gui/dialog/SrbOpenDlg.cpp:213
 msgid "Choose Latex template file"
-msgstr ""
+msgstr "Elegir archivo de plantilla LaTeX"
 
 #: ../src/core/gui/dialog/SrbSaveDlg.cpp:80
 msgid "Export File"
@@ -1648,32 +1626,31 @@ msgstr "Error al cargar el archivo de Glade «{1}» (se intentará cargar «{2}�
 
 #: ../src/core/gui/LinkPopover.cpp:70
 msgid "Double click to edit. CTRL + click to open."
-msgstr ""
+msgstr "Doble clic para editar. CTRL + clic para abrir."
 
 #: ../src/core/gui/MainWindow.cpp:925
 msgid "● Unsaved…"
-msgstr ""
+msgstr "● Sin guardar…"
 
 #: ../src/core/gui/MainWindow.cpp:929 ../src/core/gui/MainWindow.cpp:1226
-#, fuzzy
 msgid "✓ Auto-save"
-msgstr "Guardado automático"
+msgstr "✓ Guardado automático"
 
 #: ../src/core/gui/MainWindow.cpp:1040 ../src/core/gui/MainWindow.cpp:1150
 msgid "Sersif Studio Settings & Themes"
-msgstr ""
+msgstr "Ajustes y temas de Sersif Studio"
 
 #: ../src/core/gui/MainWindow.cpp:1048
 msgid "Export active document to PDF"
-msgstr ""
+msgstr "Exportar el documento activo a PDF"
 
 #: ../src/core/gui/MainWindow.cpp:1059 ../src/core/gui/MainWindow.cpp:1164
 msgid "Open or annotate a PDF side-by-side"
-msgstr ""
+msgstr "Abrir o anotar un PDF en paralelo"
 
 #: ../src/core/gui/MainWindow.cpp:1072
 msgid "Snip and move region (Board ↔ PDF)"
-msgstr ""
+msgstr "Recortar y mover región (Pizarra ↔ PDF)"
 
 #: ../src/core/gui/MainWindow.cpp:1138
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:384
@@ -1694,7 +1671,7 @@ msgstr "Exportar como PDF"
 
 #: ../src/core/gui/MainWindow.cpp:1178
 msgid "Exit"
-msgstr ""
+msgstr "Salir"
 
 #: ../src/core/gui/MainWindow.cpp:1184
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:407
@@ -1703,19 +1680,19 @@ msgstr "Conmutar pantalla completa"
 
 #: ../src/core/gui/MainWindow.cpp:1216
 msgid "New tab / board (Ctrl+N)"
-msgstr ""
+msgstr "Nueva pestaña / pizarra (Ctrl+N)"
 
 #: ../src/core/gui/MainWindow.cpp:1228
 msgid "Autosave active (every 12 s & on close)"
-msgstr ""
+msgstr "Guardado automático activo (cada 12 s y al cerrar)"
 
 #: ../src/core/gui/MainWindow.cpp:2293
 msgid "Draft"
-msgstr ""
+msgstr "Borrador"
 
 #: ../src/core/gui/MainWindow.cpp:2327
 msgid "Close tab (auto-saved)"
-msgstr ""
+msgstr "Cerrar pestaña (guardada automáticamente)"
 
 #: ../src/core/gui/menus/menubar/Menubar.cpp:52
 #, c++-format
@@ -1762,189 +1739,176 @@ msgid "Dismiss a single document"
 msgstr "Descartar un solo documento"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:54
-#, fuzzy
 msgid "White"
 msgstr "Blanco"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:54
 msgid "Classic Whiteboard"
-msgstr ""
+msgstr "Pizarra blanca clásica"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:55
-#, fuzzy
 msgid "Textured"
-msgstr "Texto"
+msgstr "Texturizado"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:55
 msgid "Textured white paper"
-msgstr ""
+msgstr "Papel blanco texturizado"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:56
 msgid "Cream"
-msgstr ""
+msgstr "Crema"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:56
 msgid "Soft anti-glare cream paper"
-msgstr ""
+msgstr "Papel crema suave antirreflejo"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:57
-#, fuzzy
 msgid "Sky Blue"
-msgstr "Azul"
+msgstr "Azul cielo"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:57
 msgid "Soft sky blue paper"
-msgstr ""
+msgstr "Papel azul cielo suave"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:58
 msgid "Mint"
-msgstr ""
+msgstr "Menta"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:58
 msgid "Restful mint green paper"
-msgstr ""
+msgstr "Papel verde menta relajante"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:59
-#, fuzzy
 msgid "Solid Black"
-msgstr "Negro"
+msgstr "Negro sólido"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:59
 msgid "Clean dust-free blackboard"
-msgstr ""
+msgstr "Pizarra negra limpia sin polvo"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:60
-#, fuzzy
 msgid "Slate"
-msgstr "latex"
+msgstr "Pizarra gris"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:60
 msgid "Authentic slate chalkboard texture"
-msgstr ""
+msgstr "Textura auténtica de pizarra de tiza gris"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:61
-#, fuzzy
 msgid "Graphite"
-msgstr "Cuadriculado"
+msgstr "Grafito"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:61
-#, fuzzy
 msgid "Graphite chalk-dust board"
-msgstr "Gráfico con borde"
+msgstr "Pizarra de grafito con efecto tiza"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:62
-#, fuzzy
 msgid "Green Chalk"
-msgstr "Verde"
+msgstr "Tiza verde"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:62
 msgid "Realistic green chalkboard texture"
-msgstr ""
+msgstr "Textura realista de pizarra verde de tiza"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:63
 msgid "Blue Chalk"
-msgstr ""
+msgstr "Tiza azul"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:63
 msgid "Midnight blue chalkboard texture"
-msgstr ""
+msgstr "Textura de pizarra azul medianoche"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:106
-#, fuzzy
 msgid "Wide Ruled"
-msgstr "Con renglones"
+msgstr "Rayado ancho"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:109
-#, fuzzy
 msgid "Fine Ruled"
-msgstr "Con renglones"
+msgstr "Rayado fino"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:112
 msgid "Dense Math"
-msgstr ""
+msgstr "Matemáticas denso"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:115
 msgid "Red Margin"
-msgstr ""
+msgstr "Margen rojo"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:118
 msgid "Blue Margin"
-msgstr ""
+msgstr "Margen azul"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:121
 msgid "Arabic Margin"
-msgstr ""
+msgstr "Margen árabe"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:124
 msgid "Arabic Wide"
-msgstr ""
+msgstr "Árabe ancho"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:127
 msgid "Wide Margin"
-msgstr ""
+msgstr "Margen ancho"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:130
-#, fuzzy
 msgid "Music Staves"
-msgstr "Pentagramas"
+msgstr "Pentagramas musicales"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:133
 msgid "Grid 5mm"
-msgstr ""
+msgstr "Cuadrícula 5 mm"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:136
 msgid "Grid 4mm"
-msgstr ""
+msgstr "Cuadrícula 4 mm"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:139
 msgid "Grid 7mm"
-msgstr ""
+msgstr "Cuadrícula 7 mm"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:142
 msgid "Grid 10mm"
-msgstr ""
+msgstr "Cuadrícula 10 mm"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:145
 msgid "Seyès"
-msgstr ""
+msgstr "Seyès"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:148
 msgid "Dots 5mm"
-msgstr ""
+msgstr "Puntos 5 mm"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:151
 msgid "Dots 4mm"
-msgstr ""
+msgstr "Puntos 4 mm"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:154
 msgid "Dots 8mm"
-msgstr ""
+msgstr "Puntos 8 mm"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:157
 msgid "Iso. Dots"
-msgstr ""
+msgstr "Puntos iso."
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:160
-#, fuzzy
 msgid "Isometric"
-msgstr "Cuadrícula Isométrica"
+msgstr "Isométrica"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:163
 msgid "Iso. Fine 3D"
-msgstr ""
+msgstr "Iso. fina 3D"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:166
 msgid "Engineer Cyan"
-msgstr ""
+msgstr "Ingeniería cian"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:169
-#, fuzzy
 msgid "Bordered Grid"
-msgstr "Ancho del borde"
+msgstr "Cuadrícula con borde"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:172
 msgid "Bold 5 + Border"
-msgstr ""
+msgstr "Negrita 5 + borde"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:658
 msgid "Copy current page"
@@ -1952,50 +1916,45 @@ msgstr "Copiar página actual"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:765
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:862
-#, fuzzy
 msgid "Page Configuration"
-msgstr "Configuración de prueba"
+msgstr "Configuración de página"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:865
 msgid "Customize page size, ruling, headers, and watermarks"
-msgstr ""
+msgstr "Personalice el tamaño de página, rayado, encabezados y marcas de agua"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:874
 #: ../src/core/gui/SersifSettingsModal.cpp:1202
-#, fuzzy
 msgid "Close (Esc)"
-msgstr "Cerrar"
+msgstr "Cerrar (Esc)"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:906
-#, fuzzy
 msgid "Board Background"
-msgstr "F_ondo de papel"
+msgstr "Fondo de la pizarra"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:907
 msgid "Paper Ruling"
-msgstr ""
+msgstr "Rayado del papel"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:908
 msgid "Headers"
-msgstr ""
+msgstr "Encabezados"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:909
 msgid "Watermarks"
-msgstr ""
+msgstr "Marcas de agua"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:910
 msgid "Special Import"
-msgstr ""
+msgstr "Importación especial"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:961
-#, fuzzy
 msgid "Page Size"
-msgstr "Previsualización de página"
+msgstr "Tamaño de página"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:981
-#, fuzzy
 msgid "Orientation"
-msgstr "Modo de presentación"
+msgstr "Orientación"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:984
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1511
@@ -2005,46 +1964,39 @@ msgstr "Vertical"
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:986
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1511
 msgid "Landscape"
-msgstr ""
+msgstr "Horizontal"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:994
-#, fuzzy
 msgid "Board Surfaces & Colors"
-msgstr "Color del borde"
+msgstr "Superficies y colores de la pizarra"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1013
-#, fuzzy
 msgid "Choose a custom board background color"
-msgstr "Seleccionar color de fondo"
+msgstr "Elegir un color de fondo personalizado para la pizarra"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1077
-#, fuzzy
 msgid "Board Background Color"
-msgstr "Seleccionar color de fondo"
+msgstr "Color de fondo de la pizarra"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1114
-msgid ""
-"Tip: ruling lines, margins, and grids automatically adapt to the selected "
-"board contrast."
-msgstr ""
+msgid "Tip: ruling lines, margins, and grids automatically adapt to the selected board contrast."
+msgstr "Consejo: las líneas, márgenes y cuadrículas se adaptan automáticamente al contraste de pizarra seleccionado."
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1128
 msgid "Paper Ruling, Margins & Grids"
-msgstr ""
+msgstr "Rayado, márgenes y cuadrículas del papel"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1130
-msgid ""
-"Primary & fine ruled lines, Arabic & blue margins, 4mm/5mm/10mm grids, "
-"Seyès, millimeter, engineering, dotted, isometric…"
-msgstr ""
+msgid "Primary & fine ruled lines, Arabic & blue margins, 4mm/5mm/10mm grids, Seyès, millimeter, engineering, dotted, isometric…"
+msgstr "Líneas primarias y finas, márgenes árabe y azul, cuadrículas de 4/5/10 mm, Seyès, milimetrado, ingeniería, puntos, isométrico…"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1150
 msgid "Headers — Live Page Preview"
-msgstr ""
+msgstr "Encabezados — Vista previa en vivo"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1152
 msgid "Preview how each header appears at the top of your board sheet."
-msgstr ""
+msgstr "Previsualice cómo aparece cada encabezado en la parte superior de su hoja."
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1165
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1201
@@ -2058,222 +2010,206 @@ msgstr "Ninguno"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1165
 msgid "1. Official Pills"
-msgstr ""
+msgstr "1. Cápsulas oficiales"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1165
-#, fuzzy
 msgid "2. Pro Line"
-msgstr "Dibujar línea"
+msgstr "2. Línea Pro"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1165
 msgid "3. Emerald Banner"
-msgstr ""
+msgstr "3. Banda esmeralda"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1166
 msgid "4. Corner Subtle"
-msgstr ""
+msgstr "4. Esquina sutil"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1166
 msgid "5. Worksheet / TD"
-msgstr ""
+msgstr "5. Hoja de ejercicios / TD"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1166
 msgid "6. Dual Badge"
-msgstr ""
+msgstr "6. Insignia doble"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1167
 msgid "7. Bilingual Arabic"
-msgstr ""
+msgstr "7. Bilingüe árabe"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1167
 msgid "8. Double Rule"
-msgstr ""
+msgstr "8. Doble filete"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1168
 msgid "Blank sheet"
-msgstr ""
+msgstr "Hoja en blanco"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1168
 msgid "Icon + Contacts"
-msgstr ""
+msgstr "Icono + contactos"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1168
-#, fuzzy
 msgid "Clean minimalist"
-msgstr "Vaciar lista"
+msgstr "Limpio y minimalista"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1168
 msgid "Emerald banner"
-msgstr ""
+msgstr "Banda esmeralda"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1169
 msgid "Compact + Contacts"
-msgstr ""
+msgstr "Compacto + contactos"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1169
 msgid "Framed header"
-msgstr ""
+msgstr "Encabezado enmarcado"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1169
 msgid "Logo + Contacts"
-msgstr ""
+msgstr "Logotipo + contactos"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1170
 msgid "Arabic RTL + Contacts"
-msgstr ""
+msgstr "Árabe RTL + contactos"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1170
 msgid "Classic readable"
-msgstr ""
+msgstr "Clásico legible"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1186
 msgid "Watermarks — Live Page Preview"
-msgstr ""
+msgstr "Marcas de agua — Vista previa en vivo"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1188
-msgid ""
-"Preview the exact placement of each watermark on your page before applying."
-msgstr ""
+msgid "Preview the exact placement of each watermark on your page before applying."
+msgstr "Previsualice la ubicación exacta de cada marca de agua en su página antes de aplicarla."
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1201
 msgid "1. Center 26°"
-msgstr ""
+msgstr "1. Centro 26°"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1201
 msgid "2. Tile Pattern"
-msgstr ""
+msgstr "2. Patrón en mosaico"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1201
 msgid "3. Right Margin"
-msgstr ""
+msgstr "3. Margen derecho"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1202
 msgid "4. Corner Seal"
-msgstr ""
+msgstr "4. Sello de esquina"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1202
 msgid "5. Pure Logo"
-msgstr ""
+msgstr "5. Logotipo solo"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1202
 msgid "6. Double Band"
-msgstr ""
+msgstr "6. Doble banda"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1202
-#, fuzzy
 msgid "7. Page Footer"
-msgstr "Nueva Página _Después"
+msgstr "7. Pie de página"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1203
 msgid "8. Gold Frame"
-msgstr ""
+msgstr "8. Marco dorado"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1204
 msgid "No watermark"
-msgstr ""
+msgstr "Sin marca de agua"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1204
 msgid "Soft diagonal"
-msgstr ""
+msgstr "Diagonal suave"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1204
 msgid "Repeated 3x3"
-msgstr ""
+msgstr "Repetido 3x3"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1204
-#, fuzzy
 msgid "Vertical edge"
-msgstr "Espacio vertical"
+msgstr "Borde vertical"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1205
 msgid "Bottom-right stamp"
-msgstr ""
+msgstr "Sello inferior derecho"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1205
 msgid "Centered emblem"
-msgstr ""
+msgstr "Emblema centrado"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1205
 msgid "Accent lines"
-msgstr ""
+msgstr "Líneas de acento"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1205
-#, fuzzy
 msgid "Bottom caption"
-msgstr "_Abajo hacia Arriba"
+msgstr "Leyenda inferior"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1206
-#, fuzzy
 msgid "Border + Logo"
-msgstr "Color de borde"
+msgstr "Borde + logotipo"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1221
-#, fuzzy
 msgid "Special Background & Import"
-msgstr "Seleccionar color de fondo"
+msgstr "Fondo especial e importación"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1223
-msgid ""
-"Import a PDF page or image background, or duplicate the current page layout."
-msgstr ""
+msgid "Import a PDF page or image background, or duplicate the current page layout."
+msgstr "Importe una página PDF o una imagen de fondo, o duplique el diseño de la página actual."
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1237
-#, fuzzy
 msgid "Copy current page background"
-msgstr "Copiar fondo actual"
+msgstr "Copiar el fondo de la página actual"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1254
-#, fuzzy
 msgid "Live Preview"
-msgstr "Previsualización de capa"
+msgstr "Vista previa en vivo"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1301
-#, fuzzy
 msgid "Apply to"
-msgstr "Aplicar"
+msgstr "Aplicar a"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1307
 msgid "Current page"
 msgstr "Página actual"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1309
-#, fuzzy
 msgid "New pages only"
-msgstr "Nueva Página _Antes"
+msgstr "Solo páginas nuevas"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1325
 msgid "Apply"
 msgstr "Aplicar"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1509
-#, fuzzy
 msgid "Current Page"
 msgstr "Página actual"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1521
-#, fuzzy, c++-format
+#, c++-format
 msgid "Background: {1}"
-msgstr "Fondo"
+msgstr "Fondo: {1}"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1528
-#, fuzzy
 msgid "Copy Current"
-msgstr "Copiar página actual"
+msgstr "Copiar actual"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1530
-#, fuzzy
 msgid "Special Background"
-msgstr "F_ondo de papel"
+msgstr "Fondo especial"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1539
-#, fuzzy, c++-format
+#, c++-format
 msgid "Ruling: {1}"
-msgstr "archivo: {1}"
+msgstr "Rayado: {1}"
 
 #: ../src/core/gui/menus/popoverMenus/PageTypeSelectionPopover.cpp:1548
 #, c++-format
 msgid "Header: {1}  •  Watermark: {2}"
-msgstr ""
+msgstr "Encabezado: {1}  •  Marca de agua: {2}"
 
 #: ../src/core/gui/PageView.cpp:410
 #, c++-format
@@ -2324,43 +2260,40 @@ msgstr "No se encontró el texto; se buscó en todas las páginas"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:210
 #: ../src/core/gui/SersifPdfDockPanel.cpp:320
-#, fuzzy
 msgid "Open PDF"
-msgstr "Abrir"
+msgstr "Abrir PDF"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:229
-#, fuzzy
 msgid "Jump to PDF page"
-msgstr "Ir a la página"
+msgstr "Ir a la página PDF"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:239
-#, fuzzy
 msgid "Page:"
-msgstr "Páginas:"
+msgstr "Página:"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:243
 msgid "Go"
-msgstr ""
+msgstr "Ir"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:274
-#, fuzzy
 msgid "Export Annotated PDF"
-msgstr "_Anotar PDF"
+msgstr "Exportar PDF anotado"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:288
 msgid "Close PDF Panel (keeps PDF and annotations)"
-msgstr ""
+msgstr "Cerrar panel PDF (conserva el PDF y las anotaciones)"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:316
 msgid ""
 "No PDF Open\n"
 "Open a file or drop one here"
 msgstr ""
+"Ningún PDF abierto\n"
+"Abra un archivo o suéltelo aquí"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:377
-#, fuzzy
 msgid "Open PDF Document"
-msgstr "_Documentos recientes"
+msgstr "Abrir documento PDF"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:377
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:602
@@ -2370,128 +2303,115 @@ msgstr "Abrir"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:380
 msgid "PDF Documents (*.pdf)"
-msgstr ""
+msgstr "Documentos PDF (*.pdf)"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:1365
-#, fuzzy
 msgid "Send to Board"
-msgstr "Enviar al fondo"
+msgstr "Enviar a la pizarra"
 
 #: ../src/core/gui/SersifPdfDockPanel.cpp:1365
-#, fuzzy
 msgid "Send to PDF"
-msgstr "Enviar al fondo"
+msgstr "Enviar al PDF"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:79
 msgid "Éclipse (Dark Pro)"
-msgstr ""
+msgstr "Éclipse (Oscuro Pro)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:79
-#, fuzzy
 msgid "Dark Pro"
-msgstr "Color oscuro"
+msgstr "Oscuro Pro"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:83
 msgid "Clair Pro (Light)"
-msgstr ""
+msgstr "Clair Pro (Claro)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:83
-#, fuzzy
 msgid "Light"
-msgstr "Derecha"
+msgstr "Claro"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:87
 msgid "Océan (Blue)"
-msgstr ""
+msgstr "Océan (Azul)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:87
-#, fuzzy
 msgid "Blue"
 msgstr "Azul"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:91
 msgid "Forêt (Green)"
-msgstr ""
+msgstr "Forêt (Verde)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:91
-#, fuzzy
 msgid "Green"
 msgstr "Verde"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:95
 msgid "Sable (Warm)"
-msgstr ""
+msgstr "Sable (Cálido)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:95
 msgid "Warm"
-msgstr ""
+msgstr "Cálido"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:99
 msgid "Lavande (Purple)"
-msgstr ""
+msgstr "Lavande (Violeta)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:99
 msgid "Purple"
-msgstr ""
+msgstr "Violeta"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:687
 msgid "Folder not set - Select a folder to enable recording"
-msgstr ""
+msgstr "Carpeta no establecida: seleccione una carpeta para habilitar la grabación"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1110
-#, fuzzy
 msgid "Settings — Sersif Board"
-msgstr "Acerca de Sersif Board"
+msgstr "Ajustes — Sersif Board"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1189
-#, fuzzy
 msgid "Sersif Board Settings"
-msgstr "Archivos Sersif Board"
+msgstr "Ajustes de Sersif Board"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1193
-msgid ""
-"Appearance, stylus calibration, canvas & palettes, autosave, audio, LaTeX, "
-"and shortcuts"
-msgstr ""
+msgid "Appearance, stylus calibration, canvas & palettes, autosave, audio, LaTeX, and shortcuts"
+msgstr "Apariencia, calibración del lápiz, lienzo y paletas, autoguardado, audio, LaTeX y atajos"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1237
 msgid "Appearance & UI"
-msgstr ""
+msgstr "Apariencia e interfaz"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1238
-#, fuzzy
 msgid "Stylus & Input"
-msgstr "Botones del lápiz"
+msgstr "Lápiz y entrada"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1239
-#, fuzzy
 msgid "Canvas & Palette"
-msgstr "Paleta"
+msgstr "Lienzo y paleta"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1240
-#, fuzzy
 msgid "Save & Export"
-msgstr "Exportar"
+msgstr "Guardado y exportación"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1241
 msgid "Audio & LaTeX"
-msgstr ""
+msgstr "Audio y LaTeX"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1242
 msgid "Shortcuts & About"
-msgstr ""
+msgstr "Atajos y acerca de"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1281
 msgid "Theme & Interface"
-msgstr ""
+msgstr "Tema e interfaz"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1283
 msgid "Applies Live"
-msgstr ""
+msgstr "Se aplica al instante"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1290
 msgid "Choose from 6 studio themes with instant live workspace preview."
-msgstr ""
+msgstr "Elija entre 6 temas de estudio con vista previa instantánea del espacio de trabajo."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1384
 msgid "Show Sidebar"
@@ -2499,31 +2419,27 @@ msgstr "Mostrar barra lateral"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1384
 msgid "Toggle Explorer, page thumbnails, and layer controls."
-msgstr ""
+msgstr "Mostrar u ocultar el explorador, las miniaturas de página y los controles de capas."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1395
-#, fuzzy
 msgid "Sidebar Position"
-msgstr "Barra lateral"
+msgstr "Posición de la barra lateral"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1400
-#, fuzzy
 msgid "Left"
 msgstr "Izquierda"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1404
-#, fuzzy
 msgid "Right"
 msgstr "Derecha"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1437
-#, fuzzy
 msgid "Show Annotation Toolbar"
-msgstr "Mostrar cuadro de herramientas flotante"
+msgstr "Mostrar barra de herramientas de anotación"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1437
 msgid "Hide for a distraction-free board during presentations."
-msgstr ""
+msgstr "Ocúltela para tener una pizarra sin distracciones durante las presentaciones."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1447
 msgid "Show Menubar on Startup"
@@ -2531,68 +2447,63 @@ msgstr "Mostrar barra de menús al iniciar"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1447
 msgid "Display the top menu bar when launching Sersif Board."
-msgstr ""
+msgstr "Mostrar la barra de menús superior al iniciar Sersif Board."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1450
-#, fuzzy
 msgid "Show File Path in Titlebar"
-msgstr "Muestra la ruta en la barra del título"
+msgstr "Mostrar ruta del archivo en la barra de título"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1453
-#, fuzzy
 msgid "Show Page Number in Titlebar"
 msgstr "Mostrar número de página en la barra de título"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1456
 msgid "Show Page Drop Shadow"
-msgstr ""
+msgstr "Mostrar sombra paralela de página"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1456
 msgid "Render subtle elevation around board pages."
-msgstr ""
+msgstr "Mostrar una elevación sutil alrededor de las páginas de la pizarra."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1464
 msgid "Interface Language (restart to apply)"
-msgstr ""
+msgstr "Idioma de la interfaz (reiniciar para aplicar)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1474
-#, fuzzy
 msgid "Stroke Stabilizer & Pressure Sensitivity"
-msgstr "Activar sensibilidad de presión"
+msgstr "Estabilizador de trazo y sensibilidad a la presión"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1478
 msgid "Stroke Smoothing Presets"
-msgstr ""
+msgstr "Preajustes de suavizado de trazo"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1480
 msgid "Select a smoothing preset or fine-tune stabilizer parameters below:"
-msgstr ""
+msgstr "Seleccione un preajuste de suavizado o ajuste manualmente los parámetros del estabilizador:"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1497
 msgid "Direct (Raw)"
-msgstr ""
+msgstr "Directo (Sin filtro)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1499
 msgid "Smooth Writing"
-msgstr ""
+msgstr "Escritura fluida"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1501
 msgid "Calligraphy"
-msgstr ""
+msgstr "Caligrafía"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1503
 msgid "Math & Diagrams"
-msgstr ""
+msgstr "Matemáticas y diagramas"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1523
-#, fuzzy
 msgid "Arithmetic"
-msgstr "Media aritmética"
+msgstr "Aritmético"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1524
-#, fuzzy
 msgid "Velocity Gaussian"
-msgstr "Velocidad basada en pesos Gaussianos"
+msgstr "Gaussiano por velocidad"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1529
 msgid "Deadzone"
@@ -2603,82 +2514,72 @@ msgid "Inertia"
 msgstr "Inercia"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1601
-#, fuzzy
 msgid "Averaging Method"
-msgstr "Método del promedio"
+msgstr "Método de promediado"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1602
 msgid "Preprocessor"
 msgstr "Preprocesador"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1603
-#, fuzzy
 msgid "Buffer Size"
-msgstr "Tamaño del buffer"
+msgstr "Tamaño del búfer"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1604
 msgid "Sigma"
-msgstr ""
+msgstr "Sigma"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1605
-#, fuzzy
 msgid "Deadzone Radius"
-msgstr "Radio de la zona muerta"
+msgstr "Radio de zona muerta"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1606
-#, fuzzy
 msgid "Drag"
 msgstr "Arrastre"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1607
-#, fuzzy
 msgid "Mass"
 msgstr "Masa"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1611
-#, fuzzy
 msgid "Enable Cusp Detection"
-msgstr "Detección de la cúspide"
+msgstr "Activar detección de vértices"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1611
 msgid "Preserve sharp corners when using deadzone smoothing."
-msgstr ""
+msgstr "Conservar esquinas agudas al usar el suavizado por zona muerta."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1614
-#, fuzzy
 msgid "Finalize Stroke Ending"
-msgstr "Finalizar el trazo"
+msgstr "Finalizar el extremo del trazo"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1614
 msgid "Prevent clipped stroke tails during fast writing."
-msgstr ""
+msgstr "Evitar trazos recortados al escribir rápido."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1631
-#, fuzzy
 msgid "Stylus Pressure Sensitivity"
-msgstr "Sensibilidad de presión"
+msgstr "Sensibilidad a la presión del lápiz"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1631
 msgid "Vary stroke width naturally based on pen pressure."
-msgstr ""
+msgstr "Variar el grosor del trazo de forma natural según la presión del lápiz."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1637
 msgid "Infer Pressure from Speed"
-msgstr ""
+msgstr "Inferir presión a partir de la velocidad"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1637
 msgid "Simulate pressure variation for mice or non-pressure styluses."
-msgstr ""
+msgstr "Simular variación de presión para ratones o lápices sin sensor de presión."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1648
-#, fuzzy
 msgid "Minimum Pressure"
-msgstr "Presión mínima:"
+msgstr "Presión mínima"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1649
-#, fuzzy
 msgid "Pressure Multiplier"
-msgstr "Multiplicador de presión: "
+msgstr "Multiplicador de presión"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1657
 msgid "Touch Drawing"
@@ -2686,225 +2587,203 @@ msgstr "Dibujo táctil"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1657
 msgid "Allow finger drawing directly on touchscreens."
-msgstr ""
+msgstr "Permitir dibujar con el dedo directamente en pantallas táctiles."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1660
-#, fuzzy
 msgid "Highlight Cursor Position"
 msgstr "Resaltar posición del cursor"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1660
 msgid "Show a visible halo around the pointer for audiences."
-msgstr ""
+msgstr "Mostrar un halo visible alrededor del puntero para el público."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1665
-#, fuzzy
 msgid "Dot"
-msgstr "Punteada"
+msgstr "Punto"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1666
 msgid "Big"
-msgstr ""
+msgstr "Grande"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1667
-#, fuzzy
 msgid "Arrow"
-msgstr "Dibujar flecha"
+msgstr "Flecha"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1687
 msgid "Stylus Cursor Type"
-msgstr ""
+msgstr "Tipo de cursor del lápiz"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1690
-#, fuzzy
 msgid "Never"
 msgstr "Nunca"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1691
-#, fuzzy
 msgid "Always"
 msgstr "Siempre"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1692
-#, fuzzy
 msgid "Hover"
-msgstr "Flotar"
+msgstr "Sobrevolar"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1693
-#, fuzzy
 msgid "Touch"
-msgstr "Pantalla táctil"
+msgstr "Táctil"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1713
-#, fuzzy
 msgid "Eraser Cursor Visibility"
-msgstr "Visibilidad del borrador"
+msgstr "Visibilidad del cursor del borrador"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1723
 msgid "Color Palettes, Display Calibration & Page Layout"
-msgstr ""
+msgstr "Paletas de colores, calibración de pantalla y diseño de página"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1727
-#, fuzzy
 msgid "Color Palette"
-msgstr "Paleta de Colores"
+msgstr "Paleta de colores"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1740
-#, fuzzy
 msgid "Display DPI & 100% Zoom Calibration"
-msgstr "Calibración de PPP de la pantalla"
+msgstr "PPP de pantalla y calibración de zoom al 100 %"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1745
 msgid "Detect display DPI automatically"
-msgstr ""
+msgstr "Detectar PPP de pantalla automáticamente"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1791
-#, fuzzy
 msgid "Display DPI"
-msgstr "Calibración de PPP de la pantalla"
+msgstr "PPP de pantalla"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1799
-#, fuzzy
 msgid "Unlimited Scrolling"
 msgstr "Desplazamiento ilimitado"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1799
 msgid "Allow scrolling freely beyond page margins."
-msgstr ""
+msgstr "Permitir desplazarse libremente más allá de los márgenes de la página."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1805
-#, fuzzy
 msgid "Add Vertical Margin Space"
-msgstr "Espacio vertical"
+msgstr "Añadir espacio de margen vertical"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1816
 msgid "Top Space (px)"
-msgstr ""
+msgstr "Espacio superior (px)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1817
 msgid "Bottom Space (px)"
-msgstr ""
+msgstr "Espacio inferior (px)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1823
-#, fuzzy
 msgid "Add Horizontal Margin Space"
-msgstr "Añadir espacio horizontal adicional"
+msgstr "Añadir espacio de margen horizontal"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1834
 msgid "Left Space (px)"
-msgstr ""
+msgstr "Espacio izquierdo (px)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1835
 msgid "Right Space (px)"
-msgstr ""
+msgstr "Espacio derecho (px)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1840
 msgid "Disabled"
 msgstr "Desactivado"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1841
-#, fuzzy
 msgid "When drawing on last page"
-msgstr "al dibujar en la última página"
+msgstr "Al dibujar en la última página"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1842
-#, fuzzy
 msgid "When scrolling past last page"
-msgstr "al desplazarse hasta el final de la última página"
+msgstr "Al desplazarse más allá de la última página"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1855
 msgid "Auto-Append Empty Page"
-msgstr ""
+msgstr "Añadir página vacía automáticamente"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1865
 msgid "Autosave, Drafts & PDF Export"
-msgstr ""
+msgstr "Guardado automático, borradores y exportación PDF"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1871
 msgid "Crash-Recovery Autosave"
-msgstr ""
+msgstr "Guardado automático de recuperación"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1871
 msgid "Periodically creates backup copies of open boards."
-msgstr ""
+msgstr "Crea periódicamente copias de seguridad de las pizarras abiertas."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1874
 msgid "Autosave Interval"
-msgstr ""
+msgstr "Intervalo de guardado automático"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1881
 #, c++-format
 msgid "{1} min"
-msgstr ""
+msgstr "{1} min"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1912
 msgid "Workspace Tab Auto-Save"
-msgstr ""
+msgstr "Guardado automático de pestañas"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1913
 msgid "Automatically save drafts and project tabs when switching or closing."
-msgstr ""
+msgstr "Guardar automáticamente borradores y pestañas de proyecto al cambiar o cerrar."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1922
 msgid "Default Save Name"
 msgstr "Nombre predeterminado para guardar"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1928
-#, fuzzy
 msgid "Default PDF Export Name"
-msgstr "Nombre de exportación PDF por defecto"
+msgstr "Nombre predeterminado para exportación PDF"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1931
 msgid "Autoload Companion .srb / .xopp / .xoj for PDFs"
-msgstr ""
+msgstr "Cargar automáticamente .srb / .xopp / .xoj asociado a los PDF"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1932
 msgid "Automatically open matching annotation files when loading a PDF."
-msgstr ""
+msgstr "Abrir automáticamente los archivos de anotaciones correspondientes al cargar un PDF."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1935
-#, fuzzy
 msgid "Autoload Most Recent Board on Startup"
-msgstr "Mostrar barra de menús al iniciar"
+msgstr "Cargar automáticamente la pizarra más reciente al iniciar"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1941
 msgid "PDF Rendering & Zoom"
-msgstr ""
+msgstr "Renderizado PDF y zoom"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1946
 msgid "PDF Re-render Zoom Threshold (%)"
-msgstr ""
+msgstr "Umbral de zoom para re-renderizado PDF (%)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1948
 msgid "Force Zoom to Fit on Document Load"
-msgstr ""
+msgstr "Forzar ajuste de zoom al cargar un documento"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1959
 msgid "Audio Recording & LaTeX Formula Editor"
-msgstr ""
+msgstr "Grabación de audio y editor de fórmulas LaTeX"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1964
-#, fuzzy
 msgid "Audio Devices & Storage"
-msgstr "Dispositivos de audio"
+msgstr "Dispositivos de audio y almacenamiento"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1970
-#, fuzzy
 msgid "Disable Audio Recording & Playback"
-msgstr "Grabación de audio"
+msgstr "Desactivar grabación y reproducción de audio"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1985
 msgid "Select folder for audio recordings"
-msgstr ""
+msgstr "Seleccionar carpeta para grabaciones de audio"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1989
-#, fuzzy
 msgid "Recordings Folder"
-msgstr "Calidad de grabación"
+msgstr "Carpeta de grabaciones"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:1995
 #: ../src/core/gui/SersifSettingsModal.cpp:2006
-#, fuzzy
 msgid "System default"
 msgstr "Predeterminado del sistema"
 
@@ -2921,71 +2800,60 @@ msgid "Sample Rate"
 msgstr "Tasa de muestreo"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2046
-#, fuzzy
 msgid "Playback Gain"
-msgstr "Ajustes de reproducción"
+msgstr "Ganancia de reproducción"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2047
-#, fuzzy
 msgid "Default Seek Step (s)"
-msgstr "Tiempo de búsqueda predeterminado (en segundos)"
+msgstr "Salto de búsqueda predeterminado (s)"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2054
-#, fuzzy
 msgid "Audio"
 msgstr "Audio"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2055
 msgid "Audio recording support is disabled in this build."
-msgstr ""
+msgstr "La grabación de audio está deshabilitada en esta compilación."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2061
-#, fuzzy
 msgid "LaTeX Formula Settings"
-msgstr "Configuración ejecutable de LaTeX"
+msgstr "Ajustes de fórmulas LaTeX"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2078
 msgid "Keyboard Shortcuts & Toolbars"
-msgstr ""
+msgstr "Atajos de teclado y barras de herramientas"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2082
-#, fuzzy
 msgid "Toggle Fullscreen Mode"
-msgstr "Conmutar pantalla completa"
+msgstr "Alternar modo de pantalla completa"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2083
-#, fuzzy
 msgid "Save Active Board"
-msgstr "Sersif Board"
+msgstr "Guardar pizarra activa"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2084
 msgid "Undo or Redo Last Action"
-msgstr ""
+msgstr "Deshacer o rehacer la última acción"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2085
 msgid "Zoom In or Out on Canvas"
-msgstr ""
+msgstr "Acercar o alejar el lienzo"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2086
-#, fuzzy
 msgid "Open Settings"
-msgstr "Configuración:"
+msgstr "Abrir ajustes"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2093
-msgid ""
-"Sersif Board — Interactive whiteboard studio. Manage toolbar layouts or view "
-"application information below."
-msgstr ""
+msgid "Sersif Board — Interactive whiteboard studio. Manage toolbar layouts or view application information below."
+msgstr "Sersif Board — Estudio de pizarra blanca interactiva. Gestione las disposiciones de las barras de herramientas o consulte la información de la aplicación."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2099
-#, fuzzy
 msgid "Manage Toolbars..."
-msgstr "Gestionar barras de herramientas"
+msgstr "Gestionar barras de herramientas..."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2116
-#, fuzzy
 msgid "Customize Toolbars..."
-msgstr "Personalizar barras de herramientas"
+msgstr "Personalizar barras de herramientas..."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2137
 msgid "About Sersif Board"
@@ -2993,11 +2861,11 @@ msgstr "Acerca de Sersif Board"
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2161
 msgid "Changes are saved and applied to your workspace when closing."
-msgstr ""
+msgstr "Los cambios se guardan y aplican a su espacio de trabajo al cerrar."
 
 #: ../src/core/gui/SersifSettingsModal.cpp:2165
 msgid "Done"
-msgstr ""
+msgstr "Listo"
 
 #: ../src/core/gui/sidebar/indextree/SidebarIndexPage.cpp:169
 msgid "Contents"
@@ -3019,59 +2887,55 @@ msgstr "Previsualización de página"
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:253
 #: ../src/core/gui/sidebar/Sidebar.cpp:71
 msgid "Explorer"
-msgstr ""
+msgstr "Explorador"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:136
 msgid "New board (.srb)"
-msgstr ""
+msgstr "Nueva pizarra (.srb)"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:138
-#, fuzzy
 msgid "New Folder"
-msgstr "Carpeta de almacenamiento"
+msgstr "Nueva carpeta"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:141
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:926
 msgid "Refresh"
-msgstr ""
+msgstr "Actualizar"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:142
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:600
-#, fuzzy
 msgid "Open Folder"
-msgstr "Abrir archivo"
+msgstr "Abrir carpeta"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:469
 msgid "New name..."
-msgstr ""
+msgstr "Nuevo nombre..."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:473
 msgid "Folder name..."
-msgstr ""
+msgstr "Nombre de la carpeta..."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:473
 msgid "Board name..."
-msgstr ""
+msgstr "Nombre de la pizarra..."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:553
 msgid "An item with this name already exists."
-msgstr ""
+msgstr "Ya existe un elemento con este nombre."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:562
-#, fuzzy, c++-format
+#, c++-format
 msgid "Unable to rename: {1}"
-msgstr ""
-"No se puede abrir el enlace: {1}\n"
-"{2}"
+msgstr "No se pudo cambiar el nombre: {1}"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:624
 #, c++-format
 msgid "Permanently delete \"{1}\"?"
-msgstr ""
+msgstr "¿Eliminar permanentemente «{1}»?"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:626
 msgid "Confirm"
-msgstr ""
+msgstr "Confirmar"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:627
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:970
@@ -3081,40 +2945,36 @@ msgid "Delete"
 msgstr "Eliminar"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:643
-#, fuzzy, c++-format
+#, c++-format
 msgid "Unable to delete: {1}"
-msgstr "Fallo al eliminar el archivo: {1}"
+msgstr "No se pudo eliminar: {1}"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:674
 msgid "Unable to paste a folder inside itself."
-msgstr ""
+msgstr "No se puede pegar una carpeta dentro de sí misma."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:706
-#, fuzzy, c++-format
+#, c++-format
 msgid "Unable to paste: {1}"
-msgstr ""
-"No se puede abrir el enlace: {1}\n"
-"{2}"
+msgstr "No se pudo pegar: {1}"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:733
 #, c++-format
 msgid "An item named \"{1}\" already exists in this folder."
-msgstr ""
+msgstr "Ya existe un elemento llamado «{1}» en esta carpeta."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:745
-#, fuzzy, c++-format
+#, c++-format
 msgid "Unable to move: {1}"
-msgstr ""
-"No se puede abrir el enlace: {1}\n"
-"{2}"
+msgstr "No se pudo mover: {1}"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:919
 msgid "New Board..."
-msgstr ""
+msgstr "Nueva pizarra..."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:920
 msgid "New Folder..."
-msgstr ""
+msgstr "Nueva carpeta..."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:923
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:959
@@ -3125,11 +2985,11 @@ msgstr "Pegar"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:954
 msgid "New Board Here..."
-msgstr ""
+msgstr "Nueva pizarra aquí..."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:955
 msgid "New Folder Here..."
-msgstr ""
+msgstr "Nueva carpeta aquí..."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:957
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:391
@@ -3138,16 +2998,15 @@ msgstr "Copiar"
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:961
 msgid "Rename..."
-msgstr ""
+msgstr "Cambiar nombre..."
 
 #: ../src/core/gui/sidebar/SersifProjectsSidebarPage.cpp:962
 msgid "Reveal in File Explorer"
-msgstr ""
+msgstr "Mostrar en el explorador de archivos"
 
 #: ../src/core/gui/sidebar/Sidebar.cpp:72
-#, fuzzy
 msgid "Pages & Layers"
-msgstr "_Capa Anterior"
+msgstr "Páginas y capas"
 
 #: ../src/core/gui/toolbarMenubar/DrawingTypeComboToolButton.cpp:40
 msgid "Draw coordinate system"
@@ -3252,9 +3111,8 @@ msgstr ""
 "No estarán disponibles las barras de herramientas"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:371
-#, fuzzy
 msgid "New Board"
-msgstr "Sersif Board"
+msgstr "Nueva pizarra"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:375
 msgid "Print"
@@ -3362,32 +3220,28 @@ msgid "Standard"
 msgstr "Estándar"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:460
-#, fuzzy
 msgid "Delete Stroke"
 msgstr "Eliminar trazo"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:466
 msgid "Solid Line"
-msgstr ""
+msgstr "Línea continua"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:468
-#, fuzzy
 msgid "Dashed Line"
-msgstr "Discontinua"
+msgstr "Línea discontinua"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:470
-#, fuzzy
 msgid "Dash-Dot Line"
-msgstr "Discontinua-punteada"
+msgstr "Línea de trazo y punto"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:472
-#, fuzzy
 msgid "Dotted Line"
-msgstr "Punteada"
+msgstr "Línea punteada"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:479
 msgid "Add/Edit Link"
-msgstr ""
+msgstr "Añadir/editar enlace"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:481
 msgid "Add/Edit TeX"
@@ -3446,19 +3300,19 @@ msgstr "Reproducir objeto"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:524
 msgid "Justify text"
-msgstr ""
+msgstr "Justificar texto"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:526
 msgid "Align text to the left"
-msgstr ""
+msgstr "Alinear texto a la izquierda"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:528
 msgid "Center text"
-msgstr ""
+msgstr "Centrar texto"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:530
 msgid "Align text to the right"
-msgstr ""
+msgstr "Alinear texto a la derecha"
 
 #: ../src/core/gui/toolbarMenubar/ToolMenuHandler.cpp:533
 msgid "Record Audio / Stop Recording"
@@ -3623,19 +3477,18 @@ msgid "Error while finalizing the PDF Cairo surface"
 msgstr "Error al finalizar la superficie de PDF Cairo"
 
 #: ../src/core/plugin/luapi_application.h:238
-#, fuzzy
 msgid "Save file"
 msgstr "Guardar archivo"
 
 #: ../src/core/plugin/luapi_application.h:245
 #: ../src/core/plugin/luapi_application.h:279
 msgid "Untitled"
-msgstr ""
+msgstr "Sin título"
 
 #: ../src/core/plugin/luapi_application.h:1072
 #, c++-format
 msgid "Unknown stroke type: \"{1}\", defaulting to pen"
-msgstr ""
+msgstr "Tipo de trazo desconocido: «{1}», se usará lápiz por defecto"
 
 #: ../src/core/undo/AddUndoAction.cpp:70
 #: ../src/core/undo/DeleteUndoAction.cpp:71
@@ -3671,7 +3524,7 @@ msgstr "texto"
 #: ../src/core/undo/AddUndoAction.cpp:100
 #: ../src/core/undo/DeleteUndoAction.cpp:102
 msgid "link"
-msgstr ""
+msgstr "enlace"
 
 #: ../src/core/undo/ColorUndoAction.cpp:81
 msgid "Change color"
@@ -3804,48 +3657,41 @@ msgid "Redo: "
 msgstr "Rehacer: "
 
 #: ../src/srb-preview-extractor/sersifboard-thumbnailer.cpp:127
-#, fuzzy
 msgid "sersif-board-thumbnailer: call with INPUT.srb OUTPUT.png"
-msgstr "xoj-preview-extractor: invóquelo con ENTRADA.xoj SALIDA.png"
+msgstr "sersif-board-thumbnailer: invocar con ENTRADA.srb SALIDA.png"
 
 #: ../src/srb-preview-extractor/sersifboard-thumbnailer.cpp:140
 #, c++-format
-msgid ""
-"sersif-board-thumbnailer: file \"{1}\" is not a .srb, .xopp, or .xoj file"
-msgstr ""
+msgid "sersif-board-thumbnailer: file \"{1}\" is not a .srb, .xopp, or .xoj file"
+msgstr "sersif-board-thumbnailer: el archivo «{1}» no es un archivo .srb, .xopp o .xoj"
 
 #: ../src/srb-preview-extractor/sersifboard-thumbnailer.cpp:145
-#, fuzzy, c++-format
+#, c++-format
 msgid "sersif-board-thumbnailer: opening input file \"{1}\" failed"
-msgstr "xoj-preview-extractor: falló la apertura del archivo de entrada «{1}»"
+msgstr "sersif-board-thumbnailer: error al abrir el archivo de entrada «{1}»"
 
 #: ../src/srb-preview-extractor/sersifboard-thumbnailer.cpp:149
-#, fuzzy, c++-format
+#, c++-format
 msgid "sersif-board-thumbnailer: file \"{1}\" contains no preview"
-msgstr "xoj-preview-extractor: el archivo «{1}» no incluye previsualización"
+msgstr "sersif-board-thumbnailer: el archivo «{1}» no contiene vista previa"
 
 #: ../src/srb-preview-extractor/sersifboard-thumbnailer.cpp:154
-#, fuzzy
-msgid ""
-"sersif-board-thumbnailer: no preview and page found, maybe an invalid file?"
-msgstr ""
-"xoj-preview-extractor: no se encontraron ni la previsualización ni las "
-"páginas. Quizá el archivo no es válido."
+msgid "sersif-board-thumbnailer: no preview and page found, maybe an invalid file?"
+msgstr "sersif-board-thumbnailer: no se encontró vista previa ni página, ¿archivo no válido?"
 
 #: ../src/srb-preview-extractor/sersifboard-thumbnailer.cpp:194
-#, fuzzy, c++-format
+#, c++-format
 msgid "sersif-board-thumbnailer: could not find icon \"{1}\""
-msgstr "xoj-preview-extractor: no se pudo encontrar el icono «{1}»"
+msgstr "sersif-board-thumbnailer: no se pudo encontrar el icono «{1}»"
 
 #: ../src/srb-preview-extractor/sersifboard-thumbnailer.cpp:212
-#, fuzzy, c++-format
+#, c++-format
 msgid "sersif-board-thumbnailer: opening output file \"{1}\" failed"
-msgstr "xoj-preview-extractor: falló la apertura del archivo de salida «{1}»"
+msgstr "sersif-board-thumbnailer: error al abrir el archivo de salida «{1}»"
 
 #: ../src/srb-preview-extractor/sersifboard-thumbnailer.cpp:219
-#, fuzzy
 msgid "sersif-board-thumbnailer: successfully extracted"
-msgstr "xoj-preview-extractor: extracción correcta"
+msgstr "sersif-board-thumbnailer: extraído correctamente"
 
 #: ../src/util/ElementRange.cpp:91
 msgid "ElementRange::parse(): invalid element range."
@@ -3874,6 +3720,8 @@ msgid ""
 "Error opening file \"{1}\":\n"
 "{2}"
 msgstr ""
+"Error al abrir el archivo «{1}»:\n"
+"{2}"
 
 #: ../src/util/GzInputStream.cpp:62 ../src/util/ZipInputStream.cpp:52
 #, c++-format
@@ -3881,6 +3729,8 @@ msgid ""
 "Error occurred while closing file\n"
 "Error code {1}"
 msgstr ""
+"Ocurrió un error al cerrar el archivo\n"
+"Código de error {1}"
 
 #: ../src/util/OutputStream.cpp:30
 #, c++-format
@@ -3922,9 +3772,9 @@ msgstr ""
 "{2}"
 
 #: ../src/util/PathUtil.cpp:452
-#, fuzzy, c++-format
+#, c++-format
 msgid "sersif-board-{1}"
-msgstr "Sersif Board"
+msgstr "sersif-board-{1}"
 
 #: ../src/util/PathUtil.cpp:461
 #, c++-format
@@ -3968,16 +3818,18 @@ msgid ""
 "Error opening file \"{1}\" in zip archive:\n"
 "{2}"
 msgstr ""
+"Error al abrir el archivo «{1}» en el archivo zip:\n"
+"{2}"
 
 #: ../ui/about.glade:94
-#, fuzzy
 msgid ""
 "<span size=\"xx-large\" weight=\"bold\">Sersif Board</span>\n"
 "<i>Interactive Whiteboard Studio</i>\n"
 "<small>Developed by Rida Sersif (2026) • GNU GPLv2+</small>"
 msgstr ""
 "<span size=\"xx-large\" weight=\"bold\">Sersif Board</span>\n"
-"<i>La siguiente generación</i>"
+"<i>Estudio de pizarra blanca interactiva</i>\n"
+"<small>Desarrollado por Rida Sersif (2026) • GNU GPLv2+</small>"
 
 #: ../ui/about.glade:135
 msgid "Icon Designers"
@@ -3988,6 +3840,8 @@ msgid ""
 "Developed by Rida Sersif (2026) • GNU GPLv2+\n"
 "Based on Xournal++ &amp; Xournal (upstream GPLv2+)"
 msgstr ""
+"Desarrollado por Rida Sersif (2026) • GNU GPLv2+\n"
+"Basado en Xournal++ &amp; Xournal (proyecto original GPLv2+)"
 
 #: ../ui/about.glade:220
 msgid "Website"
@@ -4266,7 +4120,7 @@ msgstr "Motor"
 
 #: ../ui/exportSettings.glade:426
 msgid "Export format"
-msgstr ""
+msgstr "Formato de exportación"
 
 #: ../ui/extEdTexDialog.glade:23 ../ui/intEdTexDialog.glade:18
 msgid "Insert Latex"
@@ -4460,31 +4314,31 @@ msgstr "Configuración del editor"
 
 #: ../ui/linkDialog.glade:63
 msgid "Text:"
-msgstr ""
+msgstr "Texto:"
 
 #: ../ui/linkDialog.glade:181
 msgid "URL:"
-msgstr ""
+msgstr "URL:"
 
 #: ../ui/linkDialog.glade:200
 msgid "http://"
-msgstr ""
+msgstr "http://"
 
 #: ../ui/linkDialog.glade:201
 msgid "https://"
-msgstr ""
+msgstr "https://"
 
 #: ../ui/linkDialog.glade:202
 msgid "mailto:"
-msgstr ""
+msgstr "mailto:"
 
 #: ../ui/linkDialog.glade:203
 msgid "file://"
-msgstr ""
+msgstr "file://"
 
 #: ../ui/linkDialog.glade:204
 msgid "<custom>"
-msgstr ""
+msgstr "<personalizado>"
 
 #: ../ui/main.glade:31
 msgid " = Floating Toolbox (experimental) ="
@@ -4829,11 +4683,11 @@ msgstr "Duplicar página"
 
 #: ../ui/mainmenubar.xml:457
 msgid "Move Page _Up"
-msgstr ""
+msgstr "Mover página hacia _arriba"
 
 #: ../ui/mainmenubar.xml:461
 msgid "Move Page _Down"
-msgstr ""
+msgstr "Mover página hacia a_bajo"
 
 #: ../ui/mainmenubar.xml:465
 msgid "Configure Page Template"
@@ -4897,11 +4751,11 @@ msgstr "_Texto"
 
 #: ../ui/mainmenubar.xml:554
 msgid "_Link"
-msgstr ""
+msgstr "_Enlace"
 
 #: ../ui/mainmenubar.xml:560
 msgid "LaTe_X"
-msgstr ""
+msgstr "LaTe_X"
 
 #: ../ui/mainmenubar.xml:566
 msgid "_Image"
@@ -4989,14 +4843,12 @@ msgid "Eraser Optio_ns"
 msgstr "Opcio_nes de borrador"
 
 #: ../ui/mainmenubar.xml:764
-#, fuzzy
 msgid "_Standard"
-msgstr "Estándar"
+msgstr "_Estándar"
 
 #: ../ui/mainmenubar.xml:769
-#, fuzzy
 msgid "_Delete Strokes"
-msgstr "_eliminar trazos"
+msgstr "_Eliminar trazos"
 
 #: ../ui/mainmenubar.xml:776
 msgid "Highlighter Opti_ons"
@@ -5171,99 +5023,95 @@ msgstr "Gestionar barra de herramientas"
 
 #: ../resources-templates/pagetemplates.ini.in:4
 msgid "Plain (Blank)"
-msgstr ""
+msgstr "Lisa (en blanco)"
 
 #: ../resources-templates/pagetemplates.ini.in:8
-#, fuzzy
 msgid "Ruled (Standard)"
-msgstr "Estándar"
+msgstr "Rayado (estándar)"
 
 #: ../resources-templates/pagetemplates.ini.in:12
 msgid "Ruled (Wide - Primary)"
-msgstr ""
+msgstr "Rayado (ancho - primaria)"
 
 #: ../resources-templates/pagetemplates.ini.in:17
 msgid "Ruled (Fine)"
-msgstr ""
+msgstr "Rayado (fino)"
 
 #: ../resources-templates/pagetemplates.ini.in:22
 msgid "Ruled (Dense - Math)"
-msgstr ""
+msgstr "Rayado (denso - matemáticas)"
 
 #: ../resources-templates/pagetemplates.ini.in:27
 msgid "Left Margin (Red)"
-msgstr ""
+msgstr "Margen izquierdo (rojo)"
 
 #: ../resources-templates/pagetemplates.ini.in:31
 msgid "Left Margin (Blue)"
-msgstr ""
+msgstr "Margen izquierdo (azul)"
 
 #: ../resources-templates/pagetemplates.ini.in:36
 msgid "Right Margin (Arabic)"
-msgstr ""
+msgstr "Margen derecho (árabe)"
 
 #: ../resources-templates/pagetemplates.ini.in:41
 msgid "Arabic Wide (Primary)"
-msgstr ""
+msgstr "Árabe ancho (primaria)"
 
 #: ../resources-templates/pagetemplates.ini.in:46
 msgid "Wide Margin Notebook"
-msgstr ""
+msgstr "Cuaderno de margen ancho"
 
 #: ../resources-templates/pagetemplates.ini.in:51
 msgid "Graph (5mm Grid)"
-msgstr ""
+msgstr "Cuadrícula (5 mm)"
 
 #: ../resources-templates/pagetemplates.ini.in:55
 msgid "Graph (4mm Grid)"
-msgstr ""
+msgstr "Cuadrícula (4 mm)"
 
 #: ../resources-templates/pagetemplates.ini.in:60
 msgid "Graph (7mm Grid)"
-msgstr ""
+msgstr "Cuadrícula (7 mm)"
 
 #: ../resources-templates/pagetemplates.ini.in:65
 msgid "Graph (10mm Grid)"
-msgstr ""
+msgstr "Cuadrícula (10 mm)"
 
 #: ../resources-templates/pagetemplates.ini.in:70
 msgid "French Ruled (Seyès)"
-msgstr ""
+msgstr "Cuadrícula francesa (Seyès)"
 
 #: ../resources-templates/pagetemplates.ini.in:75
 msgid "Millimeter Grid"
-msgstr ""
+msgstr "Papel milimetrado"
 
 #: ../resources-templates/pagetemplates.ini.in:80
 msgid "Engineering Grid (Cyan)"
-msgstr ""
+msgstr "Cuadrícula de ingeniería (cian)"
 
 #: ../resources-templates/pagetemplates.ini.in:85
-#, fuzzy
 msgid "Graph with Border"
-msgstr "Gráfico con borde"
+msgstr "Cuadrícula con borde"
 
 #: ../resources-templates/pagetemplates.ini.in:90
-#, fuzzy
 msgid "Graph Bold 5 + Border"
-msgstr "Gráfico con borde"
+msgstr "Cuadrícula gruesa 5 + borde"
 
 #: ../resources-templates/pagetemplates.ini.in:95
 msgid "Dotted Grid (5mm)"
-msgstr ""
+msgstr "Cuadrícula de puntos (5 mm)"
 
 #: ../resources-templates/pagetemplates.ini.in:99
 msgid "Dotted Grid (4mm Fine)"
-msgstr ""
+msgstr "Cuadrícula de puntos (4 mm fino)"
 
 #: ../resources-templates/pagetemplates.ini.in:104
 msgid "Dotted Grid (8mm Bullet)"
-msgstr ""
+msgstr "Cuadrícula de puntos (8 mm bullet)"
 
 #: ../resources-templates/pagetemplates.ini.in:117
-#, fuzzy
 msgid "Isometric Fine (3D)"
-msgstr "Cuadrícula de puntos Isométrica"
+msgstr "Isométrica fina (3D)"
 
 #: ../resources-templates/toolbar.ini.in:45
 msgid "Sersif Board"
@@ -5278,19 +5126,16 @@ msgid "Minimal Left"
 msgstr "Mínimo izquierdo"
 
 #: ../resources-templates/toolbar.ini.in:59
-#, fuzzy
 msgid "Left-Handed"
-msgstr "Zurdo o diestro"
+msgstr "Zurdo"
 
 #: ../resources-templates/toolbar.ini.in:64
-#, fuzzy
 msgid "Right-Handed"
-msgstr "Zurdo o diestro"
+msgstr "Diestro"
 
 #: ../resources-templates/toolbar.ini.in:69
-#, fuzzy
 msgid "Floating Toolbox"
-msgstr "Mostrar cuadro de herramientas flotante"
+msgstr "Caja de herramientas flotante"
 
 #: ../desktop/ma.sersifacademie.sersifboard.desktop.in:5
 msgid "Note-taking application"
@@ -5308,9 +5153,8 @@ msgstr ""
 "PDF;marcado;cuaderno;caligrafía;diario;notas;"
 
 #: ../resources-templates/ma.sersifacademie.sersifboard.appdata.xml.in:8
-#, fuzzy
 msgid "Sersif Academie"
-msgstr "Sersif Board"
+msgstr "Sersif Academie"
 
 #: ../resources-templates/ma.sersifacademie.sersifboard.appdata.xml.in:10
 msgid ""
@@ -5482,19 +5326,60 @@ msgid "LaTeX with customized preamble"
 msgstr "LaTeX con preámbulo personalizado"
 
 #: ../resources-templates/ma.sersifacademie.sersifboard.xml.in:4
-#, fuzzy
 msgid "Sersif Board document"
-msgstr "Sersif Board"
+msgstr "Documento de Sersif Board"
 
 #: ../resources-templates/ma.sersifacademie.sersifboard.xml.in:8
 msgid "Xournal note file"
 msgstr "Archivo de notas Xournal"
 
 #: ../resources-templates/ma.sersifacademie.sersifboard.xml.in:12
-#, fuzzy
 msgid "Xournal++ note file"
-msgstr "Archivo de notas Xournal"
+msgstr "Archivo de notas de Xournal++"
 
 #: ../resources-templates/ma.sersifacademie.sersifboard.xml.in:16
 msgid "Sersif Board page template file"
 msgstr "Archivo de plantilla de Sersif Board"
+
+#: ../src/core/control/Control.cpp:3163
+msgid "Sersif Board is up to date"
+msgstr "Sersif Board está actualizado"
+
+#: ../src/core/control/Control.cpp:3164
+#, c++-format
+msgid "You are running the latest version ({1})."
+msgstr "Está utilizando la última versión ({1})."
+
+#: ../src/core/control/Control.cpp:3168
+msgid "Update Check Failed"
+msgstr "Error al comprobar actualizaciones"
+
+#: ../src/core/control/Control.cpp:3169
+#, c++-format
+msgid "Could not check for updates: {1}"
+msgstr "No se pudieron comprobar las actualizaciones: {1}"
+
+#: ../src/core/gui/MainWindow.cpp:2164
+#, c++-format
+msgid "A new version of Sersif Board ({1}) is available! (Current: {2})"
+msgstr "¡Hay una nueva versión de Sersif Board ({1}) disponible! (Actual: {2})"
+
+#: ../src/core/gui/MainWindow.cpp:2171
+msgid "Open Releases Page"
+msgstr "Abrir página de lanzamientos"
+
+#: ../src/core/gui/MainWindow.cpp:2173
+msgid "Dismiss"
+msgstr "Descartar"
+
+#: ../src/core/gui/SersifSettingsModal.cpp:1474
+msgid "Automatically check for updates on startup"
+msgstr "Comprobar actualizaciones automáticamente al iniciar"
+
+#: ../src/core/gui/SersifSettingsModal.cpp:1476
+msgid "Check for Updates Now"
+msgstr "Comprobar actualizaciones ahora"
+
+#: ui/mainmenubar.xml:865
+msgid "Check for Updates..."
+msgstr "Comprobar actualizaciones..."

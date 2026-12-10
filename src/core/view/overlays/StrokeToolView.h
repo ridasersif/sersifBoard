@@ -15,13 +15,13 @@
 #include <cairo.h>
 
 #include "util/DispatchPool.h"
+#include "util/Range.h"
 #include "view/Mask.h"
 
 #include "BaseStrokeToolView.h"
 
 class StrokeHandler;
 class Point;
-class Range;
 class Stroke;
 class OverlayBase;
 
@@ -76,6 +76,13 @@ protected:
      */
     std::vector<Point> flushBuffer() const;
 
+    /**
+     * @brief Flush the communication buffer into a reusable scratch vector without per-frame heap allocations.
+     */
+    void flushBufferTo(std::vector<Point>& out) const;
+
+    void expandDrawnRange(const std::vector<Point>& pts) const;
+
     // Nothing in the base class
     virtual void drawFilling(cairo_t*, const std::vector<Point>&) const {}
 
@@ -96,6 +103,8 @@ protected:
      *      Those are in the same thread. Add mutex protection if this changes
      */
     mutable std::vector<Point> pointBuffer;  // Todo: implement a lock-free fifo?
+    mutable std::vector<Point> drawScratch;
+    mutable Range drawnRange;
 
     /**
      * @brief Drawing mask.

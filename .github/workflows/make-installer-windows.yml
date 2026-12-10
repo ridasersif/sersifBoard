@@ -48,7 +48,7 @@ jobs:
       link_portable: ${{ steps.publish-portable.outputs.artifact-url }}
     steps:
       - name: 'Checkout repository'
-        uses: actions/checkout@v6
+        uses: actions/checkout@v4
         with:
           ref: ${{ inputs.head_sha }}
       - name: 'Install dependencies'
@@ -67,7 +67,7 @@ jobs:
         working-directory: ${{github.workspace}}/build
         shell: msys2 {0}
         run: |
-          bash -lc "../windows-setup/package.sh"
+          ../windows-setup/package.sh
 
           export VERSION=$(cat VERSION | sed '1q;d')
           export ARCH=$(cat VERSION | sed '4q;d')
@@ -77,13 +77,13 @@ jobs:
           mv SersifBoard-setup.exe "$INSTALLER_FILENAME"
           echo "artifact=$INSTALLER_FILENAME" >> $GITHUB_OUTPUT
 
-          if [ ${{ inputs.publish_portable_version }} ]; then
+          if [ "${{ inputs.publish_portable_version }}" = "true" ]; then
             mkdir portable_content/
             mv dist "portable_content/sersif-board-$FULL_VERSION_STRING-windows-portable-$ARCH"
           fi
       - name: 'Publish package'
         id: publish
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v4
         with:
           name: "Windows package ${{ runner.arch }} ${{ inputs.msys_package_env }}"
           path: "${{github.workspace}}/build/${{ steps.create-installer.outputs.artifact }}"
@@ -92,7 +92,7 @@ jobs:
       - name: 'Publish portable version'
         id: publish-portable
         if: ${{ inputs.publish_portable_version }}
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v4
         with:
           name: "Windows package ${{ runner.arch }} ${{ inputs.msys_package_env }} (portable version)"
           path: "${{github.workspace}}/build/portable_content"

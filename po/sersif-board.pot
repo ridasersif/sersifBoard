@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: sersif-board 1.3.8+sersif\n"
-"Report-Msgid-Bugs-To: https://github.com/ridasersif/sersif-board/issues\n"
+"Report-Msgid-Bugs-To: https://github.com/ridasersif/sersifBoard/issues\n"
 "POT-Creation-Date: 2026-12-10 11:21+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
@@ -5131,4 +5131,47 @@ msgstr ""
 
 #: ../resources-templates/ma.sersifacademie.sersifboard.xml.in:16
 msgid "Sersif Board page template file"
+msgstr ""
+
+#: ../src/core/control/Control.cpp:3163
+msgid "Sersif Board is up to date"
+msgstr ""
+
+#: ../src/core/control/Control.cpp:3164
+#, c++-format
+msgid "You are running the latest version ({1})."
+msgstr ""
+
+#: ../src/core/control/Control.cpp:3168
+msgid "Update Check Failed"
+msgstr ""
+
+#: ../src/core/control/Control.cpp:3169
+#, c++-format
+msgid "Could not check for updates: {1}"
+msgstr ""
+
+#: ../src/core/gui/MainWindow.cpp:2164
+#, c++-format
+msgid "A new version of Sersif Board ({1}) is available! (Current: {2})"
+msgstr ""
+
+#: ../src/core/gui/MainWindow.cpp:2171
+msgid "Open Releases Page"
+msgstr ""
+
+#: ../src/core/gui/MainWindow.cpp:2173
+msgid "Dismiss"
+msgstr ""
+
+#: ../src/core/gui/SersifSettingsModal.cpp:1474
+msgid "Automatically check for updates on startup"
+msgstr ""
+
+#: ../src/core/gui/SersifSettingsModal.cpp:1476
+msgid "Check for Updates Now"
+msgstr ""
+
+#: ui/mainmenubar.xml:865
+msgid "Check for Updates..."
 msgstr ""

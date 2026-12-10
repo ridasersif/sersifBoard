@@ -1,10 +1,11 @@
 #include "BoardView.h"
 
-#include <algorithm>  // for max, min
+#include <algorithm>  // for max, min, sort
 #include <iterator>   // for begin
 #include <memory>     // for unique_ptr, make_unique
 #include <optional>   // for optional
 #include <unordered_set>
+#include <vector>     // for vector
 
 #include <gdk/gdk.h>         // for GdkEventKey, GDK_SHIF...
 #include <gdk/gdkkeysyms.h>  // for GDK_KEY_Page_Down
@@ -57,10 +58,13 @@ constexpr int SMALL_MOVE_AMOUNT = 1;
 constexpr int LARGE_MOVE_AMOUNT = 10;
 
 std::pair<size_t, size_t> BoardView::preloadPageBounds(size_t page, size_t maxPage) {
-    const size_t preloadBefore = this->control->getSettings()->getPreloadPagesBefore();
-    const size_t preloadAfter = this->control->getSettings()->getPreloadPagesAfter();
+    if (page == npos || maxPage == 0) {
+        return {0, 0};
+    }
+    const size_t preloadBefore = std::min<size_t>(this->control->getSettings()->getPreloadPagesBefore(), 1U);
+    const size_t preloadAfter = std::min<size_t>(this->control->getSettings()->getPreloadPagesAfter(), 2U);
     const size_t lower = page > preloadBefore ? page - preloadBefore : 0;
-    const size_t upper = std::min(maxPage, page + preloadAfter + 1);
+    const size_t upper = (page < maxPage && preloadAfter < maxPage - page) ? (page + preloadAfter + 1) : maxPage;
     return {lower, upper};
 }
 
@@ -106,35 +110,110 @@ BoardView::BoardView(GtkWidget* parent, Control* control, ScrollHandling* scroll
 }
 
 BoardView::~BoardView() {
-    g_source_remove(this->cleanupTimeout);
+    setMemoryCleanupActive(false);
 
     gtk_widget_destroy(this->widget);
     this->widget = nullptr;
 }
 
+bool BoardView::isActivelyDrawing() const { return this->control && this->control->isActivelyDrawing(); }
+
+void BoardView::setMemoryCleanupActive(bool active) {
+    constexpr guint NO_TIMER = std::numeric_limits<guint>::max();
+    if (active) {
+        if (this->cleanupTimeout == NO_TIMER || this->cleanupTimeout == 0) {
+            this->cleanupTimeout = g_timeout_add_seconds(5, srb::util::wrap_v<clearMemoryTimer>, this);
+        }
+    } else {
+        if (this->cleanupTimeout != NO_TIMER && this->cleanupTimeout != 0) {
+            g_source_remove(this->cleanupTimeout);
+            this->cleanupTimeout = NO_TIMER;
+        }
+    }
+}
+
+void BoardView::releaseAllBuffersAndCaches() {
+    SersifScheduler* scheduler = this->control ? this->control->getScheduler() : nullptr;
+    if (scheduler) {
+        scheduler->lock();
+        for (const auto& pv: this->viewPages) {
+            scheduler->removePage(pv.get());
+        }
+    }
+
+    for (const auto& pv: this->viewPages) {
+        if (pv->hasBuffer()) {
+            pv->deleteViewBuffer();
+        }
+    }
+
+    if (this->cache) {
+        this->cache->clear();
+    }
+
+    if (scheduler) {
+        scheduler->unlock();
+    }
+}
 
 auto BoardView::clearMemoryTimer(BoardView* widget) -> gboolean {
+    if (widget->isActivelyDrawing()) {
+        return G_SOURCE_CONTINUE;
+    }
     widget->cleanupBufferCache();
     return G_SOURCE_CONTINUE;
 }
 
 auto BoardView::cleanupBufferCache() -> void {
+    if (this->isActivelyDrawing()) {
+        return;
+    }
+
+    constexpr size_t MAX_PAGE_BUFFER_POOL_BYTES = 160ULL * 1024ULL * 1024ULL;
     const auto& [pagesLower, pagesUpper] = this->preloadPageBounds(this->currentPage, this->viewPages.size());
     srb_assert(pagesLower <= pagesUpper);
 
     std::unordered_set<size_t> retainedPdfPages;
+    size_t retainedBytes = 0;
+
+    struct Candidate {
+        size_t index;
+        size_t distance;
+    };
+    std::vector<Candidate> offscreenPreload;
 
     for (size_t i = 0; i < this->viewPages.size(); i++) {
         auto&& page = this->viewPages[i];
         const bool isPreload = pagesLower <= i && i < pagesUpper;
-        const bool shouldRetain = isPreload || page->isVisible();
 
-        if (shouldRetain) {
+        if (page->isVisible()) {
+            retainedBytes += page->getBufferMemoryBytes();
             const size_t pdfPageNo = page->getPage()->getPdfPageNr();
             if (pdfPageNo != npos) {
                 retainedPdfPages.insert(pdfPageNo);
             }
-            continue;
+        } else if (isPreload) {
+            const size_t dist = (this->currentPage != npos) ?
+                                        (i > this->currentPage ? i - this->currentPage : this->currentPage - i) :
+                                        i;
+            offscreenPreload.push_back({i, dist});
+        } else if (page->hasBuffer()) {
+            page->deleteViewBuffer();
+        }
+    }
+
+    std::sort(offscreenPreload.begin(), offscreenPreload.end(),
+              [](const Candidate& a, const Candidate& b) { return a.distance < b.distance; });
+
+    for (const Candidate& cand: offscreenPreload) {
+        auto&& page = this->viewPages[cand.index];
+        const size_t bufBytes = page->hasBuffer() ? page->getBufferMemoryBytes() : 0;
+        if (retainedBytes + bufBytes <= MAX_PAGE_BUFFER_POOL_BYTES) {
+            retainedBytes += bufBytes;
+            const size_t pdfPageNo = page->getPage()->getPdfPageNr();
+            if (pdfPageNo != npos) {
+                retainedPdfPages.insert(pdfPageNo);
+            }
         } else if (page->hasBuffer()) {
             page->deleteViewBuffer();
         }

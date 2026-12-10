@@ -1,125 +1,262 @@
 #!/bin/bash
+set -u
 
 # Windows packaging script. This does the following:
 # 1. Run "install" target from CMake into setup folder
 # 2. Copy runtime dependencies into setup folder
-# 3. Create version file and execute NSIS to create installer
+# 3. Regenerate loaders.cache, compile schemas, update icon cache, and strip binaries
+# 4. Create version file and execute NSIS to create installer
 
-if [ -z $1 ]; then
+if [ -z "${1:-}" ]; then
     build_dir="$(pwd)"
 else
-    build_dir="$(cd $1; pwd)"
+    build_dir="$(cd "$1" && pwd)" || exit 1
 fi
 setup_dir_name="dist"  # Same as in sersifboard.nsi
 installer_name="SersifBoard-setup.exe"  # Same as in sersifboard.nsi
 setup_dir="$build_dir/$setup_dir_name"
-script_dir=$(dirname $(readlink -f "$0"))
+script_dir="$(dirname "$(readlink -f "$0")")"
 echo "Installing to $setup_dir and making installer $build_dir/$installer_name"
 
-prefix=${MSYSTEM_PREFIX:-/ucrt64}
+prefix="${MSYSTEM_PREFIX:-/ucrt64}"
 echo "Set prefix to ${prefix}"
 
 # delete old setup, if there
 echo "clean dist folder"
 rm -rf "$setup_dir"
-rm -rf "$build_dir/$installer_name"
+rm -f "$build_dir/$installer_name"
 
-mkdir "$setup_dir"
-mkdir "$setup_dir"/lib
+mkdir -p "$setup_dir/bin" "$setup_dir/lib" "$setup_dir/etc" "$setup_dir/share"
 
 echo "copy installed files"
-(cd $build_dir && cmake --install . --prefix "$setup_dir")
+(cd "$build_dir" && cmake --install . --prefix "$setup_dir") || exit 1
 
-echo "copy libraries"
-ldd "$build_dir/SersifBoard.exe" | grep "${prefix}.*\.dll" -o | sort -u | xargs -I{} cp "{}" "$setup_dir"/bin/
-# CI workaround: copy libcrypto and libssl in case they are not already copied.
-ldd "$build_dir/SersifBoard.exe" | grep -E 'lib(ssl|crypto)[^\.]*\.dll' -o | sort -u | xargs -I{} cp "${prefix}/bin/{}" "$setup_dir"/bin/
+if [[ ! -f "$setup_dir/bin/SersifBoard.exe" && -f "$setup_dir/bin/SersifBoard.exe.new" ]]; then
+    echo "using SersifBoard.exe.new fallback"
+    mv -f "$setup_dir/bin/SersifBoard.exe.new" "$setup_dir/bin/SersifBoard.exe"
+fi
+
+echo "copy helper executables and qpdf runtime"
+for helper_exe in gspawn-win64-helper.exe gspawn-win64-helper-console.exe gdbus.exe; do
+    if [[ -f "$prefix/bin/$helper_exe" ]]; then
+        cp -f "$prefix/bin/$helper_exe" "$setup_dir/bin/" || exit 1
+    else
+        echo "Warning: optional helper $prefix/bin/$helper_exe not found"
+    fi
+done
+
+shopt -s nullglob
+qpdf_dlls=("$prefix"/bin/libqpdf*.dll)
+if [[ ${#qpdf_dlls[@]} -gt 0 ]]; then
+    cp -f "${qpdf_dlls[@]}" "$setup_dir/bin/" || exit 1
+fi
+shopt -u nullglob
+
+echo "copy pixbuf libs"
+if [[ -d "$prefix/lib/gdk-pixbuf-2.0" ]]; then
+    cp -r "$prefix/lib/gdk-pixbuf-2.0" "$setup_dir/lib/" || exit 1
+    find "$setup_dir/lib/gdk-pixbuf-2.0" -type f \( -name '*.dll.a' -o -name '*.a' -o -name '*.la' \) -delete
+fi
+
+echo "copy lua-gobject and dependencies (if available)"
+if [[ -f "$prefix/bin/libgirepository-2.0-0.dll" ]]; then
+    cp -f "$prefix/bin/libgirepository-2.0-0.dll" "$setup_dir/bin/" || exit 1
+fi
+if [[ -d "$prefix/lib/girepository-1.0" ]]; then
+    shopt -s nullglob
+    typelibs=("$prefix"/lib/girepository-1.0/*.typelib)
+    if [[ ${#typelibs[@]} -gt 0 ]]; then
+        mkdir -p "$setup_dir/lib/girepository-1.0"
+        cp -f "${typelibs[@]}" "$setup_dir/lib/girepository-1.0/" || exit 1
+    fi
+    shopt -u nullglob
+fi
+if [[ -f "$prefix/lib/lua/5.5/LuaGObject/lua_gobject_core.dll" ]]; then
+    mkdir -p "$setup_dir/lib/lua/5.5/LuaGObject"
+    cp -f "$prefix/lib/lua/5.5/LuaGObject/lua_gobject_core.dll" "$setup_dir/lib/lua/5.5/LuaGObject/" || exit 1
+fi
+if [[ -f "$prefix/share/lua/5.5/LuaGObject.lua" ]]; then
+    mkdir -p "$setup_dir/share/lua/5.5"
+    cp -f "$prefix/share/lua/5.5/LuaGObject.lua" "$setup_dir/share/lua/5.5/" || exit 1
+fi
+if [[ -d "$prefix/share/lua/5.5/LuaGObject" ]]; then
+    mkdir -p "$setup_dir/share/lua/5.5"
+    cp -r "$prefix/share/lua/5.5/LuaGObject" "$setup_dir/share/lua/5.5/" || exit 1
+fi
+
+echo "copy transitive runtime DLL closure"
+declare -A visited_bins
+declare -A copied_dlls
+queue=()
+
+for seed in \
+    "$setup_dir/bin/SersifBoard.exe" \
+    "$setup_dir/bin/SersifBoard-wrapper.exe" \
+    "$setup_dir/bin"/gspawn-win64-helper*.exe \
+    "$setup_dir/bin/gdbus.exe" \
+    "$setup_dir/bin"/libqpdf*.dll \
+    "$setup_dir/bin/libgirepository-2.0-0.dll"; do
+    if [[ -f "$seed" ]]; then
+        queue+=("$seed")
+    fi
+done
+
+while IFS= read -r -d '' extra_dll; do
+    queue+=("$extra_dll")
+done < <(find "$setup_dir/lib" -type f -name '*.dll' -print0 2>/dev/null)
+
+for ((i = 0; i < ${#queue[@]}; ++i)); do
+    target="${queue[$i]}"
+    [[ -n "${visited_bins[$target]+seen}" ]] && continue
+    visited_bins["$target"]=1
+
+    while IFS= read -r dll_path; do
+        [[ -z "$dll_path" ]] && continue
+        dll_name="$(basename "$dll_path")"
+        dll_key="${dll_name,,}"
+        if [[ -z "${copied_dlls[$dll_key]+copied}" && -f "$prefix/bin/$dll_name" ]]; then
+            copied_dlls["$dll_key"]=1
+            cp -f "$prefix/bin/$dll_name" "$setup_dir/bin/" || exit 1
+            queue+=("$setup_dir/bin/$dll_name")
+        fi
+    done < <(ldd "$target" 2>/dev/null | grep -Eio "${prefix}/bin/[^[:space:]]+\.dll" | sort -u)
+
+    if command -v objdump >/dev/null 2>&1; then
+        while IFS= read -r dll_name; do
+            [[ -z "$dll_name" ]] && continue
+            dll_key="${dll_name,,}"
+            if [[ -z "${copied_dlls[$dll_key]+copied}" && -f "$prefix/bin/$dll_name" ]]; then
+                copied_dlls["$dll_key"]=1
+                cp -f "$prefix/bin/$dll_name" "$setup_dir/bin/" || exit 1
+                queue+=("$setup_dir/bin/$dll_name")
+            fi
+        done < <(objdump -p "$target" 2>/dev/null | awk '/DLL Name:/ { print $3 }' | sort -u)
+    fi
+done
+
+# Ensure libssl/libcrypto are present if referenced
+for crypto_dll in "$prefix"/bin/lib{ssl,crypto}*.dll; do
+    if [[ -f "$crypto_dll" ]]; then
+        crypto_name="$(basename "$crypto_dll")"
+        if [[ ! -f "$setup_dir/bin/$crypto_name" ]] && ldd "$setup_dir/bin/SersifBoard.exe" 2>/dev/null | grep -qi "$crypto_name"; then
+            cp -f "$crypto_dll" "$setup_dir/bin/" || exit 1
+        fi
+    fi
+done
+
+# Exclude gtk3-demo and any import/static archives
+rm -f "$setup_dir/bin/gtk3-demo.exe"
+find "$setup_dir/lib" -type f \( -name '*.dll.a' -o -name '*.a' -o -name '*.la' \) -delete
 
 echo "Installing GTK/Glib translations"
-# Copy system locale files
 for trans in "$build_dir"/po/*.gmo; do
-    # Bail if there are no translations at all
-    [ -f "$trans" ] || break;
+    [ -f "$trans" ] || break
 
-    # Retrieve locale from name of translation file
-    locale=$(basename -s .gmo $trans)
-    locale_no_country=$(echo $locale | sed 's/_.*//')
+    locale="$(basename -s .gmo "$trans")"
+    locale_no_country="${locale%%_*}"
 
-    # GTK / GLib Translation
     for f in "glib20.mo" "gdk-pixbuf.mo" "gtk30.mo" "gtk30-properties.mo"; do
-        install -Dvm644 "$prefix/share/locale/$locale/LC_MESSAGES/$f" "$setup_dir/share/locale/$locale/LC_MESSAGES/$f" \
-          || ([ "$locale" != "$locale_no_country" ] \
-              && install -Dvm644 "$prefix/share/locale/$locale_no_country/LC_MESSAGES/$f" "$setup_dir/share/locale/$locale_no_country/LC_MESSAGES/$f")
+        if [[ -f "$prefix/share/locale/$locale/LC_MESSAGES/$f" ]]; then
+            install -Dm644 "$prefix/share/locale/$locale/LC_MESSAGES/$f" "$setup_dir/share/locale/$locale/LC_MESSAGES/$f"
+        elif [[ "$locale" != "$locale_no_country" && -f "$prefix/share/locale/$locale_no_country/LC_MESSAGES/$f" ]]; then
+            install -Dm644 "$prefix/share/locale/$locale_no_country/LC_MESSAGES/$f" "$setup_dir/share/locale/$locale_no_country/LC_MESSAGES/$f"
+        fi
     done
 done
 
-echo "copy pixbuf libs"
-cp -r "$prefix"/lib/gdk-pixbuf-2.0 "$setup_dir"/lib/
+echo "copy fontconfig configuration"
+if [[ -d "$prefix/etc/fonts" ]]; then
+    cp -r "$prefix/etc/fonts" "$setup_dir/etc/" || exit 1
+fi
 
-echo "copy pixbuf lib dependencies"
-# These modules are loaded dynamically, so ldd on SersifBoard.exe does not cover
-# their dependencies. Follow indirect dependencies too (e.g. the SVG loader
-# needs librsvg, which in turn needs libunwind on ARM64).
-declare -A copied_pixbuf_dependencies
-mapfile -d '' pixbuf_libraries < <(find "$prefix/lib/gdk-pixbuf-2.0" -type f -name "*.dll" -print0)
-for ((i = 0; i < ${#pixbuf_libraries[@]}; ++i)); do
-    while IFS= read -r dependency; do
-        if [[ -n ${copied_pixbuf_dependencies[$dependency]+copied} ]]; then
-            continue
-        fi
-        copied_pixbuf_dependencies[$dependency]=1
-        # Only bundle libraries from MSYS2, not Windows system DLLs.
-        if [[ -f "$prefix/bin/$dependency" ]]; then
-            cp "$prefix/bin/$dependency" "$setup_dir/bin/" || exit 1
-            pixbuf_libraries+=("$prefix/bin/$dependency")
-        fi
-    done < <(strings -a "${pixbuf_libraries[$i]}" | grep -Ei '^[[:alnum:]_+.-]+\.dll$' | sort -u)
-done
+echo "copy themes"
+if [[ -d "$prefix/share/themes" ]]; then
+    cp -r "$prefix/share/themes" "$setup_dir/share/" || exit 1
+fi
 
 echo "copy icons"
-cp -r "$prefix"/share/icons "$setup_dir"/share/
+if [[ -d "$prefix/share/icons" ]]; then
+    cp -r "$prefix/share/icons" "$setup_dir/share/" || exit 1
+fi
 
 echo "copy glib shared"
-cp -r "$prefix"/share/glib-2.0 "$setup_dir"/share/
+if [[ -d "$prefix/share/glib-2.0" ]]; then
+    cp -r "$prefix/share/glib-2.0" "$setup_dir/share/" || exit 1
+fi
 
 echo "copy poppler shared"
-cp -r "$prefix"/share/poppler "$setup_dir"/share/
+if [[ -d "$prefix/share/poppler" ]]; then
+    cp -r "$prefix/share/poppler" "$setup_dir/share/" || exit 1
+fi
 
 echo "copy gtksourceview shared"
-cp -r "$prefix"/share/gtksourceview-4 "$setup_dir"/share
+if [[ -d "$prefix/share/gtksourceview-4" ]]; then
+    cp -r "$prefix/share/gtksourceview-4" "$setup_dir/share/" || exit 1
+fi
 
-echo "copy gspawn-win64-helper"
-cp "$prefix"/bin/gspawn-win64-helper{,-console}.exe "$setup_dir"/bin/
+loaders_dir="$setup_dir/lib/gdk-pixbuf-2.0/2.10.0/loaders"
+loaders_cache="$setup_dir/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache"
+if command -v gdk-pixbuf-query-loaders >/dev/null 2>&1 && [[ -d "$loaders_dir" ]]; then
+    echo "regenerate gdk-pixbuf loaders.cache"
+    gdk-pixbuf-query-loaders "$loaders_dir"/*.dll |
+        tr -d '\r' |
+        sed -E 's|^"(.*[/\\])?lib[/\\]+gdk-pixbuf-2\.0[/\\]+2\.10\.0[/\\]+loaders[/\\]+([^"\\\/]+\.dll)"|"lib\\\\gdk-pixbuf-2.0\\\\2.10.0\\\\loaders\\\\\2"|' \
+        > "$loaders_cache" || exit 1
+fi
 
-echo "copy gdbus"
-cp "$prefix"/bin/gdbus.exe "$setup_dir"/bin
+if command -v glib-compile-schemas >/dev/null 2>&1 && [[ -d "$setup_dir/share/glib-2.0/schemas" ]]; then
+    echo "compile glib schemas"
+    glib-compile-schemas "$setup_dir/share/glib-2.0/schemas" || exit 1
+fi
 
-echo "copy gtk3-demo"
-cp "$prefix"/bin/gtk3-demo.exe "$setup_dir"/bin
+if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+    if [[ -f "$setup_dir/share/icons/hicolor/index.theme" ]]; then
+        echo "update hicolor icon cache"
+        gtk-update-icon-cache -f -t "$setup_dir/share/icons/hicolor" || exit 1
+    fi
+    if [[ -f "$setup_dir/share/sersif-board/ui/icons/hicolor/index.theme" ]]; then
+        echo "update sersif-board emoji icon cache"
+        gtk-update-icon-cache -f -t "$setup_dir/share/sersif-board/ui/icons/hicolor" || exit 1
+    fi
+fi
 
-echo "copy lua-gobject and dependencies"
-cp "$prefix"/bin/libgirepository-2.0-0.dll "$setup_dir"/bin
-mkdir -p "$setup_dir"/lib/lua/5.5/LuaGObject
-cp "$prefix"/lib/lua/5.5/LuaGObject/lua_gobject_core.dll "$setup_dir"/lib/lua/5.5/LuaGObject
-cp "$prefix"/lib/libgirepository-2.0.dll.a "$setup_dir"/lib
-mkdir "$setup_dir"/lib/girepository-1.0
-cp "$prefix"/lib/girepository-1.0/*.typelib "$setup_dir"/lib/girepository-1.0
-mkdir -p "$setup_dir"/share/lua/5.5
-cp "$prefix"/share/lua/5.5/LuaGObject.lua "$setup_dir"/share/lua/5.5
-cp -r "$prefix"/share/lua/5.5/LuaGObject/ "$setup_dir"/share/lua/5.5
-
-echo "copy qpdf"
-cp "$prefix"/bin/libqpdf*.dll "$setup_dir"/bin
-cp "$prefix"/lib/libqpdf* "$setup_dir"/lib
+if command -v strip >/dev/null 2>&1; then
+    echo "strip bundled binaries"
+    find "$setup_dir/bin" "$setup_dir/lib" -type f \( -name '*.exe' -o -name '*.dll' \) -print0 |
+        while IFS= read -r -d '' binfile; do
+            strip --strip-unneeded "$binfile" 2>/dev/null || true
+        done
+fi
 
 echo "create installer"
-version=$(cat "$build_dir/VERSION" | sed '1!d')
-"/c/Program Files (x86)/NSIS/Bin/makensis.exe" -NOCD       \
-    -DSERSIFBOARD_VERSION="$version"                       \
-    -DSETUP_DIR="$setup_dir"                               \
-    -DOUTPUT_INSTALLER_FILE="$build_dir/$installer_name"   \
-    -DSCRIPT_DIR="$script_dir"                             \
-    "$script_dir/sersifboard.nsi"
+version="$(sed '1!d' "$build_dir/VERSION")"
+
+makensis_bin=""
+if command -v makensis >/dev/null 2>&1; then
+    makensis_bin="$(command -v makensis)"
+elif [[ -x "/ucrt64/bin/makensis.exe" ]]; then
+    makensis_bin="/ucrt64/bin/makensis.exe"
+elif [[ -x "/c/Program Files (x86)/NSIS/Bin/makensis.exe" ]]; then
+    makensis_bin="/c/Program Files (x86)/NSIS/Bin/makensis.exe"
+else
+    echo "Error: makensis not found in PATH, /ucrt64/bin/makensis.exe, or /c/Program Files (x86)/NSIS/Bin/makensis.exe" >&2
+    exit 1
+fi
+
+nsi_setup_dir="$setup_dir"
+nsi_output_file="$build_dir/$installer_name"
+nsi_script_dir="$script_dir"
+if command -v cygpath >/dev/null 2>&1; then
+    nsi_setup_dir="$(cygpath -w "$setup_dir")"
+    nsi_output_file="$(cygpath -w "$build_dir/$installer_name")"
+    nsi_script_dir="$(cygpath -w "$script_dir")"
+fi
+
+"$makensis_bin" -NOCD                                   \
+    -DSERSIFBOARD_VERSION="$version"                    \
+    -DSETUP_DIR="$nsi_setup_dir"                        \
+    -DOUTPUT_INSTALLER_FILE="$nsi_output_file"          \
+    -DSCRIPT_DIR="$nsi_script_dir"                      \
+    "$script_dir/sersifboard.nsi" || exit 1
 
 echo "finished"
-

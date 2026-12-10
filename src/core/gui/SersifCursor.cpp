@@ -117,14 +117,24 @@ constexpr auto RESIZE_CURSOR_HASH_PRECISION = 1000;
 SersifCursor::~SersifCursor() = default;
 
 
-void SersifCursor::setInputDeviceClass(InputDeviceClass device) { this->inputDevice = device; }
+void SersifCursor::setInputDeviceClass(InputDeviceClass device) {
+    if (this->inputDevice == device) {
+        return;
+    }
+    this->inputDevice = device;
+    this->dirty = true;
+}
 
 
 // pen or hi-light cursor will be a DrawDir cursor instead
 void SersifCursor::activateDrawDirCursor(bool enable, bool shift, bool ctrl) {
+    if (this->drawDirActive == enable && this->drawDirShift == shift && this->drawDirCtrl == ctrl) {
+        return;
+    }
     this->drawDirActive = enable;
     this->drawDirShift = shift;
     this->drawDirCtrl = ctrl;
+    this->dirty = true;
 }
 
 
@@ -134,6 +144,7 @@ void SersifCursor::setMouseDown(bool mouseDown) {
     }
 
     this->mouseDown = mouseDown;
+    this->dirty = true;
     ToolHandler* handler = control->getToolHandler();
     ToolType type = handler->getToolType();
 
@@ -149,11 +160,29 @@ void SersifCursor::setMouseSelectionType(CursorSelectionType selectionType) {
         return;
     }
     this->selectionType = selectionType;
+    this->dirty = true;
     updateCursor();
 }
 
-void SersifCursor::setRotationAngle(double angle) { this->angle = angle; }
-void SersifCursor::setMirror(bool mirror) { this->mirror = mirror; }
+void SersifCursor::setRotationAngle(double angle) {
+    if (this->angle == angle) {
+        return;
+    }
+    this->angle = angle;
+    if (this->selectionType >= CURSOR_SELECTION_TOP_LEFT && this->selectionType <= CURSOR_SELECTION_BOTTOM) {
+        this->dirty = true;
+    }
+}
+
+void SersifCursor::setMirror(bool mirror) {
+    if (this->mirror == mirror) {
+        return;
+    }
+    this->mirror = mirror;
+    if (this->selectionType >= CURSOR_SELECTION_TOP_LEFT && this->selectionType <= CURSOR_SELECTION_BOTTOM) {
+        this->dirty = true;
+    }
+}
 
 /*This handles setting the busy cursor for the main window and calls
  * updateCursor to set the busy cursor for the BoardWidget region.
@@ -169,6 +198,7 @@ void SersifCursor::setCursorBusy(bool busy) {
     }
 
     this->busy = busy;
+    this->dirty = true;
 
     if (busy) {
         if (GdkWindow* window = gtk_widget_get_window(win->getWindow())) {
@@ -193,6 +223,7 @@ void SersifCursor::setInsidePage(bool insidePage) {
     }
 
     this->insidePage = insidePage;
+    this->dirty = true;
 
     updateCursor();
 }
@@ -202,6 +233,7 @@ void SersifCursor::setIsLinkHighlighted(bool highlighted) {
         return;
     }
     this->linkHighlighted = highlighted;
+    this->dirty = true;
 
     updateCursor();
 }
@@ -212,6 +244,7 @@ void SersifCursor::setInvisible(bool invisible) {
     }
 
     this->invisible = invisible;
+    this->dirty = true;
 
     updateCursor();
 }
@@ -228,16 +261,77 @@ void SersifCursor::updateCursor() {
         return;
     }
 
+    GtkWidget* widget = boardView->getWidget();
+    GdkWindow* window = widget ? gtk_widget_get_window(widget) : nullptr;
+    if (!window) {
+        this->dirty = true;
+        return;
+    }
+
+    if (!this->lastBusy.has_value() || *this->lastBusy != this->busy) {
+        gtk_widget_set_sensitive(widget, !this->busy);
+        this->lastBusy = this->busy;
+    }
+
+    ToolHandler* handler = control->getToolHandler();
+    Settings* settings = control->getSettings();
+    ZoomControl* zoomCtrl = control->getZoomControl();
+    if (!handler || !settings || !zoomCtrl) {
+        return;
+    }
+
+    ToolType type = handler->getToolType();
+    Color color = handler->getColor();
+    const auto& recolorParams = settings->getRecolorParameters();
+    if (recolorParams.recolorizeMainView) {
+        color = recolorParams.recolor.convertColor(color);
+    }
+    const double thickness = handler->getThickness();
+    const double zoom = zoomCtrl->getZoom();
+    const StylusCursorType stylusCursorType = settings->getStylusCursorType();
+    const bool highlightPos = settings->isHighlightPosition();
+    const EraserVisibility eraserVis = settings->getEraserVisibility();
+    const Color hlColor = highlightPos ? settings->getCursorHighlightColor() : Color{0U};
+    const double hlRadius = highlightPos ? settings->getCursorHighlightRadius() : 0.0;
+    const Color hlBorderColor = highlightPos ? settings->getCursorHighlightBorderColor() : Color{0U};
+    const double hlBorderWidth = highlightPos ? settings->getCursorHighlightBorderWidth() : 0.0;
+
+    const bool externalChanged =
+            !this->cachedState.initialized || this->cachedState.toolType != type ||
+            this->cachedState.color != color || this->cachedState.thickness != thickness ||
+            this->cachedState.zoom != zoom || this->cachedState.stylusCursorType != stylusCursorType ||
+            this->cachedState.highlightPosition != highlightPos ||
+            this->cachedState.eraserVisibility != eraserVis ||
+            this->cachedState.recolorizeMainView != recolorParams.recolorizeMainView ||
+            this->cachedState.highlightColor != hlColor || this->cachedState.highlightRadius != hlRadius ||
+            this->cachedState.highlightBorderColor != hlBorderColor ||
+            this->cachedState.highlightBorderWidth != hlBorderWidth;
+
+    if (!this->dirty && !externalChanged) {
+        return;
+    }
+
+    this->dirty = false;
+    this->cachedState.initialized = true;
+    this->cachedState.toolType = type;
+    this->cachedState.color = color;
+    this->cachedState.thickness = thickness;
+    this->cachedState.zoom = zoom;
+    this->cachedState.stylusCursorType = stylusCursorType;
+    this->cachedState.highlightPosition = highlightPos;
+    this->cachedState.eraserVisibility = eraserVis;
+    this->cachedState.recolorizeMainView = recolorParams.recolorizeMainView;
+    this->cachedState.highlightColor = hlColor;
+    this->cachedState.highlightRadius = hlRadius;
+    this->cachedState.highlightBorderColor = hlBorderColor;
+    this->cachedState.highlightBorderWidth = hlBorderWidth;
+
     GdkCursor* cursor = nullptr;
 
 
     if (this->busy) {
         setCursor(CRSR_BUSY);
     } else {
-        ToolHandler* handler = control->getToolHandler();
-        ToolType type = handler->getToolType();
-
-
         if (type == TOOL_HAND) {
             if (this->mouseDown) {
                 setCursor(CRSR_GRABBING);
@@ -338,18 +432,8 @@ void SersifCursor::updateCursor() {
         }
     }
 
-    GdkWindow* window = gtk_widget_get_window(boardView->getWidget());
-    if (window) {
-        if (cursor != nullptr) {
-            gdk_window_set_cursor(window, cursor);
-        }
-        gtk_widget_set_sensitive(boardView->getWidget(), !this->busy);
-    }
-    // Performance removal!
-    // If this line is ever required, make sure this function is never called, when the cursor is not set.
-    // gdk_display_sync(gdk_display_get_default());
-
     if (cursor != nullptr) {
+        gdk_window_set_cursor(window, cursor);
         g_object_unref(cursor);
     }
 }
@@ -358,7 +442,11 @@ auto SersifCursor::getResizeCursor(double deltaAngle) -> GdkCursor* {
     if (this->mirror) {
         deltaAngle = -deltaAngle;
     }
-    gulong flavour = static_cast<gulong>(RESIZE_CURSOR_HASH_PRECISION * fmod(angle + deltaAngle, 180.0));
+    double normAngle = fmod(angle + deltaAngle, 180.0);
+    if (normAngle < 0.0) {
+        normAngle += 180.0;
+    }
+    uint64_t flavour = static_cast<uint64_t>(RESIZE_CURSOR_HASH_PRECISION * normAngle);
     if (CRSR_RESIZE == this->currentCursor && flavour == this->currentCursorFlavour) {
         return nullptr;
     }
@@ -401,7 +489,7 @@ auto SersifCursor::getEraserCursor() -> GdkCursor* {
 
     // Eraser's size follow a quadratic increment, so the cursor will do the same
     double cursorSize = control->getToolHandler()->getThickness() * 2.0 * control->getZoomControl()->getZoom();
-    gulong flavour = static_cast<gulong>(64 * cursorSize);
+    uint64_t flavour = static_cast<uint64_t>(64.0 * cursorSize);
 
     if (CRSR_ERASER == this->currentCursor && flavour == this->currentCursorFlavour) {
         return nullptr;  // cursor already set
@@ -466,9 +554,17 @@ auto SersifCursor::createHighlighterOrPenCursor(double alpha) -> GdkCursor* {
     int width = height;
 
     // create a hash of variables so we notice if one changes despite being the same cursor type:
-    gulong flavour = (cursorType == STYLUS_CURSOR_DOT ? 1U : 0U) | (cursorType == STYLUS_CURSOR_BIG ? 2U : 0U) |
-                     (bright ? 4U : 0U) | static_cast<gulong>(64 * alpha) << 3U |
-                     static_cast<gulong>(cursorSize) << 10U | static_cast<gulong>(uint32_t(irgb)) << 15U;
+    uint64_t flavour = (cursorType == STYLUS_CURSOR_DOT ? 1ULL : 0ULL) |
+                       (cursorType == STYLUS_CURSOR_BIG ? 2ULL : 0ULL) | (bright ? 4ULL : 0ULL) |
+                       (static_cast<uint64_t>(64.0 * alpha) << 3U) | (static_cast<uint64_t>(cursorSize) << 10U) |
+                       (static_cast<uint64_t>(uint32_t(irgb)) << 18U);
+    if (bright) {
+        flavour ^= static_cast<uint64_t>(uint32_t(control->getSettings()->getCursorHighlightColor())) *
+                   0x9e3779b97f4a7c15ULL;
+        flavour ^= static_cast<uint64_t>(control->getSettings()->getCursorHighlightRadius() * 64.0) << 40U;
+        flavour ^= static_cast<uint64_t>(uint32_t(control->getSettings()->getCursorHighlightBorderColor())) << 12U;
+        flavour ^= static_cast<uint64_t>(control->getSettings()->getCursorHighlightBorderWidth() * 64.0) << 52U;
+    }
 
     if ((cursor == this->currentCursor) && (flavour == this->currentCursorFlavour)) {
         return nullptr;
@@ -583,7 +679,6 @@ void SersifCursor::setCursor(guint cursorID) {
     }
 
     this->currentCursor = cursorID;
-    gdk_window_set_cursor(gtk_widget_get_window(boardView->getWidget()), cursor);
     gdk_window_set_cursor(window, cursor);
     if (cursor) {
         g_object_unref(cursor);
@@ -595,9 +690,9 @@ auto SersifCursor::createCustomDrawDirCursor(int size, bool shift, bool ctrl) ->
     bool big = control->getSettings()->getStylusCursorType() == STYLUS_CURSOR_BIG;
     bool bright = control->getSettings()->isHighlightPosition();
 
-    guint newCursorID = CRSR_DRAWDIRNONE + (shift ? 1 : 0) + (ctrl ? 2 : 0);
-    gulong flavour =
-            (big ? 1 : 0) | (bright ? 2 : 0) | static_cast<gulong>(size) << 2;  // hash of variables for comparison only
+    guint newCursorID = CRSR_DRAWDIRNONE + (shift ? 1U : 0U) + (ctrl ? 2U : 0U);
+    uint64_t flavour = (big ? 1ULL : 0ULL) | (bright ? 2ULL : 0ULL) |
+                       (static_cast<uint64_t>(size) << 2U);  // hash of variables for comparison only
 
     if (newCursorID == this->currentCursor && flavour == this->currentCursorFlavour) {
         return nullptr;

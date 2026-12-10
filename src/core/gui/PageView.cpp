@@ -852,8 +852,12 @@ auto SrbPageView::onKeyReleaseEvent(const KeyEvent& event) -> bool {
 }
 
 void SrbPageView::rerenderPage(bool sizeChanged) {
-    this->rerenderComplete = true;
-    this->sizeChanged = sizeChanged;
+    {
+        std::lock_guard lock(this->repaintRectMutex);
+        this->rerenderComplete = true;
+        this->sizeChanged = this->sizeChanged || sizeChanged;
+        this->rerenderRects.clear();
+    }
     this->boardView->getControl()->getScheduler()->addRerenderPage(this);
 }
 
@@ -921,40 +925,42 @@ auto SrbPageView::toWidgetCoordinates(const srb::util::Rectangle<double>& r) con
 }
 
 void SrbPageView::rerenderRect(double x, double y, double width, double height) {
-    if (this->rerenderComplete) {
-        return;
-    }
-
     auto rect = Rectangle<double>{x, y, width, height};
 
-    this->repaintRectMutex.lock();
-
-    for (auto&& r: this->rerenderRects) {
-        // its faster to redraw only one rect than repaint twice the same area
-        // so loop through the rectangles to be redrawn, if new rectangle
-        // intersects any of them, replace it by the union with the new one
-        if (r.intersects(rect)) {
-            r.unite(rect);
-            this->repaintRectMutex.unlock();
+    {
+        std::lock_guard lock(this->repaintRectMutex);
+        if (this->rerenderComplete) {
             return;
         }
-    }
 
-    this->rerenderRects.push_back(rect);
-    this->repaintRectMutex.unlock();
+        for (auto&& r: this->rerenderRects) {
+            // its faster to redraw only one rect than repaint twice the same area
+            // so loop through the rectangles to be redrawn, if new rectangle
+            // intersects any of them, replace it by the union with the new one
+            if (r.intersects(rect)) {
+                r.unite(rect);
+                return;
+            }
+        }
+
+        this->rerenderRects.push_back(rect);
+    }
 
     this->boardView->getControl()->getScheduler()->addRerenderPage(this);
 }
 
 void SrbPageView::setSelected(bool selected) {
+    if (this->selected == selected) {
+        return;
+    }
     this->selected = selected;
 
     if (selected) {
         this->boardView->requestFocus();
-        this->boardView->getRepaintHandler()->repaintPageBorder(this);
     } else {
         this->endSpline();
     }
+    this->boardView->getRepaintHandler()->repaintPageBorder(this);
 }
 
 auto SrbPageView::cut() -> bool {
@@ -1109,11 +1115,19 @@ auto SrbPageView::paintPage(cairo_t* cr, GdkRectangle* rect) -> bool {
             return true;
         }
 
-        if (this->buffer.getZoom() != zoom) {
+        const double bufZoom = this->buffer.getZoom();
+        if (bufZoom == zoom) {
+            cairo_scale(cr, 1.0 / zoom, 1.0 / zoom);
+            cairo_set_source_surface(cr, cairo_get_target(this->buffer.get()), 0.0, 0.0);
+            cairo_pattern_set_filter(cairo_get_source(cr), CAIRO_FILTER_NEAREST);
+            cairo_paint(cr);
+        } else {
             rerenderPage();
+            cairo_scale(cr, 1.0 / bufZoom, 1.0 / bufZoom);
+            cairo_set_source_surface(cr, cairo_get_target(this->buffer.get()), 0.0, 0.0);
             cairo_pattern_set_filter(cairo_get_source(cr), CAIRO_FILTER_FAST);
+            cairo_paint(cr);
         }
-        this->buffer.paintTo(cr);
     }  // Restore the state of cr and then release the mutex
        // restoring the state of cr ensures this->buffer.surface is not longer referenced as the source in cr.
 
@@ -1137,6 +1151,27 @@ auto SrbPageView::paintPage(cairo_t* cr, GdkRectangle* rect) -> bool {
 auto SrbPageView::isSelected() const -> bool { return selected; }
 
 auto SrbPageView::hasBuffer() const -> bool { return this->buffer.isInitialized(); }
+
+size_t SrbPageView::getBufferMemoryBytes() const {
+    std::lock_guard lock(this->drawingMutex);
+    if (!this->buffer.isInitialized()) {
+        return 0;
+    }
+    cairo_t* bufCr = const_cast<srb::view::Mask&>(this->buffer).get();
+    if (!bufCr) {
+        return 0;
+    }
+    cairo_surface_t* surf = cairo_get_target(bufCr);
+    if (!surf || cairo_surface_get_type(surf) != CAIRO_SURFACE_TYPE_IMAGE) {
+        return 0;
+    }
+    const int stride = cairo_image_surface_get_stride(surf);
+    const int height = cairo_image_surface_get_height(surf);
+    if (stride <= 0 || height <= 0) {
+        return 0;
+    }
+    return static_cast<size_t>(stride) * static_cast<size_t>(height);
+}
 
 auto SrbPageView::getSelectionColor() -> GdkRGBA { return Util::rgb_to_GdkRGBA(settings->getSelectionColor()); }
 

@@ -1255,6 +1255,7 @@ function app.setFont(font) end
 ---| "help"
 ---| "demo"
 ---| "about"
+---| "check-for-updates"
 ---| "tool-size"
 ---| "tool-fill"
 ---| "tool-fill-opacity"

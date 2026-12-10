@@ -11,6 +11,7 @@
 
 #pragma once
 
+#include <cstddef>  // for size_t
 #include <utility>  // for pair
 
 #include <cairo.h>  // for cairo_t
@@ -22,10 +23,15 @@
 namespace srb::view {
 class PlainBackgroundView: public BackgroundView {
 public:
+    static constexpr size_t MAX_SCALED_CACHE_BYTES = 48 * 1024 * 1024;
+
     PlainBackgroundView(double pageWidth, double pageHeight, Color backgroundColor);
     virtual ~PlainBackgroundView() = default;
 
     virtual void draw(cairo_t* cr) const override;
+
+    static void clearCaches();
+    static size_t getScaledCacheBytes();
 
 protected:
     Color backgroundColor;

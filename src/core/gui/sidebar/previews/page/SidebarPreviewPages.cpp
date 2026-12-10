@@ -30,6 +30,15 @@ SidebarPreviewPages::~SidebarPreviewPages() = default;
 void SidebarPreviewPages::enableSidebar() {
     SidebarPreviewBase::enableSidebar();
 
+    if (!this->dirtyRepaintPages.empty()) {
+        for (size_t idx: this->dirtyRepaintPages) {
+            if (idx < this->previews.size()) {
+                this->previews[idx]->repaint();
+            }
+        }
+        this->dirtyRepaintPages.clear();
+    }
+
     pageSelected(this->selectedEntry);
 }
 
@@ -38,6 +47,7 @@ auto SidebarPreviewPages::getName() -> std::string { return _("Page Preview"); }
 auto SidebarPreviewPages::getIconName() -> std::string { return this->iconNameHelper.iconName("sidebar-page-preview"); }
 
 void SidebarPreviewPages::updatePreviews() {
+    this->dirtyRepaintPages.clear();
     this->previews.clear();
 
     Document* doc = this->getControl()->getDocument();
@@ -59,6 +69,10 @@ void SidebarPreviewPages::pageSizeChanged(size_t page) {
     }
     auto& p = this->previews[page];
     p->updateSize();
+    if (!this->isSidebarEnabled()) {
+        this->dirtyRepaintPages.insert(page);
+        return;
+    }
     p->repaint();
 
     layout();
@@ -66,6 +80,10 @@ void SidebarPreviewPages::pageSizeChanged(size_t page) {
 
 void SidebarPreviewPages::pageChanged(size_t page) {
     if (page == npos || page >= this->previews.size()) {
+        return;
+    }
+    if (!this->isSidebarEnabled()) {
+        this->dirtyRepaintPages.insert(page);
         return;
     }
 
@@ -79,6 +97,18 @@ void SidebarPreviewPages::pageDeleted(size_t page) {
     }
 
     previews.erase(previews.begin() + as_signed(page));
+
+    if (!this->dirtyRepaintPages.empty()) {
+        std::unordered_set<size_t> updated;
+        for (size_t idx: this->dirtyRepaintPages) {
+            if (idx < page) {
+                updated.insert(idx);
+            } else if (idx > page) {
+                updated.insert(idx - 1);
+            }
+        }
+        this->dirtyRepaintPages = std::move(updated);
+    }
 
     // Unselect page, to prevent double selection displaying
     unselectPage();
@@ -96,6 +126,14 @@ void SidebarPreviewPages::pageInserted(size_t page) {
 
     gtk_fixed_put(this->miniaturesContainer.get(), p->getWidget(), 0, 0);
     this->previews.insert(this->previews.begin() + as_signed(page), std::move(p));
+
+    if (!this->dirtyRepaintPages.empty()) {
+        std::unordered_set<size_t> updated;
+        for (size_t idx: this->dirtyRepaintPages) {
+            updated.insert(idx >= page ? idx + 1 : idx);
+        }
+        this->dirtyRepaintPages = std::move(updated);
+    }
 
     // Unselect page, to prevent double selection displaying
     unselectPage();

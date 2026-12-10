@@ -65,7 +65,12 @@ void SidebarPreviewBaseEntry::setSelected(bool selected) {
     gtk_widget_queue_draw(this->button.get());
 }
 
-void SidebarPreviewBaseEntry::repaint() { sidebar->getControl()->getScheduler()->addRepaintSidebar(this); }
+void SidebarPreviewBaseEntry::repaint() {
+    if (!sidebar->isSidebarEnabled()) {
+        return;
+    }
+    sidebar->getControl()->getScheduler()->addRepaintSidebar(this);
+}
 
 void SidebarPreviewBaseEntry::drawLoadingPage() {
     this->buffer.reset(cairo_image_surface_create(CAIRO_FORMAT_ARGB32, imageWidth, imageHeight), srb::util::adopt);

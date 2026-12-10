@@ -367,6 +367,9 @@ public:
     void setSersifVscodeAutoSave(bool enabled);
     bool isSersifVscodeAutoSave() const;
 
+    bool isCheckForUpdatesOnStartup() const;
+    void setCheckForUpdatesOnStartup(bool enabled);
+
     SidebarNumberingStyle getSidebarNumberingStyle() const;
     void setSidebarNumberingStyle(SidebarNumberingStyle numberingStyle);
 
@@ -733,6 +736,7 @@ private:
     std::string sersifActiveProject;
     std::string sersifOpenProjectsStr;
     bool sersifVscodeAutoSave = true;
+    bool checkForUpdatesOnStartup{true};
 
     /**
      * Sidebar page number style

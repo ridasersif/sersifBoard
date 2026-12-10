@@ -21,6 +21,7 @@
 #include "control/SetsquareController.h"                         // for Sets...
 #include "control/Tool.h"                                        // for Tool
 #include "control/ToolHandler.h"                                 // for Tool...
+#include "control/UpdateCheckService.h"                          // for Upda...
 #include "control/actions/ActionDatabase.h"                      // for Acti...
 #include "control/jobs/AutosaveJob.h"                            // for Auto...
 #include "control/jobs/BaseExportJob.h"                          // for Base...
@@ -104,6 +105,7 @@
 #include "util/PopupWindowWrapper.h"                             // for PopupWindowWrapper
 #include "util/Stacktrace.h"                                     // for Stac...
 #include "util/StringUtils.h"                                    // for char_cast
+#include "util/UpdateCheck.h"                                    // for Upda...
 #include "util/Util.h"                                           // for exec...
 #include "util/SrbMsgBox.h"                                      // for XojM...
 #include "util/glib_casts.h"                                     // for wrap_v
@@ -175,6 +177,8 @@ Control::Control(GApplication* gtkApp, GladeSearchpath* gladeSearchPath): gtkApp
 
     this->pluginController = new PluginController(this);
     this->pluginController->registerToolbar();
+
+    this->updateCheckService = std::make_unique<UpdateCheckService>();
 }
 
 Control::Control(Control* primary, MainWindow* mainWin):
@@ -228,6 +232,8 @@ bool Control::isActiveWorkspace() const {
     return this->win->getActiveControl() == this;
 }
 
+bool Control::isActivelyDrawing() const { return this->cursor && this->cursor->isMouseDown(); }
+
 Control* Control::getActiveControl() {
     if (!this->win) {
         return this;
@@ -267,9 +273,26 @@ void Control::syncActionDatabaseState() {
 }
 
 Control::~Control() {
+    if (this->startupUpdateTimeoutId) {
+        g_source_remove(this->startupUpdateTimeoutId);
+        this->startupUpdateTimeoutId = 0;
+    }
+    if (this->updateCheckService) {
+        this->updateCheckService->invalidate();
+        this->updateCheckService.reset();
+    }
     if (this->changeTimout) {
         g_source_remove(this->changeTimout);
         this->changeTimout = 0;
+    }
+    this->autosaveRequested = false;
+    if (this->autosaveTimeout) {
+        g_source_remove(this->autosaveTimeout);
+        this->autosaveTimeout = 0;
+    }
+    if (this->autosaveDeferTimeout) {
+        g_source_remove(this->autosaveDeferTimeout);
+        this->autosaveDeferTimeout = 0;
     }
     if (this->secondaryWorkspace) {
         if (this->primaryControl) {
@@ -306,8 +329,6 @@ Control::~Control() {
         this->sharedActionDB = nullptr;
         return;
     }
-
-    this->enableAutosave(false);
 
     deleteLastAutosaveFile();
     this->scheduler->stop();
@@ -368,6 +389,9 @@ void Control::setLastAutosaveFile(fs::path newAutosaveFile) {
 }
 
 void Control::deleteLastAutosaveFile() {
+    if (this->lastAutosaveFilename.empty()) {
+        return;
+    }
     try {
         if (fs::exists(this->lastAutosaveFilename)) {
             fs::remove(this->lastAutosaveFilename);
@@ -381,6 +405,9 @@ void Control::deleteLastAutosaveFile() {
 }
 
 auto Control::checkChangedDocument(Control* control) -> bool {
+    if (control->isActivelyDrawing()) {
+        return true;
+    }
     if (!control->doc->try_lock_shared()) {
         // call again later
         return true;
@@ -470,9 +497,15 @@ void Control::initWindow(MainWindow* win, bool disableAudio) {
 }
 
 auto Control::autosaveCallback(Control* control) -> bool {
-    if (!control->undoRedo->isChangedAutosave()) {
+    if (!control->undoRedo || !control->undoRedo->isChangedAutosave()) {
         // do nothing, nothing changed
         return true;
+    }
+
+    if (control->isActivelyDrawing()) {
+        control->scheduleDeferredAutosave();
+        control->autosaveTimeout = 0;
+        return false;
     }
 
     auto* job = new AutosaveJob(control);
@@ -482,13 +515,48 @@ auto Control::autosaveCallback(Control* control) -> bool {
     return true;
 }
 
+void Control::scheduleDeferredAutosave() {
+    if (this->autosaveDeferTimeout != 0) {
+        return;
+    }
+    this->autosaveDeferTimeout = g_timeout_add_seconds(
+            2,
+            +[](gpointer data) -> gboolean {
+                auto* ctrl = static_cast<Control*>(data);
+                if (!ctrl->undoRedo || !ctrl->undoRedo->isChangedAutosave()) {
+                    ctrl->autosaveDeferTimeout = 0;
+                    if (ctrl->autosaveRequested || (ctrl->settings && ctrl->settings->isSersifVscodeAutoSave())) {
+                        ctrl->enableAutosave(ctrl->autosaveRequested);
+                    }
+                    return G_SOURCE_REMOVE;
+                }
+                if (ctrl->isActivelyDrawing()) {
+                    return G_SOURCE_CONTINUE;
+                }
+                ctrl->autosaveDeferTimeout = 0;
+                auto* job = new AutosaveJob(ctrl);
+                ctrl->scheduler->addJob(job, JOB_PRIORITY_NONE);
+                job->unref();
+                if (ctrl->autosaveRequested || (ctrl->settings && ctrl->settings->isSersifVscodeAutoSave())) {
+                    ctrl->enableAutosave(ctrl->autosaveRequested);
+                }
+                return G_SOURCE_REMOVE;
+            },
+            this);
+}
+
 void Control::enableAutosave(bool enable) {
     if (this->secondaryWorkspace) {
         return;
     }
+    this->autosaveRequested = enable;
     if (this->autosaveTimeout) {
         g_source_remove(this->autosaveTimeout);
         this->autosaveTimeout = 0;
+    }
+    if (this->autosaveDeferTimeout) {
+        g_source_remove(this->autosaveDeferTimeout);
+        this->autosaveDeferTimeout = 0;
     }
 
     const bool vscodeMode = settings && settings->isSersifVscodeAutoSave();
@@ -1338,8 +1406,19 @@ void Control::undoRedoChanged() {
         }
     }
 
-    if (!this->secondaryWorkspace) {
-        updateWindowTitle();
+    if (!this->secondaryWorkspace && this->win) {
+        const bool isDirty = this->undoRedo && this->undoRedo->isChanged();
+        fs::path curRefPath;
+        if (this->doc) {
+            this->doc->lock_shared();
+            curRefPath = !doc->getFilepath().empty()     ? doc->getFilepath() :
+                         !doc->getPdfFilepath().empty()  ? doc->getPdfFilepath() :
+                                                           this->activeDraftSessionPath;
+            this->doc->unlock_shared();
+        }
+        if (!this->hasLastTitleState || isDirty != this->lastTitleDirty || curRefPath != this->lastTitleRefPath) {
+            updateWindowTitle();
+        }
     }
 }
 
@@ -1964,6 +2043,7 @@ void Control::fileLoaded(int scrollToPage) {
             loadMetadata(*md);
         }
         RecentManager::addRecentFileFilename(filepath);
+        this->lastRecentAddedPath = filepath;
 
         if (settings->getForceZoomToFitOnLoad()) {
             zoom->updateZoomFitValue();
@@ -2222,10 +2302,11 @@ void Control::showColorChooserDialog() {
 }
 
 void Control::updateWindowTitle() {
+    if (!this->win) {
+        return;
+    }
     if (this->secondaryWorkspace) {
-        if (this->win) {
-            this->win->notifySecondaryPageChanged(getCurrentPageNo(), this->doc->getPageCount());
-        }
+        this->win->notifySecondaryPageChanged(getCurrentPageNo(), this->doc->getPageCount());
         return;
     }
     std::string title{};  ///< Actually a UTF-8 string
@@ -2234,13 +2315,17 @@ void Control::updateWindowTitle() {
     const fs::path& refPath = !doc->getFilepath().empty()     ? doc->getFilepath() :
                               !doc->getPdfFilepath().empty()  ? doc->getPdfFilepath() :
                                                                 this->activeDraftSessionPath;
+    const bool isDirty = undoRedo && undoRedo->isChanged();
+    this->lastTitleDirty = isDirty;
+    this->lastTitleRefPath = refPath;
+    this->hasLastTitleState = true;
     if (refPath.empty()) {
         title = _("Unsaved Document");
     } else {
         if (settings->isPageNumberInTitlebarShown()) {
             title = "[" + std::to_string(getCurrentPageNo() + 1) + "/" + std::to_string(doc->getPageCount()) + "]  ";
         }
-        if (undoRedo->isChanged()) {
+        if (isDirty) {
             title += "*";
         }
 
@@ -2252,7 +2337,7 @@ void Control::updateWindowTitle() {
     this->doc->unlock_shared();
 
     this->win->setDocumentDisplayTitle(title);
-    this->win->syncSersifDirtyUiState(undoRedo->isChanged());
+    this->win->syncSersifDirtyUiState(isDirty);
 
     title += " - Sersif Board";
 
@@ -2386,6 +2471,7 @@ void Control::resetSavedStatus() {
 
     this->undoRedo->documentSaved();
     RecentManager::addRecentFileFilename(filepath);
+    this->lastRecentAddedPath = filepath;
     this->updateWindowTitle();
     this->notifyProjectUiRefresh();
 }
@@ -2592,6 +2678,7 @@ bool Control::flushCurrentWorkspaceSaveSync() {
         }
         if (!isSersifSessionDraftPath(target)) {
             RecentManager::addRecentFileFilename(target);
+            this->lastRecentAddedPath = target;
         }
         this->deleteLastAutosaveFile();
         this->updateWindowTitle();
@@ -2608,12 +2695,26 @@ void Control::onVscodeAutosaveDone(const fs::path& savedTarget) {
     if (this->undoRedo) {
         this->undoRedo->documentSaved();
     }
-    if (!savedTarget.empty() && !isSersifSessionDraftPath(savedTarget)) {
+    if (!savedTarget.empty() && !isSersifSessionDraftPath(savedTarget) && savedTarget != this->lastRecentAddedPath) {
         RecentManager::addRecentFileFilename(savedTarget);
+        this->lastRecentAddedPath = savedTarget;
     }
     this->deleteLastAutosaveFile();
-    this->updateWindowTitle();
-    this->notifyProjectUiRefresh();
+    const bool isDirty = this->undoRedo && this->undoRedo->isChanged();
+    if (this->win) {
+        this->win->syncSersifDirtyUiState(isDirty);
+    }
+    if (!this->secondaryWorkspace && this->win) {
+        fs::path curRefPath;
+        this->doc->lock_shared();
+        curRefPath = !this->doc->getFilepath().empty()     ? this->doc->getFilepath() :
+                     !this->doc->getPdfFilepath().empty()  ? this->doc->getPdfFilepath() :
+                                                             this->activeDraftSessionPath;
+        this->doc->unlock_shared();
+        if (!this->hasLastTitleState || isDirty != this->lastTitleDirty || curRefPath != this->lastTitleRefPath) {
+            this->updateWindowTitle();
+        }
+    }
 }
 
 void Control::openProjectTab(const fs::path& projectPath, std::function<void(bool)> callback, int scrollToPage) {
@@ -3011,6 +3112,63 @@ void Control::closeDocument() {
 void Control::showAbout() {
     auto popup = srb::popup::PopupWindowWrapper<srb::popup::AboutDialog>(this->gladeSearchPath);
     popup.show(GTK_WINDOW(this->win->getWindow()));
+}
+
+void Control::scheduleStartupUpdateCheck() {
+    if (this->secondaryWorkspace || !this->updateCheckService || this->startupUpdateTimeoutId != 0) {
+        return;
+    }
+    this->startupUpdateTimeoutId = g_timeout_add(
+            1500,
+            +[](gpointer data) -> gboolean {
+                auto* ctrl = static_cast<Control*>(data);
+                ctrl->startupUpdateTimeoutId = 0;
+                ctrl->checkForUpdates(false);
+                return G_SOURCE_REMOVE;
+            },
+            this);
+}
+
+void Control::checkForUpdates(bool userInitiated) {
+    if (this->secondaryWorkspace) {
+        if (this->primaryControl) {
+            this->primaryControl->checkForUpdates(userInitiated);
+        }
+        return;
+    }
+    if (!this->updateCheckService) {
+        return;
+    }
+
+    auto token = this->updateCheckService->getAliveToken();
+    this->updateCheckService->checkAsync(
+            userInitiated, [this, token, userInitiated](srb::update::UpdateCheckResult result) {
+                if (!token || !token->load() || this->win == nullptr) {
+                    return;
+                }
+
+                if (result.status == srb::update::UpdateStatus::UpdateAvailable) {
+                    this->win->showUpdateAvailableBanner(result);
+                    return;
+                }
+
+                if (!userInitiated) {
+                    return;
+                }
+
+                GtkWindow* gtkWin = this->getGtkWindow();
+                if (result.status == srb::update::UpdateStatus::UpToDate ||
+                    result.status == srb::update::UpdateStatus::SkippedPrereleaseOrDraft) {
+                    SrbMsgBox::showMessageToUser(
+                            gtkWin, _("Sersif Board is up to date"),
+                            FS(_F("You are running the latest version ({1}).") % result.currentVersion),
+                            GTK_MESSAGE_INFO);
+                } else {
+                    SrbMsgBox::showMessageToUser(
+                            gtkWin, _("Update Check Failed"),
+                            FS(_F("Could not check for updates: {1}") % result.errorMessage), GTK_MESSAGE_WARNING);
+                }
+            });
 }
 
 static void onGtkDemoShown(GObject* proc_object, GAsyncResult* res, gpointer) {
@@ -3503,7 +3661,9 @@ auto Control::getScheduler() const -> SersifScheduler* { return this->scheduler;
 
 auto Control::getWindow() const -> MainWindow* { return this->win; }
 
-auto Control::getGtkWindow() const -> GtkWindow* { return GTK_WINDOW(this->win->getWindow()); }
+auto Control::getGtkWindow() const -> GtkWindow* {
+    return this->win ? GTK_WINDOW(this->win->getWindow()) : nullptr;
+}
 
 void Control::setRotationSnapping(bool enable) {
     settings->setSnapRotation(enable);

@@ -16,6 +16,7 @@
 #include <cstddef>  // for size_t
 #include <memory>   // for unique_ptr
 #include <string>   // for string
+#include <vector>   // for vector
 
 #include <gdk/gdk.h>      // for GdkDragContext, GdkEvent
 #include <glib-object.h>  // for GClosure
@@ -40,6 +41,10 @@ class PdfFloatingToolbox;
 class FloatingToolbox;
 class GladeSearchpath;
 class SersifPdfDockPanel;
+
+namespace srb::update {
+struct UpdateCheckResult;
+}
 
 class Menubar;
 
@@ -138,6 +143,7 @@ public:
     GtkWidget* getSersifCanvasOverlay() const { return sersifCanvasOverlay; }
     void syncCaptureButtonState(bool active);
     void showSersifSettingsModal();
+    void showUpdateAvailableBanner(const srb::update::UpdateCheckResult& result);
 
 private:
     void initBoardWidget();
@@ -210,15 +216,22 @@ private:
     GtkWidget* sersifActiveTabLabel = nullptr;
     std::string sersifActiveTabBaseName;
     int sersifLastDirtyUiState = -1;
+    std::vector<std::string> sersifLastRenderedTabs;
+    std::string sersifLastRenderedActiveTab;
+    bool sersifTabsBarInitialized = false;
     GtkWidget* sersifSidebarRevealer = nullptr;
     GtkWidget* sersifCaptureBtn = nullptr;
     GtkCssProvider* sersifGlobalThemeProvider = nullptr;
+    std::string lastAppliedThemeCssId;
+    std::string lastUnifiedIconsPath;
     bool sersifSyncingPdfBtns = false;
     bool sersifSyncingCaptureBtn = false;
     std::unique_ptr<SersifPdfDockPanel> sersifPdfPanel;
     srb::util::WidgetSPtr sersifPdfPanedWidget;
+    guint pdfPanedResizeTimerId = 0;
     bool pdfPanelVisible = false;
     GtkWidget* sersifCanvasOverlay = nullptr;
+    GtkWidget* updateBanner = nullptr;
 
     // Toolbars
     std::unique_ptr<ToolMenuHandler> toolbar;

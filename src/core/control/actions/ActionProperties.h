@@ -973,6 +973,12 @@ struct ActionProperties<Action::ABOUT> {
     static void callback(GSimpleAction*, GVariant*, Control* ctrl) { ctrl->showAbout(); }
 };
 
+template <>
+struct ActionProperties<Action::CHECK_FOR_UPDATES> {
+    using app_namespace = std::true_type;
+    static void callback(GSimpleAction*, GVariant*, Control* ctrl) { ctrl->checkForUpdates(true); }
+};
+
 
 /** Generic tool config, for the toolbars **/
 template <>

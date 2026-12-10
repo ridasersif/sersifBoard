@@ -39,9 +39,13 @@ void StrokeToolFilledView::on(StrokeToolView::AddPointRequest, const Point& p) {
     srb_assert(!this->pointBuffer.empty());
     Point lastPoint = this->pointBuffer.back();
     this->pointBuffer.emplace_back(p);
-    auto rg = this->getRepaintRange(lastPoint, p);
-    // Add the first point, so that the range covers all the filling changes
+    Range rg(lastPoint.x, lastPoint.y);
+    rg.addPoint(p.x, p.y);
+    // Add the first point, so that the range covers all the filling changes and closing edge
     rg.addPoint(this->filling.firstPoint.x, this->filling.firstPoint.y);
+    const double lastWidth = lastPoint.z == Point::NO_PRESSURE ? this->strokeWidth : lastPoint.z;
+    const double addedWidth = p.z == Point::NO_PRESSURE ? this->strokeWidth : p.z;
+    rg.addPadding(0.5 * std::max({lastWidth, addedWidth, this->strokeWidth}) + 1.0);
     this->parent->flagDirtyRegion(rg);
 }
 

@@ -161,6 +161,13 @@ pkg_check_modules(ExternalModules REQUIRED IMPORTED_TARGET ${pkg-module-spec})
 find_package(ZLIB REQUIRED)
 find_package(Threads REQUIRED)
 
+if (NOT WIN32)
+    pkg_check_modules(LIBCURL IMPORTED_TARGET libcurl)
+    if (TARGET PkgConfig::LIBCURL)
+        message(STATUS "Found libcurl: ${LIBCURL_VERSION}")
+    endif ()
+endif ()
+
 option(ENABLE_AUDIO "Compile with Audio recording/playing support" ON)
 if (ENABLE_AUDIO)
     message(STATUS "Enable Audio support")
@@ -274,11 +281,14 @@ target_link_libraries(external_modules INTERFACE
         $<$<TARGET_EXISTS:qpdf::libqpdf>:qpdf::libqpdf>
         ZLIB::ZLIB
         Threads::Threads
+        $<$<PLATFORM_ID:Windows>:winhttp>
+        $<$<TARGET_EXISTS:PkgConfig::LIBCURL>:PkgConfig::LIBCURL>
         )
 
 target_compile_definitions(external_modules INTERFACE
         GLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_40
         GDK_VERSION_MIN_REQUIRED=GDK_VERSION_3_18
+        $<$<TARGET_EXISTS:PkgConfig::LIBCURL>:HAVE_LIBCURL=1>
         )
 target_link_options(external_modules INTERFACE
         $<$<AND:$<NOT:$<PLATFORM_ID:Windows>>,$<OR:$<CXX_COMPILER_ID:Clang>,$<CXX_COMPILER_ID:GNU>>>:-rdynamic>

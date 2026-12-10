@@ -2,9 +2,9 @@
 # This macro is checked for existence, so defining it as 0 still enables it.
 %undefine __cmake_in_source_build
 
-#This spec file is intended for daily development snapshot release
-%global build_shortcommit {{{ git rev-parse --short HEAD }}}
-%global version_string {{{ git describe --tags --match 'v[0-9]*' | sed -e 's/^v\(.*\)-\([0-9]*\)-g\(.*\)$/\1^\2.g\3/' }}}
+# Standard RPM macros with sensible defaults (overridable via rpmbuild --define)
+%{!?build_shortcommit: %global build_shortcommit unknown}
+%{!?version_string: %global version_string 1.3.8}
 %global _gtest 1
 
 Name:           sersif-board
@@ -14,11 +14,11 @@ Release:        1%{dist}
 Summary:        Handwriting note-taking software with PDF annotation support
 
 License:        GPLv2+
-URL:            https://taalim.sersifacademie.ma/
-VCS:            {{{ git_cwd_vcs }}}
-Source:         {{{ git_cwd_pack }}}
+URL:            https://github.com/ridasersif/sersifBoard
+Source0:        %{name}.tar.gz
 
 BuildRequires:  cmake >= 3.10
+BuildRequires:  ninja-build
 BuildRequires:  desktop-file-utils
 BuildRequires:  fdupes
 BuildRequires:  gcc-c++
@@ -42,6 +42,7 @@ BuildRequires:  pkgconfig(portaudiocpp) >= 12
 BuildRequires:  pkgconfig(sndfile) >= 1.0.25
 BuildRequires:  pkgconfig(zlib)
 BuildRequires:  pkgconfig(gtksourceview-4) >= 4.0
+BuildRequires:  pkgconfig(libcurl)
 Recommends:     texlive-scheme-basic
 Recommends:     texlive-standalone
 Requires:       hicolor-icon-theme
@@ -99,7 +100,7 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/ma.sersifacade
 %files -f %{name}.lang
 %license LICENSE
 %doc README.md AUTHORS
-%{_bindir}/xournalpp-thumbnailer
+%{_bindir}/sersif-board-thumbnailer
 %{_bindir}/SersifBoard
 %{_datadir}/applications/ma.sersifacademie.sersifboard.desktop
 %{_datadir}/icons/hicolor/scalable/apps/ma.sersifacademie.sersifboard.svg

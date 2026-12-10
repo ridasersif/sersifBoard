@@ -1,4 +1,4 @@
-# Template for running Ubuntu release jobs
+# Template for running Linux release jobs (DEB, TGZ, AppImage, and RPM)
 
 on:
   workflow_call:
@@ -10,6 +10,9 @@ on:
         type: string
         required: true
       build_appimage:
+        type: boolean
+        default: false
+      build_rpm:
         type: boolean
         default: false
       gcc_version:
@@ -47,17 +50,17 @@ jobs:
     name: Create installer for ${{ inputs.displayed_name }}
     runs-on: ${{ inputs.runner }}
     outputs:
-      link: ${{ steps.publish-packages.outputs.artifact-url }}
+      link: ${{ steps.publish-packages.outputs.artifact-url || steps.publish-rpm-packages.outputs.artifact-url }}
       link_appimage: ${{ steps.publish-appimage.outputs.artifact-url }}
     container:
       image: ${{ inputs.container_image }}
     steps:
       - name: 'Checkout repository'
-        uses: actions/checkout@v6
+        uses: actions/checkout@v4
         with:
           ref: ${{ inputs.head_sha }}
       - name: 'Install dependencies (for AppImage)'
-        if: ${{ inputs.build_appimage }}
+        if: ${{ ! inputs.build_rpm && inputs.build_appimage }}
         # Building the appimage requires extra packages (to add them to the appimage)
         uses: ./.github/actions/install_deps_ubuntu
         with:
@@ -71,12 +74,13 @@ jobs:
             uim-data
             uim-gtk3-immodule
       - name: 'Install dependencies (no AppImage)'
-        if: ${{ ! inputs.build_appimage }}
+        if: ${{ ! inputs.build_rpm && ! inputs.build_appimage }}
         uses: ./.github/actions/install_deps_ubuntu
         with:
           gcc_version: ${{inputs.gcc_version}}
           extra_packages: ${{ inputs.extra_packages }}
       - name: 'Build Sersif Board'
+        if: ${{ ! inputs.build_rpm }}
         uses: ./.github/actions/build
         with:
           build_type: ${{ inputs.build_type }}
@@ -86,7 +90,7 @@ jobs:
           extra_cmake_flags: ${{ inputs.extra_cmake_flags }}
           cmake_commands: '--target package'
       - name: 'Rename assets'
-        if: ${{ inputs.artifact_version_suffix != '' }}
+        if: ${{ ! inputs.build_rpm && inputs.artifact_version_suffix != '' }}
         shell: bash
         run: |
           for f in build/packages/sersif-board-*; do
@@ -100,7 +104,8 @@ jobs:
           done
       - name: 'Publish packages'
         id: publish-packages
-        uses: actions/upload-artifact@v6
+        if: ${{ ! inputs.build_rpm }}
+        uses: actions/upload-artifact@v4
         with:
           name: "Packages ${{ inputs.displayed_name }} ${{ runner.arch }}"
           compression-level: 0
@@ -108,7 +113,7 @@ jobs:
           if-no-files-found: error
       - name: 'Create AppImage'
         id: build-appimage
-        if: ${{ inputs.build_appimage }}
+        if: ${{ ! inputs.build_rpm && inputs.build_appimage }}
         shell: bash
         run: |
           # Build AppImage
@@ -123,10 +128,52 @@ jobs:
         working-directory: ./build
       - name: 'Publish AppImage'
         id: publish-appimage
-        if: ${{ inputs.build_appimage }}
-        uses: actions/upload-artifact@v6
+        if: ${{ ! inputs.build_rpm && inputs.build_appimage }}
+        uses: actions/upload-artifact@v4
         with:
           name: "Linux AppImage ${{ steps.build-appimage.outputs.appimage-arch }} (built on ${{ inputs.displayed_name }})"
           compression-level: 0
           path: "${{github.workspace}}/build/appimage"
+          if-no-files-found: error
+      - name: 'Install RPM build dependencies'
+        if: ${{ inputs.build_rpm }}
+        shell: bash
+        run: |
+          dnf -y install rpm-build cmake ninja-build gcc-c++ gettext git help2man \
+            desktop-file-utils fdupes libappstream-glib tar gzip \
+            'pkgconfig(gtest)' 'pkgconfig(glib-2.0)' 'pkgconfig(gtk+-3.0)' \
+            'pkgconfig(librsvg-2.0)' 'pkgconfig(libxml-2.0)' 'pkgconfig(libqpdf)' \
+            'pkgconfig(libzip)' 'pkgconfig(lua)' 'pkgconfig(poppler-glib)' \
+            'pkgconfig(portaudiocpp)' 'pkgconfig(sndfile)' 'pkgconfig(zlib)' \
+            'pkgconfig(gtksourceview-4)' 'pkgconfig(libcurl)'
+      - name: 'Build RPM packages'
+        if: ${{ inputs.build_rpm }}
+        shell: bash
+        run: |
+          BASE_VER=$(sed -n 's/^[[:space:]]*VERSION[[:space:]]*\([0-9][0-9.]*\).*/\1/p' CMakeLists.txt | head -n1)
+          VER_SUFFIX=$(sed -n 's/^[[:space:]]*set(VERSION_SUFFIX[[:space:]]*"\([^"]*\)").*/\1/p' CMakeLists.txt | head -n1)
+          RAW_SUFFIX="${{ inputs.artifact_version_suffix }}"
+          RPM_SUFFIX="${RAW_SUFFIX//-/.}"
+          RPM_VER="${BASE_VER}${VER_SUFFIX}${RPM_SUFFIX}"
+          SHORTCOMMIT="$(git rev-parse --short HEAD 2>/dev/null || echo unknown)"
+
+          mkdir -p ~/rpmbuild/{BUILD,BUILDROOT,RPMS,SOURCES,SPECS,SRPMS}
+          tar --exclude='./.git' --exclude='./build' --exclude='./build-test' \
+            --transform='s,^\.,sersif-board,' \
+            -czf ~/rpmbuild/SOURCES/sersif-board.tar.gz .
+
+          rpmbuild -bb rpm/fedora/sersifboard.spec \
+            --define "version_string ${RPM_VER}" \
+            --define "build_shortcommit ${SHORTCOMMIT}"
+
+          mkdir -p "${{ github.workspace }}/build/rpm-packages"
+          find ~/rpmbuild/RPMS -type f -name '*.rpm' -exec cp -v {} "${{ github.workspace }}/build/rpm-packages/" \;
+      - name: 'Publish RPM packages'
+        id: publish-rpm-packages
+        if: ${{ inputs.build_rpm }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: "Packages ${{ inputs.displayed_name }} ${{ runner.arch }}"
+          compression-level: 0
+          path: "${{ github.workspace }}/build/rpm-packages"
           if-no-files-found: error

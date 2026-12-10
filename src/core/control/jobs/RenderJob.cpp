@@ -36,6 +36,13 @@ RenderJob::RenderJob(SrbPageView* view): view(view) {}
 auto RenderJob::getSource() -> void* { return this->view; }
 
 void RenderJob::rerenderRectangle(Rectangle<double> const& rect) {
+    {
+        std::lock_guard lock(this->view->drawingMutex);
+        if (!view->buffer.isInitialized()) {
+            SRB_CPP20_UNLIKELY return;
+        }
+    }
+
     /**
      * Padding seems to be necessary to prevent artefacts of most strokes.
      * These artefacts are most pronounced when using the stroke deletion
@@ -46,10 +53,19 @@ void RenderJob::rerenderRectangle(Rectangle<double> const& rect) {
 
     Range maskRange(rect);
     maskRange.addPadding(RENDER_PADDING);
+    const Range pageRange(0, 0, view->page->getWidth(), view->page->getHeight());
+    maskRange = maskRange.intersect(pageRange);
+    if (!maskRange.isValid() || maskRange.empty()) {
+        return;
+    }
+
     srb::view::Mask newMask(view->boardView->getDpiScaleFactor(), maskRange, view->boardView->getZoom(),
                             CAIRO_CONTENT_COLOR_ALPHA);
 
     renderToBuffer(newMask.get());
+    if (cairo_t* mcr = newMask.get()) {
+        cairo_surface_flush(cairo_get_target(mcr));
+    }
 
     std::lock_guard lock(this->view->drawingMutex);
     if (!view->buffer.isInitialized()) {
@@ -75,6 +91,9 @@ void RenderJob::run() {
                                 CAIRO_CONTENT_COLOR_ALPHA);
 
         renderToBuffer(newMask.get());
+        if (cairo_t* mcr = newMask.get()) {
+            cairo_surface_flush(cairo_get_target(mcr));
+        }
         {
             std::lock_guard lock(this->view->drawingMutex);
             std::swap(this->view->buffer, newMask);

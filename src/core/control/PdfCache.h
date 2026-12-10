@@ -59,6 +59,15 @@ public:
 
     void setMaxSize(size_t newSize);
 
+    void setMaxMemoryBytes(size_t maxBytes);
+    size_t getMaxMemoryBytes() const;
+    size_t getCurrentMemoryBytes() const;
+    size_t getEntryCount() const;
+    void clear();
+
+    void setMinRenderZoom(double minZoom);
+    void setMaxRenderZoom(double maxZoom);
+
     void updateSettings(Settings* settings);
 
     /**
@@ -76,18 +85,24 @@ private:
      * @brief Look up for a cache entry for the page with number pdfPgeNo in the PDF.
      */
     const PdfCacheEntry* lookup(size_t pdfPageNo) const;
+    PdfCacheEntry* lookupAndPromote(size_t pdfPageNo);
+    void setMaxSizeUnlocked(size_t newSize);
     /**
      * @brief Push a cache entry
      */
-    const PdfCacheEntry* cache(SrbPdfPageSPtr popplerPage, srb::view::Mask&& buffer);
+    const PdfCacheEntry* cache(SrbPdfPageSPtr popplerPage, srb::view::Mask&& buffer, size_t memoryBytes);
 
 private:
     SrbPdfDocument pdfDocument;
 
-    std::mutex renderMutex;
+    mutable std::mutex renderMutex;
 
     std::deque<std::unique_ptr<PdfCacheEntry>> data;
     decltype(data)::size_type maxSize = 0;
+    size_t maxMemoryBytes = 128ULL * 1024ULL * 1024ULL;
+    size_t currentMemoryBytes = 0;
 
-    double zoomRefreshThreshold;
+    double zoomRefreshThreshold = 5.0;
+    double minRenderZoom = 1.0;
+    double maxRenderZoom = 4.0;
 };

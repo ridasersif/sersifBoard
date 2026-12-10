@@ -2,14 +2,27 @@ name: Create Release
 
 on:
   workflow_dispatch:
-    # Triggers a nightly release
+    inputs:
+      release_type:
+        description: 'Release type (nightly or release)'
+        required: true
+        default: 'nightly'
+        type: choice
+        options:
+          - nightly
+          - release
+      tag:
+        description: 'Release tag (e.g. v1.3.8+sersif, used when release_type is release)'
+        required: false
+        default: ''
+        type: string
   push:
-    # Triggers a release draft whenever we push a new version tag
+    # Triggers a published release whenever we push a new version tag
     tags:
-      - 'v[0-9]+.[0-9]+.[0-9]+'
+      - 'v[0-9]*.[0-9]*.[0-9]*'
   schedule:
     # Nightly release every night...
-    - cron: "12 1 * * *"  # Once a day, at 1:12 am UTC (arbitrary but avoids CI load picks on round hours)
+    - cron: "12 1 * * *"  # Once a day, at 1:12 am UTC (arbitrary but avoids CI load peaks on round hours)
 
 env:
   build-targets-json: '.github/available-build-targets.json'
@@ -31,50 +44,74 @@ jobs:
       release_name: ${{ steps.parse.outputs.release-name }}
       tag: ${{ steps.parse.outputs.tag }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v4
         with:  # Get the build targets
           sparse-checkout: '${{ env.build-targets-json }}'
           sparse-checkout-cone-mode: false
       - name: 'Parse targets list and setup version string'
         id: parse
-        uses: actions/github-script@v8
+        uses: actions/github-script@v7
+        env:
+          INPUT_RELEASE_TYPE: ${{ inputs.release_type }}
+          INPUT_TAG: ${{ inputs.tag }}
         with:
           script: |
-            const available_targets = require('${{ env.build-targets-json }}')
+            const path = require('path')
+            const available_targets = require(path.join(process.env.GITHUB_WORKSPACE, '${{ env.build-targets-json }}'))
 
             core.setOutput('linux_builds', Object.values(available_targets.linux_targets))
             core.setOutput('macos_builds', Object.values(available_targets.macos_targets))
             core.setOutput('windows_builds', Object.values(available_targets.windows_targets))
 
-            if ( "${{ github.event_name }}" === 'push' && "${{ github.ref_type }}" === 'tag' ) {
+            if ("${{ github.event_name }}" === 'push' && "${{ github.ref_type }}" === 'tag') {
               // The run was triggered by a tag being pushed
-              core.setOutput('tag', "${{ github.ref_name }}")
+              const tag = "${{ github.ref_name }}"
+              core.setOutput('tag', tag)
               core.setOutput('should_run', 'true')
-              const release_name = "Sersif Board " + "${{ github.ref_name }}".substring(1)  // Remove the v
+              const release_name = "Sersif Board " + tag.replace(/^v/, '')
               core.setOutput('release-name', release_name)
               console.log("Building artifacts for release of " + release_name)
-            } else if ( "${{ github.ref_name }}" === "${{ env.nightly-build-branch }}" ) {
-              // Nightly build - Check that the 'nightly' tag is not on the latest commit already
-              const ref = await github.rest.git.getRef({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                ref: 'tags/nightly'
-              })
-              if ( ref.data && ref.data.object ) {
-                if ( ref.data.object.sha != context.sha ) {
-                  // New commits have been pushed since last nightly release
-                  const now = new Date()
-                  const artifact_version_suffix = "-nightly-" + now.toISOString().slice(0,10).replace(/-/g,"")
-                  core.setOutput('artifact_version_suffix', artifact_version_suffix)
-                  core.setOutput('tag', 'nightly')
-                  core.setOutput('should_run', 'true')
-                  core.setOutput('release-name', "Automated nightly build")
-                  console.log("Triggering nightly build")
-                } else {
-                  console.log("No changes since last nightly build")
+            } else if ("${{ github.event_name }}" === 'workflow_dispatch' && process.env.INPUT_RELEASE_TYPE === 'release') {
+              const tag = (process.env.INPUT_TAG || '').trim()
+              if (!tag) {
+                core.setFailed('Input "tag" is required when release_type is "release"')
+                return
+              }
+              core.setOutput('tag', tag)
+              core.setOutput('should_run', 'true')
+              const release_name = "Sersif Board " + tag.replace(/^v/, '')
+              core.setOutput('release-name', release_name)
+              console.log("Building artifacts for manual release of " + release_name)
+            } else if ("${{ github.ref_name }}" === "${{ env.nightly-build-branch }}" || "${{ github.event_name }}" === 'workflow_dispatch' || "${{ github.event_name }}" === 'schedule') {
+              // Nightly build - check if the 'nightly' tag exists and whether HEAD has moved
+              let existingNightlySha = null
+              try {
+                const ref = await github.rest.git.getRef({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  ref: 'tags/nightly'
+                })
+                if (ref.data && ref.data.object) {
+                  existingNightlySha = ref.data.object.sha
                 }
+              } catch (err) {
+                if (err.status === 404) {
+                  console.log("Nightly tag does not exist yet; will create it on publish")
+                } else {
+                  throw err
+                }
+              }
+
+              if (!existingNightlySha || existingNightlySha !== context.sha || "${{ github.event_name }}" === 'workflow_dispatch') {
+                const now = new Date()
+                const artifact_version_suffix = "-nightly-" + now.toISOString().slice(0,10).replace(/-/g,"")
+                core.setOutput('artifact_version_suffix', artifact_version_suffix)
+                core.setOutput('tag', 'nightly')
+                core.setOutput('should_run', 'true')
+                core.setOutput('release-name', "Automated nightly build")
+                console.log("Triggering nightly build")
               } else {
-                core.setFailed('Failed to retrieve nightly tag information')
+                console.log("No changes since last nightly build")
               }
             } else {
               core.setFailed('Run does not match triggering parameters')
@@ -101,7 +138,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v6
+      - uses: actions/download-artifact@v4
         with:
           merge-multiple: true
           path: ${{ github.workspace }}/artifacts
@@ -112,27 +149,41 @@ jobs:
         working-directory: ${{ github.workspace }}/artifacts
       - name: "Update tag and prepare body (Nightly builds)"
         if: ${{ needs.prepare.outputs.tag == 'nightly' }}
-        uses: actions/github-script@v8
+        uses: actions/github-script@v7
         with:
           script: |
-            github.rest.git.updateRef({  // Move the nightly tag forward
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              ref: 'tags/nightly',
-              sha: context.sha
-            });
+            try {
+              await github.rest.git.updateRef({  // Move the nightly tag forward
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                ref: 'tags/nightly',
+                sha: context.sha,
+                force: true
+              })
+            } catch (err) {
+              if (err.status === 404 || err.status === 422) {
+                await github.rest.git.createRef({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  ref: 'refs/tags/nightly',
+                  sha: context.sha
+                })
+              } else {
+                throw err
+              }
+            }
             const commits = await github.rest.repos.listCommits({  // Get the last 15 commits
               owner: context.repo.owner,
               repo: context.repo.repo,
               per_page: 15
             });
-            var body="Automated nightly build\n\nLast changes:"
-            for (c of commits.data) {
+            var body = "Automated nightly build\n\nLast changes:"
+            for (const c of commits.data) {
               body += "\n* " + c.sha.slice(0,10) + " " + c.commit.message.split("\n")[0]
             }
             core.exportVariable('body', body)
       - name: Pull changelog
-        uses: actions/checkout@v6
+        uses: actions/checkout@v4
         if: ${{ needs.prepare.outputs.tag != 'nightly' }}
         with:  # Get the changelog
           sparse-checkout: 'debian/changelog'
@@ -143,7 +194,7 @@ jobs:
         run: |
           {
             echo 'body<<EOF'
-            echo "This is a new minor version of Sersif Board with bug fixes and improvements from the community."
+            echo "This is a new release of Sersif Board."
             sed -n '/^sersif-board ([^)]*).*/,/^ -- .*/{ /^sersif-board .*/! { /^ -- .*/ q;p } }' changelog/debian/changelog
             echo "See https://github.com/ridasersif/sersifBoard/blob/${{ needs.prepare.outputs.tag }}/CHANGELOG.md for a more detailed list of changes."
             echo EOF
@@ -153,13 +204,13 @@ jobs:
           artifacts: "${{ github.workspace }}/artifacts/*"
           prerelease: ${{ needs.prepare.outputs.tag == 'nightly' }}
           allowUpdates: true
-          draft: true
-          omitDraftDuringUpdate: true
+          draft: false
+          omitDraftDuringUpdate: false
           generateReleaseNotes: false
           name: ${{ needs.prepare.outputs.release_name }}
           body: ${{ env.body }}
           removeArtifacts: true
           replacesArtifacts: true
-          updateOnlyUnreleased: true
+          updateOnlyUnreleased: false
           artifactErrorsFailBuild: true
           tag: ${{ needs.prepare.outputs.tag }}

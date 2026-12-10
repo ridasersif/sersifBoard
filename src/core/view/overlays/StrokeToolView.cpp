@@ -1,5 +1,6 @@
 #include "StrokeToolView.h"
 
+#include <algorithm>
 #include <functional>
 #include <memory>
 #include <numeric>
@@ -29,12 +30,13 @@ bool StrokeToolView::isViewOf(const OverlayBase* overlay) const { return overlay
 
 void StrokeToolView::draw(cairo_t* cr) const {
 
-    std::vector<Point> pts = this->flushBuffer();
+    this->flushBufferTo(this->drawScratch);
+    const std::vector<Point>& pts = this->drawScratch;
     if (pts.empty()) {
         // The input sequence has probably been cancelled. This view should soon be deleted
         return;
     }
-    // pts.front() is the last point we painted on the mask during the last iteration (see flushBuffer())
+    // pts.front() is the last point we painted on the mask during the last iteration (see flushBufferTo())
 
     if (!mask.isInitialized()) {
         // Initialize the mask on first call
@@ -47,6 +49,8 @@ void StrokeToolView::draw(cairo_t* cr) const {
             return;
         }
     }
+
+    this->expandDrawnRange(pts);
 
     srb::util::CairoSaveGuard saveGuard(cr);
     cairo_set_operator(cr, this->cairoOp);
@@ -75,6 +79,17 @@ void StrokeToolView::draw(cairo_t* cr) const {
         this->drawDot(this->mask.get(), pts.back());
     }
 
+    if (this->drawnRange.isValid()) {
+        double cx1 = 0.0, cy1 = 0.0, cx2 = 0.0, cy2 = 0.0;
+        cairo_clip_extents(cr, &cx1, &cy1, &cx2, &cy2);
+        if (cx1 < this->drawnRange.minX || cy1 < this->drawnRange.minY || cx2 > this->drawnRange.maxX ||
+            cy2 > this->drawnRange.maxY) {
+            cairo_rectangle(cr, this->drawnRange.minX, this->drawnRange.minY, this->drawnRange.getWidth(),
+                            this->drawnRange.getHeight());
+            cairo_clip(cr);
+        }
+    }
+
     this->mask.blitTo(cr);
 }
 
@@ -93,7 +108,7 @@ void StrokeToolView::on(StrokeToolView::ThickenFirstPointRequest, double newWidt
     srb_assert(p.z <= newWidth);  // Thicken means thicken
     p.z = newWidth;
     Range rg = Range(p.x, p.y);
-    rg.addPadding(0.5 * newWidth);
+    rg.addPadding(0.5 * newWidth + 1.0);
     this->parent->flagDirtyRegion(rg);
 }
 
@@ -107,6 +122,7 @@ void StrokeToolView::on(StrokeToolView::StrokeReplacementRequest, const Stroke& 
         // only wipe mask it actually exists (the view has already been drawn at least once)
         this->mask.wipe();
     }
+    this->drawnRange = Range();
     this->pointBuffer = newStroke.getPointVector();
     this->dashOffset = 0;
     this->strokeWidth = newStroke.getWidth();
@@ -119,10 +135,12 @@ void StrokeToolView::deleteOn(StrokeToolView::FinalizationRequest, const Range& 
 }
 
 auto StrokeToolView::getRepaintRange(const Point& lastPoint, const Point& addedPoint) const -> Range {
-    const double width = lastPoint.z == Point::NO_PRESSURE ? this->strokeWidth : lastPoint.z;
+    const double lastWidth = lastPoint.z == Point::NO_PRESSURE ? this->strokeWidth : lastPoint.z;
+    const double addedWidth = addedPoint.z == Point::NO_PRESSURE ? this->strokeWidth : addedPoint.z;
+    const double width = std::max(lastWidth, addedWidth);
     Range rg(lastPoint.x, lastPoint.y);
     rg.addPoint(addedPoint.x, addedPoint.y);
-    rg.addPadding(0.5 * width);
+    rg.addPadding(0.5 * width + 1.0);
     return rg;
 }
 
@@ -134,12 +152,35 @@ void StrokeToolView::drawDot(cairo_t* cr, const Point& p) const {
     cairo_stroke(cr);
 }
 
+void StrokeToolView::flushBufferTo(std::vector<Point>& out) const {
+    out.clear();
+    std::swap(this->pointBuffer, out);
+    if (!out.empty()) {
+        // Keep the last point in the buffer - to be used in the next iteration
+        if (this->pointBuffer.capacity() < 8) {
+            this->pointBuffer.reserve(8);
+        }
+        this->pointBuffer.emplace_back(out.back());
+    }
+}
+
+void StrokeToolView::expandDrawnRange(const std::vector<Point>& pts) const {
+    double maxW = this->strokeWidth;
+    Range segRg;
+    for (const auto& p: pts) {
+        segRg.addPoint(p.x, p.y);
+        if (p.z != Point::NO_PRESSURE && p.z > maxW) {
+            maxW = p.z;
+        }
+    }
+    if (segRg.isValid()) {
+        segRg.addPadding(0.5 * maxW + 1.0);
+        this->drawnRange = this->drawnRange.unite(segRg);
+    }
+}
+
 std::vector<Point> StrokeToolView::flushBuffer() const {
     std::vector<Point> pts;
-    std::swap(this->pointBuffer, pts);
-    if (!pts.empty()) {
-        // Keep the last point in the buffer - to be used in the next iteration
-        this->pointBuffer.emplace_back(pts.back());
-    }
+    this->flushBufferTo(pts);
     return pts;
 }

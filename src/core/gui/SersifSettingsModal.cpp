@@ -528,6 +528,7 @@ struct ModalSessionState {
     GtkWidget* swTitleFilepath = nullptr;
     GtkWidget* swTitlePageNum = nullptr;
     GtkWidget* swPageShadow = nullptr;
+    GtkWidget* swCheckForUpdates = nullptr;
 
     // Tab 2: Stylus & Input widgets
     std::array<GtkWidget*, 4> stabilizerPresetBtns{};
@@ -726,6 +727,9 @@ void commitModalSettings(ModalSessionState* state) {
     }
     if (state->swPageShadow) {
         settings->setShowPageShadow(gtk_switch_get_active(GTK_SWITCH(state->swPageShadow)) == TRUE);
+    }
+    if (state->swCheckForUpdates) {
+        settings->setCheckForUpdatesOnStartup(gtk_switch_get_active(GTK_SWITCH(state->swCheckForUpdates)) == TRUE);
     }
     if (state->languageConfig) {
         state->languageConfig->saveSettings();
@@ -1463,6 +1467,28 @@ void SersifSettingsModal::show(GtkWindow* parent, Control* control,
     state->languageConfig = std::make_unique<LanguageConfigGui>(GTK_BOX(langBox), settings);
     gtk_box_append(GTK_BOX(langCard), makeLabeledRow(_("Interface Language (restart to apply)"), langBox));
     gtk_box_append(GTK_BOX(themesPage), langCard);
+
+    GtkWidget* updateCard = gtk_box_new(GTK_ORIENTATION_VERTICAL, 10);
+    gtk_widget_add_css_class(updateCard, "sersif-modal-card");
+    gtk_box_append(GTK_BOX(updateCard),
+                   makeSwitchRow(_("Automatically check for updates on startup"), nullptr,
+                                 settings->isCheckForUpdatesOnStartup(), nullptr, &state->swCheckForUpdates));
+    GtkWidget* checkUpdatesBtn = gtk_button_new_with_label(_("Check for Updates Now"));
+    gtk_widget_set_can_focus(checkUpdatesBtn, FALSE);
+    gtk_widget_set_halign(checkUpdatesBtn, GTK_ALIGN_START);
+    gtk_widget_add_css_class(checkUpdatesBtn, "sersif-modal-cfg-btn");
+    g_signal_connect(checkUpdatesBtn, "clicked",
+                     G_CALLBACK(+[](GtkButton*, gpointer d) {
+                         auto* st = static_cast<ModalSessionState*>(d);
+                         Control* c = st ? st->control : nullptr;
+                         commitAndCloseModal(st);
+                         if (c) {
+                             c->checkForUpdates(true);
+                         }
+                     }),
+                     state);
+    gtk_box_append(GTK_BOX(updateCard), checkUpdatesBtn);
+    gtk_box_append(GTK_BOX(themesPage), updateCard);
 
     gtk_stack_add_named(GTK_STACK(stack), themesPage, "themes");
 

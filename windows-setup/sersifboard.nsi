@@ -104,9 +104,19 @@ Var StartMenuFolder
 Section "" SecUninstallPrevious
 	ReadRegStr $R0 SHCTX "Software\SersifBoard" ""
 	${If} $R0 != ""
-        DetailPrint "Removing previous version located at $R0"
-		ExecWait '"$R0\Uninstall.exe /S"'
-    ${EndIf}
+		StrCpy $R1 $R0 1
+		${If} $R1 == '"'
+			StrCpy $R0 $R0 "" 1
+		${EndIf}
+		StrCpy $R1 $R0 1 -1
+		${If} $R1 == '"'
+			StrCpy $R0 $R0 -1
+		${EndIf}
+		${If} ${FileExists} "$R0\Uninstall.exe"
+			DetailPrint "Removing previous version located at $R0"
+			ExecWait '"$R0\Uninstall.exe" /S'
+		${EndIf}
+	${EndIf}
 SectionEnd
 
 ;-------------------------------
@@ -231,7 +241,7 @@ Section "Sersif Board" SecSersifBoard
 	SetOutPath "$INSTDIR"
 
 	; Files to put into the setup
-	File /r ${SETUP_DIR}\*
+	File /r "${SETUP_DIR}\*"
 
 	; Set install information
 	WriteRegStr SHCTX "Software\SersifBoard" "" '"$INSTDIR"'
@@ -334,6 +344,7 @@ Section "Uninstall"
 
 	; Remove files
 	RMDir /r "$INSTDIR\bin"
+	RMDir /r "$INSTDIR\etc"
 	RMDir /r "$INSTDIR\lib"
 	RMDir /r "$INSTDIR\share"
 	RMDir /r "$INSTDIR\ui"

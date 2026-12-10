@@ -102,6 +102,7 @@ constexpr const char* ACTION_NAMES[] = {  // Action to string conversion map
         "help",
         "demo",
         "about",
+        "check-for-updates",
         "tool-size",
         "tool-fill",
         "tool-fill-opacity",

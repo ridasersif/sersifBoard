@@ -181,3 +181,33 @@ TEST(SettingsTest, legacyDarkAndUnknownThemeNormalizeToEclipse) {
         EXPECT_EQ(loaded.getSersifTheme(), "eclipse");
     }
 }
+
+TEST(SettingsTest, checkForUpdatesOnStartupRoundTrip) {
+    const fs::path outPath = fs::temp_directory_path() / "sersifboard-update-check-setting.xml";
+    TempFileGuard guard{outPath};
+    if (fs::exists(outPath)) {
+        fs::remove(outPath);
+    }
+
+    {
+        Settings settings(outPath);
+        EXPECT_TRUE(settings.isCheckForUpdatesOnStartup());
+        settings.setCheckForUpdatesOnStartup(false);
+        EXPECT_FALSE(settings.isCheckForUpdatesOnStartup());
+        settings.save();
+    }
+
+    {
+        Settings loaded(outPath);
+        ASSERT_TRUE(loaded.load());
+        EXPECT_FALSE(loaded.isCheckForUpdatesOnStartup());
+        loaded.setCheckForUpdatesOnStartup(true);
+        loaded.save();
+    }
+
+    {
+        Settings reloaded(outPath);
+        ASSERT_TRUE(reloaded.load());
+        EXPECT_TRUE(reloaded.isCheckForUpdatesOnStartup());
+    }
+}

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("color-scheme") ?? "light dark";
+    } catch {}
+  </script>
+  <title>Sersif Board — Interactive Whiteboard &amp; Scientific Teaching Studio</title>
+  <meta name="description" content="Sersif Board is a fast, modern, cross-platform interactive whiteboard, scientific teaching studio, and PDF annotation suite developed by Rida Sersif.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/sersifboard-logo.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/site.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+    <div class="container header-inner">
+      <a class="site-logo" href="index.html">
+        <img src="assets/img/sersifboard-logo.svg" alt="" width="32" height="32">
+        <span>Sersif Board</span>
+      </a>
+
+      <div class="header-controls">
+        <nav class="site-nav" aria-label="Primary">
+          <button
+            class="menu-button"
+            type="button"
+            popovertarget="site-menu"
+            popovertargetaction="toggle"
+            aria-controls="site-menu"
+          >
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="4" y1="6" x2="20" y2="6"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="18" x2="20" y2="18"></line>
+            </svg>
+            <span>Menu</span>
+          </button>
+
+          <ul id="site-menu" class="site-menu" popover="auto">
+            <li><a href="index.html" aria-current="page">Overview</a></li>
+            <li><a href="getting-started.html">Getting Started</a></li>
+            <li><a href="building.html">Building &amp; License</a></li>
+            <li><a href="https://github.com/ridasersif/sersifBoard/releases">Releases</a></li>
+          </ul>
+        </nav>
+
+        <button class="theme-toggle" type="button" data-theme-toggle>
+          <span class="theme-label-dark">Dark theme</span>
+          <span class="theme-label-light">Light theme</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">Version 1.3.8+sersif · GNU GPLv2+</span>
+          <h1>Interactive Whiteboard &amp; Scientific Teaching Studio</h1>
+          <p class="lead">
+            Engineered in C++20 and GTK3 for Windows, Linux, and macOS, <strong>Sersif Board</strong> delivers low-latency stylus ink, split PDF docking, native <code>.srb</code> boards, and six studio themes built for classrooms and live lectures.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://github.com/ridasersif/sersifBoard/releases">Download Latest Release</a>
+            <a class="btn btn-secondary" href="getting-started.html">Read Getting Started Guide</a>
+          </div>
+          <p class="muted">
+            Developed by <strong>Rida Sersif</strong> (2026) for <strong>Sersif Académie</strong> · Built upon Xournal++ &amp; Xournal.
+          </p>
+        </div>
+
+        <figure class="hero-shot">
+          <img
+            src="assets/img/main.png"
+            alt="Sersif Board main studio workspace showing drawing tools, sidebar previews, and canvas"
+            width="1194"
+            height="980"
+            fetchpriority="high"
+          >
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="downloads">
+      <div class="container">
+        <h2>Cross-Platform Releases</h2>
+        <p>
+          Automated GitHub Actions workflows build and publish native packages on <a href="https://github.com/ridasersif/sersifBoard/releases">GitHub Releases</a> for every supported desktop operating system.
+        </p>
+
+        <div class="grid-cards">
+          <article class="card">
+            <h3>Windows (x64)</h3>
+            <p>
+              Install cleanly with the <strong>NSIS Setup Installer</strong> (<code>sersif-board-*-windows-setup-*.exe</code>) or run zero-install from the <strong>Portable ZIP</strong> (<code>sersif-board-*-windows-portable-*.zip</code>), complete with GTK3 runtime and translations.
+            </p>
+            <p><a href="getting-started.html#install-windows">Windows installation steps</a></p>
+          </article>
+
+          <article class="card">
+            <h3>Linux (x86_64 &amp; ARM64)</h3>
+            <p>
+              Available as a universal <strong>AppImage</strong> (<code>sersif-board-*.AppImage</code>), Debian/Ubuntu <strong><code>.deb</code></strong> (<code>sersif-board-*.deb</code>), and Fedora <strong><code>.rpm</code></strong> (<code>sersif-board-*.rpm</code>) with desktop integration for <code>.srb</code> files.
+            </p>
+            <p><a href="getting-started.html#install-linux">Linux installation steps</a></p>
+          </article>
+
+          <article class="card">
+            <h3>macOS</h3>
+            <p>
+              Packaged as a self-contained <strong><code>.dmg</code></strong> disk image (<code>sersif-board-*-macOS-*.dmg</code>) bundling <code>SersifBoard.app</code> with pressure-sensitive stylus and HiDPI Retina rendering.
+            </p>
+            <p><a href="getting-started.html#install-macos">macOS installation steps</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="features">
+      <div class="container">
+        <h2>Studio Capabilities</h2>
+        <p>
+          Designed for teachers, researchers, and students who need crisp handwriting, mathematical tools, and seamless PDF workflows without sluggish web wrappers.
+        </p>
+
+        <div class="grid-cards">
+          <article class="card">
+            <h3>Native <code>.srb</code> Format</h3>
+            <p>
+              Compact gzipped XML format (<code>&lt;sersifboard&gt;</code>, MIME <code>application/x-srb</code>) with companion <code>.srb.bg.pdf</code> backgrounds, autosave, and full compatibility with <code>.xopp</code> and <code>.xoj</code> files.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>6 Built-In Studio Themes</h3>
+            <p>
+              Switch live between six cohesive color palettes styled across headerbars, toolbars, sidebars, and modals:
+            </p>
+            <ul class="theme-swatches">
+              <li class="theme-pill"><span class="swatch-dot swatch-eclipse" aria-hidden="true"></span>Eclipse</li>
+              <li class="theme-pill"><span class="swatch-dot swatch-light" aria-hidden="true"></span>Light</li>
+              <li class="theme-pill"><span class="swatch-dot swatch-ocean" aria-hidden="true"></span>Ocean</li>
+              <li class="theme-pill"><span class="swatch-dot swatch-forest" aria-hidden="true"></span>Forest</li>
+              <li class="theme-pill"><span class="swatch-dot swatch-sand" aria-hidden="true"></span>Sand</li>
+              <li class="theme-pill"><span class="swatch-dot swatch-lavender" aria-hidden="true"></span>Lavender</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Split PDF Dock &amp; Crop Transfer</h3>
+            <p>
+              Dock reference PDFs side-by-side next to your board, crop any exercise or diagram region, and send it smoothly onto the active canvas.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Scientific &amp; Geometry Tools</h3>
+            <p>
+              Interactive set-square and compass instruments, geometric shapes, coordinate grids, LaTeX formula editor, and audio-synchronized notes.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Automatic Update Checks</h3>
+            <p>
+              Optional startup background checks and on-demand manual checks via <strong>Help → Check for Updates...</strong> notify you with a direct link whenever a new GitHub Release is published.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>100% Core UI Localization</h3>
+            <p>
+              Complete 100% UI translations in <strong>English</strong> (<code>en</code>/<code>en_GB</code>), <strong>Français</strong> (<code>fr</code>), <strong>Español</strong> (<code>es</code>), and <strong>العربية</strong> (<code>ar</code>), alongside 35+ community languages.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="container">
+        <h2>Interface Previews</h2>
+        <p>
+          Explore Sersif Board across desktop platforms, customizable toolbars, layer controls, and scientific backgrounds.
+        </p>
+
+        <div class="grid-gallery">
+          <figure class="gallery-figure">
+            <img
+              src="assets/img/main-win.png"
+              alt="Sersif Board running on Windows with studio toolbar and canvas"
+              width="1280"
+              height="800"
+              loading="lazy"
+            >
+            <figcaption>Sersif Board on Windows with native GTK3 studio styling.</figcaption>
+          </figure>
+
+          <figure class="gallery-figure">
+            <img
+              src="assets/img/main-mac.png"
+              alt="Sersif Board running on macOS with document view"
+              width="1280"
+              height="800"
+              loading="lazy"
+            >
+            <figcaption>Sersif Board on macOS supporting Retina displays and stylus tablets.</figcaption>
+          </figure>
+
+          <figure class="gallery-figure">
+            <img
+              src="assets/img/background.png"
+              alt="Background paper template selector showing ruled, graph, and dotted layouts"
+              width="1410"
+              height="753"
+              loading="lazy"
+            >
+            <figcaption>Ruled, graph, dotted, isometric, and custom page backgrounds.</figcaption>
+          </figure>
+
+          <figure class="gallery-figure">
+            <img
+              src="assets/img/layer.png"
+              alt="Layer management sidebar controlling visibility and active drawing layer"
+              width="1092"
+              height="1070"
+              loading="lazy"
+            >
+            <figcaption>Independent drawing layers for solutions, overlays, and PDF annotations.</figcaption>
+          </figure>
+
+          <figure class="gallery-figure">
+            <img
+              src="assets/img/toolbar.png"
+              alt="Customizable studio toolbar layout and color palette controls"
+              width="1199"
+              height="944"
+              loading="lazy"
+            >
+            <figcaption>Customizable emoji-style studio toolbars crafted for classroom clarity.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="mt-0">
+          <strong>Sersif Board</strong> — Copyright © 2026 Rida Sersif (<a href="https://taalim.sersifacademie.ma/">Sersif Académie</a>).
+        </p>
+        <p class="mt-0">
+          Licensed under GNU GPLv2+. Built upon the open-source Xournal++ and Xournal projects.
+        </p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="getting-started.html">Getting Started</a></li>
+        <li><a href="building.html">Building &amp; License</a></li>
+        <li><a href="https://github.com/ridasersif/sersifBoard">GitHub Repository</a></li>
+        <li><a href="https://github.com/ridasersif/sersifBoard/issues">Report Issue</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

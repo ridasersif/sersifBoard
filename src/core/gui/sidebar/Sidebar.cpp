@@ -101,6 +101,9 @@ void Sidebar::initTabs(GtkWidget* sidebarContents) {
         i++;
     }
 
+    this->sidebarPanelVisible = this->control && this->control->getSettings() ?
+                                        this->control->getSettings()->isSidebarVisible() :
+                                        true;
     updateVisibleTabs();
 }
 
@@ -163,6 +166,14 @@ void Sidebar::onSidebarVisibilityChanged(bool visible) {
         gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(this->actPagesBtn), visible && (this->currentTabIdx >= 1));
     }
     this->syncingActivityBtns = false;
+
+    if (this->currentTabIdx < this->tabs.size()) {
+        if (visible) {
+            this->tabs[this->currentTabIdx]->enableSidebar();
+        } else {
+            this->tabs[this->currentTabIdx]->disableSidebar();
+        }
+    }
 }
 
 void Sidebar::setSelectedTab(size_t tab) {
@@ -185,7 +196,11 @@ void Sidebar::setSelectedTab(size_t tab) {
             if (i >= 1) {
                 this->lastPagesTabIdx = i;
             }
-            t->enableSidebar();
+            if (this->sidebarPanelVisible) {
+                t->enableSidebar();
+            } else {
+                t->disableSidebar();
+            }
         } else {
             t->disableSidebar();
             gtk_widget_hide(t->getWidget());
@@ -216,7 +231,7 @@ void Sidebar::setSelectedTab(size_t tab) {
     }
 
     this->syncingActivityBtns = false;
-    if (this->visibleTab) {
+    if (this->visibleTab && this->sidebarPanelVisible) {
         g_idle_add(
                 [](gpointer data) -> gboolean {
                     Sidebar* sidebar = static_cast<Sidebar*>(data);
@@ -288,7 +303,10 @@ auto Sidebar::getControl() -> Control* { return this->control; }
 
 void Sidebar::documentChanged(DocumentChangeType type) {
     if (type == DOCUMENT_CHANGE_CLEARED || type == DOCUMENT_CHANGE_COMPLETE || type == DOCUMENT_CHANGE_PDF_BOOKMARKS) {
-        updateVisibleTabs();
+        this->sidebarPanelVisible = this->control && this->control->getSettings() ?
+                                        this->control->getSettings()->isSidebarVisible() :
+                                        true;
+    updateVisibleTabs();
     }
 }
 
@@ -296,7 +314,10 @@ SidebarTabButton::SidebarTabButton(Sidebar* sidebar, size_t index, AbstractSideb
         sidebar(sidebar), index(index), page(page) {}
 
 void Sidebar::layout() {
-    for (auto&& tab: this->tabs) {
-        tab->layout();
+    if (!this->sidebarPanelVisible) {
+        return;
+    }
+    if (this->currentTabIdx < this->tabs.size()) {
+        this->tabs[this->currentTabIdx]->layout();
     }
 }

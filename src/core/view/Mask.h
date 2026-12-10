@@ -86,6 +86,8 @@ private:
     srb::util::CairoSPtr cr;
     int xOffset = 0;
     int yOffset = 0;
+    int width = 0;
+    int height = 0;
     double zoom = 1.0;
 };
 };  // namespace srb::view

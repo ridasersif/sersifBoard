@@ -1,0 +1,42 @@
+name: 'Build Sersif Board'
+description: 'Configure and build Sersif Board with CMake and Ninja'
+
+inputs:
+  build_type:
+    description: 'CMake build type (Debug, Release, RelWithDebInfo, etc.)'
+    required: false
+    default: 'RelWithDebInfo'
+  cmake_flags:
+    description: 'Primary CMake configuration flags'
+    required: false
+    default: ''
+  extra_cmake_flags:
+    description: 'Additional target-specific CMake configuration flags'
+    required: false
+    default: ''
+  cmake_commands:
+    description: 'Extra arguments passed to cmake --build'
+    required: false
+    default: ''
+  shell:
+    description: 'Preferred shell identifier (kept for caller compatibility; Windows automatically uses msys2 {0})'
+    required: false
+    default: 'bash'
+
+runs:
+  using: composite
+  steps:
+    - name: 'Configure and build (Windows MSYS2)'
+      if: runner.os == 'Windows'
+      shell: msys2 {0}
+      run: |
+        mkdir -p build
+        cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE="${{ inputs.build_type }}" -DENABLE_GTEST=ON ${{ inputs.cmake_flags }} ${{ inputs.extra_cmake_flags }}
+        cmake --build build ${{ inputs.cmake_commands }}
+    - name: 'Configure and build (Unix)'
+      if: runner.os != 'Windows'
+      shell: bash
+      run: |
+        mkdir -p build
+        cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE="${{ inputs.build_type }}" -DENABLE_GTEST=ON ${{ inputs.cmake_flags }} ${{ inputs.extra_cmake_flags }}
+        cmake --build build ${{ inputs.cmake_commands }}

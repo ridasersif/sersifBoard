@@ -15,6 +15,13 @@
 
 #include "filesystem.h"  // for path
 
+namespace {
+class AutosaveSaveHandler final: public SaveHandler {
+public:
+    bool hasBackgroundImageUpdates() const { return !this->backgroundImages.empty(); }
+};
+}  // namespace
+
 AutosaveJob::AutosaveJob(Control* control): control(control) {}
 
 AutosaveJob::~AutosaveJob() = default;
@@ -25,7 +32,7 @@ void AutosaveJob::afterRun() {
 }
 
 void AutosaveJob::run() {
-    SaveHandler handler;
+    AutosaveSaveHandler handler;
 
     control->getUndoRedoHandler()->documentAutosaved();
 
@@ -61,9 +68,11 @@ void AutosaveJob::run() {
     tempfile += u8"~";
     handler.saveTo(tempfile);
 
-    doc->lock();
-    handler.updateDocumentInfo(doc);
-    doc->unlock();
+    if (handler.hasBackgroundImageUpdates()) {
+        doc->lock();
+        handler.updateDocumentInfo(doc);
+        doc->unlock();
+    }
 
     this->error = handler.getErrorMessage();
     if (!this->error.empty()) {

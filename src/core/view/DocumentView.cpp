@@ -6,11 +6,13 @@
 
 #include <glib.h>  // for g_message
 
-#include "model/Layer.h"                     // for Layer
-#include "model/SrbPage.h"                   // for SrbPage
-#include "view/DebugShowRepaintBounds.h"     // for IF_DEBUG_REPAINT
-#include "view/View.h"                       // for EditionTreatment, NORMAL...
-#include "view/background/BackgroundView.h"  // for BackgroundFlags, Backgro...
+#include "model/Layer.h"                        // for Layer
+#include "model/PageType.h"                     // for PageTypeFormat
+#include "model/SrbPage.h"                      // for SrbPage
+#include "view/DebugShowRepaintBounds.h"        // for IF_DEBUG_REPAINT
+#include "view/View.h"                          // for EditionTreatment, NORMAL...
+#include "view/background/BackgroundView.h"     // for BackgroundFlags, Backgro...
+#include "view/background/PlainBackgroundView.h"  // for PlainBackgroundView
 
 #include "LayerView.h"  // for LayerView
 
@@ -62,6 +64,14 @@ void DocumentView::finializeDrawing() {
  * Draw the background
  */
 void DocumentView::drawBackground(srb::view::BackgroundFlags bgFlags) const {
+    const auto& pt = page->getBackgroundType();
+    if ((bgFlags.forceVisible || page->isLayerVisible(0)) &&
+        ((pt.format == PageTypeFormat::Plain && bgFlags.showRuling) ||
+         (!pt.isSpecial() && !bgFlags.showRuling && bgFlags.forceBackgroundColor))) {
+        srb::view::PlainBackgroundView plainBg(page->getWidth(), page->getHeight(), page->getBackgroundColor());
+        plainBg.draw(cr);
+        return;
+    }
     auto bgView = srb::view::BackgroundView::createForPage(page, bgFlags, pdfCache);
     bgView->draw(cr);
 }

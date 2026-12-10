@@ -41,6 +41,7 @@ public:
 
     void startUnifiedCapture();
     void cancelActiveCrop();
+    void onPdfDockShown();
     void onPdfDockHidden();
 
 private:

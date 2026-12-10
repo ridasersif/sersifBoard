@@ -160,6 +160,10 @@ public:
 
     void onSettingsChanged();
 
+    bool isActivelyDrawing() const;
+    void releaseAllBuffersAndCaches();
+    void setMemoryCleanupActive(bool active);
+
 private:
     void fireZoomChanged();
 

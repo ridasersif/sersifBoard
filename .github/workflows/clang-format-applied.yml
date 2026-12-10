@@ -1,7 +1,7 @@
 name: Check for Clang Format
 on:
   pull_request:
-    branches: [ "master" , "release-*" ]
+    branches: [ "main", "master", "release-*" ]
     paths:
       - 'src/**.cpp'
       - 'src/**.h'
@@ -13,13 +13,13 @@ jobs:
     env:
       CLANG_FORMAT_VERSIONS: "23 22 21"
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
           ref: ${{ github.event.pull_request.head.sha }}
       - name: Setup APT repository
         env:
-          codename: resolute
+          codename: noble
         run: |
           wget -qO- https://apt.llvm.org/llvm-snapshot.gpg.key | sudo tee /etc/apt/trusted.gpg.d/apt.llvm.org.asc
           for VERSION in $CLANG_FORMAT_VERSIONS; do

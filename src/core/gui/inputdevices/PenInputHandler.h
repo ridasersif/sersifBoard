@@ -11,6 +11,11 @@
 
 #pragma once
 
+#include <memory>    // for shared_ptr, make_shared
+#include <optional>  // for optional
+
+#include <glib.h>    // for guint, guint32
+
 #include "gui/inputdevices/InputEvents.h"  // for InputEvent
 #include "util/Point.h"
 
@@ -52,6 +57,14 @@ protected:
      * Reference to the last event actually hitting a page
      */
     InputEvent lastHitEvent{};
+
+    bool lastEventOnPage = false;
+    bool lastHitOnPage = false;
+
+    guint leaveWindowTimerId = 0;
+    int leaveScrollOffsetX = 0;
+    int leaveScrollOffsetY = 0;
+    std::shared_ptr<bool> aliveToken = std::make_shared<bool>(true);
 
     /**
      * Start position to reference scroll offset
@@ -96,7 +109,7 @@ protected:
      * Action for the start of an input
      * @param event The event triggering the action
      */
-    bool actionStart(InputEvent const& event);
+    bool actionStart(InputEvent const& event, std::optional<SrbPageView*> precomputedPage = std::nullopt);
 
     /**
      * Action for motion during an input
@@ -111,6 +124,7 @@ protected:
 
     void actionLeaveWindow(InputEvent const& event);
     void actionEnterWindow(InputEvent const& event);
+    void cancelLeaveWindowTimer();
 
     /**
      * Action for the end of an input
@@ -139,6 +153,7 @@ protected:
      * @param event
      */
     void updateLastEvent(InputEvent const& event);
+    void updateLastEvent(InputEvent const& event, bool isOnPage);
 
     /**
      * Estimate pressure based on pen speed using the previous event.
