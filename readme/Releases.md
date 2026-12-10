@@ -1,6 +1,6 @@
 # Releases — Sersif Board
 
-**Copyright © 2026 Rida Sersif — Developed by Rida Sersif in 2026 (Sersif Académie, GNU GPLv2+)**
+**Copyright © 2026 Rida Sersif — Developed by Rida Sersif (2026, GNU GPLv2+)**
 
 ## Versioning
 
@@ -20,7 +20,7 @@ Sersif Board uses `MAJOR.MINOR.PATCH`:
 
 ### Version Suffix
 
-An optional suffix starting with `+` (newer than base) or `~` (pre-release before base) may follow the main version (e.g., `1.3.8+sersif` for the 2026 Sersif Board studio release, `+dev` on development branches, or `~dev` while preparing a release).
+An optional suffix starting with `+` (newer than base) or `~` (pre-release before base) may follow the main version (e.g., `1.0.0` for the official Sersif Board V1.0.0 release, `+dev` on development branches, or `~dev` while preparing a release).
 
 ## Branching Strategy
 

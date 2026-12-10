@@ -1,8 +1,23 @@
 # Changelog
 
-## Sersif Board 1.3.8+sersif (2026)
+## Sersif Board V1.0.0 (2026)
 
-**Copyright © 2026 Rida Sersif — Developed by Rida Sersif in 2026 (Sersif Académie, `taalim.sersifacademie.ma`, GNU GPLv2+)**
+**Copyright © 2026 Rida Sersif — Developed exclusively by Rida Sersif (2026, `taalim.sersifacademie.ma`, GNU GPLv2+)**
+
+* **Official V1.0.0 Release Baseline**:
+  * Established clean semantic version `1.0.0` (`V1.0.0`) across `CMakeLists.txt`, Windows/macOS/Linux metadata, AppData, and release artifacts, transitioning from the pre-release `1.3.8+sersif` development baseline.
+  * Updated About dialog, Windows NSIS installer wizard (`SersifBoard-setup.exe`), and multilingual GitHub Pages portal (`docs/`) with cohesive **Éclipse Dark Pro** branding and exclusive **Rida Sersif (2026)** attribution while keeping GNU GPLv2+ `LICENSE` and upstream `AUTHORS` / `copyright.txt` intact.
+* **Native `.srb` Document Format & Legacy Compatibility**:
+  * Dedicated native `.srb` gzipped XML format (`<sersifboard>` root tag, MIME `application/x-srb`) as the default format for new boards, drafts, autosaves (`.autosave.srb`), and crash recovery (`emergencysave.srb`).
+  * Attached `.srb.bg.pdf` background PDF handling alongside full backward compatibility for reading and editing legacy `.xopp` and `.xoj` documents (including `.xopp.bg.pdf` companion fallback and `<xournal>` root preservation when saving legacy files in place or exporting to `.xoj`).
+* **6 Built-In Studio Themes, Emoji Studio Icons & PDF Dock**:
+  * Live-switchable studio themes (**Eclipse**, **Light**, **Ocean**, **Forest**, **Sand**, **Lavender**), custom emoji-style studio icons (`sersif-*` / `srb-*`), `sersif-board.gpl` palette, and Split PDF Dock with interactive cropping and smooth crop transfer animation.
+* **Built-In GitHub Releases Updater**:
+  * Startup and manual **Help → Check for Updates...** support comparing against official `v1.0.0`+ tags on GitHub Releases.
+
+### Pre-Release 1.3.8+sersif (2026)
+
+**Copyright © 2026 Rida Sersif — Initial Sersif Board Studio Pre-Release (GNU GPLv2+)**
 
 * **Native `.srb` Document Format & Legacy Compatibility**:
   * Introduced the native `.srb` gzipped XML format (`<sersifboard>` root tag, MIME `application/x-srb`) as the default format for new boards, drafts, autosaves (`.autosave.srb`), and crash recovery (`emergencysave.srb`).

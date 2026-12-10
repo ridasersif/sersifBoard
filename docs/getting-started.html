@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,16 +8,37 @@
     try {
       document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("color-scheme") ?? "light dark";
     } catch {}
+    (() => {
+      let lang = null;
+      try {
+        const q = new URLSearchParams(window.location.search).get("lang");
+        if (q === "en" || q === "fr" || q === "ar") lang = q;
+      } catch {}
+      if (!lang) {
+        try {
+          const s = localStorage.getItem("sersif-lang");
+          if (s === "en" || s === "fr" || s === "ar") lang = s;
+        } catch {}
+      }
+      if (!lang) {
+        const nav = (navigator.language || "en").toLowerCase();
+        if (nav.startsWith("ar")) lang = "ar";
+        else if (nav.startsWith("fr")) lang = "fr";
+        else lang = "en";
+      }
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    })();
   </script>
-  <title>Getting Started &amp; User Guide | Sersif Board</title>
-  <meta name="description" content="Install Sersif Board on Windows, Linux, or macOS, configure automatic updates, and work with .srb boards and studio tools.">
+  <title data-i18n="guide.title">Getting Started &amp; Installation Guide | Sersif Board V1.0.0</title>
+  <meta name="description" data-i18n-content="guide.description" content="Step-by-step installation of Sersif Board V1.0.0 on Windows, Linux, and macOS, automatic update configuration, .srb format details, and studio shortcuts.">
   <link rel="icon" type="image/svg+xml" href="assets/img/sersifboard-logo.svg">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/site.js" defer></script>
 </head>
-<body>
+<body data-page="getting-started">
   <header class="site-header">
-    <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+    <a href="#main-content" class="skip-link visually-hidden" data-i18n="common.skip">Skip to main content</a>
     <div class="container header-inner">
       <a class="site-logo" href="index.html">
         <img src="assets/img/sersifboard-logo.svg" alt="" width="32" height="32">
@@ -25,7 +46,7 @@
       </a>
 
       <div class="header-controls">
-        <nav class="site-nav" aria-label="Primary">
+        <nav class="site-nav" aria-label="Primary" data-i18n-aria="nav.ariaLabel">
           <button
             class="menu-button"
             type="button"
@@ -38,20 +59,33 @@
               <line x1="4" y1="12" x2="20" y2="12"></line>
               <line x1="4" y1="18" x2="20" y2="18"></line>
             </svg>
-            <span>Menu</span>
+            <span data-i18n="nav.menu">Menu</span>
           </button>
 
           <ul id="site-menu" class="site-menu" popover="auto">
-            <li><a href="index.html">Overview</a></li>
-            <li><a href="getting-started.html" aria-current="page">Getting Started</a></li>
-            <li><a href="building.html">Building &amp; License</a></li>
-            <li><a href="https://github.com/ridasersif/sersifBoard/releases">Releases</a></li>
+            <li><a href="index.html" data-i18n="nav.overview">Overview</a></li>
+            <li><a href="getting-started.html" aria-current="page" data-i18n="nav.gettingStarted">Getting Started</a></li>
+            <li><a href="building.html" data-i18n="nav.building">Building &amp; License</a></li>
+            <li><a href="https://github.com/ridasersif/sersifBoard/releases/tag/v1.0.0" data-release-page-link data-i18n="nav.releases">Releases</a></li>
           </ul>
         </nav>
 
-        <button class="theme-toggle" type="button" data-theme-toggle>
-          <span class="theme-label-dark">Dark theme</span>
-          <span class="theme-label-light">Light theme</span>
+        <div class="lang-switcher" role="group" aria-label="Language" data-lang-group data-i18n-aria="lang.groupAria">
+          <button class="lang-btn" type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
+          <button class="lang-btn" type="button" data-lang="fr" lang="fr" aria-pressed="false">FR</button>
+          <button class="lang-btn" type="button" data-lang="ar" lang="ar" aria-pressed="false">AR (العربية)</button>
+        </div>
+
+        <button class="theme-toggle" type="button" data-theme-toggle data-i18n-aria="theme.toggleAria" aria-label="Toggle color theme">
+          <svg class="theme-icon-dark" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+          </svg>
+          <svg class="theme-icon-light" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <span class="theme-text theme-label-dark" data-i18n="theme.dark">Dark theme</span>
+          <span class="theme-text theme-label-light" data-i18n="theme.light">Light theme</span>
         </button>
       </div>
     </div>
@@ -60,122 +94,141 @@
   <main id="main-content" tabindex="-1">
     <section class="section">
       <div class="container">
-        <span class="badge">User Documentation</span>
-        <h1>Getting Started with Sersif Board</h1>
-        <p class="lead">
-          Install Sersif Board on your desktop, keep your studio up to date automatically, and master the <code>.srb</code> file format and split PDF workflow.
+        <span class="badge" data-i18n="guide.badge">User Documentation · V1.0.0</span>
+        <h1 data-i18n="guide.heading">Getting Started with Sersif Board</h1>
+        <p class="lead" data-i18n-html="guide.lead">
+          Install Sersif Board <code>V1.0.0</code> step by step on Windows, Linux, or macOS, configure automatic updates, and master the <code>.srb</code> file format and split PDF workflow.
         </p>
 
-        <h2>1. Installation by Platform</h2>
+        <h2 data-i18n="guide.s1Heading">1. Step-by-Step Installation by Platform</h2>
         <div class="grid-cards">
           <article class="card" id="install-windows">
-            <h3>Windows (NSIS &amp; Portable)</h3>
-            <ul>
-              <li>Download <code>sersif-board-*-windows-setup-*.exe</code> from <a href="https://github.com/ridasersif/sersifBoard/releases">GitHub Releases</a> and run the installer to register <code>.srb</code> file associations and Start Menu shortcuts.</li>
-              <li>Or download <code>sersif-board-*-windows-portable-*.zip</code>, extract it anywhere, and launch <code>bin\SersifBoard.exe</code> directly with zero system modification.</li>
-            </ul>
+            <h3 data-i18n="guide.winTitle">Windows (NSIS Installer &amp; Portable ZIP)</h3>
+            <p><strong data-i18n="guide.winOptA">Option A — NSIS Setup Installer (Recommended)</strong></p>
+            <ol class="step-list">
+              <li data-i18n-html="guide.winA1">Download <code>sersif-board-1.0.0-windows-setup-AMD64.exe</code> (or <code>ARM64.exe</code>) from <a href="https://github.com/ridasersif/sersifBoard/releases/tag/v1.0.0" data-release-page-link>GitHub Releases</a>.</li>
+              <li data-i18n-html="guide.winA2">Double-click the installer and pick your wizard language (<strong>English</strong>, <strong>Français</strong>, or <strong>العربية</strong>).</li>
+              <li data-i18n-html="guide.winA3">Choose per-user or all-users install mode, keep <code>.srb</code> / <code>.xopp</code> file associations selected, and finish the setup.</li>
+              <li data-i18n-html="guide.winA4">Launch <strong>Sersif Board</strong> from the Start Menu or Desktop shortcut.</li>
+            </ol>
+            <p><strong data-i18n="guide.winOptB">Option B — Zero-Install Portable ZIP</strong></p>
+            <ol class="step-list">
+              <li data-i18n-html="guide.winB1">Download <code>sersif-board-1.0.0-windows-portable-AMD64.zip</code> (or <code>ARM64.zip</code>).</li>
+              <li data-i18n-html="guide.winB2">Extract the archive to any folder or USB drive and run <code>bin\SersifBoard.exe</code> directly without modifying Windows registry keys.</li>
+            </ol>
           </article>
 
           <article class="card" id="install-linux">
-            <h3>Linux (AppImage, DEB, RPM)</h3>
-            <ul>
-              <li><strong>AppImage:</strong> Make executable with <code>chmod +x sersif-board-*.AppImage</code> and run it on any modern distribution.</li>
-              <li><strong>Debian / Ubuntu:</strong> Install with <code>sudo apt install ./sersif-board-*.deb</code>.</li>
-              <li><strong>Fedora:</strong> Install with <code>sudo dnf install ./sersif-board-*.rpm</code>.</li>
-            </ul>
+            <h3 data-i18n="guide.linuxTitle">Linux (AppImage, DEB, RPM)</h3>
+            <ol class="step-list">
+              <li data-i18n-html="guide.linux1"><strong>Universal AppImage (x86_64 / ARM64):</strong> Download <code>sersif-board-1.0.0-x86_64.AppImage</code> (or <code>aarch64.AppImage</code>), make it executable, and run it:</li>
+            </ol>
+            <pre><code>chmod +x sersif-board-1.0.0-x86_64.AppImage
+./sersif-board-1.0.0-x86_64.AppImage</code></pre>
+            <ol class="step-list" start="2">
+              <li data-i18n-html="guide.linux2"><strong>Debian / Ubuntu (<code>.deb</code>):</strong> Install the downloaded package with automatic dependency resolution:</li>
+            </ol>
+            <pre><code>sudo apt install ./sersif-board-1.0.0-*.deb</code></pre>
+            <ol class="step-list" start="3">
+              <li data-i18n-html="guide.linux3"><strong>Fedora (<code>.rpm</code>):</strong> Install via DNF:</li>
+            </ol>
+            <pre><code>sudo dnf install ./sersif-board-1.0.0-*.rpm</code></pre>
           </article>
 
           <article class="card" id="install-macos">
-            <h3>macOS (DMG Bundle)</h3>
-            <ul>
-              <li>Download <code>sersif-board-*-macOS-*.dmg</code> for your Mac architecture from GitHub Releases.</li>
-              <li>Open the disk image and drag <code>SersifBoard.app</code> into your <strong>Applications</strong> folder.</li>
-            </ul>
+            <h3 data-i18n="guide.macTitle">macOS (DMG Disk Image)</h3>
+            <ol class="step-list">
+              <li data-i18n-html="guide.mac1">Download <code>sersif-board-1.0.0-macOS-ARM64.dmg</code> for Apple Silicon (M1–M4) or <code>sersif-board-1.0.0-macOS-X64.dmg</code> for Intel Macs.</li>
+              <li data-i18n-html="guide.mac2">Double-click the <code>.dmg</code> file and drag <code>SersifBoard.app</code> into your <strong>Applications</strong> folder.</li>
+              <li data-i18n-html="guide.mac3">On first launch, if macOS Gatekeeper warns about an unsigned community build, open <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>, or run:</li>
+            </ol>
+            <pre><code>xattr -dr com.apple.quarantine /Applications/SersifBoard.app</code></pre>
           </article>
         </div>
 
-        <h2>2. Automatic &amp; Manual Update Checking</h2>
-        <p>
+        <h2 data-i18n="guide.s2Heading">2. Automatic &amp; Manual Update Checking</h2>
+        <p data-i18n-html="guide.s2Intro">
           Sersif Board queries the GitHub Releases endpoint for <code>ridasersif/sersifBoard</code> over HTTPS without blocking the drawing canvas:
         </p>
         <ul>
-          <li><strong>Startup check:</strong> Enabled by default. When a newer stable release is found, a non-intrusive banner appears at the top of the workspace with an <strong>Open Releases Page</strong> button.</li>
-          <li><strong>Manual check:</strong> Choose <strong>Help → Check for Updates...</strong> from the menu bar, or open <strong>Settings</strong> and click <strong>Check for Updates Now</strong>.</li>
-          <li><strong>Privacy &amp; control:</strong> Uncheck <em>Automatically check for updates on startup</em> in Settings at any time to disable background startup checks.</li>
+          <li data-i18n-html="guide.s2Li1"><strong>Startup check:</strong> Enabled by default. When a newer stable release is found, a non-intrusive banner appears at the top of the workspace with an <strong>Open Releases Page</strong> button.</li>
+          <li data-i18n-html="guide.s2Li2"><strong>Manual check:</strong> Choose <strong>Help → Check for Updates...</strong> from the menu bar, or open <strong>Settings</strong> and click <strong>Check for Updates Now</strong>.</li>
+          <li data-i18n-html="guide.s2Li3"><strong>Privacy &amp; control:</strong> Uncheck <em>Automatically check for updates on startup</em> in Settings at any time to disable background startup checks.</li>
+          <li data-i18n-html="guide.s2Li4"><strong>Pre-V1.0.0 upgrade note:</strong> Testers running an earlier <code>1.3.8+sersif</code> preview build should download and install <code>V1.0.0</code> directly, since <code>1.0.0</code> starts the clean official release numbering.</li>
         </ul>
 
-        <h2>3. Native <code>.srb</code> Format &amp; Legacy Compatibility</h2>
-        <div class="table-wrap">
+        <h2 data-i18n-html="guide.s3Heading">3. Native <code>.srb</code> Format &amp; Legacy Compatibility</h2>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="srb-table-caption">
           <table>
-            <caption>Supported Document &amp; Companion File Extensions</caption>
+            <caption id="srb-table-caption" data-i18n="guide.srbCaption">Supported Document &amp; Companion File Extensions</caption>
             <thead>
               <tr>
-                <th scope="col">Extension</th>
-                <th scope="col">Role</th>
-                <th scope="col">Compatibility Notes</th>
+                <th scope="col" data-i18n="guide.srbCol1">Extension</th>
+                <th scope="col" data-i18n="guide.srbCol2">Role</th>
+                <th scope="col" data-i18n="guide.srbCol3">Compatibility Notes</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><code>.srb</code></td>
-                <td>Native Sersif Board document (<code>application/x-srb</code>)</td>
-                <td>Gzipped XML archive using <code>&lt;sersifboard&gt;</code> root element; default for new boards and <em>Save As</em>.</td>
+                <th scope="row"><code>.srb</code></th>
+                <td data-i18n-html="guide.srbR1Role">Native Sersif Board document (<code>application/x-srb</code>)</td>
+                <td data-i18n-html="guide.srbR1Note">Gzipped XML archive using <code>&lt;sersifboard&gt;</code> root element; default for new boards and <em>Save As</em>.</td>
               </tr>
               <tr>
-                <td><code>.srb.bg.pdf</code></td>
-                <td>Attached PDF background</td>
-                <td>Stored automatically alongside the board when annotating a copy of a source PDF.</td>
+                <th scope="row"><code>.srb.bg.pdf</code></th>
+                <td data-i18n="guide.srbR2Role">Attached PDF background</td>
+                <td data-i18n="guide.srbR2Note">Stored automatically alongside the board when annotating a copy of a source PDF.</td>
               </tr>
               <tr>
-                <td><code>.autosave.srb</code> / <code>emergencysave.srb</code></td>
-                <td>Autosave &amp; crash recovery</td>
-                <td>Written automatically so work is preserved across unexpected interruptions.</td>
+                <th scope="row"><code>.autosave.srb</code> / <code>emergencysave.srb</code></th>
+                <td data-i18n="guide.srbR3Role">Autosave &amp; crash recovery</td>
+                <td data-i18n="guide.srbR3Note">Written automatically so work is preserved across unexpected interruptions.</td>
               </tr>
               <tr>
-                <td><code>.xopp</code> / <code>.xoj</code></td>
-                <td>Legacy Xournal++ / Xournal files</td>
-                <td>Opened seamlessly; saving an existing <code>.xopp</code> file in place preserves its <code>&lt;xournal&gt;</code> root tag for interchange.</td>
+                <th scope="row"><code>.xopp</code> / <code>.xoj</code></th>
+                <td data-i18n="guide.srbR4Role">Legacy Xournal++ / Xournal files</td>
+                <td data-i18n-html="guide.srbR4Note">Opened seamlessly; saving an existing <code>.xopp</code> file in place preserves its <code>&lt;xournal&gt;</code> root tag for interchange.</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <h2>4. Essential Studio Workflows &amp; Shortcuts</h2>
-        <div class="table-wrap">
+        <h2 data-i18n="guide.s4Heading">4. Essential Studio Workflows &amp; Shortcuts</h2>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="shortcuts-table-caption">
           <table>
-            <caption>Common Actions and Keyboard Shortcuts</caption>
+            <caption id="shortcuts-table-caption" data-i18n="guide.scCaption">Common Actions and Keyboard Shortcuts</caption>
             <thead>
               <tr>
-                <th scope="col">Action</th>
-                <th scope="col">Shortcut</th>
-                <th scope="col">Purpose</th>
+                <th scope="col" data-i18n="guide.scCol1">Action</th>
+                <th scope="col" data-i18n="guide.scCol2">Shortcut</th>
+                <th scope="col" data-i18n="guide.scCol3">Purpose</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>New / Open / Save</td>
+                <th scope="row" data-i18n="guide.scR1Action">New / Open / Save</th>
                 <td><kbd>Ctrl</kbd>+<kbd>N</kbd>, <kbd>Ctrl</kbd>+<kbd>O</kbd>, <kbd>Ctrl</kbd>+<kbd>S</kbd></td>
-                <td>Create, open, and save <code>.srb</code> boards (use <kbd>Cmd</kbd> on macOS).</td>
+                <td data-i18n-html="guide.scR1Purpose">Create, open, and save <code>.srb</code> boards (use <kbd>Cmd</kbd> on macOS).</td>
               </tr>
               <tr>
-                <td>Undo / Redo</td>
+                <th scope="row" data-i18n="guide.scR2Action">Undo / Redo</th>
                 <td><kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Ctrl</kbd>+<kbd>Y</kbd></td>
-                <td>Step backward or forward through strokes, edits, and deletions.</td>
+                <td data-i18n="guide.scR2Purpose">Step backward or forward through strokes, edits, and deletions.</td>
               </tr>
               <tr>
-                <td>Pen / Eraser / Highlighter</td>
-                <td>Toolbar or Stylus buttons</td>
-                <td>Configure pen tablet barrel buttons in Settings for instant eraser or selection switching.</td>
+                <th scope="row" data-i18n="guide.scR3Action">Pen / Eraser / Highlighter</th>
+                <td data-i18n="guide.scR3Key">Toolbar or Stylus buttons</td>
+                <td data-i18n="guide.scR3Purpose">Configure pen tablet barrel buttons in Settings for instant eraser or selection switching.</td>
               </tr>
               <tr>
-                <td>Split PDF Dock</td>
-                <td>Workspace PDF Dock panel</td>
-                <td>Keep an exam or textbook open beside the board and crop regions straight onto your canvas.</td>
+                <th scope="row" data-i18n="guide.scR4Action">Split PDF Dock</th>
+                <td data-i18n="guide.scR4Key">Workspace PDF Dock panel</td>
+                <td data-i18n="guide.scR4Purpose">Keep an exam or textbook open beside the board and crop regions straight onto your canvas.</td>
               </tr>
               <tr>
-                <td>Switch Studio Theme</td>
-                <td>Settings → Appearance &amp; UI</td>
-                <td>Choose Eclipse, Light, Ocean, Forest, Sand, or Lavender with live preview.</td>
+                <th scope="row" data-i18n="guide.scR5Action">Switch Studio Theme</th>
+                <td data-i18n="guide.scR5Key">Settings → Appearance &amp; UI</td>
+                <td data-i18n="guide.scR5Purpose">Choose Eclipse, Light, Ocean, Forest, Sand, or Lavender with live preview.</td>
               </tr>
             </tbody>
           </table>
@@ -187,18 +240,18 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div>
-        <p class="mt-0">
-          <strong>Sersif Board</strong> — Copyright © 2026 Rida Sersif (<a href="https://taalim.sersifacademie.ma/">Sersif Académie</a>).
+        <p class="mt-0" data-i18n-html="footer.copyright">
+          <strong>Sersif Board V1.0.0</strong> — Copyright © 2026 Rida Sersif (<a href="https://taalim.sersifacademie.ma/">Sersif Académie</a>).
         </p>
-        <p class="mt-0">
-          Licensed under GNU GPLv2+. Built upon the open-source Xournal++ and Xournal projects.
+        <p class="mt-0" data-i18n-html="footer.license">
+          Licensed under GNU GPLv2+. Built upon the open-source Xournal++ and Xournal projects (<code>AUTHORS</code>, <code>copyright.txt</code>, <code>LICENSE</code>).
         </p>
       </div>
       <ul class="footer-links">
-        <li><a href="index.html">Overview</a></li>
-        <li><a href="building.html">Building &amp; License</a></li>
-        <li><a href="https://github.com/ridasersif/sersifBoard">GitHub Repository</a></li>
-        <li><a href="https://github.com/ridasersif/sersifBoard/issues">Report Issue</a></li>
+        <li><a href="index.html" data-i18n="nav.overview">Overview</a></li>
+        <li><a href="building.html" data-i18n="nav.building">Building &amp; License</a></li>
+        <li><a href="https://github.com/ridasersif/sersifBoard" data-i18n="footer.repo">GitHub Repository</a></li>
+        <li><a href="https://github.com/ridasersif/sersifBoard/issues" data-i18n="footer.issues">Report Issue</a></li>
       </ul>
     </div>
   </footer>

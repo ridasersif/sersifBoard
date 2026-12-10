@@ -12,7 +12,7 @@ on:
           - nightly
           - release
       tag:
-        description: 'Release tag (e.g. v1.3.8+sersif, used when release_type is release)'
+        description: 'Release tag (e.g. v1.0.0, used when release_type is release)'
         required: false
         default: ''
         type: string

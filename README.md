@@ -1,8 +1,8 @@
 # <img src="ui/pixmaps/ma.sersifacademie.sersifboard.svg" align="left" width="100" height="100" alt="Sersif Board logo"> <br> Sersif Board
 
-**Sersif Board** (`1.3.8+sersif`) is a fast, modern, cross-platform interactive whiteboard, scientific teaching studio, and PDF annotation suite developed by **Rida Sersif** in **2026** for **Sersif Académie** (`taalim.sersifacademie.ma`).
+**Sersif Board V1.0.0** (`1.0.0`) is a fast, modern, cross-platform interactive whiteboard, scientific teaching studio, and PDF annotation suite developed by **Rida Sersif** in **2026** ([taalim.sersifacademie.ma](https://taalim.sersifacademie.ma/)).
 
-**Copyright © 2026 Rida Sersif — Developed by Rida Sersif in 2026** · Licensed under the **GNU General Public License v2.0 or later (GNU GPLv2+)**.
+**Copyright © 2026 Rida Sersif — Developed by Rida Sersif (2026)** · Licensed under the **GNU General Public License v2.0 or later (GNU GPLv2+)**.
 
 - **Documentation Website:** [ridasersif.github.io/sersifBoard](https://ridasersif.github.io/sersifBoard/) ([local static site](docs/index.html))
 - **Downloads & Releases:** [github.com/ridasersif/sersifBoard/releases](https://github.com/ridasersif/sersifBoard/releases)
@@ -10,15 +10,18 @@
 
 ---
 
-## Downloads & Supported Platforms
+## Downloads & Supported Platforms (V1.0.0)
 
-Pre-built installers and portable packages are published automatically via GitHub Actions on [GitHub Releases](https://github.com/ridasersif/sersifBoard/releases):
+Pre-built installers and portable packages are published automatically via GitHub Actions on [GitHub Releases](https://github.com/ridasersif/sersifBoard/releases) (tag `v1.0.0`):
 
 | Platform | Available Packages | Notes |
 |---|---|---|
-| **Windows** (x64) | **NSIS Installer** (`sersif-board-*-windows-setup-*.exe`) & **Portable ZIP** (`sersif-board-*-windows-portable-*.zip`) | Built with MSYS2 UCRT64; includes bundled GTK3 runtime & translations |
-| **Linux** (x86_64 / ARM64) | **`sersif-board-*.AppImage`**, **`sersif-board-*.deb`** (Debian/Ubuntu), **`sersif-board-*.rpm`** (Fedora) | Portable AppImage + native system packages |
-| **macOS** (Apple Silicon & Intel) | **`sersif-board-*-macOS-*.dmg`** Disk Image (`SersifBoard.app`) | Self-contained macOS bundle |
+| **Windows** (x64) | **NSIS Installer** (`sersif-board-1.0.0-windows-setup-AMD64.exe`) & **Portable ZIP** (`sersif-board-1.0.0-windows-portable-AMD64.zip`) | Built with MSYS2 UCRT64; includes bundled GTK3 runtime & translations |
+| **Windows** (ARM64) | **NSIS Installer** (`sersif-board-1.0.0-windows-setup-ARM64.exe`) & **Portable ZIP** (`sersif-board-1.0.0-windows-portable-ARM64.zip`) | Built with MSYS2 CLANGARM64; self-contained Windows ARM64 package |
+| **Linux** (x86_64 / ARM64) | **`sersif-board-1.0.0-x86_64.AppImage`**, **`sersif-board-1.0.0-aarch64.AppImage`**, **`.deb`** (Debian/Ubuntu), **`.rpm`** (Fedora) | Portable AppImage + native system packages |
+| **macOS** (Apple Silicon & Intel) | **`sersif-board-1.0.0-macOS-ARM64.dmg`** & **`sersif-board-1.0.0-macOS-X64.dmg`** (`SersifBoard.app`) | Self-contained macOS `.app` disk images |
+
+> **Upgrading from pre-release `1.3.8+sersif`:** `V1.0.0` (`1.0.0`) is the official release baseline. Early testers running pre-release `1.3.8+sersif` should download and install `V1.0.0` directly from [GitHub Releases](https://github.com/ridasersif/sersifBoard/releases/tag/v1.0.0).
 
 ### Automatic & Manual In-App Updates
 
@@ -172,6 +175,6 @@ Contributions, bug reports, translations, and feature proposals for **Sersif Boa
 
 ## Authorship, License & Legal Attribution
 
-- **Sersif Board** — **Copyright © 2026 Rida Sersif** (**Sersif Académie**, [taalim.sersifacademie.ma](https://taalim.sersifacademie.ma/)). Developed by **Rida Sersif** in **2026**.
+- **Sersif Board** — **Copyright © 2026 Rida Sersif** ([taalim.sersifacademie.ma](https://taalim.sersifacademie.ma/)). Developed by **Rida Sersif** in **2026**.
 - **License**: Sersif Board is free and open-source software licensed under the **GNU General Public License, version 2 or (at your option) any later version (GNU GPLv2+)**. See the verbatim license text in [LICENSE](./LICENSE).
 - **Upstream Open-Source Attribution**: Sersif Board is built upon the open-source **Xournal++** codebase (and portions of **Xournal**), both distributed under the GNU GPLv2+. In full compliance with the GNU GPLv2+, all upstream copyright notices, contributor credits, and third-party asset licenses are preserved in [AUTHORS](./AUTHORS), [copyright.txt](./copyright.txt), and [debian/copyright](./debian/copyright).

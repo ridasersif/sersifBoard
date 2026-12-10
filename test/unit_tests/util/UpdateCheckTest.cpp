@@ -9,6 +9,10 @@
  * @license GNU GPLv2 or later
  */
 
+#include <array>
+#include <string>
+#include <string_view>
+
 #include <gtest/gtest.h>
 
 #include "util/UpdateCheck.h"
@@ -321,5 +325,60 @@ TEST(UtilUpdateCheck, evaluateReleaseResponseStatuses) {
         EXPECT_EQ(evaluateReleaseResponse("1.3.8+sersif", R"({"tag_name":"nightly","draft":false,"prerelease":false})")
                           .status,
                   UpdateStatus::NetworkOrParseError);
+    }
+}
+
+TEST(UtilUpdateCheck, v100ReleaseContract) {
+    for (const std::string_view raw: {"1.0.0", "v1.0.0", "V1.0.0"}) {
+        const auto v = parseVersion(raw);
+        EXPECT_TRUE(v.valid) << raw;
+        EXPECT_EQ(v.major, 1);
+        EXPECT_EQ(v.minor, 0);
+        EXPECT_EQ(v.patch, 0);
+        EXPECT_TRUE(v.prerelease.empty());
+        EXPECT_TRUE(v.buildMeta.empty());
+    }
+
+    EXPECT_EQ(compareVersions(parseVersion("1.0.0"), parseVersion("v1.0.0")), 0);
+    EXPECT_EQ(compareVersions(parseVersion("1.0.0"), parseVersion("1.0.0+sersif")), 0);
+    EXPECT_FALSE(isNewerVersion("1.0.0", "v1.0.0"));
+    EXPECT_FALSE(isNewerVersion("1.0.0", "v1.0.0-rc.1"));
+    EXPECT_TRUE(isNewerVersion("1.0.0-rc.1", "v1.0.0"));
+    EXPECT_TRUE(isNewerVersion("1.0.0", "v1.0.1"));
+    EXPECT_TRUE(isNewerVersion("1.0.0", "v1.1.0"));
+    EXPECT_TRUE(isNewerVersion("1.0.0", "v2.0.0"));
+
+    {
+        constexpr std::string_view upToDateJson = R"json({
+            "tag_name": "v1.0.0",
+            "name": "Sersif Board V1.0.0",
+            "html_url": "https://github.com/ridasersif/sersifBoard/releases/tag/v1.0.0",
+            "draft": false,
+            "prerelease": false
+        })json";
+        const auto res = evaluateReleaseResponse("1.0.0", upToDateJson);
+        EXPECT_EQ(res.status, UpdateStatus::UpToDate);
+        EXPECT_EQ(res.currentVersion, "1.0.0");
+        EXPECT_EQ(res.latestVersion, "1.0.0");
+        EXPECT_EQ(res.releaseUrl, "https://github.com/ridasersif/sersifBoard/releases/tag/v1.0.0");
+    }
+
+    struct UpdateCase {
+        std::string_view tag;
+        std::string_view expectedLatest;
+    };
+    const std::array<UpdateCase, 2> updateCases = {{
+            {"v1.0.1", "1.0.1"},
+            {"v1.1.0", "1.1.0"},
+    }};
+    for (const auto& c: updateCases) {
+        const std::string json = std::string(R"json({"tag_name":")json") + std::string(c.tag) +
+                                 R"json(","name":"Sersif Board ","html_url":"https://github.com/ridasersif/sersifBoard/releases/tag/)json" +
+                                 std::string(c.tag) + R"json(","draft":false,"prerelease":false})json";
+        const auto res = evaluateReleaseResponse("1.0.0", json);
+        EXPECT_EQ(res.status, UpdateStatus::UpdateAvailable) << c.tag;
+        EXPECT_EQ(res.latestVersion, c.expectedLatest) << c.tag;
+        EXPECT_EQ(res.releaseUrl, std::string("https://github.com/ridasersif/sersifBoard/releases/tag/") +
+                                          std::string(c.tag));
     }
 }

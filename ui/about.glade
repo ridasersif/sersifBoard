@@ -123,68 +123,11 @@
                 <property name="orientation">vertical</property>
                 <property name="spacing">6</property>
                 <child>
-                  <object class="GtkBox" id="vboxDesigners">
-                    <property name="visible">True</property>
-                    <property name="can-focus">False</property>
-                    <property name="orientation">vertical</property>
-                    <child>
-                      <object class="GtkLabel" id="lbelDesigners">
-                        <property name="visible">True</property>
-                        <property name="can-focus">False</property>
-                        <property name="margin-top">10</property>
-                        <property name="label" translatable="yes">Icon Designers</property>
-                        <property name="justify">center</property>
-                        <attributes>
-                          <attribute name="weight" value="bold"/>
-                        </attributes>
-                      </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">True</property>
-                        <property name="position">0</property>
-                      </packing>
-                    </child>
-                    <child>
-                      <object class="GtkLabel" id="lbIconDesigner">
-                        <property name="name">lbAuthors</property>
-                        <property name="visible">True</property>
-                        <property name="can-focus">False</property>
-                        <property name="margin-top">5</property>
-                        <property name="label">Nararyans R.I.
-Luya Tshimbalanga</property>
-                        <property name="use-markup">True</property>
-                        <property name="justify">center</property>
-                      </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">True</property>
-                        <property name="position">1</property>
-                      </packing>
-                    </child>
-                    <child>
-                      <object class="GtkLabel" id="lbSpace">
-                        <property name="visible">True</property>
-                        <property name="can-focus">False</property>
-                        <property name="ypad">8</property>
-                      </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">True</property>
-                        <property name="position">2</property>
-                      </packing>
-                    </child>
-                  </object>
-                  <packing>
-                    <property name="expand">False</property>
-                    <property name="fill">True</property>
-                    <property name="position">0</property>
-                  </packing>
-                </child>
-                <child>
                   <object class="GtkLabel" id="lbSersif">
                     <property name="name">lbSersif</property>
                     <property name="visible">True</property>
                     <property name="can-focus">False</property>
+                    <property name="margin-top">10</property>
                     <property name="label" translatable="yes">Developed by Rida Sersif (2026) • GNU GPLv2+
 Based on Xournal++ &amp;amp; Xournal (upstream GPLv2+)</property>
                     <property name="use-markup">True</property>
@@ -193,7 +136,7 @@ Based on Xournal++ &amp;amp; Xournal (upstream GPLv2+)</property>
                   <packing>
                     <property name="expand">False</property>
                     <property name="fill">True</property>
-                    <property name="position">1</property>
+                    <property name="position">0</property>
                   </packing>
                 </child>
                 <child>
@@ -205,7 +148,7 @@ Based on Xournal++ &amp;amp; Xournal (upstream GPLv2+)</property>
                   <packing>
                     <property name="expand">False</property>
                     <property name="fill">True</property>
-                    <property name="position">2</property>
+                    <property name="position">1</property>
                   </packing>
                 </child>
                 <child>
@@ -232,7 +175,7 @@ Based on Xournal++ &amp;amp; Xournal (upstream GPLv2+)</property>
                   <packing>
                     <property name="expand">False</property>
                     <property name="fill">True</property>
-                    <property name="position">3</property>
+                    <property name="position">2</property>
                   </packing>
                 </child>
                 <child>
@@ -260,7 +203,7 @@ Based on Xournal++ &amp;amp; Xournal (upstream GPLv2+)</property>
                   <packing>
                     <property name="expand">False</property>
                     <property name="fill">True</property>
-                    <property name="position">4</property>
+                    <property name="position">3</property>
                   </packing>
                 </child>
               </object>
@@ -356,25 +299,7 @@ Based on Xournal++ &amp;amp; Xournal (upstream GPLv2+)</property>
                     <property name="visible">True</property>
                     <property name="can-focus">False</property>
                     <property name="margin-top">5</property>
-                    <property name="label">Rida Sersif (2026)
-—
-Upstream contributors:
-Andreas Butti
-Wilson Brenna
-Marek Pikuła
-Peter Klausing
-Moreno Razzoli
-Luca Errani
-Ulrich Huber
-Justin Jones
-Bryan Tan
-Justus Rossmeier
-Fabian Keßler
-Julius Lehmann
-Tobias Hermann
-Roland Lötscher
-Benjamin Hennion
-Henry Heino</property>
+                    <property name="label">Rida Sersif (2026)</property>
                     <property name="use-markup">True</property>
                     <property name="justify">center</property>
                   </object>

@@ -21,13 +21,13 @@ endif()
 ## Project related Variables
 ## Also update changelog in debian folder!
 project(sersif-board
-        VERSION 1.3.8
-        DESCRIPTION "Sersif Board - Tableau blanc interactif et cours scientifiques (Sersif Academie)"
+        VERSION 1.0.0
+        DESCRIPTION "Sersif Board - Interactive Whiteboard & Scientific Teaching Studio by Rida Sersif"
         HOMEPAGE_URL "https://taalim.sersifacademie.ma/"
         LANGUAGES CXX C)
 # according to https://cmake.org/cmake/help/latest/command/project.html we must fix the suffix:
 # And https://gitlab.kitware.com/cmake/cmake/-/issues/16716 is still open:
-set(VERSION_SUFFIX "+sersif")
+set(VERSION_SUFFIX "")
 set(PROJECT_VERSION "${PROJECT_VERSION}${VERSION_SUFFIX}")
 set(sersif-board_VERSION ${PROJECT_VERSION})
 set(CMAKE_PROJECT_VERSION ${PROJECT_VERSION})

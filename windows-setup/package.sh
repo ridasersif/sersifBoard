@@ -229,7 +229,34 @@ if command -v strip >/dev/null 2>&1; then
 fi
 
 echo "create installer"
-version="$(sed '1!d' "$build_dir/VERSION")"
+version="$(sed '1!d' "$build_dir/VERSION" | tr -d '\r')"
+vi_base="$(printf '%s' "$version" | sed -E 's/^([0-9]+\.[0-9]+\.[0-9]+).*/\1/')"
+if [[ ! "$vi_base" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+    vi_base="1.0.0"
+fi
+vi_version="${vi_base}.0"
+
+echo "verify wizard visual assets"
+if command -v python3 >/dev/null 2>&1; then
+    python3 "$script_dir/generate_wizard_assets.py" || {
+        echo "Warning: wizard asset regeneration failed; using tracked assets under $script_dir/assets" >&2
+    }
+elif command -v python >/dev/null 2>&1; then
+    python "$script_dir/generate_wizard_assets.py" || {
+        echo "Warning: wizard asset regeneration failed; using tracked assets under $script_dir/assets" >&2
+    }
+fi
+for req_asset in wizard-sidebar.bmp wizard-header.bmp sersifboard.ico; do
+    if [[ ! -f "$script_dir/assets/$req_asset" ]]; then
+        echo "Error: missing wizard asset $script_dir/assets/$req_asset" >&2
+        exit 1
+    fi
+done
+
+app_icon="$build_dir/src/win32/sersifboard.ico"
+if [[ ! -f "$app_icon" ]]; then
+    app_icon="$script_dir/assets/sersifboard.ico"
+fi
 
 makensis_bin=""
 if command -v makensis >/dev/null 2>&1; then
@@ -246,14 +273,18 @@ fi
 nsi_setup_dir="$setup_dir"
 nsi_output_file="$build_dir/$installer_name"
 nsi_script_dir="$script_dir"
+nsi_app_icon="$app_icon"
 if command -v cygpath >/dev/null 2>&1; then
     nsi_setup_dir="$(cygpath -w "$setup_dir")"
     nsi_output_file="$(cygpath -w "$build_dir/$installer_name")"
     nsi_script_dir="$(cygpath -w "$script_dir")"
+    nsi_app_icon="$(cygpath -w "$app_icon")"
 fi
 
-"$makensis_bin" -NOCD                                   \
+"$makensis_bin" -INPUTCHARSET UTF8 -NOCD                \
     -DSERSIFBOARD_VERSION="$version"                    \
+    -DSERSIFBOARD_VI_VERSION="$vi_version"              \
+    -DAPP_ICON_FILE="$nsi_app_icon"                     \
     -DSETUP_DIR="$nsi_setup_dir"                        \
     -DOUTPUT_INSTALLER_FILE="$nsi_output_file"          \
     -DSCRIPT_DIR="$nsi_script_dir"                      \

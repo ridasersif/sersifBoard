@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,16 +8,37 @@
     try {
       document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("color-scheme") ?? "light dark";
     } catch {}
+    (() => {
+      let lang = null;
+      try {
+        const q = new URLSearchParams(window.location.search).get("lang");
+        if (q === "en" || q === "fr" || q === "ar") lang = q;
+      } catch {}
+      if (!lang) {
+        try {
+          const s = localStorage.getItem("sersif-lang");
+          if (s === "en" || s === "fr" || s === "ar") lang = s;
+        } catch {}
+      }
+      if (!lang) {
+        const nav = (navigator.language || "en").toLowerCase();
+        if (nav.startsWith("ar")) lang = "ar";
+        else if (nav.startsWith("fr")) lang = "fr";
+        else lang = "en";
+      }
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    })();
   </script>
-  <title>Building from Source &amp; Licensing | Sersif Board</title>
-  <meta name="description" content="Compile Sersif Board from C++20 source with CMake and Ninja, run GoogleTest suites, and review GNU GPLv2+ attribution.">
+  <title data-i18n="build.title">Building from Source &amp; Licensing | Sersif Board V1.0.0</title>
+  <meta name="description" data-i18n-content="build.description" content="Compile Sersif Board V1.0.0 from C++20 source with CMake and Ninja, run GoogleTest suites, and review Rida Sersif (2026) and GNU GPLv2+ attribution.">
   <link rel="icon" type="image/svg+xml" href="assets/img/sersifboard-logo.svg">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/site.js" defer></script>
 </head>
-<body>
+<body data-page="building">
   <header class="site-header">
-    <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+    <a href="#main-content" class="skip-link visually-hidden" data-i18n="common.skip">Skip to main content</a>
     <div class="container header-inner">
       <a class="site-logo" href="index.html">
         <img src="assets/img/sersifboard-logo.svg" alt="" width="32" height="32">
@@ -25,7 +46,7 @@
       </a>
 
       <div class="header-controls">
-        <nav class="site-nav" aria-label="Primary">
+        <nav class="site-nav" aria-label="Primary" data-i18n-aria="nav.ariaLabel">
           <button
             class="menu-button"
             type="button"
@@ -38,20 +59,33 @@
               <line x1="4" y1="12" x2="20" y2="12"></line>
               <line x1="4" y1="18" x2="20" y2="18"></line>
             </svg>
-            <span>Menu</span>
+            <span data-i18n="nav.menu">Menu</span>
           </button>
 
           <ul id="site-menu" class="site-menu" popover="auto">
-            <li><a href="index.html">Overview</a></li>
-            <li><a href="getting-started.html">Getting Started</a></li>
-            <li><a href="building.html" aria-current="page">Building &amp; License</a></li>
-            <li><a href="https://github.com/ridasersif/sersifBoard/releases">Releases</a></li>
+            <li><a href="index.html" data-i18n="nav.overview">Overview</a></li>
+            <li><a href="getting-started.html" data-i18n="nav.gettingStarted">Getting Started</a></li>
+            <li><a href="building.html" aria-current="page" data-i18n="nav.building">Building &amp; License</a></li>
+            <li><a href="https://github.com/ridasersif/sersifBoard/releases/tag/v1.0.0" data-release-page-link data-i18n="nav.releases">Releases</a></li>
           </ul>
         </nav>
 
-        <button class="theme-toggle" type="button" data-theme-toggle>
-          <span class="theme-label-dark">Dark theme</span>
-          <span class="theme-label-light">Light theme</span>
+        <div class="lang-switcher" role="group" aria-label="Language" data-lang-group data-i18n-aria="lang.groupAria">
+          <button class="lang-btn" type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
+          <button class="lang-btn" type="button" data-lang="fr" lang="fr" aria-pressed="false">FR</button>
+          <button class="lang-btn" type="button" data-lang="ar" lang="ar" aria-pressed="false">AR (العربية)</button>
+        </div>
+
+        <button class="theme-toggle" type="button" data-theme-toggle data-i18n-aria="theme.toggleAria" aria-label="Toggle color theme">
+          <svg class="theme-icon-dark" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+          </svg>
+          <svg class="theme-icon-light" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <span class="theme-text theme-label-dark" data-i18n="theme.dark">Dark theme</span>
+          <span class="theme-text theme-label-light" data-i18n="theme.light">Light theme</span>
         </button>
       </div>
     </div>
@@ -60,69 +94,67 @@
   <main id="main-content" tabindex="-1">
     <section class="section">
       <div class="container">
-        <span class="badge">Developer Guide</span>
-        <h1>Building from Source &amp; Licensing</h1>
-        <p class="lead">
-          Sersif Board is written in <strong>C++20</strong> using GTK3, Poppler, QPDF, Lua, PortAudio, and CMake + Ninja.
+        <span class="badge" data-i18n="build.badge">Developer Guide · V1.0.0</span>
+        <h1 data-i18n="build.heading">Building from Source &amp; Licensing</h1>
+        <p class="lead" data-i18n-html="build.lead">
+          Sersif Board <code>V1.0.0</code> is written in <strong>C++20</strong> using GTK3, Poppler, QPDF, Lua, PortAudio, and CMake + Ninja.
         </p>
 
-        <h2>1. Build &amp; Install Locally</h2>
-        <p>
+        <h2 data-i18n="build.s1Heading">1. Build &amp; Install Locally</h2>
+        <p data-i18n-html="build.s1Intro">
           Configure, build, and install into a local directory inside <code>build/</code> so themes, icons, and <code>.mo</code> translation catalogs resolve properly:
         </p>
         <figure>
-          <figcaption id="cmake-build-caption">Standard CMake and Ninja build commands:</figcaption>
+          <figcaption id="cmake-build-caption" data-i18n="build.s1Cap">Standard CMake and Ninja build commands:</figcaption>
           <pre role="region" aria-labelledby="cmake-build-caption" tabindex="0"><code>git clone https://github.com/ridasersif/sersifBoard.git sersif-board
 cd sersif-board
-mkdir build
-cd build
-cmake .. -DCMAKE_INSTALL_PREFIX=install -DCMAKE_BUILD_TYPE=RelWithDebInfo -G Ninja
-cmake --build .
-cmake --build . --target install
-./install/bin/SersifBoard</code></pre>
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=build/install
+cmake --build build
+cmake --build build --target install
+./build/install/bin/SersifBoard --version</code></pre>
         </figure>
 
-        <h2>2. Running Unit &amp; Integration Tests</h2>
-        <p>
-          Enable GoogleTest with <code>-DENABLE_GTEST=ON</code> to compile and run the unit test suite (including offline update-check, serialization, and action database tests):
+        <h2 data-i18n="build.s2Heading">2. Running Unit &amp; Integration Tests</h2>
+        <p data-i18n-html="build.s2Intro">
+          Enable GoogleTest with <code>-DENABLE_GTEST=ON</code> to compile and run the unit and GTK integration test suites (including offline update-check, <code>.srb</code> serialization, and binary size checks):
         </p>
         <figure>
-          <figcaption id="ctest-caption">Building and executing CTest:</figcaption>
+          <figcaption id="ctest-caption" data-i18n="build.s2Cap">Building and executing CTest:</figcaption>
           <pre role="region" aria-labelledby="ctest-caption" tabindex="0"><code>cmake -S . -B build-test -DENABLE_GTEST=ON -DCMAKE_BUILD_TYPE=RelWithDebInfo -G Ninja
-cmake --build build-test --target test-units
+cmake --build build-test --target test-units test-gtk-integration
 ctest --test-dir build-test --output-on-failure</code></pre>
         </figure>
 
-        <h2>3. Platform-Specific Guides</h2>
+        <h2 data-i18n="build.s3Heading">3. Platform-Specific Guides</h2>
         <div class="grid-cards">
           <article class="card">
-            <h3>Windows (MSYS2 UCRT64)</h3>
-            <p>
-              Use the <strong>MSYS2 UCRT64</strong> shell with <code>mingw-w64-ucrt-x86_64-*</code> GTK3, Poppler, QPDF, Lua, Ninja, and NSIS packages. See <code>readme/WindowsBuild.md</code> in the repository.
+            <h3 data-i18n="build.winTitle">Windows (MSYS2 UCRT64 &amp; NSIS)</h3>
+            <p data-i18n-html="build.winBody">
+              Use the <strong>MSYS2 UCRT64</strong> shell with <code>mingw-w64-ucrt-x86_64-*</code> GTK3, Poppler, QPDF, Lua, Ninja, and NSIS packages, then run <code>./windows-setup/package.sh</code> to produce <code>SersifBoard-setup.exe</code>. See <code>readme/WindowsBuild.md</code>.
             </p>
           </article>
 
           <article class="card">
-            <h3>Linux Distributions</h3>
-            <p>
+            <h3 data-i18n="build.linuxTitle">Linux Distributions</h3>
+            <p data-i18n-html="build.linuxBody">
               Install GTK3, Poppler-GLib, LibQPDF, LibZip, GtkSourceView 4, LibCurl, PortAudio, and Gettext via your distribution package manager. See <code>readme/LinuxBuild.md</code>.
             </p>
           </article>
 
           <article class="card">
-            <h3>macOS</h3>
-            <p>
+            <h3 data-i18n="build.macTitle">macOS</h3>
+            <p data-i18n-html="build.macBody">
               Build with Homebrew or JHBuild dependencies and package <code>SersifBoard.app</code> into a distributable <code>.dmg</code>. See <code>readme/MacBuild.md</code>.
             </p>
           </article>
         </div>
 
-        <h2>4. Authorship, GNU GPLv2+ License &amp; Upstream Attribution</h2>
+        <h2 data-i18n="build.s4Heading">4. Authorship, GNU GPLv2+ License &amp; Upstream Attribution</h2>
         <div class="card">
-          <p>
-            <strong>Sersif Board</strong> is Copyright © 2026 <strong>Rida Sersif</strong> (<a href="https://taalim.sersifacademie.ma/">Sersif Académie</a>), developed by Rida Sersif in 2026 and distributed under the <strong>GNU General Public License, version 2 or later (GNU GPLv2+)</strong>.
+          <p data-i18n-html="build.s4P1">
+            <strong>Sersif Board V1.0.0</strong> is Copyright © 2026 <strong>Rida Sersif</strong> (<a href="https://taalim.sersifacademie.ma/">Sersif Académie</a>), created and maintained by Rida Sersif and distributed under the <strong>GNU General Public License, version 2 or later (GNU GPLv2+)</strong>.
           </p>
-          <p>
+          <p data-i18n-html="build.s4P2">
             Sersif Board is built upon the open-source <strong>Xournal++</strong> codebase and portions of <strong>Xournal</strong>, both licensed under GNU GPLv2+. All upstream copyright notices, contributor credits, and third-party asset licenses are preserved verbatim in <code>LICENSE</code>, <code>AUTHORS</code>, <code>copyright.txt</code>, and <code>debian/copyright</code> in the <a href="https://github.com/ridasersif/sersifBoard">GitHub repository</a>.
           </p>
         </div>
@@ -133,18 +165,18 @@ ctest --test-dir build-test --output-on-failure</code></pre>
   <footer class="site-footer">
     <div class="container footer-grid">
       <div>
-        <p class="mt-0">
-          <strong>Sersif Board</strong> — Copyright © 2026 Rida Sersif (<a href="https://taalim.sersifacademie.ma/">Sersif Académie</a>).
+        <p class="mt-0" data-i18n-html="footer.copyright">
+          <strong>Sersif Board V1.0.0</strong> — Copyright © 2026 Rida Sersif (<a href="https://taalim.sersifacademie.ma/">Sersif Académie</a>).
         </p>
-        <p class="mt-0">
-          Licensed under GNU GPLv2+. Built upon the open-source Xournal++ and Xournal projects.
+        <p class="mt-0" data-i18n-html="footer.license">
+          Licensed under GNU GPLv2+. Built upon the open-source Xournal++ and Xournal projects (<code>AUTHORS</code>, <code>copyright.txt</code>, <code>LICENSE</code>).
         </p>
       </div>
       <ul class="footer-links">
-        <li><a href="index.html">Overview</a></li>
-        <li><a href="getting-started.html">Getting Started</a></li>
-        <li><a href="https://github.com/ridasersif/sersifBoard">GitHub Repository</a></li>
-        <li><a href="https://github.com/ridasersif/sersifBoard/issues">Report Issue</a></li>
+        <li><a href="index.html" data-i18n="nav.overview">Overview</a></li>
+        <li><a href="getting-started.html" data-i18n="nav.gettingStarted">Getting Started</a></li>
+        <li><a href="https://github.com/ridasersif/sersifBoard" data-i18n="footer.repo">GitHub Repository</a></li>
+        <li><a href="https://github.com/ridasersif/sersifBoard/issues" data-i18n="footer.issues">Report Issue</a></li>
       </ul>
     </div>
   </footer>

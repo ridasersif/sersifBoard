@@ -300,3 +300,130 @@ TEST(SersifFeaturesRegressionTest, BinarySize) {
     EXPECT_LE(sizeBytes, MAX_RELEASE_BYTES)
             << "Release binary " << targetBinary << " is " << sizeBytes << " bytes (limit " << MAX_RELEASE_BYTES << ")";
 }
+
+TEST(SersifFeaturesRegressionTest, v100VersionAndLegalAttributionContract) {
+    EXPECT_STREQ(PROJECT_VERSION, "1.0.0");
+    EXPECT_STREQ(PROJECT_NAME, "sersif-board");
+    EXPECT_STREQ(PROJECT_STRING, "sersif-board 1.0.0");
+    EXPECT_STREQ(PROJECT_HOMEPAGE_URL, "https://taalim.sersifacademie.ma/");
+    EXPECT_STREQ(PROJECT_CRASHREPORT, "https://github.com/ridasersif/sersifBoard/issues/new?template=crash_report.yml");
+
+    const fs::path rootDir(PROJECT_SOURCE_DIR);
+
+    const fs::path licensePath = rootDir / "LICENSE";
+    ASSERT_TRUE(fs::is_regular_file(licensePath)) << "Missing LICENSE";
+    const std::string licenseText = readFileText(licensePath);
+    EXPECT_NE(licenseText.find("GNU GENERAL PUBLIC LICENSE"), std::string::npos);
+    EXPECT_NE(licenseText.find("Version 2, June 1991"), std::string::npos);
+
+    const fs::path authorsPath = rootDir / "AUTHORS";
+    ASSERT_TRUE(fs::is_regular_file(authorsPath)) << "Missing AUTHORS";
+    const std::string authorsText = readFileText(authorsPath);
+    EXPECT_NE(authorsText.find("Rida Sersif"), std::string::npos);
+    EXPECT_NE(authorsText.find("2026"), std::string::npos);
+    EXPECT_NE(authorsText.find("Andreas Butti"), std::string::npos);
+    EXPECT_NE(authorsText.find("Xournal++"), std::string::npos);
+
+    const fs::path copyrightPath = rootDir / "copyright.txt";
+    ASSERT_TRUE(fs::is_regular_file(copyrightPath)) << "Missing copyright.txt";
+    const std::string copyrightText = readFileText(copyrightPath);
+    EXPECT_NE(copyrightText.find("Rida Sersif"), std::string::npos);
+    EXPECT_NE(copyrightText.find("2026"), std::string::npos);
+    EXPECT_NE(copyrightText.find("GPL-2+"), std::string::npos);
+    EXPECT_NE(copyrightText.find("Andreas Butti"), std::string::npos);
+
+    const fs::path aboutGladePath = fs::path(GET_UI_FOLDER) / "about.glade";
+    ASSERT_TRUE(fs::is_regular_file(aboutGladePath)) << "Missing ui/about.glade";
+    const std::string aboutGladeText = readFileText(aboutGladePath);
+    EXPECT_NE(aboutGladeText.find("Rida Sersif"), std::string::npos);
+    EXPECT_NE(aboutGladeText.find("2026"), std::string::npos);
+}
+
+TEST(SersifFeaturesRegressionTest, multilingualPortalAndPagesWorkflowContract) {
+    const fs::path rootDir(PROJECT_SOURCE_DIR);
+    const fs::path docsDir = rootDir / "docs";
+
+    const std::array<const char*, 6> requiredPortalFiles = {
+            "index.html",
+            "getting-started.html",
+            "building.html",
+            "assets/css/style.css",
+            "assets/js/site.js",
+            ".nojekyll",
+    };
+    for (const char* rel: requiredPortalFiles) {
+        const fs::path p = docsDir / rel;
+        EXPECT_TRUE(fs::is_regular_file(p)) << "Missing GitHub Pages portal file: " << p;
+    }
+
+    const std::string siteJs = readFileText(docsDir / "assets" / "js" / "site.js");
+    ASSERT_FALSE(siteJs.empty());
+    for (const char* token: {"sersif-lang", "rtl", "ltr", "measureNav", "1.0.0"}) {
+        EXPECT_NE(siteJs.find(token), std::string::npos) << "Missing token in docs/assets/js/site.js: " << token;
+    }
+
+    const std::string indexHtml = readFileText(docsDir / "index.html");
+    const std::string gettingStartedHtml = readFileText(docsDir / "getting-started.html");
+    const std::string buildingHtml = readFileText(docsDir / "building.html");
+    for (const std::string* page: {&indexHtml, &gettingStartedHtml, &buildingHtml}) {
+        ASSERT_FALSE(page->empty());
+        EXPECT_NE(page->find("style.css"), std::string::npos);
+        EXPECT_NE(page->find("site.js"), std::string::npos);
+    }
+
+    const std::string portalCombined = indexHtml + gettingStartedHtml + buildingHtml + siteJs;
+    EXPECT_NE(portalCombined.find("Rida Sersif"), std::string::npos);
+    EXPECT_NE(portalCombined.find("1.0.0"), std::string::npos);
+
+    const fs::path pagesYmlPath = rootDir / ".github" / "workflows" / "pages.yml";
+    ASSERT_TRUE(fs::is_regular_file(pagesYmlPath)) << "Missing .github/workflows/pages.yml";
+    const std::string pagesYml = readFileText(pagesYmlPath);
+    EXPECT_NE(pagesYml.find("upload-pages-artifact"), std::string::npos);
+    EXPECT_NE(pagesYml.find("deploy-pages"), std::string::npos);
+    EXPECT_NE(pagesYml.find("./docs"), std::string::npos);
+}
+
+TEST(SersifFeaturesRegressionTest, windowsNsisV100Contract) {
+    const fs::path winSetupDir = fs::path(PROJECT_SOURCE_DIR) / "windows-setup";
+    const fs::path nsiPath = winSetupDir / "sersifboard.nsi";
+    const fs::path pkgShPath = winSetupDir / "package.sh";
+    ASSERT_TRUE(fs::is_regular_file(nsiPath)) << "Missing windows-setup/sersifboard.nsi";
+    ASSERT_TRUE(fs::is_regular_file(pkgShPath)) << "Missing windows-setup/package.sh";
+
+    const std::string nsiText = readFileText(nsiPath);
+    for (const char* token: {
+                 "Unicode true",
+                 "ManifestDPIAware true",
+                 "Rida Sersif",
+                 "Sersif Board",
+                 "1.0.0",
+                 "MUI_LANGUAGE \"English\"",
+                 "MUI_LANGUAGE \"French\"",
+                 "MUI_LANGUAGE \"Arabic\"",
+         }) {
+        EXPECT_NE(nsiText.find(token), std::string::npos) << "Missing NSIS V1.0.0 directive/branding: " << token;
+    }
+
+    const size_t uninstallPos = nsiText.find("Section \"Uninstall\"");
+    ASSERT_NE(uninstallPos, std::string::npos) << "Missing Section \"Uninstall\" in sersifboard.nsi";
+    const size_t getFolderPos = nsiText.find("!insertmacro MUI_STARTMENU_GETFOLDER", uninstallPos);
+    const size_t deleteRegKeyPos = nsiText.find("DeleteRegKey SHCTX \"Software\\SersifBoard\"", uninstallPos);
+    ASSERT_NE(getFolderPos, std::string::npos) << "Missing MUI_STARTMENU_GETFOLDER in Section \"Uninstall\"";
+    ASSERT_NE(deleteRegKeyPos, std::string::npos)
+            << "Missing DeleteRegKey SHCTX \"Software\\SersifBoard\" in Section \"Uninstall\"";
+    EXPECT_LT(getFolderPos, deleteRegKeyPos)
+            << "MUI_STARTMENU_GETFOLDER must appear BEFORE DeleteRegKey SHCTX \"Software\\SersifBoard\" in Uninstall";
+
+    for (const char* bmpName: {"wizard-sidebar.bmp", "wizard-header.bmp"}) {
+        const fs::path bmpPath = winSetupDir / "assets" / bmpName;
+        ASSERT_TRUE(fs::is_regular_file(bmpPath)) << "Missing NSIS wizard bitmap: " << bmpPath;
+        const std::string bmpData = readFileText(bmpPath);
+        ASSERT_GE(bmpData.size(), 54U) << "Invalid BMP size: " << bmpPath;
+        EXPECT_EQ(bmpData[0], 'B') << bmpPath;
+        EXPECT_EQ(bmpData[1], 'M') << bmpPath;
+    }
+
+    const fs::path icoPath = winSetupDir / "assets" / "sersifboard.ico";
+    ASSERT_TRUE(fs::is_regular_file(icoPath)) << "Missing NSIS icon asset: " << icoPath;
+    EXPECT_GT(fs::file_size(icoPath), 100U);
+}

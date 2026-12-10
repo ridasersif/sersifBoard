@@ -4,7 +4,7 @@
 
 # Standard RPM macros with sensible defaults (overridable via rpmbuild --define)
 %{!?build_shortcommit: %global build_shortcommit unknown}
-%{!?version_string: %global version_string 1.3.8}
+%{!?version_string: %global version_string 1.0.0}
 %global _gtest 1
 
 Name:           sersif-board
@@ -120,6 +120,9 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/ma.sersifacade
 %{_datadir}/%{name}/ui
 
 %changelog
+* Thu Dec 10 2026 Rida Sersif <support@sersifacademie.ma> - 1.0.0-1
+- Release Sersif Board V1.0.0
+
 * Thu Oct 15 2026 Luya Tshimbalanga <luya@fedoraproject.org>
 - Fix RPM out-of-source builds and remove unused CMake option
 

@@ -13,14 +13,14 @@ BEGIN
 		/* Lang = US English, Charset = Multilingual */
 		BLOCK "040904E4"
 		BEGIN
-			VALUE "CompanyName", "Rida Sersif / Sersif Academie\0"
+			VALUE "CompanyName", "Rida Sersif\0"
 			VALUE "FileDescription", "Sersif Board\0"
 			VALUE "FileVersion", "${PROJECT_VERSION}\0"
 			VALUE "ProductVersion", "${PROJECT_VERSION}\0"
 			VALUE "ProductName", "Sersif Board\0"
-			VALUE "LegalCopyright", "Copyright (C) 2026 Rida Sersif - Sersif Board (GNU GPLv2+, based on Xournal++)\0"
+			VALUE "LegalCopyright", "Copyright (C) 2026 Rida Sersif (GNU GPLv2+)\0"
 			VALUE "LegalTrademarks", "\0"
-			VALUE "Comments", "Sersif Board Interactive Teaching Studio\0"
+			VALUE "Comments", "Sersif Board V1.0.0 - Interactive Whiteboard & Scientific Teaching Studio by Rida Sersif\0"
 		END
 	END
 
