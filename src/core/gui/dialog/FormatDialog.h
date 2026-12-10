@@ -4,7 +4,7 @@
  * The page format dialog
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -24,7 +24,7 @@
 class GladeSearchpath;
 class Settings;
 
-namespace xoj::popup {
+namespace srb::popup {
 class FormatDialog {
 public:
     FormatDialog(GladeSearchpath* gladeSearchPath, Settings* settings, double width, double height,
@@ -66,7 +66,7 @@ private:
     GtkToggleButton* landscapeButton;
     GtkToggleButton* portraitButton;
 
-    xoj::util::GtkWindowUPtr window;
+    srb::util::GtkWindowUPtr window;
     std::function<void(double w, double h)> callbackFun;
 };
-};  // namespace xoj::popup
+};  // namespace srb::popup

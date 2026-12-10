@@ -12,8 +12,8 @@
 #include "model/Document.h"              // for Document
 #include "model/PageRef.h"               // for PageRef
 #include "model/PageType.h"              // for PageType
-#include "model/XojPage.h"               // for XojPage
-#include "pdf/base/XojPdfPage.h"         // for XojPdfPageSPtr, XojPdfPage
+#include "model/SrbPage.h"               // for SrbPage
+#include "pdf/base/SrbPdfPage.h"         // for SrbPdfPageSPtr, SrbPdfPage
 #include "util/StringUtils.h"            // for char_cast
 #include "util/Util.h"                   // for DPI_NORMALIZATION_FACTOR
 #include "util/i18n.h"                   // for _
@@ -172,7 +172,7 @@ void ImageExport::exportImagePage(size_t pageId, size_t id, double zoomRatio, Ex
     if (page->getBackgroundType().isPdfPage() && (exportBackground != EXPORT_BACKGROUND_NONE)) {
         // Handle the pdf page separately, to call renderForPrinting for better quality.
         auto pgNo = page->getPdfPageNr();
-        XojPdfPageSPtr popplerPage = doc->getPdfPage(pgNo);
+        SrbPdfPageSPtr popplerPage = doc->getPdfPage(pgNo);
         if (!popplerPage) {
             this->lastError = _("Error while exporting the pdf background: I cannot find the pdf page number ");
             this->lastError += std::to_string(pgNo);
@@ -183,12 +183,12 @@ void ImageExport::exportImagePage(size_t pageId, size_t id, double zoomRatio, Ex
         }
     }
 
-    xoj::view::BackgroundFlags flags;
-    flags.showPDF = xoj::view::HIDE_PDF_BACKGROUND;  // Already exported (if any)
-    flags.showImage = exportBackground == EXPORT_BACKGROUND_NONE ? xoj::view::HIDE_IMAGE_BACKGROUND :
-                                                                   xoj::view::SHOW_IMAGE_BACKGROUND;
-    flags.showRuling = exportBackground <= EXPORT_BACKGROUND_UNRULED ? xoj::view::HIDE_RULING_BACKGROUND :
-                                                                       xoj::view::SHOW_RULING_BACKGROUND;
+    srb::view::BackgroundFlags flags;
+    flags.showPDF = srb::view::HIDE_PDF_BACKGROUND;  // Already exported (if any)
+    flags.showImage = exportBackground == EXPORT_BACKGROUND_NONE ? srb::view::HIDE_IMAGE_BACKGROUND :
+                                                                   srb::view::SHOW_IMAGE_BACKGROUND;
+    flags.showRuling = exportBackground <= EXPORT_BACKGROUND_UNRULED ? srb::view::HIDE_RULING_BACKGROUND :
+                                                                       srb::view::SHOW_RULING_BACKGROUND;
 
     if (layerRange) {
         view.drawLayersOfPage(*layerRange, page, this->cr, true /* dont render eraseable */, flags);

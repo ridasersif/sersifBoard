@@ -8,9 +8,9 @@
 #include "control/Control.h"                 // for Control
 #include "control/actions/ActionDatabase.h"  // for ActionDatabase
 #include "gui/MainWindow.h"                  // for MainWindow
-#include "gui/XournalView.h"                 // for XournalView
+#include "gui/BoardView.h"                 // for BoardView
 #include "model/Document.h"                  // for Document
-#include "model/XojPage.h"                   // for XojPage
+#include "model/SrbPage.h"                   // for SrbPage
 #include "undo/InsertLayerUndoAction.h"      // for InsertLayerUndoAction
 #include "undo/MergeLayerDownUndoAction.h"   // for MergeLayerDownUndoAction
 #include "undo/MoveLayerUndoAction.h"        // for MoveLayerUndoAction
@@ -40,7 +40,7 @@ void LayerController::pageSelected(size_t page) {
 }
 
 void LayerController::insertLayer(PageRef page, Layer* layer, Layer::Index layerPos) {
-    xoj_assert(layer);
+    srb_assert(layer);
     bool empty = layer->getElements().empty();
     control->getDocument()->lock();
     page->insertLayer(layer, layerPos);
@@ -49,7 +49,7 @@ void LayerController::insertLayer(PageRef page, Layer* layer, Layer::Index layer
     fireRebuildLayerMenu();
     if (!empty) {
         // Rerender the page
-        control->getWindow()->getXournal()->layerChanged(id);
+        control->getWindow()->getBoard()->layerChanged(id);
     }
 }
 
@@ -62,7 +62,7 @@ void LayerController::removeLayer(PageRef page, Layer* layer) {
     fireRebuildLayerMenu();
     if (!empty) {
         // Rerender the page
-        control->getWindow()->getXournal()->layerChanged(id);
+        control->getWindow()->getBoard()->layerChanged(id);
     }
 }
 
@@ -74,7 +74,7 @@ void LayerController::moveLayer(PageRef page, Layer* layer, Layer::Index newPos)
     control->getDocument()->unlock();
     fireRebuildLayerMenu();
     // Rerender the page
-    control->getWindow()->getXournal()->layerChanged(id);
+    control->getWindow()->getBoard()->layerChanged(id);
 }
 
 void LayerController::mergeLayers(PageRef page, Layer* bottomLayer, Layer* topLayer) {
@@ -88,7 +88,7 @@ void LayerController::mergeLayers(PageRef page, Layer* bottomLayer, Layer* topLa
     control->getDocument()->unlock();
 
     fireRebuildLayerMenu();
-    control->getWindow()->getXournal()->layerChanged(id);  // Rerender the page
+    control->getWindow()->getBoard()->layerChanged(id);  // Rerender the page
 }
 
 void LayerController::moveElementsFromLayerToFreeLayer(PageRef page, Layer* layer,
@@ -106,7 +106,7 @@ void LayerController::moveElementsFromLayerToFreeLayer(PageRef page, Layer* laye
     control->getDocument()->unlock();
 
     fireRebuildLayerMenu();
-    control->getWindow()->getXournal()->layerChanged(id);  // Rerender the page
+    control->getWindow()->getBoard()->layerChanged(id);  // Rerender the page
 }
 
 
@@ -145,7 +145,7 @@ void LayerController::fireLayerVisibilityChanged() {
     for (LayerCtrlListener* l: this->listener) { l->layerVisibilityChanged(); }
 
     // Rerenders the page - Todo: make this another listener
-    if (auto* xv = control->getXournalView()) {
+    if (auto* xv = control->getBoardView()) {
         xv->layerChanged(selectedPage);
     }
 }
@@ -189,7 +189,7 @@ void LayerController::addNewLayer(bool belowCurrentLayer) {
     }
 
     auto* l = new Layer();
-    xoj_assert(p->getSelectedLayerId() > 0);
+    srb_assert(p->getSelectedLayerId() > 0);
     auto layerPos = belowCurrentLayer ? p->getSelectedLayerId() - 1 : p->getSelectedLayerId();
     p->insertLayer(l, layerPos);
     lock.unlock();
@@ -221,7 +221,7 @@ void LayerController::deleteCurrentLayer() {
 
     MainWindow* win = control->getWindow();
     if (win) {
-        win->getXournal()->layerChanged(pId);
+        win->getBoard()->layerChanged(pId);
     }
 
     control->getUndoRedoHandler()->addUndoAction(std::make_unique<RemoveLayerUndoAction>(this, p, l, lId - 1));
@@ -267,7 +267,7 @@ void LayerController::moveCurrentLayer(bool up) {
 
     MainWindow* win = control->getWindow();
     if (win) {
-        win->getXournal()->layerChanged(pId);
+        win->getBoard()->layerChanged(pId);
     }
 
     control->getUndoRedoHandler()->addUndoAction(
@@ -348,7 +348,7 @@ void LayerController::copyCurrentLayer() {
 
     MainWindow* win = control->getWindow();
     if (win) {
-        win->getXournal()->layerChanged(pId);
+        win->getBoard()->layerChanged(pId);
     }
 
     control->getUndoRedoHandler()->addUndoAction(std::make_unique<InsertLayerUndoAction>(this, p, cloned, lId));

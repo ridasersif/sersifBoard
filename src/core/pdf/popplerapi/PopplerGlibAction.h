@@ -4,7 +4,7 @@
  * PDF Action Abstraction Interface
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -16,13 +16,13 @@
 
 #include <poppler.h>  // for PopplerAction, PopplerDocument
 
-#include "pdf/base/XojPdfAction.h"  // for XojPdfAction
+#include "pdf/base/SrbPdfAction.h"  // for SrbPdfAction
 #include "util/raii/GObjectSPtr.h"  // for GObjectSPtr
 
 class LinkDestination;
 
 
-class PopplerGlibAction: public XojPdfAction {
+class PopplerGlibAction: public SrbPdfAction {
 public:
     PopplerGlibAction(PopplerAction* action, PopplerDocument* document);
     ~PopplerGlibAction() override;
@@ -36,7 +36,7 @@ private:
     void linkFromDest(LinkDestination& link, PopplerDest* pDest);
 
 private:
-    xoj::util::raii::GObjectSPtr<PopplerDocument> document;
+    srb::util::raii::GObjectSPtr<PopplerDocument> document;
     std::shared_ptr<const LinkDestination> destination;
     std::string title;
 };

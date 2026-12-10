@@ -20,8 +20,8 @@
 #include "control/tools/EditSelection.h"     // for EditSelection
 #include "gui/Layout.h"                      // for Layout
 #include "gui/MainWindow.h"                  // for MainWindow
-#include "gui/PageView.h"                    // for XojPageView
-#include "gui/XournalView.h"                 // for XournalView
+#include "gui/PageView.h"                    // for SrbPageView
+#include "gui/BoardView.h"                 // for BoardView
 #include "gui/dialog/ExtEdLatexDialog.h"     // for ExtEdLatexDialog
 #include "gui/dialog/IntEdLatexDialog.h"     // for IntEdLatexDialog
 #include "model/Document.h"                  // for Document
@@ -29,19 +29,19 @@
 #include "model/RectangularElement.h"        // for RectangularElement
 #include "model/TexImage.h"                  // for TexImage
 #include "model/Text.h"                      // for Text
-#include "model/XojPage.h"                   // for XojPage
+#include "model/SrbPage.h"                   // for SrbPage
 #include "undo/DeleteUndoAction.h"           // for DeleteUndoAction
 #include "undo/GroupUndoAction.h"            // for GroupUndoAction
 #include "undo/InsertUndoAction.h"           // for InsertUndoAction
 #include "undo/UndoRedoHandler.h"            // for UndoRedoHandler
-#include "util/Assert.h"                     // for xoj_assert
+#include "util/Assert.h"                     // for srb_assert
 #include "util/Color.h"                      // for Color, get_color_contrast
 #include "util/PathUtil.h"                   // for ensureFolderExists, getT...
 #include "util/PlaceholderString.h"          // for PlaceholderString
 #include "util/PopupWindowWrapper.h"         // for PopupWindowWrapper
 #include "util/Rectangle.h"                  // for Rectangle
 #include "util/Util.h"                       // for npos
-#include "util/XojMsgBox.h"                  // for XojMsgBox
+#include "util/SrbMsgBox.h"                  // for SrbMsgBox
 #include "util/i18n.h"                       // for FS, _, _F, N_
 #include "util/safe_casts.h"                 // for round_cast
 
@@ -98,11 +98,11 @@ auto LatexController::findTexDependencies() -> LatexController::FindDependencySt
 void LatexController::showTexEditDialog(std::unique_ptr<LatexController> ctrl) {
     LatexController* texCtrl = ctrl.get();
     if (ctrl->settings.useExternalEditor) {
-        xoj::popup::PopupWindowWrapper<ExtEdLatexDialog> popup(texCtrl->control->getGladeSearchPath(), std::move(ctrl));
+        srb::popup::PopupWindowWrapper<ExtEdLatexDialog> popup(texCtrl->control->getGladeSearchPath(), std::move(ctrl));
 
         popup.show(GTK_WINDOW(texCtrl->control->getWindow()->getWindow()));
     } else {
-        xoj::popup::PopupWindowWrapper<IntEdLatexDialog> popup(texCtrl->control->getGladeSearchPath(), std::move(ctrl));
+        srb::popup::PopupWindowWrapper<IntEdLatexDialog> popup(texCtrl->control->getGladeSearchPath(), std::move(ctrl));
 
         popup.show(GTK_WINDOW(texCtrl->control->getWindow()->getWindow()));
     }
@@ -126,7 +126,7 @@ void LatexController::triggerImageUpdate(const string& texString) {
     const std::string texContents = LatexGenerator::templateSub(texString, latexTemplate, textColor);
     auto result = generator.asyncRun(texTmpDir, texContents);
     if (auto* err = std::get_if<LatexGenerator::GenError>(&result)) {
-        XojMsgBox::showErrorToUser(control->getGtkWindow(), err->message);
+        SrbMsgBox::showErrorToUser(control->getGtkWindow(), err->message);
     } else if (auto** proc = std::get_if<GSubprocess*>(&result)) {
         // Render the TeX and capture the process' output.
         updating_cancellable = g_cancellable_new();
@@ -181,7 +181,7 @@ void LatexController::onPdfRenderComplete(GObject* procObj, GAsyncResult* res, L
             // The error was not caused by invalid LaTeX.
             string message =
                     FS(_F("Latex generation encountered an error: {1} (exit code: {2})") % err->message % err->code);
-            XojMsgBox::showErrorToUser(self->control->getGtkWindow(), message);
+            SrbMsgBox::showErrorToUser(self->control->getGtkWindow(), message);
         }
 
         self->isValidTex = false;
@@ -242,11 +242,11 @@ auto LatexController::loadRendered(string renderedTex) -> std::unique_ptr<TexIma
 
     if (err != nullptr) {
         string message = FS(_F("Could not load LaTeX PDF file: {1}") % err->message);
-        XojMsgBox::showErrorToUser(control->getGtkWindow(), message);
+        SrbMsgBox::showErrorToUser(control->getGtkWindow(), message);
         g_error_free(err);
         return nullptr;
     } else if (!loaded || !img->getPdf()) {
-        XojMsgBox::showErrorToUser(control->getGtkWindow(), FS(_F("Could not load LaTeX PDF file")));
+        SrbMsgBox::showErrorToUser(control->getGtkWindow(), FS(_F("Could not load LaTeX PDF file")));
         return nullptr;
     }
 
@@ -256,16 +256,16 @@ auto LatexController::loadRendered(string renderedTex) -> std::unique_ptr<TexIma
 }
 
 void LatexController::insertTexImage() {
-    xoj_assert(this->isValidTex);
-    xoj_assert(this->temporaryRender != nullptr);
+    srb_assert(this->isValidTex);
+    srb_assert(this->temporaryRender != nullptr);
 
     Document* doc = this->control->getDocument();
 
     auto lock = std::shared_lock(*doc);
     Layer* layer = page->getSelectedLayer();
-    XournalView* xournal = this->control->getXournalView();
-    auto pageNr = xournal->getCurrentPage();
-    auto* view = xournal->getViewFor(pageNr);
+    BoardView* boardView = this->control->getBoardView();
+    auto pageNr = boardView->getCurrentPage();
+    auto* view = boardView->getViewFor(pageNr);
 
     if (view->getPage() != page) {
         g_warning("Active page changed while you edited the tex code. Aborting.");
@@ -281,7 +281,7 @@ void LatexController::insertTexImage() {
         doc->unlock();
 
         if (elementIndex != Element::InvalidIndex) [[likely]] {
-            xoj_assert(orig.get() == this->selectedElem);
+            srb_assert(orig.get() == this->selectedElem);
             this->temporaryRender->setTransformation(this->selectedElem->getTransformation());
 
             auto groupUndoAction = std::make_unique<GroupUndoAction>();
@@ -294,12 +294,12 @@ void LatexController::insertTexImage() {
             page->fireElementChanged(selectedElem);
         } else {
             // Fallback as if there was no original TexImage...
-            this->temporaryRender->setTransformation(xoj::util::Matrix::TRANSLATION(posx, posy));
+            this->temporaryRender->setTransformation(srb::util::Matrix::TRANSLATION(posx, posy));
             control->getUndoRedoHandler()->addUndoAction(
                     std::make_unique<InsertUndoAction>(page, layer, this->temporaryRender.get()));
         }
     } else {
-        this->temporaryRender->setTransformation(xoj::util::Matrix::TRANSLATION(posx, posy));
+        this->temporaryRender->setTransformation(srb::util::Matrix::TRANSLATION(posx, posy));
         control->getUndoRedoHandler()->addUndoAction(
                 std::make_unique<InsertUndoAction>(page, layer, this->temporaryRender.get()));
     }
@@ -307,7 +307,7 @@ void LatexController::insertTexImage() {
     // Select the element
     auto selection =
             SelectionFactory::createFromFloatingElement(control, page, layer, view, std::move(this->temporaryRender));
-    view->getXournal()->setSelection(selection.release());
+    view->getBoard()->setSelection(selection.release());
 }
 
 void LatexController::cancelEditing() {
@@ -320,7 +320,7 @@ void LatexController::insertLatex(PageRef page, Control* ctrl, double x, double 
     auto self = std::make_unique<LatexController>(ctrl);
     auto depStatus = self->findTexDependencies();
     if (!depStatus.success) {
-        XojMsgBox::showErrorToUser(ctrl->getGtkWindow(), depStatus.errorMsg);
+        SrbMsgBox::showErrorToUser(ctrl->getGtkWindow(), depStatus.errorMsg);
         return;
     }
 
@@ -342,7 +342,7 @@ void LatexController::insertLatex(PageRef page, Control* ctrl, double x, double 
     }
 
     if (self->selectedElem) {
-        xoj::util::Rectangle<double> rect = self->selectedElem->getSnappedBounds();
+        srb::util::Rectangle<double> rect = self->selectedElem->getSnappedBounds();
         self->posx = rect.x;
         self->posy = rect.y;
 
@@ -353,7 +353,7 @@ void LatexController::insertLatex(PageRef page, Control* ctrl, double x, double 
         } else if (auto* txt = dynamic_cast<const Text*>(self->selectedElem)) {
             self->initialTex = "\\text{" + txt->getText() + "}";
         } else {
-            xoj_assert(false);
+            srb_assert(false);
         }
     } else {
         self->posx = x;

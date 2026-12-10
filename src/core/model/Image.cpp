@@ -11,7 +11,7 @@
 #include <glib.h>     // for guchar
 
 #include "model/Element.h"   // for Element, ELEMENT_IMAGE
-#include "util/Assert.h"     // for xoj_assert
+#include "util/Assert.h"     // for srb_assert
 #include "util/Rectangle.h"  // for Rectangle
 #include "util/i18n.h"
 #include "util/matrix/RectangleMultiply.h"
@@ -20,7 +20,7 @@
 #include "util/serializing/ObjectInputStream.h"   // for ObjectInputStream
 #include "util/serializing/ObjectOutputStream.h"  // for ObjectOutputStream
 
-using xoj::util::Rectangle;
+using srb::util::Rectangle;
 
 Image::Image(): RectangularElement(ELEMENT_IMAGE) {}
 
@@ -54,7 +54,7 @@ void Image::setImage(std::string&& data) {
 
     // FIXME: awful hack to try to parse the format
     std::array<char*, 4096> buffer{};
-    xoj::util::GObjectSPtr<GdkPixbufLoader> loader(gdk_pixbuf_loader_new(), xoj::util::adopt);
+    srb::util::GObjectSPtr<GdkPixbufLoader> loader(gdk_pixbuf_loader_new(), srb::util::adopt);
     size_t remaining = this->data.size();
     while (remaining > 0) {
         size_t readLen = std::min(remaining, buffer.size());
@@ -74,17 +74,17 @@ void Image::setImage(std::string&& data) {
     if (!this->format) {
         this->format = gdk_pixbuf_loader_get_format(loader.get());
     }
-    xoj_assert_message(this->format != nullptr, "could not parse the image format!");
+    srb_assert_message(this->format != nullptr, "could not parse the image format!");
 
     // the format is owned by the pixbuf, so create a copy
     this->format = gdk_pixbuf_format_copy(this->format);
 }
 
-static xoj::util::CairoSurfaceSPtr bufferFromPixbuf(GdkPixbuf* img) {
-    xoj::util::CairoSurfaceSPtr res(
+static srb::util::CairoSurfaceSPtr bufferFromPixbuf(GdkPixbuf* img) {
+    srb::util::CairoSurfaceSPtr res(
             cairo_image_surface_create(CAIRO_FORMAT_ARGB32, gdk_pixbuf_get_width(img), gdk_pixbuf_get_height(img)),
-            xoj::util::adopt);
-    xoj_assert(res);
+            srb::util::adopt);
+    srb_assert(res);
 
     // Paint the pixbuf on to the surface
     // NOTE: we do this manually instead of using gdk_cairo_surface_create_from_pixbuf
@@ -97,7 +97,7 @@ static xoj::util::CairoSurfaceSPtr bufferFromPixbuf(GdkPixbuf* img) {
 }
 
 void Image::setImage(GdkPixbuf* img) {
-    this->naturalSize = xoj::util::Size<double>(gdk_pixbuf_get_width(img), gdk_pixbuf_get_height(img));
+    this->naturalSize = srb::util::Size<double>(gdk_pixbuf_get_width(img), gdk_pixbuf_get_height(img));
     this->image = bufferFromPixbuf(img);
 
     const cairo_write_func_t writeFunc = [](void* bufferPtr, const unsigned char* data,
@@ -109,12 +109,12 @@ void Image::setImage(GdkPixbuf* img) {
 }
 
 auto Image::renderBuffer() const -> std::optional<std::string> {
-    xoj_assert_message(data.length() > 0, "image has no data, cannot render it!");
+    srb_assert_message(data.length() > 0, "image has no data, cannot render it!");
     if (this->image) {
         // Already rendered
         return std::nullopt;
     }
-    xoj::util::GObjectSPtr<GdkPixbufLoader> loader(gdk_pixbuf_loader_new(), xoj::util::adopt);
+    srb::util::GObjectSPtr<GdkPixbufLoader> loader(gdk_pixbuf_loader_new(), srb::util::adopt);
     g_signal_connect(loader.get(), "size-prepared",
                      G_CALLBACK(+[](GdkPixbufLoader* self, gint width, gint height, gpointer) {
                          static constexpr uint64_t MAX_SIZE =
@@ -157,11 +157,11 @@ auto Image::renderBuffer() const -> std::optional<std::string> {
     }
 
     GdkPixbuf* tmp = gdk_pixbuf_loader_get_pixbuf(loader.get());  // Owned by the GdkPixbufLoader
-    xoj_assert(tmp != nullptr);
-    xoj::util::GObjectSPtr<GdkPixbuf> pixbuf(gdk_pixbuf_apply_embedded_orientation(tmp), xoj::util::adopt);
+    srb_assert(tmp != nullptr);
+    srb::util::GObjectSPtr<GdkPixbuf> pixbuf(gdk_pixbuf_apply_embedded_orientation(tmp), srb::util::adopt);
 
     this->naturalSize =
-            xoj::util::Size<double>(gdk_pixbuf_get_width(pixbuf.get()), gdk_pixbuf_get_height(pixbuf.get()));
+            srb::util::Size<double>(gdk_pixbuf_get_width(pixbuf.get()), gdk_pixbuf_get_height(pixbuf.get()));
 
     this->image = bufferFromPixbuf(pixbuf.get());
     return std::nullopt;
@@ -203,7 +203,7 @@ void Image::calcSize() const {
         g_warning("%s", opt->c_str());
         return;
     }
-    this->snappedBounds = transformationMatrix * xoj::util::Rectangle<double>({0, 0}, naturalSize);
+    this->snappedBounds = transformationMatrix * srb::util::Rectangle<double>({0, 0}, naturalSize);
     this->boundingBox = this->snappedBounds;
     this->sizeCalculated = true;
 }

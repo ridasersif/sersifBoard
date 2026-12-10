@@ -25,12 +25,13 @@ void PagePreviewDecoration::drawDecoration(cairo_t* cr, SidebarPreviewPageEntry*
 
 void PagePreviewDecoration::drawPageNumberBelowPreview(cairo_t* cr, SidebarPreviewPageEntry* pageEntry,
                                                        Control* control) {
-    xoj::util::CairoSaveGuard saveGuard(cr);
+    srb::util::CairoSaveGuard saveGuard(cr);
     cairo_text_extents_t extents;
     std::string pageNumber = std::to_string(pageEntry->getIndex() + 1);
-    const bool sidebarDark = control && control->getSettings() ? (control->getSettings()->getSersifTheme() != "light") :
-                                                                 control->getWindow()->isDarkTheme();
-    Color color = sidebarDark ? Colors::white : Colors::xopp_darkslategray;
+    const bool sidebarDark = control && control->getSettings() ?
+                                     !isLightSersifTheme(control->getSettings()->getSersifTheme()) :
+                                     control->getWindow()->isDarkTheme();
+    Color color = sidebarDark ? Colors::white : Colors::srb_darkslategray;
     if (pageEntry->isSelected()) {
         color = control->getSettings()->getBorderColor();
     }
@@ -46,7 +47,7 @@ void PagePreviewDecoration::drawPageNumberBelowPreview(cairo_t* cr, SidebarPrevi
 
 void PagePreviewDecoration::drawPageNumberWithCircleBackground(cairo_t* cr, SidebarPreviewPageEntry* pageEntry,
                                                                Control* control) {
-    xoj::util::CairoSaveGuard saveGuard(cr);
+    srb::util::CairoSaveGuard saveGuard(cr);
     cairo_text_extents_t extents;
     std::string pageNumber = std::to_string(pageEntry->getIndex() + 1);
     cairo_select_font_face(cr, FONT_NAME, CAIRO_FONT_SLANT_NORMAL, CAIRO_FONT_WEIGHT_NORMAL);
@@ -58,7 +59,7 @@ void PagePreviewDecoration::drawPageNumberWithCircleBackground(cairo_t* cr, Side
         Color color = control->getSettings()->getBorderColor();
         Util::cairo_set_source_rgbi(cr, color, CIRCLE_LABEL_OPACITY);
     } else {
-        Util::cairo_set_source_rgbi(cr, Colors::xopp_darkslategray, CIRCLE_LABEL_OPACITY);
+        Util::cairo_set_source_rgbi(cr, Colors::srb_darkslategray, CIRCLE_LABEL_OPACITY);
     }
 
     // How many pixels to indent the circle center from the widget border
@@ -88,7 +89,7 @@ void PagePreviewDecoration::drawPageNumberWithCircleBackground(cairo_t* cr, Side
 
 void PagePreviewDecoration::drawPageNumberWithSquareBackground(cairo_t* cr, SidebarPreviewPageEntry* pageEntry,
                                                                Control* control) {
-    xoj::util::CairoSaveGuard saveGuard(cr);
+    srb::util::CairoSaveGuard saveGuard(cr);
     cairo_text_extents_t extents;
     std::string pageNumber = std::to_string(pageEntry->getIndex() + 1);
     cairo_select_font_face(cr, FONT_NAME, CAIRO_FONT_SLANT_NORMAL, CAIRO_FONT_WEIGHT_NORMAL);
@@ -99,7 +100,7 @@ void PagePreviewDecoration::drawPageNumberWithSquareBackground(cairo_t* cr, Side
     if (pageEntry->isSelected()) {
         Util::cairo_set_source_rgbi(cr, control->getSettings()->getBorderColor());
     } else {
-        Util::cairo_set_source_rgbi(cr, Colors::xopp_darkslategray);
+        Util::cairo_set_source_rgbi(cr, Colors::srb_darkslategray);
 
         // In case the page is not selected draw a border around the preview to match the selected
         // See discussion: <https://github.com/xournalpp/xournalpp/issues/4624#issue-1557719574>
@@ -120,11 +121,11 @@ void PagePreviewDecoration::drawPageNumberWithSquareBackground(cairo_t* cr, Side
     double y = pageEntry->getHeight() - SQUARE_INDENT_BOTTOM - badgeH - 2;
     double r = 5.0;
 
-    // Draw a crisp rounded badge in the lower right corner (Gazelle-Blood Crimson when active, Slate otherwise)
+    // Draw a crisp rounded badge in the lower right corner (Active theme border color when active, Charcoal Slate otherwise)
     if (pageEntry->isSelected()) {
-        Util::cairo_set_source_rgbi(cr, Color{0x881337U});
+        Util::cairo_set_source_rgbi(cr, control->getSettings()->getBorderColor());
     } else {
-        Util::cairo_set_source_rgbi(cr, Color{0x64748bU});
+        Util::cairo_set_source_rgbi(cr, Color{0x4b5563U});
     }
     cairo_new_sub_path(cr);
     cairo_arc(cr, x + recWidth - r, y + r, r, -M_PI * 0.5, 0.0);

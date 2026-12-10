@@ -4,7 +4,7 @@
  * Handles input to draw an coordinate system
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -17,7 +17,7 @@
 
 #include "BaseShapeHandler.h"  // for BaseShapeHandler
 
-class XournalView;
+class BoardView;
 
 class CoordinateSystemHandler: public BaseShapeHandler {
 public:

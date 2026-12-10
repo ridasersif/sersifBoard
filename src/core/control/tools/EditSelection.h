@@ -5,7 +5,7 @@
  * converted to this one if the selection is finished
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -36,27 +36,27 @@
 
 class UndoRedoHandler;
 class Layer;
-class XojPageView;
+class SrbPageView;
 class Selection;
 class EditSelectionContents;
 class DeleteUndoAction;
 class LineStyle;
 class ObjectInputStream;
 class ObjectOutputStream;
-class XojFont;
+class SrbFont;
 class Document;
 class EditSelection;
 
 namespace SelectionFactory {
-auto createFromFloatingElement(Control* ctrl, const PageRef& page, Layer* layer, XojPageView* view, ElementPtr e)
+auto createFromFloatingElement(Control* ctrl, const PageRef& page, Layer* layer, SrbPageView* view, ElementPtr e)
         -> std::unique_ptr<EditSelection>;
-auto createFromFloatingElements(Control* ctrl, const PageRef& page, Layer* layer, XojPageView* view,
+auto createFromFloatingElements(Control* ctrl, const PageRef& page, Layer* layer, SrbPageView* view,
                                 InsertionOrder elts)  //
         -> std::pair<std::unique_ptr<EditSelection>, Range>;
-auto createFromElementOnActiveLayer(Control* ctrl, const PageRef& page, XojPageView* view, const Element* e,
+auto createFromElementOnActiveLayer(Control* ctrl, const PageRef& page, SrbPageView* view, const Element* e,
                                     Element::Index pos = Element::InvalidIndex)  //
         -> std::unique_ptr<EditSelection>;
-auto createFromElementsOnActiveLayer(Control* ctrl, const PageRef& page, XojPageView* view, InsertionOrderRef elts)
+auto createFromElementsOnActiveLayer(Control* ctrl, const PageRef& page, SrbPageView* view, InsertionOrderRef elts)
         -> std::unique_ptr<EditSelection>;
 /**
  * @brief Creates a new instance containing base->getElements() and *e. The content of *base is cleared but *base is not
@@ -74,11 +74,11 @@ auto addElementsFromActiveLayer(Control* ctrl, EditSelection* base, const Insert
 
 class EditSelection: public ElementContainer, public Serializable {
 public:
-    EditSelection(Control* ctrl, InsertionOrder elts, const PageRef& page, Layer* layer, XojPageView* view,
+    EditSelection(Control* ctrl, InsertionOrder elts, const PageRef& page, Layer* layer, SrbPageView* view,
                   const Range& bounds, const Range& snappingBounds);
 
     /// Construct an empty selection
-    EditSelection(Control* ctrl, const PageRef& page, Layer* layer, XojPageView* view);
+    EditSelection(Control* ctrl, const PageRef& page, Layer* layer, SrbPageView* view);
 
     ~EditSelection() override;
 
@@ -120,17 +120,17 @@ public:
     /**
      * Get the bounding rectangle in document coordinates (multiple with zoom)
      */
-    xoj::util::Rectangle<double> getRect() const;
+    srb::util::Rectangle<double> getRect() const;
 
     /**
      * gets the minimal bounding box containing all elements of the selection used for e.g. grid snapping
      */
-    xoj::util::Rectangle<double> getSnappedBounds() const;
+    srb::util::Rectangle<double> getSnappedBounds() const;
 
     /**
      * get the original bounding rectangle in document coordinates
      */
-    xoj::util::Rectangle<double> getOriginalBounds() const;
+    srb::util::Rectangle<double> getOriginalBounds() const;
 
     /**
      * Get the rotation angle of the selection
@@ -147,7 +147,7 @@ public:
      */
     Layer* getSourceLayer() const;
 
-    inline XojPageView* getView() const { return view; }
+    inline SrbPageView* getView() const { return view; }
 
 public:
     /**
@@ -172,7 +172,7 @@ public:
      * Sets the font of all containing text elements, return an undo action
      * (or nullptr if there are no Text elements)
      */
-    UndoActionPtr setFont(const XojFont& font);
+    UndoActionPtr setFont(const SrbFont& font);
 
     /**
      * Fills the undo item if the selection is deleted
@@ -197,7 +197,7 @@ public:
     /**
      * Returns all containing elements of this selection
      */
-    auto getElementsView() const -> xoj::util::PointerContainerView<std::vector<Element*>>;
+    auto getElementsView() const -> srb::util::PointerContainerView<std::vector<Element*>>;
 
     void forEachElement(std::function<void(const Element*)> f) const override;
 
@@ -253,7 +253,7 @@ public:
      * Gets the selection's bounding box in view coordinates. This takes document zoom
      * and selection rotation into account.
      */
-    auto getBoundingBoxInView() const -> xoj::util::Rectangle<double>;
+    auto getBoundingBoxInView() const -> srb::util::Rectangle<double>;
 
     /**
      * If the selection is outside the visible area correct the coordinates
@@ -284,7 +284,7 @@ public:
     void copySelection();
 
 public:
-    XojPageView* getView();
+    SrbPageView* getView();
 
 public:
     // Serialize interface
@@ -322,13 +322,13 @@ private:
     /**
      * Gets the PageView under the cursor
      */
-    XojPageView* getPageViewUnderCursor();
+    SrbPageView* getPageViewUnderCursor();
 
     /**
      * Translate all coordinates which are relative to the current view to the new view,
      * and set the attribute view to the new view
      */
-    void translateToView(XojPageView* v);
+    void translateToView(SrbPageView* v);
 
     /**
      * Updates rotation matrix
@@ -374,7 +374,7 @@ private:  // DATA
     /**
      * The size and dimensions for snapping
      */
-    xoj::util::Rectangle<double> snappedBounds{};
+    srb::util::Rectangle<double> snappedBounds{};
 
 
     /**
@@ -410,7 +410,7 @@ private:  // HANDLER
     /**
      * The page view for the anchor
      */
-    XojPageView* view{};
+    SrbPageView* view{};
 
     /**
      * Undo redo handler
@@ -425,7 +425,7 @@ private:  // HANDLER
     /**
      * Edge pan timer
      */
-    xoj::util::GSourceURef edgePanHandler;
+    srb::util::GSourceURef edgePanHandler;
 
     /**
      * Inhibit the next move event after edge panning finishes. This prevents

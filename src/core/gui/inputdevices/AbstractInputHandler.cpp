@@ -10,14 +10,14 @@
 
 #include "control/settings/Settings.h"           // for Settings
 #include "gui/Layout.h"                          // for Layout
-#include "gui/PageView.h"                        // for XojPageView
-#include "gui/XournalView.h"                     // for XournalView
-#include "gui/XournalppCursor.h"                 // for XournalppCursor
+#include "gui/PageView.h"                        // for SrbPageView
+#include "gui/BoardView.h"                     // for BoardView
+#include "gui/SersifCursor.h"                 // for SersifCursor
 #include "gui/inputdevices/InputEvents.h"        // for InputEvent
 #include "gui/inputdevices/PositionInputData.h"  // for PositionInputData
-#include "gui/widgets/XournalWidget.h"           // for GtkXournal
+#include "gui/widgets/BoardWidget.h"           // for GtkSersifBoard
 #include "model/Point.h"                         // for Point, Point::NO_PRE...
-#include "util/Assert.h"                         // for xoj_assert
+#include "util/Assert.h"                         // for srb_assert
 #include "util/safe_casts.h"                     // for round_cast
 
 #include "InputContext.h"  // for InputContext
@@ -55,25 +55,25 @@ auto AbstractInputHandler::handle(InputEvent const& event) -> bool {
  *
  * @return page or nullptr if none
  */
-auto AbstractInputHandler::getPageAtCurrentPosition(InputEvent const& event) const -> XojPageView* {
+auto AbstractInputHandler::getPageAtCurrentPosition(InputEvent const& event) const -> SrbPageView* {
     if (!event) {
         return nullptr;
     }
 
-    GtkXournal* xournal = this->inputContext->getXournal();
+    GtkSersifBoard* board = this->inputContext->getBoard();
 
     int x = round_cast<int>(event.relative.x);
     int y = round_cast<int>(event.relative.y);
 
-    return xournal->layout->getPageViewAt(x, y);
+    return board->layout->getPageViewAt(x, y);
 }
 
 /**
  * Get input data relative to current input page
  */
-auto AbstractInputHandler::getInputDataRelativeToCurrentPage(XojPageView* page, InputEvent const& event) const
+auto AbstractInputHandler::getInputDataRelativeToCurrentPage(SrbPageView* page, InputEvent const& event) const
         -> PositionInputData {
-    xoj_assert(page != nullptr);
+    srb_assert(page != nullptr);
 
     PositionInputData pos = {};
     auto pagePos = page->getPixelPosition();

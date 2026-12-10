@@ -7,6 +7,7 @@
 
 #include "util/GListView.h"          // for GListView, GListView<>::GListVie...
 #include "util/PathUtil.h"           // for fromUri, toUri, hasPdfFileExt
+#include "util/StringUtils.h"        // for StringUtils
 #include "util/TinyVector.h"         // for TinyVector
 #include "util/safe_casts.h"         // for as_signed
 
@@ -30,7 +31,7 @@ inline auto operator>(GtkRecentInfo const& a, GtkRecentInfo const& b) -> bool {
 
 namespace {
 
-enum AcceptedFileType { UNSUPPORTED_FILE_TYPE, XOURNAL_FILE_TYPE, PDF_FILE_TYPE };
+enum AcceptedFileType { UNSUPPORTED_FILE_TYPE, BOARD_FILE_TYPE, PDF_FILE_TYPE };
 auto getFileType(GtkRecentInfo& info) -> AcceptedFileType {
     const gchar* uri = gtk_recent_info_get_uri(&info);
     if (!uri) {  // issue #1071
@@ -40,8 +41,8 @@ auto getFileType(GtkRecentInfo& info) -> AcceptedFileType {
     if (!p) {  // Skip remote files
         return UNSUPPORTED_FILE_TYPE;
     }
-    if (Util::hasXournalFileExt(*p)) {
-        return XOURNAL_FILE_TYPE;
+    if (Util::hasBoardFileExt(*p)) {
+        return BOARD_FILE_TYPE;
     }
     if (Util::hasPdfFileExt(*p)) {
         return PDF_FILE_TYPE;
@@ -71,7 +72,17 @@ void RecentManager::addRecentFileFilename(const fs::path& filepath) {
     std::array<gchar*, 2> groups = {group_name.data(), nullptr};
     std::string app_name = g_get_application_name();
     std::string app_exec = std::string(g_get_prgname()) + " %u";
-    std::string mime_type = Util::hasPdfFileExt(filepath) ? std::string(MIME_PDF) : std::string(MIME);
+    std::string mime_type = std::string(MIME);
+    if (Util::hasPdfFileExt(filepath)) {
+        mime_type = std::string(MIME_PDF);
+    } else {
+        auto ext = StringUtils::toLowerCase(filepath.extension().string());
+        if (ext == ".xopp") {
+            mime_type = std::string(MIME_XOPP);
+        } else if (ext == ".xoj") {
+            mime_type = std::string(MIME_XOJ);
+        }
+    }
 
     GtkRecentData recentData{};
     recentData.display_name = nullptr;
@@ -110,7 +121,7 @@ auto RecentManager::getMostRecent() -> GtkRecentInfoSPtr {
         if (as_signed(time) < 0) {
             continue;
         }
-        if (getFileType(recent) != XOURNAL_FILE_TYPE) {
+        if (getFileType(recent) != BOARD_FILE_TYPE) {
             continue;
         }
         if (mostRecent == nullptr || *mostRecent < recent) {
@@ -118,7 +129,7 @@ auto RecentManager::getMostRecent() -> GtkRecentInfoSPtr {
         }
     }
     // Prolong lifetime past the list deletion
-    GtkRecentInfoSPtr res = mostRecent == nullptr ? nullptr : GtkRecentInfoSPtr(mostRecent, xoj::util::ref);
+    GtkRecentInfoSPtr res = mostRecent == nullptr ? nullptr : GtkRecentInfoSPtr(mostRecent, srb::util::ref);
 
     g_list_free_full(recent_items, GDestroyNotify(gtk_recent_info_unref));
 
@@ -133,10 +144,10 @@ auto RecentManager::getRecentFiles() -> RecentFiles {
     for (auto& recent: GListView<GtkRecentInfo>(items)) {
         auto fileType = getFileType(recent);
         if (fileType == PDF_FILE_TYPE && res.recentPdfFiles.size() < MAX_RECENT) {
-            res.recentPdfFiles.emplace_back(&recent, xoj::util::ref);
+            res.recentPdfFiles.emplace_back(&recent, srb::util::ref);
         }
-        if (fileType == XOURNAL_FILE_TYPE && res.recentXoppFiles.size() < MAX_RECENT) {
-            res.recentXoppFiles.emplace_back(&recent, xoj::util::ref);
+        if (fileType == BOARD_FILE_TYPE && res.recentXoppFiles.size() < MAX_RECENT) {
+            res.recentXoppFiles.emplace_back(&recent, srb::util::ref);
         }
     }
     g_list_free_full(items, GDestroyNotify(gtk_recent_info_unref));

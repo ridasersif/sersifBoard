@@ -4,7 +4,7 @@
  * A rectangle data structure over a numeric data type.
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -19,7 +19,7 @@
 #include "util/Range.h"
 #include "util/Size.h"
 
-namespace xoj::util {  // Rectangle is already defined in windows.h
+namespace srb::util {  // Rectangle is already defined in windows.h
 
 template <class T>
 class Rectangle final: private Point<T>, private Size<T> {
@@ -86,7 +86,7 @@ public:
      */
     constexpr auto area() const -> T { return width * height; }
 
-    constexpr bool contains(const xoj::util::Point<T>& p) const {
+    constexpr bool contains(const srb::util::Point<T>& p) const {
         return p.x > x && p.x < x + width && p.y > y && p.y < y + height;
     }
 
@@ -103,4 +103,4 @@ auto operator<<(std::ostream& os, Rectangle<double> const& r) -> std::ostream&;
 struct Matrix;
 auto constexpr operator*(const Matrix& matrix, const Rectangle<double>& rect) -> Rectangle<double>;
 
-}  // namespace xoj::util
+}  // namespace srb::util

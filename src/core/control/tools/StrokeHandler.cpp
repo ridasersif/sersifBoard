@@ -24,11 +24,11 @@
 #include "model/Layer.h"                                    // for Layer
 #include "model/LineStyle.h"                                // for LineStyle
 #include "model/Stroke.h"                                   // for Stroke, STROKE_...
-#include "model/XojPage.h"                                  // for XojPage
+#include "model/SrbPage.h"                                  // for SrbPage
 #include "undo/InsertUndoAction.h"                          // for InsertUndoAction
 #include "undo/RecognizerUndoAction.h"                      // for RecognizerUndoA...
 #include "undo/UndoRedoHandler.h"                           // for UndoRedoHandler
-#include "util/Assert.h"                                    // for xoj_assert
+#include "util/Assert.h"                                    // for srb_assert
 #include "util/DispatchPool.h"                              // for DispatchPool
 #include "util/Range.h"                                     // for Range
 #include "util/Rectangle.h"                                 // for Rectangle, util
@@ -38,13 +38,13 @@
 
 #include "StrokeStabilizer.h"  // for Base, get
 
-using xoj::util::Rectangle;
+using srb::util::Rectangle;
 
 StrokeHandler::StrokeHandler(Control* control, const PageRef& page):
         InputHandler(control, page),
         snappingHandler(control->getSettings()),
         stabilizer(StrokeStabilizer::get(control->getSettings())),
-        viewPool(std::make_shared<xoj::util::DispatchPool<xoj::view::StrokeToolView>>()) {
+        viewPool(std::make_shared<srb::util::DispatchPool<srb::view::StrokeToolView>>()) {
     snappingHandler.setPageRef(page);
 }
 
@@ -84,7 +84,7 @@ void StrokeHandler::paintTo(Point point) {
             if (pointCount == 1 && this->hasPressure && endPoint.z < point.z) {
                 // Record the possible increase in pressure for the first point
                 this->stroke->setLastPressure(point.z);
-                this->viewPool->dispatch(xoj::view::StrokeToolView::THICKEN_FIRST_POINT_REQUEST, point.z);
+                this->viewPool->dispatch(srb::view::StrokeToolView::THICKEN_FIRST_POINT_REQUEST, point.z);
             }
             return;
         }
@@ -120,13 +120,13 @@ void StrokeHandler::paintTo(Point point) {
 void StrokeHandler::drawSegmentTo(const Point& point) {
 
     this->stroke->addPoint(this->hasPressure ? point : Point(point.x, point.y));
-    this->viewPool->dispatch(xoj::view::StrokeToolView::ADD_POINT_REQUEST, this->stroke->getPointVector().back());
+    this->viewPool->dispatch(srb::view::StrokeToolView::ADD_POINT_REQUEST, this->stroke->getPointVector().back());
     return;
 }
 
 void StrokeHandler::onSequenceCancelEvent() {
     if (this->stroke) {
-        this->viewPool->dispatchAndClear(xoj::view::StrokeToolView::CANCELLATION_REQUEST,
+        this->viewPool->dispatchAndClear(srb::view::StrokeToolView::CANCELLATION_REQUEST,
                                          Range(this->stroke->getBoundingBox()));
         stroke.reset();
     }
@@ -152,7 +152,7 @@ void StrokeHandler::finalizeStroke(double pressure) {
             // Pressure inference provides a pressure value to the last event. Most devices set this value to 0.
             const double newPressure = std::max(pt.z, pressure * this->stroke->getWidth());
             this->stroke->setLastPressure(newPressure);
-            this->viewPool->dispatch(xoj::view::StrokeToolView::THICKEN_FIRST_POINT_REQUEST, newPressure);
+            this->viewPool->dispatch(srb::view::StrokeToolView::THICKEN_FIRST_POINT_REQUEST, newPressure);
         }
         stroke->addPoint(pt);
     }
@@ -207,7 +207,7 @@ void StrokeHandler::onButtonReleaseEvent(const PositionInputData& pos, double zo
 
     // Blitt the stroke to the page's buffer and delete all views.
     // Passing the empty Range() as no actual redrawing is necessary at this point
-    this->viewPool->dispatchAndClear(xoj::view::StrokeToolView::FINALIZATION_REQUEST, Range());
+    this->viewPool->dispatchAndClear(srb::view::StrokeToolView::FINALIZATION_REQUEST, Range());
 
     page->fireElementChanged(ptr);
 }
@@ -247,16 +247,16 @@ void StrokeHandler::strokeRecognizerDetected(std::unique_ptr<Stroke> recognized,
 
     Range range = Range(recognizedPtr->getBoundingBox()).unite(Range(strokePtr->getBoundingBox()));
 
-    this->viewPool->dispatch(xoj::view::StrokeToolView::STROKE_REPLACEMENT_REQUEST, *recognizedPtr);
+    this->viewPool->dispatch(srb::view::StrokeToolView::STROKE_REPLACEMENT_REQUEST, *recognizedPtr);
 
     // Blitt the new stroke to the page's buffer, delete all the views and refresh the area (so the recognized stroke
     // gets displayed instead of the old one).
-    this->viewPool->dispatchAndClear(xoj::view::StrokeToolView::FINALIZATION_REQUEST, range);
+    this->viewPool->dispatchAndClear(srb::view::StrokeToolView::FINALIZATION_REQUEST, range);
     page->fireElementChanged(recognizedPtr);
 }
 
 void StrokeHandler::onButtonPressEvent(const PositionInputData& pos, double zoom) {
-    xoj_assert(!stroke);
+    srb_assert(!stroke);
 
     this->buttonDownPoint.x = pos.x / zoom;
     this->buttonDownPoint.y = pos.y / zoom;
@@ -275,22 +275,22 @@ void StrokeHandler::onButtonDoublePressEvent(const PositionInputData&, double) {
     // nothing to do
 }
 
-auto StrokeHandler::createView(xoj::view::Repaintable* parent) const -> std::unique_ptr<xoj::view::OverlayView> {
-    xoj_assert(this->stroke);
+auto StrokeHandler::createView(srb::view::Repaintable* parent) const -> std::unique_ptr<srb::view::OverlayView> {
+    srb_assert(this->stroke);
     const Stroke& s = *this->stroke;
     if (s.getFill() != -1) {
         if (s.getToolType() == StrokeTool::HIGHLIGHTER) {
             // Filled highlighter requires to wipe the mask entirely at every iteration
             // It has a dedicated view class.
-            return std::make_unique<xoj::view::StrokeToolFilledHighlighterView>(this, s, parent);
+            return std::make_unique<srb::view::StrokeToolFilledHighlighterView>(this, s, parent);
         } else {
-            return std::make_unique<xoj::view::StrokeToolFilledView>(this, s, parent);
+            return std::make_unique<srb::view::StrokeToolFilledView>(this, s, parent);
         }
     } else {
-        return std::make_unique<xoj::view::StrokeToolView>(this, s, parent);
+        return std::make_unique<srb::view::StrokeToolView>(this, s, parent);
     }
 }
 
-auto StrokeHandler::getViewPool() const -> const std::shared_ptr<xoj::util::DispatchPool<xoj::view::StrokeToolView>>& {
+auto StrokeHandler::getViewPool() const -> const std::shared_ptr<srb::util::DispatchPool<srb::view::StrokeToolView>>& {
     return viewPool;
 }

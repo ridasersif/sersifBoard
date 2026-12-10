@@ -4,7 +4,7 @@
  * Namespace for view related classes
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -17,7 +17,7 @@
 
 class Element;
 
-namespace xoj {
+namespace srb {
 namespace view {
 
 enum NonAudioTreatment : bool { FADE_OUT_NON_AUDIO_ = true, NORMAL_NON_AUDIO = false };
@@ -51,4 +51,4 @@ class LinkView;
 
 constexpr double OPACITY_NO_AUDIO = 0.3;
 };  // namespace view
-};  // namespace xoj
+};  // namespace srb

@@ -41,7 +41,7 @@ ClipboardHandler::ClipboardHandler(ClipboardListener* listener, GtkWidget* widge
 
 ClipboardHandler::~ClipboardHandler() { g_signal_handler_disconnect(this->clipboard, this->handlerId); }
 
-static GdkAtom atomXournal = gdk_atom_intern_static_string("application/xournal");
+static GdkAtom atomBoard = gdk_atom_intern_static_string("application/xournal");
 
 auto ClipboardHandler::paste() -> bool {
     /* The content flags below may be outdated: the owner-change signal is not emitted at all on MacOS and under X11
@@ -100,7 +100,7 @@ public:
         } else if (atomSvg1 == target || atomSvg2 == target) {
             gtk_selection_data_set(selection, target, 8, reinterpret_cast<guchar const*>(contents->svg.c_str()),
                                    static_cast<gint>(contents->svg.length()));
-        } else if (atomXournal == target) {
+        } else if (atomBoard == target) {
             gtk_selection_data_set(selection, target, 8, reinterpret_cast<guchar*>(contents->str->str),
                                    static_cast<gint>(contents->str->len));
         }
@@ -126,7 +126,7 @@ auto ClipboardHandler::copy() -> bool {
     }
 
     /////////////////////////////////////////////////////////////////
-    // prepare xournal contents
+    // prepare board contents
     /////////////////////////////////////////////////////////////////
 
     ObjectOutputStream out(new BinObjectEncoding());
@@ -169,8 +169,8 @@ auto ClipboardHandler::copy() -> bool {
 
     cairo_translate(crPng, -selection->getOriginalXOnView(), -selection->getOriginalYOnView());
 
-    xoj::view::ElementContainerView view(this->selection);
-    view.draw(xoj::view::Context::createDefault(crPng));
+    srb::view::ElementContainerView view(this->selection);
+    view.draw(srb::view::Context::createDefault(crPng));
 
     cairo_destroy(crPng);
 
@@ -190,7 +190,7 @@ auto ClipboardHandler::copy() -> bool {
     cairo_t* crSVG = cairo_create(surfaceSVG);
 
     cairo_translate(crSVG, -selection->getOriginalXOnView(), -selection->getOriginalYOnView());
-    view.draw(xoj::view::Context::createDefault(crSVG));
+    view.draw(srb::view::Context::createDefault(crSVG));
 
     cairo_surface_destroy(surfaceSVG);
     cairo_destroy(crSVG);
@@ -211,7 +211,7 @@ auto ClipboardHandler::copy() -> bool {
     gtk_target_list_add_image_targets(list, 0, true);
     gtk_target_list_add(list, atomSvg1, 0, 0);
     gtk_target_list_add(list, atomSvg2, 0, 0);
-    gtk_target_list_add(list, atomXournal, 0, 0);
+    gtk_target_list_add(list, atomBoard, 0, 0);
 
     targets = gtk_target_table_new_from_list(list, &n_targets);
 
@@ -269,7 +269,7 @@ void ClipboardHandler::pasteClipboardContents(GtkClipboard* clipboard, GtkSelect
 
     if (in.read(reinterpret_cast<const char*>(gtk_selection_data_get_data(selectionData)),
                 as_unsigned(gtk_selection_data_get_length(selectionData)))) {
-        handler->listener->clipboardPasteXournal(in);
+        handler->listener->clipboardPasteBoard(in);
     }
 }
 
@@ -279,14 +279,14 @@ void ClipboardHandler::pasteClipboardText(GtkClipboard* clipboard, const gchar* 
     }
 }
 
-auto gtk_selection_data_targets_include_xournal(GtkSelectionData* selection_data) -> gboolean {
+auto gtk_selection_data_targets_include_board(GtkSelectionData* selection_data) -> gboolean {
     GdkAtom* targets = nullptr;
     gint n_targets = 0;
     gboolean result = false;
 
     if (gtk_selection_data_get_targets(selection_data, &targets, &n_targets)) {
         for (int i = 0; i < n_targets; i++) {
-            if (targets[i] == atomXournal) {
+            if (targets[i] == atomBoard) {
                 result = true;
                 break;
             }
@@ -300,10 +300,10 @@ auto gtk_selection_data_targets_include_xournal(GtkSelectionData* selection_data
 void ClipboardHandler::receivedClipboardContents(GtkClipboard* clipboard, GtkSelectionData* selectionData,
                                                  ClipboardHandler* handler) {
     handler->containsText = gtk_selection_data_targets_include_text(selectionData);
-    handler->containsXournal = gtk_selection_data_targets_include_xournal(selectionData);
+    handler->containsBoard = gtk_selection_data_targets_include_board(selectionData);
     handler->containsImage = gtk_selection_data_targets_include_image(selectionData, false);
 
-    handler->listener->clipboardPasteEnabled(handler->containsText || handler->containsXournal ||
+    handler->listener->clipboardPasteEnabled(handler->containsText || handler->containsBoard ||
                                              handler->containsImage);
 
     if (handler->pastePending) {
@@ -313,9 +313,9 @@ void ClipboardHandler::receivedClipboardContents(GtkClipboard* clipboard, GtkSel
 }
 
 void ClipboardHandler::dispatchPaste() {
-    // Priority: xournal native format > text > image
-    if (this->containsXournal) {
-        gtk_clipboard_request_contents(this->clipboard, atomXournal,
+    // Priority: board native format > text > image
+    if (this->containsBoard) {
+        gtk_clipboard_request_contents(this->clipboard, atomBoard,
                                        reinterpret_cast<GtkClipboardReceivedFunc>(pasteClipboardContents), this);
     } else if (this->containsText) {
         gtk_clipboard_request_text(this->clipboard, reinterpret_cast<GtkClipboardTextReceivedFunc>(pasteClipboardText),

@@ -2,12 +2,12 @@
 
 #include "PageListener.h"  // for PageListener
 
-namespace xoj::util {
+namespace srb::util {
 template <class T>
 class Rectangle;
-}  // namespace xoj::util
+}  // namespace srb::util
 
-using xoj::util::Rectangle;
+using srb::util::Rectangle;
 
 PageHandler::PageHandler() = default;
 

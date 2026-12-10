@@ -1,10 +1,10 @@
 /*
  * Sersif Board
  *
- * This file is part of the Xournal UnitTests
+ * This file is part of the Sersif Board UnitTests
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -20,6 +20,10 @@ TEST(SaveNameUtils, testWildcardExpansion) {
     EXPECT_EQ(SaveNameUtils::parseFilenameFromWildcardString(u8"%{name}", u8"defaultpath.pdf", u8""), u8"defaultpath");
 
     EXPECT_EQ(SaveNameUtils::parseFilenameFromWildcardString(u8"%{file}", u8"pdfpath.pdf", u8"filepath.xopp"),
+              u8"filepath");
+    EXPECT_EQ(SaveNameUtils::parseFilenameFromWildcardString(u8"%{file}", u8"pdfpath.pdf", u8"filepath.srb"),
+              u8"filepath");
+    EXPECT_EQ(SaveNameUtils::parseFilenameFromWildcardString(u8"%{file}", u8"pdfpath.pdf", u8"filepath.SRB"),
               u8"filepath");
 
     EXPECT_EQ(SaveNameUtils::parseFilenameFromWildcardString(u8"%{", u8"defaultpath", u8""), u8"%{");

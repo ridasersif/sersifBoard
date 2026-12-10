@@ -12,7 +12,7 @@ static_assert(std::numeric_limits<double>::is_iec559);  // Ensures atan2(0., 0.)
 
 /// Takes a double between -2*pi and 2*pi and returns the corresponding angle between -pi and pi
 static constexpr double inMinusPiPiInterval(double t) {
-    xoj_assert(t >= -2 * M_PI && t <= 2 * M_PI);
+    srb_assert(t >= -2 * M_PI && t <= 2 * M_PI);
     return t > M_PI ? t - 2 * M_PI : t < -M_PI ? t + 2 * M_PI : t;
 }
 
@@ -41,8 +41,8 @@ struct ReturnOp {
     void operator()(cairo_t* cr) { op(cr, x, y, r, a, b); }
 };
 
-xoj::view::StrokeContour::StrokeContour(const std::vector<Point>& path): path(path) {}
-xoj::view::StrokeContour::~StrokeContour() = default;
+srb::view::StrokeContour::StrokeContour(const std::vector<Point>& path): path(path) {}
+srb::view::StrokeContour::~StrokeContour() = default;
 
 static inline void drawCoupling(cairo_t* cr, std::vector<ReturnOp>& ops, const Point& p2, double n1, double n3,
                                 double a1, double a3, double z1) {
@@ -113,8 +113,8 @@ static inline void contourStrokeEnd(cairo_t* cr, const Point& endPoint, const Po
     cairo_arc(cr, endPoint.x, endPoint.y, .5 * (forward ? endPoint.z : adjacentPoint.z), a + M_PI_2, a - M_PI_2);
 }
 
-void xoj::view::StrokeContour::addToCairo(cairo_t* cr) const {
-    xoj_assert(path.size() >= 2);
+void srb::view::StrokeContour::addToCairo(cairo_t* cr) const {
+    srb_assert(path.size() >= 2);
     contourStrokeEnd<true>(cr, path.front(), path[1]);
     // left side of the stroke
     auto ops = addSideToCairo(cr, path.begin(), path.end());
@@ -129,7 +129,7 @@ void xoj::view::StrokeContour::addToCairo(cairo_t* cr) const {
     cairo_close_path(cr);
 }
 
-void xoj::view::StrokeContour::drawDebug(cairo_t* cr) const {
+void srb::view::StrokeContour::drawDebug(cairo_t* cr) const {
     {
         // Draw the points as dashed circles
         cairo_save(cr);
@@ -183,10 +183,10 @@ void xoj::view::StrokeContour::drawDebug(cairo_t* cr) const {
 
 
 // Dashes
-xoj::view::StrokeContourDashes::StrokeContourDashes(const std::vector<Point>& path,
+srb::view::StrokeContourDashes::StrokeContourDashes(const std::vector<Point>& path,
                                                     const std::vector<double>& dashPattern):
         path(path), dashPattern(dashPattern) {}
-xoj::view::StrokeContourDashes::~StrokeContourDashes() = default;
+srb::view::StrokeContourDashes::~StrokeContourDashes() = default;
 
 static void noop(cairo_t*) {};
 
@@ -220,7 +220,7 @@ static inline void dashSegment(cairo_t* cr, std::vector<ReturnOp>& ops, double& 
     }
 }
 
-double xoj::view::StrokeContourDashes::addToCairo(cairo_t* cr, double globalDashOffset) const {
+double srb::view::StrokeContourDashes::addToCairo(cairo_t* cr, double globalDashOffset) const {
     std::vector<ReturnOp> ops;
     auto dashIt = dashPattern.begin();
     bool on = true;
@@ -231,8 +231,8 @@ double xoj::view::StrokeContourDashes::addToCairo(cairo_t* cr, double globalDash
         // We need to advance dashIt to account for the offset
 
         double dashPeriod = std::accumulate(dashPattern.begin(), dashPattern.end(), 0.);
-        xoj_assert(dashoffset >= 0.);
-        xoj_assert(dashPeriod >= 0.);
+        srb_assert(dashoffset >= 0.);
+        srb_assert(dashPeriod >= 0.);
 
         auto ratio = floor_cast<unsigned>(dashoffset / dashPeriod);
         dashoffset -= dashPeriod * ratio;
@@ -244,7 +244,7 @@ double xoj::view::StrokeContourDashes::addToCairo(cairo_t* cr, double globalDash
             on = !on;
             dashIt++;
             // as dashoffset < dashPeriod, this loop should not consume all of dashPattern
-            xoj_assert(dashIt != dashPattern.end());
+            srb_assert(dashIt != dashPattern.end());
         }
     }
 
@@ -298,7 +298,7 @@ static void xtraFun(cairo_t* cr) {
     cairo_stroke(cr);
 }
 
-void xoj::view::StrokeContourDashes::drawDebug(cairo_t* cr) const {
+void srb::view::StrokeContourDashes::drawDebug(cairo_t* cr) const {
     {
         // Draw the points as dashed circles
         cairo_save(cr);

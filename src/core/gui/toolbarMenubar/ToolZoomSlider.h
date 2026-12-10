@@ -4,7 +4,7 @@
  * Part of the customizable toolbars
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -30,7 +30,7 @@ public:
     ToolZoomSlider(std::string id, ZoomControl* zoom, IconNameHelper iconNameHelper, ActionDatabase& db);
     ~ToolZoomSlider() override = default;
 
-    xoj::util::WidgetSPtr createItem(bool horizontal) override;
+    srb::util::WidgetSPtr createItem(bool horizontal) override;
 
 protected:
     static constexpr bool DISPLAY_VALUE = true;

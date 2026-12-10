@@ -6,17 +6,17 @@
 
 #include "control/ToolHandler.h"               // for ToolHandler
 #include "control/settings/SettingsEnums.h"    // for Button, BUTTON_MOUSE_M...
-#include "gui/XournalView.h"                   // for XournalView
-#include "gui/XournalppCursor.h"               // for XournalppCursor
+#include "gui/BoardView.h"                   // for BoardView
+#include "gui/SersifCursor.h"               // for SersifCursor
 #include "gui/inputdevices/InputEvents.h"      // for InputEvent, BUTTON_PRE...
 #include "gui/inputdevices/PenInputHandler.h"  // for PenInputHandler
-#include "gui/widgets/XournalWidget.h"         // for GtkXournal
+#include "gui/widgets/BoardWidget.h"         // for GtkSersifBoard
 
 #include "InputContext.h"  // for InputContext
 #include "InputUtils.h"    // for InputUtils
 
 class Settings;
-class XojPageView;
+class SrbPageView;
 
 MouseInputHandler::MouseInputHandler(InputContext* inputContext): PenInputHandler(inputContext) {}
 
@@ -24,7 +24,7 @@ MouseInputHandler::~MouseInputHandler() = default;
 
 auto MouseInputHandler::handleImpl(InputEvent const& event) -> bool {
     // Only handle events when there is no active gesture
-    GtkXournal* xournal = inputContext->getXournal();
+    GtkSersifBoard* board = inputContext->getBoard();
 
     // Determine the pressed states of devices and associate them to the current event
     setPressedState(event);
@@ -55,7 +55,7 @@ auto MouseInputHandler::handleImpl(InputEvent const& event) -> bool {
     if (event.type == MOTION_EVENT)  // mouse or pen moved
     {
         this->actionMotion(event);
-        XournalppCursor* cursor = xournal->view->getCursor();
+        SersifCursor* cursor = board->view->getCursor();
         cursor->setInvisible(false);
         cursor->updateCursor();
     }
@@ -91,9 +91,9 @@ auto MouseInputHandler::handleImpl(InputEvent const& event) -> bool {
 }
 
 void MouseInputHandler::setPressedState(InputEvent const& event) {
-    XojPageView* currentPage = getPageAtCurrentPosition(event);
+    SrbPageView* currentPage = getPageAtCurrentPosition(event);
 
-    this->inputContext->getXournal()->view->getCursor()->setInsidePage(currentPage != nullptr);
+    this->inputContext->getBoard()->view->getCursor()->setInsidePage(currentPage != nullptr);
 
     if (event.type == BUTTON_PRESS_EVENT)  // mouse button pressed or pen touching surface
     {
@@ -163,7 +163,7 @@ void MouseInputHandler::setPressedState(InputEvent const& event) {
 auto MouseInputHandler::changeTool(InputEvent const& event) -> bool {
     Settings* settings = this->inputContext->getSettings();
     ToolHandler* toolHandler = this->inputContext->getToolHandler();
-    bool isClickOnSelection = this->inputContext->getXournal()->selection;
+    bool isClickOnSelection = this->inputContext->getBoard()->selection;
     bool toolChanged = false;
 
     if (!isClickOnSelection) {

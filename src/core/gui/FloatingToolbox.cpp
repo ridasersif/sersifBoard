@@ -15,7 +15,7 @@
 
 #include "MainWindow.h"          // for MainWindow
 #include "ToolbarDefinitions.h"  // for ToolbarEntryDefintion
-#include "XournalView.h"
+#include "BoardView.h"
 
 
 FloatingToolbox::FloatingToolbox(MainWindow* theMainWindow, GtkOverlay* overlay) {
@@ -29,9 +29,9 @@ FloatingToolbox::FloatingToolbox(MainWindow* theMainWindow, GtkOverlay* overlay)
     gtk_overlay_set_overlay_pass_through(overlay, this->floatingToolbox, true);
     gtk_widget_add_events(this->floatingToolbox, GDK_LEAVE_NOTIFY_MASK);
     g_signal_connect(this->floatingToolbox, "leave-notify-event",
-                     xoj::util::wrap_for_g_callback_v<handleLeaveFloatingToolbox>, this);
+                     srb::util::wrap_for_g_callback_v<handleLeaveFloatingToolbox>, this);
     // position overlay widgets
-    g_signal_connect(overlay, "get-child-position", xoj::util::wrap_for_g_callback_v<getOverlayPosition>, this);
+    g_signal_connect(overlay, "get-child-position", srb::util::wrap_for_g_callback_v<getOverlayPosition>, this);
 }
 
 
@@ -140,7 +140,7 @@ auto FloatingToolbox::getOverlayPosition(GtkOverlay* overlay, GtkWidget* widget,
     }
 
     GtkWidget* scrolledWindow =
-            gtk_widget_get_ancestor(self->mainWindow->getXournal()->getWidget(), GTK_TYPE_SCROLLED_WINDOW);
+            gtk_widget_get_ancestor(self->mainWindow->getBoard()->getWidget(), GTK_TYPE_SCROLLED_WINDOW);
 
     switch (self->floatingToolboxState) {
         case recalcSize:

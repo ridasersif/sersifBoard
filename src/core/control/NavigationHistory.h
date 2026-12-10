@@ -4,7 +4,7 @@
  * Navigation history for jumping back/forward between document positions
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -58,7 +58,7 @@ public:
 private:
     struct NavState {
         PageRef page;
-        std::optional<xoj::util::Rectangle<double>> rect;
+        std::optional<srb::util::Rectangle<double>> rect;
     };
 
     NavState captureState() const;

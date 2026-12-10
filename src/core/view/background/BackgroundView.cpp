@@ -3,7 +3,7 @@
 #include <glib.h>  // for g_warning
 
 #include "model/PageType.h"                          // for PageType, PageTy...
-#include "model/XojPage.h"                           // for XojPage
+#include "model/SrbPage.h"                           // for SrbPage
 #include "view/background/OneColorBackgroundView.h"  // for OneColorBackgrou...
 
 #include "DottedBackgroundView.h"                   // for DottedBackground...
@@ -18,7 +18,7 @@
 #include "StavesBackgroundView.h"                   // for StavesBackground...
 #include "TransparentCheckerboardBackgroundView.h"  // for TransparentCheck...
 
-using namespace xoj::view;
+using namespace srb::view;
 
 auto BackgroundView::createRuled(double width, double height, Color backgroundColor, const PageType& pt,
                                  double lineWidthFactor) -> std::unique_ptr<BackgroundView> {

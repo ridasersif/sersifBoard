@@ -4,7 +4,7 @@
  * An element on the Document
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -24,7 +24,7 @@
 class ObjectInputStream;
 class ObjectOutputStream;
 
-namespace xoj::util {
+namespace srb::util {
 template <class T>
 struct Point;
 };
@@ -58,7 +58,7 @@ public:
 public:
     ElementType getType() const;
 
-    virtual const xoj::util::Point<double>& getOrigin() const = 0;
+    virtual const srb::util::Point<double>& getOrigin() const = 0;
 
     virtual void move(double dx, double dy) = 0;
     virtual void scale(double x0, double y0, double fx, double fy, double rotation, bool restoreLineWidth) = 0;
@@ -67,9 +67,9 @@ public:
     void setColor(Color color);
     Color getColor() const;
 
-    const xoj::util::Rectangle<double>& getSnappedBounds() const;
+    const srb::util::Rectangle<double>& getSnappedBounds() const;
 
-    const xoj::util::Rectangle<double>& getBoundingBox() const;
+    const srb::util::Rectangle<double>& getBoundingBox() const;
 
     /// Returns true if the element's bounding box intersects the given rectangle, in Page coordinates
     bool intersectsArea(double x, double y, double width, double height) const;
@@ -95,10 +95,10 @@ protected:
     mutable bool sizeCalculated = false;
 
     /// Rectangular area containing the element as drawn
-    mutable xoj::util::Rectangle<double> boundingBox{};
+    mutable srb::util::Rectangle<double> boundingBox{};
 
     /// The position and dimensions on the screen used for snapping
-    mutable xoj::util::Rectangle<double> snappedBounds{};
+    mutable srb::util::Rectangle<double> snappedBounds{};
 
 private:
     /// Type of this element
@@ -108,8 +108,8 @@ private:
     Color color{0U};
 };
 
-namespace xoj {
+namespace srb {
 
 auto refElementContainer(const std::vector<ElementPtr>& elements) -> std::vector<Element*>;
 
-}  // namespace xoj
+}  // namespace srb

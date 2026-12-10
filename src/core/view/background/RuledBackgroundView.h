@@ -4,7 +4,7 @@
  * Class for ruled backgrounds
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -19,7 +19,7 @@
 
 class BackgroundConfig;
 
-namespace xoj::view {
+namespace srb::view {
 class RuledBackgroundView: public OneColorBackgroundView {
 public:
     RuledBackgroundView(double pageWidth, double pageHeight, Color backgroundColor, const BackgroundConfig& config);
@@ -30,11 +30,11 @@ public:
 protected:
     double lineSpacing = 24.0;  // Between two horizontal lines
 
-    constexpr static Color DEFAULT_H_LINE_COLOR = Colors::xopp_dodgerblue;
-    constexpr static Color ALT_DEFAULT_H_LINE_COLOR = Colors::xopp_darkslategray;
+    constexpr static Color DEFAULT_H_LINE_COLOR = Colors::srb_dodgerblue;
+    constexpr static Color ALT_DEFAULT_H_LINE_COLOR = Colors::srb_darkslategray;
     constexpr static double DEFAULT_LINE_WIDTH = 0.5;
 
     constexpr static double HEADER_SIZE = 80.0;
     constexpr static double FOOTER_SIZE = 60.0;
 };
-};  // namespace xoj::view
+};  // namespace srb::view

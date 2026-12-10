@@ -4,7 +4,7 @@
  * Controls the zoom level
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -26,7 +26,7 @@ constexpr auto DEFAULT_ZOOM_MIN{0.15};
 
 enum ZoomDirection : bool { ZOOM_OUT = false, ZOOM_IN = true };
 
-class XournalView;
+class BoardView;
 class Control;
 class ZoomListener;
 
@@ -41,7 +41,7 @@ public:
      * @param direction direction to zoom in or out
      * @param zoomCenter position of zoom focus
      */
-    void zoomOneStep(ZoomDirection direction, xoj::util::Point<double> zoomCenter);
+    void zoomOneStep(ZoomDirection direction, srb::util::Point<double> zoomCenter);
     void zoomOneStep(ZoomDirection direction);
 
     /**
@@ -50,7 +50,7 @@ public:
      * @param direction to zoom in or out
      * @param zoomCenter position of zoom focus
      */
-    void zoomScroll(ZoomDirection direction, xoj::util::Point<double> zoomCenter);
+    void zoomScroll(ZoomDirection direction, srb::util::Point<double> zoomCenter);
 
     /**
      * Zoom so that the page fits the current size of the window
@@ -118,7 +118,7 @@ public:
     void addZoomListener(ZoomListener* listener);
     void removeZoomListener(ZoomListener* listener);
 
-    void initZoomHandler(GtkWidget* window, GtkWidget* widget, XournalView* v, Control* c);
+    void initZoomHandler(GtkWidget* window, GtkWidget* widget, BoardView* v, Control* c);
 
     /**
      * Call this before any zoom is done, it saves the current page and position
@@ -127,7 +127,7 @@ public:
      * is, absolute coordinates (not scaling with the document) translated to the
      * top left corner of the drawing area.
      */
-    void startZoomSequence(xoj::util::Point<double> zoomCenter);
+    void startZoomSequence(srb::util::Point<double> zoomCenter);
 
     /**
      * Call this before any zoom is done, it saves the current page and position
@@ -151,7 +151,7 @@ public:
      * @param relative If the zoom is relative to the start value (for Gesture)
      * @param scrollVector relative zoom center movement in pixels since last call
      */
-    void zoomSequenceChange(double zoom, bool relative, xoj::util::Point<double> scrollVector);
+    void zoomSequenceChange(double zoom, bool relative, srb::util::Point<double> scrollVector);
 
     /// Clear all stored data from startZoomSequence()
     void endZoomSequence();
@@ -166,10 +166,10 @@ public:
      * Zoom to correct position on zooming.
      * This function should only be called during a zoom sequence.
      */
-    xoj::util::Point<double> getScrollPositionAfterZoom() const;
+    srb::util::Point<double> getScrollPositionAfterZoom() const;
 
-    /// Get visible rect on xournal view, for Zoom Gesture
-    xoj::util::Rectangle<double> getVisibleRect();
+    /// Get visible rect on board view, for Zoom Gesture
+    srb::util::Rectangle<double> getVisibleRect();
 
 protected:
     void fireZoomChanged();
@@ -196,7 +196,7 @@ private:
     friend bool onTouchpadPinchEvent(GtkWidget* widget, GdkEventTouchpadPinch* event, ZoomControl* zoom);
 
 private:
-    XournalView* view = nullptr;
+    BoardView* view = nullptr;
     Control* control = nullptr;
     std::vector<ZoomListener*> listener;
 
@@ -217,14 +217,14 @@ private:
     double zoomSequenceStart = -1;
 
     /// Zoom center position in widget coordinate space, will not be zoomed!
-    xoj::util::Point<double> zoomWidgetPos;
+    srb::util::Point<double> zoomWidgetPos;
 
     /// Scroll position (top left corner of view) to scale
-    xoj::util::Point<double> scrollPosition;
+    srb::util::Point<double> scrollPosition;
 
     /// Size {x, y} of the pixels before the current page that
     /// do not scale.
-    xoj::util::Point<double> unscaledPixels;
+    srb::util::Point<double> unscaledPixels;
 
     /**
      * Zoom maximal value

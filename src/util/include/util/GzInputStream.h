@@ -4,7 +4,7 @@
  * Input stream for a gzipped file
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -18,7 +18,7 @@
 #include "filesystem.h"  // for path
 
 
-namespace xoj::util {
+namespace srb::util {
 
 class GzInputStream final: public InputStream {
 public:
@@ -34,4 +34,4 @@ private:
     gzFile file;
 };
 
-}  // namespace xoj::util
+}  // namespace srb::util

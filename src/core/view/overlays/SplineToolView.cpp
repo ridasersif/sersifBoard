@@ -16,7 +16,7 @@
 
 class OverlayBase;
 
-using namespace xoj::view;
+using namespace srb::view;
 
 SplineToolView::SplineToolView(const SplineHandler* splineHandler, Repaintable* parent):
         BaseShapeOrSplineToolView(splineHandler, parent), splineHandler(splineHandler) {
@@ -34,11 +34,11 @@ void SplineToolView::draw(cairo_t* cr) const {
     if (!data) {
         return;
     }
-    xoj_assert(!data->knots.empty() && data->knots.size() == data->tangents.size());
+    srb_assert(!data->knots.empty() && data->knots.size() == data->tangents.size());
 
     const double lineWidth = LINE_WIDTH_WITHOUT_ZOOM / this->parent->getZoom();
 
-    xoj::util::CairoSaveGuard saveGuard(cr);
+    srb::util::CairoSaveGuard saveGuard(cr);
     cairo_set_line_width(cr, lineWidth);
 
     const Point& firstKnot = data->knots.front();
@@ -93,9 +93,9 @@ void SplineToolView::drawWithoutDrawingAids(cairo_t* cr) const {
     if (!data) {
         return;
     }
-    xoj_assert(!data->knots.empty() && data->knots.size() == data->tangents.size());
+    srb_assert(!data->knots.empty() && data->knots.size() == data->tangents.size());
 
-    xoj::util::CairoSaveGuard saveGuard(cr);
+    srb::util::CairoSaveGuard saveGuard(cr);
     this->drawSpline(cr, data.value());
 }
 

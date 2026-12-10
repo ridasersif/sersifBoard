@@ -9,9 +9,9 @@
     <key>LSApplicationCategoryType</key>
     <string>public.app-category.business</string>
     <key>CFBundleIdentifier</key>
-    <string>com.github.xournalpp</string>
+    <string>ma.sersifacademie.sersifboard</string>
     <key>CFBundleName</key>
-    <string>Sersif Board</string>
+    <string>SersifBoard</string>
     <key>CFBundleDisplayName</key>
     <string>Sersif Board</string>
 
@@ -31,14 +31,15 @@
     <string>en-US</string>
 
     <key>CFBundleIconFile</key>
-    <string>xournalpp.icns</string>
+    <string>sersifboard.icns</string>
     <key>NSHighResolutionCapable</key>
     <true />
 
     <key>CFBundleExecutable</key>
-    <string>xournalpp-wrapper</string>
+    <string>SersifBoard-wrapper</string>
     <key>LSArchitecturePriority</key>
     <array>
+      <string>arm64</string>
       <string>x86_64</string>
     </array>
     <key>NSSupportsSuddenTermination</key>
@@ -60,12 +61,28 @@
       <dict>
         <key>CFBundleTypeExtensions</key>
         <array>
+          <string>srb</string>
+        </array>
+        <key>CFBundleTypeIconFile</key>
+        <string>sersifboard.icns</string>
+        <key>CFBundleTypeName</key>
+        <string>Sersif Board Document</string>
+        <key>CFBundleTypeMIMETypes</key>
+        <array>
+          <string>application/x-srb</string>
+        </array>
+        <key>CFBundleTypeRole</key>
+        <string>Editor</string>
+      </dict>
+      <dict>
+        <key>CFBundleTypeExtensions</key>
+        <array>
           <string>xopp</string>
         </array>
         <key>CFBundleTypeIconFile</key>
-	        <string>xournalpp.icns</string>
+        <string>sersifboard.icns</string>
         <key>CFBundleTypeName</key>
-        <string>Sersif Board Document</string>
+        <string>Xournal++ Document</string>
         <key>CFBundleTypeMIMETypes</key>
         <array>
           <string>application/x-xopp</string>
@@ -79,7 +96,7 @@
           <string>xopt</string>
         </array>
         <key>CFBundleTypeIconFile</key>
-	        <string>xournalpp.icns</string>
+        <string>sersifboard.icns</string>
         <key>CFBundleTypeName</key>
         <string>Sersif Board Template</string>
         <key>CFBundleTypeMIMETypes</key>
@@ -95,7 +112,7 @@
           <string>xoj</string>
         </array>
         <key>CFBundleTypeIconFile</key>
-	        <string>xournalpp.icns</string>
+        <string>sersifboard.icns</string>
         <key>CFBundleTypeName</key>
         <string>Xournal Document</string>
         <key>CFBundleTypeMIMETypes</key>
@@ -111,7 +128,7 @@
     <array>
       <dict>
         <key>UTTypeIdentifier</key>
-        <string>com.github.xournalpp.xopp</string>
+        <string>ma.sersifacademie.sersifboard.srb</string>
         <key>UTTypeConformsTo</key>
         <array>
           <string>public.data</string>
@@ -119,6 +136,28 @@
         </array>
         <key>UTTypeDescription</key>
         <string>Sersif Board Document</string>
+        <key>UTTypeTagSpecification</key>
+        <dict>
+          <key>public.mime-type</key>
+          <array>
+            <string>application/x-srb</string>
+          </array>
+          <key>public.filename-extension</key>
+          <array>
+            <string>srb</string>
+          </array>
+        </dict>
+      </dict>
+      <dict>
+        <key>UTTypeIdentifier</key>
+        <string>com.github.xournalpp.xopp</string>
+        <key>UTTypeConformsTo</key>
+        <array>
+          <string>public.data</string>
+          <string>org.gnu.gnu-zip-archive</string>
+        </array>
+        <key>UTTypeDescription</key>
+        <string>Xournal++ Document</string>
         <key>UTTypeTagSpecification</key>
         <dict>
           <key>public.mime-type</key>

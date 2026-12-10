@@ -4,7 +4,7 @@
  * The "Model" of a EditSelection
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -32,17 +32,17 @@
 
 class UndoRedoHandler;
 class Layer;
-class XojPageView;
+class SrbPageView;
 class DeleteUndoAction;
 class LineStyle;
 class ObjectInputStream;
 class ObjectOutputStream;
-class XojFont;
+class SrbFont;
 
 class EditSelectionContents: public ElementContainer, public Serializable {
 public:
-    EditSelectionContents(xoj::util::Rectangle<double> bounds, xoj::util::Rectangle<double> snappedBounds,
-                          const PageRef& sourcePage, Layer* sourceLayer, XojPageView* sourceView);
+    EditSelectionContents(srb::util::Rectangle<double> bounds, srb::util::Rectangle<double> snappedBounds,
+                          const PageRef& sourcePage, Layer* sourceLayer, SrbPageView* sourceView);
     ~EditSelectionContents() override;
 
 public:
@@ -68,7 +68,7 @@ public:
      * Sets the font of all containing text elements, return an undo action
      * (or nullptr if there are no Text elements)
      */
-    UndoActionPtr setFont(const XojFont& font);
+    UndoActionPtr setFont(const SrbFont& font);
 
     /**
      * Fills the undo item if the selection is deleted
@@ -93,7 +93,7 @@ public:
     /**
      * Returns all containing elements of this selection
      */
-    auto getElementsView() const -> xoj::util::PointerContainerView<std::vector<Element*>>;
+    auto getElementsView() const -> srb::util::PointerContainerView<std::vector<Element*>>;
 
     void forEachElement(std::function<void(const Element*)> f) const override;
 
@@ -119,10 +119,10 @@ public:
     void paint(cairo_t* cr, double x, double y, double rotation, double width, double height, double zoom);
 
     /// Applies the transformation to the selected elements, empties the selection and return the modified elements
-    InsertionOrder makeMoveEffective(const xoj::util::Rectangle<double>& bounds,
-                                     const xoj::util::Rectangle<double>& snappedBounds);
+    InsertionOrder makeMoveEffective(const srb::util::Rectangle<double>& bounds,
+                                     const srb::util::Rectangle<double>& snappedBounds);
 
-    void updateContent(xoj::util::Rectangle<double> bounds, xoj::util::Rectangle<double> snappedBounds, double rotation,
+    void updateContent(srb::util::Rectangle<double> bounds, srb::util::Rectangle<double> snappedBounds, double rotation,
                        Layer* layer, const PageRef& targetPage, UndoRedoHandler* undo, CursorSelectionType type);
 
 private:
@@ -141,7 +141,7 @@ public:
     /**
      * Gets the original view of the contents
      */
-    XojPageView* getSourceView();
+    SrbPageView* getSourceView();
 
 
     /**
@@ -157,7 +157,7 @@ public:
     /**
      * Gets the complete original bounding box as rectangle
      */
-    auto getOriginalBounds() const -> xoj::util::Rectangle<double>;
+    auto getOriginalBounds() const -> srb::util::Rectangle<double>;
 
 public:
     // Serialize interface
@@ -169,9 +169,9 @@ private:
      * The original dimensions to calculate the zoom factor for rescaling the items and the offset for moving the
      * selection
      */
-    xoj::util::Rectangle<double> originalBounds;
-    xoj::util::Rectangle<double> lastBounds;
-    xoj::util::Rectangle<double> lastSnappedBounds;
+    srb::util::Rectangle<double> originalBounds;
+    srb::util::Rectangle<double> lastBounds;
+    srb::util::Rectangle<double> lastSnappedBounds;
 
     /**
      * The given rotation. Original rotation should always be zero (double)
@@ -226,5 +226,5 @@ private:
     /**
      * Source View for Undo operations
      */
-    XojPageView* sourceView;
+    SrbPageView* sourceView;
 };

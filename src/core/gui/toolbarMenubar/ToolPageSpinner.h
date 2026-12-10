@@ -4,7 +4,7 @@
  * Part of the customizable toolbars
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -34,7 +34,7 @@ public:
     /// Propagates the info to all instances of the Page Spinner
     void setPageInfo(size_t currentPage, size_t pageCount, size_t pdfPage);
     std::string getToolDisplayName() const override;
-    xoj::util::WidgetSPtr createItem(bool horizontal) override;
+    srb::util::WidgetSPtr createItem(bool horizontal) override;
 
     inline SpinPageListener* getListener() const { return listener; }
 

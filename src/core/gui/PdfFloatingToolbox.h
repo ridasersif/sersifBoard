@@ -7,7 +7,7 @@
 #include <glib.h>     // for gboolean
 #include <gtk/gtk.h>  // for GtkButton, GtkOverlay
 
-#include "pdf/base/XojPdfPage.h"    // for XojPdfPageSelectionStyle
+#include "pdf/base/SrbPdfPage.h"    // for SrbPdfPageSelectionStyle
 #include "util/Color.h"             // for Color
 #include "util/raii/GObjectSPtr.h"  // for GObjectSPtr
 
@@ -60,7 +60,7 @@ public:
     void userCancelSelection();
 
     /// Track selection style used for unfinalized selections
-    XojPdfPageSelectionStyle selectionStyle = XojPdfPageSelectionStyle::Linear;
+    SrbPdfPageSelectionStyle selectionStyle = SrbPdfPageSelectionStyle::Linear;
 
     /// Copy Selection to the Clipboard.
     void copyTextToClipboard();
@@ -85,7 +85,7 @@ private:
     Color color;  ///< Used for strokes/highlighting
 
     /// The overlay that the toolbox should be displayed in.
-    xoj::util::GObjectSPtr<GtkOverlay> overlay;
+    srb::util::GObjectSPtr<GtkOverlay> overlay;
 
     std::unique_ptr<PdfElemSelection> pdfElemSelection;
 

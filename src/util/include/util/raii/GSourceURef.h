@@ -4,7 +4,7 @@
  * RAII wrapper for g_source
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -12,7 +12,7 @@
 
 #include <glib-2.0/glib.h>
 
-namespace xoj::util {
+namespace srb::util {
 struct GSourceURef {
     GSourceURef(unsigned int id = 0): id(id) {}
     GSourceURef(const GSourceURef&) = delete;
@@ -42,4 +42,4 @@ struct GSourceURef {
 private:
     unsigned int id = 0;  // handler id
 };
-};  // namespace xoj::util
+};  // namespace srb::util

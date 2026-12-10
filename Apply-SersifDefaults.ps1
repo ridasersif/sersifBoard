@@ -1,14 +1,21 @@
 $sxml = Join-Path $env:LOCALAPPDATA "sersif-board\settings.xml"
 if (-not (Test-Path $sxml)) { exit 0 }
 
-$palettePath = Join-Path $PSScriptRoot "build\install\share\sersif-board\palettes\xournalpp.gpl"
+$palettePath = Join-Path $PSScriptRoot "build\install\share\sersif-board\palettes\sersif-board.gpl"
 $c = [System.IO.File]::ReadAllText($sxml, [System.Text.UTF8Encoding]::new($false))
 $c = $c -replace '<property name="showSidebar" value="[^"]*"/>', '<property name="showSidebar" value="true"/>'
 $c = $c -replace '<property name="sidebarWidth" value="[^"]*"/>', '<property name="sidebarWidth" value="124"/>'
-if ($c -notmatch '<property name="sersifTheme" value="(crimson|cyan|violet|gold|light|dark)"/>') {
-    $c = $c -replace '<property name="selectionBorderColor" value="[^"]*"/>', '<property name="selectionBorderColor" value="4290646588"/>'
-    $c = $c -replace '<property name="backgroundColor" value="[^"]*"/>', '<property name="backgroundColor" value="4280419598"/>'
+if ($c -match '<property name="sersifTheme" value="dark"/>') {
+    $c = $c -replace '<property name="sersifTheme" value="dark"/>', '<property name="sersifTheme" value="eclipse"/>'
+    $c = $c -replace '<property name="selectionBorderColor" value="[^"]*"/>', '<property name="selectionBorderColor" value="4278290937"/>'
+    $c = $c -replace '<property name="backgroundColor" value="[^"]*"/>', '<property name="backgroundColor" value="4279508009"/>'
+} elseif ($c -notmatch '<property name="sersifTheme" value="(eclipse|light|ocean|forest|sand|lavender)"/>') {
+    $c = $c -replace '<property name="sersifTheme" value="[^"]*"/>', '<property name="sersifTheme" value="eclipse"/>'
+    $c = $c -replace '<property name="selectionBorderColor" value="[^"]*"/>', '<property name="selectionBorderColor" value="4278290937"/>'
+    $c = $c -replace '<property name="backgroundColor" value="[^"]*"/>', '<property name="backgroundColor" value="4279508009"/>'
 }
+$c = $c -replace '<property name="iconTheme" value="iconsLucide"/>', '<property name="iconTheme" value="iconsEmoji"/>'
+$c = $c -replace '<property name="selectedToolbar" value="(?:|Portrait|Sersif Studio Blackboard|All in|All Tools|Tablet mode|Right hand Note Taking|Toolbar Left|Toolbar Right|Floating Toolbox \(experimental\)|Empty Toolbar)"/>', '<property name="selectedToolbar" value="Sersif Board"/>'
 $c = $c -replace '<property name="colorPalette" value="[^"]*"/>', ('<property name="colorPalette" value="' + $palettePath + '"/>')
 $c = $c -replace '<property name="defaultViewModeAttributes" value="[^"]*"/>', '<property name="defaultViewModeAttributes" value="showMenubar,showToolbar,showSidebar"/>'
 $c = $c -replace '<property name="pressureSensitivity" value="[^"]*"/>', '<property name="pressureSensitivity" value="true"/>'
@@ -28,7 +35,11 @@ if (Test-Path $tini) {
     $tc = [System.IO.File]::ReadAllText($tini, [System.Text.UTF8Encoding]::new($false))
     $tc = $tc.Replace("GOTO_BACK,GOTO_NEXT,", "").Replace(",GOTO_BACK,GOTO_NEXT", "")
     $tc = [regex]::Replace($tc, ',?Plugin::SERSIF_[A-Z0-9_]+', '')
+    $tc = [regex]::Replace($tc, ',?\b(?:COMPASS|SETSQUARE|ROTATION_SNAPPING|GRID_SNAPPING)\b,?', ',')
+    $tc = [regex]::Replace($tc, ',{2,}', ',')
+    $tc = [regex]::Replace($tc, '(?:SEPARATOR,)+SEPARATOR', 'SEPARATOR')
     $tc = [regex]::Replace($tc, '(?m)^(toolbar[^=]*=)(?:SEPARATOR,?)+$', '$1')
     $tc = [regex]::Replace($tc, '(?m)^(toolbar[^=]*=),+', '$1')
+    $tc = [regex]::Replace($tc, '(?m),+(\r?)$', '$1')
     [System.IO.File]::WriteAllText($tini, $tc, [System.Text.UTF8Encoding]::new($false))
 }

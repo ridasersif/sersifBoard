@@ -4,7 +4,7 @@
  * A tiny vector stored in the stack, with a small maximal size
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -86,13 +86,13 @@ public:
 
     template <class... Args>
     void emplace_back(Args&&... args) {
-        xoj_assert(nb < N);
+        srb_assert(nb < N);
         ::new (&UninitializedStorage<T, N>::dataArray[nb++]) T(std::forward<Args>(args)...);
     }
     void push_back(const T& value) { emplace_back(value); }
     void push_back(T&& value) { emplace_back(std::move(value)); }
     void pop_back() {
-        xoj_assert(nb != 0);
+        srb_assert(nb != 0);
         std::destroy_at(&back());
         nb--;
     }

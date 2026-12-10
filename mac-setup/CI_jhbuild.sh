@@ -6,7 +6,7 @@ set -o pipefail
 ### Step 1: install jhbuild
 
 LOCKFILE="$(dirname "$0")"/jhbuild-version.lock
-MODULEFILE="$(dirname "$0")"/xournalpp.modules
+MODULEFILE="$(dirname "$0")"/sersifboard.modules
 GTK_OSX_PATCHFILE="$(dirname "$0")"/gtk-osx.patch
 GTK_MODULES="meta-gtk-osx-gtk3 gtksourceview3"
 
@@ -78,7 +78,7 @@ setup_custom_modulesets() {
     # Enable custom jhbuild configuration
     cat <<EOF >> ~/.config/jhbuildrc-custom
 
-### BEGIN xournalpp macOS CI
+### BEGIN sersifboard macOS CI
 use_local_modulesets = True
 moduleset = "gtk-osx.modules"
 modulesets_dir = os.path.expanduser("~/gtk-osx-custom/modulesets-stable")
@@ -121,7 +121,7 @@ echo "::endgroup::"
 ### Step 2: Download modules' sources
 download() {
     jhbuild update $GTK_MODULES
-    jhbuild -m "$MODULEFILE" update meta-xournalpp-deps
+    jhbuild -m "$MODULEFILE" update meta-sersifboard-deps
     jhbuild -m bootstrap.modules update meta-bootstrap
     echo "Downloaded all jhbuild modules' sources"
 }
@@ -148,13 +148,13 @@ build_gtk
 echo "::endgroup::"
 
 
-### Step 5: build xournalpp deps
+### Step 5: build sersifboard deps
 
-build_xournalpp_deps() {
-    jhbuild -m "$MODULEFILE" build --no-network meta-xournalpp-deps
+build_sersifboard_deps() {
+    jhbuild -m "$MODULEFILE" build --no-network meta-sersifboard-deps
 }
 echo "::group::Build deps"
-build_xournalpp_deps
+build_sersifboard_deps
 echo "::endgroup::"
 
 

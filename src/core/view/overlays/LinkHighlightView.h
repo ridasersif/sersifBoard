@@ -4,7 +4,7 @@
  * A view for highlighting links
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -21,10 +21,10 @@
 class OverlayBase;
 class LinkHandler;
 class Range;
-namespace xoj::view {
+namespace srb::view {
 class Repaintable;
 
-class LinkHighlightView: public OverlayView, public xoj::util::Listener<LinkHighlightView> {
+class LinkHighlightView: public OverlayView, public srb::util::Listener<LinkHighlightView> {
 
 public:
     LinkHighlightView(const LinkHandler* handler, Repaintable* parent);
@@ -50,4 +50,4 @@ public:
 private:
     const LinkHandler* handler;
 };
-};  // namespace xoj::view
+};  // namespace srb::view

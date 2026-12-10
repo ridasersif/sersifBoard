@@ -7,12 +7,12 @@
 #include "model/Document.h"
 #include "model/PageRef.h"    // for PageRef
 #include "model/Stroke.h"     // for Stroke
-#include "model/XojPage.h"    // for XojPage
+#include "model/SrbPage.h"    // for SrbPage
 #include "undo/UndoAction.h"  // for UndoAction
 #include "util/Rectangle.h"   // for Rectangle
 #include "util/i18n.h"        // for _
 
-using xoj::util::Rectangle;
+using srb::util::Rectangle;
 
 LineStyleUndoAction::LineStyleUndoAction(const PageRef& page, Layer* layer): UndoAction("LineStyleUndoAction") {
     this->page = page;
@@ -39,7 +39,7 @@ auto LineStyleUndoAction::undo(Control* control) -> bool {
 
     doc->unlock();
 
-    xoj_assert(!r.empty());
+    srb_assert(!r.empty());
     this->page->fireRangeChanged(r);
 
     return true;
@@ -61,7 +61,7 @@ auto LineStyleUndoAction::redo(Control* control) -> bool {
 
     doc->unlock();
 
-    xoj_assert(!r.empty());
+    srb_assert(!r.empty());
     this->page->fireRangeChanged(r);
 
     return true;

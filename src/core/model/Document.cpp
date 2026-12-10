@@ -17,9 +17,9 @@
 #include "model/DocumentHandler.h"            // for DocumentHandler
 #include "model/PageRef.h"                    // for PageRef
 #include "model/PageType.h"                   // for PageType
-#include "pdf/base/XojPdfAction.h"            // for XojPdfAction
-#include "pdf/base/XojPdfBookmarkIterator.h"  // for XojPdfBookmarkIterator
-#include "util/Assert.h"                      // for xoj_assert
+#include "pdf/base/SrbPdfAction.h"            // for SrbPdfAction
+#include "pdf/base/SrbPdfBookmarkIterator.h"  // for SrbPdfBookmarkIterator
+#include "util/Assert.h"                      // for srb_assert
 #include "util/PathUtil.h"                    // for clearExtensions
 #include "util/PlaceholderString.h"           // for PlaceholderString
 #include "util/SaveNameUtils.h"               // for parseFilename
@@ -30,8 +30,8 @@
 #include "util/safe_casts.h"                  // for as_signed
 #include "util/utf8_view.h"                   // for utf8
 
-#include "LinkDestination.h"  // for XojLinkDest, DOCUMENT_L...
-#include "XojPage.h"          // for XojPage
+#include "LinkDestination.h"  // for SrbLinkDest, DOCUMENT_L...
+#include "SrbPage.h"          // for SrbPage
 #include "filesystem.h"       // for path
 
 Document::Document(DocumentHandler* handler): handler(handler) {}
@@ -43,7 +43,7 @@ Document::~Document() {
 
 void Document::freeTreeContentModel() {
     if (this->contentsModel) {
-        gtk_tree_model_foreach(this->contentsModel.get(), xoj::util::wrap_v<freeTreeContentEntry>, this);
+        gtk_tree_model_foreach(this->contentsModel.get(), srb::util::wrap_v<freeTreeContentEntry>, this);
 
         this->contentsModel.reset();
     }
@@ -51,14 +51,14 @@ void Document::freeTreeContentModel() {
 
 auto Document::freeTreeContentEntry(GtkTreeModel* treeModel, GtkTreePath* path, GtkTreeIter* iter, Document* doc)
         -> bool {
-    XojLinkDest* link = nullptr;
+    SrbLinkDest* link = nullptr;
     gtk_tree_model_get(treeModel, iter, DOCUMENT_LINKS_COLUMN_LINK, &link, -1);
 
     if (link == nullptr) {
         return false;
     }
 
-    // The dispose function of XojLinkDest is not called, this workaround fixes the Memory Leak
+    // The dispose function of SrbLinkDest is not called, this workaround fixes the Memory Leak
     delete link->dest;
     link->dest = nullptr;
 
@@ -187,15 +187,15 @@ auto Document::createSaveFilename(DocumentType type, std::u8string_view defaultS
     }
 
     auto fn2 = converter.to_bytes(filename);
-    auto p = fs::path(xoj::util::utf8(fn2));
+    auto p = fs::path(srb::util::utf8(fn2));
 
     Util::clearExtensions(p);
     return p;
 }
 
-auto Document::getPreview() const -> xoj::util::CairoSurfaceSPtr { return this->preview; }
+auto Document::getPreview() const -> srb::util::CairoSurfaceSPtr { return this->preview; }
 
-void Document::setPreview(xoj::util::CairoSurfaceSPtr preview) { this->preview = std::move(preview); }
+void Document::setPreview(srb::util::CairoSurfaceSPtr preview) { this->preview = std::move(preview); }
 
 auto Document::getEvMetadataFilename() const -> fs::path {
     if (!this->filepath.empty()) {
@@ -211,7 +211,7 @@ auto Document::isAttachPdf() const -> bool { return this->attachPdf; }
 
 auto Document::findPdfPage(size_t pdfPage) const -> size_t {
     // Create a page index if not already indexed.
-    xoj_assert(this->pageIndex);
+    srb_assert(this->pageIndex);
     auto pos = this->pageIndex->find(pdfPage);
     if (pos == this->pageIndex->end()) {
         return npos;
@@ -220,13 +220,13 @@ auto Document::findPdfPage(size_t pdfPage) const -> size_t {
     }
 }
 
-void Document::buildTreeContentsModel(GtkTreeIter* parent, XojPdfBookmarkIterator* iter) {
+void Document::buildTreeContentsModel(GtkTreeIter* parent, SrbPdfBookmarkIterator* iter) {
     do {
         GtkTreeIter treeIter = {0};
 
-        XojPdfAction* action = iter->getAction();
+        SrbPdfAction* action = iter->getAction();
         LinkDestination* dest = new LinkDestination(*action->getDestination());
-        XojLinkDest* link = link_dest_new();
+        SrbLinkDest* link = link_dest_new();
         link->dest = dest;
 
         if (action->getTitle().empty()) {
@@ -246,7 +246,7 @@ void Document::buildTreeContentsModel(GtkTreeIter* parent, XojPdfBookmarkIterato
         g_free(titleMarkup);
         g_object_unref(link);
 
-        XojPdfBookmarkIterator* child = iter->getChildIter();
+        SrbPdfBookmarkIterator* child = iter->getChildIter();
         if (child) {
             buildTreeContentsModel(&treeIter, child);
             delete child;
@@ -272,7 +272,7 @@ void Document::indexPdfPages() {
 void Document::buildContentsModel() {
     freeTreeContentModel();
 
-    XojPdfBookmarkIterator* iter = pdfDocument.getContentsIter();
+    SrbPdfBookmarkIterator* iter = pdfDocument.getContentsIter();
     if (iter == nullptr) {
         // No Bookmarks
         return;
@@ -280,7 +280,7 @@ void Document::buildContentsModel() {
 
     this->contentsModel.reset(reinterpret_cast<GtkTreeModel*>(gtk_tree_store_new(4, G_TYPE_STRING, G_TYPE_OBJECT,
                                                                                  G_TYPE_BOOLEAN, G_TYPE_STRING)),
-                              xoj::util::adopt);
+                              srb::util::adopt);
     buildTreeContentsModel(nullptr, iter);
     delete iter;
 }
@@ -288,7 +288,7 @@ void Document::buildContentsModel() {
 auto Document::getContentsModel() const -> GtkTreeModel* { return this->contentsModel.get(); }
 
 auto Document::fillPageLabels(GtkTreeModel* treeModel, GtkTreePath* path, GtkTreeIter* iter, Document* doc) -> bool {
-    XojLinkDest* link = nullptr;
+    SrbLinkDest* link = nullptr;
     gtk_tree_model_get(treeModel, iter, DOCUMENT_LINKS_COLUMN_LINK, &link, -1);
 
     if (link == nullptr) {
@@ -311,7 +311,7 @@ auto Document::fillPageLabels(GtkTreeModel* treeModel, GtkTreePath* path, GtkTre
 void Document::updateIndexPageNumbers() {
     indexPdfPages();
     if (this->contentsModel) {
-        gtk_tree_model_foreach(this->contentsModel.get(), xoj::util::wrap_v<fillPageLabels>, this);
+        gtk_tree_model_foreach(this->contentsModel.get(), srb::util::wrap_v<fillPageLabels>, this);
     }
 }
 
@@ -357,8 +357,8 @@ auto Document::readPdf(const fs::path& filename, bool initPages, bool attachToDo
 
     if (initPages) {
         for (size_t i = 0; i < pdfDocument.getPageCount(); i++) {
-            XojPdfPageSPtr page = pdfDocument.getPage(i);
-            auto p = std::make_shared<XojPage>(page->getWidth(), page->getHeight());
+            SrbPdfPageSPtr page = pdfDocument.getPage(i);
+            auto p = std::make_shared<SrbPage>(page->getWidth(), page->getHeight());
             p->setBackgroundPdfPageNr(i);
             this->pages.emplace_back(std::move(p));
         }
@@ -435,9 +435,9 @@ auto Document::getPage(size_t page) const -> PageRef {
     return this->pages[page];
 }
 
-auto Document::getPdfPage(size_t page) const -> XojPdfPageSPtr { return this->pdfDocument.getPage(page); }
+auto Document::getPdfPage(size_t page) const -> SrbPdfPageSPtr { return this->pdfDocument.getPage(page); }
 
-auto Document::getPdfDocument() const -> const XojPdfDocument& { return this->pdfDocument; }
+auto Document::getPdfDocument() const -> const SrbPdfDocument& { return this->pdfDocument; }
 
 auto Document::operator=(const Document& doc) -> Document& {
     clearDocument();
@@ -458,7 +458,7 @@ auto Document::operator=(const Document& doc) -> Document& {
     updateIndexPageNumbers();
 
     bool lastLock = try_lock();
-    xoj_assert(!lastLock);
+    srb_assert(!lastLock);
     unlock();
     this->handler->fireDocumentChanged(DOCUMENT_CHANGE_COMPLETE);
     if (!lastLock)  // document was locked before

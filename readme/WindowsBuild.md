@@ -1,6 +1,8 @@
-# Windows Build
+# Windows Build — Sersif Board
 
-![Screenshot](./main-win.png?raw=true "Sersif Board Screenshot on Win10")
+**Copyright © 2026 Rida Sersif — Developed by Rida Sersif in 2026 (Sersif Académie, GNU GPLv2+)**
+
+![Screenshot](./main-win.png?raw=true "Sersif Board Screenshot on Windows")
 
 ## Install Dependencies
 
@@ -64,6 +66,6 @@ Create the installer with
 ./windows-setup/package.sh build/
 ```
 
-The installer will be located at `build/xournalpp-setup.exe`. This
+The installer will be located at `build/SersifBoard-setup.exe`. This
 command will also create a portable version of Sersif Board located in
 `build/dist`.

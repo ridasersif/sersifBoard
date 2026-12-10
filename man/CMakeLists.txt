@@ -21,19 +21,19 @@ if(WITH_MAN)
 
 
   set(MAN_INCLUDE "${PROJECT_SOURCE_DIR}/man/extra.groff")
-  set(MAN_PAGE "${CMAKE_CURRENT_BINARY_DIR}/xournalpp.1")
-  set(MAN_PAGE_THUMB "${CMAKE_CURRENT_BINARY_DIR}/xournalpp-thumbnailer.1")
+  set(MAN_PAGE "${CMAKE_CURRENT_BINARY_DIR}/sersif-board.1")
+  set(MAN_PAGE_THUMB "${CMAKE_CURRENT_BINARY_DIR}/sersif-board-thumbnailer.1")
 
   add_custom_command(
     OUTPUT ${MAN_PAGE}
-    COMMAND ${HELP2MAN} --no-info -i ${MAN_INCLUDE} -o ${MAN_PAGE} --version-string=${PROJECT_VERSION} --name="open-source hand note-taking program" $<TARGET_FILE:xournalpp>
-    DEPENDS xournalpp
+    COMMAND ${HELP2MAN} --no-info -i ${MAN_INCLUDE} -o ${MAN_PAGE} --version-string=${PROJECT_VERSION} --name="open-source interactive whiteboard and note-taking studio" $<TARGET_FILE:sersif-board>
+    DEPENDS sersif-board
   )
 
   add_custom_command(
     OUTPUT ${MAN_PAGE_THUMB}
-    COMMAND ${HELP2MAN} --no-info  --no-discard-stderr -o ${MAN_PAGE_THUMB} --version-string=${PROJECT_VERSION} --name="creates thumbnails" ${CMAKE_BINARY_DIR}/src/xoj-preview-extractor/xournalpp-thumbnailer
-    DEPENDS ${CMAKE_BINARY_DIR}/src/xoj-preview-extractor/xournalpp-thumbnailer
+    COMMAND ${HELP2MAN} --no-info  --no-discard-stderr -o ${MAN_PAGE_THUMB} --version-string=${PROJECT_VERSION} --name="creates thumbnails" $<TARGET_FILE:sersif-board-thumbnailer>
+    DEPENDS sersif-board-thumbnailer
   )
 
   if (NOT MAN_COMPRESS)

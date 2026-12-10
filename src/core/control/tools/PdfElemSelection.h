@@ -4,7 +4,7 @@
  * Tool for selecting PDF content
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -18,7 +18,7 @@
 
 #include "control/ToolEnums.h"  // for ToolType
 #include "model/OverlayBase.h"
-#include "pdf/base/XojPdfPage.h"  // for XojPdfPageSelectionStyle, XojPdfRec...
+#include "pdf/base/SrbPdfPage.h"  // for SrbPdfPageSelectionStyle, SrbPdfRec...
 #include "util/DispatchPool.h"
 #include "util/Util.h"                // for npos
 #include "util/raii/CairoWrappers.h"  // for CairoRegionSPtr
@@ -26,7 +26,7 @@
 class Range;
 class Control;
 
-namespace xoj::view {
+namespace srb::view {
 class PdfElementSelectionView;
 };
 
@@ -42,21 +42,21 @@ public:
 
 public:
     /// Calls finalizeSelection() and then repaints the page.
-    bool finalizeSelectionAndRepaint(XojPdfPageSelectionStyle style);
+    bool finalizeSelectionAndRepaint(SrbPdfPageSelectionStyle style);
 
     /// Sets the final selection bounds using the provided selection style.
     /// Returns true iff there is text contained within the selection bounds.
-    bool finalizeSelection(XojPdfPageSelectionStyle style);
+    bool finalizeSelection(SrbPdfPageSelectionStyle style);
 
     /// Update the (unfinalized) selection bounds with the given
     /// style.
-    void currentPos(double x, double y, XojPdfPageSelectionStyle style);
+    void currentPos(double x, double y, SrbPdfPageSelectionStyle style);
 
     /// If the selection is a rectangle, returns true iff the given point is
     /// contained in the selection. Returns false on text selection.
     bool contains(double x, double y);
 
-    const std::vector<XojPdfRectangle>& getSelectedTextRects() const;
+    const std::vector<SrbPdfRectangle>& getSelectedTextRects() const;
 
     /// Returns the text contained in the selection region.
     const std::string& getSelectedText() const;
@@ -70,28 +70,28 @@ public:
     const cairo_region_t* getSelectedRegion() const { return selectedTextRegion.get(); }
 
     /// Returns the selection style corresponding to the given tool type.
-    static XojPdfPageSelectionStyle selectionStyleForToolType(ToolType type);
+    static SrbPdfPageSelectionStyle selectionStyleForToolType(ToolType type);
 
-    inline const std::shared_ptr<xoj::util::DispatchPool<xoj::view::PdfElementSelectionView>>& getViewPool() const {
+    inline const std::shared_ptr<srb::util::DispatchPool<srb::view::PdfElementSelectionView>>& getViewPool() const {
         return viewPool;
     }
 
 private:
     /// Assigns the selected text region to the current selection bounds.
-    void selectTextRegion(XojPdfPageSelectionStyle style);
+    void selectTextRegion(SrbPdfPageSelectionStyle style);
 
     Range getRegionBbox() const;
 
-    XojPdfPageSPtr pdf;
+    SrbPdfPageSPtr pdf;
 
     /// The rectangles corresponding to the lines of selected text.
-    std::vector<XojPdfRectangle> selectedTextRects;
+    std::vector<SrbPdfRectangle> selectedTextRects;
 
     /// The text content of the selection.
     std::string selectedText;
 
     /// The area containing the selected text. Used for rendering.
-    xoj::util::CairoRegionSPtr selectedTextRegion;
+    srb::util::CairoRegionSPtr selectedTextRegion;
 
     /// The PDF selection tool used for the selection.
     ToolType toolType;
@@ -101,9 +101,9 @@ private:
     /// The selection bounds. Note that this does not necessarily correspond to
     /// a rectangle--it may also indicate start and end positions of a linear
     /// text selection.
-    XojPdfRectangle bounds;
+    SrbPdfRectangle bounds;
 
     bool finalized;
 
-    std::shared_ptr<xoj::util::DispatchPool<xoj::view::PdfElementSelectionView>> viewPool;
+    std::shared_ptr<srb::util::DispatchPool<srb::view::PdfElementSelectionView>> viewPool;
 };

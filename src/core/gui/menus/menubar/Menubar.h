@@ -4,7 +4,7 @@
  * The Main menu bar
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -19,15 +19,12 @@
 
 #include "util/raii/GObjectSPtr.h"
 
-#include "config-features.h"  // for ENABLE_PLUGINS
-
 class GladeSearchpath;
 class MainWindow;
 
 class RecentDocumentsSubmenu;
 class ToolbarSelectionSubmenu;
 class PageTypeSubmenu;
-class PluginsSubmenu;
 
 class Menubar {
 public:
@@ -56,25 +53,19 @@ public:
     }
 
 private:
-    xoj::util::GObjectSPtr<GtkBuilder> builder;
+    srb::util::GObjectSPtr<GtkBuilder> builder;
     GMenuModel* menu;  // owned by `builder`
 
     // Dynamically created submenus -- also add to forEachSubmenu() below
     std::unique_ptr<RecentDocumentsSubmenu> recentDocumentsSubmenu;
     std::unique_ptr<ToolbarSelectionSubmenu> toolbarSelectionSubmenu;
     std::unique_ptr<PageTypeSubmenu> pageTypeSubmenu;
-#ifdef ENABLE_PLUGINS
-    std::unique_ptr<PluginsSubmenu> pluginsSubmenu;
-#endif
 
     template <class Fun>
     void forEachSubmenu(Fun&& fun) {
         fun(*recentDocumentsSubmenu);
         fun(*toolbarSelectionSubmenu);
         fun(*pageTypeSubmenu);
-#ifdef ENABLE_PLUGINS
-        fun(*pluginsSubmenu);
-#endif
     }
 
     GMenu* undoRedoSection;  // owned by `builder`

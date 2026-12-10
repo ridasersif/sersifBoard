@@ -4,7 +4,7 @@
 
 #include <glib-object.h>  // for g_signal_handler_disconnect, G_CALLBACK
 
-#include "util/Assert.h"      // for xoj_assert
+#include "util/Assert.h"      // for srb_assert
 #include "util/glib_casts.h"  // for wrap_for_once_v
 #include "util/safe_casts.h"
 
@@ -24,15 +24,15 @@ void SpinPageAdapter::pageNrSpinChangedCallback(GtkSpinButton* spinbutton, SpinP
     }
 
     // Give the spin button some time to release, if we don't do he will send new events...
-    adapter->timeout = g_timeout_add(100, xoj::util::wrap_for_once_v<pageNrSpinChangedTimerCallback>, adapter);
+    adapter->timeout = g_timeout_add(100, srb::util::wrap_for_once_v<pageNrSpinChangedTimerCallback>, adapter);
 }
 
 void SpinPageAdapter::setWidget(GtkWidget* widget) {
     if (this->widget && this->pageNrSpinChangedHandlerId) {
         g_signal_handler_disconnect(this->widget.get(), this->pageNrSpinChangedHandlerId);
     }
-    xoj_assert(widget);
-    this->widget.reset(widget, xoj::util::refsink);
+    srb_assert(widget);
+    this->widget.reset(widget, srb::util::refsink);
     this->pageNrSpinChangedHandlerId =
             g_signal_connect(widget, "value-changed", G_CALLBACK(pageNrSpinChangedCallback), this);
 
@@ -61,7 +61,7 @@ void SpinPageAdapter::setMinMaxPage(size_t min, size_t max) {
 void SpinPageAdapter::addListener(SpinPageListener* listener) { this->listener = listener; }
 
 void SpinPageAdapter::removeListener(SpinPageListener* listener) {
-    xoj_assert(listener == this->listener);
+    srb_assert(listener == this->listener);
     this->listener = nullptr;
 }
 

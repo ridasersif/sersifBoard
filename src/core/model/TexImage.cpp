@@ -41,7 +41,7 @@ auto TexImage::cloneTexImage() const -> std::unique_ptr<TexImage> {
 
 auto TexImage::clone() const -> ElementPtr { return cloneTexImage(); }
 
-auto TexImage::getNativeSize() const -> xoj::util::Size<double> {
+auto TexImage::getNativeSize() const -> srb::util::Size<double> {
     if (pdf) {
         if (poppler_document_get_n_pages(pdf.get()) < 1) {
             g_warning("Got latex PDF without pages!: %s", this->getText().c_str());
@@ -50,12 +50,12 @@ auto TexImage::getNativeSize() const -> xoj::util::Size<double> {
 
         PopplerPage* page = poppler_document_get_page(pdf.get(), 0);
 
-        xoj::util::Size<double> res{0, 0};
+        srb::util::Size<double> res{0, 0};
         poppler_page_get_size(page, &res.width, &res.height);
         return res;
     }
     if (image) {
-        return xoj::util::Size<double>(cairo_image_surface_get_width(image.get()),
+        return srb::util::Size<double>(cairo_image_surface_get_width(image.get()),
                                        cairo_image_surface_get_height(image.get()));
     }
     g_warning("TexImage with no PDF nor Image...");
@@ -93,7 +93,7 @@ auto TexImage::loadData(std::string&& bytes, GError** err) -> bool {
     if (type == "PDF") {
         // Note: binaryData must not be modified while pdf is live.
         auto* bytes = g_bytes_new_with_free_func(this->binaryData.data(), this->binaryData.size(), nullptr, nullptr);
-        this->pdf.reset(poppler_document_new_from_bytes(bytes, nullptr, err), xoj::util::adopt);
+        this->pdf.reset(poppler_document_new_from_bytes(bytes, nullptr, err), srb::util::adopt);
         g_bytes_unref(bytes);
 
         if (!pdf.get() || poppler_document_get_n_pages(this->pdf.get()) < 1) {
@@ -102,7 +102,7 @@ auto TexImage::loadData(std::string&& bytes, GError** err) -> bool {
     } else if (type == "PNG") {
         this->image.reset(cairo_image_surface_create_from_png_stream(
                                   reinterpret_cast<cairo_read_func_t>(&cairoReadFunction), this),
-                          xoj::util::adopt);
+                          srb::util::adopt);
     } else {
         g_warning("Unknown Latex image type: \"%s\"", type.c_str());
     }
@@ -142,7 +142,7 @@ void TexImage::readSerialized(ObjectInputStream& in) {
 
 void TexImage::calcSize() const {
     this->naturalSize = getNativeSize();
-    this->snappedBounds = transformationMatrix * xoj::util::Rectangle<double>({0, 0}, naturalSize);
+    this->snappedBounds = transformationMatrix * srb::util::Rectangle<double>({0, 0}, naturalSize);
     this->boundingBox = this->snappedBounds;
     this->sizeCalculated = true;
 }

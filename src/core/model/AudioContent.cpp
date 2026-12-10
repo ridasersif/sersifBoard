@@ -17,7 +17,7 @@ void AudioContent::serialize(ObjectOutputStream& out) const {
 void AudioContent::readSerialized(ObjectInputStream& in) {
     in.readObject("AudioContent");
 
-    this->audioFilename = fs::path(xoj::util::utf8(in.readString()));
+    this->audioFilename = fs::path(srb::util::utf8(in.readString()));
     this->timestamp = in.readSizeT();
 
     in.endObject();

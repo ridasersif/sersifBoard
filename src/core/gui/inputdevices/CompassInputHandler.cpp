@@ -6,15 +6,15 @@
 #include "control/Control.h"
 #include "control/ToolEnums.h"    // for TOOL_HAND, TOOL_HIGHLIGHTER
 #include "control/ToolHandler.h"  // for ToolHandler
-#include "gui/XournalView.h"      // for XournalView
+#include "gui/BoardView.h"      // for BoardView
 #include "gui/inputdevices/InputEvents.h"
 #include "model/Compass.h"
 
 constexpr double MIN_HEIGHT = 0.5;
 constexpr double MAX_HEIGHT = 10.0;
 
-CompassInputHandler::CompassInputHandler(XournalView* xournal, GeometryToolController* controller):
-        GeometryToolInputHandler(xournal, controller) {}
+CompassInputHandler::CompassInputHandler(BoardView* boardView, GeometryToolController* controller):
+        GeometryToolInputHandler(boardView, controller) {}
 
 CompassInputHandler::~CompassInputHandler() noexcept = default;
 
@@ -23,7 +23,7 @@ auto CompassInputHandler::handlePointer(InputEvent const& event) -> bool {
     CompassController* compassController = static_cast<CompassController*>(controller);
     const auto p = compassController->posRelToSide(coords.x, coords.y);
 
-    const auto toolHandler = xournal->getControl()->getToolHandler();
+    const auto toolHandler = boardView->getControl()->getToolHandler();
     switch (toolHandler->getToolType()) {
         case TOOL_HIGHLIGHTER:
         case TOOL_PEN:

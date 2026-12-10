@@ -4,7 +4,7 @@
  * Latex settings
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -39,7 +39,7 @@ public:
     /**
      * Font to be used by the editor.
      */
-    XojFont editorFont{"Monospace", 12};
+    SrbFont editorFont{"Monospace", 12};
     bool useCustomEditorFont{false};
 
     bool editorWordWrap{true};

@@ -4,7 +4,7 @@
  * Queue to connect an audio producer and an audio consumer
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -89,14 +89,14 @@ public:
 
     void waitForProducer(std::unique_lock<std::mutex>& lock) {
         // static_assert(lock.mutex() == &this->queueLock);
-        xoj_assert(lock.mutex() == &this->queueLock);
+        srb_assert(lock.mutex() == &this->queueLock);
         while (!this->pushNotified && !hasStreamEnded()) { this->pushLockCondition.wait(lock); }
         this->pushNotified = false;
     }
 
     void waitForConsumer(std::unique_lock<std::mutex>& lock) {
         // static_assert(lock.mutex() == &this->queueLock);
-        xoj_assert(lock.mutex() == &this->queueLock);
+        srb_assert(lock.mutex() == &this->queueLock);
         while (!this->popNotified && !hasStreamEnded()) { this->popLockCondition.wait(lock); }
         this->popNotified = false;
     }

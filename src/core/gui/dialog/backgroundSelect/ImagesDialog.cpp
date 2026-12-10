@@ -7,17 +7,17 @@
 
 #include <glib-object.h>
 
-#include "gui/dialog/XojOpenDlg.h"  // for showOpenImageDialog
+#include "gui/dialog/SrbOpenDlg.h"  // for showOpenImageDialog
 #include "gui/dialog/backgroundSelect/BackgroundSelectDialogBase.h"
 #include "gui/dialog/backgroundSelect/BaseElementView.h"
 #include "model/BackgroundImage.h"
 #include "model/Document.h"
 #include "model/PageRef.h"
 #include "model/PageType.h"
-#include "model/XojPage.h"
+#include "model/SrbPage.h"
 #include "util/PathUtil.h"
 #include "util/Util.h"  // for npos
-#include "util/XojMsgBox.h"
+#include "util/SrbMsgBox.h"
 #include "util/i18n.h"
 
 #include "ImageElementView.h"
@@ -97,20 +97,20 @@ auto ImagesDialog::isImageAlreadyInTheList(BackgroundImage& image) -> bool {
 }
 
 void ImagesDialog::filechooserButtonCallback(GtkButton*, ImagesDialog* dlg) {
-    xoj::OpenDlg::showOpenImageDialog(dlg->window.get(), dlg->settings, true, [dlg](fs::path p, bool attach) {
+    srb::OpenDlg::showOpenImageDialog(dlg->window.get(), dlg->settings, true, [dlg](fs::path p, bool attach) {
         BackgroundImage img;
         GError* err = nullptr;
         img.loadFile(p, &err);
         img.setAttach(attach);
         if (err) {
-            XojMsgBox::showErrorToUser(dlg->window.get(),
+            SrbMsgBox::showErrorToUser(dlg->window.get(),
                                        FS(_F("This image could not be loaded. Error message: {1}") % err->message));
             g_error_free(err);
             return;
         }
 
         if (img.isEmpty()) {
-            XojMsgBox::showErrorToUser(dlg->window.get(), _("This image could not be loaded."));
+            SrbMsgBox::showErrorToUser(dlg->window.get(), _("This image could not be loaded."));
             return;
         }
 

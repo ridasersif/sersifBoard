@@ -1,34 +1,28 @@
-Sersif Board is a hand note-taking software written in C++ with the target of
-flexibility, functionality and speed. Stroke recognizer and other parts are
-based on Xournal Code, which you can find at sourceforge.
-It supports Linux (e.g. Ubuntu, Debian, Arch, SUSE), macOS and Windows.
-Supports pen input from devices such as Wacom Tablets.
+Sersif Board is a fast, modern interactive whiteboard, scientific teaching
+studio, and PDF annotation application written in C++20, developed by
+Rida Sersif in 2026 (Copyright (C) 2026 Rida Sersif, Sersif Academie —
+https://taalim.sersifacademie.ma/, GNU GPLv2+).
+It supports Linux, Windows, and macOS, with full pressure-sensitive stylus
+and graphics tablet support.
 .
 Sersif Board features:
 .
- - Supports pressure-sensitive styluses and digital pen tables (e.g. Wacom, Huion, XP Pen, etc. tablets)
- - Paper backgrounds for note-taking, scratch paper, or whiteboarding
- - Annotate on top of PDFs
- - Select text from the background PDF, copy, highlight or underline it or strike it through
- - Follow links from the background PDF
- - Export to a variety of formats including SVG, PNG and PDF, both from the GUI and command line
- - Different drawing tools (e.g. pen, highlighter) and stroke styles (e.g. solid, dotted)
- - Shape drawing (line, arrow, circle, rectangle, spline)
- - Use the set-square and compass tools for measurements or as a guide for drawing straight lines, circular arcs and radii
- - Fill shape functionality
- - Shape resizing and rotation
- - Rotation and grid snapping for precise alignment of objects
- - Input stabilization for smoother writing/drawing
- - Text tool for adding text in different fonts, colors, and sizes
- - Enhanced support for image insertion
- - Eraser with multiple configurations
- - LaTeX support (requires a working LaTeX installation) with customizable template and a resizable editor with syntax highlighting
- - Sidebar containing page previews with advanced page sorting, PDF bookmarks and layers (can be individually hidden/edited)
- - Allows maping different tools/colors etc. to stylus/mouse buttons
- - Customizable toolbar with multiple configurations, e.g. to optimize toolbar for portrait/landscape
- - Custom color palette support using the .gpl format
- - Page template definitions
- - Bug reporting, autosave, and auto backup tools
- - Audio recording and playback alongside with handwritten notes
- - Multi language support (over 20 languages supported)
- - Plugins using Lua scripting
+ - Native .srb document format (gzipped XML) with full legacy .xopp and .xoj compatibility
+ - 6 built-in Studio Themes (Eclipse, Light, Ocean, Forest, Sand, Lavender)
+ - Custom emoji-style studio toolbar and action icons for high classroom legibility
+ - Split PDF Dock with interactive cropping and smooth crop transfer animation to the canvas
+ - Pressure-sensitive stylus and digital pen tablet support (Wacom, Huion, XP-Pen, etc.)
+ - Paper and chalkboard/studio backgrounds with custom page templates
+ - Full PDF annotation, PDF text selection (copy, highlight, underline, strikethrough), and link navigation
+ - Export to PDF, SVG, PNG, and legacy XOJ from both GUI and command line
+ - Pen, highlighter, laser pointer, configurable eraser modes, and stroke styles (solid, dashed, dash-dotted, dotted)
+ - Geometric shapes (line, arrow, circle, rectangle, spline), fill, resize, rotation, and grid snapping
+ - Interactive set-square and compass geometry tools
+ - Input stabilization for smooth handwriting and drawing
+ - Rich text tool, image insertion, and LaTeX formula editor with syntax highlighting
+ - Multi-tabbed workspace, project explorer sidebar, page previews, PDF bookmarks, and independent layers
+ - Custom .gpl color palettes (sersif-board.gpl) and customizable toolbars
+ - Autosave (.autosave.srb), emergency recovery (emergencysave.srb), and audio recording/playback
+ - Multilingual interface and Lua plugin scripting
+.
+Based on the open-source Xournal++ core (and portions of Xournal) under GNU GPLv2+.

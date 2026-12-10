@@ -4,7 +4,7 @@
  * Rudimentary 2D mathematical vectors
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -33,10 +33,10 @@ struct MathVect2 {
 
 MathVect2 operator*(const double c, const MathVect2& u);
 template <typename point_type>
-xoj::util::Point<double> operator+(const point_type& p, const MathVect2& v) {
+srb::util::Point<double> operator+(const point_type& p, const MathVect2& v) {
     return {p.x + v.dx, p.y + v.dy};
 }
 template <typename point_type>
-xoj::util::Point<double> operator-(const point_type& p, const MathVect2& v) {
+srb::util::Point<double> operator-(const point_type& p, const MathVect2& v) {
     return {p.x - v.dx, p.y - v.dy};
 }

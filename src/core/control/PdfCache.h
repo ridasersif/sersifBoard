@@ -4,7 +4,7 @@
  * Caches PDF backgrounds for faster repaint
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -18,10 +18,10 @@
 
 #include <cairo.h>  // for cairo_t, cairo_surface_t
 
-#include "pdf/base/XojPdfDocument.h"  // for XojPdfDocument
-#include "pdf/base/XojPdfPage.h"      // for XojPdfPageSPtr
+#include "pdf/base/SrbPdfDocument.h"  // for SrbPdfDocument
+#include "pdf/base/SrbPdfPage.h"      // for SrbPdfPageSPtr
 
-namespace xoj::view {
+namespace srb::view {
 class Mask;
 };
 
@@ -30,7 +30,7 @@ class Settings;
 
 class PdfCache {
 public:
-    PdfCache(const XojPdfDocument& doc, Settings* settings);
+    PdfCache(const SrbPdfDocument& doc, Settings* settings);
     virtual ~PdfCache();
 
 private:
@@ -79,10 +79,10 @@ private:
     /**
      * @brief Push a cache entry
      */
-    const PdfCacheEntry* cache(XojPdfPageSPtr popplerPage, xoj::view::Mask&& buffer);
+    const PdfCacheEntry* cache(SrbPdfPageSPtr popplerPage, srb::view::Mask&& buffer);
 
 private:
-    XojPdfDocument pdfDocument;
+    SrbPdfDocument pdfDocument;
 
     std::mutex renderMutex;
 

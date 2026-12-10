@@ -5,7 +5,7 @@
 
 #include <cairo.h>
 
-using namespace xoj::util;
+using namespace srb::util;
 
 auto operator<<(std::ostream& os, Matrix const& m) -> std::ostream& {
     return os << "Matrix(" << m.xx << ", " << m.xy << ", " << m.shift.x << "\n"

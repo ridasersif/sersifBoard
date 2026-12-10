@@ -4,7 +4,7 @@
  * A setsquare view
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -39,7 +39,7 @@ class ZoomControl;
  * of the longest side of the setsquare.
  */
 
-namespace xoj::view {
+namespace srb::view {
 class Repaintable;
 
 class SetsquareView: public GeometryToolView {
@@ -110,4 +110,4 @@ private:
 public:
     static constexpr double LINE_WIDTH_IN_CM = .02;
 };
-};  // namespace xoj::view
+};  // namespace srb::view

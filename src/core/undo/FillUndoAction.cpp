@@ -5,7 +5,7 @@
 #include "control/Control.h"
 #include "model/Document.h"
 #include "model/Stroke.h"     // for Stroke
-#include "model/XojPage.h"    // for XojPage
+#include "model/SrbPage.h"    // for SrbPage
 #include "undo/UndoAction.h"  // for UndoAction
 #include "util/Range.h"       // for Range
 #include "util/i18n.h"        // for _
@@ -55,7 +55,7 @@ auto FillUndoAction::undo(Control* control) -> bool {
 
     doc->unlock();
 
-    xoj_assert(!range.empty());
+    srb_assert(!range.empty());
     this->page->fireRangeChanged(range);
 
     return true;
@@ -77,7 +77,7 @@ auto FillUndoAction::redo(Control* control) -> bool {
 
     doc->unlock();
 
-    xoj_assert(!range.empty());
+    srb_assert(!range.empty());
     this->page->fireRangeChanged(range);
 
     return true;

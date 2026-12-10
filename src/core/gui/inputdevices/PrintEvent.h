@@ -4,7 +4,7 @@
  * [Header description]
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -17,7 +17,7 @@
 
 #include "InputEvents.h"
 
-namespace xoj::input {
+namespace srb::input {
 void printEvent(std::ostream& str, const InputEvent& e, guint32 timeRef);
 void printGdkEvent(std::ostream& str, GdkEvent* e, guint32 timeRef);
-};  // namespace xoj::input
+};  // namespace srb::input

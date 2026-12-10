@@ -4,7 +4,7 @@
  * Handles page selection menu
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -68,14 +68,14 @@ private:
     std::optional<PaperSize> selectedPageSize;
 
     PaperOrientation selectedOrientation;
-    xoj::util::GObjectSPtr<GSimpleAction> orientationAction;
+    srb::util::GObjectSPtr<GSimpleAction> orientationAction;
 
     // By activating the comboBoxChangeSelectionAction the option selected by the page size comboBox is changed to the
     // specified index
-    xoj::util::GObjectSPtr<GSimpleAction> comboBoxChangeSelectionAction;
+    srb::util::GObjectSPtr<GSimpleAction> comboBoxChangeSelectionAction;
 
     // The pageSizeChangedAction is activated when the pageSize changed
-    xoj::util::GObjectSPtr<GSimpleAction> pageSizeChangedAction;
+    srb::util::GObjectSPtr<GSimpleAction> pageSizeChangedAction;
 
     PaperFormatUtils::PaperFormatMenuOptionVector paperSizeMenuOptions;
 
@@ -95,7 +95,7 @@ private:
     mutable GtkWidget* livePreviewBoardLbl = nullptr;
     mutable GtkWidget* livePreviewRuleLbl = nullptr;
     mutable GtkWidget* livePreviewBrandLbl = nullptr;
-    xoj::util::GObjectSPtr<GSimpleAction> boardColorAction;
-    xoj::util::GObjectSPtr<GSimpleAction> headerStyleAction;
-    xoj::util::GObjectSPtr<GSimpleAction> wmStyleAction;
+    srb::util::GObjectSPtr<GSimpleAction> boardColorAction;
+    srb::util::GObjectSPtr<GSimpleAction> headerStyleAction;
+    srb::util::GObjectSPtr<GSimpleAction> wmStyleAction;
 };

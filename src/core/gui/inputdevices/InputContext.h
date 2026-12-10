@@ -4,7 +4,7 @@
  * [Header description]
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -21,7 +21,7 @@
 #include <glib.h>     // for gulong
 #include <gtk/gtk.h>  // for GtkWidget
 
-#include "gui/widgets/XournalWidget.h"  // for GtkXournal
+#include "gui/widgets/BoardWidget.h"  // for GtkSersifBoard
 
 class GeometryToolInputHandler;
 class KeyboardInputHandler;
@@ -32,14 +32,14 @@ class StylusInputHandler;
 class ToolHandler;
 class TouchDrawingInputHandler;
 class TouchInputHandler;
-class XournalView;
+class BoardView;
 class DeviceTestingArea;
 class HandRecognition;
 
 class InputContext final {
 
 private:
-    XournalView* view;
+    BoardView* view;
     ScrollHandling* scrollHandling;
     Settings* settings;
 
@@ -68,7 +68,7 @@ public:
     };
 
 public:
-    InputContext(XournalView* view, ScrollHandling* scrollHandling);
+    InputContext(BoardView* view, ScrollHandling* scrollHandling);
     ~InputContext();
 
     /// Make an input context for testing purposes
@@ -96,8 +96,8 @@ public:
     void connect(GtkWidget* widget, bool connectKeyboardHandler = true,
                  std::optional<std::function<void(GdkEvent*)>> logfunction = std::nullopt);
 
-    GtkXournal* getXournal() const;
-    XournalView* getView() const;
+    GtkSersifBoard* getBoard() const;
+    BoardView* getView() const;
     ToolHandler* getToolHandler() const;
     Settings* getSettings() const;
     HandRecognition* getHandRecognition() const;

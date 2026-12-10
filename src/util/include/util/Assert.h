@@ -4,7 +4,7 @@
  * assert
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -13,16 +13,16 @@
 #include <string>
 
 #ifdef NDEBUG
-#define xoj_assert(expr) static_cast<void>(0)
-#define xoj_assert_message(expr, msg) static_cast<void>(0)
+#define srb_assert(expr) static_cast<void>(0)
+#define srb_assert_message(expr, msg) static_cast<void>(0)
 #else
-namespace xoj::util {
+namespace srb::util {
 [[noreturn]] void assertFailure(const char* expr, const std::string& msg, const char* fileName, int line,
                                 const char* funcName);
 };
 
-#define xoj_assert_message(expr, msg)                 \
+#define srb_assert_message(expr, msg)                 \
     (static_cast<bool>(expr) ? static_cast<void>(0) : \
-                               xoj::util::assertFailure(#expr, msg, __FILE__, __LINE__, __func__))
-#define xoj_assert(expr) xoj_assert_message(expr, "")
+                               srb::util::assertFailure(#expr, msg, __FILE__, __LINE__, __func__))
+#define srb_assert(expr) srb_assert_message(expr, "")
 #endif

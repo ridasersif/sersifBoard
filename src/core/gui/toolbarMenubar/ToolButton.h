@@ -4,7 +4,7 @@
  * Part of the customizable toolbars
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -35,7 +35,7 @@ public:
     void setPopoverFactory(const PopoverFactory* factory);
 
 protected:
-    xoj::util::WidgetSPtr createItem(bool horizontal) override;
+    srb::util::WidgetSPtr createItem(bool horizontal) override;
 
     GtkWidget* getNewToolIcon() const override;
 
@@ -46,7 +46,7 @@ protected:
     const PopoverFactory* popoverFactory = nullptr;
     Action action;
     /// @brief If set, the action target value the button corresponds to
-    xoj::util::GVariantSPtr target;
+    srb::util::GVariantSPtr target;
     /// @brief Whether or not the button is a ToggleButton.
     bool toggle;
 };

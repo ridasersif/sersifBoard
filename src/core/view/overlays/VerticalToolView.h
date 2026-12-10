@@ -4,7 +4,7 @@
  * View active VerticalTool (move elements up and down)
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -24,10 +24,10 @@ class Range;
 class Settings;
 class ZoomControl;
 
-namespace xoj::view {
+namespace srb::view {
 class Repaintable;
 
-class VerticalToolView final: public ToolView, public ZoomListener, public xoj::util::Listener<VerticalToolView> {
+class VerticalToolView final: public ToolView, public ZoomListener, public srb::util::Listener<VerticalToolView> {
 
 public:
     VerticalToolView(const VerticalToolHandler* handler, Repaintable* parent, ZoomControl* zoomControl,
@@ -79,4 +79,4 @@ public:
     // Opacity of the background
     static constexpr double BACKGROUND_OPACITY = 0.3;
 };
-};  // namespace xoj::view
+};  // namespace srb::view

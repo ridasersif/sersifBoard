@@ -3,7 +3,7 @@
  * Helper function for setting up some GtkWidget
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -14,7 +14,7 @@
 
 #include <gtk/gtk.h>
 
-namespace xoj::util::gtk {
+namespace srb::util::gtk {
 /**
  * @brief if `btn` has the GtkActionable properties action-name and action-target set, and a corresponding action has
  * been added to any ascendent's GActionMap, then make the ToggleButton to never be unset when clicking on it. Only
@@ -52,4 +52,4 @@ void setRadioButtonActionName(GtkRadioButton* btn, const char* actionNamespace, 
  */
 void fixActionableInitialSensitivity(GtkActionable* w);
 #endif
-};  // namespace xoj::util::gtk
+};  // namespace srb::util::gtk

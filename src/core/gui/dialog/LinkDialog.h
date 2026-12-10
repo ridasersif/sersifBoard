@@ -4,7 +4,7 @@
  * Link Dialog
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -17,7 +17,7 @@
 #include <gdk/gdk.h>  // for GdkEventKey
 #include <gtk/gtk.h>  // for GtkIMContext, GtkTextIter, GtkWidget
 
-#include "model/Font.h"  // for XojFont
+#include "model/Font.h"  // for SrbFont
 #include "model/TextAlignment.h"
 #include "util/raii/GtkWindowUPtr.h"
 
@@ -33,11 +33,11 @@ public:
     ~LinkDialog();
 
 public:
-    void preset(XojFont font, std::string text, std::string url, TextAlignment layout = TextAlignment::LEFT);
+    void preset(SrbFont font, std::string text, std::string url, TextAlignment layout = TextAlignment::LEFT);
     std::string getText();
     std::string getURL();
     TextAlignment getLayout();
-    XojFont getFont();
+    SrbFont getFont();
 
 public:
     void okButtonPressed();
@@ -51,7 +51,7 @@ private:
     URLPrefix identifyAndShortenURL(std::string& url);
 
 private:
-    xoj::util::GtkWindowUPtr linkDialog;
+    srb::util::GtkWindowUPtr linkDialog;
     std::function<void(LinkDialog*)> callbackOK;
     std::function<void()> callbackCancel;
 
@@ -78,12 +78,12 @@ public:
     static constexpr float MAX_HEIGHT_RATIO = 0.75;
     static constexpr int INITIAL_NUMBER_OF_LINES = 2;
 
-    static constexpr char PLACEHOLDER_HTTPS[] = "xournalpp.github.io";
+    static constexpr char PLACEHOLDER_HTTPS[] = "taalim.sersifacademie.ma";
     static constexpr char PLACEHOLDER_MAIL[] = "email-address@provider.domain";
 #if defined(_WIN32)
     static constexpr char PLACEHOLDER_FILE[] = "/C:/foo/bar";
 #else
     static constexpr char PLACEHOLDER_FILE[] = "/absolute/path/to/file";
 #endif
-    static constexpr char PLACEHOLDER_OTHER[] = "https://www.xournalpp.github.io";
+    static constexpr char PLACEHOLDER_OTHER[] = "https://taalim.sersifacademie.ma";
 };

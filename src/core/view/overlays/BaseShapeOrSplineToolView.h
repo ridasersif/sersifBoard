@@ -4,7 +4,7 @@
  * Base view for shapes or spline tools
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -19,7 +19,7 @@
 
 class InputHandler;
 
-namespace xoj::view {
+namespace srb::view {
 class Repaintable;
 
 class BaseShapeOrSplineToolView: public BaseStrokeToolView {
@@ -42,4 +42,4 @@ protected:
     /// @brief The part of the mask that needs to be wiped to ensure the filling is correctly drawn.
     mutable Range maskWipeExtent;
 };
-};  // namespace xoj::view
+};  // namespace srb::view

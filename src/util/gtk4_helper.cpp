@@ -61,7 +61,7 @@ GtkClipboard* gtk_widget_get_clipboard(GtkWidget* widget) {
 
 void gtk_drawing_area_set_draw_func(GtkDrawingArea* area, GtkDrawingAreaDrawFunc draw_func, gpointer user_data,
                                     GDestroyNotify destroy) {
-    xoj_assert(draw_func != nullptr);
+    srb_assert(draw_func != nullptr);
     struct Data {
         gpointer data;
         GtkDrawingAreaDrawFunc draw_func;
@@ -87,7 +87,7 @@ void gtk_drawing_area_set_draw_func(GtkDrawingArea* area, GtkDrawingAreaDrawFunc
 
 void gtk_scale_set_format_value_func(GtkScale* scale, GtkScaleFormatValueFunc func, gpointer user_data,
                                      GDestroyNotify destroy_notify) {
-    xoj_assert(func != nullptr);
+    srb_assert(func != nullptr);
     struct Data {
         gpointer data;
         GtkScaleFormatValueFunc func;
@@ -173,7 +173,7 @@ gboolean gtk_im_context_filter_keypress(GtkIMContext* context, GdkEvent* event) 
 
 /**** GtkFileChooserDialog ****/
 gboolean gtk_file_chooser_add_shortcut_folder(GtkFileChooser* chooser, GFile* file, GError** error) {
-    auto uri = xoj::util::OwnedCString::assumeOwnership(g_file_get_uri(file));
+    auto uri = srb::util::OwnedCString::assumeOwnership(g_file_get_uri(file));
     return gtk_file_chooser_add_shortcut_folder(chooser, uri.get(), error);
 }
 gboolean gtk_file_chooser_set_current_folder(GtkFileChooser* chooser, GFile* file, GError** error) {
@@ -193,11 +193,11 @@ GdkEvent* gtk_event_controller_get_current_event(GtkEventController*) { return g
 
 /**** GtkEditable ****/
 const char* gtk_editable_get_text(GtkEditable* e) {
-    xoj_assert(GTK_IS_ENTRY(e));
+    srb_assert(GTK_IS_ENTRY(e));
     return gtk_entry_get_text(GTK_ENTRY(e));
 }
 void gtk_editable_set_text(GtkEditable* e, const char* text) {
-    xoj_assert(GTK_IS_ENTRY(e));
+    srb_assert(GTK_IS_ENTRY(e));
     return gtk_entry_set_text(GTK_ENTRY(e), text);
 }
 

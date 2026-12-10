@@ -3,14 +3,14 @@
 #include <gdk/gdk.h>  // for GdkRectangle, Gdk...
 
 #include "gui/PageView.h"               // for PageView
-#include "gui/XournalView.h"            // for XournalView
+#include "gui/BoardView.h"            // for BoardView
 #include "gui/scroll/ScrollHandling.h"  // for getPosition
-#include "util/XojMsgBox.h"             // for XojMsgBox
+#include "util/SrbMsgBox.h"             // for SrbMsgBox
 #include "util/gtk4_helper.h"           // for gtk_box_append...
 #include "util/i18n.h"                  // for _, FS
 #include "util/safe_casts.h"            // for round_cast
 
-LinkPopover::LinkPopover(XournalView* view, bool markup): view(view), markup(markup) {
+LinkPopover::LinkPopover(BoardView* view, bool markup): view(view), markup(markup) {
     this->popover = GTK_POPOVER(gtk_popover_new(view->getWidget()));
     gtk_popover_set_autohide(this->popover, false);
     GtkWidget* vbox = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
@@ -25,7 +25,7 @@ LinkPopover::LinkPopover(XournalView* view, bool markup): view(view), markup(mar
     gtk_widget_show_all(GTK_WIDGET(vbox));
 #endif
     g_signal_connect(this->label, "activate-link", G_CALLBACK(+[](GtkLabel*, gchar* uri, gpointer) {
-                         XojMsgBox::openURL(nullptr, uri);
+                         SrbMsgBox::openURL(nullptr, uri);
                          return true;  // default handler does not work on Windows
                      }),
                      nullptr);
@@ -51,7 +51,7 @@ void LinkPopover::popdown() { gtk_popover_popdown(this->popover); }
 
 bool LinkPopover::hasLink() const { return (this->link != nullptr); }
 
-std::optional<xoj::util::Rectangle<double>> LinkPopover::getRect() { return rect; }
+std::optional<srb::util::Rectangle<double>> LinkPopover::getRect() { return rect; }
 
 void LinkPopover::updateRect() {
     if (!this->link) {
@@ -81,9 +81,9 @@ void LinkPopover::positionPopover() {
         return;
     }
 
-    XojPageView* pageView = view->getViewFor(view->getCurrentPage());
+    SrbPageView* pageView = view->getViewFor(view->getCurrentPage());
     auto pos = pageView->getPixelPosition();
-    auto q = pageView->getXournal()->getScrollHandling()->getPosition();
+    auto q = pageView->getBoard()->getScrollHandling()->getPosition();
     auto zoom = pageView->getZoom();
     auto r = this->rect.value();
     GdkRectangle rect{round_cast<int>(pos.x - q.x + r.x * zoom), round_cast<int>(pos.y - q.y + r.y * zoom),

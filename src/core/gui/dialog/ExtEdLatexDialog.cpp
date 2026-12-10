@@ -14,7 +14,7 @@
 #include "gui/Builder.h"
 #include "gui/GladeSearchpath.h"
 #include "util/PathUtil.h"         // for readString
-#include "util/XojMsgBox.h"        // for XojMsgBox
+#include "util/SrbMsgBox.h"        // for SrbMsgBox
 #include "util/i18n.h"             // for FS, _, _F, N_
 #include "util/raii/GLibGuards.h"  // for GErrorGuard, GStrvGuard
 
@@ -92,14 +92,14 @@ void ExtEdLatexDialog::openEditor() {
         return;
     }
 
-    xoj::util::GErrorGuard err{};
-    xoj::util::GStrvGuard argv{};
+    srb::util::GErrorGuard err{};
+    srb::util::GStrvGuard argv{};
 
     std::string editorCmd = texCtrl->settings.externalEditorCmd;
     if (editorCmd.empty()) {
         auto maybeEditor = g_getenv("EDITOR");
         if (!maybeEditor) {
-            XojMsgBox::showErrorToUser(
+            SrbMsgBox::showErrorToUser(
                     getWindow(),
                     "No external editor configured and no $EDITOR environment variable set. Please configure an "
                     "external editor command or disable the external editor functionality to use a built-in one.");
@@ -111,24 +111,24 @@ void ExtEdLatexDialog::openEditor() {
     editorCmd += char_cast(tempf.u8string());
     editorCmd += "'";
 
-    if (!g_shell_parse_argv(editorCmd.c_str(), nullptr, xoj::util::out_ptr(argv), xoj::util::out_ptr(err))) {
-        XojMsgBox::showErrorToUser(getWindow(), FS(_F("Failed to parse external editor command: {1}") % err->message));
+    if (!g_shell_parse_argv(editorCmd.c_str(), nullptr, srb::util::out_ptr(argv), srb::util::out_ptr(err))) {
+        SrbMsgBox::showErrorToUser(getWindow(), FS(_F("Failed to parse external editor command: {1}") % err->message));
         return;
     }
 
-    xoj::util::GObjectSPtr<GSubprocessLauncher> launcher(g_subprocess_launcher_new(G_SUBPROCESS_FLAGS_NONE),
-                                                         xoj::util::adopt);
+    srb::util::GObjectSPtr<GSubprocessLauncher> launcher(g_subprocess_launcher_new(G_SUBPROCESS_FLAGS_NONE),
+                                                         srb::util::adopt);
 
     Color textColor = texCtrl->control->getToolHandler()->getTool(TOOL_LATEX).getColor();
     std::string colorStr = Util::rgb_to_hex_string(textColor).substr(1);
 
     g_subprocess_launcher_setenv(launcher.get(), "XPP_TEXT_COLOR", colorStr.c_str(), TRUE);
 
-    xoj::util::GObjectSPtr<GSubprocess> process(
-            g_subprocess_launcher_spawnv(launcher.get(), argv.get(), xoj::util::out_ptr(err)), xoj::util::adopt);
+    srb::util::GObjectSPtr<GSubprocess> process(
+            g_subprocess_launcher_spawnv(launcher.get(), argv.get(), srb::util::out_ptr(err)), srb::util::adopt);
 
     if (err) {
-        XojMsgBox::showErrorToUser(getWindow(), FS(_F("Could not spawn editor: {1}") % err->message));
+        SrbMsgBox::showErrorToUser(getWindow(), FS(_F("Could not spawn editor: {1}") % err->message));
         return;
     }
 
@@ -142,8 +142,8 @@ void ExtEdLatexDialog::openEditor() {
 void ExtEdLatexDialog::editorWaitCallback(GObject* processObj, GAsyncResult* res, ExtEdLatexDialog* self) {
     auto process = G_SUBPROCESS(processObj);
 
-    xoj::util::GErrorGuard err;
-    if (!g_subprocess_wait_finish(process, res, xoj::util::out_ptr(err))) {
+    srb::util::GErrorGuard err;
+    if (!g_subprocess_wait_finish(process, res, srb::util::out_ptr(err))) {
         // If we cancelled the operation, that's because the user closed the popup while the editor was still open. We
         // must not interact with self now, because that's likely already been destroyed. We kill the editor and then
         // return.
@@ -159,7 +159,7 @@ void ExtEdLatexDialog::editorWaitCallback(GObject* processObj, GAsyncResult* res
             return;
         }
 
-        XojMsgBox::showErrorToUser(self->getWindow(), FS(_F("Could not wait for editor: {1}") % err->message));
+        SrbMsgBox::showErrorToUser(self->getWindow(), FS(_F("Could not wait for editor: {1}") % err->message));
         return;
     }
 
@@ -168,7 +168,7 @@ void ExtEdLatexDialog::editorWaitCallback(GObject* processObj, GAsyncResult* res
 
     auto status = g_subprocess_get_status(process);
     if (status != 0) {
-        XojMsgBox::showErrorToUser(self->getWindow(), FS(_F("Editor exited with bad status {1}") % status));
+        SrbMsgBox::showErrorToUser(self->getWindow(), FS(_F("Editor exited with bad status {1}") % status));
         return;
     }
 

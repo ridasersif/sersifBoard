@@ -4,7 +4,7 @@
  * A job which redraws a page or a page region
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -16,15 +16,15 @@
 
 #include "Job.h"  // for Job, JobType
 
-class XojPageView;
-namespace xoj::util {
+class SrbPageView;
+namespace srb::util {
 template <class T>
 class Rectangle;
-}  // namespace xoj::util
+}  // namespace srb::util
 
 class RenderJob: public Job {
 public:
-    RenderJob(XojPageView* view);
+    RenderJob(SrbPageView* view);
 
 protected:
     ~RenderJob() override = default;
@@ -41,10 +41,10 @@ private:
 
     void repaintPageArea(double x1, double y1, double x2, double y2) const;
 
-    void rerenderRectangle(xoj::util::Rectangle<double> const& rect);
+    void rerenderRectangle(srb::util::Rectangle<double> const& rect);
 
     void renderToBuffer(cairo_t* cr) const;
 
 private:
-    XojPageView* view;
+    SrbPageView* view;
 };

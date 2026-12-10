@@ -2,8 +2,8 @@
 // Created by hermannt on 11.06.23.
 //
 
-#ifndef XOURNALPP_GTKTEST_H
-#define XOURNALPP_GTKTEST_H
+#ifndef SERSIFBOARD_GTKTEST_H
+#define SERSIFBOARD_GTKTEST_H
 
 #include <gtest/gtest.h>
 #include <gtk/gtk.h>
@@ -24,4 +24,4 @@ protected:
     static void applicationCallback(GtkApplication* app, gpointer userData);
 };
 
-#endif  // XOURNALPP_GTKTEST_H
+#endif  // SERSIFBOARD_GTKTEST_H

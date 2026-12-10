@@ -7,7 +7,7 @@ Tool::Tool(std::string name, ToolType type, Color color, std::optional<std::arra
         name{std::move(name)},
         type{type},
         thickness{std::move(thickness)},
-        capabilities{xoj::tool::typeToCapabilities(type)} {
+        capabilities{srb::tool::typeToCapabilities(type)} {
     setColor(color);
 }
 

@@ -4,7 +4,7 @@
  * RAII smart pointers for C library classes
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -14,7 +14,7 @@
 #include <cstddef>
 #include <utility>
 
-namespace xoj::util {
+namespace srb::util {
 /**
  * @brief Placeholder type for C-lib smart pointer wrappers' contructors and reset methods: adopt the element
  */
@@ -106,11 +106,11 @@ public:
 private:
     T* p = nullptr;
 };
-};  // namespace xoj::util
+};  // namespace srb::util
 
 namespace std {
 template <typename T, class H>
-void swap(xoj::util::CLibrariesSPtr<T, H>& first, xoj::util::CLibrariesSPtr<T, H>& second) {
+void swap(srb::util::CLibrariesSPtr<T, H>& first, srb::util::CLibrariesSPtr<T, H>& second) {
     first.swap(second);
 }
 };  // namespace std

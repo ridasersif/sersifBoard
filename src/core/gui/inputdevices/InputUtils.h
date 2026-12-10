@@ -4,7 +4,7 @@
  * Part of the customizable toolbars
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  * @brief Helper functions in use in the different InputHandlers as for example StylusInputHandler.h
@@ -38,7 +38,7 @@ public:
      *  1. Disable Drawing for this device is set for Touchscreen
      *  2. Tool - don't change is set for Touchscreen
      *  3. current Tool in the toolbar is a Drawing tool (i.e. Pen/Highlighter/Eraser)
-     * As this results in xournalpp just using the currently selected tool to draw
+     * As this results in Sersif Board just using the currently selected tool to draw
      * which might be surprising to users. Hence it's logged as warning.
      *
      * @param toolHandler the toolHandler containing the tools

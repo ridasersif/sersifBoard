@@ -1,58 +1,63 @@
-# Compilation and Testing
+# Compilation and Testing — Sersif Board
 
-This file contains platform-independent instructions for compiling and developing locally. For instructions on how to create platform-specific packages, or instructions on preliminary steps for building Sersif Board, please see these platform-specific instructions:
+**Copyright © 2026 Rida Sersif — Developed by Rida Sersif in 2026 (Sersif Académie, GNU GPLv2+)**
+
+This document provides platform-independent instructions for compiling and testing **Sersif Board** locally. For platform-specific prerequisites and packaging steps, see:
 
 - [LinuxBuild.md](./LinuxBuild.md)
 - [MacBuild.md](./MacBuild.md)
 - [WindowsBuild.md](./WindowsBuild.md)
+- [WindowsBuildArm.md](./WindowsBuildArm.md)
 
-## Get sources
+## Get Sources
+
+Clone the Sersif Board repository and enter the source directory:
 
 ```sh
-git clone http://github.com/xournalpp/xournalpp
-cd xournalpp
+git clone <sersif-board-repository-url> sersif-board
+cd sersif-board
 ```
 
 ## Compile
-For testing purposes, install in a subdirectory:
+
+For local development and testing, configure and install into a local subdirectory inside `build/`:
 
 ```sh
 mkdir build
 cd build
 
-cmake .. -DCMAKE_INSTALL_PREFIX=install -G Ninja
+cmake .. -DCMAKE_INSTALL_PREFIX=install -DCMAKE_BUILD_TYPE=RelWithDebInfo -G Ninja
 
-cmake --build . # For a faster build, set the flag -DCMAKE_BUILD_TYPE=RelWithDebInfo
+cmake --build .
 cmake --build . --target install
 ```
 
-- Use `cmake-gui ..` to graphically configure CMake
-- Running without building the `install` target will most likely not work, as
-some resources need to be generated and located in the right directories.
+- You can use `cmake-gui ..` to inspect or adjust CMake options graphically.
+- Running the `install` target is recommended so that generated resources, themes, icons, and translations are placed in their expected runtime directories.
 
 ## Run
 
+From the `build/` directory:
+
 ```sh
-# Before running this command, ensure you're in the './build' directory
-./install/bin/xournalpp
+./install/bin/SersifBoard
 ```
+
+(On Windows MSYS2 UCRT64, run `./install/bin/SersifBoard.exe` or `./SersifBoard.exe`.)
 
 ## Test
 
-The unit tests can be enabled by setting `-DENABLE_GTEST=on` when running the
-CMake command. This requires having `googletest` available, either through your
-system's package manager or by setting `-DDOWNLOAD_GTEST=on` to automatically
-download and build `googletest`.
+Unit tests and GTK integration tests can be enabled with `-DENABLE_GTEST=ON`. This requires GoogleTest from your system package manager or `-DDOWNLOAD_GTEST=ON` to fetch and build it automatically:
 
 ```sh
-mkdir build
-cd build
+mkdir build-test
+cd build-test
 
-cmake .. -DENABLE_GTEST=on -G Ninja
+cmake .. -DENABLE_GTEST=ON -G Ninja
 
-# Build unit test executables
+# Build unit tests
 cmake --build . --target test-units
 
-# Run unit tests
-cmake --build . --target test
+# Run the test suite
+ctest --output-on-failure
 ```

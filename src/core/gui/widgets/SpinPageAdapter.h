@@ -4,7 +4,7 @@
  * Handle the Page Spin Widget
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -47,11 +47,11 @@ private:
     void firePageChanged();
 
 private:
-    xoj::util::WidgetSPtr widget;
+    srb::util::WidgetSPtr widget;
     gulong pageNrSpinChangedHandlerId = 0;
     size_t page = 0;
 
-    xoj::util::GSourceURef timeout;
+    srb::util::GSourceURef timeout;
     SpinPageListener* listener;
 
     size_t min = 0;

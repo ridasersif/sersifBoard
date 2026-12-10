@@ -14,7 +14,7 @@
 #include "model/Element.h"                // for Element, ELEMENT_STROKE
 #include "model/Layer.h"                  // for Layer
 #include "model/Stroke.h"                 // for Stroke
-#include "model/XojPage.h"                // for XojPage
+#include "model/SrbPage.h"                // for SrbPage
 #include "model/eraser/ErasableStroke.h"  // for ErasableStroke
 #include "model/eraser/PaddedBox.h"       // for PaddedBox
 #include "undo/DeleteUndoAction.h"        // for DeleteUndoAction
@@ -45,14 +45,14 @@ EraseHandler::~EraseHandler() {
  */
 void EraseHandler::erase(double x, double y) {
     this->halfEraserSize = this->handler->getThickness();
-    xoj::util::Rectangle<double> eraserRect(x - halfEraserSize, y - halfEraserSize, 2 * halfEraserSize,
+    srb::util::Rectangle<double> eraserRect(x - halfEraserSize, y - halfEraserSize, 2 * halfEraserSize,
                                             2 * halfEraserSize);
 
     Range rerenderRange;
 
     Layer* l = page->getSelectedLayer();
 
-    for (Element* e: xoj::refElementContainer(l->getElements())) {
+    for (Element* e: srb::refElementContainer(l->getElements())) {
         if (e->getType() == ELEMENT_STROKE && e->getBoundingBox().intersects(eraserRect)) {
             eraseStroke(l, dynamic_cast<Stroke*>(e), x, y, rerenderRange);
         }

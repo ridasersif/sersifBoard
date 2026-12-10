@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="srbBadgeGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1d4ed8"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="srbPenGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <filter id="srbShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <!-- Document base -->
+  <path d="M28 8h50l30 30v74a8 8 0 0 1-8 8H28a8 8 0 0 1-8-8V16a8 8 0 0 1 8-8z"
+        fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" filter="url(#srbShadow)"/>
+  <!-- Folded corner -->
+  <path d="M78 8v22a8 8 0 0 0 8 8h22L78 8z" fill="#e2e8f0"/>
+  <!-- Whiteboard ink wave -->
+  <path d="M32 54c10-14 22-14 30 0s20 14 34-4"
+        fill="none" stroke="url(#srbPenGrad)" stroke-width="5.5" stroke-linecap="round"/>
+  <circle cx="96" cy="50" r="4" fill="#f97316"/>
+  <!-- Brand badge -->
+  <rect x="26" y="76" width="76" height="30" rx="7" fill="url(#srbBadgeGrad)"/>
+  <text x="64" y="97" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif"
+        font-size="18" font-weight="700" letter-spacing="2.5" fill="#ffffff">SRB</text>
+</svg>

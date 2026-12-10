@@ -11,7 +11,7 @@
 #include "control/zoom/ZoomControl.h"               // for ZoomControl
 #include "gui/Layout.h"                             // for Layout
 #include "gui/MainWindow.h"                         // for MainWindow
-#include "gui/XournalView.h"                        // for XournalView
+#include "gui/BoardView.h"                        // for BoardView
 #include "gui/inputdevices/AbstractInputHandler.h"  // for AbstractInputHandler
 #include "gui/inputdevices/InputEvents.h"           // for InputEvent, BUTTO...
 
@@ -62,7 +62,7 @@ auto TouchInputHandler::handleImpl(InputEvent const& event) -> bool {
             scrollMotion(event);
             return true;
         } else if (event.sequence && (primarySequence == event.sequence || secondarySequence == event.sequence)) {
-            xoj_assert(primarySequence);
+            srb_assert(primarySequence);
             if (zoomGesturesEnabled) {
                 if (startZoomReady) {
                     if (this->primarySequence == event.sequence) {

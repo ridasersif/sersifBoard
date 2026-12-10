@@ -16,7 +16,7 @@
 #include "util/safe_casts.h"                 // for ceil_cast, floor_cast
 #include "view/background/BackgroundView.h"  // for BackgroundView, view
 
-using namespace xoj::view;
+using namespace srb::view;
 
 namespace {
 constexpr Color CHALK_GREEN_COLOR{0x074b38U};
@@ -33,10 +33,10 @@ double nextRand01(uint32_t& state) {
     return static_cast<double>(state >> 8) / static_cast<double>(0x00FFFFFFU);
 }
 
-xoj::util::CairoSurfaceSPtr buildChalkboardSurface(Color baseColor, uint32_t seed) {
-    xoj::util::CairoSurfaceSPtr surf(
-            cairo_image_surface_create(CAIRO_FORMAT_RGB24, CHALK_TEX_W, CHALK_TEX_H), xoj::util::adopt);
-    xoj::util::CairoSPtr cr(cairo_create(surf.get()), xoj::util::adopt);
+srb::util::CairoSurfaceSPtr buildChalkboardSurface(Color baseColor, uint32_t seed) {
+    srb::util::CairoSurfaceSPtr surf(
+            cairo_image_surface_create(CAIRO_FORMAT_RGB24, CHALK_TEX_W, CHALK_TEX_H), srb::util::adopt);
+    srb::util::CairoSPtr cr(cairo_create(surf.get()), srb::util::adopt);
 
     // 1. Matte chalkboard base slate
     Util::cairo_set_source_rgbi(cr.get(), baseColor);
@@ -128,7 +128,7 @@ xoj::util::CairoSurfaceSPtr buildChalkboardSurface(Color baseColor, uint32_t see
     return surf;
 }
 
-xoj::util::CairoSurfaceSPtr loadBrandPhotoSurface(const char* filename, Color fallbackColor, uint32_t fallbackSeed) {
+srb::util::CairoSurfaceSPtr loadBrandPhotoSurface(const char* filename, Color fallbackColor, uint32_t fallbackSeed) {
     std::vector<fs::path> candidates = {
             Util::getDataSubfolder("ui/branding") / filename,
             fs::current_path() / "ui" / "branding" / filename,
@@ -140,16 +140,16 @@ xoj::util::CairoSurfaceSPtr loadBrandPhotoSurface(const char* filename, Color fa
             continue;
         }
         GError* err = nullptr;
-        xoj::util::GObjectSPtr<GdkPixbuf> pb(
-                gdk_pixbuf_new_from_file(char_cast(candidate.u8string()).data(), &err), xoj::util::adopt);
+        srb::util::GObjectSPtr<GdkPixbuf> pb(
+                gdk_pixbuf_new_from_file(char_cast(candidate.u8string()).data(), &err), srb::util::adopt);
         if (err) {
             g_error_free(err);
         }
         if (pb) {
             const int w = gdk_pixbuf_get_width(pb.get());
             const int h = gdk_pixbuf_get_height(pb.get());
-            xoj::util::CairoSurfaceSPtr surf(cairo_image_surface_create(CAIRO_FORMAT_RGB24, w, h), xoj::util::adopt);
-            xoj::util::CairoSPtr cr(cairo_create(surf.get()), xoj::util::adopt);
+            srb::util::CairoSurfaceSPtr surf(cairo_image_surface_create(CAIRO_FORMAT_RGB24, w, h), srb::util::adopt);
+            srb::util::CairoSPtr cr(cairo_create(surf.get()), srb::util::adopt);
             gdk_cairo_set_source_pixbuf(cr.get(), pb.get(), 0.0, 0.0);
             cairo_set_operator(cr.get(), CAIRO_OPERATOR_SOURCE);
             cairo_paint(cr.get());
@@ -165,44 +165,44 @@ constexpr bool sameRgb(Color a, Color b) {
 
 cairo_surface_t* getCachedChalkboardTexture(Color c) {
     if (sameRgb(c, CHALK_GREEN_COLOR)) {
-        static const xoj::util::CairoSurfaceSPtr tex =
-                loadBrandPhotoSurface("board-vert-craie.png", CHALK_GREEN_COLOR, 0x53451FU);
+        static const srb::util::CairoSurfaceSPtr tex =
+                loadBrandPhotoSurface("board-vert-craie.jpg", CHALK_GREEN_COLOR, 0x53451FU);
         return tex.get();
     }
     if (sameRgb(c, CHALK_BLACK_COLOR)) {
-        static const xoj::util::CairoSurfaceSPtr tex = buildChalkboardSurface(CHALK_BLACK_COLOR, 0xB1AC9U);
+        static const srb::util::CairoSurfaceSPtr tex = buildChalkboardSurface(CHALK_BLACK_COLOR, 0xB1AC9U);
         return tex.get();
     }
     if (sameRgb(c, CHALK_SLATE_COLOR)) {
-        static const xoj::util::CairoSurfaceSPtr tex =
-                loadBrandPhotoSurface("board-ardoise-craie.png", CHALK_SLATE_COLOR, 0xA4D015U);
+        static const srb::util::CairoSurfaceSPtr tex =
+                loadBrandPhotoSurface("board-ardoise-craie.jpg", CHALK_SLATE_COLOR, 0xA4D015U);
         return tex.get();
     }
     if (sameRgb(c, CHALK_NAVY_COLOR)) {
-        static const xoj::util::CairoSurfaceSPtr tex =
-                loadBrandPhotoSurface("board-bleu-craie.png", CHALK_NAVY_COLOR, 0xB1E9C4U);
+        static const srb::util::CairoSurfaceSPtr tex =
+                loadBrandPhotoSurface("board-bleu-craie.jpg", CHALK_NAVY_COLOR, 0xB1E9C4U);
         return tex.get();
     }
     if (sameRgb(c, CHALK_GRAPHITE_COLOR)) {
-        static const xoj::util::CairoSurfaceSPtr tex =
-                loadBrandPhotoSurface("board-graphite-craie.png", CHALK_GRAPHITE_COLOR, 0x6A91FEU);
+        static const srb::util::CairoSurfaceSPtr tex =
+                loadBrandPhotoSurface("board-graphite-craie.jpg", CHALK_GRAPHITE_COLOR, 0x6A91FEU);
         return tex.get();
     }
     if (sameRgb(c, CRUMPLED_PAPER_COLOR)) {
-        static const xoj::util::CairoSurfaceSPtr tex =
-                loadBrandPhotoSurface("board-papier-froisse.png", CRUMPLED_PAPER_COLOR, 0x3A17C9U);
+        static const srb::util::CairoSurfaceSPtr tex =
+                loadBrandPhotoSurface("board-papier-froisse.jpg", CRUMPLED_PAPER_COLOR, 0x3A17C9U);
         return tex.get();
     }
     return nullptr;
 }
-cairo_surface_t* getCachedScaledSurface(cairo_surface_t* src, double pageW, double pageH, bool rotate,
-                                          int dstW, int dstH) {
+srb::util::CairoSurfaceSPtr getCachedScaledSurface(cairo_surface_t* src, double pageW, double pageH, bool rotate,
+                                                   int dstW, int dstH) {
     struct CachedEntry {
         const cairo_surface_t* src = nullptr;
         int w = 0;
         int h = 0;
         bool rotated = false;
-        xoj::util::CairoSurfaceSPtr surf;
+        srb::util::CairoSurfaceSPtr surf;
     };
     static std::mutex cacheMtx;
     static std::vector<CachedEntry> cache;
@@ -210,15 +210,15 @@ cairo_surface_t* getCachedScaledSurface(cairo_surface_t* src, double pageW, doub
     std::lock_guard lock(cacheMtx);
     for (const auto& e: cache) {
         if (e.src == src && e.w == dstW && e.h == dstH && e.rotated == rotate) {
-            return e.surf.get();
+            return e.surf;
         }
     }
 
     const int texW = std::max(1, cairo_image_surface_get_width(src));
     const int texH = std::max(1, cairo_image_surface_get_height(src));
-    xoj::util::CairoSurfaceSPtr scaled(cairo_image_surface_create(CAIRO_FORMAT_RGB24, dstW, dstH), xoj::util::adopt);
+    srb::util::CairoSurfaceSPtr scaled(cairo_image_surface_create(CAIRO_FORMAT_RGB24, dstW, dstH), srb::util::adopt);
     {
-        xoj::util::CairoSPtr scr(cairo_create(scaled.get()), xoj::util::adopt);
+        srb::util::CairoSPtr scr(cairo_create(scaled.get()), srb::util::adopt);
         cairo_scale(scr.get(), static_cast<double>(dstW) / pageW, static_cast<double>(dstH) / pageH);
         if (rotate) {
             cairo_translate(scr.get(), pageW, 0.0);
@@ -237,9 +237,8 @@ cairo_surface_t* getCachedScaledSurface(cairo_surface_t* src, double pageW, doub
     if (cache.size() >= 8) {
         cache.erase(cache.begin());
     }
-    cairo_surface_t* raw = scaled.get();
-    cache.push_back({src, dstW, dstH, rotate, std::move(scaled)});
-    return raw;
+    cache.push_back({src, dstW, dstH, rotate, scaled});
+    return scaled;
 }
 }  // namespace
 
@@ -262,11 +261,11 @@ void PlainBackgroundView::draw(cairo_t* cr) const {
         cairo_save(cr);
         if (dstW >= 8 && dstW <= 4096 && dstH >= 8 && dstH <= 4096) {
             // Paint from cached exact-resolution RGB24 surface so thumbnails & stroke repaints do 1:1 blits
-            cairo_surface_t* pre =
+            srb::util::CairoSurfaceSPtr pre =
                     getCachedScaledSurface(chalkTex, this->pageWidth, this->pageHeight, rotate, dstW, dstH);
             cairo_scale(cr, this->pageWidth / static_cast<double>(dstW),
                         this->pageHeight / static_cast<double>(dstH));
-            cairo_set_source_surface(cr, pre, 0.0, 0.0);
+            cairo_set_source_surface(cr, pre.get(), 0.0, 0.0);
             cairo_pattern_set_filter(cairo_get_source(cr), CAIRO_FILTER_NEAREST);
             cairo_paint(cr);
         } else {

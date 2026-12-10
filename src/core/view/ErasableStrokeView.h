@@ -4,7 +4,7 @@
  * Draw stroke
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -18,7 +18,7 @@
 class ErasableStroke;
 class Range;
 
-namespace xoj {
+namespace srb {
 namespace view {
 class Mask;
 
@@ -53,10 +53,10 @@ private:
      * @param box The range delimiting the mask
      * @param zoom A zoom ratio to apply to the mask
      */
-    xoj::view::Mask createMask(cairo_t* target, const Range& box, double zoom) const;
+    srb::view::Mask createMask(cairo_t* target, const Range& box, double zoom) const;
 
 private:
     const ErasableStroke& erasableStroke;
 };
 };  // namespace view
-};  // namespace xoj
+};  // namespace srb

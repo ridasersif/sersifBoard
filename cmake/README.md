@@ -1,6 +1,6 @@
 # CMake configuration flags
 
-Details about installation process are on our [wiki](https://github.com/xournalpp/xournalpp/wiki/Installing).
+Details about installation process are on our [repository](https://github.com/ridasersif/sersifBoard).
 
 Here you can find complete list of Sersif Board CMake flags (sorted by categories). Advanced settings are marked with *[A]*.
 
@@ -43,7 +43,7 @@ Here you can find complete list of Sersif Board CMake flags (sorted by categorie
 
 | Variable name        | Default | Description
 | -------------------- | ------- | -----------
-| `ENABLE_GTEST`       | OFF     | Download and build GoogleTest (if not previously done) and build tests instead of xournalpp application
+| `ENABLE_GTEST`       | OFF     | Download and build GoogleTest (if not previously done) and build tests instead of Sersif Board application
 
 
 ## `PATH` – here you can specify alternative location of these binaries (there are no defaults)

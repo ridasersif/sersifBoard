@@ -2,7 +2,7 @@
  * Sersif Board
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -12,4 +12,4 @@
 
 #include "util/raii/GObjectSPtr.h"
 
-using ActionRef = xoj::util::GObjectSPtr<GSimpleAction>;
+using ActionRef = srb::util::GObjectSPtr<GSimpleAction>;

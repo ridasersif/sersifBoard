@@ -15,25 +15,25 @@
 #include "control/ToolEnums.h"    // for ToolType, TOOL_SELECT_PDF_TEXT_LI...
 #include "control/ToolHandler.h"  // for ToolHandler
 #include "control/tools/PdfElemSelection.h"
-#include "gui/PageView.h"           // for XojPageView
-#include "gui/XournalView.h"        // for XournalView
+#include "gui/PageView.h"           // for SrbPageView
+#include "gui/BoardView.h"        // for BoardView
 #include "model/Document.h"         // for Document
 #include "model/Layer.h"            // for Layer
 #include "model/PageRef.h"          // for PageRef
 #include "model/Point.h"            // for Point
 #include "model/Stroke.h"           // for Stroke, BUTT, StrokeTool::HIGHLIG...
-#include "model/XojPage.h"          // for XojPage
+#include "model/SrbPage.h"          // for SrbPage
 #include "undo/GroupUndoAction.h"   // for GroupUndoAction
 #include "undo/InsertUndoAction.h"  // for InsertUndoAction
 #include "undo/UndoAction.h"        // for UndoAction
 #include "undo/UndoRedoHandler.h"   // for UndoRedoHandler
-#include "util/Assert.h"            // for xoj_assert
+#include "util/Assert.h"            // for srb_assert
 #include "util/gtk4_helper.h"       // for gtk_widget_get_clipboard
 
 #include "MainWindow.h"  // for MainWindow
 
 PdfFloatingToolbox::PdfFloatingToolbox(MainWindow* theMainWindow, GtkOverlay* overlay):
-        theMainWindow(theMainWindow), overlay(overlay, xoj::util::ref), position({0, 0}) {
+        theMainWindow(theMainWindow), overlay(overlay, srb::util::ref), position({0, 0}) {
     this->floatingToolbox = theMainWindow->get("pdfFloatingToolbox");
 
     gtk_overlay_add_overlay(overlay, this->floatingToolbox);
@@ -64,12 +64,12 @@ auto PdfFloatingToolbox::newSelection(double x, double y) -> const PdfElemSelect
 }
 
 void PdfFloatingToolbox::show(int x, int y) {
-    xoj_assert(this->getSelection());
+    srb_assert(this->getSelection());
     this->position = {x, y};
     this->show();
 
     // Record the color now: the active tool may change while the toolbox is up (e.g. if the tool is linked to a button)
-    this->color = theMainWindow->getXournal()->getControl()->getToolHandler()->getColor();
+    this->color = theMainWindow->getBoard()->getControl()->getToolHandler()->getColor();
 }
 
 void PdfFloatingToolbox::hide() {
@@ -95,7 +95,7 @@ auto PdfFloatingToolbox::getOverlayPosition(GtkOverlay* overlay, GtkWidget* widg
         // If the toolbox will go out of the window, then we'll flip the corresponding directions.
 
         GtkWidget* scrolledWindow =
-                gtk_widget_get_ancestor(self->theMainWindow->getXournal()->getWidget(), GTK_TYPE_SCROLLED_WINDOW);
+                gtk_widget_get_ancestor(self->theMainWindow->getBoard()->getWidget(), GTK_TYPE_SCROLLED_WINDOW);
 
         bool rightOK = self->position.x + allocation->width + gap <= gtk_widget_get_allocated_width(scrolledWindow);
         bool bottomOK = self->position.y + allocation->height + gap <= gtk_widget_get_allocated_height(scrolledWindow);
@@ -152,7 +152,7 @@ void PdfFloatingToolbox::copyTextToClipboard() {
 
 void PdfFloatingToolbox::createStrokes(PdfMarkerStyle position, PdfMarkerStyle width, int markerOpacity) {
     const size_t pdfPageNo = this->pdfElemSelection->getSelectionPageNr();
-    const size_t currentPage = theMainWindow->getXournal()->getCurrentPage();
+    const size_t currentPage = theMainWindow->getBoard()->getCurrentPage();
 
     // Get the PDF page that the current page corresponds to.
     // It should be the same as the PDF page of the selection.
@@ -178,7 +178,7 @@ void PdfFloatingToolbox::createStrokes(PdfMarkerStyle position, PdfMarkerStyle w
 
     Range dirtyRange;
     std::vector<ElementPtr> strokes;
-    for (XojPdfRectangle rect: textRects) {
+    for (SrbPdfRectangle rect: textRects) {
         const double topOfLine = std::min(rect.y1, rect.y2);
         const double middleOfLine = (rect.y1 + rect.y2) / 2;
         const double bottomOfLine = std::max(rect.y1, rect.y2);

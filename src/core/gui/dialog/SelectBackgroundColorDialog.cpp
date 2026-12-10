@@ -12,24 +12,24 @@
 #include "util/safe_casts.h"            // for as_unsigned
 
 static inline std::array<GdkRGBA, 9> background1 = {
-        Util::rgb_to_GdkRGBA(Colors::xopp_lightpink),  //
-        Util::rgb_to_GdkRGBA(Colors::xopp_bisque),  //
-        Util::rgb_to_GdkRGBA(Colors::xopp_lemonchifon),  //
-        Util::rgb_to_GdkRGBA(Colors::xopp_palegoldenrod),  //
-        Util::rgb_to_GdkRGBA(Colors::xopp_lavender),  //
-        Util::rgb_to_GdkRGBA(Colors::xopp_gainsboro03),  //
-        Util::rgb_to_GdkRGBA(Colors::xopp_antiquewhite),  //
-        Util::rgb_to_GdkRGBA(Colors::xopp_gainsboro),  //
-        Util::rgb_to_GdkRGBA(Colors::xopp_snow)   //
+        Util::rgb_to_GdkRGBA(Colors::srb_lightpink),  //
+        Util::rgb_to_GdkRGBA(Colors::srb_bisque),  //
+        Util::rgb_to_GdkRGBA(Colors::srb_lemonchifon),  //
+        Util::rgb_to_GdkRGBA(Colors::srb_palegoldenrod),  //
+        Util::rgb_to_GdkRGBA(Colors::srb_lavender),  //
+        Util::rgb_to_GdkRGBA(Colors::srb_gainsboro03),  //
+        Util::rgb_to_GdkRGBA(Colors::srb_antiquewhite),  //
+        Util::rgb_to_GdkRGBA(Colors::srb_gainsboro),  //
+        Util::rgb_to_GdkRGBA(Colors::srb_snow)   //
 };
 
-static inline std::array<GdkRGBA, 6> backgroundXournal = {
+static inline std::array<GdkRGBA, 6> backgroundBoard = {
         Util::rgb_to_GdkRGBA(Colors::white),  //
-        Util::rgb_to_GdkRGBA(Colors::xopp_paleturqoise),  //
-        Util::rgb_to_GdkRGBA(Colors::xopp_aquamarine),  //
-        Util::rgb_to_GdkRGBA(Colors::xopp_pink),  //
-        Util::rgb_to_GdkRGBA(Colors::xopp_lightsalmon),  //
-        Util::rgb_to_GdkRGBA(Colors::xopp_khaki)   //
+        Util::rgb_to_GdkRGBA(Colors::srb_paleturqoise),  //
+        Util::rgb_to_GdkRGBA(Colors::srb_aquamarine),  //
+        Util::rgb_to_GdkRGBA(Colors::srb_pink),  //
+        Util::rgb_to_GdkRGBA(Colors::srb_lightsalmon),  //
+        Util::rgb_to_GdkRGBA(Colors::srb_khaki)   //
 };
 
 SelectBackgroundColorDialog::SelectBackgroundColorDialog(Control* control, std::function<void(Color)> callback):
@@ -65,8 +65,8 @@ SelectBackgroundColorDialog::SelectBackgroundColorDialog(Control* control, std::
 
     gtk_color_chooser_add_palette(chooser, GTK_ORIENTATION_HORIZONTAL, 9, background1.size(), background1.data());
 
-    gtk_color_chooser_add_palette(chooser, GTK_ORIENTATION_HORIZONTAL, 9, backgroundXournal.size(),
-                                  backgroundXournal.data());
+    gtk_color_chooser_add_palette(chooser, GTK_ORIENTATION_HORIZONTAL, 9, backgroundBoard.size(),
+                                  backgroundBoard.data());
 
     // Last used colors (only by background, the general last used are shared with the
     // pen and highlighter etc.)

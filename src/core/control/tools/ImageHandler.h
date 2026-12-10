@@ -4,7 +4,7 @@
  * Image Tool handler
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -31,7 +31,7 @@ public:
     /**
      * inserts an image scaled to the given size
      */
-    void insertImageWithSize(PageRef page, const xoj::util::Rectangle<double>& space);
+    void insertImageWithSize(PageRef page, const srb::util::Rectangle<double>& space);
 
     /// Creates the image from the given file
     [[nodiscard]] static auto createImageFromFile(const fs::path& path) -> std::unique_ptr<Image>;
@@ -39,9 +39,9 @@ public:
     static bool addImageToDocument(std::unique_ptr<Image> img, PageRef page, Control* ctrl, bool addUndoAction);
 
     /// Position the image and insures it fits in the page (scaling down if needed)
-    static void automaticScaling(Image& img, const xoj::util::Point<double>& position, PageRef page);
+    static void automaticScaling(Image& img, const srb::util::Point<double>& position, PageRef page);
     /// Position the image, gives it the provided size and insures it fits in the page (scaling down if needed)
-    static void automaticScaling(Image& img, const xoj::util::Rectangle<double>& frame, PageRef page);
+    static void automaticScaling(Image& img, const srb::util::Rectangle<double>& frame, PageRef page);
 
     /// lets the user choose an image file, creates the image and calls the callback
     void chooseAndCreateImage(std::function<void(std::unique_ptr<Image>)> callback);

@@ -4,7 +4,7 @@
  * Handles page selection menu
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -36,8 +36,8 @@ private:
 
     PageBackgroundChangeController* controller;
 
-    xoj::util::GObjectSPtr<GMenu> generatedPageTypesSection;
-    xoj::util::GObjectSPtr<GMenu> specialPageTypesSection;
-    xoj::util::GObjectSPtr<GMenu> applyToAllPagesSection;
-    xoj::util::GObjectSPtr<GSimpleAction> applyToAllPagesAction;
+    srb::util::GObjectSPtr<GMenu> generatedPageTypesSection;
+    srb::util::GObjectSPtr<GMenu> specialPageTypesSection;
+    srb::util::GObjectSPtr<GMenu> applyToAllPagesSection;
+    srb::util::GObjectSPtr<GSimpleAction> applyToAllPagesAction;
 };

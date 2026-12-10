@@ -15,7 +15,7 @@ static GtkWidget* createEmptyButton(GSimpleAction* a, const ComboToolButton::Ent
     GtkWidget* btn = gtk_toggle_button_new();
     gtk_actionable_set_action_name(GTK_ACTIONABLE(btn), (std::string("win.") + g_action_get_name(G_ACTION(a))).c_str());
     gtk_actionable_set_action_target_value(GTK_ACTIONABLE(btn), e.target.get());
-    xoj::util::gtk::setToggleButtonUnreleasable(GTK_TOGGLE_BUTTON(btn));
+    srb::util::gtk::setToggleButtonUnreleasable(GTK_TOGGLE_BUTTON(btn));
     gtk_widget_set_tooltip_text(btn, e.name.c_str());
     gtk_widget_set_can_focus(btn, false);  // todo(gtk4) not necessary anymore
     return btn;
@@ -50,7 +50,7 @@ struct ComboToolInstanceData {
 
 /// change the prominent icon depending on G_ACTION(a)'s state
 static void setProminentIconCallback(GObject* a, GParamSpec*, ComboToolInstanceData* data) {
-    xoj::util::GVariantSPtr state(g_action_get_state(G_ACTION(a)), xoj::util::adopt);
+    srb::util::GVariantSPtr state(g_action_get_state(G_ACTION(a)), srb::util::adopt);
     auto it = std::find_if(data->entries->begin(), data->entries->end(),
                            [s = state.get()](const auto& e) { return g_variant_equal(e.target.get(), s); });
     if (it != data->entries->end()) {
@@ -61,7 +61,7 @@ static void setProminentIconCallback(GObject* a, GParamSpec*, ComboToolInstanceD
     }
 };
 
-auto ComboToolButton::createItem(bool horizontal) -> xoj::util::WidgetSPtr {
+auto ComboToolButton::createItem(bool horizontal) -> srb::util::WidgetSPtr {
 
     auto data = std::make_unique<ComboToolInstanceData>();
     data->entries = &this->entries;
@@ -98,12 +98,12 @@ auto ComboToolButton::createItem(bool horizontal) -> xoj::util::WidgetSPtr {
     gtk_box_append(box, GTK_WIDGET(data->btn));
     gtk_box_append(box, GTK_WIDGET(menubutton));
 
-    auto item = xoj::util::WidgetSPtr(GTK_WIDGET(box), xoj::util::adopt);
+    auto item = srb::util::WidgetSPtr(GTK_WIDGET(box), srb::util::adopt);
 
     // Set up the prominent button according to the action state
     setProminentIconCallback(G_OBJECT(gAction.get()), nullptr, data.get());
 
-    g_signal_connect(gAction.get(), "notify::state", xoj::util::wrap_for_g_callback_v<setProminentIconCallback>,
+    g_signal_connect(gAction.get(), "notify::state", srb::util::wrap_for_g_callback_v<setProminentIconCallback>,
                      data.get());
 
     // Disconnect the signal and destroy *data if the widget is destroyed

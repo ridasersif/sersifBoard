@@ -11,7 +11,7 @@
 #include "PopplerGlibPageBookmarkIterator.h"  // for PopplerGlibPageBookmark...
 #include "filesystem.h"                       // for path
 
-class XojPdfBookmarkIterator;
+class SrbPdfBookmarkIterator;
 
 using std::string;
 
@@ -30,7 +30,7 @@ PopplerGlibDocument::~PopplerGlibDocument() {
     }
 }
 
-void PopplerGlibDocument::assign(XojPdfDocumentInterface* doc) {
+void PopplerGlibDocument::assign(SrbPdfDocumentInterface* doc) {
     if (document) {
         g_object_unref(document);
     }
@@ -44,7 +44,7 @@ void PopplerGlibDocument::assign(XojPdfDocumentInterface* doc) {
     mutex = popplerdoc->mutex;
 }
 
-auto PopplerGlibDocument::equals(XojPdfDocumentInterface* doc) const -> bool {
+auto PopplerGlibDocument::equals(SrbPdfDocumentInterface* doc) const -> bool {
     return document == (dynamic_cast<PopplerGlibDocument*>(doc))->document;
 }
 
@@ -98,7 +98,7 @@ void PopplerGlibDocument::reset() {
     }
 }
 
-auto PopplerGlibDocument::getPage(size_t page) const -> XojPdfPageSPtr {
+auto PopplerGlibDocument::getPage(size_t page) const -> SrbPdfPageSPtr {
     if (document == nullptr) {
         return nullptr;
     }
@@ -107,7 +107,7 @@ auto PopplerGlibDocument::getPage(size_t page) const -> XojPdfPageSPtr {
     if (pg == nullptr) {
         return nullptr;
     }
-    XojPdfPageSPtr pageptr = std::make_shared<PopplerGlibPage>(pg, document, mutex);
+    SrbPdfPageSPtr pageptr = std::make_shared<PopplerGlibPage>(pg, document, mutex);
     g_object_unref(pg);
 
     return pageptr;
@@ -121,7 +121,7 @@ auto PopplerGlibDocument::getPageCount() const -> size_t {
     return size_t(poppler_document_get_n_pages(document));
 }
 
-auto PopplerGlibDocument::getContentsIter() const -> XojPdfBookmarkIterator* {
+auto PopplerGlibDocument::getContentsIter() const -> SrbPdfBookmarkIterator* {
     if (document == nullptr) {
         return nullptr;
     }

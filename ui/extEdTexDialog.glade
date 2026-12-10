@@ -10,7 +10,7 @@
   <object class="GtkImage" id="iconContEdit">
     <property name="visible">True</property>
     <property name="can-focus">False</property>
-    <property name="icon-name">xopp-tool-math-tex</property>
+    <property name="icon-name">srb-tool-math-tex</property>
   </object>
   <object class="GtkImage" id="iconOk">
     <property name="visible">True</property>

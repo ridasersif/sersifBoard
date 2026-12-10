@@ -4,7 +4,7 @@
  * Helper function
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -15,7 +15,7 @@
 
 class PageType;
 
-namespace xoj::helper {
+namespace srb::helper {
 constexpr auto PREVIEW_WIDTH = 100;
 constexpr auto PREVIEW_HEIGHT = 141;
 /**
@@ -23,4 +23,4 @@ constexpr auto PREVIEW_HEIGHT = 141;
  *      The returned widget is a floating ref.
  */
 auto createPreviewImage(const PageType& pt) -> GtkWidget*;
-};  // namespace xoj::helper
+};  // namespace srb::helper

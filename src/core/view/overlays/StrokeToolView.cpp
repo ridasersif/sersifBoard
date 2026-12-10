@@ -15,7 +15,7 @@
 #include "view/Repaintable.h"
 #include "view/StrokeViewHelper.h"
 
-using namespace xoj::view;
+using namespace srb::view;
 
 StrokeToolView::StrokeToolView(const StrokeHandler* strokeHandler, const Stroke& stroke, Repaintable* parent):
         BaseStrokeToolView(parent, stroke), strokeHandler(strokeHandler), pointBuffer(stroke.getPointVector()) {
@@ -48,7 +48,7 @@ void StrokeToolView::draw(cairo_t* cr) const {
         }
     }
 
-    xoj::util::CairoSaveGuard saveGuard(cr);
+    srb::util::CairoSaveGuard saveGuard(cr);
     cairo_set_operator(cr, this->cairoOp);
 
     this->drawFilling(cr, pts);  // Noop in the base class.
@@ -80,17 +80,17 @@ void StrokeToolView::draw(cairo_t* cr) const {
 
 void StrokeToolView::on(StrokeToolView::AddPointRequest, const Point& p) {
     this->singleDot = false;
-    xoj_assert(!this->pointBuffer.empty());  // front() is the last point we painted on the mask (see flushBuffer())
+    srb_assert(!this->pointBuffer.empty());  // front() is the last point we painted on the mask (see flushBuffer())
     Point lastPoint = this->pointBuffer.back();
     this->pointBuffer.emplace_back(p);
     this->parent->flagDirtyRegion(this->getRepaintRange(lastPoint, p));
 }
 
 void StrokeToolView::on(StrokeToolView::ThickenFirstPointRequest, double newWidth) {
-    xoj_assert(newWidth > 0.0);
-    xoj_assert(this->pointBuffer.size() == 1);
+    srb_assert(newWidth > 0.0);
+    srb_assert(this->pointBuffer.size() == 1);
     Point& p = this->pointBuffer.back();
-    xoj_assert(p.z <= newWidth);  // Thicken means thicken
+    srb_assert(p.z <= newWidth);  // Thicken means thicken
     p.z = newWidth;
     Range rg = Range(p.x, p.y);
     rg.addPadding(0.5 * newWidth);
@@ -110,8 +110,8 @@ void StrokeToolView::on(StrokeToolView::StrokeReplacementRequest, const Stroke& 
     this->pointBuffer = newStroke.getPointVector();
     this->dashOffset = 0;
     this->strokeWidth = newStroke.getWidth();
-    xoj_assert(this->strokeColor == strokeColorWithAlpha(newStroke));
-    xoj_assert(this->lineStyle == newStroke.getLineStyle());
+    srb_assert(this->strokeColor == strokeColorWithAlpha(newStroke));
+    srb_assert(this->lineStyle == newStroke.getLineStyle());
 }
 
 void StrokeToolView::deleteOn(StrokeToolView::FinalizationRequest, const Range& rg) {

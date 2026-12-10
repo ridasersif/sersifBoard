@@ -6,7 +6,7 @@
 #include <glib.h>  // for g_warning
 
 #include "model/Stroke.h"    // for Stroke, StrokeTool::HIGHLIGHTER
-#include "util/Assert.h"     // for xoj_assert
+#include "util/Assert.h"     // for srb_assert
 #include "util/Color.h"      // for cairo_set_source_rgbi
 #include "util/Rectangle.h"  // for Rectangle
 #include "view/Mask.h"       // for Mask
@@ -18,8 +18,8 @@
 
 class ErasableStroke;
 
-using xoj::util::Rectangle;
-using namespace xoj::view;
+using srb::util::Rectangle;
+using namespace srb::view;
 
 StrokeView::StrokeView(const Stroke* s): s(s) {}
 
@@ -46,7 +46,7 @@ void StrokeView::draw(const Context& ctx) const {
     // The mask will be colorblind
     const bool noColor = ctx.noColor || useMask;
 
-    xoj::util::CairoSaveGuard saveGuard(ctx.cr);
+    srb::util::CairoSaveGuard saveGuard(ctx.cr);
 
     Mask mask;
 
@@ -65,7 +65,7 @@ void StrokeView::draw(const Context& ctx) const {
         cairo_matrix_t matrix;
         cairo_get_matrix(ctx.cr, &matrix);
         // We assume the matrix is diagonal (i.e. only scaling, no rotation)
-        xoj_assert(matrix.xy == 0 && matrix.yx == 0);
+        srb_assert(matrix.xy == 0 && matrix.yx == 0);
 
         const double zoom = std::max(matrix.xx, matrix.yy);
 

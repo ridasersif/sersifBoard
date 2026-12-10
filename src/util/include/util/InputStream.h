@@ -4,7 +4,7 @@
  * Abstract input stream for reading
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -12,7 +12,7 @@
 #pragma once
 
 
-namespace xoj::util {
+namespace srb::util {
 
 class InputStream {
 protected:
@@ -33,4 +33,4 @@ public:
     virtual void close() = 0;
 };
 
-}  // namespace xoj::util
+}  // namespace srb::util

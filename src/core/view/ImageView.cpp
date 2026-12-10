@@ -6,7 +6,7 @@
 #include "util/Matrix.h"  // for Matrix
 #include "view/View.h"    // for Context, OPACITY_NO_AUDIO, view
 
-using namespace xoj::view;
+using namespace srb::view;
 
 ImageView::ImageView(const Image* image): image(image) {}
 

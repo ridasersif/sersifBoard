@@ -4,7 +4,7 @@
 #include <control/settings/Settings.h>
 #include <gui/MainWindow.h>
 #include <gui/PageView.h>
-#include <gui/XournalView.h>
+#include <gui/BoardView.h>
 
 #include "gui/inputdevices/PositionInputData.h"  // for PositionInputData
 #include "model/Stroke.h"
@@ -24,8 +24,8 @@ public:
     using StrokeHandler::StrokeHandler;
 };
 
-LaserPointerHandler::LaserPointerHandler(XojPageView* pageView, Control* control, const PageRef& page):
-        viewPool(std::make_shared<xoj::util::DispatchPool<xoj::view::LaserPointerView>>()),
+LaserPointerHandler::LaserPointerHandler(SrbPageView* pageView, Control* control, const PageRef& page):
+        viewPool(std::make_shared<srb::util::DispatchPool<srb::view::LaserPointerView>>()),
         ctrl(control),
         page(page),
         pageView(pageView),
@@ -34,10 +34,10 @@ LaserPointerHandler::LaserPointerHandler(XojPageView* pageView, Control* control
 
 LaserPointerHandler::~LaserPointerHandler() = default;
 
-std::unique_ptr<xoj::view::OverlayView> LaserPointerHandler::createView(xoj::view::Repaintable* parent) const {
-    auto view = std::make_unique<xoj::view::LaserPointerView>(this, parent);
+std::unique_ptr<srb::view::OverlayView> LaserPointerHandler::createView(srb::view::Repaintable* parent) const {
+    auto view = std::make_unique<srb::view::LaserPointerView>(this, parent);
     if (this->strokehandler) {
-        view->on(xoj::view::LaserPointerView::START_NEW_STROKE_REQUEST, this->strokehandler.get());
+        view->on(srb::view::LaserPointerView::START_NEW_STROKE_REQUEST, this->strokehandler.get());
     }
     return view;
 }
@@ -45,7 +45,7 @@ std::unique_ptr<xoj::view::OverlayView> LaserPointerHandler::createView(xoj::vie
 void LaserPointerHandler::onButtonPressEvent(const PositionInputData& pos, double zoom) {
     this->strokehandler = std::make_unique<TemporaryStrokeHandler>(ctrl, page);
     this->strokehandler->onButtonPressEvent(pos, zoom);
-    this->viewPool->dispatch(xoj::view::LaserPointerView::START_NEW_STROKE_REQUEST, strokehandler.get());
+    this->viewPool->dispatch(srb::view::LaserPointerView::START_NEW_STROKE_REQUEST, strokehandler.get());
 
     this->fadeoutTimer.cancel();
     this->fadeoutAlpha = 255;
@@ -57,11 +57,11 @@ void LaserPointerHandler::onButtonReleaseEvent(const PositionInputData& pos, dou
     }
     this->hasFinishedStrokes = true;
     this->strokehandler->finalizeStroke(pos.pressure);
-    this->viewPool->dispatch(xoj::view::LaserPointerView::FINISH_STROKE_REQUEST,
+    this->viewPool->dispatch(srb::view::LaserPointerView::FINISH_STROKE_REQUEST,
                              Range(this->strokehandler->getStroke()->getBoundingBox()));
     this->strokehandler.reset();
     this->fadeoutTimer =
-            g_timeout_add(this->fadeoutStartDelay, xoj::util::wrap_for_once_v<triggerFadeoutCallback>, this);
+            g_timeout_add(this->fadeoutStartDelay, srb::util::wrap_for_once_v<triggerFadeoutCallback>, this);
 }
 
 bool LaserPointerHandler::onMotionNotifyEvent(const PositionInputData& pos, double zoom) {
@@ -72,28 +72,28 @@ void LaserPointerHandler::onSequenceCancelEvent() {
     auto s = std::move(this->strokehandler);
     if (s && s->getStroke()) {
         Range rg(s->getStroke()->getBoundingBox());
-        this->viewPool->dispatch(xoj::view::LaserPointerView::INPUT_CANCELLATION_REQUEST, rg);
+        this->viewPool->dispatch(srb::view::LaserPointerView::INPUT_CANCELLATION_REQUEST, rg);
     }
     if (this->hasFinishedStrokes) {
         this->fadeoutTimer =
-                g_timeout_add(this->fadeoutStartDelay, xoj::util::wrap_for_once_v<triggerFadeoutCallback>, this);
+                g_timeout_add(this->fadeoutStartDelay, srb::util::wrap_for_once_v<triggerFadeoutCallback>, this);
     }
 }
 
 void LaserPointerHandler::triggerFadeoutCallback(LaserPointerHandler* self) {
     self->fadeoutTimer.consume();
-    self->fadeoutTimer = g_timeout_add(FADEOUT_STEP_DURATION, xoj::util::wrap_v<fadeoutCallback>, self);
+    self->fadeoutTimer = g_timeout_add(FADEOUT_STEP_DURATION, srb::util::wrap_v<fadeoutCallback>, self);
 }
 
 gboolean LaserPointerHandler::fadeoutCallback(LaserPointerHandler* self) {
     if (self->fadeoutAlpha <= FADEOUT_ALPHA_STEP) {
         self->fadeoutAlpha = 0;
-        self->viewPool->dispatchAndClear(xoj::view::LaserPointerView::FINALIZATION_REQUEST);
+        self->viewPool->dispatchAndClear(srb::view::LaserPointerView::FINALIZATION_REQUEST);
         self->fadeoutTimer.consume();
         self->pageView->deleteLaserPointerHandler();  // WARNING: deletes *self
         return G_SOURCE_REMOVE;
     }
     self->fadeoutAlpha -= FADEOUT_ALPHA_STEP;
-    self->viewPool->dispatch(xoj::view::LaserPointerView::SET_ALPHA_REQUEST, self->fadeoutAlpha);
+    self->viewPool->dispatch(srb::view::LaserPointerView::SET_ALPHA_REQUEST, self->fadeoutAlpha);
     return G_SOURCE_CONTINUE;  // The timer will run again and call this callback once more (or be cancelled)
 }

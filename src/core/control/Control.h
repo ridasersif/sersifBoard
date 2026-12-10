@@ -4,7 +4,7 @@
  * The main Control
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -45,7 +45,7 @@ class FullscreenHandler;
 class Sidebar;
 class GladeSearchpath;
 class MetadataManager;
-class XournalppCursor;
+class SersifCursor;
 class ToolbarDragDropHandler;
 class MetadataEntry;
 class MetadataCallbackData;
@@ -64,12 +64,12 @@ class ScrollHandler;
 class SearchBar;
 class Settings;
 class TextEditor;
-class XournalScheduler;
-class XournalView;
+class SersifScheduler;
+class BoardView;
 class ZoomControl;
 class ToolMenuHandler;
-class XojFont;
-class XojPdfRectangle;
+class SrbFont;
+class SrbPdfRectangle;
 class ActionDatabase;
 class NavigationHistory;
 
@@ -94,7 +94,7 @@ public:
     bool isSecondary() const { return secondaryWorkspace; }
     bool isActiveWorkspace() const;
     Control* getActiveControl();
-    XournalView* getXournalView() const;
+    BoardView* getBoardView() const;
     void setSecondaryToolListener(ToolListener* listener) { secondaryToolListener = listener; }
     void syncActionDatabaseState();
 
@@ -157,7 +157,7 @@ public:
     void remapMovedProjectPaths(const fs::path& oldPath, const fs::path& newPath);
     void registerProjectTabPath(const fs::path& p, bool makeActive = true);
     void setProjectUiRefreshCallback(std::function<void()> cb) { projectUiRefreshCb = std::move(cb); }
-    void notifyProjectUiRefresh(bool refreshGit = false) const;
+    void notifyProjectUiRefresh() const;
 
     /**
      * Marks the current document as saved if it is currently marked as unsaved.
@@ -202,7 +202,7 @@ public:
     void selectTool(ToolType type);
     void selectDefaultTool();
 
-    void fontChanged(const XojFont& font);      ///< Set the font after the user selected a font
+    void fontChanged(const SrbFont& font);      ///< Set the font after the user selected a font
 
     void updatePageNumbers(size_t page, size_t pdfPage);
 
@@ -244,14 +244,14 @@ public:
     bool loadViewMode(ViewModeId mode);
 
     /**
-     * @brief Search text on the given page. The matches (if any) are stored in the XojPageView::SearchControl instance.
+     * @brief Search text on the given page. The matches (if any) are stored in the SrbPageView::SearchControl instance.
      * @param occurrences If not nullptr, the pointed variable will contain the number of matches on the page
      * @param matchRect If not nullptr, will contain the topleft point of the first match on the page
      *                          (Used for scrolling to the first match)
      * @return true if at least one match was found
      */
     bool searchTextOnPage(const std::string& text, size_t pageNumber, size_t index, size_t* occurrences,
-                          XojPdfRectangle* matchRect);
+                          SrbPdfRectangle* matchRect);
 
     /**
      * Fire page selected, but first check if the page Number is valid
@@ -322,7 +322,7 @@ public:
 
     void disableSidebarTmp(bool disabled);
 
-    XournalScheduler* getScheduler() const;
+    SersifScheduler* getScheduler() const;
 
     void block(const std::string& name);
     void unblock();
@@ -344,7 +344,7 @@ public:
     ScrollHandler* getScrollHandler() const;
     PageRef getCurrentPage();
     size_t getCurrentPageNo() const;
-    XournalppCursor* getCursor() const;
+    SersifCursor* getCursor() const;
     Sidebar* getSidebar() const;
     SearchBar* getSearchBar() const;
     AudioController* getAudioController() const;
@@ -386,7 +386,7 @@ public:
     void clipboardPasteEnabled(bool enabled) override;
     void clipboardPasteText(std::string text) override;
     void clipboardPasteImage(GdkPixbuf* img) override;
-    void clipboardPasteXournal(ObjectInputStream& in) override;
+    void clipboardPasteBoard(ObjectInputStream& in) override;
     void deleteSelection() override;
 
     void clipboardPaste(ElementPtr e);
@@ -535,7 +535,7 @@ private:
     /**
      * The cursor handler
      */
-    XournalppCursor* cursor;
+    SersifCursor* cursor;
 
     /**
      * Timeout id: the timeout watches the changes and actualizes the previews from time to time
@@ -565,7 +565,7 @@ private:
     fs::path activeDraftSessionPath;
     std::function<void()> projectUiRefreshCb;
 
-    XournalScheduler* scheduler;
+    SersifScheduler* scheduler;
 
     /**
      * State / Blocking attributes

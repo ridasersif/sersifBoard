@@ -12,7 +12,7 @@
 #include "control/ToolEnums.h"               // for TOOL_HAND, TOOL_HIGHLIGHTER
 #include "control/ToolHandler.h"             // for ToolHandler
 #include "control/settings/Settings.h"       // for Settings
-#include "gui/XournalView.h"                 // for XournalView
+#include "gui/BoardView.h"                 // for BoardView
 #include "gui/inputdevices/InputContext.h"   // for InputContext::DeviceType
 #include "gui/inputdevices/InputEvents.h"    // for InputEvent, BUTTON_PRESS_...
 #include "model/Document.h"                  // for Document
@@ -21,7 +21,7 @@
 #include "model/Layer.h"                     // for Layer
 #include "model/Snapping.h"                  // for distanceLine
 #include "model/Stroke.h"                    // for Stroke
-#include "model/XojPage.h"                   // for XojPage
+#include "model/SrbPage.h"                   // for SrbPage
 
 constexpr double MOVE_AMOUNT = HALF_CM / 2.0;
 constexpr double MOVE_AMOUNT_SMALL = HALF_CM / 20.0;
@@ -33,13 +33,13 @@ constexpr double SNAPPING_DISTANCE_TOLERANCE = 5.0;                 // pt
 constexpr double SNAPPING_ROTATION_TOLERANCE = 3.0 * M_PI / 180.0;  // rad
 constexpr double ZOOM_DISTANCE_MIN = 0.01;
 
-GeometryToolInputHandler::GeometryToolInputHandler(XournalView* xournal, GeometryToolController* controller):
-        xournal(xournal), controller(controller) {}
+GeometryToolInputHandler::GeometryToolInputHandler(BoardView* boardView, GeometryToolController* controller):
+        boardView(boardView), controller(controller) {}
 
 GeometryToolInputHandler::~GeometryToolInputHandler() = default;
 
 auto GeometryToolInputHandler::handle(InputEvent const& event) -> bool {
-    if (xournal->getSelection() || xournal->getControl()->getTextEditor()) {
+    if (boardView->getSelection() || boardView->getControl()->getTextEditor()) {
         return false;
     }
     const auto device = event.deviceClass;
@@ -70,7 +70,7 @@ auto GeometryToolInputHandler::handleTouchscreen(InputEvent const& event) -> boo
     if (event.type == BUTTON_PRESS_EVENT) {
         // Start scrolling when a sequence starts and we currently have none other
         if (this->primarySequence == nullptr && this->secondarySequence == nullptr) {
-            const xoj::util::Point<double> coords = getCoords(event);
+            const srb::util::Point<double> coords = getCoords(event);
 
             if (controller->isInsideGeometryTool(coords.x, coords.y, 0)) {
                 // Set sequence data
@@ -156,7 +156,7 @@ auto GeometryToolInputHandler::keyPressed(KeyEvent const& event) -> bool {
     }
 
     if (xdir != 0 || ydir != 0) {
-        xoj::util::Point<double> offset;
+        srb::util::Point<double> offset;
         const double amount = (event.state & GDK_MOD1_MASK) ? MOVE_AMOUNT_SMALL : MOVE_AMOUNT;
         if (event.state & GDK_SHIFT_MASK) {
             double angle = controller->getGeometryTool()->getRotation();
@@ -194,7 +194,7 @@ void GeometryToolInputHandler::sequenceStart(InputEvent const& event) {
 
     const Layer* layer = page->getSelectedLayer();
     this->lines.clear();
-    Document* doc = xournal->getDocument();
+    Document* doc = boardView->getDocument();
     doc->lock_shared();
     // Performance improvement might be obtained by avoiding filtering all elements each
     // time a finger has been put onto the screen
@@ -212,13 +212,13 @@ void GeometryToolInputHandler::sequenceStart(InputEvent const& event) {
 void GeometryToolInputHandler::scrollMotion(InputEvent const& event) {
     // Will only be called if there is a single sequence (rotation/zooming handles two sequences)
     auto offset = [&]() {
-        xoj::util::Point<double> coords = this->getCoords(event);
+        srb::util::Point<double> coords = this->getCoords(event);
         if (event.sequence == this->primarySequence) {
-            const xoj::util::Point<double> offset = coords - this->priLastPageRel;
+            const srb::util::Point<double> offset = coords - this->priLastPageRel;
             this->priLastPageRel = coords;
             return offset;
         } else {
-            const xoj::util::Point<double> offset = coords - this->secLastPageRel;
+            const srb::util::Point<double> offset = coords - this->secLastPageRel;
             this->secLastPageRel = coords;
             return offset;
         }
@@ -239,7 +239,7 @@ void GeometryToolInputHandler::scrollMotion(InputEvent const& event) {
         }
     }
     if (!std::isnan(diffAngle)) {
-        controller->rotate(diffAngle, xoj::util::Point<double>(pos.x, pos.y));
+        controller->rotate(diffAngle, srb::util::Point<double>(pos.x, pos.y));
     }
     controller->translate(offset);
 }
@@ -252,7 +252,7 @@ void GeometryToolInputHandler::rotateAndZoomStart() {
     this->canBlockZoom = true;
 
     this->lastZoomScrollCenter = (this->priLastPageRel + this->secLastPageRel) / 2.0;
-    const xoj::util::Point<double> shift = this->secLastPageRel - this->priLastPageRel;
+    const srb::util::Point<double> shift = this->secLastPageRel - this->priLastPageRel;
     this->lastAngle = atan2(shift.y, shift.x);
     this->lastDist = this->startZoomDistance;
 }
@@ -266,23 +266,23 @@ void GeometryToolInputHandler::rotateAndZoomMotion(InputEvent const& event) {
 
     const double dist = std::max(this->priLastPageRel.distance(this->secLastPageRel), ZOOM_DISTANCE_MIN);
 
-    const double zoomTriggerThreshold = xournal->getControl()->getSettings()->getTouchZoomStartThreshold();
+    const double zoomTriggerThreshold = boardView->getControl()->getSettings()->getTouchZoomStartThreshold();
     const double zoomChangePercentage = std::abs(dist - startZoomDistance) / startZoomDistance * 100;
 
     // Has the touch points moved far enough to trigger a zoom and are zoom gestures enabled?
-    const bool zoomGesturesEnabled = xournal->getControl()->getSettings()->isZoomGesturesEnabled();
+    const bool zoomGesturesEnabled = boardView->getControl()->getSettings()->isZoomGesturesEnabled();
     if (zoomChangePercentage >= zoomTriggerThreshold && zoomGesturesEnabled) {
         this->canBlockZoom = false;
     }
 
-    const xoj::util::Point<double> center = (this->priLastPageRel + this->secLastPageRel) / 2;
-    const xoj::util::Point<double> shift = this->secLastPageRel - this->priLastPageRel;
+    const srb::util::Point<double> center = (this->priLastPageRel + this->secLastPageRel) / 2;
+    const srb::util::Point<double> shift = this->secLastPageRel - this->priLastPageRel;
     const double angle = atan2(shift.y, shift.x);
 
-    const xoj::util::Point<double> offset = center - lastZoomScrollCenter;
+    const srb::util::Point<double> offset = center - lastZoomScrollCenter;
     controller->translate(offset);
     const double angleIncrease = angle - lastAngle;
-    const xoj::util::Point<double> centerRel = (this->priLastPageRel + this->secLastPageRel) / 2.0;
+    const srb::util::Point<double> centerRel = (this->priLastPageRel + this->secLastPageRel) / 2.0;
     if (controller->isInsideGeometryTool(secLastPageRel.x, secLastPageRel.y, 0.0)) {
         controller->rotate(angleIncrease, centerRel);
     }  // allow moving without accidental rotation
@@ -298,10 +298,10 @@ void GeometryToolInputHandler::rotateAndZoomMotion(InputEvent const& event) {
     this->lastDist = dist;
 }
 
-auto GeometryToolInputHandler::getCoords(InputEvent const& event) -> xoj::util::Point<double> {
-    const double zoom = xournal->getZoom();
+auto GeometryToolInputHandler::getCoords(InputEvent const& event) -> srb::util::Point<double> {
+    const double zoom = boardView->getZoom();
     auto viewPos = controller->getView()->getPixelPosition();
-    return (event.relative - xoj::util::Point<double>(viewPos.x, viewPos.y)) / zoom;
+    return (event.relative - srb::util::Point<double>(viewPos.x, viewPos.y)) / zoom;
 }
 
 void GeometryToolInputHandler::blockDevice(InputContext::DeviceType deviceType) { isBlocked[deviceType] = true; }

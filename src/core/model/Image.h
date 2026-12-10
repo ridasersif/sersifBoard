@@ -4,7 +4,7 @@
  * An Image on the document
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -83,7 +83,7 @@ private:
 
 private:
     /// Temporary surface used as a render buffer.
-    mutable xoj::util::raii::CairoSurfaceSPtr image;
+    mutable srb::util::raii::CairoSurfaceSPtr image;
 
     /// Image format information.
     mutable GdkPixbufFormat* format = nullptr;

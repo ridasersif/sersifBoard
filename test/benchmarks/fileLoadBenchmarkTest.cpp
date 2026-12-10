@@ -4,7 +4,7 @@
  * Fixed input benchmark test of the file loading process
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -16,11 +16,11 @@
 #include <glib-2.0/glib.h>
 #include <gtest/gtest.h>
 
-#include "control/xojfile/LoadHandler.h"
-#include "control/xojfile/SaveHandler.h"
+#include "control/srbfile/LoadHandler.h"
+#include "control/srbfile/SaveHandler.h"
 #include "model/Document.h"
 #include "model/PageRef.h"
-#include "model/XojPage.h"
+#include "model/SrbPage.h"
 #include "util/PathUtil.h"
 
 #include "filesystem.h"
@@ -62,7 +62,7 @@ TEST(FileLoadBenchmark, benchmarkEmpty) {
     // Create empty file (containing only one obligatory page)
     const auto tmp_path = createTemporaryFile(
             [](Document& doc) -> void {
-                const PageRef page = std::make_shared<XojPage>(50, 50);
+                const PageRef page = std::make_shared<SrbPage>(50, 50);
                 doc.addPage(page);
             },
             u8"empty.xopp");
@@ -79,7 +79,7 @@ TEST(FileLoadBenchmark, benchmarkManyPages) {
     const auto tmp_path = createTemporaryFile(
             [](Document& doc) -> void {
                 for (int i = 0; i < 500; ++i) {
-                    const PageRef page = std::make_shared<XojPage>(50, 50);
+                    const PageRef page = std::make_shared<SrbPage>(50, 50);
                     doc.addPage(page);
                 }
             },

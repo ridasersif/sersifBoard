@@ -4,7 +4,7 @@
  * Enum definition used for tools
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -197,10 +197,10 @@ static constexpr auto strokeTypeToString(StrokeType type) -> std::string_view {
     return strokeTypeNames.at(static_cast<size_t>(type));
 }
 
-namespace xoj::tool {
+namespace srb::tool {
 /// \return Whether the provided tool is used for selecting objects on a PDF.
 bool isPdfSelectionTool(ToolType toolType);
 
 ToolCapabilities typeToCapabilities(ToolType type);
 static inline bool hasCapability(ToolType type, ToolCapabilities cap) { return typeToCapabilities(type) & cap; }
-}  // namespace xoj::tool
+}  // namespace srb::tool

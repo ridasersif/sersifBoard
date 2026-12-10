@@ -4,7 +4,7 @@
  * Helper functions to add filters to GtkFileChooserDialogs
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -17,7 +17,7 @@
 
 #include "util/i18n.h"
 
-namespace xoj {
+namespace srb {
 struct FileType {
     const char* extension;
     const char* mimetype;
@@ -28,8 +28,9 @@ struct FileType {
 namespace FileTypes {
 // Use N_ for the descriptions so it is send to translators (but still constexpr)
 constexpr FileType PDF = {"pdf", "application/pdf", N_("PDF files")};
+constexpr FileType SRB = {"srb", "application/x-srb", N_("Sersif Board files")};
 constexpr FileType XOJ = {"xoj", "application/x-xojpp", N_("Xournal files")};
-constexpr FileType XOPP = {"xopp", "application/x-xopp", N_("Sersif Board files")};
+constexpr FileType XOPP = {"xopp", "application/x-xopp", N_("Xournal++ files (legacy)")};
 constexpr FileType XOPT = {"xopt", "application/x-xopt", N_("Sersif Board template")};
 constexpr FileType SVG = {"svg", "image/svg+xml", N_("SVG graphics")};
 constexpr FileType PNG = {"png", "image/png", N_("PNG graphics")};
@@ -38,6 +39,7 @@ constexpr FileType ZIP = {"zip", "application/zip", N_("ZIP archive")};
 void addFilterForFile(GtkFileChooser* fc, const FileType& f);
 
 inline void addFilterPdf(GtkFileChooser* fc) { addFilterForFile(fc, FileTypes::PDF); }
+inline void addFilterSrb(GtkFileChooser* fc) { addFilterForFile(fc, FileTypes::SRB); }
 inline void addFilterXoj(GtkFileChooser* fc) { addFilterForFile(fc, FileTypes::XOJ); }
 inline void addFilterXopp(GtkFileChooser* fc) { addFilterForFile(fc, FileTypes::XOPP); }
 inline void addFilterXopt(GtkFileChooser* fc) { addFilterForFile(fc, FileTypes::XOPT); }
@@ -48,4 +50,4 @@ void addFilterAllFiles(GtkFileChooser* fc);
 void addFilterSupported(GtkFileChooser* fc);
 void addFilterImages(GtkFileChooser* fc);  ///< All images supported by GdkPixbuf
 void addFilterTex(GtkFileChooser* fc);
-};  // namespace xoj
+};  // namespace srb

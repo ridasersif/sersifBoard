@@ -4,7 +4,7 @@
  * View active stroke tool -- filled strokes, but not filled highlighter.
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -19,7 +19,7 @@
 
 #include "StrokeToolView.h"
 
-namespace xoj::view {
+namespace srb::view {
 class StrokeToolFilledHighlighterView;
 
 /**
@@ -43,7 +43,7 @@ protected:
         FillingData(double alpha, const Point& p): alpha(alpha), firstPoint(p.x, p.y), contour{p} {}
 
         const double alpha;
-        xoj::util::Point<double> firstPoint;  // Store a copy for safe concurrent access
+        srb::util::Point<double> firstPoint;  // Store a copy for safe concurrent access
 
 
         void appendSegments(const std::vector<Point>& pts);
@@ -56,4 +56,4 @@ protected:
 
     mutable FillingData filling;
 };
-};  // namespace xoj::view
+};  // namespace srb::view

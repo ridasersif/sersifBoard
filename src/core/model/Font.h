@@ -4,7 +4,7 @@
  * A font with a name and a size
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -19,18 +19,18 @@ class ObjectInputStream;
 class ObjectOutputStream;
 
 
-class XojFont: public Serializable {
+class SrbFont: public Serializable {
 public:
-    XojFont() = default;
-    XojFont(std::string name, double size);
-    XojFont(const XojFont&) = default;
-    XojFont(XojFont&&) = default;
-    ~XojFont() override = default;
+    SrbFont() = default;
+    SrbFont(std::string name, double size);
+    SrbFont(const SrbFont&) = default;
+    SrbFont(SrbFont&&) = default;
+    ~SrbFont() override = default;
 
-    XojFont& operator=(const XojFont&) = default;
-    XojFont& operator=(XojFont&&) = default;
+    SrbFont& operator=(const SrbFont&) = default;
+    SrbFont& operator=(SrbFont&&) = default;
 
-    inline bool operator==(const XojFont& o) const { return size == o.size && name == o.name; }
+    inline bool operator==(const SrbFont& o) const { return size == o.size && name == o.name; }
 
     /**
      * Set this from a Pango-style font description.
@@ -40,8 +40,8 @@ public:
      *
      * @param description Pango-style font description.
      */
-    explicit XojFont(const char* description);
-    XojFont& operator=(const std::string& description);
+    explicit SrbFont(const char* description);
+    SrbFont& operator=(const std::string& description);
 
 public:
     const std::string& getName() const;

@@ -4,7 +4,7 @@
  * A setsquare controller
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -36,7 +36,7 @@ enum Leg { HYPOTENUSE, LEFT_LEG, RIGHT_LEG };
 
 class SetsquareController: public GeometryToolController {
 public:
-    SetsquareController(XojPageView* view, Setsquare* setsquare);
+    SetsquareController(SrbPageView* view, Setsquare* setsquare);
     ~SetsquareController() override;
 
 public:
@@ -49,7 +49,7 @@ public:
      * @param x the x-coordinate of the point (in document coordinates)
      * @param y the y-coordinate of the point (in document coordinates)
      */
-    xoj::util::Point<double> posRelToSide(Leg leg, double x, double y) const;
+    srb::util::Point<double> posRelToSide(Leg leg, double x, double y) const;
 
     /**
      * @brief checks whether a point with given coordinates lies in the setsquare with an additional border enlarging
@@ -64,7 +64,7 @@ public:
      * @brief the point (in document coordinates) for a given position on the longest side of the setsquare
      * @param x the x-coordinate of the point on the longest side of the setsquare (when unrotated and untranslated)
      */
-    xoj::util::Point<double> getPointForPos(double x) const;
+    srb::util::Point<double> getPointForPos(double x) const;
 
     /**
      * @brief creates a stroke starting at the given position of the longest side of the setsquare

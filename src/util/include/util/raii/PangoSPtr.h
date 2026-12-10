@@ -4,7 +4,7 @@
  * RAII wrappers for C library classes
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -16,7 +16,7 @@
 #include "CLibrariesSPtr.h"
 #include "IdentityFunction.h"
 
-namespace xoj::util {
+namespace srb::util {
 inline namespace raii {
 
 namespace specialization {
@@ -30,4 +30,4 @@ public:
 
 using PangoAttrListSPtr = CLibrariesSPtr<PangoAttrList, raii::specialization::PangoAttrListHandler>;
 };  // namespace raii
-};  // namespace xoj::util
+};  // namespace srb::util

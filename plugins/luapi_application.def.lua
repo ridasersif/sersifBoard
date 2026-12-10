@@ -778,7 +778,7 @@ function app.getToolInfo(tool) end
 --- @return {pages:{pageWidth:number, pageHeight:number, isAnnotated:boolean, pageTypeFormat:string,
 --- pageTypeConfig:string, backgroundColor:integer, pdfBackgroundPageNo:integer, layers:{isVisible:boolean,
 --- isAnnotated:boolean}[], currentLayer:integer}[], currentPage:integer, pdfBackgroundFilename:string,
---- xoppFilename:string}
+--- srbFilename:string, xoppFilename:string}
 --- 
 --- The shape of the returned Lua table will be:
 --- {
@@ -806,8 +806,9 @@ function app.getToolInfo(tool) end
 ---     ...
 ---   }
 ---   "currentPage" = integer,
----   "pdfBackgroundFilename" = string (empty if there is none)
----   "xoppFilename" = string (empty if there is none)
+---   "pdfBackgroundFilename" = string (empty if there is none),
+---   "srbFilename" = string (empty if there is none),
+---   "xoppFilename" = string (legacy alias of srbFilename; empty if there is none)
 --- }
 --- 
 --- Example: local docStructure = app.getDocumentStructure()

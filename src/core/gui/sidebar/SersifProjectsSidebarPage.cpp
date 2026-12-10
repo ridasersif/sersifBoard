@@ -11,12 +11,12 @@
 
 #include "control/Control.h"
 #include "control/settings/Settings.h"
-#include "gui/sidebar/Sidebar.h"
 #include "model/Document.h"
 #include "util/GtkUtil.h"
 #include "util/Util.h"
-#include "util/XojMsgBox.h"
+#include "util/SrbMsgBox.h"
 #include "util/gtk4_helper.h"
+#include "util/i18n.h"
 
 namespace {
 enum {
@@ -45,7 +45,7 @@ std::string toLowerAscii(std::string s) {
 
 bool hasXoppExtension(const fs::path& p) {
     std::string ext = toLowerAscii(p.extension().string());
-    return ext == ".xopp" || ext == ".xoj";
+    return ext == ".srb" || ext == ".xopp" || ext == ".xoj";
 }
 
 std::string normalizePathKey(const fs::path& p) {
@@ -101,7 +101,7 @@ SersifProjectsSidebarPage::SersifProjectsSidebarPage(Control* control): Abstract
     // Subtle top VS Code section title row ("Explorer")
     GtkWidget* topTitleRow = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 4);
     gtk_widget_add_css_class(topTitleRow, "sersif-vs-view-titlebar");
-    GtkWidget* topLbl = gtk_label_new("Explorer");
+    GtkWidget* topLbl = gtk_label_new(_("Explorer"));
     gtk_widget_set_halign(topLbl, GTK_ALIGN_START);
     gtk_widget_set_hexpand(topLbl, TRUE);
     gtk_widget_add_css_class(topLbl, "sersif-vs-view-title");
@@ -133,13 +133,13 @@ SersifProjectsSidebarPage::SersifProjectsSidebarPage(Control* control): Abstract
                              this);
     gtk_box_append(GTK_BOX(projHdr), toggleBtn);
 
-    gtk_box_append(GTK_BOX(projHdr), makeTinyIconBtn("sersif-explorer-new", "Nouveau projet (.xopp)",
+    gtk_box_append(GTK_BOX(projHdr), makeTinyIconBtn("sersif-explorer-new", _("New board (.srb)"),
                                                      [this]() { this->promptNewProject(); }));
-    gtk_box_append(GTK_BOX(projHdr), makeTinyIconBtn("sersif-explorer-folder-add", "Nouveau dossier",
+    gtk_box_append(GTK_BOX(projHdr), makeTinyIconBtn("sersif-explorer-folder-add", _("New Folder"),
                                                      [this]() { this->promptNewFolder(); }));
     gtk_box_append(GTK_BOX(projHdr),
-                   makeTinyIconBtn("sersif-explorer-refresh", "Actualiser", [this]() { this->refreshTree(); }));
-    gtk_box_append(GTK_BOX(projHdr), makeTinyIconBtn("sersif-explorer-open", "Ouvrir un dossier",
+                   makeTinyIconBtn("sersif-explorer-refresh", _("Refresh"), [this]() { this->refreshTree(); }));
+    gtk_box_append(GTK_BOX(projHdr), makeTinyIconBtn("sersif-explorer-open", _("Open Folder"),
                                                      [this]() { this->promptOpenWorkspaceFolder(); }));
 
     gtk_box_append(GTK_BOX(this->rootBox), projHdr);
@@ -205,7 +205,7 @@ SersifProjectsSidebarPage::SersifProjectsSidebarPage(Control* control): Abstract
     gtk_tree_view_column_add_attribute(col, icoRend, "icon-name", COL_ICON);
 
     GtkCellRenderer* txtRend = gtk_cell_renderer_text_new();
-    g_object_set(txtRend, "ellipsize", PANGO_ELLIPSIZE_END, "size-points", 11.0, "ypad", 1, "xpad", 4, nullptr);
+    g_object_set(txtRend, "ellipsize", PANGO_ELLIPSIZE_END, "ypad", 3, "xpad", 5, nullptr);
     gtk_tree_view_column_pack_start(col, txtRend, TRUE);
     gtk_tree_view_column_add_attribute(col, txtRend, "text", COL_NAME);
     gtk_tree_view_column_add_attribute(col, txtRend, "weight", COL_WEIGHT);
@@ -248,9 +248,9 @@ SersifProjectsSidebarPage::~SersifProjectsSidebarPage() = default;
 
 void SersifProjectsSidebarPage::enableSidebar() { refreshTree(); }
 void SersifProjectsSidebarPage::disableSidebar() {}
-void SersifProjectsSidebarPage::layout() {}
+void SersifProjectsSidebarPage::layout() { refreshTree(); }
 
-std::string SersifProjectsSidebarPage::getName() { return "Explorer"; }
+std::string SersifProjectsSidebarPage::getName() { return _("Explorer"); }
 std::string SersifProjectsSidebarPage::getIconName() { return "sersif-act-explorer"; }
 bool SersifProjectsSidebarPage::hasData() { return true; }
 GtkWidget* SersifProjectsSidebarPage::getWidget() { return this->rootBox; }
@@ -378,9 +378,22 @@ void SersifProjectsSidebarPage::populateDirectory(GtkTreeIter* parentIter, const
         populateDirectory(&iter, d, activePath);
     }
 
-    const bool isLightTheme = this->control && this->control->getSettings() &&
-                              this->control->getSettings()->getSersifTheme() == "light";
-    const char* activeFileColor = isLightTheme ? "#0284c7" : "#7dd3fc";
+    const std::string themeId =
+            (this->control && this->control->getSettings()) ?
+                    normalizeSersifTheme(this->control->getSettings()->getSersifTheme()) :
+                    std::string("eclipse");
+    const char* activeFileColor = "#0189F9";
+    if (themeId == "light") {
+        activeFileColor = "#038AFF";
+    } else if (themeId == "ocean") {
+        activeFileColor = "#0098F8";
+    } else if (themeId == "forest") {
+        activeFileColor = "#04AF49";
+    } else if (themeId == "sand") {
+        activeFileColor = "#A1642D";
+    } else if (themeId == "lavender") {
+        activeFileColor = "#7856E0";
+    }
 
     for (const auto& f: files) {
         GtkTreeIter iter;
@@ -453,11 +466,11 @@ void SersifProjectsSidebarPage::beginInlineInput(InlineMode mode, const fs::path
 
     if (mode == InlineMode::RENAME) {
         std::string curStem = toUtf8(renameItemPath.stem());
-        gtk_entry_set_placeholder_text(GTK_ENTRY(this->inlineEntry), "Nouveau nom...");
+        gtk_entry_set_placeholder_text(GTK_ENTRY(this->inlineEntry), _("New name..."));
         gtk_entry_set_text(GTK_ENTRY(this->inlineEntry), curStem.c_str());
     } else {
         gtk_entry_set_placeholder_text(GTK_ENTRY(this->inlineEntry),
-                                       mode == InlineMode::NEW_FOLDER ? "Nom du dossier..." : "Nom du fichier...");
+                                       mode == InlineMode::NEW_FOLDER ? _("Folder name...") : _("Board name..."));
         gtk_entry_set_text(GTK_ENTRY(this->inlineEntry), "");
     }
 
@@ -512,7 +525,7 @@ void SersifProjectsSidebarPage::commitInlineInput() {
         this->expandedFolderPaths.insert(toUtf8(dir));
         fs::path target = dir / fromUtf8(name);
         if (!hasXoppExtension(target)) {
-            target += ".xopp";
+            target += ".srb";
         }
         if (fs::exists(target, ec)) {
             this->control->openProjectTab(target);
@@ -537,7 +550,7 @@ void SersifProjectsSidebarPage::commitInlineInput() {
             newPath += oldPath.extension();
         }
         if (fs::exists(newPath, ec)) {
-            XojMsgBox::showErrorToUser(this->control->getGtkWindow(), "Un élément portant ce nom existe déjà.");
+            SrbMsgBox::showErrorToUser(this->control->getGtkWindow(), _("An item with this name already exists."));
             return;
         }
         fs::path eff = this->control->getEffectiveProjectPath();
@@ -546,7 +559,7 @@ void SersifProjectsSidebarPage::commitInlineInput() {
         }
         fs::rename(oldPath, newPath, ec);
         if (ec) {
-            XojMsgBox::showErrorToUser(this->control->getGtkWindow(), "Impossible de renommer : " + ec.message());
+            SrbMsgBox::showErrorToUser(this->control->getGtkWindow(), FS(_F("Unable to rename: {1}") % ec.message()));
             return;
         }
         if (isDir) {
@@ -584,9 +597,9 @@ void SersifProjectsSidebarPage::promptNewFolder() {
 }
 
 void SersifProjectsSidebarPage::promptOpenWorkspaceFolder() {
-    GtkWidget* dlg = gtk_file_chooser_dialog_new("Ouvrir un dossier", this->control->getGtkWindow(),
-                                                 GTK_FILE_CHOOSER_ACTION_SELECT_FOLDER, "Annuler", GTK_RESPONSE_CANCEL,
-                                                 "Ouvrir", GTK_RESPONSE_ACCEPT, nullptr);
+    GtkWidget* dlg = gtk_file_chooser_dialog_new(_("Open Folder"), this->control->getGtkWindow(),
+                                                 GTK_FILE_CHOOSER_ACTION_SELECT_FOLDER, _("Cancel"),
+                                                 GTK_RESPONSE_CANCEL, _("Open"), GTK_RESPONSE_ACCEPT, nullptr);
     const std::string& curWs = this->control->getSettings()->getSersifWorkspaceFolder();
     if (!curWs.empty()) {
         gtk_file_chooser_set_current_folder(GTK_FILE_CHOOSER(dlg), curWs.c_str());
@@ -598,9 +611,6 @@ void SersifProjectsSidebarPage::promptOpenWorkspaceFolder() {
             this->control->getSettings()->setSersifWorkspaceFolder(folder);
             g_free(folder);
             refreshTree();
-            if (Sidebar* sb = this->control->getSidebar()) {
-                sb->refreshGitStatusAsync();
-            }
         }
     }
     gtk_widget_destroy(dlg);
@@ -611,9 +621,10 @@ void SersifProjectsSidebarPage::promptRenameItem(const fs::path& itemPath) {
 }
 
 void SersifProjectsSidebarPage::promptDeleteItem(const fs::path& itemPath, bool isDir) {
-    std::string msg = "Supprimer définitivement « " + toUtf8(itemPath.filename()) + " » ?";
+    std::string msg = FS(_F("Permanently delete \"{1}\"?") % toUtf8(itemPath.filename()));
     enum { DEL = 1, CANCEL };
-    XojMsgBox::askQuestion(this->control->getGtkWindow(), "Confirmer", msg, {{"Supprimer", DEL}, {"Annuler", CANCEL}},
+    SrbMsgBox::askQuestion(this->control->getGtkWindow(), _("Confirm"), msg,
+                           {{_("Delete"), DEL}, {_("Cancel"), CANCEL}},
                            [this, itemPath, isDir](int resp) {
                                if (resp != DEL) {
                                    return;
@@ -628,8 +639,8 @@ void SersifProjectsSidebarPage::promptDeleteItem(const fs::path& itemPath, bool 
                                    fs::remove(itemPath, ec);
                                }
                                if (ec) {
-                                   XojMsgBox::showErrorToUser(this->control->getGtkWindow(),
-                                                              "Impossible de supprimer : " + ec.message());
+                                   SrbMsgBox::showErrorToUser(this->control->getGtkWindow(),
+                                                              FS(_F("Unable to delete: {1}") % ec.message()));
                                    return;
                                }
 
@@ -659,8 +670,8 @@ void SersifProjectsSidebarPage::pasteIntoDirectory(const fs::path& destDir) {
         return;
     }
     if (this->clipboardIsDir && isPathEqualOrInside(destDir, this->clipboardPath)) {
-        XojMsgBox::showErrorToUser(this->control->getGtkWindow(),
-                                   "Impossible de coller un dossier à l'intérieur de lui-même.");
+        SrbMsgBox::showErrorToUser(this->control->getGtkWindow(),
+                                   _("Unable to paste a folder inside itself."));
         return;
     }
 
@@ -677,7 +688,7 @@ void SersifProjectsSidebarPage::pasteIntoDirectory(const fs::path& destDir) {
         std::string ext = this->clipboardIsDir ? "" : this->clipboardPath.extension().string();
         for (int idx = 1; idx <= 999; ++idx) {
             std::string candName =
-                    (idx == 1) ? (stem + "_copie" + ext) : (stem + "_copie_" + std::to_string(idx) + ext);
+                    (idx == 1) ? (stem + "_copy" + ext) : (stem + "_copy_" + std::to_string(idx) + ext);
             fs::path cand = destDir / fromUtf8(candName);
             if (!fs::exists(cand, ec)) {
                 dst = cand;
@@ -692,7 +703,7 @@ void SersifProjectsSidebarPage::pasteIntoDirectory(const fs::path& destDir) {
         fs::copy_file(this->clipboardPath, dst, fs::copy_options::none, ec);
     }
     if (ec) {
-        XojMsgBox::showErrorToUser(this->control->getGtkWindow(), "Impossible de coller : " + ec.message());
+        SrbMsgBox::showErrorToUser(this->control->getGtkWindow(), FS(_F("Unable to paste: {1}") % ec.message()));
         return;
     }
 
@@ -718,9 +729,9 @@ void SersifProjectsSidebarPage::moveItemToDirectory(const fs::path& srcPath, con
 
     fs::path dstPath = destDir / srcPath.filename();
     if (fs::exists(dstPath, ec)) {
-        XojMsgBox::showErrorToUser(this->control->getGtkWindow(),
-                                   "Un élément nommé « " + toUtf8(srcPath.filename()) +
-                                           " » existe déjà dans ce dossier.");
+        SrbMsgBox::showErrorToUser(this->control->getGtkWindow(),
+                                   FS(_F("An item named \"{1}\" already exists in this folder.") %
+                                      toUtf8(srcPath.filename())));
         return;
     }
 
@@ -731,7 +742,7 @@ void SersifProjectsSidebarPage::moveItemToDirectory(const fs::path& srcPath, con
 
     fs::rename(srcPath, dstPath, ec);
     if (ec) {
-        XojMsgBox::showErrorToUser(this->control->getGtkWindow(), "Impossible de déplacer : " + ec.message());
+        SrbMsgBox::showErrorToUser(this->control->getGtkWindow(), FS(_F("Unable to move: {1}") % ec.message()));
         return;
     }
 
@@ -905,14 +916,14 @@ gboolean SersifProjectsSidebarPage::onTreeButtonPress(GtkWidget* widget, GdkEven
     if (!gtk_tree_view_get_path_at_pos(tv, static_cast<gint>(event->x), static_cast<gint>(event->y), &path, nullptr,
                                        nullptr, nullptr)) {
         // Right-clicked empty workspace space
-        addItem("Nouveau projet…", [self, wsRoot]() { self->beginInlineInput(InlineMode::NEW_FILE, wsRoot, {}); });
-        addItem("Nouveau dossier…",
+        addItem(_("New Board..."), [self, wsRoot]() { self->beginInlineInput(InlineMode::NEW_FILE, wsRoot, {}); });
+        addItem(_("New Folder..."),
                 [self, wsRoot]() { self->beginInlineInput(InlineMode::NEW_FOLDER, wsRoot, {}); });
         if (canPaste) {
-            addItem("Coller", [self, wsRoot]() { self->pasteIntoDirectory(wsRoot); });
+            addItem(_("Paste"), [self, wsRoot]() { self->pasteIntoDirectory(wsRoot); });
         }
         gtk_menu_shell_append(GTK_MENU_SHELL(menu), gtk_separator_menu_item_new());
-        addItem("Actualiser", [self]() { self->refreshTree(); });
+        addItem(_("Refresh"), [self]() { self->refreshTree(); });
         gtk_widget_show_all(menu);
         gtk_menu_popup_at_pointer(GTK_MENU(menu), reinterpret_cast<GdkEvent*>(event));
         return TRUE;
@@ -938,17 +949,17 @@ gboolean SersifProjectsSidebarPage::onTreeButtonPress(GtkWidget* widget, GdkEven
     fs::path targetDir = isDir ? itemPath : itemPath.parent_path();
 
     if (!isDir) {
-        addItem("Ouvrir", [self, itemPath]() { self->control->openProjectTab(itemPath); });
+        addItem(_("Open"), [self, itemPath]() { self->control->openProjectTab(itemPath); });
     } else {
-        addItem("Nouveau projet ici…", [self]() { self->promptNewProject(); });
-        addItem("Nouveau dossier ici…", [self]() { self->promptNewFolder(); });
+        addItem(_("New Board Here..."), [self]() { self->promptNewProject(); });
+        addItem(_("New Folder Here..."), [self]() { self->promptNewFolder(); });
     }
-    addItem("Copier", [self, itemPath, isDir]() { self->copyItem(itemPath, isDir != FALSE); });
+    addItem(_("Copy"), [self, itemPath, isDir]() { self->copyItem(itemPath, isDir != FALSE); });
     if (canPaste) {
-        addItem("Coller", [self, targetDir]() { self->pasteIntoDirectory(targetDir); });
+        addItem(_("Paste"), [self, targetDir]() { self->pasteIntoDirectory(targetDir); });
     }
-    addItem("Renommer…", [self, itemPath]() { self->promptRenameItem(itemPath); });
-    addItem("Ouvrir dans l'explorateur", [itemPath, isDir]() {
+    addItem(_("Rename..."), [self, itemPath]() { self->promptRenameItem(itemPath); });
+    addItem(_("Reveal in File Explorer"), [itemPath, isDir]() {
         fs::path folder = isDir ? itemPath : itemPath.parent_path();
         if (gchar* uri = g_filename_to_uri(toUtf8(folder).c_str(), nullptr, nullptr)) {
             g_app_info_launch_default_for_uri(uri, nullptr, nullptr);
@@ -956,7 +967,7 @@ gboolean SersifProjectsSidebarPage::onTreeButtonPress(GtkWidget* widget, GdkEven
         }
     });
     gtk_menu_shell_append(GTK_MENU_SHELL(menu), gtk_separator_menu_item_new());
-    addItem("Supprimer", [self, itemPath, isDir]() { self->promptDeleteItem(itemPath, isDir != FALSE); });
+    addItem(_("Delete"), [self, itemPath, isDir]() { self->promptDeleteItem(itemPath, isDir != FALSE); });
 
     gtk_widget_show_all(menu);
     gtk_menu_popup_at_pointer(GTK_MENU(menu), reinterpret_cast<GdkEvent*>(event));

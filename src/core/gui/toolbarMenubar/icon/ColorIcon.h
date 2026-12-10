@@ -4,7 +4,7 @@
  * Icon for color buttons
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -36,6 +36,6 @@ GtkWidget* newColorWheelGtkImage(Color activeColor, int size = 20);
 /**
  * @brief Create a new GdkPixbuf* with preview color
  */
-xoj::util::GObjectSPtr<GdkPixbuf> newGdkPixbuf(Color color, int size = 22, bool circle = true,
+srb::util::GObjectSPtr<GdkPixbuf> newGdkPixbuf(Color color, int size = 22, bool circle = true,
                                                std::optional<Color> secondaryColor = std::nullopt);
 };  // namespace ColorIcon

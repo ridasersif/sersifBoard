@@ -7,7 +7,7 @@
 
 #include "util/PlaceholderString.h"  // for PlaceholderString
 #include "util/StringUtils.h"        // for char_cast
-#include "util/XojMsgBox.h"          // for XojMsgBox
+#include "util/SrbMsgBox.h"          // for SrbMsgBox
 #include "util/i18n.h"               // for FS, _F
 
 #include "GladeSearchpath.h"  // for GladeSearchpath
@@ -19,7 +19,7 @@ GladeGui::GladeGui(GladeSearchpath* gladeSearchPath, const std::string& glade, c
     auto filepath = this->gladeSearchPath->findFile("", glade);
 
     GError* error = nullptr;
-    builder.reset(gtk_builder_new(), xoj::util::adopt);
+    builder.reset(gtk_builder_new(), srb::util::adopt);
 
     if (!gtk_builder_add_from_file(builder.get(), char_cast(filepath.u8string().c_str()), &error)) {
         std::string msg = FS(_F("Error loading glade file \"{1}\" (try to load \"{2}\")") % glade %
@@ -30,7 +30,7 @@ GladeGui::GladeGui(GladeSearchpath* gladeSearchPath, const std::string& glade, c
             msg += error->message;
             g_error_free(error);
         }
-        XojMsgBox::showErrorAndQuit(msg, -1);
+        SrbMsgBox::showErrorAndQuit(msg, -1);
     }
 
     this->window = get(mainWnd);

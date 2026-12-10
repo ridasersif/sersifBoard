@@ -4,7 +4,7 @@
  * Displays a TexImage Element
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -15,7 +15,7 @@
 
 class TexImage;
 
-class xoj::view::TexImageView: public xoj::view::ElementView {
+class srb::view::TexImageView: public srb::view::ElementView {
 public:
     TexImageView(const TexImage* texImage);
     virtual ~TexImageView();

@@ -11,7 +11,7 @@
 
 #include "filesystem.h"
 
-namespace xoj::util {
+namespace srb::util {
 template <std::input_iterator InputIterator, std::sentinel_for<InputIterator> InputSentinel>
 struct utf8_view: std::ranges::view_interface<utf8_view<InputIterator, InputSentinel>> {
     struct SentinelImpl {
@@ -178,4 +178,4 @@ static_assert(utf8_view{sv.data(), CharSentinelClass<char>{}}.str() == u8"Hello,
 static_assert((us | utf8).str() == u8"ℏⓔℓlơ");
 #endif
 };  // namespace
-};  // namespace xoj::util
+};  // namespace srb::util

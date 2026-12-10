@@ -6,7 +6,7 @@
 #include "model/Document.h"
 #include "model/Element.h"    // for Element
 #include "model/PageRef.h"    // for PageRef
-#include "model/XojPage.h"    // for XojPage
+#include "model/SrbPage.h"    // for SrbPage
 #include "undo/UndoAction.h"  // for UndoAction
 #include "util/Range.h"       // for Range
 #include "util/i18n.h"        // for _
@@ -51,7 +51,7 @@ void RotateUndoAction::applyRotation(double rotation, Document* doc) {
 
     doc->unlock();
 
-    xoj_assert(!r.empty());
+    srb_assert(!r.empty());
     this->page->fireRangeChanged(r);
 }
 

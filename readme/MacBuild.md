@@ -1,6 +1,8 @@
-# MacOS Build (.app)
+# macOS Build (`.app`) — Sersif Board
 
-This file describes how to build and run Sersif Board and package Sersif Board into a `.app` bundle.
+**Copyright © 2026 Rida Sersif — Developed by Rida Sersif in 2026 (Sersif Académie, GNU GPLv2+)**
+
+This file describes how to build and run **Sersif Board** and package it into a macOS `.app` bundle.
 
 If you are only interested in building and running Sersif Board for local development, see
 the below sections on the dependency setup for Homebrew.
@@ -35,8 +37,8 @@ brew install cmake ninja pkg-config gtk+3 poppler librsvg adwaita-icon-theme lib
 
 ### Build Sersif Board:
 ````sh
-git clone http://github.com/xournalpp/xournalpp.git
-cd xournalpp
+git clone <sersif-board-repository-url> sersif-board
+cd sersif-board
 mkdir build
 cd build
 cmake .. -GNinja -DCMAKE_INSTALL_PREFIX=inst
@@ -48,11 +50,11 @@ ninja install
 
 From the build folder run:
 ```sh
-inst/bin/xournalpp
+inst/bin/SersifBoard
 ```
-or using the wrapper (in the development version):
+or using the wrapper:
 ```sh
-inst/bin/xournalpp-wrapper
+inst/bin/SersifBoard-wrapper
 ```
 
 ### Using plugins with LuaGObject:
@@ -144,7 +146,7 @@ Make sure you are in the home directory for this step.
 
 jhbuild uses "modulesets" to define what dependencies to use for its builds.
 The Sersif Board macOS build defines its own moduleset (in
-`mac-setup/xournalpp.modules`) that can be used to build Sersif Board dependencies
+`mac-setup/sersifboard.modules`) that can be used to build Sersif Board dependencies
 that are not already included in the `gtk-osx` project.
 
 First, clone the gtk-osx repository:
@@ -215,24 +217,24 @@ jhbuild build meta-gtk-osx-gtk3 gtksourceview3
 
 ### Step 4: Clone the Sersif Board code
 
-If you haven't already, you'll need to clone the Sersif Board code in order to
+If you haven't already, clone the Sersif Board repository in order to
 compile it and its dependencies from source:
 
 ```sh
-git clone http://github.com/xournalpp/xournalpp.git
+git clone <sersif-board-repository-url> sersif-board
 ```
 
 ### Step 5: Build required dependencies not in gtk-osx
 
 Some other dependencies are not provided by gtk-osx.
-We provide a jhbuild moduleset that defines how these dependencies will be
+Sersif Board provides a jhbuild moduleset that defines how these dependencies are
 downloaded and built.
 
 To build them, run the following command in the `mac-setup` folder of the
-`xournalpp` repository you just cloned:
+`sersif-board` repository you just cloned:
 
 ```sh
-jhbuild -m xournalpp.modules build meta-xournalpp-deps
+jhbuild -m sersifboard.modules build meta-sersifboard-deps
 ```
 
 ### Last step: build Sersif Board and package it as .app

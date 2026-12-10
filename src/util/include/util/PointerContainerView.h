@@ -5,7 +5,7 @@
  * Such a view is not allowed to modify the pointed objects.
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -18,7 +18,7 @@
 #include "util/ViewIteratorBase.h"
 #include "util/safe_casts.h"
 
-namespace xoj::util {
+namespace srb::util {
 template <typename container_type>
 class PointerContainerView {
 public:
@@ -89,4 +89,4 @@ static_assert(std::is_same_v<PointerContainerView<std::vector<std::unique_ptr<in
 static_assert(std::is_same_v<PointerContainerView<std::vector<std::unique_ptr<const int>>>::value_type, const int*>);
 static_assert(std::is_same_v<PointerContainerView<std::vector<std::shared_ptr<int>>>::value_type, const int*>);
 static_assert(std::is_same_v<PointerContainerView<std::vector<std::shared_ptr<const int>>>::value_type, const int*>);
-}  // namespace xoj::util
+}  // namespace srb::util

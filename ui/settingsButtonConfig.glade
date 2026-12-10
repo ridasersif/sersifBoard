@@ -137,7 +137,6 @@
             <items>
               <item translatable="yes">Eraser Type - don't change</item>
               <item translatable="yes">Standard</item>
-              <item translatable="yes">Whiteout</item>
               <item translatable="yes">Delete stroke</item>
             </items>
           </object>

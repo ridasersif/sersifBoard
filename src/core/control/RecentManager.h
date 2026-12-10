@@ -4,7 +4,7 @@
  * The recent opened files
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -25,7 +25,9 @@ class Control;
  * @brief Handles the GtkMenu displaying the recent files
  */
 namespace RecentManager {
-constexpr auto const* MIME = "application/x-xoj";
+constexpr auto const* MIME = "application/x-srb";
+constexpr auto const* MIME_XOPP = "application/x-xopp";
+constexpr auto const* MIME_XOJ = "application/x-xoj";
 constexpr auto const* MIME_PDF = "application/x-pdf";
 constexpr auto const* GROUP = "sersif-board";
 constexpr int MAX_RECENT = 10;
@@ -50,9 +52,9 @@ public:
     constexpr static auto ref = [](GtkRecentInfo* p) { return gtk_recent_info_ref(p); };
     constexpr static auto unref = [](GtkRecentInfo* p) { gtk_recent_info_unref(p); };
     // Todo(cpp20): replace with std:identity()
-    constexpr static auto adopt = xoj::util::specialization::identity<GtkRecentInfo>;
+    constexpr static auto adopt = srb::util::specialization::identity<GtkRecentInfo>;
 };
-using GtkRecentInfoSPtr = xoj::util::CLibrariesSPtr<GtkRecentInfo, GtkRecentInfoHandler>;
+using GtkRecentInfoSPtr = srb::util::CLibrariesSPtr<GtkRecentInfo, GtkRecentInfoHandler>;
 
 /**
  * Returns the most recent xoj item from the underlying GtkRecentManager

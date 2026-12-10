@@ -4,7 +4,7 @@
  * Submenu for toolbar selection
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -32,7 +32,7 @@ public:
     void addToMenubar(Menubar& menubar) override;
 
 private:
-    xoj::util::GObjectSPtr<GMenu> stockConfigurationsSection;
-    xoj::util::GObjectSPtr<GMenu> customConfigurationsSection;
-    xoj::util::GObjectSPtr<GSimpleAction> gAction;
+    srb::util::GObjectSPtr<GMenu> stockConfigurationsSection;
+    srb::util::GObjectSPtr<GMenu> customConfigurationsSection;
+    srb::util::GObjectSPtr<GSimpleAction> gAction;
 };

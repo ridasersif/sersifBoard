@@ -7,8 +7,8 @@
 #include "control/Control.h"               // for Control
 #include "control/jobs/BaseExportJob.h"    // for BaseExportJob
 #include "model/Document.h"                // for Document
-#include "pdf/base/XojPdfExport.h"         // for XojPdfExport
-#include "pdf/base/XojPdfExportFactory.h"  // for XojPdfExportFactory
+#include "pdf/base/SrbPdfExport.h"         // for SrbPdfExport
+#include "pdf/base/SrbPdfExportFactory.h"  // for SrbPdfExportFactory
 #include "undo/UndoRedoHandler.h"          // for UndoRedoHandler
 #include "util/PathUtil.h"                 // for clearExtensions
 #include "util/Util.h"                     // for execInUiThread
@@ -24,7 +24,7 @@ void PdfExportJob::run() {
     Document* doc = control->getDocument();
 
     doc->lock_shared();
-    std::unique_ptr<XojPdfExport> pdfe = XojPdfExportFactory::createExport(doc, control);
+    std::unique_ptr<SrbPdfExport> pdfe = SrbPdfExportFactory::createExport(doc, control);
     doc->unlock_shared();
 
     if (testFilepath(this->filepath)) {

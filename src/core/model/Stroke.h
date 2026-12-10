@@ -4,7 +4,7 @@
  * A stroke on the document
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -188,7 +188,7 @@ public:
     bool hasPressure() const;
     double getAvgPressure() const;
 
-    const xoj::util::Point<double>& getOrigin() const override;
+    const srb::util::Point<double>& getOrigin() const override;
 
     void move(double dx, double dy) override;
     void scale(double x0, double y0, double fx, double fy, double rotation, bool restoreLineWidth) override;

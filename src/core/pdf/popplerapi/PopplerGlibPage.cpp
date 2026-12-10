@@ -9,9 +9,9 @@
 #include <poppler-page.h>  // for _PopplerRectangle, _PopplerLin...
 #include <poppler.h>       // for PopplerRectangle, g_object_ref
 
-#include "pdf/base/XojPdfAction.h"     // for XojPdfAction
-#include "pdf/base/XojPdfPage.h"       // for XojPdfRectangle, XojPdfPage::Link
-#include "util/Assert.h"               // for xoj_assert
+#include "pdf/base/SrbPdfAction.h"     // for SrbPdfAction
+#include "pdf/base/SrbPdfPage.h"       // for SrbPdfRectangle, SrbPdfPage::Link
+#include "util/Assert.h"               // for srb_assert
 #include "util/GListView.h"            // for GListView, GListView<>::GListV...
 #include "util/raii/CLibrariesSPtr.h"  // for adopt
 #include "util/raii/CairoWrappers.h"   // for CairoRegionSPtr
@@ -97,8 +97,8 @@ auto PopplerGlibPage::getPageLabel() const -> std::string {
     return cpp_label;
 }
 
-auto PopplerGlibPage::findText(const std::string& text) -> std::vector<XojPdfRectangle> {
-    std::vector<XojPdfRectangle> findings;
+auto PopplerGlibPage::findText(const std::string& text) -> std::vector<SrbPdfRectangle> {
+    std::vector<SrbPdfRectangle> findings;
 
     double height = getHeight();
     GList* matches = poppler_page_find_text(page, text.c_str());
@@ -111,32 +111,32 @@ auto PopplerGlibPage::findText(const std::string& text) -> std::vector<XojPdfRec
     return findings;
 }
 
-auto getPopplerSelectionStyle(XojPdfPageSelectionStyle style) -> PopplerSelectionStyle {
+auto getPopplerSelectionStyle(SrbPdfPageSelectionStyle style) -> PopplerSelectionStyle {
     switch (style) {
-        case XojPdfPageSelectionStyle::Word:
+        case SrbPdfPageSelectionStyle::Word:
             return POPPLER_SELECTION_WORD;
-        case XojPdfPageSelectionStyle::Line:
+        case SrbPdfPageSelectionStyle::Line:
             return POPPLER_SELECTION_LINE;
-        case XojPdfPageSelectionStyle::Linear:
-        case XojPdfPageSelectionStyle::Area:
+        case SrbPdfPageSelectionStyle::Linear:
+        case SrbPdfPageSelectionStyle::Area:
             return POPPLER_SELECTION_GLYPH;
         default:
-            xoj_assert_message(false, "unimplemented");
+            srb_assert_message(false, "unimplemented");
     }
     return POPPLER_SELECTION_GLYPH;
 }
 
-auto PopplerGlibPage::selectText(const XojPdfRectangle& rect, XojPdfPageSelectionStyle style) -> std::string {
+auto PopplerGlibPage::selectText(const SrbPdfRectangle& rect, SrbPdfPageSelectionStyle style) -> std::string {
     PopplerRectangle pRect = {rect.x1, rect.y1, rect.x2, rect.y2};
     const auto pStyle = getPopplerSelectionStyle(style);
-    if (style == XojPdfPageSelectionStyle::Area) {
+    if (style == SrbPdfPageSelectionStyle::Area) {
         PopplerRectangle* rectArray = nullptr;
         guint numRects = 0;
         if (!poppler_page_get_text_layout_for_area(this->page, &pRect, &rectArray, &numRects)) {
             return "";
         }
         char* textBytes = poppler_page_get_text_for_area(page, &pRect);
-        xoj_assert(textBytes);
+        srb_assert(textBytes);
 
         double y = rectArray[0].y2;
         std::ostringstream ss;
@@ -179,11 +179,11 @@ auto PopplerGlibPage::selectText(const XojPdfRectangle& rect, XojPdfPageSelectio
     }
 }
 
-auto PopplerGlibPage::selectTextRegion(const XojPdfRectangle& rect, XojPdfPageSelectionStyle style) -> cairo_region_t* {
+auto PopplerGlibPage::selectTextRegion(const SrbPdfRectangle& rect, SrbPdfPageSelectionStyle style) -> cairo_region_t* {
     PopplerRectangle pRect = {rect.x1, rect.y1, rect.x2, rect.y2};
     const auto pStyle = getPopplerSelectionStyle(style);
     // The computed region is technically wrong for
-    // XojPdfPageSelectionStyle::Area, but there is no selection preview with
+    // SrbPdfPageSelectionStyle::Area, but there is no selection preview with
     // area select.
     cairo_region_t* region = poppler_page_get_selected_region(page, 1.0, pStyle, &pRect);
     return region;
@@ -195,9 +195,9 @@ cairo_rectangle_int_t cairoRectFromDouble(double x1, double y1, double width, do
 }
 }  // namespace
 
-auto PopplerGlibPage::selectTextLines(const XojPdfRectangle& selectRect, XojPdfPageSelectionStyle style)
+auto PopplerGlibPage::selectTextLines(const SrbPdfRectangle& selectRect, SrbPdfPageSelectionStyle style)
         -> TextSelection {
-    std::vector<XojPdfRectangle> textRects;
+    std::vector<SrbPdfRectangle> textRects;
 
     // The selection rectangle may be "improper" by having x2 <= x1 or y1 <= y2 (e.g., if user
     // selects from right to left or from bottom to top). This is incompatible with cairo, so
@@ -207,22 +207,22 @@ auto PopplerGlibPage::selectTextLines(const XojPdfRectangle& selectRect, XojPdfP
 
     PopplerRectangle* rectArray = nullptr;
     guint numRects = 0;
-    if (style == XojPdfPageSelectionStyle::Area) {
+    if (style == SrbPdfPageSelectionStyle::Area) {
         // We always want to select in the "proper" rectangle.
         PopplerRectangle area{rect.x1, rect.y1, rect.x2, rect.y2};
         if (!poppler_page_get_text_layout_for_area(this->page, &area, &rectArray, &numRects)) {
-            return {xoj::util::CairoRegionSPtr(cairo_region_create(), xoj::util::adopt), textRects};
+            return {srb::util::CairoRegionSPtr(cairo_region_create(), srb::util::adopt), textRects};
         }
     } else {
         if (!poppler_page_get_text_layout(this->page, &rectArray, &numRects)) {
-            return {xoj::util::CairoRegionSPtr(cairo_region_create(), xoj::util::adopt), textRects};
+            return {srb::util::CairoRegionSPtr(cairo_region_create(), srb::util::adopt), textRects};
         }
     }
 
     // construct the region later for area selection, but use poppler's region
     // for other selection styles
     cairo_region_t* region = nullptr;
-    if (style != XojPdfPageSelectionStyle::Area) {
+    if (style != SrbPdfPageSelectionStyle::Area) {
         // do not use the "proper" rectangle here as it may be different from the actual selection.
         region = selectTextRegion(selectRect, style);
     }
@@ -233,7 +233,7 @@ auto PopplerGlibPage::selectTextLines(const XojPdfRectangle& selectRect, XojPdfP
     };
 
     PopplerRectangle prevRect = rectArray[0];
-    if (style == XojPdfPageSelectionStyle::Area) {
+    if (style == SrbPdfPageSelectionStyle::Area) {
         // helper to add only those rectangles that have nonempty intersection with the selected area
         const auto addTextRectsInArea = [&](const PopplerRectangle& r) {
             auto x1 = std::max(rect.x1, r.x1);
@@ -269,7 +269,7 @@ auto PopplerGlibPage::selectTextLines(const XojPdfRectangle& selectRect, XojPdfP
         addTextRectsInArea(prevRect);
 
         region = cairo_region_create();
-        for (const XojPdfRectangle& r: textRects) {
+        for (const SrbPdfRectangle& r: textRects) {
             const auto x1 = std::min(r.x1, r.x2);
             const auto x2 = std::max(r.x1, r.x2);
             const auto y1 = std::min(r.y1, r.y2);
@@ -308,8 +308,8 @@ auto PopplerGlibPage::selectTextLines(const XojPdfRectangle& selectRect, XojPdfP
         addTextRectsInRegion(prevRect);
     }
 
-    xoj_assert(region);
-    return {xoj::util::CairoRegionSPtr(region, xoj::util::adopt), textRects};
+    srb_assert(region);
+    return {srb::util::CairoRegionSPtr(region, srb::util::adopt), textRects};
 }
 
 auto PopplerGlibPage::getLinks() -> std::vector<Link> {
@@ -321,7 +321,7 @@ auto PopplerGlibPage::getLinks() -> std::vector<Link> {
         const auto& link = *static_cast<PopplerLinkMapping*>(l->data);
 
         if (link.action) {
-            XojPdfRectangle rect{link.area.x1, height - link.area.y2, link.area.x2, height - link.area.y1};
+            SrbPdfRectangle rect{link.area.x1, height - link.area.y2, link.area.x2, height - link.area.y1};
             results.emplace_back(Link{rect, std::make_unique<PopplerGlibAction>(link.action, document)});
         }
     }

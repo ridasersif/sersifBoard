@@ -4,7 +4,7 @@
  * Class for transparent backgrounds (checkerboard pattern)
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -17,7 +17,7 @@
 
 #include "BackgroundView.h"  // for BackgroundView
 
-namespace xoj::view {
+namespace srb::view {
 class TransparentCheckerboardBackgroundView: public BackgroundView {
 public:
     TransparentCheckerboardBackgroundView(double pageWidth, double pageHeight);
@@ -34,4 +34,4 @@ protected:
     static constexpr Color DARK_GREY{Colors::gray};
     static constexpr Color LIGHT_GREY{Colors::silver};
 };
-};  // namespace xoj::view
+};  // namespace srb::view

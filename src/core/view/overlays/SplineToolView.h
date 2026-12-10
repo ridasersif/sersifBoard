@@ -4,7 +4,7 @@
  * View active spline tool
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -24,13 +24,13 @@ class OverlayBase;
 class Range;
 class ZoomControl;
 
-namespace xoj::view {
+namespace srb::view {
 class Repaintable;
 
 class SplineToolView:
         public BaseShapeOrSplineToolView,
         public ZoomListener,
-        public xoj::util::Listener<SplineToolView> {
+        public srb::util::Listener<SplineToolView> {
 
 public:
     SplineToolView(const SplineHandler* splineHandler, Repaintable* parent);
@@ -76,4 +76,4 @@ public:
     static constexpr Color TANGENT_VECTOR_COLOR = Colors::lawngreen;
     static constexpr Color DYNAMIC_OBJECTS_COLOR = Colors::gray;
 };
-};  // namespace xoj::view
+};  // namespace srb::view

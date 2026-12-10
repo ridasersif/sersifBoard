@@ -7,7 +7,7 @@
 #include <glib.h>  // for g_message
 
 #include "model/Layer.h"                     // for Layer
-#include "model/XojPage.h"                   // for XojPage
+#include "model/SrbPage.h"                   // for SrbPage
 #include "view/DebugShowRepaintBounds.h"     // for IF_DEBUG_REPAINT
 #include "view/View.h"                       // for EditionTreatment, NORMAL...
 #include "view/background/BackgroundView.h"  // for BackgroundFlags, Backgro...
@@ -61,23 +61,23 @@ void DocumentView::finializeDrawing() {
 /**
  * Draw the background
  */
-void DocumentView::drawBackground(xoj::view::BackgroundFlags bgFlags) const {
-    auto bgView = xoj::view::BackgroundView::createForPage(page, bgFlags, pdfCache);
+void DocumentView::drawBackground(srb::view::BackgroundFlags bgFlags) const {
+    auto bgView = srb::view::BackgroundView::createForPage(page, bgFlags, pdfCache);
     bgView->draw(cr);
 }
 
 void DocumentView::drawPage(ConstPageRef page, cairo_t* cr, bool dontRenderEditingStroke,
-                            xoj::view::BackgroundFlags flags) {
+                            srb::view::BackgroundFlags flags) {
     initDrawing(page, cr, dontRenderEditingStroke);
 
     drawBackground(flags);
 
-    xoj::view::Context context{cr, (xoj::view::NonAudioTreatment)this->markAudioStroke,
-                               (xoj::view::EditionTreatment) !this->dontRenderEditingStroke, xoj::view::NORMAL_COLOR,
+    srb::view::Context context{cr, (srb::view::NonAudioTreatment)this->markAudioStroke,
+                               (srb::view::EditionTreatment) !this->dontRenderEditingStroke, srb::view::NORMAL_COLOR,
                                page->getHighlighterOperator()};
     for (const Layer* layer: page->getLayersView()) {
         if (layer->isVisible()) {
-            xoj::view::LayerView layerView(layer);
+            srb::view::LayerView layerView(layer);
             layerView.draw(context);
         }
     }
@@ -87,7 +87,7 @@ void DocumentView::drawPage(ConstPageRef page, cairo_t* cr, bool dontRenderEditi
 
 
 void DocumentView::drawLayersOfPage(const LayerRangeVector& layerRange, ConstPageRef page, cairo_t* cr,
-                                    bool dontRenderEditingStroke, xoj::view::BackgroundFlags flags) {
+                                    bool dontRenderEditingStroke, srb::view::BackgroundFlags flags) {
     initDrawing(page, cr, dontRenderEditingStroke);
 
     drawBackground(flags);
@@ -105,11 +105,11 @@ void DocumentView::drawLayersOfPage(const LayerRangeVector& layerRange, ConstPag
         }
     }
 
-    xoj::view::Context context{cr, (xoj::view::NonAudioTreatment)this->markAudioStroke,
-                               (xoj::view::EditionTreatment) !this->dontRenderEditingStroke, xoj::view::NORMAL_COLOR,
+    srb::view::Context context{cr, (srb::view::NonAudioTreatment)this->markAudioStroke,
+                               (srb::view::EditionTreatment) !this->dontRenderEditingStroke, srb::view::NORMAL_COLOR,
                                page->getHighlighterOperator()};
     for (auto&& [_, l]: visibleLayers) {
-        xoj::view::LayerView layerView(l);
+        srb::view::LayerView layerView(l);
         layerView.draw(context);
     }
 

@@ -7,7 +7,7 @@
 #include "view/Repaintable.h"
 #include "view/StrokeViewHelper.h"
 
-using namespace xoj::view;
+using namespace srb::view;
 
 ShapeToolView::ShapeToolView(const BaseShapeHandler* toolHandler, Repaintable* parent):
         BaseShapeOrSplineToolView(toolHandler, parent), toolHandler(toolHandler) {
@@ -24,7 +24,7 @@ void ShapeToolView::draw(cairo_t* cr) const {
         return;
     }
 
-    xoj::util::CairoSaveGuard saveGuard(cr);  // cairo_save
+    srb::util::CairoSaveGuard saveGuard(cr);  // cairo_save
 
     cairo_t* effCr = this->prepareContext(cr);
 

@@ -4,7 +4,7 @@
  * A point of a stroke
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -13,16 +13,16 @@
 
 #include "util/Point.h"
 
-namespace xoj::util {
+namespace srb::util {
 template <class T>
 class Rectangle;
-}  // namespace xoj::util
+}  // namespace srb::util
 
 /**
  * @class Point
  * @brief Representation of a point.
  */
-class Point: private xoj::util::Point<double> {
+class Point: private srb::util::Point<double> {
 public:
     Point() = default;
     ~Point() = default;
@@ -82,23 +82,23 @@ public:
      * @param rect The rectangle
      * @return True if the point is in rectangle, false otherwise
      */
-    bool isInside(const xoj::util::Rectangle<double>& rect) const;
+    bool isInside(const srb::util::Rectangle<double>& rect) const;
 
     /**
      * @brief Get the position of the point
      */
-    inline const xoj::util::Point<double>& getPosition() const { return *this; }
+    inline const srb::util::Point<double>& getPosition() const { return *this; }
 
 public:
     /**
      * @brief Private storage for x coordinate.
      */
-    using xoj::util::Point<double>::x;
+    using srb::util::Point<double>::x;
 
     /**
      * @brief Private storage for y coordinate.
      */
-    using xoj::util::Point<double>::y;
+    using srb::util::Point<double>::y;
 
     /**
      * @brief Private storage for pressure.

@@ -9,20 +9,20 @@
 #include "util/serializing/ObjectInputStream.h"   // for ObjectInputStream
 #include "util/serializing/ObjectOutputStream.h"  // for ObjectOutputStream
 
-XojFont::XojFont(std::string name, double size) {
+SrbFont::SrbFont(std::string name, double size) {
     setName(std::move(name));
     setSize(size);
 }
 
-auto XojFont::getName() const -> const std::string& { return this->name; }
+auto SrbFont::getName() const -> const std::string& { return this->name; }
 
-void XojFont::setName(std::string name) { this->name = std::move(name); }
+void SrbFont::setName(std::string name) { this->name = std::move(name); }
 
-auto XojFont::getSize() const -> double { return size; }
+auto SrbFont::getSize() const -> double { return size; }
 
-void XojFont::setSize(double size) { this->size = size; }
+void SrbFont::setSize(double size) { this->size = size; }
 
-XojFont::XojFont(const char* description) {
+SrbFont::SrbFont(const char* description) {
     // See https://stackoverflow.com/questions/44949784/c-regex-which-group-matched for
     // a good overview of regular expressions in C++.
     std::regex pangoFontDescriptionRegex{"^(.*) (\\d+[.]?\\d*)$"};
@@ -43,16 +43,16 @@ XojFont::XojFont(const char* description) {
     }
 }
 
-XojFont& XojFont::operator=(const std::string& description) { return *this = XojFont(description.c_str()); }
+SrbFont& SrbFont::operator=(const std::string& description) { return *this = SrbFont(description.c_str()); }
 
-auto XojFont::asString() const -> std::string {
+auto SrbFont::asString() const -> std::string {
     auto result = serdes_stream<std::stringstream>();
     result << getName() << " " << getSize();
 
     return result.str();
 }
 
-void XojFont::serialize(ObjectOutputStream& out) const {
+void SrbFont::serialize(ObjectOutputStream& out) const {
     out.writeObject("XojFont");
 
     out.writeString(this->name);
@@ -61,7 +61,7 @@ void XojFont::serialize(ObjectOutputStream& out) const {
     out.endObject();
 }
 
-void XojFont::readSerialized(ObjectInputStream& in) {
+void SrbFont::readSerialized(ObjectInputStream& in) {
     in.readObject("XojFont");
 
     this->name = in.readString();

@@ -44,7 +44,7 @@ auto ToolbarEntry::removeItemById(int id) -> bool {
 }
 
 auto ToolbarEntry::insertItem(std::string item, int position) -> int {
-    xoj_assert(position >= 0);
+    srb_assert(position >= 0);
     if (position >= static_cast<int>(entries.size())) {
         return entries.emplace_back(std::move(item)).getId();
     }

@@ -4,7 +4,7 @@
  * Vertical Space tool
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -32,16 +32,16 @@ struct KeyEvent;
 
 using ElementPtr = std::unique_ptr<Element>;
 
-namespace xoj::view {
+namespace srb::view {
 class OverlayView;
 class Repaintable;
 class VerticalToolView;
-};  // namespace xoj::view
+};  // namespace srb::view
 
-namespace xoj::util {
+namespace srb::util {
 template <class T>
 class DispatchPool;
-};  // namespace xoj::util
+};  // namespace srb::util
 
 /**
  * Handler class for the Vertical Spacing tool.
@@ -69,8 +69,8 @@ public:
 
     void forEachElement(std::function<void(const Element*)> f) const override;
 
-    auto createView(xoj::view::Repaintable* parent, ZoomControl* zoomControl, const Settings* settings) const
-            -> std::unique_ptr<xoj::view::OverlayView>;
+    auto createView(srb::view::Repaintable* parent, ZoomControl* zoomControl, const Settings* settings) const
+            -> std::unique_ptr<srb::view::OverlayView>;
 
     enum class Side {
         /** elements above the reference line */
@@ -84,7 +84,7 @@ public:
     inline Side getSide() const { return spacingSide; }
     double getPageWidth() const;
 
-    inline auto getViewPool() const -> std::shared_ptr<xoj::util::DispatchPool<xoj::view::VerticalToolView>> {
+    inline auto getViewPool() const -> std::shared_ptr<srb::util::DispatchPool<srb::view::VerticalToolView>> {
         return viewPool;
     }
 
@@ -131,5 +131,5 @@ private:
      */
     SnapToGridInputHandler snappingHandler;
 
-    std::shared_ptr<xoj::util::DispatchPool<xoj::view::VerticalToolView>> viewPool;
+    std::shared_ptr<srb::util::DispatchPool<srb::view::VerticalToolView>> viewPool;
 };

@@ -17,7 +17,7 @@ class GladeSearchpath;
 constexpr auto UI_FILE = "exportSettings.glade";
 constexpr auto UI_DIALOG_NAME = "exportDialog";
 
-using namespace xoj::popup;
+using namespace srb::popup;
 
 static ExportFormat readFormat(GtkComboBox* cb) {
     const char* id = gtk_combo_box_get_active_id(cb);

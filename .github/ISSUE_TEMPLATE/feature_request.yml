@@ -1,23 +1,24 @@
+# Sersif Board — Copyright (C) 2026 Rida Sersif (Sersif Académie, GNU GPLv2+)
 name: Feature Request
-description: Suggest an idea for Xournal+.
+description: Suggest an idea or improvement for Sersif Board (developed by Rida Sersif, 2026).
 labels: enhancement
 body:
   - type: textarea
     attributes:
       label: Is Your Feature Request Related to a Problem?
-      description: A clear and concise description of what your problem is.
-      placeholder: Ex. I'm always frustrated when...
+      description: A clear and concise description of the workflow or problem you are trying to solve.
+      placeholder: Ex. While teaching with Sersif Board, it would help if...
   - type: textarea
     attributes:
       label: Feature Description
-      description: A clear and concise description of the feature that you would propose.
+      description: A clear and concise description of the feature you propose for Sersif Board.
     validations:
       required: true
   - type: textarea
     attributes:
       label: Alternative Solutions
-      description: Add any alternative solutions that you may have considered here.
+      description: Add any alternative solutions or workarounds you have considered.
   - type: textarea
     attributes:
       label: Additional Context
-      description: Add any other contextual information for the problem here.
+      description: Add any mockups, screenshots, or additional context for your feature request.

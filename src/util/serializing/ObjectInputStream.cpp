@@ -53,7 +53,7 @@ auto ObjectInputStream::read(std::stringstream stream, size_t length) -> bool {
     try {
         std::string version = readString();
         if (version != XML_VERSION_STR) {
-            g_warning("ObjectInputStream version mismatch... two different Xournal versions running? (%s / %s)",
+            g_warning("ObjectInputStream version mismatch... two different Sersif Board versions running? (%s / %s)",
                       version.c_str(), XML_VERSION_STR);
             return false;
         }

@@ -148,8 +148,6 @@ list(APPEND pkg-module-spec "gthread-2.0 >= 2.4.0")
 list(APPEND pkg-module-spec "libxml-2.0 >= 2.0.0")
 list(APPEND pkg-module-spec "libzip >= 1.0.1")
 list(APPEND pkg-module-spec "librsvg-2.0 >= 2.46")
-list(APPEND pkg-module-spec "libcurl")
-list(APPEND pkg-module-spec "jsoncpp")
 
 # Profiling
 option (ENABLE_PROFILING "Link with gperftools" OFF)
@@ -285,7 +283,7 @@ target_compile_definitions(external_modules INTERFACE
 target_link_options(external_modules INTERFACE
         $<$<AND:$<NOT:$<PLATFORM_ID:Windows>>,$<OR:$<CXX_COMPILER_ID:Clang>,$<CXX_COMPILER_ID:GNU>>>:-rdynamic>
         )
-add_library(xoj::external_modules ALIAS external_modules)
+add_library(srb::external_modules ALIAS external_modules)
 
 ## Additional features ##
 
@@ -299,7 +297,7 @@ configure_file(
 
 # Development options
 option(DEV_CALL_LOG "Call log" OFF)
-add_compile_definitions(G_LOG_DOMAIN="xopp")
+add_compile_definitions(G_LOG_DOMAIN="srb")
 
 # Debug options
 option(DEBUG_INPUT "Input debugging, e.g. eraser events etc" OFF)
@@ -318,7 +316,7 @@ mark_as_advanced(FORCE
 # Advanced development config
 set(DEV_TOOLBAR_CONFIG "toolbar.ini" CACHE STRING "Toolbar config file name")
 set(DEV_SETTINGS_XML_FILE "settings.xml" CACHE STRING "Settings file name")
-set(DEV_DEFAULT_PALETTE_FILE "xournal.gpl" CACHE STRING "Default Color Palette")
+set(DEV_DEFAULT_PALETTE_FILE "sersif-board.gpl" CACHE STRING "Default Color Palette")
 set(DEV_PRINT_CONFIG_FILE "print-config.ini" CACHE STRING "Print config file name")
 set(DEV_METADATA_FILE "metadata.ini" CACHE STRING "Metadata file name")
 set(DEV_ERRORLOG_DIR "errorlogs" CACHE STRING "Directory where errorlogfiles will be placed")
@@ -355,8 +353,8 @@ configure_file(
         ESCAPE_QUOTES @ONLY
 )
 
-option(xournalpp_LINT "enable lint (clang-tidy) target" OFF)
-if (xournalpp_LINT)
+option(sersif_board_LINT "enable lint (clang-tidy) target" OFF)
+if (sersif_board_LINT)
     include(clang-tidy)
 endif ()
 
@@ -364,7 +362,7 @@ endif ()
 add_subdirectory(src)
 
 ## Tests ##
-option (ENABLE_GTEST "Enable gtest build for xournalpp application" OFF)
+option (ENABLE_GTEST "Enable gtest build for sersif-board application" OFF)
 if (ENABLE_GTEST)
   enable_testing()
   add_subdirectory (test ${CMAKE_BINARY_DIR}/test EXCLUDE_FROM_ALL)
@@ -403,11 +401,13 @@ if (${INSTALL_DESKTOP_FILES})
     # Install icons
     install(FILES ui/pixmaps/ma.sersifacademie.sersifboard.svg
             DESTINATION share/icons/hicolor/scalable/apps)
+    install(FILES ui/pixmaps/application-x-srb.svg
+            DESTINATION share/icons/hicolor/scalable/mimetypes/)
+    install(FILES ui/pixmaps/gnome-mime-application-x-srb.svg
+            DESTINATION share/icons/hicolor/scalable/mimetypes/)
     install(FILES ui/pixmaps/application-x-xopp.svg
             DESTINATION share/icons/hicolor/scalable/mimetypes/)
     install(FILES ui/pixmaps/application-x-xopt.svg
-            DESTINATION share/icons/hicolor/scalable/mimetypes/)
-    install(FILES ui/pixmaps/application-x-xojpp.svg
             DESTINATION share/icons/hicolor/scalable/mimetypes/)
     install(FILES ui/pixmaps/gnome-mime-application-x-xopp.svg
             DESTINATION share/icons/hicolor/scalable/mimetypes/)

@@ -12,15 +12,15 @@
 #include "control/zoom/ZoomListener.h"  // for ZoomListener
 #include "gui/Layout.h"                 // for Layout
 #include "gui/MainWindow.h"
-#include "gui/PageView.h"               // for XojPageView
-#include "gui/XournalView.h"            // for XournalView
+#include "gui/PageView.h"               // for SrbPageView
+#include "gui/BoardView.h"            // for BoardView
 #include "gui/scroll/ScrollHandling.h"  // for ScrollHandling
-#include "util/Assert.h"                // for xoj_assert
+#include "util/Assert.h"                // for srb_assert
 #include "util/Util.h"                  // for execInUiThread
 #include "util/gdk4_helper.h"           // for gdk_event_get_modifier_state
 #include "util/glib_casts.h"            // for wrap_for_g_callback
 
-using xoj::util::Rectangle;
+using srb::util::Rectangle;
 
 auto onScrolledwindowMainScrollEvent(GtkWidget* widget, GdkEventScroll* event, ZoomControl* zoom) -> bool {
     auto state =
@@ -36,7 +36,7 @@ auto onScrolledwindowMainScrollEvent(GtkWidget* widget, GdkEventScroll* event, Z
                 (event->direction == GDK_SCROLL_UP || (event->direction == GDK_SCROLL_SMOOTH && event->delta_y < 0)) ?
                         ZOOM_IN :
                         ZOOM_OUT;
-        xoj::util::Point<double> center;
+        srb::util::Point<double> center;
         gdk_event_get_coords((GdkEvent*)event, &center.x, &center.y);
         zoom->zoomScroll(direction, center);
         return true;
@@ -53,7 +53,7 @@ auto onTouchpadPinchEvent(GtkWidget* widget, GdkEventTouchpadPinch* event, ZoomC
                 if (zoom->isZoomFitMode()) {
                     zoom->setZoomFitMode(false);
                 }
-                xoj::util::Point<double> center;
+                srb::util::Point<double> center;
                 gdk_event_get_coords((GdkEvent*)event, &center.x, &center.y);
                 zoom->startZoomSequence(center);
                 break;
@@ -86,7 +86,7 @@ auto ZoomControl::withZoomStep(ZoomDirection direction, double zoomStep) const -
     return newZoom;
 }
 
-void ZoomControl::zoomOneStep(ZoomDirection direction, xoj::util::Point<double> zoomCenter) {
+void ZoomControl::zoomOneStep(ZoomDirection direction, srb::util::Point<double> zoomCenter) {
     if (this->zoomPresentationMode) {
         return;
     }
@@ -105,7 +105,7 @@ void ZoomControl::zoomOneStep(ZoomDirection direction) {
 }
 
 
-void ZoomControl::zoomScroll(ZoomDirection direction, xoj::util::Point<double> zoomCenter) {
+void ZoomControl::zoomScroll(ZoomDirection direction, srb::util::Point<double> zoomCenter) {
     if (this->zoomPresentationMode) {
         return;
     }
@@ -125,13 +125,13 @@ void ZoomControl::startZoomSequence() {
     startZoomSequence({rect.width / 2.0, rect.height / 2.0});
 }
 
-void ZoomControl::startZoomSequence(xoj::util::Point<double> zoomCenter) {
+void ZoomControl::startZoomSequence(srb::util::Point<double> zoomCenter) {
     // * set zoom center and zoom startlevel
     this->zoomWidgetPos = zoomCenter;  // widget space coordinates of the zoomCenter!
     this->zoomSequenceStart = this->zoom;
 
     auto rect = getVisibleRect();
-    auto view_pos = xoj::util::Point{rect.x, rect.y};
+    auto view_pos = srb::util::Point{rect.x, rect.y};
 
     // Not everything changes size as we zoom in/out: the padding remains constant
     auto fixedPadding = view->getLayout()->getFixedPaddingBeforePoint(view_pos + this->zoomWidgetPos);
@@ -142,7 +142,7 @@ void ZoomControl::startZoomSequence(xoj::util::Point<double> zoomCenter) {
 
     // Use this->zoomWidgetPos to zoom into a location other than the top-left (e.g. where the user pinched).
     this->scrollPosition = (view_pos + this->zoomWidgetPos - this->unscaledPixels -
-                            xoj::util::Point<double>(centeringPadding.x, centeringPadding.y)) /
+                            srb::util::Point<double>(centeringPadding.x, centeringPadding.y)) /
                            this->zoom;
 }
 
@@ -158,7 +158,7 @@ void ZoomControl::zoomSequenceChange(double zoom, bool relative) {
     setZoom(zoom);
 }
 
-void ZoomControl::zoomSequenceChange(double zoom, bool relative, xoj::util::Point<double> scrollVector) {
+void ZoomControl::zoomSequenceChange(double zoom, bool relative, srb::util::Point<double> scrollVector) {
     if (relative) {
         if (isZoomSequenceActive()) {
             zoom *= zoomSequenceStart;
@@ -189,19 +189,19 @@ auto ZoomControl::isZoomSequenceActive() const -> bool { return zoomSequenceStar
 
 auto ZoomControl::getVisibleRect() -> Rectangle<double> { return view->getLayout()->getVisibleRect(); }
 
-auto ZoomControl::getScrollPositionAfterZoom() const -> xoj::util::Point<double> {
+auto ZoomControl::getScrollPositionAfterZoom() const -> srb::util::Point<double> {
     //  If we aren't in a zoomSequence, `unscaledPixels`, `scrollPosition`, and `zoomWidgetPos
     // can't be used to determine the scroll position! Return now.
     // NOTE: this case should never happen currently.
-    //       getScrollPositionAfterZoom is called from XournalView after setZoom() fired the ZoomListeners
+    //       getScrollPositionAfterZoom is called from BoardView after setZoom() fired the ZoomListeners
     if (!this->isZoomSequenceActive()) {
-        xoj_assert_message(false, "ZoomControl::getScrollPositionAfterZoom() was called outside of a zoom sequence.");
+        srb_assert_message(false, "ZoomControl::getScrollPositionAfterZoom() was called outside of a zoom sequence.");
         return {0, 0};
     }
 
     auto centeringPadding = view->getLayout()->getCenteringPadding();
     return this->scrollPosition * this->zoom - this->zoomWidgetPos + this->unscaledPixels +
-           xoj::util::Point<double>(centeringPadding.x, centeringPadding.y);
+           srb::util::Point<double>(centeringPadding.x, centeringPadding.y);
 }
 
 void ZoomControl::addZoomListener(ZoomListener* l) { this->listener.emplace_back(l); }
@@ -212,12 +212,12 @@ void ZoomControl::removeZoomListener(ZoomListener* l) {
     }
 }
 
-void ZoomControl::initZoomHandler(GtkWidget* window, GtkWidget* widget, XournalView* v, Control* c) {
+void ZoomControl::initZoomHandler(GtkWidget* window, GtkWidget* widget, BoardView* v, Control* c) {
     this->control = c;
     this->view = v;
     gtk_widget_add_events(widget, GDK_TOUCHPAD_GESTURE_MASK);
-    g_signal_connect(widget, "scroll-event", xoj::util::wrap_for_g_callback_v<onScrolledwindowMainScrollEvent>, this);
-    g_signal_connect(widget, "event", xoj::util::wrap_for_g_callback_v<onTouchpadPinchEvent>, this);
+    g_signal_connect(widget, "scroll-event", srb::util::wrap_for_g_callback_v<onScrolledwindowMainScrollEvent>, this);
+    g_signal_connect(widget, "event", srb::util::wrap_for_g_callback_v<onTouchpadPinchEvent>, this);
     g_signal_connect(v->getScrollHandling()->getHorizontal(), "notify::page-size",
                      G_CALLBACK(+[](GObject*, GParamSpec*, gpointer self) {
                          static_cast<ZoomControl*>(self)->updateZoomFitValue();
@@ -269,7 +269,7 @@ void ZoomControl::setZoom100Value(double zoom100Val) {
         return;
     }
     // zoom100Value = DPI / Util::DPI_NORMALIZATION_FACTOR, so these bounds mirror the [36, 720] DPI range the
-    // automatic detection clamps to in xoj::util::gtk::getWidgetDPI() (36 / 72 = 0.5, 720 / 72 = 10.0). They also
+    // automatic detection clamps to in srb::util::gtk::getWidgetDPI() (36 / 72 = 0.5, 720 / 72 = 10.0). They also
     // contain the manual calibration slider's range [50, 400] DPI (see the adjustmentZoom in settings.glade).
     zoom100Val = std::clamp(zoom100Val, 0.5, 10.0);
     auto setWithRelZoom = [zoomOld = this->zoom100Value, zoom100Val](double& val) { val = val / zoomOld * zoom100Val; };
@@ -283,7 +283,7 @@ auto ZoomControl::updateZoomFitValue(size_t pageNo) -> bool {
     if (pageNo == 0) {
         pageNo = view->getCurrentPage();
     }
-    XojPageView* page = view->getViewFor(pageNo);
+    SrbPageView* page = view->getViewFor(pageNo);
     if (!page) {  // no page
         return false;
     }
@@ -302,7 +302,7 @@ auto ZoomControl::updateZoomFitValue(size_t pageNo) -> bool {
 auto ZoomControl::getZoomFitValue() const -> double { return this->zoomFitValue; }
 
 auto ZoomControl::updateZoomPresentationValue(size_t pageNo) -> bool {
-    XojPageView* page = view->getViewFor(view->getCurrentPage());
+    SrbPageView* page = view->getViewFor(view->getCurrentPage());
     if (!page) {
         if (!view->getViewPages().empty()) {
             g_warning("Cannot update zoomPresentationValue: no page view for the current page.");

@@ -91,7 +91,7 @@ namespace {
 constexpr std::string_view ELLIPSIS_STR = "...";
 
 auto ellipsize(std::string_view sv, std::size_t max_width, bool fromLeft) -> std::string {
-    xoj_assert(max_width > ELLIPSIS_STR.size());
+    srb_assert(max_width > ELLIPSIS_STR.size());
     const auto length = g_utf8_strlen(sv.data(), as_signed(sv.size()));
 
     if (length <= as_signed(max_width)) {

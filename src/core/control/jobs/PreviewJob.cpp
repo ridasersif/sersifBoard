@@ -16,7 +16,7 @@
 #include "model/Document.h"                                       // for Doc...
 #include "model/Layer.h"                                          // for Layer
 #include "model/PageRef.h"                                        // for Pag...
-#include "model/XojPage.h"                                        // for Xoj...
+#include "model/SrbPage.h"                                        // for Xoj...
 #include "util/Util.h"                                            // for exe...
 #include "view/DocumentView.h"                                    // for Doc...
 #include "view/LayerView.h"                                       // for Lay...
@@ -37,9 +37,9 @@ void PreviewJob::initGraphics() {
     auto w = this->sidebarPreview->imageWidth;
     auto h = this->sidebarPreview->imageHeight;
     auto DPIscaling = this->sidebarPreview->DPIscaling;
-    buffer.reset(cairo_image_surface_create(CAIRO_FORMAT_ARGB32, w * DPIscaling, h * DPIscaling), xoj::util::adopt);
+    buffer.reset(cairo_image_surface_create(CAIRO_FORMAT_ARGB32, w * DPIscaling, h * DPIscaling), srb::util::adopt);
     cairo_surface_set_device_scale(buffer.get(), DPIscaling, DPIscaling);
-    cr.reset(cairo_create(buffer.get()), xoj::util::adopt);
+    cr.reset(cairo_create(buffer.get()), srb::util::adopt);
     double zoom = this->sidebarPreview->sidebar->getZoom();
     cairo_translate(cr.get(), Shadow::getShadowTopLeftSize() + 2, Shadow::getShadowTopLeftSize() + 2);
     cairo_scale(cr.get(), zoom, zoom);
@@ -66,7 +66,7 @@ void PreviewJob::drawPage() {
         layer = (dynamic_cast<SidebarPreviewLayerEntry*>(this->sidebarPreview))->getLayer();
     }
 
-    auto context = xoj::view::Context::createDefault(cr.get());
+    auto context = srb::view::Context::createDefault(cr.get());
 
     switch (type) {
         case RENDER_TYPE_PAGE_PREVIEW:
@@ -78,13 +78,13 @@ void PreviewJob::drawPage() {
             // render single layer
             view.initDrawing(page, cr.get(), true);
             if (layer == 0) {
-                auto flags = xoj::view::BACKGROUND_SHOW_ALL;
-                flags.forceVisible = xoj::view::FORCE_VISIBLE;
+                auto flags = srb::view::BACKGROUND_SHOW_ALL;
+                flags.forceVisible = srb::view::FORCE_VISIBLE;
                 view.drawBackground(flags);
             } else {
-                view.drawBackground(xoj::view::BACKGROUND_FORCE_PAINT_BACKGROUND_COLOR_ONLY);
+                view.drawBackground(srb::view::BACKGROUND_FORCE_PAINT_BACKGROUND_COLOR_ONLY);
                 const Layer* drawLayer = page->getLayersView()[layer - 1];
-                xoj::view::LayerView layerView(drawLayer);
+                srb::view::LayerView layerView(drawLayer);
                 layerView.draw(context);
             }
             view.finializeDrawing();
@@ -93,13 +93,13 @@ void PreviewJob::drawPage() {
         case RENDER_TYPE_PAGE_LAYERSTACK: {
             // render all layers up to layer
             view.initDrawing(page, cr.get(), true);
-            auto flags = xoj::view::BACKGROUND_SHOW_ALL;
-            flags.forceVisible = xoj::view::FORCE_VISIBLE;
+            auto flags = srb::view::BACKGROUND_SHOW_ALL;
+            flags.forceVisible = srb::view::FORCE_VISIBLE;
             view.drawBackground(flags);
             const auto layers = page->getLayersView();
             for (Layer::Index i = 0; i < layer; i++) {
                 const Layer* drawLayer = layers[i];
-                xoj::view::LayerView layerView(drawLayer);
+                srb::view::LayerView layerView(drawLayer);
                 layerView.draw(context);
             }
             view.finializeDrawing();

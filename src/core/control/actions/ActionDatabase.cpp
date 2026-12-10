@@ -89,7 +89,7 @@ class ActionDatabase::Populator {
 
         ACTIONDB_PRINT_DEBUG(START_ROW << " |               |            |");
 
-        db->gActions[a].reset(g_simple_action_new(Action_toString(a), nullptr), xoj::util::adopt);
+        db->gActions[a].reset(g_simple_action_new(Action_toString(a), nullptr), srb::util::adopt);
 
         finishSetup<a>(db, "activate");
     }
@@ -104,7 +104,7 @@ class ActionDatabase::Populator {
 
         db->gActions[a].reset(
                 g_simple_action_new(Action_toString(a), gVariantType<typename ActionProperties<a>::parameter_type>()),
-                xoj::util::adopt);
+                srb::util::adopt);
 
         finishSetup<a>(db, "activate");
     }
@@ -121,7 +121,7 @@ class ActionDatabase::Populator {
         db->gActions[a].reset(g_simple_action_new_stateful(Action_toString(a), nullptr,
                                                            makeGVariant<typename ActionProperties<a>::state_type>(
                                                                    ActionProperties<a>::initialState(db->control))),
-                              xoj::util::adopt);
+                              srb::util::adopt);
 
         finishSetup<a>(db, "change-state");
     }
@@ -141,7 +141,7 @@ class ActionDatabase::Populator {
                                                            gVariantType<typename ActionProperties<a>::state_type>(),
                                                            makeGVariant<typename ActionProperties<a>::state_type>(
                                                                    ActionProperties<a>::initialState(db->control))),
-                              xoj::util::adopt);
+                              srb::util::adopt);
 
         finishSetup<a>(db, "change-state");
     }
@@ -160,7 +160,7 @@ void ActionDatabase::Populator::populate(ActionDatabase* db) {
     ACTIONDB_PRINT_DEBUG("Populating ActionDatabase:");
     ACTIONDB_PRINT_DEBUG("        ACTION NAME:                |  STATE INIT   | PARAM TYPE |");
 
-    populateImpl(std::make_index_sequence<xoj::to_underlying(Action::ENUMERATOR_COUNT)>(), db);
+    populateImpl(std::make_index_sequence<srb::to_underlying(Action::ENUMERATOR_COUNT)>(), db);
 }
 
 ActionDatabase::ActionDatabase(Control* control):
@@ -181,7 +181,7 @@ ActionDatabase::~ActionDatabase() {
 
 
 void ActionDatabase::enableAction(Action action, bool enable) {
-    xoj_assert(gActions[action]);
+    srb_assert(gActions[action]);
     g_simple_action_set_enabled(gActions[action].get(), enable);
     ACTIONDB_PRINT_DEBUG((enable ? "Enabling Action \"" : "Disabling Action\"") << Action_toString(action) << "\"");
 }
@@ -189,7 +189,7 @@ void ActionDatabase::enableAction(Action action, bool enable) {
 auto ActionDatabase::getAction(Action a) const -> ActionRef { return gActions[a]; }
 
 bool ActionDatabase::isActionEnabled(Action a) const {
-    xoj_assert(gActions[a]);
+    srb_assert(gActions[a]);
     return g_action_get_enabled(G_ACTION(gActions[a].get()));
 }
 
@@ -205,5 +205,5 @@ static void resetEnableStatusImpl(std::index_sequence<As...>, ActionDatabase* db
 }
 
 void ActionDatabase::resetEnableStatus() {
-    resetEnableStatusImpl(std::make_index_sequence<xoj::to_underlying(Action::ENUMERATOR_COUNT)>(), this, control);
+    resetEnableStatusImpl(std::make_index_sequence<srb::to_underlying(Action::ENUMERATOR_COUNT)>(), this, control);
 }

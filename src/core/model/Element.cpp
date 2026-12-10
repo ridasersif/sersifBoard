@@ -11,7 +11,7 @@
 #include "util/serializing/ObjectInputStream.h"   // for ObjectInputStream
 #include "util/serializing/ObjectOutputStream.h"  // for ObjectOutputStream
 
-using xoj::util::Rectangle;
+using srb::util::Rectangle;
 
 Element::Element(ElementType type): type(type) {}
 
@@ -38,7 +38,7 @@ void Element::setColor(Color color) { this->color = color; }
 auto Element::getColor() const -> Color { return this->color; }
 
 auto Element::intersectsArea(double x, double y, double width, double height) const -> bool {
-    return this->getBoundingBox().intersects(xoj::util::Rectangle<double>(x, y, width, height)).has_value();
+    return this->getBoundingBox().intersects(srb::util::Rectangle<double>(x, y, width, height)).has_value();
 }
 
 auto Element::hasBoundingBoxContaining(double x, double y) const -> bool {
@@ -61,7 +61,7 @@ void Element::readSerialized(ObjectInputStream& in) {
     in.endObject();
 }
 
-namespace xoj {
+namespace srb {
 
 auto refElementContainer(const std::vector<ElementPtr>& elements) -> std::vector<Element*> {
     std::vector<Element*> result(elements.size());
@@ -69,4 +69,4 @@ auto refElementContainer(const std::vector<ElementPtr>& elements) -> std::vector
     return result;
 }
 
-}  // namespace xoj
+}  // namespace srb

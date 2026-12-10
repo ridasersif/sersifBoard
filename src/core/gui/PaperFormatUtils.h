@@ -4,7 +4,7 @@
  * Paper format utilities
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -26,7 +26,7 @@ namespace PaperFormatUtils {
  * @details The variant facilitates adding options which can't be expressed as a GtkPaperSize (e.g. a custom option
  *      or a copy current page format option)
  */
-using PaperFormatMenuOptionVector = std::vector<std::variant<std::string, xoj::util::GtkPaperSizeUPtr>>;
+using PaperFormatMenuOptionVector = std::vector<std::variant<std::string, srb::util::GtkPaperSizeUPtr>>;
 
 /**
  * @brief Loads the default PaperSizes into the passed vector

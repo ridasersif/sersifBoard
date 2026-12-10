@@ -4,7 +4,7 @@
  * Template class for a dispatch pool and listeners
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -18,7 +18,7 @@
 
 #include "util/Assert.h"
 
-namespace xoj::util {
+namespace srb::util {
 
 /**
  * @brief Utility class for dispatching a method call to multiple "listeners".
@@ -67,14 +67,14 @@ public:
      * The listener must not already be registered.
      */
     void add(listener_type* v) {
-        xoj_assert_message(v != nullptr, "Adding nullptr listener");
-        xoj_assert_message(std::find(this->pool.begin(), this->pool.end(), v) == this->pool.end(),
+        srb_assert_message(v != nullptr, "Adding nullptr listener");
+        srb_assert_message(std::find(this->pool.begin(), this->pool.end(), v) == this->pool.end(),
                            "Listener is already listed");
         this->pool.emplace_back(v);
     }
 
     void remove(listener_type* v) {
-        xoj_assert_message(v != nullptr, "Removing nullptr listener");
+        srb_assert_message(v != nullptr, "Removing nullptr listener");
         auto it = std::find(this->pool.begin(), this->pool.end(), v);
         if (it != this->pool.end()) {
             this->pool.erase(it);
@@ -110,7 +110,7 @@ private:
     Listener() = default;
     friend T;
 
-    using pool_type = xoj::util::DispatchPool<T>;
+    using pool_type = srb::util::DispatchPool<T>;
 
 public:
     /**
@@ -139,4 +139,4 @@ public:
 private:
     std::weak_ptr<pool_type> pool;
 };
-};  // namespace xoj::util
+};  // namespace srb::util

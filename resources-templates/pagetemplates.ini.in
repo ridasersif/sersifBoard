@@ -1,123 +1,123 @@
 ## Page Background Config (Sersif Board Expanded Classroom Edition)
 
 [predefinedPlain]
-name=Sans réglure (Uni)
+name=Plain (Blank)
 format=plain
 
 [predefinedRuled]
-name=Lignées standard
+name=Ruled (Standard)
 format=ruled
 
 [ruledWide]
-name=Lignées larges (Primaire)
+name=Ruled (Wide - Primary)
 format=ruled
 config=r1=34,lw=0.65
 
 [ruledFine]
-name=Lignées fines
+name=Ruled (Fine)
 format=ruled
 config=r1=18,lw=0.45
 
 [ruledDense]
-name=Lignées très fines (Calcul)
+name=Ruled (Dense - Math)
 format=ruled
 config=r1=14,lw=0.45
 
 [predefinedLined]
-name=Marge gauche (Rouge)
+name=Left Margin (Red)
 format=lined
 
 [linedBlueMargin]
-name=Marge gauche (Bleue)
+name=Left Margin (Blue)
 format=lined
 config=r1=24,m1=68,f2=0x0284c7,af2=0x38bdf8
 
 [predefinedRightLined]
-name=Marge droite (Arabe)
+name=Right Margin (Arabic)
 format=lined
 config=m1=-72
 
 [linedRightWide]
-name=Arabe Espacé (Primaire)
+name=Arabic Wide (Primary)
 format=lined
 config=r1=32,m1=-78,lw=0.65
 
 [linedWide]
-name=Cahier Marge Large
+name=Wide Margin Notebook
 format=lined
 config=r1=28,m1=86
 
 [predefinedGraph]
-name=Petits carreaux 5×5
+name=Graph (5mm Grid)
 format=graph
 
 [graphSmall4]
-name=Petits carreaux 4×4
+name=Graph (4mm Grid)
 format=graph
 config=r1=11.34
 
 [graphMedium]
-name=Carreaux moyens 7×7
+name=Graph (7mm Grid)
 format=graph
 config=r1=20
 
 [graphLarge]
-name=Grands carreaux 10×10
+name=Graph (10mm Grid)
 format=graph
 config=r1=28.35
 
 [graphSeyes]
-name=Seyès (Cahier français)
+name=French Ruled (Seyès)
 format=graph
 config=r1=6.8,bli=4,blw=1.05,f1=0x94b8e8,af1=0x93c5fd
 
 [graphMillimeter]
-name=Papier millimétré
+name=Millimeter Grid
 format=graph
 config=r1=5.67,m1=24,rm=1,bli=5,blw=1.0,f1=0xd99b66,af1=0xfdba74
 
 [graphEngineer]
-name=Grille Ingénieur (Cyan)
+name=Engineering Grid (Cyan)
 format=graph
 config=r1=7.09,m1=24,rm=1,bli=5,blw=1.15,f1=0x60a5fa,af1=0x38bdf8
 
 [graphWithBorder]
-name=Carreaux + Cadre
+name=Graph with Border
 format=graph
 config=m1=40,rm=1
 
 [graphWithBorderBold5]
-name=Carreaux Bold 5 + Cadre
+name=Graph Bold 5 + Border
 format=graph
 config=m1=20,rm=1,bli=5,blw=1.15
 
 [predefinedDotted]
-name=Points standard 5mm
+name=Dotted Grid (5mm)
 format=dotted
 
 [dottedCompact]
-name=Points fins 4mm
+name=Dotted Grid (4mm Fine)
 format=dotted
 config=r1=11.5
 
 [dottedLarge]
-name=Points larges 8mm (Bullet)
+name=Dotted Grid (8mm Bullet)
 format=dotted
 config=r1=22.68
 
 [predefinedIsoDotted]
-name=Points isométriques
+name=Isometric Dotted
 format=isodotted
 
 [predefinedIsoGraph]
-name=Grille isométrique
+name=Isometric Graph
 format=isograph
 
 [isoGraphFine]
-name=Isométrique Fin (3D)
+name=Isometric Fine (3D)
 format=isograph
 config=r1=13
 
 [predefinedStaves]
-name=Portées musicales
+name=Music Staves
 format=staves

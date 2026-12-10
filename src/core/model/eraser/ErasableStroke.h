@@ -5,7 +5,7 @@
  * This class remembers which sections of a stroke have not yet been erased, until the eraser sequence is concluded
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -139,9 +139,9 @@ protected:
 
 #ifdef DEBUG_ERASABLE_STROKE_BOXES
 public:
-    mutable xoj::view::Mask debugMask;
+    mutable srb::view::Mask debugMask;
 
-    static void paintDebugRect(const xoj::util::Rectangle<double>& rect, char color, cairo_t* cr);
+    static void paintDebugRect(const srb::util::Rectangle<double>& rect, char color, cairo_t* cr);
 #endif
 
 public:

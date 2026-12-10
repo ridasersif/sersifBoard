@@ -4,7 +4,7 @@
  * Text editor gui (for Text Tool)
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -28,27 +28,27 @@
 #include "util/raii/GSourceURef.h"
 #include "util/raii/PangoSPtr.h"
 
-class XojFont;
+class SrbFont;
 class Control;
 class TextEditorCallbacks;
 struct KeyEvent;
 class FlyingClickableIcon;
 class TextAlignment;
 
-namespace xoj::util {
+namespace srb::util {
 template <class T>
 class DispatchPool;
 template <class T>
 struct Point;
 };
 
-namespace xoj::view {
+namespace srb::view {
 class TextEditionView;
 };
 
 class TextEditor: public OverlayBase {
 public:
-    TextEditor(Control* control, const PageRef& page, GtkWidget* xournalWidget, double x, double y);
+    TextEditor(Control* control, const PageRef& page, GtkWidget* boardWidget, double x, double y);
     virtual ~TextEditor();
 
     /** Represents the different kinds of text selection */
@@ -71,14 +71,14 @@ public:
 
     bool bufferEmpty() const;
 
-    void setFont(XojFont font);
+    void setFont(SrbFont font);
     void setColor(Color color);
     void setAlignment(TextAlignment al);
     void setJustify(bool justify);
 
     PangoLayout* getUpToDateLayout() const;
 
-    const std::shared_ptr<xoj::util::DispatchPool<xoj::view::TextEditionView>>& getViewPool() const;
+    const std::shared_ptr<srb::util::DispatchPool<srb::view::TextEditionView>>& getViewPool() const;
 
     Color getSelectionColor() const;
 
@@ -168,7 +168,7 @@ private:
     /**
      * @brief Pointer to the main window's widget. Used for fetching settings and clipboards, and ringing the bell.
      */
-    GtkWidget* xournalWidget;
+    GtkWidget* boardWidget;
 
     /**
      * @brief Text element under edition, clone of the original Text element (if any)
@@ -176,17 +176,17 @@ private:
     std::unique_ptr<Text> textElement;
     Text* originalTextElement;
 
-    xoj::util::GObjectSPtr<GtkIMContext> imContext;
-    xoj::util::GObjectSPtr<GtkTextBuffer> buffer;
-    xoj::util::GObjectSPtr<PangoLayout> layout;
+    srb::util::GObjectSPtr<GtkIMContext> imContext;
+    srb::util::GObjectSPtr<GtkTextBuffer> buffer;
+    srb::util::GObjectSPtr<PangoLayout> layout;
 
     enum class LayoutStatus { UP_TO_DATE, NEEDS_ATTRIBUTES_UPDATE, NEEDS_PARAMETERS_UPDATE, NEEDS_COMPLETE_UPDATE };
     mutable LayoutStatus layoutStatus;
 
     // InputMethod preedit data
     int preeditCursor;
-    xoj::util::PangoAttrListSPtr preeditAttrList;
-    xoj::util::OwnedCString preeditString;
+    srb::util::PangoAttrListSPtr preeditAttrList;
+    srb::util::OwnedCString preeditString;
 
     /**
      * @brief Tracks the bounding box of the editor from the last render.
@@ -201,7 +201,7 @@ private:
 
     Range cursorBox;  ///< in Text coordinates
 
-    std::shared_ptr<xoj::util::DispatchPool<xoj::view::TextEditionView>> viewPool;
+    std::shared_ptr<srb::util::DispatchPool<srb::view::TextEditionView>> viewPool;
 
     std::unique_ptr<FlyingClickableIcon> moveIcon;
     std::unique_ptr<FlyingClickableIcon> extendIcon;
@@ -220,7 +220,7 @@ private:
     // cursor blinking timings. In millisecond.
     unsigned int cursorBlinkingTimeOn = 0;
     unsigned int cursorBlinkingTimeOff = 0;
-    xoj::util::GSourceURef blinkTimer;
+    srb::util::GSourceURef blinkTimer;
     bool cursorBlink = true;
 
     bool needImReset = false;

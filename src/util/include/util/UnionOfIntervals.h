@@ -4,7 +4,7 @@
  * A data structure for unions of intervals of a numeric data type.
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -88,7 +88,7 @@ public:
             return changesMade;
         }
         std::copy(itOther, other.cend(), std::back_inserter(this->data));
-        xoj_assert(this->data.size() % 2 == 0);
+        srb_assert(this->data.size() % 2 == 0);
         return true;
     }
 
@@ -138,7 +138,7 @@ public:
             }
         }
         data.erase(itThis, data.end());
-        xoj_assert(this->data.size() % 2 == 0);
+        srb_assert(this->data.size() % 2 == 0);
         return changesMade;
     }
 
@@ -164,7 +164,7 @@ public:
         } else {
             data.push_back(upperBound);
         }
-        xoj_assert(this->data.size() % 2 == 0);
+        srb_assert(this->data.size() % 2 == 0);
     }
 
     /**
@@ -173,7 +173,7 @@ public:
      */
     std::vector<Interval<T>> cloneToIntervalVector() const {
         std::vector<Interval<T>> result;
-        xoj_assert(this->data.size() % 2 == 0);
+        srb_assert(this->data.size() % 2 == 0);
         result.reserve(data.size() / 2);
 
         auto itLowerBound = data.cbegin();
@@ -214,7 +214,7 @@ public:
      */
     template <typename container_type>
     void appendData(const container_type& container) {
-        xoj_assert(container.size() % 2 == 0);
+        srb_assert(container.size() % 2 == 0);
         std::copy(container.begin(), container.end(), std::back_inserter(data));
     }
 

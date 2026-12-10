@@ -4,7 +4,7 @@
  * Class for plain backgrounds
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -19,7 +19,7 @@
 
 #include "BackgroundView.h"  // for BackgroundView
 
-namespace xoj::view {
+namespace srb::view {
 class PlainBackgroundView: public BackgroundView {
 public:
     PlainBackgroundView(double pageWidth, double pageHeight, Color backgroundColor);
@@ -32,4 +32,4 @@ protected:
 
     static std::pair<int, int> getIndexBounds(double min, double max, double step, double margin, double length);
 };
-};  // namespace xoj::view
+};  // namespace srb::view

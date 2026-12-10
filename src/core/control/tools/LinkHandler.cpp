@@ -9,29 +9,29 @@
 #include "control/zoom/ZoomControl.h"  // for ZoomControl
 #include "gui/LinkPopover.h"           // for LinkPopover
 #include "gui/PageView.h"              // for PageView
-#include "gui/XournalView.h"           // for XournalView
-#include "gui/XournalppCursor.h"       // for XournalppCursor
+#include "gui/BoardView.h"           // for BoardView
+#include "gui/SersifCursor.h"       // for SersifCursor
 #include "gui/dialog/LinkDialog.h"     // for LinkDialog
 #include "model/Document.h"            // for Document
 #include "model/Link.h"                // for Link
-#include "model/XojPage.h"             // for XojPage
+#include "model/SrbPage.h"             // for SrbPage
 #include "undo/DeleteUndoAction.h"     // for DeleteUndoAction
 #include "undo/GroupUndoAction.h"      // for GroupUndoAction
 #include "undo/InsertUndoAction.h"     // for InsertUndoAction
 #include "util/DispatchPool.h"         // for DispatchPool
 #include "util/PopupWindowWrapper.h"   // for PopupWindowWrapper
 #include "util/Rectangle.h"            // for Rectangle
-#include "util/XojMsgBox.h"            // for XojMsgBox
+#include "util/SrbMsgBox.h"            // for SrbMsgBox
 #include "util/i18n.h"                 // for FS, _, _F
 #include "view/overlays/LinkHighlightView.h"
 
 
-LinkHandler::LinkHandler(XournalView* view):
+LinkHandler::LinkHandler(BoardView* view):
         view(view),
         control(view->getControl()),
         highlightPopover(std::make_unique<LinkPopover>(view, false)),
         selectPopover(std::make_unique<LinkPopover>(view, true)),
-        viewPool(std::make_shared<xoj::util::DispatchPool<xoj::view::LinkHighlightView>>()) {
+        viewPool(std::make_shared<srb::util::DispatchPool<srb::view::LinkHighlightView>>()) {
     this->control->getZoomControl()->addZoomListener(this);
 }
 
@@ -44,11 +44,11 @@ LinkHandler::~LinkHandler() {
     if (auto rect = this->getSelectRect(); rect.has_value()) {
         rg = rg.unite(Range(rect.value()));
     }
-    this->viewPool->dispatchAndClear(xoj::view::LinkHighlightView::FINALIZATION_REQUEST, rg);
+    this->viewPool->dispatchAndClear(srb::view::LinkHighlightView::FINALIZATION_REQUEST, rg);
 }
 
-std::unique_ptr<xoj::view::OverlayView> LinkHandler::createView(xoj::view::Repaintable* parent) const {
-    auto view = std::make_unique<xoj::view::LinkHighlightView>(this, parent);
+std::unique_ptr<srb::view::OverlayView> LinkHandler::createView(srb::view::Repaintable* parent) const {
+    auto view = std::make_unique<srb::view::LinkHighlightView>(this, parent);
     return view;
 }
 
@@ -61,7 +61,7 @@ static Link* findLinkAtPos(const PageRef& page, int x, int y) {
     for (auto&& e: page->getSelectedLayer()->getElements()) {
         if (e->getType() == ELEMENT_LINK && e->hasBoundingBoxContaining(x, y)) {
             auto* link = static_cast<Link*>(e.get());
-            auto p = link->getTransformation().inverse() * xoj::util::Point<double>(x, y);
+            auto p = link->getTransformation().inverse() * srb::util::Point<double>(x, y);
             if (p.x >= 0 && p.x <= link->getNaturalSize().width && p.y >= 0 && p.y <= link->getNaturalSize().height) {
                 return link;
             }
@@ -76,7 +76,7 @@ void LinkHandler::startEditing(const PageRef& page, const int x, const int y) {
 
     if (linkElement == nullptr) {
         lock.unlock();
-        auto dialog = xoj::popup::PopupWindowWrapper<LinkDialog>(
+        auto dialog = srb::popup::PopupWindowWrapper<LinkDialog>(
                 this->control,
                 [x, y, page = page, control = control](LinkDialog* dlg) {
                     auto linkOwn = std::make_unique<Link>();
@@ -102,7 +102,7 @@ void LinkHandler::startEditing(const PageRef& page, const int x, const int y) {
         lock.unlock();
 
         this->highlightPopover->linkTo(linkElement);
-        auto dialog = xoj::popup::PopupWindowWrapper<LinkDialog>(
+        auto dialog = srb::popup::PopupWindowWrapper<LinkDialog>(
                 this->control,
                 [this, linkElement, page = page, pos](LinkDialog* dlg) {
                     auto linkOwn = std::make_unique<Link>();
@@ -148,7 +148,7 @@ void LinkHandler::startEditing(const PageRef& page, const int x, const int y) {
     }
 }
 
-void LinkHandler::select(const PageRef& page, const int x, const int y, const bool controlDown, XojPageView* pageView) {
+void LinkHandler::select(const PageRef& page, const int x, const int y, const bool controlDown, SrbPageView* pageView) {
     std::shared_lock<Document> lock(*this->control->getDocument());
     Link* link = findLinkAtPos(page, x, y);
     lock.unlock();
@@ -161,7 +161,7 @@ void LinkHandler::select(const PageRef& page, const int x, const int y, const bo
             startEditing(page, x, y);
         }
     } else if (controlDown) {
-        XojMsgBox::openURL(nullptr, link->getUrl().c_str());
+        SrbMsgBox::openURL(nullptr, link->getUrl().c_str());
     } else if (isSelected(link)) {
         this->selectPopover->hide();
         this->highlightPopover->show();
@@ -175,7 +175,7 @@ void LinkHandler::select(const PageRef& page, const int x, const int y, const bo
     }
 }
 
-void LinkHandler::highlight(const PageRef& page, const int x, const int y, XojPageView* pageView) {
+void LinkHandler::highlight(const PageRef& page, const int x, const int y, SrbPageView* pageView) {
     std::shared_lock<Document> lock(*this->control->getDocument());
     Link* link = findLinkAtPos(page, x, y);
     lock.unlock();
@@ -198,13 +198,13 @@ void LinkHandler::zoomChanged() {
     this->highlightPopover->hide();
 }
 
-std::optional<xoj::util::Rectangle<double>> LinkHandler::getHighlightRect() const {
+std::optional<srb::util::Rectangle<double>> LinkHandler::getHighlightRect() const {
     if (!this->highlightPopover) {
         return std::nullopt;
     }
     return this->highlightPopover->getRect();
 }
-std::optional<xoj::util::Rectangle<double>> LinkHandler::getSelectRect() const {
+std::optional<srb::util::Rectangle<double>> LinkHandler::getSelectRect() const {
     if (!this->selectPopover) {
         return std::nullopt;
     }

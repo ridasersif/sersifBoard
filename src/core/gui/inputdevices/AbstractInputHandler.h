@@ -4,7 +4,7 @@
  * [Header description]
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -14,7 +14,7 @@
 #include "PositionInputData.h"  // for PositionInputData
 
 class InputContext;
-class XojPageView;
+class SrbPageView;
 struct InputEvent;
 
 /**
@@ -29,8 +29,8 @@ protected:
     bool inputRunning = false;
 
 protected:
-    XojPageView* getPageAtCurrentPosition(InputEvent const& event) const;
-    PositionInputData getInputDataRelativeToCurrentPage(XojPageView* page, InputEvent const& event) const;
+    SrbPageView* getPageAtCurrentPosition(InputEvent const& event) const;
+    PositionInputData getInputDataRelativeToCurrentPage(SrbPageView* page, InputEvent const& event) const;
 
 public:
     explicit AbstractInputHandler(InputContext* inputContext);

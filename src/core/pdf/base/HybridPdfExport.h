@@ -5,7 +5,7 @@
  * another PDF library
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -16,13 +16,13 @@
 
 #include "util/ElementRange.h"  // for PageRangeVector
 
-#include "XojCairoPdfExport.h"  // for XojPdfExport
+#include "SrbCairoPdfExport.h"  // for SrbPdfExport
 #include "filesystem.h"         // for path
 
 class Document;
 class ProgressListener;
 
-class HybridPdfExport: public XojCairoPdfExport {
+class HybridPdfExport: public SrbCairoPdfExport {
 public:
     HybridPdfExport(const Document* doc, ProgressListener* progressListener);
     ~HybridPdfExport() override;

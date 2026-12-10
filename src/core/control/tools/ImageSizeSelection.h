@@ -4,7 +4,7 @@
  * Select a size before inserting an image
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -16,7 +16,7 @@
 #include "util/Rectangle.h"                        // for Rectangle
 #include "view/overlays/ImageSizeSelectionView.h"  // for ImageSizeSelectionView
 
-using namespace xoj::view;
+using namespace srb::view;
 
 class ImageSizeSelection: public OverlayBase {
 public:
@@ -26,9 +26,9 @@ public:
 
     void finalize();
 
-    auto getSelectedSpace() const -> xoj::util::Rectangle<double>;
+    auto getSelectedSpace() const -> srb::util::Rectangle<double>;
 
-    inline auto getViewPool() const -> const std::shared_ptr<xoj::util::DispatchPool<ImageSizeSelectionView>>& {
+    inline auto getViewPool() const -> const std::shared_ptr<srb::util::DispatchPool<ImageSizeSelectionView>>& {
         return viewPool;
     }
 
@@ -38,5 +38,5 @@ private:
     double endX;
     double endY;
 
-    std::shared_ptr<xoj::util::DispatchPool<ImageSizeSelectionView>> viewPool;
+    std::shared_ptr<srb::util::DispatchPool<ImageSizeSelectionView>> viewPool;
 };

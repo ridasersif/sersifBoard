@@ -4,7 +4,7 @@
  * Virtual class for showing overlays (e.g. active tools, selections and so on)
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -15,7 +15,7 @@
 
 class OverlayBase;
 
-namespace xoj::view {
+namespace srb::view {
 class Repaintable;
 class OverlayView {
 public:
@@ -42,4 +42,4 @@ public:
      */
     virtual void drawWithoutDrawingAids(cairo_t* cr) const { this->draw(cr); }
 };
-};  // namespace xoj::view
+};  // namespace srb::view

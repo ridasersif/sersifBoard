@@ -1,8 +1,18 @@
-Upstream Author / Copyright:
-    <Copyright (C) 2018 Xournal Team Members>
+Sersif Board — Copyright (C) 2026 Rida Sersif (GNU GPLv2+)
+Developed by Rida Sersif in 2026 (Sersif Académie)
+
+Author / Copyright Holder:
+    Copyright (C) 2026 Rida Sersif <support@sersifacademie.ma>
 
 Webpage:
-    https://github.com/xournalpp/xournalpp/
+    https://taalim.sersifacademie.ma/
+
+Upstream Attribution (GNU GPLv2+):
+    Sersif Board is derived from the open-source Xournal++ project
+    (https://github.com/xournalpp/xournalpp/) and portions of Xournal:
+    Copyright (C) 2010-2025 Xournal++ Developers and Contributors
+    Copyright (C) 2005-2018 Xournal Team Members
+    See AUTHORS and copyright.txt for the complete contributor list.
 
 License:
 
@@ -21,8 +31,8 @@ License:
     Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301 USA
 
 On Debian systems, the complete text of the GNU General
-Public License can be found in `/usr/share/common-licenses/GPL'.
+Public License can be found in `/usr/share/common-licenses/GPL-2'.
 
-The Debian packaging is (C) 2018, Andreas Butti <andreasbutti@gmail.com> and
-is licensed under the GPL, see above.
-
+The Debian packaging is Copyright (C) 2026 Rida Sersif <support@sersifacademie.ma>
+(derived from upstream packaging (C) 2018, Andreas Butti <andreasbutti@gmail.com>)
+and is licensed under the GNU GPLv2+, see above.

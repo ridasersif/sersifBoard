@@ -9,7 +9,7 @@
 #include "model/Element.h"           // for Element, ELEMENT_IMAGE, ELEMENT_...
 #include "model/Layer.h"             // for Layer
 #include "model/PageRef.h"           // for PageRef
-#include "model/XojPage.h"           // for XojPage
+#include "model/SrbPage.h"           // for SrbPage
 #include "undo/PageLayerPosEntry.h"  // for PageLayerPosEntry, operator<
 #include "undo/UndoAction.h"         // for UndoAction
 #include "util/i18n.h"               // for _

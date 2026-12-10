@@ -4,7 +4,7 @@
  * View active shape tools (rectangle, ellipse and so on)
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -20,10 +20,10 @@ class BaseShapeHandler;
 class OverlayBase;
 class Range;
 
-namespace xoj::view {
+namespace srb::view {
 class Repaintable;
 
-class ShapeToolView final: public BaseShapeOrSplineToolView, public xoj::util::Listener<ShapeToolView> {
+class ShapeToolView final: public BaseShapeOrSplineToolView, public srb::util::Listener<ShapeToolView> {
 
 public:
     ShapeToolView(const BaseShapeHandler* handler, Repaintable* parent);
@@ -55,4 +55,4 @@ public:
 private:
     const BaseShapeHandler* toolHandler;
 };
-};  // namespace xoj::view
+};  // namespace srb::view

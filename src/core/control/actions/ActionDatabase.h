@@ -4,7 +4,7 @@
  * A database for GSimpleAction corresponding to enum/Action.enum.h
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -43,7 +43,7 @@ struct to_stream<T, std::enable_if_t<std::is_enum_v<T>, void>> {
     to_stream(const T& t): t(t) {}
     const T& t;
     friend std::ostream& operator<<(std::ostream& str, const to_stream& self) {
-        return str << xoj::to_underlying(self.t);
+        return str << srb::to_underlying(self.t);
     }
 };
 template <>
@@ -79,7 +79,7 @@ public:
      */
     template <typename state_type>
     inline void setActionState(Action a, state_type state) {
-        xoj_assert(gActions[a]);
+        srb_assert(gActions[a]);
         g_simple_action_set_state(gActions[a].get(), makeGVariant(state));
         ACTIONDB_PRINT_DEBUG("Set action \"" << Action_toString(a) << "\" state to " << to_stream(state));
     }
@@ -89,7 +89,7 @@ public:
      */
     template <typename state_type>
     inline void fireChangeActionState(Action a, state_type state) {
-        xoj_assert(gActions[a]);
+        srb_assert(gActions[a]);
         g_action_change_state(G_ACTION(gActions[a].get()), makeGVariant(state));
         ACTIONDB_PRINT_DEBUG("Fire action \"" << Action_toString(a) << "\" state change to " << to_stream(state));
     }
@@ -98,13 +98,13 @@ public:
      * @brief Activate the action, triggering callbacks
      */
     inline void fireActivateAction(Action a) {
-        xoj_assert(gActions[a]);
+        srb_assert(gActions[a]);
         g_action_activate(G_ACTION(gActions[a].get()), nullptr);
         ACTIONDB_PRINT_DEBUG("Fire action \"" << Action_toString(a) << "\" activate");
     }
     template <typename param_type>
     inline void fireActivateAction(Action a, param_type param) {
-        xoj_assert(gActions[a]);
+        srb_assert(gActions[a]);
         g_action_activate(G_ACTION(gActions[a].get()), makeGVariant(param));
         ACTIONDB_PRINT_DEBUG("Fire action \"" << Action_toString(a) << "\" activate with param " << to_stream(param));
     }

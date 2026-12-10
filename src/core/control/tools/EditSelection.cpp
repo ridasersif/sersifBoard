@@ -17,16 +17,16 @@
 #include "control/tools/SnapToGridInputHandler.h"  // for SnapToGridInputHan...
 #include "control/zoom/ZoomControl.h"              // for ZoomControl
 #include "gui/Layout.h"                            // for Layout
-#include "gui/PageView.h"                          // for XojPageView
-#include "gui/XournalView.h"                       // for XournalView
-#include "gui/XournalppCursor.h"                   // for XournalppCursor
+#include "gui/PageView.h"                          // for SrbPageView
+#include "gui/BoardView.h"                       // for BoardView
+#include "gui/SersifCursor.h"                   // for SersifCursor
 #include "model/Document.h"                        // for Document
 #include "model/Element.h"                         // for Element::Index
 #include "model/ElementInsertionPosition.h"
 #include "model/Layer.h"                          // for Layer
 #include "model/LineStyle.h"                      // for LineStyle
 #include "model/Point.h"                          // for Point
-#include "model/XojPage.h"                        // for XojPage
+#include "model/SrbPage.h"                        // for SrbPage
 #include "undo/ArrangeUndoAction.h"               // for ArrangeUndoAction
 #include "undo/InsertUndoAction.h"                // for InsertsUndoAction
 #include "undo/UndoRedoHandler.h"                 // for UndoRedoHandler
@@ -39,10 +39,10 @@
 
 #include "EditSelectionContents.h"  // for EditSelectionConte...
 
-class XojFont;
+class SrbFont;
 
 using std::vector;
-using xoj::util::Rectangle;
+using srb::util::Rectangle;
 
 /// Smallest can scale down to, in pixels.
 constexpr size_t MINPIXSIZE = 5;
@@ -65,7 +65,7 @@ static auto computeBoxes(const InsertionOrder& elts) -> std::pair<Range, Range> 
             [](auto&& e) { return std::make_pair(Range(e.e->getBoundingBox()), Range(e.e->getSnappedBounds())); });
 }
 
-auto createFromFloatingElement(Control* ctrl, const PageRef& page, Layer* layer, XojPageView* view, ElementPtr eOwn)
+auto createFromFloatingElement(Control* ctrl, const PageRef& page, Layer* layer, SrbPageView* view, ElementPtr eOwn)
         -> std::unique_ptr<EditSelection> {
     auto* e = eOwn.get();  // Order of parameter evaluation is unspecified, eOwn.get() must be evaluated before moving
     InsertionOrder i{1};
@@ -74,15 +74,15 @@ auto createFromFloatingElement(Control* ctrl, const PageRef& page, Layer* layer,
                                            Range(e->getSnappedBounds()));
 }
 
-auto createFromFloatingElements(Control* ctrl, const PageRef& page, Layer* layer, XojPageView* view,
+auto createFromFloatingElements(Control* ctrl, const PageRef& page, Layer* layer, SrbPageView* view,
                                 InsertionOrder elts) -> std::pair<std::unique_ptr<EditSelection>, Range> {
-    xoj_assert(std::is_sorted(elts.begin(), elts.end()));
+    srb_assert(std::is_sorted(elts.begin(), elts.end()));
     auto [bounds, snappingBounds] = computeBoxes(elts);
     return std::make_pair(
             std::make_unique<EditSelection>(ctrl, std::move(elts), page, layer, view, bounds, snappingBounds), bounds);
 }
 
-auto createFromElementOnActiveLayer(Control* ctrl, const PageRef& page, XojPageView* view, const Element* e,
+auto createFromElementOnActiveLayer(Control* ctrl, const PageRef& page, SrbPageView* view, const Element* e,
                                     Element::Index pos) -> std::unique_ptr<EditSelection> {
     Document* doc = ctrl->getDocument();
     Layer* layer = nullptr;
@@ -98,9 +98,9 @@ auto createFromElementOnActiveLayer(Control* ctrl, const PageRef& page, XojPageV
                                            Range(e->getSnappedBounds()));
 }
 
-auto createFromElementsOnActiveLayer(Control* ctrl, const PageRef& page, XojPageView* view, InsertionOrderRef elts)
+auto createFromElementsOnActiveLayer(Control* ctrl, const PageRef& page, SrbPageView* view, InsertionOrderRef elts)
         -> std::unique_ptr<EditSelection> {
-    xoj_assert(std::is_sorted(elts.begin(), elts.end()));
+    srb_assert(std::is_sorted(elts.begin(), elts.end()));
     Document* doc = ctrl->getDocument();
     Layer* layer = nullptr;
     auto ownedElts = [&] {
@@ -128,8 +128,8 @@ auto addElementFromActiveLayer(Control* ctrl, EditSelection* base, const Element
     page->fireElementChanged(e);
 
     InsertionOrder elts = base->makeMoveEffective();
-    xoj_assert(!elts.empty());
-    xoj_assert(std::is_sorted(elts.begin(), elts.end()));
+    srb_assert(!elts.empty());
+    srb_assert(std::is_sorted(elts.begin(), elts.end()));
     /**
      * To sort out the proper Element::Index of the added element *e,  we need to imagine elts were added to the layer,
      * so that the index may need to be increased.
@@ -147,7 +147,7 @@ auto addElementFromActiveLayer(Control* ctrl, EditSelection* base, const Element
     }
     ownedElem.pos += std::distance(begin, first);
     elts.insert(first, std::move(ownedElem));
-    xoj_assert(std::is_sorted(elts.begin(), elts.end()));
+    srb_assert(std::is_sorted(elts.begin(), elts.end()));
 
     auto [bounds, snappingBounds] = computeBoxes(elts);
 
@@ -156,7 +156,7 @@ auto addElementFromActiveLayer(Control* ctrl, EditSelection* base, const Element
 
 auto addElementsFromActiveLayer(Control* ctrl, EditSelection* base, const InsertionOrderRef& newElts)
         -> std::unique_ptr<EditSelection> {
-    xoj_assert(std::is_sorted(newElts.begin(), newElts.end()));
+    srb_assert(std::is_sorted(newElts.begin(), newElts.end()));
     Document* doc = ctrl->getDocument();
     Layer* layer = base->getSourceLayer();
     auto ownedElts = [&] {  // lock scope
@@ -169,7 +169,7 @@ auto addElementsFromActiveLayer(Control* ctrl, EditSelection* base, const Insert
     page->fireRangeChanged(bounds);
 
     InsertionOrder oldElts = base->makeMoveEffective();
-    xoj_assert(std::is_sorted(oldElts.begin(), oldElts.end()));
+    srb_assert(std::is_sorted(oldElts.begin(), oldElts.end()));
     auto [oldBounds, oldSnappingBounds] = computeBoxes(oldElts);
 
     InsertionOrder newSelection;
@@ -183,7 +183,7 @@ auto addElementsFromActiveLayer(Control* ctrl, EditSelection* base, const Insert
 
     for (auto newIt = ownedElts.begin(), newEnd = ownedElts.end(); newIt != newEnd;) {
         if (oldIt == oldEnd) {
-            xoj_assert(shift == static_cast<std::ptrdiff_t>(oldElts.size()));
+            srb_assert(shift == static_cast<std::ptrdiff_t>(oldElts.size()));
             for (; newIt != newEnd; ++newIt) {
                 newSelection.emplace_back(std::move(newIt->e), newIt->pos + shift);
             }
@@ -200,8 +200,8 @@ auto addElementsFromActiveLayer(Control* ctrl, EditSelection* base, const Insert
         }
     }
     std::move(oldIt, oldEnd, std::back_inserter(newSelection));
-    xoj_assert(newSelection.size() == oldElts.size() + newElts.size());
-    xoj_assert(std::is_sorted(newSelection.begin(), newSelection.end()));
+    srb_assert(newSelection.size() == oldElts.size() + newElts.size());
+    srb_assert(std::is_sorted(newSelection.begin(), newSelection.end()));
     return std::make_unique<EditSelection>(ctrl, std::move(newSelection), page, layer, base->getView(),
                                            bounds.unite(oldBounds), snappingBounds.unite(oldSnappingBounds));
 }
@@ -211,7 +211,7 @@ static int getBtnWidth(Control* c) {
     return std::max(10, round_cast<int>(c->getZoomControl()->getZoom100Value() * Util::DPI_NORMALIZATION_FACTOR / 8));
 }
 
-EditSelection::EditSelection(Control* ctrl, InsertionOrder elts, const PageRef& page, Layer* layer, XojPageView* view,
+EditSelection::EditSelection(Control* ctrl, InsertionOrder elts, const PageRef& page, Layer* layer, SrbPageView* view,
                              const Range& bounds, const Range& snappingBounds):
         snappedBounds(snappingBounds),
         btnWidth(getBtnWidth(ctrl)),
@@ -233,12 +233,12 @@ EditSelection::EditSelection(Control* ctrl, InsertionOrder elts, const PageRef& 
     this->contents->replaceInsertionOrder(std::move(elts));
 
     cairo_matrix_init_identity(&this->cmatrix);
-    this->view->getXournal()->getCursor()->setRotationAngle(0);
-    this->view->getXournal()->getCursor()->setMirror(false);
+    this->view->getBoard()->getCursor()->setRotationAngle(0);
+    this->view->getBoard()->getCursor()->setMirror(false);
 }
 
 
-EditSelection::EditSelection(Control* ctrl, const PageRef& page, Layer* layer, XojPageView* view):
+EditSelection::EditSelection(Control* ctrl, const PageRef& page, Layer* layer, SrbPageView* view):
         snappedBounds(Rectangle<double>{}),
         btnWidth(getBtnWidth(ctrl)),
         sourcePage(page),
@@ -259,7 +259,7 @@ EditSelection::~EditSelection() {
  * them to new layer if any or to the old if no new layer
  */
 void EditSelection::finalizeSelection() {
-    XojPageView* v = getPageViewUnderCursor();
+    SrbPageView* v = getPageViewUnderCursor();
     if (v == nullptr) {  // Not on any page - move back to original page and position
         double ox = this->snappedBounds.x - this->x;
         double oy = this->snappedBounds.y - this->y;
@@ -282,7 +282,7 @@ void EditSelection::finalizeSelection() {
     auto insertOrder = this->contents->makeMoveEffective(this->getRect(), this->snappedBounds);
 
 
-    auto* doc = view->getXournal()->getControl()->getDocument();
+    auto* doc = view->getBoard()->getControl()->getDocument();
     doc->lock();
 
     Layer* destinationLayer = this->view->getPage()->getSelectedLayer();
@@ -307,7 +307,7 @@ void EditSelection::finalizeSelection() {
     this->view->rerenderRect(this->x - addW / 2.0, this->y - addH / 2.0, this->width + addW, this->height + addH);
 
     // This is needed if the selection not was 100% on a page
-    this->view->getXournal()->repaintSelection(true);
+    this->view->getBoard()->repaintSelection(true);
 }
 
 auto EditSelection::makeMoveEffective() -> InsertionOrder {
@@ -407,7 +407,7 @@ auto EditSelection::setColor(Color color) -> UndoActionPtr { return this->conten
  * Sets the font of all containing text elements, return an undo action
  * (or nullptr if there are no Text elements)
  */
-auto EditSelection::setFont(const XojFont& font) -> UndoActionPtr { return this->contents->setFont(font); }
+auto EditSelection::setFont(const SrbFont& font) -> UndoActionPtr { return this->contents->setFont(font); }
 
 /**
  * Fills de undo item if the selection is deleted
@@ -426,7 +426,7 @@ void EditSelection::addElement(ElementPtr eOwned, Element::Index order) {
 /**
  * Returns all containing elements of this selection
  */
-auto EditSelection::getElementsView() const -> xoj::util::PointerContainerView<std::vector<Element*>> {
+auto EditSelection::getElementsView() const -> srb::util::PointerContainerView<std::vector<Element*>> {
     return this->contents->getElementsView();
 }
 
@@ -494,7 +494,7 @@ auto EditSelection::rearrangeInsertionOrder(const OrderChange change) -> UndoAct
  */
 void EditSelection::mouseUp() {
     if (this->mouseDownType == CURSOR_SELECTION_DELETE) {
-        this->view->getXournal()->deleteSelection();
+        this->view->getBoard()->deleteSelection();
         return;
     }
 
@@ -520,7 +520,7 @@ void EditSelection::mouseUp() {
 }
 
 void EditSelection::mouseDown(CursorSelectionType type, double x, double y) {
-    double zoom = this->view->getXournal()->getZoom();
+    double zoom = this->view->getBoard()->getZoom();
 
     this->mouseDownType = type;
 
@@ -536,7 +536,7 @@ void EditSelection::mouseDown(CursorSelectionType type, double x, double y) {
 }
 
 void EditSelection::mouseMove(double mouseX, double mouseY, bool alt) {
-    double zoom = this->view->getXournal()->getZoom();
+    double zoom = this->view->getBoard()->getZoom();
 
     if (this->mouseDownType == CURSOR_SELECTION_MOVE) {
         // compute translation (without snapping)
@@ -583,7 +583,7 @@ void EditSelection::mouseMove(double mouseX, double mouseY, bool alt) {
 
         double angle = atan2(rdy, rdx);
         this->rotation = angle;
-        this->view->getXournal()->getCursor()->setRotationAngle(180 / M_PI * angle);
+        this->view->getBoard()->getCursor()->setRotationAngle(180 / M_PI * angle);
     } else {
         // Translate mouse position into rotated coordinate system:
         double rx = mouseX;
@@ -658,20 +658,20 @@ void EditSelection::mouseMove(double mouseX, double mouseY, bool alt) {
                                                                                                                     f;
             scaleShift(xSide ? f : 1, ySide ? f : 1, xSide == -1, ySide == -1);
 
-            this->view->getXournal()->getCursor()->setMirror(this->width * this->height < 0);
+            this->view->getBoard()->getCursor()->setMirror(this->width * this->height < 0);
         }
     }
 
-    this->view->getXournal()->repaintSelection();
+    this->view->getBoard()->repaintSelection();
 
     if (this->mouseDownType == CURSOR_SELECTION_MOVE) {
-        XojPageView* v = getPageViewUnderCursor();
+        SrbPageView* v = getPageViewUnderCursor();
 
         if (v && v != this->view) {
-            XournalView* xournal = this->view->getXournal();
-            const auto pageNr = xournal->getControl()->getDocument()->indexOf(v->getPage());
+            BoardView* boardView = this->view->getBoard();
+            const auto pageNr = boardView->getControl()->getDocument()->indexOf(v->getPage());
 
-            xournal->pageSelected(pageNr);
+            boardView->pageSelected(pageNr);
 
             translateToView(v);
         }
@@ -697,7 +697,7 @@ void EditSelection::scaleShift(double fx, double fy, bool changeLeft, bool chang
     double cx = this->snappedBounds.x + this->snappedBounds.width / 2;
     double cy = this->snappedBounds.y + this->snappedBounds.height / 2;
     // transform it back with old rotation center
-    double zoom = this->view->getXournal()->getZoom();
+    double zoom = this->view->getBoard()->getZoom();
     double cxRot = cx * zoom;
     double cyRot = cy * zoom;
     cairo_matrix_t inv = this->cmatrix;
@@ -709,8 +709,8 @@ void EditSelection::scaleShift(double fx, double fy, bool changeLeft, bool chang
     moveSelection(cxRot - cx, cyRot - cy);
 }
 
-auto EditSelection::getPageViewUnderCursor() -> XojPageView* {
-    double zoom = view->getXournal()->getZoom();
+auto EditSelection::getPageViewUnderCursor() -> SrbPageView* {
+    double zoom = view->getBoard()->getZoom();
 
     // get grabbing hand position
     auto p = this->view->getPixelPosition();
@@ -718,8 +718,8 @@ auto EditSelection::getPageViewUnderCursor() -> XojPageView* {
     double hy = p.y + (this->snappedBounds.y + this->relMousePosY) * zoom;
 
 
-    Layout* layout = this->view->getXournal()->getLayout();
-    XojPageView* v = layout->getPageViewAt(static_cast<int>(hx), static_cast<int>(hy));
+    Layout* layout = this->view->getBoard()->getLayout();
+    SrbPageView* v = layout->getPageViewAt(static_cast<int>(hx), static_cast<int>(hy));
 
     return v;
 }
@@ -728,8 +728,8 @@ auto EditSelection::getPageViewUnderCursor() -> XojPageView* {
  * Translate all coordinates which are relative to the current view to the new view,
  * and set the attribute view to the new view
  */
-void EditSelection::translateToView(XojPageView* v) {
-    double zoom = view->getXournal()->getZoom();
+void EditSelection::translateToView(SrbPageView* v) {
+    double zoom = view->getBoard()->getZoom();
 
     double ox = this->snappedBounds.x - this->x;
     double oy = this->snappedBounds.y - this->y;
@@ -778,7 +778,7 @@ auto EditSelection::isDeleting() const -> bool { return this->mouseDownType == C
  */
 
 void EditSelection::updateMatrix() {
-    double zoom = this->view->getXournal()->getZoom();
+    double zoom = this->view->getBoard()->getZoom();
     // store rotation matrix for pointer use; the center of the rotation is the center of the bounding box
     double rx = (this->snappedBounds.x + this->snappedBounds.width / 2) * zoom;
     double ry = (this->snappedBounds.y + this->snappedBounds.height / 2) * zoom;
@@ -798,13 +798,13 @@ void EditSelection::moveSelection(double dx, double dy, bool addMoveUndo) {
     updateMatrix();
 
     if (addMoveUndo) {
-        XojPageView* v = getPageViewUnderCursor();
+        SrbPageView* v = getPageViewUnderCursor();
 
         if (v && v != this->view) {
-            XournalView* xournal = this->view->getXournal();
-            const auto pageNr = xournal->getControl()->getDocument()->indexOf(v->getPage());
+            BoardView* boardView = this->view->getBoard();
+            const auto pageNr = boardView->getControl()->getDocument()->indexOf(v->getPage());
 
-            xournal->pageSelected(pageNr);
+            boardView->pageSelected(pageNr);
 
             translateToView(v);
         }
@@ -813,13 +813,13 @@ void EditSelection::moveSelection(double dx, double dy, bool addMoveUndo) {
                                       CURSOR_SELECTION_MOVE);
     }
 
-    this->view->getXournal()->repaintSelection();
+    this->view->getBoard()->repaintSelection();
 }
 
 void EditSelection::setEdgePan(bool pan) {
     if (pan && !this->edgePanHandler) {
         this->edgePanHandler =
-                g_timeout_add(1000 / PAN_TIMER_RATE, xoj::util::wrap_v<EditSelection::handleEdgePan>, this);
+                g_timeout_add(1000 / PAN_TIMER_RATE, srb::util::wrap_v<EditSelection::handleEdgePan>, this);
     } else if (!pan) {
         this->edgePanHandler.cancel();
         this->edgePanInhibitNext = false;
@@ -829,16 +829,16 @@ void EditSelection::setEdgePan(bool pan) {
 bool EditSelection::isEdgePanning() const { return this->edgePanHandler; }
 
 bool EditSelection::handleEdgePan(EditSelection* self) {
-    if (self->view->getXournal()->getControl()->getZoomControl()->isZoomPresentationMode()) {
+    if (self->view->getBoard()->getControl()->getZoomControl()->isZoomPresentationMode()) {
         self->edgePanHandler.consume();
         self->edgePanInhibitNext = false;
         return false;
     }
 
 
-    Layout* layout = self->view->getXournal()->getLayout();
-    const Settings* const settings = self->getView()->getXournal()->getControl()->getSettings();
-    const double zoom = self->view->getXournal()->getZoom();
+    Layout* layout = self->view->getBoard()->getLayout();
+    const Settings* const settings = self->getView()->getBoard()->getControl()->getSettings();
+    const double zoom = self->view->getBoard()->getZoom();
 
     // Helper function to compute scroll amount for a single dimension, based on visible region and selection bbox
     const auto computeScrollAmt = [&](double visMin, double visLen, double bboxMin, double bboxLen, double layoutSize,
@@ -910,9 +910,9 @@ bool EditSelection::handleEdgePan(EditSelection* self) {
         layout->scrollRelative(layoutScrollX, layoutScrollY);  // May create a page
         self->moveSelection(translateX, translateY);
 
-        if (XojPageView* v = self->getPageViewUnderCursor(); v && v != self->view) {
-            XournalView* xournal = self->view->getXournal();
-            xournal->pageSelected(xournal->getControl()->getDocument()->indexOf(v->getPage()));
+        if (SrbPageView* v = self->getPageViewUnderCursor(); v && v != self->view) {
+            BoardView* boardView = self->view->getBoard();
+            boardView->pageSelected(boardView->getControl()->getDocument()->indexOf(v->getPage()));
 
             self->translateToView(v);
         }
@@ -933,7 +933,7 @@ bool EditSelection::handleEdgePan(EditSelection* self) {
 
 auto EditSelection::getBoundingBoxInView() const -> Rectangle<double> {
     auto viewpos = this->view->getPixelPosition();
-    double zoom = this->view->getXournal()->getZoom();
+    double zoom = this->view->getBoard()->getZoom();
 
     double sin = std::sin(this->rotation);
     double cos = std::cos(this->rotation);
@@ -950,8 +950,8 @@ auto EditSelection::getBoundingBoxInView() const -> Rectangle<double> {
 void EditSelection::ensureWithinVisibleArea() {
     const Rectangle<double> viewRect = this->getBoundingBoxInView();
     // need to modify this to take into account the position
-    // of the object, plus typecast because XojPageView takes ints
-    this->view->getXournal()->ensureRectIsVisible(static_cast<int>(viewRect.x), static_cast<int>(viewRect.y),
+    // of the object, plus typecast because SrbPageView takes ints
+    this->view->getBoard()->ensureRectIsVisible(static_cast<int>(viewRect.x), static_cast<int>(viewRect.y),
                                                   static_cast<int>(viewRect.width), static_cast<int>(viewRect.height));
 }
 
@@ -1079,7 +1079,7 @@ void EditSelection::paint(cairo_t* cr, double zoom) {
     gdk_cairo_set_source_rgba(cr, &applied);
     cairo_fill(cr);
 
-    ToolHandler* toolHandler = view->getXournal()->getControl()->getToolHandler();
+    ToolHandler* toolHandler = view->getBoard()->getControl()->getToolHandler();
     if (toolHandler->getToolType() != TOOL_HAND) {
         cairo_set_dash(cr, nullptr, 0, 0);
         // top
@@ -1149,7 +1149,7 @@ void EditSelection::drawDeleteRect(cairo_t* cr, double x, double y, double zoom)
 }
 
 
-auto EditSelection::getView() -> XojPageView* { return this->view; }
+auto EditSelection::getView() -> SrbPageView* { return this->view; }
 
 void EditSelection::serialize(ObjectOutputStream& out) const {
     out.writeObject("EditSelection");
@@ -1191,7 +1191,7 @@ void EditSelection::readSerialized(ObjectInputStream& in) {
     this->rotation = in.readDouble();
 
     this->contents =
-            std::make_unique<EditSelectionContents>(xoj::util::Rectangle<double>(), xoj::util::Rectangle<double>(),
+            std::make_unique<EditSelectionContents>(srb::util::Rectangle<double>(), srb::util::Rectangle<double>(),
                                                     this->sourcePage, this->sourceLayer, this->view);
     this->contents->readSerialized(in);
 

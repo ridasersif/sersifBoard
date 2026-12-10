@@ -4,7 +4,7 @@
  * A page reference, should only allocated on the stack
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -12,7 +12,7 @@
 
 #include <memory>
 
-class XojPage;
+class SrbPage;
 
-using PageRef = std::shared_ptr<XojPage>;
-using ConstPageRef = std::shared_ptr<const XojPage>;
+using PageRef = std::shared_ptr<SrbPage>;
+using ConstPageRef = std::shared_ptr<const SrbPage>;

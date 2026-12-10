@@ -12,8 +12,8 @@
 #include "control/Control.h"  // for Control
 #include "model/Document.h"   // for Document
 #include "undo/UndoAction.h"  // for UndoActionPtr, UndoAction
-#include "util/Assert.h"      // for xoj_assert
-#include "util/XojMsgBox.h"   // for XojMsgBox
+#include "util/Assert.h"      // for srb_assert
+#include "util/SrbMsgBox.h"   // for SrbMsgBox
 #include "util/i18n.h"        // for _, FS, _F
 
 #include "config-debug.h"  // for DEBUG_UNDO_TRACE
@@ -108,7 +108,7 @@ void UndoRedoHandler::undo() {
     }
 
     stack.head = stack.prev(stack.head);
-    xoj_assert(*stack.head);
+    srb_assert(*stack.head);
     auto& undoAction = *(*stack.head);
 
     bool undoResult = undoAction.undo(this->control);
@@ -117,7 +117,7 @@ void UndoRedoHandler::undo() {
         std::string msg = FS(_F("Could not undo \"{1}\"\n"
                                 "Something went wrong… Please write a bug report…") %
                              undoAction.getText());
-        XojMsgBox::showErrorToUser(control->getGtkWindow(), msg);
+        SrbMsgBox::showErrorToUser(control->getGtkWindow(), msg);
     }
 
     fireUpdateUndoRedoButtons(undoAction.getPages());
@@ -131,7 +131,7 @@ void UndoRedoHandler::redo() {
         return;
     }
 
-    xoj_assert(*stack.head);
+    srb_assert(*stack.head);
     auto& redoAction = *(*stack.head);
     stack.head = stack.next(stack.head);
 
@@ -141,7 +141,7 @@ void UndoRedoHandler::redo() {
         std::string msg = FS(_F("Could not redo \"{1}\"\n"
                                 "Something went wrong… Please write a bug report…") %
                              redoAction.getText());
-        XojMsgBox::showErrorToUser(control->getGtkWindow(), msg);
+        SrbMsgBox::showErrorToUser(control->getGtkWindow(), msg);
     }
 
     fireUpdateUndoRedoButtons(redoAction.getPages());

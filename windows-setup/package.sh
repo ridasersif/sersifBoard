@@ -10,8 +10,8 @@ if [ -z $1 ]; then
 else
     build_dir="$(cd $1; pwd)"
 fi
-setup_dir_name="dist"  # Same as in xournalpp.nsis
-installer_name="SersifBoard-setup.exe"  # Same as in xournalpp.nsis
+setup_dir_name="dist"  # Same as in sersifboard.nsi
+installer_name="SersifBoard-setup.exe"  # Same as in sersifboard.nsi
 setup_dir="$build_dir/$setup_dir_name"
 script_dir=$(dirname $(readlink -f "$0"))
 echo "Installing to $setup_dir and making installer $build_dir/$installer_name"
@@ -115,11 +115,11 @@ cp "$prefix"/lib/libqpdf* "$setup_dir"/lib
 echo "create installer"
 version=$(cat "$build_dir/VERSION" | sed '1!d')
 "/c/Program Files (x86)/NSIS/Bin/makensis.exe" -NOCD       \
-    -DXOURNALPP_VERSION="$version"                         \
+    -DSERSIFBOARD_VERSION="$version"                       \
     -DSETUP_DIR="$setup_dir"                               \
     -DOUTPUT_INSTALLER_FILE="$build_dir/$installer_name"   \
     -DSCRIPT_DIR="$script_dir"                             \
-    "$script_dir/xournalpp.nsi"
+    "$script_dir/sersifboard.nsi"
 
 echo "finished"
 

@@ -55,7 +55,7 @@ void ToolHandler::initTools() {
     thickness[TOOL_SIZE_MEDIUM] = 1.41;
     thickness[TOOL_SIZE_THICK] = 2.26;
     thickness[TOOL_SIZE_VERY_THICK] = 5.67;
-    tools[TOOL_PEN - TOOL_PEN] = std::make_unique<Tool>("pen", TOOL_PEN, Colors::xopp_royalblue, thickness);
+    tools[TOOL_PEN - TOOL_PEN] = std::make_unique<Tool>("pen", TOOL_PEN, Colors::srb_royalblue, thickness);
 
     thickness[TOOL_SIZE_VERY_FINE] = 1;
     thickness[TOOL_SIZE_FINE] = 2.83;
@@ -162,7 +162,7 @@ void ToolHandler::setEraserType(EraserType eraserType) {
 
 void ToolHandler::setButtonEraserType(EraserType eraserType, Button button) {
     Tool* tool = getButtonTool(button);
-    xoj_assert(tool);
+    srb_assert(tool);
     tool->setEraserType(eraserType);
 }
 
@@ -336,7 +336,7 @@ void ToolHandler::setButtonSize(ToolSize size, Button button) {
         g_warning("ToolHandler::setSize: Invalid size! %i", size);
 
     Tool* tool = getButtonTool(button);
-    xoj_assert(tool);
+    srb_assert(tool);
     tool->setSize(clippedSize);
 }
 
@@ -363,7 +363,7 @@ void ToolHandler::setColor(Color color, bool userSelection) {
 
 void ToolHandler::setButtonColor(Color color, Button button) {
     Tool* tool = this->getButtonTool(button);
-    xoj_assert(tool);
+    srb_assert(tool);
     tool->setColor(color);
 }
 
@@ -406,7 +406,7 @@ void ToolHandler::setDrawingType(DrawingType drawingType) {
 
 void ToolHandler::setButtonDrawingType(DrawingType drawingType, Button button) {
     Tool* tool = getButtonTool(button);
-    xoj_assert(tool);
+    srb_assert(tool);
     tool->setDrawingType(drawingType);
 }
 
@@ -416,7 +416,7 @@ void ToolHandler::setButtonStrokeType(StrokeType strokeType, Button button) {
 
 void ToolHandler::setButtonStrokeType(const LineStyle& lineStyle, Button button) {
     Tool* tool = getButtonTool(button);
-    xoj_assert(tool);
+    srb_assert(tool);
     tool->setLineStyle(lineStyle);
 }
 
@@ -557,8 +557,6 @@ void ToolHandler::loadState() {
                 if (st.getString("type", type)) {
                     if (type == "deleteStroke") {
                         tool->setEraserType(ERASER_TYPE_DELETE_STROKE);
-                    } else if (type == "whiteout") {
-                        tool->setEraserType(ERASER_TYPE_WHITEOUT);
                     } else {
                         tool->setEraserType(ERASER_TYPE_DEFAULT);
                     }

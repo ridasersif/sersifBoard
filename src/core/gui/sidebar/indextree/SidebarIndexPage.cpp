@@ -8,8 +8,8 @@
 #include "control/Control.h"        // for Control
 #include "control/ScrollHandler.h"  // for ScrollHandler
 #include "model/Document.h"         // for Document
-#include "model/LinkDestination.h"  // for XojLinkDest
-#include "util/Assert.h"            // for xoj_assert
+#include "model/LinkDestination.h"  // for SrbLinkDest
+#include "util/Assert.h"            // for srb_assert
 #include "util/glib_casts.h"        // for wrap_v
 #include "util/gtk4_helper.h"       //
 #include "util/i18n.h"              // for _
@@ -54,7 +54,7 @@ SidebarIndexPage::SidebarIndexPage(Control* control):
     g_object_set(G_OBJECT(renderer), "style", PANGO_STYLE_ITALIC, nullptr);
 
     this->selectHandler = g_signal_connect(treeViewBookmarks, "cursor-changed", G_CALLBACK(treeBookmarkSelected), this);
-    xoj_assert(this->selectHandler != 0);
+    srb_assert(this->selectHandler != 0);
 
     gtk_widget_show(this->treeViewBookmarks);
 
@@ -91,7 +91,7 @@ void SidebarIndexPage::treeBookmarkSelected(GtkTreeView* treeview, SidebarIndexP
         GtkTreeIter iter = {0};
 
         if (gtk_tree_selection_get_selected(selection, &model, &iter)) {
-            XojLinkDest* link = nullptr;
+            SrbLinkDest* link = nullptr;
 
             gtk_tree_model_get(model, &iter, DOCUMENT_LINKS_COLUMN_LINK, &link, -1);
             if (link && link->dest) {
@@ -119,7 +119,7 @@ auto SidebarIndexPage::treeSearchFunction(GtkTreeModel* model, gint column, cons
         sidebar->searchTimeout = 0;
     }
     sidebar->searchTimeout = g_timeout_add_seconds_full(G_PRIORITY_DEFAULT_IDLE, 2,
-                                                        xoj::util::wrap_v<searchTimeoutFunc>, sidebar, nullptr);
+                                                        srb::util::wrap_v<searchTimeoutFunc>, sidebar, nullptr);
 
     // Source: Pidgin
     gchar* text = nullptr;
@@ -176,7 +176,7 @@ auto SidebarIndexPage::getWidget() -> GtkWidget* { return this->scrollBookmarks;
 
 auto SidebarIndexPage::expandOpenLinks(GtkTreeModel* model, GtkTreeIter* parent) -> int {
     GtkTreeIter iter = {0};
-    XojLinkDest* link = nullptr;
+    SrbLinkDest* link = nullptr;
     if (model == nullptr) {
         return 0;
     }
@@ -226,7 +226,7 @@ auto SidebarIndexPage::selectPageNr(size_t page, size_t pdfPage, GtkTreeIter* pa
         GtkTreeSelection* selection = gtk_tree_view_get_selection(GTK_TREE_VIEW(treeViewBookmarks));
 
         if (gtk_tree_selection_get_selected(selection, &model, &iter)) {
-            XojLinkDest* link = nullptr;
+            SrbLinkDest* link = nullptr;
 
             gtk_tree_model_get(model, &iter, DOCUMENT_LINKS_COLUMN_LINK, &link, -1);
 
@@ -250,7 +250,7 @@ auto SidebarIndexPage::selectPageNr(size_t page, size_t pdfPage, GtkTreeIter* pa
     gboolean valid = gtk_tree_model_iter_children(model, &iter, parent);
 
     while (valid) {
-        XojLinkDest* link = nullptr;
+        SrbLinkDest* link = nullptr;
 
         gtk_tree_model_get(model, &iter, DOCUMENT_LINKS_COLUMN_LINK, &link, -1);
 

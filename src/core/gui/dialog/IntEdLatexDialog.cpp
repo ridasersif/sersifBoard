@@ -6,7 +6,7 @@
  * @author W Brenna
  * http://wbrenna.ca
  *
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -30,7 +30,7 @@
 #include "control/LatexController.h"
 #include "control/settings/LatexSettings.h"  // for LatexSettings
 #include "gui/Builder.h"
-#include "model/Font.h"        // for XojFont
+#include "model/Font.h"        // for SrbFont
 #include "util/StringUtils.h"  // for replace_pair, StringUtils
 #include "util/raii/CStringWrapper.h"
 
@@ -42,7 +42,7 @@ constexpr auto UI_DIALOG_ID = "intEdTexDialog";
 constexpr auto TEX_BOX_WIDGET_NAME = "texBox";
 
 IntEdLatexDialog::IntEdLatexDialog(GladeSearchpath* gladeSearchPath, std::unique_ptr<LatexController> ctrl):
-        AbstractLatexDialog(std::move(ctrl)), cssProvider(gtk_css_provider_new(), xoj::util::adopt) {
+        AbstractLatexDialog(std::move(ctrl)), cssProvider(gtk_css_provider_new(), srb::util::adopt) {
 
     Builder builder(gladeSearchPath, UI_FILE_NAME);
     window.reset(GTK_WINDOW(builder.get(UI_DIALOG_ID)));
@@ -179,6 +179,6 @@ auto IntEdLatexDialog::getBufferContents() -> std::string {
     GtkTextIter start, end;
     gtk_text_buffer_get_bounds(this->textBuffer, &start, &end);
     auto content =
-            xoj::util::OwnedCString::assumeOwnership(gtk_text_buffer_get_text(this->textBuffer, &start, &end, false));
+            srb::util::OwnedCString::assumeOwnership(gtk_text_buffer_get_text(this->textBuffer, &start, &end, false));
     return content.get();
 }

@@ -4,7 +4,7 @@
  * Interface for GUI handling
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -17,11 +17,11 @@ class Element;
 class Range;
 
 /*
- * The (base) class Redrawable (now LegacyRedrawable) is deprecated. Use xoj::view::Repaintable instead.
+ * The (base) class Redrawable (now LegacyRedrawable) is deprecated. Use srb::view::Repaintable instead.
  *
  * Reasons for the deprecation:
  *
- *  * It is basically used synonymously to XojPageView.
+ *  * It is basically used synonymously to SrbPageView.
  *  * More importantly, the coexistence of Redrawable::repaint... and Redrawable::rerender... is bothersome.
  *    it is not clear (without diving in the code) what the difference should be.
  *    (repaint = ask gtk to call us back to blitt the buffer, rerender = change the buffer's content)

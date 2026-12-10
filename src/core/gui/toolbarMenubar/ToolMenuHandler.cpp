@@ -1,7 +1,8 @@
 #include "ToolMenuHandler.h"
 
-#include <algorithm>  // for max
-#include <sstream>    // for istringstream
+#include <algorithm>    // for max
+#include <sstream>      // for istringstream
+#include <string_view>  // for string_view
 
 #include "control/Control.h"                         // for Control
 #include "control/PageBackgroundChangeController.h"  // for PageBackgroundChangeController
@@ -23,7 +24,7 @@
 #include "util/NamedColor.h"  // for NamedColor
 #include "util/PathUtil.h"
 #include "util/StringUtils.h"  // for StringUtils
-#include "util/XojMsgBox.h"
+#include "util/SrbMsgBox.h"
 #include "util/gtk4_helper.h"
 #include "util/i18n.h"  // for _
 
@@ -72,7 +73,7 @@ void ToolMenuHandler::populate(const GladeSearchpath* gladeSearchPath) {
         std::string msg = FS(_F("Could not parse general toolbar.ini file: {1}\n"
                                 "No Toolbars will be available") %
                              file.u8string());
-        XojMsgBox::showErrorToUser(control->getGtkWindow(), msg);
+        SrbMsgBox::showErrorToUser(control->getGtkWindow(), msg);
     }
 
     file = Util::getConfigFile(TOOLBAR_CONFIG);
@@ -81,7 +82,7 @@ void ToolMenuHandler::populate(const GladeSearchpath* gladeSearchPath) {
             string msg = FS(_F("Could not parse custom toolbar.ini file: {1}\n"
                                "Toolbars will not be available") %
                             file.u8string());
-            XojMsgBox::showErrorToUser(control->getGtkWindow(), msg);
+            SrbMsgBox::showErrorToUser(control->getGtkWindow(), msg);
         }
     }
 }
@@ -110,6 +111,11 @@ void ToolMenuHandler::load(const ToolbarData* d, GtkWidget* toolbar, const char*
         if (e.getName() == toolbarName) {
             for (const ToolbarItem& dataItem: e.getItems()) {
                 std::string name = dataItem.getName();
+
+                if (name.empty() || name == "COMPASS" || name == "SETSQUARE" || name == "ROTATION_SNAPPING" ||
+                    name == "GRID_SNAPPING" || StringUtils::startsWith(name, "Plugin::")) {
+                    continue;
+                }
 
                 if (!this->control->getAudioController() &&
                     (name == "AUDIO_RECORDING" || name == "AUDIO_SEEK_BACKWARDS" || name == "AUDIO_PAUSE_PLAYBACK" ||
@@ -181,13 +187,73 @@ void ToolMenuHandler::load(const ToolbarData* d, GtkWidget* toolbar, const char*
                     GtkWidget* cw = GTK_WIDGET(gtk_toolbar_get_nth_item(GTK_TOOLBAR(toolbar), k));
                     if (k == runStart) {
                         gtk_widget_add_css_class(cw, "sersif-color-pill-first");
-                    } else if (k == runEnd) {
+                    }
+                    if (k == runEnd) {
                         gtk_widget_add_css_class(cw, "sersif-color-pill-last");
-                    } else {
+                    }
+                    if (k != runStart && k != runEnd) {
                         gtk_widget_add_css_class(cw, "sersif-color-pill-mid");
                     }
                 }
                 runStart = -1;
+            }
+        }
+
+        // Group contiguous Writing, Line Styles, Shapes/Fill, and Thickness runs in tbTop2 into rounded pill wells
+        if (toolbarName != nullptr && std::string_view(toolbarName) == "toolbarTop2") {
+            enum class WellGroup { NONE, WRITING, LINE_STYLES, SHAPES_FILL, THICKNESS };
+            auto classifyWellGroup = [](GtkWidget* itemW) -> WellGroup {
+                if (!itemW) {
+                    return WellGroup::NONE;
+                }
+                auto* meta = ToolitemDragDrop::metadataGetMetadata(itemW);
+                if (!meta || meta->type != TOOL_ITEM_ITEM || !meta->item) {
+                    return WellGroup::NONE;
+                }
+                const std::string& id = meta->item->getId();
+                if (id == "PEN" || id == "PLAIN" || id == "DASHED" || id == "DASH-/ DOTTED" || id == "DOTTED") {
+                    return WellGroup::LINE_STYLES;
+                }
+                if (id == "HIGHLIGHTER" || id == "LASER_POINTER" || id == "ERASER") {
+                    return WellGroup::WRITING;
+                }
+                if (id == "DRAW" || id == "TOOL_FILL") {
+                    return WellGroup::SHAPES_FILL;
+                }
+                if (id == "FINE" || id == "MEDIUM" || id == "THICK") {
+                    return WellGroup::THICKNESS;
+                }
+                return WellGroup::NONE;
+            };
+
+            int wellStart = -1;
+            WellGroup activeGroup = WellGroup::NONE;
+            for (int idx = 0; idx <= nItems; ++idx) {
+                GtkWidget* itemW =
+                        idx < nItems ? GTK_WIDGET(gtk_toolbar_get_nth_item(GTK_TOOLBAR(toolbar), idx)) : nullptr;
+                const WellGroup grp = classifyWellGroup(itemW);
+                if (wellStart >= 0 && grp != activeGroup) {
+                    const int wellEnd = idx - 1;
+                    for (int k = wellStart; k <= wellEnd; ++k) {
+                        GtkWidget* tw = GTK_WIDGET(gtk_toolbar_get_nth_item(GTK_TOOLBAR(toolbar), k));
+                        gtk_widget_add_css_class(tw, "sersif-tool-well-item");
+                        if (k == wellStart) {
+                            gtk_widget_add_css_class(tw, "sersif-tool-well-first");
+                        }
+                        if (k == wellEnd) {
+                            gtk_widget_add_css_class(tw, "sersif-tool-well-last");
+                        }
+                        if (k != wellStart && k != wellEnd) {
+                            gtk_widget_add_css_class(tw, "sersif-tool-well-mid");
+                        }
+                    }
+                    wellStart = -1;
+                    activeGroup = WellGroup::NONE;
+                }
+                if (grp != WellGroup::NONE && wellStart < 0) {
+                    wellStart = idx;
+                    activeGroup = grp;
+                }
             }
         }
         gtk_widget_show(toolbar);
@@ -302,7 +368,7 @@ void ToolMenuHandler::initToolItems() {
      * ------------------------------------------------------------------------
      */
 
-    emplaceCustomItem("NEW", Cat::FILES, Action::NEW_FILE, "document-new", _("New Xournal"));
+    emplaceCustomItem("NEW", Cat::FILES, Action::NEW_FILE, "document-new", _("New Board"));
     emplaceCustomItem("OPEN", Cat::FILES, Action::OPEN, "document-open", _("Open file"));
     emplaceCustomItem("SAVE", Cat::FILES, Action::SAVE, "document-save", _("Save"));
     emplaceCustomItem("SAVEPDF", Cat::FILES, Action::EXPORT_AS_PDF, "document-export-pdf", _("Export as PDF"));
@@ -328,10 +394,6 @@ void ToolMenuHandler::initToolItems() {
     emplaceStockItem("SEARCH", Cat::MISC, Action::SEARCH, "edit-find", _("Search"));
 
     emplaceStockItem("DELETE", Cat::MISC, Action::DELETE, "edit-delete", _("Delete"));
-
-    emplaceCustomItemTgl("ROTATION_SNAPPING", Cat::MISC, Action::ROTATION_SNAPPING, "snapping-rotation",
-                         _("Rotation Snapping"));
-    emplaceCustomItemTgl("GRID_SNAPPING", Cat::MISC, Action::GRID_SNAPPING, "snapping-grid", _("Grid Snapping"));
 
     /*
      * Menu View
@@ -376,7 +438,7 @@ void ToolMenuHandler::initToolItems() {
     emplaceCustomItem("GOTO_NEXT_ANNOTATED_PAGE", Cat::NAVIGATION, Action::GOTO_NEXT_ANNOTATED_PAGE,
                       "page-annotated-next", _("Next annotated page"));
 
-    /* Menu Journal
+    /* Menu Board
      * ------------------------------------------------------------------------
      */
 
@@ -388,32 +450,26 @@ void ToolMenuHandler::initToolItems() {
      * Menu Tool
      * ------------------------------------------------------------------------
      */
-    this->penLineStylePopover = std::make_unique<PenStylePopoverFactory>(
-            control->getSettings(),
-            std::vector<StylePopoverFactory::Entry>{{_("standard"), iconName("line-style-plain"), "plain"},
-                                                    {_("dashed"), iconName("line-style-dash"), "dash"},
-                                                    {_("dash-/ dotted"), iconName("line-style-dash-dot"), "dashdot"},
-                                                    {_("dotted"), iconName("line-style-dot"), "dot"}});
-    emplaceCustomItemWithTargetAndMenu("PEN", Cat::TOOLS, Action::SELECT_TOOL, TOOL_PEN, "tool-pencil", _("Pen"),
-                                       this->penLineStylePopover.get());
+    // Pen is a direct tool button; Stylus Writing Comfort & Stroke Smoothing live in Settings -> Stylus & Input,
+    // while Line Styles (Solid, Dashed, Dash-Dot, Dotted) sit directly beside the Pen on the toolbar.
+    emplaceCustomItemWithTarget("PEN", Cat::TOOLS, Action::SELECT_TOOL, TOOL_PEN, "tool-pencil", _("Pen"));
 
     this->eraserTypePopover = std::make_unique<StylePopoverFactory>(
             Action::TOOL_ERASER_TYPE,
-            std::vector<StylePopoverFactory::Entry>{{_("standard"), ERASER_TYPE_DEFAULT},
-                                                    {_("whiteout"), ERASER_TYPE_WHITEOUT},
-                                                    {_("delete stroke"), ERASER_TYPE_DELETE_STROKE}});
+            std::vector<StylePopoverFactory::Entry>{{_("Standard"), ERASER_TYPE_DEFAULT},
+                                                    {_("Delete Stroke"), ERASER_TYPE_DELETE_STROKE}});
     emplaceCustomItemWithTargetAndMenu("ERASER", Cat::TOOLS, Action::SELECT_TOOL, TOOL_ERASER, "tool-eraser",
                                        _("Eraser"), this->eraserTypePopover.get());
 
-    // Add individual line styles as toolbar items
-    emplaceCustomItemWithTarget("PLAIN", Cat::TOOLS, Action::TOOL_PEN_LINE_STYLE, "plain", "line-style-plain-with-pen",
-                                _("standard"));
-    emplaceCustomItemWithTarget("DASHED", Cat::TOOLS, Action::TOOL_PEN_LINE_STYLE, "dash", "line-style-dash-with-pen",
-                                _("dashed"));
+    // Add individual line styles as clean direct toolbar items
+    emplaceCustomItemWithTarget("PLAIN", Cat::TOOLS, Action::TOOL_PEN_LINE_STYLE, "plain", "line-style-plain",
+                                _("Solid Line"));
+    emplaceCustomItemWithTarget("DASHED", Cat::TOOLS, Action::TOOL_PEN_LINE_STYLE, "dash", "line-style-dash",
+                                _("Dashed Line"));
     emplaceCustomItemWithTarget("DASH-/ DOTTED", Cat::TOOLS, Action::TOOL_PEN_LINE_STYLE, "dashdot",
-                                "line-style-dash-dot-with-pen", _("dash-/ dotted"));
-    emplaceCustomItemWithTarget("DOTTED", Cat::TOOLS, Action::TOOL_PEN_LINE_STYLE, "dot", "line-style-dot-with-pen",
-                                _("dotted"));
+                                "line-style-dash-dot", _("Dash-Dot Line"));
+    emplaceCustomItemWithTarget("DOTTED", Cat::TOOLS, Action::TOOL_PEN_LINE_STYLE, "dot", "line-style-dot",
+                                _("Dotted Line"));
 
 
     emplaceCustomItemWithTarget("HIGHLIGHTER", Cat::TOOLS, Action::SELECT_TOOL, TOOL_HIGHLIGHTER, "tool-highlighter",
@@ -429,9 +485,6 @@ void ToolMenuHandler::initToolItems() {
                                 TOOL_SELECT_PDF_TEXT_LINEAR, "select-pdf-text-ht", _("Select Linear PDF Text"));
     emplaceCustomItemWithTarget("SELECT_PDF_TEXT_RECT", Cat::SELECTION, Action::SELECT_TOOL, TOOL_SELECT_PDF_TEXT_RECT,
                                 "select-pdf-text-area", _("Select PDF Text in Rectangle"));
-
-    emplaceCustomItemTgl("SETSQUARE", Cat::MISC, Action::SETSQUARE, "setsquare", _("Setsquare"));
-    emplaceCustomItemTgl("COMPASS", Cat::MISC, Action::COMPASS, "compass", _("Compass"));
 
     emplaceCustomItemTgl("TOGGLE_TOUCH_DRAWING", Cat::MISC, Action::TOGGLE_TOUCH_DRAWING, "touch-drawing",
                          _("Toggle Touch Drawing"));

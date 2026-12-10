@@ -4,7 +4,7 @@
  * A job which handles preview repaint
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -47,12 +47,12 @@ private:
     /**
      * Graphics buffer
      */
-    xoj::util::CairoSurfaceSPtr buffer;
+    srb::util::CairoSurfaceSPtr buffer;
 
     /**
      * Graphics drawing
      */
-    xoj::util::CairoSPtr cr;
+    srb::util::CairoSPtr cr;
 
     /**
      * Sidebar preview

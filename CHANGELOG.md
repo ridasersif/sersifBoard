@@ -1,6 +1,29 @@
 # Changelog
 
-## 1.3.8+dev (Unreleased)
+## Sersif Board 1.3.8+sersif (2026)
+
+**Copyright © 2026 Rida Sersif — Developed by Rida Sersif in 2026 (Sersif Académie, `taalim.sersifacademie.ma`, GNU GPLv2+)**
+
+* **Native `.srb` Document Format & Legacy Compatibility**:
+  * Introduced the native `.srb` gzipped XML format (`<sersifboard>` root tag, MIME `application/x-srb`) as the default format for new boards, drafts, autosaves (`.autosave.srb`), and crash recovery (`emergencysave.srb`).
+  * Added `.srb.bg.pdf` attached PDF handling alongside full backward compatibility for reading and editing legacy `.xopp` and `.xoj` documents (including `.xopp.bg.pdf` companion fallback and `<xournal>` root preservation when saving legacy files in place or exporting to `.xoj`).
+* **6 Built-In Studio Themes**:
+  * Added live-switchable studio themes: **Eclipse** (Dark), **Light**, **Ocean**, **Forest**, **Sand**, and **Lavender** across headerbars, toolbars, sidebars, and modal dialogs.
+* **Emoji-Style Studio Icons & Palette**:
+  * Designed custom high-legibility emoji-style studio icons (`sersif-*` / `srb-*`) for classroom displays and pen tablets, paired with the `sersif-board.gpl` color palette.
+* **PDF Dock & Smooth Crop Transfer Animation**:
+  * Added a split-view PDF Dock with interactive region cropping and a smooth crop-transfer animation directly onto the active whiteboard canvas.
+* **Studio Architecture, Branding & Legal Attribution**:
+  * Modernized studio headerbar, multi-tab workspace, project explorer sidebar, page configuration modal, and settings modal.
+  * Unified Sersif Board branding across C++ core, CMake targets, documentation, and issue templates while preserving full GNU GPLv2+ upstream attribution.
+
+---
+
+## Upstream History (Xournal++ Base — GNU GPLv2+)
+
+*The historical changelog entries below document the upstream open-source Xournal++ codebase upon which Sersif Board is built, preserved for historical reference and GNU GPLv2+ transparency.*
+
+### 1.3.8+dev (Upstream)
 
 ## 1.3.8
 

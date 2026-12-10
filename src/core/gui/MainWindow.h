@@ -4,7 +4,7 @@
  * The Main window
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -26,7 +26,6 @@
 #include "util/raii/GObjectSPtr.h"
 
 #include "GladeGui.h"            // for GladeGui
-#include "SersifExtensionDetailPanel.h"
 #include "ToolbarDefinitions.h"  // for TOOLBAR_DEFINITIONS_LEN
 
 class Control;
@@ -36,17 +35,15 @@ class ScrollHandling;
 class ToolMenuHandler;
 class ToolbarData;
 class ToolbarModel;
-class XournalView;
+class BoardView;
 class PdfFloatingToolbox;
 class FloatingToolbox;
 class GladeSearchpath;
-class Sersif3DOverlayManager;
 class SersifPdfDockPanel;
-class SersifSelectionBarManager;
 
 class Menubar;
 
-typedef std::array<xoj::util::WidgetSPtr, TOOLBAR_DEFINITIONS_LEN> ToolbarWidgetArray;
+typedef std::array<srb::util::WidgetSPtr, TOOLBAR_DEFINITIONS_LEN> ToolbarWidgetArray;
 
 class MainWindow: public GladeGui {
 public:
@@ -88,10 +85,10 @@ public:
 
     bool isDarkTheme() const;
 
-    XournalView* getXournal() const;
-    XournalView* getBoardXournal() const;
-    XournalView* getPdfXournal() const;
-    XournalView* getXournalFor(const Control* ctrl) const;
+    BoardView* getBoard() const;
+    BoardView* getMainBoard() const;
+    BoardView* getPdfBoard() const;
+    BoardView* getBoardFor(const Control* ctrl) const;
     Control* getActiveControl() const;
     void setFocusedCanvas(bool isPdf);
     void notifySecondaryPageChanged(size_t page, size_t pagecount);
@@ -136,29 +133,19 @@ public:
     void setDPI() const;
 
     bool isPdfPanelVisible() const { return pdfPanelVisible; }
-    GtkWidget* getWinXournal() const { return winXournal; }
+    GtkWidget* getWinBoard() const { return winBoard; }
     GtkWidget* getMainOverlay() const;
     GtkWidget* getSersifCanvasOverlay() const { return sersifCanvasOverlay; }
-    Sersif3DOverlayManager* get3DOverlayManager() const { return sersif3DOverlayManager.get(); }
-    SersifSelectionBarManager* getSelectionBarManager() const { return sersifSelectionBarManager.get(); }
     void syncCaptureButtonState(bool active);
-
-    void openExtensionDetailView(const sersif::service::MarketplaceExtension* marketExt, Plugin* installedPlugin,
-                                 bool isInstalling, bool userRemovable, SersifExtensionDetailPanel::Callbacks callbacks);
-    void refreshExtensionDetailViewIfOpen(const std::string& extId,
-                                          const sersif::service::MarketplaceExtension* marketExt,
-                                          Plugin* installedPlugin, bool isInstalling, bool userRemovable);
-    void closeExtensionDetailView();
-    bool isExtensionDetailOpen() const { return extDetailOpen; }
+    void showSersifSettingsModal();
 
 private:
-    void initXournalWidget();
+    void initBoardWidget();
     void initPdfWorkspace();
     void initSersifStudioChrome();
     void setPdfPanelVisible(bool visible);
     void onPdfDockButtonToggled(GtkToggleButton* sourceBtn);
     void applySersifTheme(const std::string& themeId, bool updateCanvasBg);
-    void showSersifSettingsModal();
 
     void createToolbar();
 
@@ -197,14 +184,14 @@ private:
 
     Control* control;
 
-    std::unique_ptr<XournalView> xournal;
-    GtkWidget* winXournal = nullptr;
+    std::unique_ptr<BoardView> boardView;
+    GtkWidget* winBoard = nullptr;
     std::unique_ptr<ScrollHandling> scrollHandling;
 
     std::unique_ptr<Control> pdfControl;
     std::unique_ptr<ScrollHandling> pdfScrollHandling;
-    std::unique_ptr<XournalView> pdfXournal;
-    GtkWidget* winPdfXournal = nullptr;
+    std::unique_ptr<BoardView> pdfBoard;
+    GtkWidget* winPdfBoard = nullptr;
     bool activeCanvasIsPdf = false;
 
     std::atomic_bool gtkTouchscreenScrollingEnabled{true};
@@ -229,13 +216,9 @@ private:
     bool sersifSyncingPdfBtns = false;
     bool sersifSyncingCaptureBtn = false;
     std::unique_ptr<SersifPdfDockPanel> sersifPdfPanel;
-    xoj::util::WidgetSPtr sersifPdfPanedWidget;
+    srb::util::WidgetSPtr sersifPdfPanedWidget;
     bool pdfPanelVisible = false;
-    std::unique_ptr<SersifExtensionDetailPanel> sersifExtDetailPanel;
-    std::unique_ptr<Sersif3DOverlayManager> sersif3DOverlayManager;
-    std::unique_ptr<SersifSelectionBarManager> sersifSelectionBarManager;
     GtkWidget* sersifCanvasOverlay = nullptr;
-    bool extDetailOpen = false;
 
     // Toolbars
     std::unique_ptr<ToolMenuHandler> toolbar;
@@ -254,8 +237,8 @@ private:
     /// The last monitor the window has been moved to -- used for setting dpi
     GdkMonitor* lastMonitor = nullptr;
 
-    xoj::util::WidgetSPtr boxContainerWidget;
-    xoj::util::WidgetSPtr panedContainerWidget;
-    xoj::util::WidgetSPtr mainContentWidget;
-    xoj::util::WidgetSPtr sidebarWidget;
+    srb::util::WidgetSPtr boxContainerWidget;
+    srb::util::WidgetSPtr panedContainerWidget;
+    srb::util::WidgetSPtr mainContentWidget;
+    srb::util::WidgetSPtr sidebarWidget;
 };

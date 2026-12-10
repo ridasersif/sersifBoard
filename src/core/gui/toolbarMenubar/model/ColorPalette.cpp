@@ -10,7 +10,7 @@
 
 #include "util/StringUtils.h"  // for StringUtils
 #include "util/Util.h"
-#include "util/XojMsgBox.h"
+#include "util/SrbMsgBox.h"
 #include "util/i18n.h"          // for FORMAT_STR, FS, _
 #include "util/serdesstream.h"  // for serdes_stream
 
@@ -177,10 +177,10 @@ auto Palette::parseErrorDialog(const std::exception& e) const -> void {
                << "\n\n";
     msg_stream << "What happened:\n" << e.what() << "\n";
     msg_stream << "What to do:\n";
-    msg_stream << "Please fix your palette file, or rename it so xournalpp creates a new default palette file "
+    msg_stream << "Please fix your palette file, or rename it so Sersif Board creates a new default palette file "
                   "for you. This file can then be used as a template.\n";
     msg_stream << "Until this is fixed, the application will use the default color palette." << std::endl;
 
     // Call later, to make sure the main window has been set up, so the popup is displayed in front of it (and modal)
-    Util::execInUiThread([msg = msg_stream.str()]() { XojMsgBox::showErrorToUser(nullptr, msg); });
+    Util::execInUiThread([msg = msg_stream.str()]() { SrbMsgBox::showErrorToUser(nullptr, msg); });
 }

@@ -4,7 +4,7 @@
  * A stroke which is temporary used if you erase a part
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -116,7 +116,7 @@ private:
          * @brief Get a rectangle from the box (minX, maxX, minY, maxY), with an additional padding
          * @param padding Padding added to the box (typically, half the stroke's width)
          */
-        xoj::util::Rectangle<double> toRectangle(double padding) const;
+        srb::util::Rectangle<double> toRectangle(double padding) const;
     };
 
     Node root;

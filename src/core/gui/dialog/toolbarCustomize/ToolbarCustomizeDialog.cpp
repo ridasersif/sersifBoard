@@ -17,7 +17,7 @@
 #include "gui/toolbarMenubar/ToolMenuHandler.h"             // for ToolMenuH...
 #include "gui/toolbarMenubar/icon/ColorIcon.h"              // for ColorIcon
 #include "gui/toolbarMenubar/model/ColorPalette.h"          // for Palette
-#include "util/Assert.h"                                    // for xoj_assert
+#include "util/Assert.h"                                    // for srb_assert
 #include "util/Color.h"                                     // for Color
 #include "util/EnumIndexedArray.h"
 #include "util/GListView.h"   // for GListView
@@ -40,13 +40,13 @@ struct ToolbarCustomizeDialog::ToolItemDragData {
     ToolbarCustomizeDialog* dlg;
     GtkWidget* icon;  ///< Currently must be an GtkImage
     AbstractToolItem* item;
-    xoj::util::WidgetSPtr ebox;
+    srb::util::WidgetSPtr ebox;
 };
 
 struct ToolbarCustomizeDialog::ColorToolItemDragData {
     ToolbarCustomizeDialog* dlg;
     size_t paletteColorIndex;
-    xoj::util::WidgetSPtr ebox;
+    srb::util::WidgetSPtr ebox;
 };
 
 constexpr auto UI_FILE = "toolbarCustomizeDialog.glade";
@@ -74,7 +74,7 @@ ToolbarCustomizeDialog::ToolbarCustomizeDialog(GladeSearchpath* gladeSearchPath,
     labels[Cat::PLUGINS] = C_("Item category in toolbar customization dialog", "Plugins");
     EnumIndexedArray<GtkWidget*, Cat> tabs;
 
-    for (std::underlying_type_t<Cat> n = 0; n < xoj::to_underlying(Cat::ENUMERATOR_COUNT); n++) {
+    for (std::underlying_type_t<Cat> n = 0; n < srb::to_underlying(Cat::ENUMERATOR_COUNT); n++) {
         Cat c = static_cast<Cat>(n);
         tabs[c] = gtk_list_box_new();
         GtkWidget* w = gtk_scrolled_window_new();
@@ -201,7 +201,7 @@ auto ToolbarCustomizeDialog::buildToolDataVector(const std::vector<std::unique_p
     for (auto&& item: tools) {
         std::string name = item->getToolDisplayName();
         GtkWidget* icon = item->getNewToolIcon(); /* floating */
-        xoj_assert(icon);
+        srb_assert(icon);
 
         GtkBox* box = GTK_BOX(gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 2));
         gtk_box_append(box, icon);
@@ -215,7 +215,7 @@ auto ToolbarCustomizeDialog::buildToolDataVector(const std::vector<std::unique_p
         data.dlg = this;
         data.icon = icon;
         data.item = item.get();
-        data.ebox.reset(ebox, xoj::util::adopt);
+        data.ebox.reset(ebox, srb::util::adopt);
 
         // make ebox a drag source
         gtk_drag_source_set(ebox, GDK_BUTTON1_MASK, &ToolbarDragDropHelper::dropTargetEntry, 1, GDK_ACTION_MOVE);
@@ -251,7 +251,7 @@ auto ToolbarCustomizeDialog::buildColorDataVector(const Palette& palette) -> std
         auto& data = database.emplace_back();
         data.dlg = this;
         data.paletteColorIndex = paletteColorIndex;
-        data.ebox.reset(ebox, xoj::util::ref);
+        data.ebox.reset(ebox, srb::util::ref);
 
         g_signal_connect(ebox, "drag-begin", G_CALLBACK(toolitemColorDragBegin), &data);
         g_signal_connect(ebox, "drag-end", G_CALLBACK(toolitemColorDragEnd), &data);

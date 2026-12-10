@@ -4,7 +4,7 @@
  * RAII wrappers for C library classes
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -15,7 +15,7 @@
 
 #include <gtk/gtk.h>
 
-namespace xoj::util {
+namespace srb::util {
 
 inline namespace raii {
 namespace specialization {
@@ -31,4 +31,4 @@ using GtkPaperSizeUPtr = std::unique_ptr<GtkPaperSize, specialization::GtkPaperS
 
 
 };  // namespace raii
-};  // namespace xoj::util
+};  // namespace srb::util

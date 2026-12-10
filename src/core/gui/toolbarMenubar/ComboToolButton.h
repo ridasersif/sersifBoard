@@ -4,7 +4,7 @@
  * Part of the customizable toolbars
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -30,10 +30,10 @@ public:
     struct Entry {
         template <typename T>
         Entry(std::string name, std::string icon, T t):
-                name(std::move(name)), icon(std::move(icon)), target(xoj::util::makeGVariantSPtr<T>(t)) {}
+                name(std::move(name)), icon(std::move(icon)), target(srb::util::makeGVariantSPtr<T>(t)) {}
         std::string name;
         std::string icon;
-        xoj::util::GVariantSPtr target;  /// Target value of the associated GSimpleAction corresponding to the entry
+        srb::util::GVariantSPtr target;  /// Target value of the associated GSimpleAction corresponding to the entry
     };
     using Entries = std::vector<Entry>;
     /**
@@ -51,7 +51,7 @@ public:
     std::string getToolDisplayName() const override;
 
 protected:
-    xoj::util::WidgetSPtr createItem(bool horizontal) override;
+    srb::util::WidgetSPtr createItem(bool horizontal) override;
 
     GtkWidget* getNewToolIcon() const override;
 

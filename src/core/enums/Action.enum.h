@@ -4,7 +4,7 @@
  * Enum for all actions
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -184,12 +184,12 @@ enum class Action : size_t {
 #include "generated/Action.NameMap.generated.h"
 
 constexpr auto Action_toString(Action value) -> const char* {
-    xoj_assert(value < Action::ENUMERATOR_COUNT);
+    srb_assert(value < Action::ENUMERATOR_COUNT);
     return ACTION_NAMES[static_cast<size_t>(value)];
 }
 
 constexpr auto Action_fromString(const std::string_view value) -> std::optional<Action> {
-    for (size_t n = 0; n < xoj::to_underlying(Action::ENUMERATOR_COUNT); n++) {
+    for (size_t n = 0; n < srb::to_underlying(Action::ENUMERATOR_COUNT); n++) {
         if (value == ACTION_NAMES[n]) {
             return static_cast<Action>(n);
         }

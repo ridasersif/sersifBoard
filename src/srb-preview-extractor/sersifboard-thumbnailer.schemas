@@ -1,0 +1,53 @@
+<gconfschemafile>
+	<schemalist>
+
+		<schema>
+			<key>/schemas/desktop/gnome/thumbnailers/application@x-srb/enable</key>
+			<applyto>/desktop/gnome/thumbnailers/application@x-srb/enable</applyto>
+			<owner>sersif-board</owner>
+			<type>bool</type>
+			<default>true</default>
+			<locale name="C">
+				<short></short>
+				<long></long>
+			</locale>
+		</schema>
+
+		<schema>
+			<key>/schemas/desktop/gnome/thumbnailers/application@x-srb/command</key>
+			<applyto>/desktop/gnome/thumbnailers/application@x-srb/command</applyto>
+			<owner>sersif-board</owner>
+			<type>string</type>
+			<default>sersif-board-thumbnailer %i %o</default>
+			<locale name="C">
+				<short></short>
+				<long></long>
+			</locale>
+		</schema>
+
+		<schema>
+			<key>/schemas/desktop/gnome/thumbnailers/application@x-xoj/enable</key>
+			<applyto>/desktop/gnome/thumbnailers/application@x-xoj/enable</applyto>
+			<owner>sersif-board</owner>
+			<type>bool</type>
+			<default>true</default>
+			<locale name="C">
+				<short></short>
+				<long></long>
+			</locale>
+		</schema>
+
+		<schema>
+			<key>/schemas/desktop/gnome/thumbnailers/application@x-xoj/command</key>
+			<applyto>/desktop/gnome/thumbnailers/application@x-xoj/command</applyto>
+			<owner>sersif-board</owner>
+			<type>string</type>
+			<default>sersif-board-thumbnailer %i %o</default>
+			<locale name="C">
+				<short></short>
+				<long></long>
+			</locale>
+		</schema>
+
+	</schemalist>
+</gconfschemafile>

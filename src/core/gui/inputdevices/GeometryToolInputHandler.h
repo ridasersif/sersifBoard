@@ -4,7 +4,7 @@
  * Input handler for the geometry tool.
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -16,7 +16,7 @@
 
 #include <gdk/gdk.h>  // for GdkEventSequence
 
-#include "util/DispatchPool.h"  // for xoj::util::Listener
+#include "util/DispatchPool.h"  // for srb::util::Listener
 #include "util/Point.h"         // for Point
 
 #include "InputContext.h"  // for InputContext::DeviceType, InputContext
@@ -39,9 +39,9 @@ class GeometryToolInputHandler {
 
 protected:
     /**
-     * @brief the XournalView attached to this handler
+     * @brief the BoardView attached to this handler
      */
-    XournalView* xournal;
+    BoardView* boardView;
 
     /**
      * @brief the geometry tool controller
@@ -72,13 +72,13 @@ protected:
     /**
      * @brief the previous mid point between the two fingers in a zoom sequence
      */
-    xoj::util::Point<double> lastZoomScrollCenter{};
+    srb::util::Point<double> lastZoomScrollCenter{};
 
     /**
      * @brief The current positions of the first (primary) finger and second (secondary) finger in page coordinates
      */
-    xoj::util::Point<double> priLastPageRel{-1.0, -1.0};
-    xoj::util::Point<double> secLastPageRel{-1.0, -1.0};
+    srb::util::Point<double> priLastPageRel{-1.0, -1.0};
+    srb::util::Point<double> secLastPageRel{-1.0, -1.0};
 
     /**
      * @brief The previous angle between the line through the positions of the two fingers and the x-axis
@@ -146,13 +146,13 @@ protected:
      * @brief the document coordinates derived from an input event
      * @param event an input event
      */
-    xoj::util::Point<double> getCoords(InputEvent const& event);
+    srb::util::Point<double> getCoords(InputEvent const& event);
 
     virtual double getMinHeight() const = 0;
     virtual double getMaxHeight() const = 0;
 
 public:
-    explicit GeometryToolInputHandler(XournalView* xournalView, GeometryToolController* controller);
+    explicit GeometryToolInputHandler(BoardView* boardView, GeometryToolController* controller);
     virtual ~GeometryToolInputHandler();
 
     bool handle(InputEvent const& event);

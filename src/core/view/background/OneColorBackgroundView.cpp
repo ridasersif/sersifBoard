@@ -9,7 +9,7 @@
 #include "view/background/PlainBackgroundView.h"  // for PlainBackgroundView
 
 using namespace background_config_strings;
-using namespace xoj::view;
+using namespace srb::view;
 
 namespace {
 Color lerpColor(Color a, Color b, double t) {
@@ -99,7 +99,7 @@ OneColorBackgroundView::OneColorBackgroundView(double pageWidth, double pageHeig
     }
 }
 
-void xoj::view::OneColorBackgroundView::multiplyLineWidth(double factor) { lineWidth *= factor; }
+void srb::view::OneColorBackgroundView::multiplyLineWidth(double factor) { lineWidth *= factor; }
 
 Color OneColorBackgroundView::getColorOr(const BackgroundConfig& config, const std::string& str,
                                          const Color& defaultColor) {

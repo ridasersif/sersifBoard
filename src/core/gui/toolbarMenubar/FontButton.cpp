@@ -15,13 +15,13 @@
 #include "util/raii/GVariantSPtr.h"
 #include "util/serdesstream.h"
 
-static constexpr const char* ICON_NAME = "xopp-font-button";
+static constexpr const char* ICON_NAME = "srb-font-button";
 
 FontButton::FontButton(std::string id, ActionDatabase& db):
         AbstractToolItem(std::move(id), Category::TOOLS), gAction(db.getAction(Action::FONT)) {}
 
 static GtkWidget* makeChild(const char* desc) {
-    XojFont font(desc);
+    SrbFont font(desc);
     GtkWidget* box = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 6);
     gtk_widget_set_margin_start(box, 2);
     gtk_widget_set_margin_end(box, 2);
@@ -40,7 +40,7 @@ static GtkWidget* makeChild(const char* desc) {
     return box;
 }
 
-auto FontButton::createItem(bool horizontal) -> xoj::util::WidgetSPtr {
+auto FontButton::createItem(bool horizontal) -> srb::util::WidgetSPtr {
     GtkWidget* btn = gtk_button_new();
     gtk_widget_set_can_focus(btn, false);  // todo(gtk4) not necessary anymore
     gtk_widget_add_css_class(btn, "sersif-font-btn");
@@ -49,13 +49,13 @@ auto FontButton::createItem(bool horizontal) -> xoj::util::WidgetSPtr {
                                    (std::string("win.") + Action_toString(Action::SELECT_FONT)).c_str());
 
     if (horizontal) {
-        xoj::util::GVariantSPtr font(g_action_get_state(G_ACTION(gAction.get())), xoj::util::adopt);
+        srb::util::GVariantSPtr font(g_action_get_state(G_ACTION(gAction.get())), srb::util::adopt);
         const char* desc = g_variant_get_string(font.get(), nullptr);
         gtk_button_set_child(GTK_BUTTON(btn), makeChild(desc));
 
         g_signal_connect_object(
                 gAction.get(), "notify::state", G_CALLBACK(+[](GObject* action, GParamSpec*, gpointer btn) {
-                    xoj::util::GVariantSPtr font(g_action_get_state(G_ACTION(action)), xoj::util::adopt);
+                    srb::util::GVariantSPtr font(g_action_get_state(G_ACTION(action)), srb::util::adopt);
                     const char* desc = g_variant_get_string(font.get(), nullptr);
                     gtk_button_set_child(GTK_BUTTON(btn), makeChild(desc));
                 }),
@@ -76,11 +76,11 @@ auto FontButton::createItem(bool horizontal) -> xoj::util::WidgetSPtr {
         gtk_box_append(GTK_BOX(box), gtk_label_new(getToolDisplayName().c_str()));
         gtk_actionable_set_action_name(GTK_ACTIONABLE(proxy),
                                        (std::string("win.") + Action_toString(Action::SELECT_FONT)).c_str());
-        xoj::util::gtk::fixActionableInitialSensitivity(GTK_ACTIONABLE(proxy));
+        srb::util::gtk::fixActionableInitialSensitivity(GTK_ACTIONABLE(proxy));
         return proxy;
     };
     gtk_tool_item_set_proxy_menu_item(it, "", createProxy());
-    return xoj::util::WidgetSPtr(GTK_WIDGET(it), xoj::util::adopt);
+    return srb::util::WidgetSPtr(GTK_WIDGET(it), srb::util::adopt);
 }
 
 auto FontButton::getToolDisplayName() const -> std::string { return _("Font"); }

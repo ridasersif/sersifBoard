@@ -16,7 +16,7 @@
 #include <qpdf/QPDFWriter.hh>
 
 #include "model/Document.h"   // for Document
-#include "util/Assert.h"      // for xoj_assert
+#include "util/Assert.h"      // for srb_assert
 #include "util/Util.h"        // for npos
 #include "util/i18n.h"        // for _
 #include "util/safe_casts.h"  // for strict_cast
@@ -64,7 +64,7 @@ static void reorderBackgrounds(QPDF& background, const std::vector<HybridPdfExpo
                 backgroundPages[n] = backgroundPages[n].shallowCopyPage();
                 pageHelper.addPage(backgroundPages[n], false);  // Append the copy
 #if QPDF_MAJOR_VERSION >= 11
-                xoj_assert(background.getAllPages().back().isSameObjectAs(backgroundPages[n].getObjectHandle()));
+                srb_assert(background.getAllPages().back().isSameObjectAs(backgroundPages[n].getObjectHandle()));
 #endif
             }
             nbValidPages++;
@@ -77,7 +77,7 @@ static void reorderBackgrounds(QPDF& background, const std::vector<HybridPdfExpo
     for (auto it = std::next(pages.begin(), as_signed(nbValidPages)); it != pages.end(); it++) {
         pageHelper.removePage(*it);
     }
-    xoj_assert(as_signed(background.getAllPages().size()) ==
+    srb_assert(as_signed(background.getAllPages().size()) ==
                std::count_if(outputPageInfos.begin(), outputPageInfos.end(),
                              [](auto&& a) { return a.pdfBackgroundPageNumber != npos; }));
 }

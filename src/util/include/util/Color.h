@@ -4,7 +4,7 @@
  * Color utility, does color conversions
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -229,28 +229,28 @@ constexpr Color red{0xffff0000U};
 constexpr Color silver{0xffc0c0c0};
 constexpr Color white{0xffffffffU};
 constexpr Color yellow{0xffffff00U};
-constexpr Color xopp_antiquewhite{0xfff8ead3U};
-constexpr Color xopp_aquamarine{0xff80ffc0U};
-constexpr Color xopp_bisque{0xfffee7c4U};
-constexpr Color xopp_cornflowerblue{0xff729fcfU};
-constexpr Color xopp_darkorange{0xffff8000U};
-constexpr Color xopp_darkslategray{0xff434343U};
-constexpr Color xopp_deeppink{0xffff0080U};
-constexpr Color xopp_deepskyblue{0xff00c0ffU};
-constexpr Color xopp_dodgerblue{0xff40a0ffU};
-constexpr Color xopp_gainsboro{0xffdadcdaU};
-constexpr Color xopp_gainsboro02{0xffdcdad5U};
-constexpr Color xopp_gainsboro03{0xffe6d8e4U};
-constexpr Color xopp_khaki{0xffffff80U};
-constexpr Color xopp_lavender{0xffd4e2f0U};
-constexpr Color xopp_lemonchifon{0xfffef8c9U};
-constexpr Color xopp_lightpink{0xfffabebeU};
-constexpr Color xopp_lightsalmon{0xffffc080U};
-constexpr Color xopp_midnightblue{0xff220080U};
-constexpr Color xopp_palegoldenrod{0xffdcf6c1U};
-constexpr Color xopp_paleturqoise{0xffa0e8ffU};
-constexpr Color xopp_pink{0xffffc0d4U};
-constexpr Color xopp_royalblue{0xff3333ccU};
-constexpr Color xopp_silver{0xffbdbdbdU};
-constexpr Color xopp_snow{0xfffafaf9U};
+constexpr Color srb_antiquewhite{0xfff8ead3U};
+constexpr Color srb_aquamarine{0xff80ffc0U};
+constexpr Color srb_bisque{0xfffee7c4U};
+constexpr Color srb_cornflowerblue{0xff729fcfU};
+constexpr Color srb_darkorange{0xffff8000U};
+constexpr Color srb_darkslategray{0xff434343U};
+constexpr Color srb_deeppink{0xffff0080U};
+constexpr Color srb_deepskyblue{0xff00c0ffU};
+constexpr Color srb_dodgerblue{0xff40a0ffU};
+constexpr Color srb_gainsboro{0xffdadcdaU};
+constexpr Color srb_gainsboro02{0xffdcdad5U};
+constexpr Color srb_gainsboro03{0xffe6d8e4U};
+constexpr Color srb_khaki{0xffffff80U};
+constexpr Color srb_lavender{0xffd4e2f0U};
+constexpr Color srb_lemonchifon{0xfffef8c9U};
+constexpr Color srb_lightpink{0xfffabebeU};
+constexpr Color srb_lightsalmon{0xffffc080U};
+constexpr Color srb_midnightblue{0xff220080U};
+constexpr Color srb_palegoldenrod{0xffdcf6c1U};
+constexpr Color srb_paleturqoise{0xffa0e8ffU};
+constexpr Color srb_pink{0xffffc0d4U};
+constexpr Color srb_royalblue{0xff3333ccU};
+constexpr Color srb_silver{0xffbdbdbdU};
+constexpr Color srb_snow{0xfffafaf9U};
 }  // namespace Colors

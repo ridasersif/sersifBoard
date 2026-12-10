@@ -18,7 +18,7 @@
 
 #include "SNDFileCpp.h"  // for make_snd_file, xoj
 
-using namespace xoj;
+using namespace srb;
 
 auto VorbisConsumer::start(fs::path const& file) -> bool {
     auto [sampleRate, channels] = this->audioQueue.getAudioAttributes();

@@ -11,7 +11,7 @@
 #include "gui/sidebar/previews/base/SidebarPreviewBaseEntry.h"  // for Sideb...
 #include "model/Document.h"                                     // for Document
 #include "model/PageRef.h"                                      // for PageRef
-#include "util/Assert.h"                                        // for xoj_assert
+#include "util/Assert.h"                                        // for srb_assert
 #include "util/Util.h"                                          // for npos
 #include "util/gtk4_helper.h"
 #include "util/i18n.h"        // for _

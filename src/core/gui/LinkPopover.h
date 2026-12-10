@@ -4,7 +4,7 @@
  * Link popover gui (displayed above a selected or highlighted link)
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -18,19 +18,19 @@
 
 #include "model/Link.h"  // for Link
 
-class XournalView;
-class XojPageView;
+class BoardView;
+class SrbPageView;
 
 class LinkPopover {
 public:
-    LinkPopover(XournalView* view, bool markup);
+    LinkPopover(BoardView* view, bool markup);
     ~LinkPopover();
     void hide();
     void show();
     void popup();
     void popdown();
     bool hasLink() const;
-    std::optional<xoj::util::Rectangle<double>> getRect();
+    std::optional<srb::util::Rectangle<double>> getRect();
 
     void linkTo(Link* link);
     inline Link* getLink() const { return this->link; }
@@ -41,13 +41,13 @@ private:
     void updateLabel();
 
 private:
-    XournalView* view;
+    BoardView* view;
     bool markup;
 
     GtkPopover* popover;
     GtkLabel* label = nullptr;
     Link* link = nullptr;
-    std::optional<xoj::util::Rectangle<double>> rect = std::nullopt;
+    std::optional<srb::util::Rectangle<double>> rect = std::nullopt;
 
     static constexpr int POPOVER_PADDING = 2;
 };

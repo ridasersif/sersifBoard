@@ -1,10 +1,10 @@
 /*
  * Sersif Board
  *
- * This file is part of the Xournal UnitTests
+ * This file is part of the Sersif Board UnitTests
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -49,6 +49,23 @@ TEST(UtilPath, testPathIsChildOf) {
     EXPECT_TRUE(!Util::isChildOrEquivalent("D:/Users/Subdir", "C:/Users"));
 
     // Todo add a symlink test
+}
+
+TEST(UtilPath, testHasBoardFileExt) {
+    EXPECT_TRUE(Util::hasBoardFileExt("/test/board.srb"));
+    EXPECT_TRUE(Util::hasBoardFileExt("/test/board.SRB"));
+    EXPECT_TRUE(Util::hasBoardFileExt("/test/board.xopp"));
+    EXPECT_TRUE(Util::hasBoardFileExt("/test/board.XOPP"));
+    EXPECT_TRUE(Util::hasBoardFileExt("/test/board.xoj"));
+    EXPECT_TRUE(Util::hasBoardFileExt("/test/board.XOJ"));
+    EXPECT_FALSE(Util::hasBoardFileExt("/test/board.pdf"));
+    EXPECT_FALSE(Util::hasBoardFileExt("/test/board.txt"));
+    EXPECT_FALSE(Util::hasBoardFileExt("/test/board"));
+}
+
+TEST(UtilPath, testGetAutosaveFilepath) {
+    auto p = Util::getAutosaveFilepath();
+    EXPECT_EQ(std::string(".srb"), p.extension().string());
 }
 
 TEST(UtilPath, testClearExtensions) {
@@ -113,6 +130,30 @@ TEST(UtilPath, testClearExtensions) {
     b = fs::path("/test/asdf.xopp");
     Util::clearExtensions(b);
     EXPECT_EQ(std::string("/test/asdf"), b.string());
+
+    b = fs::path("/test/asdf.srb");
+    Util::clearExtensions(b);
+    EXPECT_EQ(std::string("/test/asdf"), b.string());
+
+    b = fs::path("/test/asdf.SRB");
+    Util::clearExtensions(b);
+    EXPECT_EQ(std::string("/test/asdf"), b.string());
+
+    b = fs::path("/test/asdf.PDF.srb");
+    Util::clearExtensions(b);
+    EXPECT_EQ(std::string("/test/asdf.PDF"), b.string());
+
+    b = fs::path("/test/asdf.PDF.srb");
+    Util::clearExtensions(b, ".pdf");
+    EXPECT_EQ(std::string("/test/asdf"), b.string());
+
+    b = fs::path("/test/asdf.srb.srb");
+    Util::clearExtensions(b);
+    EXPECT_EQ(std::string("/test/asdf.srb"), b.string());
+
+    b = fs::path("/test/asdf.xopp.srb");
+    Util::clearExtensions(b);
+    EXPECT_EQ(std::string("/test/asdf.xopp"), b.string());
 
     b = fs::path("/test/asdf.pdf");
     Util::clearExtensions(b);
@@ -190,14 +231,14 @@ TEST(UtilPath, normalizeAssetPath) {
     EXPECT_TRUE(!p.empty());
 
     // symlinks are not resolved
-    if (!fs::exists("xournalpp-test-symlink")) {
-        fs::create_directory_symlink("../dir", "xournalpp-test-symlink");
-        p = Util::normalizeAssetPath("xournalpp-test-symlink/file.txt", "base",
+    if (!fs::exists("sersif-board-test-symlink")) {
+        fs::create_directory_symlink("../dir", "sersif-board-test-symlink");
+        p = Util::normalizeAssetPath("sersif-board-test-symlink/file.txt", "base",
                                      Util::PathStorageMode::AS_RELATIVE_PATH);
-        EXPECT_EQ(std::u8string_view(u8"../xournalpp-test-symlink/file.txt"), p.u8string());
-        fs::remove("xournalpp-test-symlink");
+        EXPECT_EQ(std::u8string_view(u8"../sersif-board-test-symlink/file.txt"), p.u8string());
+        fs::remove("sersif-board-test-symlink");
     } else {
-        FAIL() << "File named \"xournalpp-test-symlink\" already exists";
+        FAIL() << "File named \"sersif-board-test-symlink\" already exists";
     }
 
 #endif
@@ -206,14 +247,14 @@ TEST(UtilPath, normalizeAssetPath) {
 TEST(UtilPath, pathGFilenameConvertion) {
     auto test = [](const char8_t* str) {
         fs::path p = fs::path(str);
-        auto gf = xoj::util::OwnedCString::assumeOwnership(
+        auto gf = srb::util::OwnedCString::assumeOwnership(
                 g_filename_from_utf8(char_cast(str), -1, nullptr, nullptr, nullptr));
 
         EXPECT_EQ(p.u8string(), str);
         EXPECT_STREQ(Util::toGFilename(p).c_str(), gf.get());
         EXPECT_EQ(p, Util::fromGFilename(gf.get()));
 
-        xoj::util::GObjectSPtr<GFile> gfile(g_file_new_for_path(gf.get()), xoj::util::adopt);
+        srb::util::GObjectSPtr<GFile> gfile(g_file_new_for_path(gf.get()), srb::util::adopt);
         EXPECT_TRUE(g_file_equal(Util::toGFile(p).get(), gfile.get()));
         EXPECT_EQ(fs::absolute(p), fs::absolute(Util::fromGFile(gfile.get())));
 

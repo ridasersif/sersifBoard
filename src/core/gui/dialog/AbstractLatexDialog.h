@@ -4,7 +4,7 @@
  * Latex implementation
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -70,18 +70,18 @@ protected:
 
 protected:
     std::unique_ptr<LatexController> texCtrl;
-    xoj::util::GtkWindowUPtr window;
+    srb::util::GtkWindowUPtr window;
     GtkButton* btOk;
     GtkButton* btCancel;
 
     // Preview
     GtkDrawingArea* previewDrawingArea;
-    xoj::view::Mask previewMask;
+    srb::view::Mask previewMask;
 
     /**
      * Source page from which we render the preview.
      */
-    xoj::util::GObjectSPtr<PopplerPage> previewPdfPage;
+    srb::util::GObjectSPtr<PopplerPage> previewPdfPage;
 
     GtkLabel* texErrorLabel;
     GtkTextBuffer* compilationOutputTextBuffer;

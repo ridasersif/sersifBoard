@@ -4,7 +4,7 @@
  * A single Sersif Board Plugin
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -60,7 +60,7 @@ struct MenuEntry final {
      */
     std::string accelerator{};
     /// Action activated when using the menu entry
-    xoj::util::GObjectSPtr<GSimpleAction> action;
+    srb::util::GObjectSPtr<GSimpleAction> action;
 };
 
 struct ToolbarButtonEntry final {
@@ -141,10 +141,6 @@ public:
     // Execute toolbar button
     void executeToolbarButton(ToolbarButtonEntry* entry);
 
-    /// Read registered menu entries
-    std::vector<MenuEntry>& getMenuEntries() { return menuEntries; }
-    const std::vector<MenuEntry>& getMenuEntries() const { return menuEntries; }
-
     /// @return the Plugin name
     auto getName() const -> std::string const&;
 
@@ -190,7 +186,7 @@ private:
     void loadIni();
 
     /// Load custom Lua Libraries
-    static void registerXournalppLibs(lua_State* luaPtr);
+    static void registerBoardLibs(lua_State* luaPtr);
 
     /// Add the plugin folder to the lua path
     void addPluginToLuaPath();
@@ -207,7 +203,7 @@ private:
     Control* control;                                      ///< The main controller
     std::unique_ptr<lua_State, LuaDeleter> lua{};          ///< Lua engine
     std::vector<MenuEntry> menuEntries;                    ///< All registered menu entries
-    xoj::util::GObjectSPtr<GMenu> menuSection;             ///< Menu section containing the menu entries
+    srb::util::GObjectSPtr<GMenu> menuSection;             ///< Menu section containing the menu entries
     std::vector<ToolbarButtonEntry> toolbarButtonEntries;  ///< All registered toolbar button entries
     std::unordered_map<std::string, std::unique_ptr<ToolbarPlaceholderEntry>>
             toolbarPlaceholderEntries;  ///< Storage for toolbar placeholder entries

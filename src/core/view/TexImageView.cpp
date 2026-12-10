@@ -11,7 +11,7 @@
 #include "util/raii/CairoWrappers.h"
 #include "view/View.h"  // for Context, OPACITY_NO_AUDIO, view
 
-using namespace xoj::view;
+using namespace srb::view;
 
 TexImageView::TexImageView(const TexImage* texImage): texImage(texImage) {}
 
@@ -19,7 +19,7 @@ TexImageView::~TexImageView() = default;
 
 void TexImageView::draw(const Context& ctx) const {
     cairo_t* cr = ctx.cr;
-    xoj::util::CairoSaveGuard save(cr);
+    srb::util::CairoSaveGuard save(cr);
 
     cairo_set_operator(cr, CAIRO_OPERATOR_OVER);
     texImage->getTransformation().transformCairo(cr);

@@ -8,7 +8,7 @@
 #include "util/raii/CairoWrappers.h"
 #include "view/StrokeViewHelper.h"
 
-using namespace xoj::view;
+using namespace srb::view;
 
 StrokeToolFilledHighlighterView::StrokeToolFilledHighlighterView(const StrokeHandler* strokeHandler,
                                                                  const Stroke& stroke, Repaintable* parent):
@@ -65,7 +65,7 @@ void StrokeToolFilledHighlighterView::draw(cairo_t* cr) const {
         cairo_stroke(this->mask.get());
     }
 
-    xoj::util::CairoSaveGuard saveGuard(cr);
+    srb::util::CairoSaveGuard saveGuard(cr);
     Util::cairo_set_source_argb(cr, this->strokeColor);
     cairo_set_operator(cr, this->cairoOp);
 

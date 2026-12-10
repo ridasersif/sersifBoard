@@ -9,7 +9,7 @@ Assumptions:
  - copyright.txt is in https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/ format
  - all relevant files are within CWD and not ignored by git (ripgrep default behaviour)
 
-For xournalpp execute using:
+For Sersif Board execute using:
 
     python3 scripts/compare_license.py
 
@@ -60,7 +60,7 @@ def get_files_containing_copyright_or_license():
     files = [f.strip() for f in stdout]
     lc_files = set(files)
 
-    stdout = os.popen('rg --files-without-match "@author Xournal\+\+"').readlines()
+    stdout = os.popen('rg --files-without-match "Sersif Board"').readlines()
     files = [f.strip() for f in stdout]
     xpp_files = set(files)
     return (lc_files & xpp_files)
@@ -91,7 +91,7 @@ def get_source_files_missing_license_of_header(scanned_files:Set[str], all_files
 
 # I: Add an entry if a file is detected automatically as a file with special
 # license/copyright, but which is actually licensed/copyrighted under the same
-# license/copyright as xournalpp.
+# license/copyright as Sersif Board.
 # Please add a short comment explaining why it's whitelisted
 def get_whitelist_not_listed():
     """Whitelist for files containing the searched for substrings but
@@ -102,10 +102,10 @@ def get_whitelist_not_listed():
     white_list.add("scripts/compare_license.py") # this very script
     white_list.add("CMakeLists.txt") # false positive
     white_list.add("LICENSE") # main license file
-    white_list.add("rpm/fedora/xournalpp.spec") # false positive
-    white_list.add("windows-setup/xournalpp.nsi") # false positive
+    white_list.add("rpm/fedora/sersifboard.spec") # false positive
+    white_list.add("windows-setup/sersifboard.nsi") # false positive
     white_list.add("ui/about.glade") # false positive
-    white_list.add("src/exe/win32/xpp.rc.in") # false positive
+    white_list.add("src/exe/win32/sersifboard.rc.in") # false positive
     white_list.add("mac-setup/Info.plist") # false positive
     white_list.add("src/core/gui/dialog/AboutDialog.cpp") # false positive
     return white_list
@@ -130,8 +130,8 @@ def get_whitelist_not_found():
     white_list.add("ui/pixmaps/application-x-xojpp.svg")
     white_list.add("ui/pixmaps/application-x-xopp.svg")
     white_list.add("ui/pixmaps/application-x-xopt.svg")
-    white_list.add("ui/pixmaps/com.github.xournalpp.xournalpp.png")
-    white_list.add("ui/pixmaps/com.github.xournalpp.xournalpp.svg")
+    white_list.add("ui/pixmaps/ma.sersifacademie.sersifboard.png")
+    white_list.add("ui/pixmaps/ma.sersifacademie.sersifboard.svg")
     white_list.add("ui/pixmaps/gnome-mime-application-x-xopp.svg")
     white_list.add("ui/pixmaps/gnome-mime-application-x-xopt.svg")
     white_list.add("ui/pixmaps/xopt.svg")

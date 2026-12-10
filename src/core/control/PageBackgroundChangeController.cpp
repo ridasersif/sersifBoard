@@ -15,7 +15,7 @@
 #include "control/ToolHandler.h"
 #include "gui/GladeSearchpath.h"
 #include "gui/MainWindow.h"                              // for MainWindow
-#include "gui/XournalView.h"                             // for XournalView
+#include "gui/BoardView.h"                             // for BoardView
 #include "gui/dialog/backgroundSelect/ImagesDialog.h"    // for ImagesDialog
 #include "gui/dialog/backgroundSelect/PdfPagesDialog.h"  // for PdfPagesDialog
 #include "gui/menus/menubar/Menubar.h"                   // for Menubar
@@ -26,18 +26,18 @@
 #include "model/Image.h"
 #include "model/Layer.h"
 #include "model/PageType.h"                              // for PageType
-#include "model/XojPage.h"                               // for XojPage
-#include "pdf/base/XojPdfPage.h"                         // for XojPdfPageSPtr
+#include "model/SrbPage.h"                               // for SrbPage
+#include "pdf/base/SrbPdfPage.h"                         // for SrbPdfPageSPtr
 #include "undo/GroupUndoAction.h"                        // for GroupUndoAction
 #include "undo/MissingPdfUndoAction.h"                   // for MissingPdfUn...
 #include "undo/PageBackgroundChangedUndoAction.h"        // for PageBackgrou...
 #include "undo/UndoAction.h"                             // for UndoAction
 #include "undo/UndoRedoHandler.h"                        // for UndoRedoHandler
-#include "util/Assert.h"                                 // for xoj_assert
+#include "util/Assert.h"                                 // for srb_assert
 #include "util/PathUtil.h"                               // for fromGFile
 #include "util/PopupWindowWrapper.h"
 #include "util/Util.h"       // for npos
-#include "util/XojMsgBox.h"  // for XojMsgBox
+#include "util/SrbMsgBox.h"  // for SrbMsgBox
 #include "util/i18n.h"       // for FS, _, _F
 
 #include "Control.h"     // for Control
@@ -123,10 +123,10 @@ void PageBackgroundChangeController::changePdfPagesBackground(const fs::path& fi
 
     if (!doc->readPdf(filepath, false, attachPdf)) {
         std::string msg = FS(_F("Error reading PDF: {1}") % doc->getLastErrorMsg());
-        XojMsgBox::showErrorToUser(this->control->getGtkWindow(), msg);
+        SrbMsgBox::showErrorToUser(this->control->getGtkWindow(), msg);
         return;
     }
-    this->control->getXournalView()->recreatePdfCache();
+    this->control->getBoardView()->recreatePdfCache();
 
     this->control->fireDocumentChanged(DOCUMENT_CHANGE_COMPLETE);
 
@@ -138,7 +138,7 @@ void PageBackgroundChangeController::changeCurrentPageBackground(const PageType&
     control->clearSelectionEndText();
 
     const size_t pageNr = control->getCurrentPageNo();
-    xoj_assert(pageNr != npos);
+    srb_assert(pageNr != npos);
 
     auto apply = [this, pt, pageNr](CommitParameter param = std::nullopt) {
         Document* doc = control->getDocument();
@@ -279,13 +279,13 @@ void PageBackgroundChangeController::applySersifBrandingToPage(size_t pageNum, i
     if ((headerStyle > 0 || wmStyle > 0) && page->getLayerCount() < 2) {
         doc->unlock();
         auto* bgLayer = new Layer();
-        bgLayer->setName("Tableau (Fond)");
+        bgLayer->setName("Background");
         if (control->getLayerController()) {
             control->getLayerController()->insertLayer(page, bgLayer, 0);
         }
         doc->lock();
         if (page->getLayers().size() > 1) {
-            page->getLayers()[1]->setName("Cours (Écriture)");
+            page->getLayers()[1]->setName("Writing");
         }
         page->setSelectedLayerId(2);
         createdLayer = true;
@@ -370,7 +370,7 @@ static void setPagePdfBackground(const PageRef& page, size_t pdfPageNr, Document
         // no need to set a type, if we set the page number the type is also set
         page->setBackgroundPdfPageNr(pdfPageNr);
 
-        XojPdfPageSPtr p = doc->getPdfPage(pdfPageNr);
+        SrbPdfPageSPtr p = doc->getPdfPage(pdfPageNr);
         page->setSize(p->getWidth(), p->getHeight());
     } else {
         g_warning("PageBackgroundChangeController::setPagePdfBackground() with past-the-end PDF page number");
@@ -379,8 +379,8 @@ static void setPagePdfBackground(const PageRef& page, size_t pdfPageNr, Document
 
 auto PageBackgroundChangeController::commitPageTypeChange(size_t pageNum, const PageType& pageType,
                                                           CommitParameter param) -> std::unique_ptr<UndoAction> {
-    xoj_assert(pageType.isImagePage() == std::holds_alternative<BackgroundImage>(param));
-    xoj_assert(pageType.isPdfPage() == std::holds_alternative<size_t>(param));
+    srb_assert(pageType.isImagePage() == std::holds_alternative<BackgroundImage>(param));
+    srb_assert(pageType.isPdfPage() == std::holds_alternative<size_t>(param));
 
     PageRef page = control->getDocument()->getPage(pageNum);
     if (!page) {
@@ -399,7 +399,7 @@ auto PageBackgroundChangeController::commitPageTypeChange(size_t pageNum, const 
 
     // Apply the new background
     if (std::holds_alternative<BackgroundImage>(param)) {  // Image background
-        xoj_assert(!std::get<BackgroundImage>(param).isEmpty());
+        srb_assert(!std::get<BackgroundImage>(param).isEmpty());
         setPageImageBackground(page, std::move(std::get<BackgroundImage>(param)));
     } else if (std::holds_alternative<size_t>(param)) {  // PDF background
         setPagePdfBackground(page, std::get<size_t>(param), doc);
@@ -421,7 +421,7 @@ auto PageBackgroundChangeController::commitPageSizeChange(const size_t pageNum, 
     }
 
     const size_t pageNr = doc->indexOf(page);
-    xoj_assert(pageNr != npos);
+    srb_assert(pageNr != npos);
 
     // Get values for Undo / Redo
     const double origW = page->getWidth();
@@ -441,7 +441,7 @@ auto PageBackgroundChangeController::commitPageSizeChange(const size_t pageNum, 
 void PageBackgroundChangeController::askForImageBackground(std::function<void(BackgroundImage)> callback) {
     Document* doc = control->getDocument();
 
-    auto dlg = xoj::popup::PopupWindowWrapper<ImagesDialog>(control->getGladeSearchPath(), doc, control->getSettings(),
+    auto dlg = srb::popup::PopupWindowWrapper<ImagesDialog>(control->getGladeSearchPath(), doc, control->getSettings(),
                                                             std::move(callback));
     dlg.show(control->getGtkWindow());
 }
@@ -451,12 +451,12 @@ void PageBackgroundChangeController::askForPdfBackground(std::function<void(size
 
     if (doc->getPdfPageCount() == 0) {
         std::string msg = _("You don't have any PDF pages to select from. Cancel operation.\n"
-                            "Please select another background type: Menu \"Journal\" → \"Configure Page Template\".");
-        XojMsgBox::showErrorToUser(control->getGtkWindow(), msg);
+                            "Please select another background type: Menu \"Board\" → \"Configure Page Template\".");
+        SrbMsgBox::showErrorToUser(control->getGtkWindow(), msg);
         return;
     }
 
-    auto dlg = xoj::popup::PopupWindowWrapper<PdfPagesDialog>(control->getGladeSearchPath(), doc,
+    auto dlg = srb::popup::PopupWindowWrapper<PdfPagesDialog>(control->getGladeSearchPath(), doc,
                                                               control->getSettings(), std::move(callback));
     dlg.show(control->getGtkWindow());
 }
@@ -500,7 +500,7 @@ void PageBackgroundChangeController::insertNewPage(size_t position, bool automat
     }
 
     PageRef current = control->getCurrentPage();
-    xoj_assert(current);
+    srb_assert(current);
     double width, height;
     if (paperSizeForNewPages) {
         width = paperSizeForNewPages->width;
@@ -509,7 +509,7 @@ void PageBackgroundChangeController::insertNewPage(size_t position, bool automat
         width = current->getWidth();
         height = current->getHeight();
     }
-    auto page = std::make_shared<XojPage>(width, height);
+    auto page = std::make_shared<SrbPage>(width, height);
 
     auto afterConfigured = [this, position, shouldScrollToPage = !automatedInsertion, ctrl = this->control](PageRef page) {
         ctrl->insertPage(page, position, shouldScrollToPage);

@@ -5,11 +5,11 @@
 #include "util/Matrix.h"              // for Matrix
 #include "util/raii/CairoWrappers.h"  // for CairoSaveGuard
 
-using namespace xoj::view;
+using namespace srb::view;
 
 LinkView::LinkView(const Link* link): link(link) {}
 
-auto LinkView::initPango(cairo_t* cr, const Link* l) -> xoj::util::GObjectSPtr<PangoLayout> {
+auto LinkView::initPango(cairo_t* cr, const Link* l) -> srb::util::GObjectSPtr<PangoLayout> {
     auto layout = l->createPangoLayout();
     pango_cairo_update_layout(cr, layout.get());
     pango_context_set_matrix(pango_layout_get_context(layout.get()), nullptr);
@@ -18,7 +18,7 @@ auto LinkView::initPango(cairo_t* cr, const Link* l) -> xoj::util::GObjectSPtr<P
 }
 
 void LinkView::draw(const Context& ctx) const {
-    xoj::util::CairoSaveGuard saveGuard(ctx.cr);
+    srb::util::CairoSaveGuard saveGuard(ctx.cr);
 
     cairo_set_operator(ctx.cr, CAIRO_OPERATOR_SOURCE);
     Util::cairo_set_source_rgbi(ctx.cr, link->getColor());

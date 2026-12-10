@@ -4,7 +4,7 @@
  * Class for backgrounds with lineWidth and a line color
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -19,7 +19,7 @@
 
 class BackgroundConfig;
 
-namespace xoj::view {
+namespace srb::view {
 class OneColorBackgroundView: public PlainBackgroundView {
 public:
     OneColorBackgroundView(double pageWidth, double pageHeight, Color backgroundColor, const BackgroundConfig& config,
@@ -45,4 +45,4 @@ protected:
     Color foregroundColor;
     double lineWidth;
 };
-};  // namespace xoj::view
+};  // namespace srb::view

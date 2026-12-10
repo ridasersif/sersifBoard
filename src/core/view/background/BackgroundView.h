@@ -4,7 +4,7 @@
  * Displays a background
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -23,7 +23,7 @@
 class PdfCache;
 class PageType;
 
-namespace xoj {
+namespace srb {
 namespace view {
 class BackgroundView {
 public:
@@ -41,7 +41,7 @@ public:
                                                                      const PageType& pt, double lineWidthFactor = 1.0);
 
     [[nodiscard]] static std::unique_ptr<BackgroundView> createForPage(ConstPageRef page,
-                                                                       xoj::view::BackgroundFlags bgFlags,
+                                                                       srb::view::BackgroundFlags bgFlags,
                                                                        PdfCache* pdfCache = nullptr);
 
 protected:
@@ -49,4 +49,4 @@ protected:
     double pageHeight;
 };
 };  // namespace view
-};  // namespace xoj
+};  // namespace srb

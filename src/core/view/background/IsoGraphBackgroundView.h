@@ -4,7 +4,7 @@
  * Class for isometric graph backgrounds
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -19,7 +19,7 @@
 
 class BackgroundConfig;
 
-namespace xoj::view {
+namespace srb::view {
 class IsoGraphBackgroundView: public BaseIsometricBackgroundView {
 public:
     IsoGraphBackgroundView(double pageWidth, double pageHeight, Color backgroundColor, const BackgroundConfig& config);
@@ -32,4 +32,4 @@ protected:
 protected:
     constexpr static double DEFAULT_LINE_WIDTH = 1.0;
 };
-};  // namespace xoj::view
+};  // namespace srb::view

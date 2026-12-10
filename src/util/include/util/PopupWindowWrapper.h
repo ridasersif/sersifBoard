@@ -4,7 +4,7 @@
  * PopupWindow base class
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -18,7 +18,7 @@
 #include "util/Assert.h"
 #include "util/gtk4_helper.h"
 
-namespace xoj::popup {
+namespace srb::popup {
 
 /**
  * @brief The class PopupWindowWrapper allows a safe non-blocking creation and display of a popup window.
@@ -81,11 +81,11 @@ public:
     }
 
     PopupType* getPopup() const {
-        xoj_assert_message(popup, "Do not call getPopup() after show()!");
+        srb_assert_message(popup, "Do not call getPopup() after show()!");
         return popup;
     }
 
 private:
     PopupType* popup = nullptr;
 };
-};  // namespace xoj::popup
+};  // namespace srb::popup

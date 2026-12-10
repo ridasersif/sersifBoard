@@ -6,15 +6,15 @@
 #include "control/SetsquareController.h"   // for SetsquareController, HYPOTENUSE
 #include "control/ToolEnums.h"             // for TOOL_HAND, TOOL_HIGHLIGHTER
 #include "control/ToolHandler.h"           // for ToolHandler
-#include "gui/XournalView.h"               // for XournalView
+#include "gui/BoardView.h"               // for BoardView
 #include "gui/inputdevices/InputEvents.h"  // for InputEvent
 #include "model/Setsquare.h"               // for Setsquare::INITIAL_HEIGHT,...
 
 constexpr double MIN_HEIGHT = 4.5;
 constexpr double MAX_HEIGHT = 15.0;
 
-SetsquareInputHandler::SetsquareInputHandler(XournalView* xournal, GeometryToolController* controller):
-        GeometryToolInputHandler(xournal, controller) {}
+SetsquareInputHandler::SetsquareInputHandler(BoardView* boardView, GeometryToolController* controller):
+        GeometryToolInputHandler(boardView, controller) {}
 
 SetsquareInputHandler::~SetsquareInputHandler() noexcept = default;
 
@@ -22,7 +22,7 @@ auto SetsquareInputHandler::handlePointer(InputEvent const& event) -> bool {
     const auto coords = getCoords(event);
     SetsquareController* setsquareController = static_cast<SetsquareController*>(controller);
 
-    const auto toolHandler = xournal->getControl()->getToolHandler();
+    const auto toolHandler = boardView->getControl()->getToolHandler();
     switch (toolHandler->getToolType()) {
         case TOOL_HIGHLIGHTER:
         case TOOL_PEN:

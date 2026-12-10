@@ -4,7 +4,7 @@
  * RAII wrappers for C library classes
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -17,7 +17,7 @@
 
 #include "util/gtk4_helper.h"
 
-namespace xoj::util {
+namespace srb::util {
 
 inline namespace raii {
 namespace specialization {
@@ -41,4 +41,4 @@ using GtkNativeDialogUPtr = std::unique_ptr<GtkNativeDialog, specialization::Gtk
 
 
 };  // namespace raii
-};  // namespace xoj::util
+};  // namespace srb::util

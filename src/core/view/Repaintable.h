@@ -4,7 +4,7 @@
  *
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -15,14 +15,14 @@
 class Range;
 class ZoomControl;
 
-namespace xoj::util {
+namespace srb::util {
 template <typename T>
 class Rectangle;
 template <typename T>
 struct Point;
 };
 
-namespace xoj::view {
+namespace srb::view {
 class OverlayView;
 class ToolView;
 
@@ -49,9 +49,9 @@ public:
     virtual double getHeight() const = 0;
 
     // Convert a Point from local coordinates to widget coordinates
-    virtual xoj::util::Point<double> toWidgetCoordinates(const xoj::util::Point<double>& p) const = 0;
+    virtual srb::util::Point<double> toWidgetCoordinates(const srb::util::Point<double>& p) const = 0;
     // Convert a rectangle from local coordinates to widget coordinates
-    virtual xoj::util::Rectangle<double> toWidgetCoordinates(const xoj::util::Rectangle<double>& r) const = 0;
+    virtual srb::util::Rectangle<double> toWidgetCoordinates(const srb::util::Rectangle<double>& r) const = 0;
 
     /**
      * @brief Flag a region as dirty. Dirty regions will get redrawn at the next screen refresh.
@@ -73,4 +73,4 @@ public:
 
     virtual cairo_operator_t getHighlighterOperator() const = 0;
 };
-};  // namespace xoj::view
+};  // namespace srb::view

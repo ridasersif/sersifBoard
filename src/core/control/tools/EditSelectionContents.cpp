@@ -12,14 +12,14 @@
 #include "control/Control.h"                      // for Control
 #include "control/settings/Settings.h"            // for Settings
 #include "control/tools/CursorSelectionType.h"    // for CURSOR_SELECTION_TO...
-#include "gui/PageView.h"                         // for XojPageView
-#include "gui/XournalView.h"                      // for XournalView
+#include "gui/PageView.h"                         // for SrbPageView
+#include "gui/BoardView.h"                      // for BoardView
 #include "model/Element.h"                        // for Element, Element::I...
 #include "model/Layer.h"                          // for Layer
 #include "model/LineStyle.h"                      // for LineStyle
 #include "model/Stroke.h"                         // for Stroke, StrokeTool...
 #include "model/Text.h"                           // for Text
-#include "model/XojPage.h"                        // for XojPage
+#include "model/SrbPage.h"                        // for SrbPage
 #include "undo/ColorUndoAction.h"                 // for ColorUndoAction
 #include "undo/DeleteUndoAction.h"                // for DeleteUndoAction
 #include "undo/FillUndoAction.h"                  // for FillUndoAction
@@ -31,7 +31,7 @@
 #include "undo/ScaleUndoAction.h"                 // for ScaleUndoAction
 #include "undo/SizeUndoAction.h"                  // for SizeUndoAction
 #include "undo/UndoRedoHandler.h"                 // for UndoRedoHandler
-#include "util/Assert.h"                          // for xoj_assert
+#include "util/Assert.h"                          // for srb_assert
 #include "util/glib_casts.h"                      // for wrap_v
 #include "util/safe_casts.h"                      // for as_signed
 #include "util/serializing/ObjectInputStream.h"   // for ObjectInputStream
@@ -39,13 +39,13 @@
 #include "view/ElementContainerView.h"            // for ElementContainerView
 #include "view/View.h"                            // for Context
 
-class XojFont;
+class SrbFont;
 
 using std::vector;
-using xoj::util::Rectangle;
+using srb::util::Rectangle;
 
 EditSelectionContents::EditSelectionContents(Rectangle<double> bounds, Rectangle<double> snappedBounds,
-                                             const PageRef& sourcePage, Layer* sourceLayer, XojPageView* sourceView):
+                                             const PageRef& sourcePage, Layer* sourceLayer, SrbPageView* sourceView):
         originalBounds(bounds),
         lastBounds(bounds),
         lastSnappedBounds(snappedBounds),
@@ -54,7 +54,7 @@ EditSelectionContents::EditSelectionContents(Rectangle<double> bounds, Rectangle
         sourceView(sourceView) {
 
     this->restoreLineWidth =
-            this->getSourceView()->getXournal()->getControl()->getSettings()->getRestoreLineWidthEnabled();
+            this->getSourceView()->getBoard()->getControl()->getSettings()->getRestoreLineWidthEnabled();
 }
 
 EditSelectionContents::~EditSelectionContents() {
@@ -70,7 +70,7 @@ EditSelectionContents::~EditSelectionContents() {
  * Add an element to the this selection
  */
 void EditSelectionContents::addElement(ElementPtr e, Element::Index order) {
-    xoj_assert(this->selected.size() == this->insertionOrder.size());
+    srb_assert(this->selected.size() == this->insertionOrder.size());
     this->selected.emplace_back(e.get());
     this->insertionOrder.emplace(std::upper_bound(this->insertionOrder.begin(), this->insertionOrder.end(), order),  //
                                  std::move(e), order);
@@ -89,7 +89,7 @@ auto EditSelectionContents::stealInsertionOrder() -> InsertionOrder { return std
 /**
  * Returns all containing elements of this selection
  */
-auto EditSelectionContents::getElementsView() const -> xoj::util::PointerContainerView<std::vector<Element*>> {
+auto EditSelectionContents::getElementsView() const -> srb::util::PointerContainerView<std::vector<Element*>> {
     return this->selected;
 }
 
@@ -146,7 +146,7 @@ auto EditSelectionContents::setSize(double thicknessPen, double thicknessHighlig
 
     if (found) {
         this->deleteViewBuffer();
-        this->sourceView->getXournal()->repaintSelection();
+        this->sourceView->getBoard()->repaintSelection();
 
         return undo;
     }
@@ -191,7 +191,7 @@ auto EditSelectionContents::setFill(int alphaPen, int alphaHighligther) -> UndoA
 
     if (found) {
         this->deleteViewBuffer();
-        this->sourceView->getXournal()->repaintSelection();
+        this->sourceView->getBoard()->repaintSelection();
 
         return undo;
     }
@@ -203,7 +203,7 @@ auto EditSelectionContents::setFill(int alphaPen, int alphaHighligther) -> UndoA
  * Sets the font of all containing text elements, return an undo action
  * (or nullptr if there are no Text elements)
  */
-auto EditSelectionContents::setFont(const XojFont& font) -> UndoActionPtr {
+auto EditSelectionContents::setFont(const SrbFont& font) -> UndoActionPtr {
     auto undo = std::make_unique<FontUndoAction>(this->sourcePage, this->sourceLayer);
     bool foundOne = false;
 
@@ -218,7 +218,7 @@ auto EditSelectionContents::setFont(const XojFont& font) -> UndoActionPtr {
 
     if (foundOne) {
         this->deleteViewBuffer();
-        this->sourceView->getXournal()->repaintSelection();
+        this->sourceView->getBoard()->repaintSelection();
         return undo;
     }
 
@@ -247,7 +247,7 @@ auto EditSelectionContents::setLineStyle(LineStyle style) -> UndoActionPtr {
 
     if (found) {
         this->deleteViewBuffer();
-        this->sourceView->getXournal()->repaintSelection();
+        this->sourceView->getBoard()->repaintSelection();
 
         return undo;
     }
@@ -276,7 +276,7 @@ auto EditSelectionContents::setColor(Color color) -> UndoActionPtr {
 
     if (found) {
         this->deleteViewBuffer();
-        this->sourceView->getXournal()->repaintSelection();
+        this->sourceView->getBoard()->repaintSelection();
 
         return undo;
     }
@@ -305,7 +305,7 @@ void EditSelectionContents::fillUndoItem(DeleteUndoAction* undo) {
 auto EditSelectionContents::repaintSelection(EditSelectionContents* selection) -> bool {
     // delete the selection buffer, force a redraw
     selection->deleteViewBuffer();
-    selection->sourceView->getXournal()->repaintSelection();
+    selection->sourceView->getBoard()->repaintSelection();
     selection->rescaleId = 0;
 
     return false;
@@ -322,8 +322,8 @@ void EditSelectionContents::deleteViewBuffer() {
     }
 }
 
-InsertionOrder EditSelectionContents::makeMoveEffective(const xoj::util::Rectangle<double>& bounds,
-                                                        const xoj::util::Rectangle<double>& snappedBounds) {
+InsertionOrder EditSelectionContents::makeMoveEffective(const srb::util::Rectangle<double>& bounds,
+                                                        const srb::util::Rectangle<double>& snappedBounds) {
     double fx = bounds.width / this->originalBounds.width;
     double fy = bounds.height / this->originalBounds.height;
 
@@ -359,7 +359,7 @@ auto EditSelectionContents::getOriginalBounds() const -> Rectangle<double> {
     return Rectangle<double>{this->originalBounds};
 }
 
-auto EditSelectionContents::getSourceView() -> XojPageView* { return this->sourceView; }
+auto EditSelectionContents::getSourceView() -> SrbPageView* { return this->sourceView; }
 
 
 void EditSelectionContents::updateContent(Rectangle<double> bounds, Rectangle<double> snappedBounds, double rotation,
@@ -467,8 +467,8 @@ void EditSelectionContents::paint(cairo_t* cr, double x, double y, double rotati
         cairo_translate(cr2, -dx, -dy);
         cairo_scale(cr2, zoom, zoom);
 
-        xoj::view::ElementContainerView view(this);
-        view.draw(xoj::view::Context::createDefault(cr2));
+        srb::view::ElementContainerView view(this);
+        view.draw(srb::view::Context::createDefault(cr2));
 
         cairo_destroy(cr2);
     }
@@ -486,7 +486,7 @@ void EditSelectionContents::paint(cairo_t* cr, double x, double y, double rotati
 
     if (wTarget != wImg || hTarget != hImg || std::abs(rotation) > std::numeric_limits<double>::epsilon()) {
         if (!this->rescaleId) {
-            this->rescaleId = g_idle_add(xoj::util::wrap_v<repaintSelection>, this);
+            this->rescaleId = g_idle_add(srb::util::wrap_v<repaintSelection>, this);
         }
         cairo_scale(cr, sx, sy);
     }

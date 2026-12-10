@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <cmath>
 #include <limits>
+#include <optional>
 #include <system_error>
 #include <vector>
 
@@ -20,26 +21,109 @@
 #include "control/zoom/ZoomControl.h"
 #include "gui/MainWindow.h"
 #include "gui/PageView.h"
-#include "gui/XournalView.h"
+#include "gui/RegionTransferAnimation.h"
+#include "gui/BoardView.h"
 #include "gui/scroll/ScrollHandling.h"
 #include "model/Document.h"
+#include "model/DocumentChangeType.h"
+#include "model/DocumentListener.h"
 #include "model/PageRef.h"
-#include "model/XojPage.h"
+#include "model/SrbPage.h"
 #include "util/PathUtil.h"
+#include "util/Rectangle.h"
 #include "util/StringUtils.h"
 #include "util/Util.h"
 #include "util/gtk4_helper.h"
+#include "util/i18n.h"
 #include "view/DocumentView.h"
 
+namespace {
+
+TransferViewport buildTransferViewport(BoardView* dstView, double maxPageCoverage, double minDocDim) {
+    TransferViewport vp;
+    if (!dstView || !dstView->getWidget()) {
+        return vp;
+    }
+    vp.width = static_cast<double>(gtk_widget_get_allocated_width(dstView->getWidget()));
+    vp.height = static_cast<double>(gtk_widget_get_allocated_height(dstView->getWidget()));
+    if (auto* sh = dstView->getScrollHandling()) {
+        if (GtkAdjustment* hadj = sh->getHorizontal()) {
+            vp.scrollX = gtk_adjustment_get_value(hadj);
+            double ps = gtk_adjustment_get_page_size(hadj);
+            if (ps > 10.0) {
+                vp.width = ps;
+            }
+        }
+        if (GtkAdjustment* vadj = sh->getVertical()) {
+            vp.scrollY = gtk_adjustment_get_value(vadj);
+            double ps = gtk_adjustment_get_page_size(vadj);
+            if (ps > 10.0) {
+                vp.height = ps;
+            }
+        }
+    }
+    vp.zoom = std::max(0.05, dstView->getZoom());
+    vp.maxPageCoverage = maxPageCoverage;
+    vp.minDocDim = minDocDim;
+    return vp;
+}
+
+std::vector<TransferPageLayout> buildTransferPageLayouts(BoardView* dstView) {
+    std::vector<TransferPageLayout> layouts;
+    if (!dstView) {
+        return layouts;
+    }
+    const auto& pages = dstView->getViewPages();
+    layouts.reserve(pages.size());
+    for (size_t i = 0; i < pages.size(); ++i) {
+        const auto& pvPtr = pages[i];
+        if (!pvPtr || !pvPtr->getPage()) {
+            continue;
+        }
+        auto pos = pvPtr->getPixelPosition();
+        TransferPageLayout layout;
+        layout.pageNr = i;
+        layout.pixelX = static_cast<double>(pos.x);
+        layout.pixelY = static_cast<double>(pos.y);
+        layout.displayW = pvPtr->getDisplayWidthDouble();
+        layout.displayH = pvPtr->getDisplayHeightDouble();
+        layout.docW = pvPtr->getPage()->getWidth();
+        layout.docH = pvPtr->getPage()->getHeight();
+        layouts.push_back(layout);
+    }
+    return layouts;
+}
+
+}  // namespace
+
+class SersifPdfDockPanel::BoardDocListener final: public DocumentListener {
+public:
+    explicit BoardDocListener(SersifPdfDockPanel* owner): owner(owner) {}
+
+    void documentChanged(DocumentChangeType type) override {
+        if (type == DOCUMENT_CHANGE_COMPLETE && this->owner) {
+            this->owner->onBoardDocumentChanged();
+        }
+    }
+
+private:
+    SersifPdfDockPanel* owner = nullptr;
+};
+
 SersifPdfDockPanel::SersifPdfDockPanel(MainWindow* mainWindow, Control* boardControl, Control* pdfControl,
-                                       GtkWidget* pdfScrolledWin, XournalView* pdfXournalView,
+                                       GtkWidget* pdfScrolledWin, BoardView* pdfBoardView,
                                        std::function<void()> onRequestClose):
         mainWindow(mainWindow),
         boardControl(boardControl),
         pdfControl(pdfControl),
         pdfScrolledWin(pdfScrolledWin),
-        pdfXournalView(pdfXournalView),
-        onRequestClose(std::move(onRequestClose)) {
+        pdfBoardView(pdfBoardView),
+        onRequestClose(std::move(onRequestClose)),
+        transferAnimator(std::make_unique<RegionTransferAnimator>()) {
+    if (this->boardControl) {
+        this->boardDocListener = std::make_unique<BoardDocListener>(this);
+        this->boardDocListener->registerListener(this->boardControl);
+    }
     if (this->pdfScrolledWin && GTK_IS_WIDGET(this->pdfScrolledWin)) {
         g_signal_connect(
                 this->pdfScrolledWin, "destroy",
@@ -52,10 +136,14 @@ SersifPdfDockPanel::SersifPdfDockPanel(MainWindow* mainWindow, Control* boardCon
 }
 
 SersifPdfDockPanel::~SersifPdfDockPanel() {
+    this->boardDocListener.reset();
     if (this->aliveToken) {
         *this->aliveToken = false;
     }
     cancelActiveCrop();
+    if (this->transferAnimator) {
+        this->transferAnimator->cancelAll(false);
+    }
     if (this->pdfScrolledWin && GTK_IS_WIDGET(this->pdfScrolledWin)) {
         g_signal_handlers_disconnect_by_data(this->pdfScrolledWin, this);
         if (this->pdfOverlay && GTK_IS_WIDGET(this->pdfOverlay) &&
@@ -116,10 +204,10 @@ void SersifPdfDockPanel::buildUi() {
     gtk_widget_add_css_class(header, "sersif-pdf-header");
     gtk_box_pack_start(GTK_BOX(this->rootBox), header, FALSE, TRUE, 0);
 
-    GtkWidget* openBtn = gtk_button_new_from_icon_name("document-open-symbolic", GTK_ICON_SIZE_MENU);
+    GtkWidget* openBtn = gtk_button_new_from_icon_name("sersif-pdf-open", GTK_ICON_SIZE_MENU);
     gtk_widget_add_css_class(openBtn, "sersif-pdf-icon-btn");
     gtk_widget_set_can_focus(openBtn, FALSE);
-    gtk_widget_set_tooltip_text(openBtn, "Changer de fichier PDF");
+    gtk_widget_set_tooltip_text(openBtn, _("Open PDF"));
     g_signal_connect(openBtn, "clicked", G_CALLBACK(+[](GtkButton*, gpointer selfPtr) {
                          if (auto* self = static_cast<SersifPdfDockPanel*>(selfPtr)) {
                              self->showOpenFileDialog();
@@ -138,7 +226,7 @@ void SersifPdfDockPanel::buildUi() {
     this->pageBtn = gtk_menu_button_new();
     gtk_widget_add_css_class(this->pageBtn, "sersif-pdf-page-badge");
     gtk_widget_set_can_focus(this->pageBtn, FALSE);
-    gtk_widget_set_tooltip_text(this->pageBtn, "Aller directement à une page du PDF");
+    gtk_widget_set_tooltip_text(this->pageBtn, _("Jump to PDF page"));
     this->pageLabel = gtk_label_new("—");
     gtk_container_add(GTK_CONTAINER(this->pageBtn), this->pageLabel);
 
@@ -148,11 +236,11 @@ void SersifPdfDockPanel::buildUi() {
     gtk_widget_set_margin_end(popBox, 8);
     gtk_widget_set_margin_top(popBox, 8);
     gtk_widget_set_margin_bottom(popBox, 8);
-    gtk_box_pack_start(GTK_BOX(popBox), gtk_label_new("Page :"), FALSE, FALSE, 0);
+    gtk_box_pack_start(GTK_BOX(popBox), gtk_label_new(_("Page:")), FALSE, FALSE, 0);
     this->pageSpin = gtk_spin_button_new_with_range(1, 1, 1);
     gtk_spin_button_set_numeric(GTK_SPIN_BUTTON(this->pageSpin), TRUE);
     gtk_box_pack_start(GTK_BOX(popBox), this->pageSpin, FALSE, FALSE, 0);
-    GtkWidget* goBtn = gtk_button_new_with_label("Aller");
+    GtkWidget* goBtn = gtk_button_new_with_label(_("Go"));
     gtk_widget_add_css_class(goBtn, "sersif-pdf-action-btn");
     g_signal_connect(goBtn, "clicked", G_CALLBACK(+[](GtkButton*, gpointer selfPtr) {
                          auto* self = static_cast<SersifPdfDockPanel*>(selfPtr);
@@ -180,10 +268,10 @@ void SersifPdfDockPanel::buildUi() {
     gtk_box_pack_start(GTK_BOX(header), spacer, TRUE, TRUE, 0);
 
     // Save / Export annotated PDF
-    this->exportBtn = gtk_button_new_from_icon_name("document-save-symbolic", GTK_ICON_SIZE_MENU);
+    this->exportBtn = gtk_button_new_from_icon_name("sersif-pdf-save", GTK_ICON_SIZE_MENU);
     gtk_widget_add_css_class(this->exportBtn, "sersif-pdf-icon-btn");
     gtk_widget_set_can_focus(this->exportBtn, FALSE);
-    gtk_widget_set_tooltip_text(this->exportBtn, "Exporter / enregistrer ce PDF annoté");
+    gtk_widget_set_tooltip_text(this->exportBtn, _("Export Annotated PDF"));
     g_signal_connect(this->exportBtn, "clicked", G_CALLBACK(+[](GtkButton*, gpointer selfPtr) {
                          auto* self = static_cast<SersifPdfDockPanel*>(selfPtr);
                          if (self && self->pdfControl && self->hasDocument()) {
@@ -194,10 +282,10 @@ void SersifPdfDockPanel::buildUi() {
     gtk_box_pack_start(GTK_BOX(header), this->exportBtn, FALSE, FALSE, 0);
 
     // Hide split dock (keeps PDF & annotations preserved)
-    GtkWidget* closeBtn = gtk_button_new_from_icon_name("window-close-symbolic", GTK_ICON_SIZE_MENU);
+    GtkWidget* closeBtn = gtk_button_new_from_icon_name("sersif-close", GTK_ICON_SIZE_MENU);
     gtk_widget_add_css_class(closeBtn, "sersif-pdf-icon-btn");
     gtk_widget_set_can_focus(closeBtn, FALSE);
-    gtk_widget_set_tooltip_text(closeBtn, "Masquer l'espace PDF (conserve le PDF et vos annotations)");
+    gtk_widget_set_tooltip_text(closeBtn, _("Close PDF Panel (keeps PDF and annotations)"));
     g_signal_connect(closeBtn, "clicked", G_CALLBACK(+[](GtkButton*, gpointer selfPtr) {
                          if (auto* self = static_cast<SersifPdfDockPanel*>(selfPtr)) {
                              self->cancelActiveCrop();
@@ -209,7 +297,7 @@ void SersifPdfDockPanel::buildUi() {
                      this);
     gtk_box_pack_start(GTK_BOX(header), closeBtn, FALSE, FALSE, 0);
 
-    // Content stack: empty prompt vs native XournalView PDF workspace inside GtkOverlay
+    // Content stack: empty prompt vs native BoardView PDF workspace inside GtkOverlay
     this->contentStack = gtk_stack_new();
     gtk_stack_set_transition_type(GTK_STACK(this->contentStack), GTK_STACK_TRANSITION_TYPE_CROSSFADE);
     gtk_stack_set_transition_duration(GTK_STACK(this->contentStack), 140);
@@ -221,15 +309,15 @@ void SersifPdfDockPanel::buildUi() {
     gtk_widget_set_margin_start(emptyBox, 24);
     gtk_widget_set_margin_end(emptyBox, 24);
 
-    GtkWidget* bigIcon = gtk_image_new_from_icon_name("application-pdf-symbolic", GTK_ICON_SIZE_DIALOG);
+    GtkWidget* bigIcon = gtk_image_new_from_icon_name("sersif-pdf-doc", GTK_ICON_SIZE_DIALOG);
     gtk_image_set_pixel_size(GTK_IMAGE(bigIcon), 48);
     gtk_box_pack_start(GTK_BOX(emptyBox), bigIcon, FALSE, FALSE, 0);
 
-    GtkWidget* emptyTitle = gtk_label_new("Aucun PDF ouvert\nOuvrez un fichier ou glissez-le ici");
+    GtkWidget* emptyTitle = gtk_label_new(_("No PDF Open\nOpen a file or drop one here"));
     gtk_label_set_justify(GTK_LABEL(emptyTitle), GTK_JUSTIFY_CENTER);
     gtk_box_pack_start(GTK_BOX(emptyBox), emptyTitle, FALSE, FALSE, 0);
 
-    GtkWidget* pickBtn = gtk_button_new_with_label("Choisir un fichier PDF");
+    GtkWidget* pickBtn = gtk_button_new_with_label(_("Open PDF"));
     gtk_widget_add_css_class(pickBtn, "sersif-pdf-action-btn");
     g_signal_connect(pickBtn, "clicked", G_CALLBACK(+[](GtkButton*, gpointer selfPtr) {
                          if (auto* self = static_cast<SersifPdfDockPanel*>(selfPtr)) {
@@ -286,10 +374,10 @@ bool SersifPdfDockPanel::tryRestoreLastPdf() {
 bool SersifPdfDockPanel::showOpenFileDialog() {
     GtkWindow* parent = this->mainWindow ? GTK_WINDOW(this->mainWindow->getWindow()) : nullptr;
     GtkFileChooserNative* native = gtk_file_chooser_native_new(
-            "Ouvrir un document PDF", parent, GTK_FILE_CHOOSER_ACTION_OPEN, "Ouvrir", "Annuler");
+            _("Open PDF Document"), parent, GTK_FILE_CHOOSER_ACTION_OPEN, _("Open"), _("Cancel"));
 
     GtkFileFilter* pdfFilter = gtk_file_filter_new();
-    gtk_file_filter_set_name(pdfFilter, "Documents PDF (*.pdf)");
+    gtk_file_filter_set_name(pdfFilter, _("PDF Documents (*.pdf)"));
     gtk_file_filter_add_pattern(pdfFilter, "*.pdf");
     gtk_file_filter_add_pattern(pdfFilter, "*.PDF");
     gtk_file_chooser_add_filter(GTK_FILE_CHOOSER(native), pdfFilter);
@@ -322,6 +410,10 @@ bool SersifPdfDockPanel::loadPdf(const fs::path& filepath, int scrollToPage) {
         return false;
     }
     cancelActiveCrop();
+    ++this->pdfDocGeneration;
+    if (this->transferAnimator) {
+        this->transferAnimator->flushDirection(TransferDirection::BoardToPdf, false);
+    }
 
     bool ok = this->pdfControl->openSecondaryPdf(filepath);
     if (!ok) {
@@ -461,8 +553,8 @@ void SersifPdfDockPanel::startDualOverlays() {
     if (this->mainWindow && this->mainWindow->isPdfPanelVisible() && hasDocument() && this->pdfOverlay) {
         this->pdfCropArea = createOverlayArea(this->pdfOverlay, CropSource::FromPdf);
     }
-    if (this->mainWindow && this->mainWindow->getWinXournal()) {
-        GtkWidget* boardOverlay = gtk_widget_get_parent(this->mainWindow->getWinXournal());
+    if (this->mainWindow && this->mainWindow->getWinBoard()) {
+        GtkWidget* boardOverlay = gtk_widget_get_parent(this->mainWindow->getWinBoard());
         this->boardCropArea = createOverlayArea(boardOverlay, CropSource::FromBoard);
     }
 
@@ -580,6 +672,20 @@ void SersifPdfDockPanel::cancelActiveCrop() {
 
     if (this->mainWindow) {
         this->mainWindow->syncCaptureButtonState(false);
+    }
+}
+
+void SersifPdfDockPanel::onPdfDockHidden() {
+    cancelActiveCrop();
+    if (this->transferAnimator) {
+        this->transferAnimator->flushDirection(TransferDirection::BoardToPdf, true);
+    }
+}
+
+void SersifPdfDockPanel::onBoardDocumentChanged() {
+    ++this->boardDocGeneration;
+    if (this->transferAnimator) {
+        this->transferAnimator->flushDirection(TransferDirection::PdfToBoard, false);
     }
 }
 
@@ -805,7 +911,7 @@ gboolean SersifPdfDockPanel::onCropDraw(GtkWidget* widget, cairo_t* cr, gpointer
     return TRUE;
 }
 
-SersifPdfDockPanel::CapturedRegion SersifPdfDockPanel::captureViewRegion(XournalView* srcView, GtkWidget* refWidget,
+SersifPdfDockPanel::CapturedRegion SersifPdfDockPanel::captureViewRegion(BoardView* srcView, GtkWidget* refWidget,
                                                                        double x1, double y1, double x2,
                                                                        double y2) const {
     CapturedRegion res;
@@ -874,7 +980,7 @@ SersifPdfDockPanel::CapturedRegion SersifPdfDockPanel::captureViewRegion(Xournal
 
     bool drewAny = false;
     bool recordedAnchor = false;
-    bool transparentInk = (srcView != this->pdfXournalView);
+    bool transparentInk = (srcView != this->pdfBoardView);
     const auto& pages = srcView->getViewPages();
     for (size_t i = 0; i < pages.size(); ++i) {
         const auto& pvPtr = pages[i];
@@ -898,7 +1004,7 @@ SersifPdfDockPanel::CapturedRegion SersifPdfDockPanel::captureViewRegion(Xournal
         }
     }
 
-    if (!transparentInk && srcView == this->pdfXournalView) {
+    if (!transparentInk && srcView == this->pdfBoardView) {
         cairo_save(cr);
         cairo_set_source_rgb(cr, 1.0, 1.0, 1.0);
         cairo_paint(cr);
@@ -936,10 +1042,10 @@ SersifPdfDockPanel::CapturedRegion SersifPdfDockPanel::captureViewRegion(Xournal
         cairo_translate(cr, (px - minX) / zoom, (py - minY) / zoom);
         cairo_rectangle(cr, 0.0, 0.0, page->getWidth(), page->getHeight());
         cairo_clip(cr);
-        static constexpr xoj::view::BackgroundFlags kTransparentInkFlags = {
-                xoj::view::HIDE_PDF_BACKGROUND, xoj::view::HIDE_IMAGE_BACKGROUND, xoj::view::HIDE_RULING_BACKGROUND,
-                xoj::view::DONT_FORCE_BACKGROUND_COLOR, xoj::view::USE_DOCUMENT_VISIBILITY};
-        docView.drawPage(page, cr, true, transparentInk ? kTransparentInkFlags : xoj::view::BACKGROUND_SHOW_ALL);
+        static constexpr srb::view::BackgroundFlags kTransparentInkFlags = {
+                srb::view::HIDE_PDF_BACKGROUND, srb::view::HIDE_IMAGE_BACKGROUND, srb::view::HIDE_RULING_BACKGROUND,
+                srb::view::DONT_FORCE_BACKGROUND_COLOR, srb::view::USE_DOCUMENT_VISIBILITY};
+        docView.drawPage(page, cr, true, transparentInk ? kTransparentInkFlags : srb::view::BACKGROUND_SHOW_ALL);
         cairo_restore(cr);
     }
 
@@ -950,12 +1056,12 @@ SersifPdfDockPanel::CapturedRegion SersifPdfDockPanel::captureViewRegion(Xournal
     }
 
     res.transparentInk = transparentInk;
-    res.pixbuf.reset(gdk_pixbuf_get_from_surface(surface, 0, 0, pxW, pxH), xoj::util::adopt);
+    res.pixbuf.reset(gdk_pixbuf_get_from_surface(surface, 0, 0, pxW, pxH), srb::util::adopt);
     cairo_surface_destroy(surface);
     return res;
 }
 
-xoj::util::GObjectSPtr<GdkPixbuf> SersifPdfDockPanel::flattenPixbufOnBg(GdkPixbuf* src, Color bgColor) const {
+srb::util::GObjectSPtr<GdkPixbuf> SersifPdfDockPanel::flattenPixbufOnBg(GdkPixbuf* src, Color bgColor) const {
     if (!src) {
         return {};
     }
@@ -976,7 +1082,7 @@ xoj::util::GObjectSPtr<GdkPixbuf> SersifPdfDockPanel::flattenPixbufOnBg(GdkPixbu
     cairo_paint(cr);
     cairo_destroy(cr);
 
-    xoj::util::GObjectSPtr<GdkPixbuf> out(gdk_pixbuf_get_from_surface(surface, 0, 0, w, h), xoj::util::adopt);
+    srb::util::GObjectSPtr<GdkPixbuf> out(gdk_pixbuf_get_from_surface(surface, 0, 0, w, h), srb::util::adopt);
     cairo_surface_destroy(surface);
     return out;
 }
@@ -987,6 +1093,106 @@ void SersifPdfDockPanel::copyHeldPixbufToClipboard() const {
     }
     if (GtkClipboard* clip = gtk_clipboard_get(GDK_SELECTION_CLIPBOARD)) {
         gtk_clipboard_set_image(clip, this->heldPixbuf.get());
+    }
+}
+
+void SersifPdfDockPanel::launchCrossCanvasTransfer(BoardView* dstView, Control* dstCtrl, bool dstIsPdf,
+                                                   bool isDropPlacement, srb::util::GObjectSPtr<GdkPixbuf> pixbuf,
+                                                   double dropWidgetLeft, double dropWidgetTop) {
+    if (!dstView || !dstCtrl || !dstView->getWidget() || !pixbuf) {
+        cancelActiveCrop();
+        return;
+    }
+
+    const TransferRect srcOverlayRect{this->floatX, this->floatY, this->floatW, this->floatH};
+    const bool transparentInk = (!dstIsPdf) && this->cutoutTransparentInk;
+
+    const TransferViewport vp = buildTransferViewport(dstView, isDropPlacement ? 0.96 : 0.85,
+                                                      isDropPlacement ? 12.0 : 16.0);
+    const std::vector<TransferPageLayout> pageLayouts = buildTransferPageLayouts(dstView);
+    const size_t fallbackPageNr = dstCtrl->getCurrentPageNo();
+
+    const TransferPlacementResult placement =
+            isDropPlacement ?
+                    computeDropCanvasPlacement(vp, pageLayouts, fallbackPageNr, dropWidgetLeft, dropWidgetTop,
+                                               srcOverlayRect.w, srcOverlayRect.h) :
+                    computeOppositeCanvasPlacement(vp, pageLayouts, fallbackPageNr, srcOverlayRect.w,
+                                                   srcOverlayRect.h);
+
+    GtkWidget* mainOv = this->mainWindow ? this->mainWindow->getMainOverlay() : nullptr;
+    GtkWidget* dstWidget = dstView->getWidget();
+    gint originX = 0;
+    gint originY = 0;
+    const bool canAnimate = this->transferAnimator && mainOv && GTK_IS_OVERLAY(mainOv) &&
+                            gtk_widget_get_mapped(mainOv) && dstWidget && GTK_IS_WIDGET(dstWidget) &&
+                            gtk_widget_get_mapped(dstWidget) &&
+                            gtk_widget_translate_coordinates(dstWidget, mainOv, 0, 0, &originX, &originY);
+
+    cancelActiveCrop();
+
+    const TransferDirection direction = dstIsPdf ? TransferDirection::BoardToPdf : TransferDirection::PdfToBoard;
+
+    const uint64_t capturedGen = dstIsPdf ? this->pdfDocGeneration : this->boardDocGeneration;
+    auto commitPaste = [alive = this->aliveToken, self = this, dstCtrl, pb = pixbuf, placement, dstIsPdf,
+                        isDropPlacement, capturedGen]() {
+        if (!alive || !*alive || !dstCtrl) {
+            return;
+        }
+        const uint64_t currentGen = dstIsPdf ? self->pdfDocGeneration : self->boardDocGeneration;
+        if (capturedGen != currentGen) {
+            return;
+        }
+        Document* doc = dstCtrl->getDocument();
+        if (!doc || placement.pageNr >= doc->getPageCount()) {
+            return;
+        }
+        dstCtrl->clipboardPasteImageAt(pb.get(), placement.pageNr, placement.docX, placement.docY, placement.targetW,
+                                       placement.targetH);
+        if (isDropPlacement) {
+            dstCtrl->clearSelection();
+        }
+        if (self->mainWindow) {
+            self->mainWindow->setFocusedCanvas(dstIsPdf);
+        }
+    };
+
+    if (canAnimate) {
+        TransferFlightSpec spec;
+        spec.pixbuf = std::move(pixbuf);
+        spec.srcOverlayRect = srcOverlayRect;
+        spec.dstOverlayRect = mapWidgetRectToOverlay(placement.dstWidgetRect, static_cast<double>(originX),
+                                                     static_cast<double>(originY));
+        spec.direction = direction;
+        spec.transparentInk = transparentInk;
+        spec.dstRectResolver = [alive = this->aliveToken, dstView, mainOv, pageNr = placement.pageNr,
+                                docX = placement.docX, docY = placement.docY, targetW = placement.targetW,
+                                targetH = placement.targetH]() -> std::optional<TransferRect> {
+            if (!alive || !*alive || !dstView || !mainOv || !GTK_IS_OVERLAY(mainOv) ||
+                !gtk_widget_get_mapped(mainOv)) {
+                return std::nullopt;
+            }
+            GtkWidget* dw = dstView->getWidget();
+            if (!dw || !GTK_IS_WIDGET(dw) || !gtk_widget_get_mapped(dw)) {
+                return std::nullopt;
+            }
+            const auto& pages = dstView->getViewPages();
+            if (pageNr >= pages.size() || !pages[pageNr] || !pages[pageNr]->getPage()) {
+                return std::nullopt;
+            }
+            const auto widgetRect =
+                    pages[pageNr]->toWidgetCoordinates(srb::util::Rectangle<double>{docX, docY, targetW, targetH});
+            gint ox = 0;
+            gint oy = 0;
+            if (!gtk_widget_translate_coordinates(dw, mainOv, 0, 0, &ox, &oy)) {
+                return std::nullopt;
+            }
+            return mapWidgetRectToOverlay(TransferRect{widgetRect.x, widgetRect.y, widgetRect.width, widgetRect.height},
+                                          static_cast<double>(ox), static_cast<double>(oy));
+        };
+        spec.onLandCommit = std::move(commitPaste);
+        this->transferAnimator->startFlight(mainOv, std::move(spec));
+    } else {
+        commitPaste();
     }
 }
 
@@ -1001,107 +1207,27 @@ void SersifPdfDockPanel::sendCutoutToOppositeCanvas() {
         return;
     }
 
-    XournalView* dstView = dstIsPdf ? this->pdfXournalView : this->mainWindow->getBoardXournal();
+    BoardView* dstView = dstIsPdf ? this->pdfBoardView : this->mainWindow->getMainBoard();
     Control* dstCtrl = dstIsPdf ? this->pdfControl : this->boardControl;
     if (!dstView || !dstCtrl || !dstView->getWidget()) {
         cancelActiveCrop();
         return;
     }
 
-    xoj::util::GObjectSPtr<GdkPixbuf> pb = this->heldPixbuf;
+    srb::util::GObjectSPtr<GdkPixbuf> pb = this->heldPixbuf;
     if (dstIsPdf && this->cutoutTransparentInk) {
         if (auto flattened = flattenPixbufOnBg(pb.get(), this->cutoutBgColor)) {
             pb = std::move(flattened);
         }
     }
 
-    double scrollX = 0.0;
-    double scrollY = 0.0;
-    double viewW = static_cast<double>(gtk_widget_get_allocated_width(dstView->getWidget()));
-    double viewH = static_cast<double>(gtk_widget_get_allocated_height(dstView->getWidget()));
-    if (auto* sh = dstView->getScrollHandling()) {
-        if (GtkAdjustment* hadj = sh->getHorizontal()) {
-            scrollX = gtk_adjustment_get_value(hadj);
-            double ps = gtk_adjustment_get_page_size(hadj);
-            if (ps > 10.0) {
-                viewW = ps;
-            }
-        }
-        if (GtkAdjustment* vadj = sh->getVertical()) {
-            scrollY = gtk_adjustment_get_value(vadj);
-            double ps = gtk_adjustment_get_page_size(vadj);
-            if (ps > 10.0) {
-                viewH = ps;
-            }
-        }
-    }
-
-    const double zoom = std::max(0.05, dstView->getZoom());
-    const double viewCenterX = scrollX + std::max(40.0, viewW) * 0.5;
-    const double viewCenterY = scrollY + std::max(40.0, viewH) * 0.5;
-
-    size_t targetPageNr = dstCtrl->getCurrentPageNo();
-    double bestDist = std::numeric_limits<double>::max();
-    double pagePixelX = 0.0;
-    double pagePixelY = 0.0;
-    double pageDocW = 595.28;
-    double pageDocH = 841.89;
-
-    const auto& pages = dstView->getViewPages();
-    for (size_t i = 0; i < pages.size(); ++i) {
-        const auto& pvPtr = pages[i];
-        if (!pvPtr || !pvPtr->getPage()) {
-            continue;
-        }
-        auto pos = pvPtr->getPixelPosition();
-        double px = static_cast<double>(pos.x);
-        double py = static_cast<double>(pos.y);
-        double pw = pvPtr->getDisplayWidthDouble();
-        double ph = pvPtr->getDisplayHeight();
-
-        double dx = (viewCenterX < px) ? (px - viewCenterX) : (viewCenterX > px + pw ? viewCenterX - (px + pw) : 0.0);
-        double dy = (viewCenterY < py) ? (py - viewCenterY) : (viewCenterY > py + ph ? viewCenterY - (py + ph) : 0.0);
-        double d2 = dx * dx + dy * dy;
-        if (d2 < bestDist) {
-            bestDist = d2;
-            targetPageNr = i;
-            pagePixelX = px;
-            pagePixelY = py;
-            pageDocW = pvPtr->getPage()->getWidth();
-            pageDocH = pvPtr->getPage()->getHeight();
-            if (d2 == 0.0) {
-                break;
-            }
-        }
-    }
-
-    double targetW = std::max(16.0, this->floatW / zoom);
-    double targetH = std::max(16.0, this->floatH / zoom);
-    if (targetW > pageDocW * 0.85) {
-        double ratio = (pageDocW * 0.85) / targetW;
-        targetW *= ratio;
-        targetH *= ratio;
-    }
-    if (targetH > pageDocH * 0.85) {
-        double ratio = (pageDocH * 0.85) / targetH;
-        targetW *= ratio;
-        targetH *= ratio;
-    }
-
-    const double desiredLeft = viewCenterX - targetW * zoom * 0.5;
-    const double desiredTop = viewCenterY - targetH * zoom * 0.5;
-    double docX = std::clamp((desiredLeft - pagePixelX) / zoom, 0.0, std::max(0.0, pageDocW - targetW));
-    double docY = std::clamp((desiredTop - pagePixelY) / zoom, 0.0, std::max(0.0, pageDocH - targetH));
-
-    cancelActiveCrop();
-    dstCtrl->clipboardPasteImageAt(pb.get(), targetPageNr, docX, docY, targetW, targetH);
-    this->mainWindow->setFocusedCanvas(dstIsPdf);
+    launchCrossCanvasTransfer(dstView, dstCtrl, dstIsPdf, false, std::move(pb), 0.0, 0.0);
 }
 
 void SersifPdfDockPanel::finishCrop(CropSource src, GtkWidget* refWidget, double x1, double y1, double x2, double y2) {
-    XournalView* srcView = (src == CropSource::FromPdf) ?
-                                   this->pdfXournalView :
-                                   (this->mainWindow ? this->mainWindow->getBoardXournal() : nullptr);
+    BoardView* srcView = (src == CropSource::FromPdf) ?
+                                   this->pdfBoardView :
+                                   (this->mainWindow ? this->mainWindow->getMainBoard() : nullptr);
     Control* srcCtrl = (src == CropSource::FromPdf) ? this->pdfControl : this->boardControl;
 
     GtkWidget* mainOv = this->mainWindow ? this->mainWindow->getMainOverlay() : nullptr;
@@ -1145,7 +1271,7 @@ namespace {
 constexpr double kFloatPad = 18.0;
 }
 
-void SersifPdfDockPanel::showFloatingCutout(xoj::util::GObjectSPtr<GdkPixbuf> pixbuf, double overlayX, double overlayY,
+void SersifPdfDockPanel::showFloatingCutout(srb::util::GObjectSPtr<GdkPixbuf> pixbuf, double overlayX, double overlayY,
                                             double overlayW, double overlayH, CropSource src, size_t srcPageNr,
                                             double srcDocX, double srcDocY, double srcDocW, double srcDocH,
                                             bool transparentInk, Color bgColor) {
@@ -1236,7 +1362,7 @@ void SersifPdfDockPanel::showFloatingCutout(xoj::util::GObjectSPtr<GdkPixbuf> pi
         gtk_widget_set_can_focus(arrowBtn, FALSE);
 
         const char* iconName = (src == CropSource::FromPdf) ? "go-previous-symbolic" : "go-next-symbolic";
-        const char* tip = (src == CropSource::FromPdf) ? "Envoyer vers le tableau" : "Envoyer vers le PDF";
+        const char* tip = (src == CropSource::FromPdf) ? _("Send to Board") : _("Send to PDF");
         GtkWidget* icon = gtk_image_new_from_icon_name(iconName, GTK_ICON_SIZE_BUTTON);
         gtk_button_set_image(GTK_BUTTON(arrowBtn), icon);
         gtk_button_set_always_show_image(GTK_BUTTON(arrowBtn), TRUE);
@@ -1647,19 +1773,23 @@ void SersifPdfDockPanel::dropFloatingCutout() {
         }
     }
 
-    XournalView* dstView = dstIsPdf ? this->pdfXournalView : this->mainWindow->getBoardXournal();
+    BoardView* dstView = dstIsPdf ? this->pdfBoardView : this->mainWindow->getMainBoard();
     Control* dstCtrl = dstIsPdf ? this->pdfControl : this->boardControl;
     if (!dstView || !dstCtrl || !dstView->getWidget()) {
         cancelActiveCrop();
         return;
     }
 
-    xoj::util::GObjectSPtr<GdkPixbuf> pb = this->heldPixbuf;
+    srb::util::GObjectSPtr<GdkPixbuf> pb = this->heldPixbuf;
     if (dstIsPdf && this->cutoutTransparentInk) {
         if (auto flattened = flattenPixbufOnBg(pb.get(), this->cutoutBgColor)) {
             pb = std::move(flattened);
         }
     }
+
+    const bool isCrossCanvas =
+            (this->cutoutSource == CropSource::FromPdf && !dstIsPdf) ||
+            (this->cutoutSource == CropSource::FromBoard && dstIsPdf);
 
     GtkWidget* canvasWidget = dstView->getWidget();
     gint vx = 0, vy = 0;
@@ -1673,76 +1803,21 @@ void SersifPdfDockPanel::dropFloatingCutout() {
         return;
     }
 
-    double scrollX = 0.0;
-    double scrollY = 0.0;
-    if (auto* sh = dstView->getScrollHandling()) {
-        if (GtkAdjustment* hadj = sh->getHorizontal()) {
-            scrollX = gtk_adjustment_get_value(hadj);
-        }
-        if (GtkAdjustment* vadj = sh->getVertical()) {
-            scrollY = gtk_adjustment_get_value(vadj);
-        }
+    if (isCrossCanvas) {
+        launchCrossCanvasTransfer(dstView, dstCtrl, dstIsPdf, true, std::move(pb), static_cast<double>(vx),
+                                  static_cast<double>(vy));
+        return;
     }
 
-    const double zoom = std::max(0.05, dstView->getZoom());
-    const double canvasLeft = static_cast<double>(vx) + scrollX;
-    const double canvasTop = static_cast<double>(vy) + scrollY;
-    const double canvasCenterX = canvasLeft + this->floatW * 0.5;
-    const double canvasCenterY = canvasTop + this->floatH * 0.5;
-
-    size_t targetPageNr = dstCtrl->getCurrentPageNo();
-    double bestDist = std::numeric_limits<double>::max();
-    double pagePixelX = 0.0;
-    double pagePixelY = 0.0;
-    double pageDocW = 595.28;
-    double pageDocH = 841.89;
-
-    const auto& pages = dstView->getViewPages();
-    for (size_t i = 0; i < pages.size(); ++i) {
-        const auto& pvPtr = pages[i];
-        if (!pvPtr || !pvPtr->getPage()) {
-            continue;
-        }
-        auto pos = pvPtr->getPixelPosition();
-        double px = static_cast<double>(pos.x);
-        double py = static_cast<double>(pos.y);
-        double pw = pvPtr->getDisplayWidthDouble();
-        double ph = pvPtr->getDisplayHeight();
-
-        double dx = (canvasCenterX < px) ? (px - canvasCenterX) : (canvasCenterX > px + pw ? canvasCenterX - (px + pw) : 0.0);
-        double dy = (canvasCenterY < py) ? (py - canvasCenterY) : (canvasCenterY > py + ph ? canvasCenterY - (py + ph) : 0.0);
-        double d2 = dx * dx + dy * dy;
-        if (d2 < bestDist) {
-            bestDist = d2;
-            targetPageNr = i;
-            pagePixelX = px;
-            pagePixelY = py;
-            pageDocW = pvPtr->getPage()->getWidth();
-            pageDocH = pvPtr->getPage()->getHeight();
-            if (d2 == 0.0) {
-                break;
-            }
-        }
-    }
-
-    double targetW = std::max(12.0, this->floatW / zoom);
-    double targetH = std::max(12.0, this->floatH / zoom);
-    if (targetW > pageDocW * 0.96) {
-        double ratio = (pageDocW * 0.96) / targetW;
-        targetW *= ratio;
-        targetH *= ratio;
-    }
-    if (targetH > pageDocH * 0.96) {
-        double ratio = (pageDocH * 0.96) / targetH;
-        targetW *= ratio;
-        targetH *= ratio;
-    }
-
-    double docX = std::clamp((canvasLeft - pagePixelX) / zoom, 0.0, std::max(0.0, pageDocW - targetW));
-    double docY = std::clamp((canvasTop - pagePixelY) / zoom, 0.0, std::max(0.0, pageDocH - targetH));
+    const TransferViewport vp = buildTransferViewport(dstView, 0.96, 12.0);
+    const std::vector<TransferPageLayout> pageLayouts = buildTransferPageLayouts(dstView);
+    const TransferPlacementResult placement = computeDropCanvasPlacement(
+            vp, pageLayouts, dstCtrl->getCurrentPageNo(), static_cast<double>(vx), static_cast<double>(vy),
+            this->floatW, this->floatH);
 
     cancelActiveCrop();
-    dstCtrl->clipboardPasteImageAt(pb.get(), targetPageNr, docX, docY, targetW, targetH);
+    dstCtrl->clipboardPasteImageAt(pb.get(), placement.pageNr, placement.docX, placement.docY, placement.targetW,
+                                   placement.targetH);
     dstCtrl->clearSelection();
     this->mainWindow->setFocusedCanvas(dstIsPdf);
 }

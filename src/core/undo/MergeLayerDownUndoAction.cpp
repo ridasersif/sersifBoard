@@ -7,17 +7,17 @@
 #include "control/layer/LayerController.h"  // for LayerController
 #include "model/Layer.h"                    // for Layer, Layer::Index
 #include "model/PageRef.h"                  // for PageRef
-#include "model/XojPage.h"                  // for XojPage
+#include "model/SrbPage.h"                  // for SrbPage
 #include "undo/UndoAction.h"                // for UndoAction
 #include "util/i18n.h"                      // for _
 
 class Element;
 
-namespace xoj {
+namespace srb {
 
 auto refElementContainer(const std::vector<ElementPtr>& elements) -> std::vector<Element*>;
 
-}  // namespace xoj
+}  // namespace srb
 
 MergeLayerDownUndoAction::MergeLayerDownUndoAction(LayerController* layerController, const PageRef& page,
                                                    Layer* upperLayer, Layer::Index upperLayerPos, Layer* lowerLayer,

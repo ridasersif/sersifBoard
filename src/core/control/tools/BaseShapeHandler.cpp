@@ -10,15 +10,15 @@
 #include "control/settings/Settings.h"             // for Settings
 #include "control/tools/InputHandler.h"            // for InputHandler
 #include "control/tools/SnapToGridInputHandler.h"  // for SnapToGridInputHandler
-#include "gui/XournalppCursor.h"                   // for XournalppCursor
+#include "gui/SersifCursor.h"                   // for SersifCursor
 #include "gui/inputdevices/PositionInputData.h"    // for PositionInputData
 #include "model/Document.h"                        // for Document
 #include "model/Layer.h"                           // for Layer
 #include "model/Stroke.h"                          // for Stroke
-#include "model/XojPage.h"                         // for XojPage
+#include "model/SrbPage.h"                         // for SrbPage
 #include "undo/InsertUndoAction.h"                 // for InsertUndoAction
 #include "undo/UndoRedoHandler.h"                  // for UndoRedoHandler
-#include "util/Assert.h"                           // for xoj_assert
+#include "util/Assert.h"                           // for srb_assert
 #include "util/DispatchPool.h"                     // for DispatchPool
 #include "view/overlays/ShapeToolView.h"           // for ShapeToolView
 
@@ -28,7 +28,7 @@ BaseShapeHandler::BaseShapeHandler(Control* control, const PageRef& page, bool f
         flipShift(flipShift),
         flipControl(flipControl),
         snappingHandler(control->getSettings()),
-        viewPool(std::make_shared<xoj::util::DispatchPool<xoj::view::ShapeToolView>>()) {
+        viewPool(std::make_shared<srb::util::DispatchPool<srb::view::ShapeToolView>>()) {
     snappingHandler.setPageRef(page);
 }
 
@@ -40,14 +40,14 @@ void BaseShapeHandler::updateShape(bool isAltDown, bool isShiftDown, bool isCont
     Range repaintRange = rg.unite(lastSnappingRange);
     lastSnappingRange = rg;
     repaintRange.addPadding(0.5 * this->stroke->getWidth());
-    viewPool->dispatch(xoj::view::ShapeToolView::FLAG_DIRTY_REGION, repaintRange);
+    viewPool->dispatch(srb::view::ShapeToolView::FLAG_DIRTY_REGION, repaintRange);
 }
 
 void BaseShapeHandler::cancelStroke() {
     this->shape.clear();
     Range repaintRange = this->lastSnappingRange;
     repaintRange.addPadding(0.5 * this->stroke->getWidth());
-    this->viewPool->dispatchAndClear(xoj::view::ShapeToolView::FINALIZATION_REQUEST, repaintRange);
+    this->viewPool->dispatchAndClear(srb::view::ShapeToolView::FINALIZATION_REQUEST, repaintRange);
     this->lastSnappingRange = Range();
 }
 
@@ -106,7 +106,7 @@ void BaseShapeHandler::onButtonReleaseEvent(const PositionInputData& pos, double
 
     Range repaintRange = lastSnappingRange;
     repaintRange.addPadding(0.5 * this->stroke->getWidth());
-    this->viewPool->dispatchAndClear(xoj::view::ShapeToolView::FINALIZATION_REQUEST, repaintRange);
+    this->viewPool->dispatchAndClear(srb::view::ShapeToolView::FINALIZATION_REQUEST, repaintRange);
 
     undo->addUndoAction(std::make_unique<InsertUndoAction>(page, layer, stroke.get()));
 
@@ -121,7 +121,7 @@ void BaseShapeHandler::onButtonReleaseEvent(const PositionInputData& pos, double
 }
 
 void BaseShapeHandler::onButtonPressEvent(const PositionInputData& pos, double zoom) {
-    xoj_assert(this->viewPool->empty());
+    srb_assert(this->viewPool->empty());
     this->buttonDownPoint.x = pos.x / zoom;
     this->buttonDownPoint.y = pos.y / zoom;
 
@@ -148,7 +148,7 @@ void BaseShapeHandler::modifyModifiersByDrawDir(double width, double height, dou
         this->modControl = this->modControl == !gestureControl;
 
         double fixate_Dir_Mods_Dist = control->getSettings()->getDrawDirModsRadius() / zoom;
-        xoj_assert(fixate_Dir_Mods_Dist > 0.0);
+        srb_assert(fixate_Dir_Mods_Dist > 0.0);
         if (std::abs(width) > fixate_Dir_Mods_Dist || std::abs(height) > fixate_Dir_Mods_Dist) {
             this->drawModifierFixed = static_cast<DIRSET_MODIFIERS>(SET | (gestureShift ? SHIFT : NONE) |
                                                                     (gestureControl ? CONTROL : NONE));
@@ -170,11 +170,11 @@ void BaseShapeHandler::modifyModifiersByDrawDir(double width, double height, dou
 
 auto BaseShapeHandler::getShape() const -> const std::vector<Point>& { return this->shape; }
 
-auto BaseShapeHandler::createView(xoj::view::Repaintable* parent) const -> std::unique_ptr<xoj::view::OverlayView> {
-    return std::make_unique<xoj::view::ShapeToolView>(this, parent);
+auto BaseShapeHandler::createView(srb::view::Repaintable* parent) const -> std::unique_ptr<srb::view::OverlayView> {
+    return std::make_unique<srb::view::ShapeToolView>(this, parent);
 }
 
 auto BaseShapeHandler::getViewPool() const
-        -> const std::shared_ptr<xoj::util::DispatchPool<xoj::view::ShapeToolView>>& {
+        -> const std::shared_ptr<srb::util::DispatchPool<srb::view::ShapeToolView>>& {
     return viewPool;
 }

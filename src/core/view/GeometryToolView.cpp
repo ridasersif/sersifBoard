@@ -9,7 +9,7 @@
 
 #include "StrokeView.h"  // for StrokeView
 
-using namespace xoj::view;
+using namespace srb::view;
 
 GeometryToolView::GeometryToolView(const GeometryTool* geometryTool, Repaintable* parent, ZoomControl* zoomControl):
         ToolView(parent), geometryTool(geometryTool), zoomControl(zoomControl) {
@@ -19,7 +19,7 @@ GeometryToolView::GeometryToolView(const GeometryTool* geometryTool, Repaintable
 GeometryToolView::~GeometryToolView() { zoomControl->removeZoomListener(this); }
 
 void GeometryToolView::draw(cairo_t* cr) const {
-    xoj::util::CairoSaveGuard saveGuard(cr);
+    srb::util::CairoSaveGuard saveGuard(cr);
     cairo_save(cr);
 
     if (!mask.isInitialized()) {
@@ -39,8 +39,8 @@ bool GeometryToolView::isViewOf(const OverlayBase* overlay) const { return overl
 
 void GeometryToolView::drawTemporaryStroke(cairo_t* cr) const {
     if (geometryTool->getStroke()) {
-        auto context = xoj::view::Context::createDefault(cr);
-        xoj::view::StrokeView strokeView(geometryTool->getStroke());
+        auto context = srb::view::Context::createDefault(cr);
+        srb::view::StrokeView strokeView(geometryTool->getStroke());
         strokeView.draw(context);
     }
 }
@@ -54,7 +54,7 @@ auto GeometryToolView::createMask(cairo_t* targetCr) const -> Mask {
 void GeometryToolView::on(ResetMaskRequest) { mask.reset(); }
 
 void GeometryToolView::showTextCenteredAndRotated(cairo_t* cr, const std::string& text, double angle) const {
-    xoj::util::CairoSaveGuard saveGuard(cr);
+    srb::util::CairoSaveGuard saveGuard(cr);
     cairo_text_extents_t te;
     cairo_text_extents(cr, text.c_str(), &te);
     const double dx = te.x_bearing + te.width / 2.0;

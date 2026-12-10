@@ -4,6 +4,7 @@
 
 #pragma once
 
+#include <cstdint>
 #include <functional>
 #include <memory>
 #include <string>
@@ -17,12 +18,13 @@
 
 class Control;
 class MainWindow;
-class XournalView;
+class RegionTransferAnimator;
+class BoardView;
 
 class SersifPdfDockPanel {
 public:
     SersifPdfDockPanel(MainWindow* mainWindow, Control* boardControl, Control* pdfControl, GtkWidget* pdfScrolledWin,
-                       XournalView* pdfXournalView, std::function<void()> onRequestClose);
+                       BoardView* pdfBoardView, std::function<void()> onRequestClose);
     ~SersifPdfDockPanel();
 
     SersifPdfDockPanel(const SersifPdfDockPanel&) = delete;
@@ -39,6 +41,7 @@ public:
 
     void startUnifiedCapture();
     void cancelActiveCrop();
+    void onPdfDockHidden();
 
 private:
     enum class CropSource { None, FromPdf, FromBoard };
@@ -57,7 +60,7 @@ private:
     };
 
     struct CapturedRegion {
-        xoj::util::GObjectSPtr<GdkPixbuf> pixbuf;
+        srb::util::GObjectSPtr<GdkPixbuf> pixbuf;
         size_t pageNr = 0;
         double docX = 0.0;
         double docY = 0.0;
@@ -71,17 +74,21 @@ private:
     void startDualOverlays();
     void removeCropOverlays();
     void removeFloatingCutout();
-    void showFloatingCutout(xoj::util::GObjectSPtr<GdkPixbuf> pixbuf, double overlayX, double overlayY, double overlayW,
+    void showFloatingCutout(srb::util::GObjectSPtr<GdkPixbuf> pixbuf, double overlayX, double overlayY, double overlayW,
                             double overlayH, CropSource src, size_t srcPageNr, double srcDocX, double srcDocY,
                             double srcDocW, double srcDocH, bool transparentInk, Color bgColor);
     void finishCrop(CropSource src, GtkWidget* refWidget, double x1, double y1, double x2, double y2);
     void dropFloatingCutout();
     void sendCutoutToOppositeCanvas();
+    void launchCrossCanvasTransfer(BoardView* dstView, Control* dstCtrl, bool dstIsPdf, bool isDropPlacement,
+                                   srb::util::GObjectSPtr<GdkPixbuf> pixbuf, double dropWidgetLeft,
+                                   double dropWidgetTop);
+    void onBoardDocumentChanged();
     void switchOverlaysToClickBackdrop();
     FloatDragMode hitTestFloatHandle(double localX, double localY) const;
     void updateFloatCursor(GtkWidget* widget, FloatDragMode mode) const;
     void copyHeldPixbufToClipboard() const;
-    xoj::util::GObjectSPtr<GdkPixbuf> flattenPixbufOnBg(GdkPixbuf* src, Color bgColor) const;
+    srb::util::GObjectSPtr<GdkPixbuf> flattenPixbufOnBg(GdkPixbuf* src, Color bgColor) const;
 
     bool beginCropDrag(GtkWidget* widget, double x, double y);
     bool updateCropDrag(GtkWidget* widget, double x, double y);
@@ -101,14 +108,14 @@ private:
                                               gpointer userData);
     static gboolean onWindowKeyPress(GtkWidget* widget, GdkEventKey* ev, gpointer userData);
 
-    CapturedRegion captureViewRegion(XournalView* srcView, GtkWidget* refWidget, double x1, double y1, double x2,
+    CapturedRegion captureViewRegion(BoardView* srcView, GtkWidget* refWidget, double x1, double y1, double x2,
                                      double y2) const;
 
     MainWindow* mainWindow = nullptr;
     Control* boardControl = nullptr;
     Control* pdfControl = nullptr;
     GtkWidget* pdfScrolledWin = nullptr;
-    XournalView* pdfXournalView = nullptr;
+    BoardView* pdfBoardView = nullptr;
     std::function<void()> onRequestClose;
 
     GtkWidget* rootBox = nullptr;
@@ -139,7 +146,7 @@ private:
     double dragCurX = 0.0;
     double dragCurY = 0.0;
 
-    xoj::util::GObjectSPtr<GdkPixbuf> heldPixbuf;
+    srb::util::GObjectSPtr<GdkPixbuf> heldPixbuf;
     bool cutoutTransparentInk = false;
     Color cutoutBgColor{0xffffffU};
     bool backdropCommitMode = false;
@@ -165,4 +172,10 @@ private:
     fs::path currentPdfPath;
     size_t currentPageCount = 0;
     std::shared_ptr<bool> aliveToken = std::make_shared<bool>(true);
+
+    class BoardDocListener;
+    std::unique_ptr<BoardDocListener> boardDocListener;
+    std::unique_ptr<RegionTransferAnimator> transferAnimator;
+    uint64_t pdfDocGeneration = 0;
+    uint64_t boardDocGeneration = 0;
 };

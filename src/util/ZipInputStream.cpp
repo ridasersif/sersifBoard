@@ -5,13 +5,13 @@
 
 #include <zip.h>
 
-#include "util/Assert.h"  // for xoj_assert
+#include "util/Assert.h"  // for srb_assert
 #include "util/i18n.h"    // for FS, _F
 
 #include "filesystem.h"  // for path
 
 
-namespace xoj::util {
+namespace srb::util {
 
 ZipInputStream::ZipInputStream(): file(nullptr) {}
 
@@ -25,12 +25,12 @@ ZipInputStream::~ZipInputStream() {
 
 
 auto ZipInputStream::read(char* buffer, unsigned int len) noexcept -> int {
-    xoj_assert_message(this->file, "File must be opened before reading.");
+    srb_assert_message(this->file, "File must be opened before reading.");
     return static_cast<int>(zip_fread(this->file, buffer, len));
 }
 
 void ZipInputStream::open(zip_t* archive, const fs::path& filepath) {
-    xoj_assert(!this->file);
+    srb_assert(!this->file);
     this->file = zip_fopen(archive, filepath.string().c_str(), 0);
 
     if (!this->file) {
@@ -56,4 +56,4 @@ void ZipInputStream::close() {
     }
 }
 
-}  // namespace xoj::util
+}  // namespace srb::util

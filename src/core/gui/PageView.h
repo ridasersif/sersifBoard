@@ -4,7 +4,7 @@
  * Displays a single page
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -44,26 +44,26 @@ class Text;
 class TextEditor;
 class LinkHandler;
 class VerticalToolHandler;
-class XournalView;
+class BoardView;
 class Element;
 class PositionInputData;
 class Range;
 class TexImage;
-class XojPdfRectangle;
-class XojPdfPage;
+class SrbPdfRectangle;
+class SrbPdfPage;
 
-namespace xoj::view {
+namespace srb::view {
 class OverlayView;
 class ToolView;
-}  // namespace xoj::view
+}  // namespace srb::view
 
-class XojPageView: public LegacyRedrawable, public PageListener, public xoj::view::Repaintable {
+class SrbPageView: public LegacyRedrawable, public PageListener, public srb::view::Repaintable {
 public:
-    XojPageView(XournalView* xournal, const PageRef& page);
-    ~XojPageView() override;
+    SrbPageView(BoardView* boardView, const PageRef& page);
+    ~SrbPageView() override;
 
 public:
-    void addOverlayView(std::unique_ptr<xoj::view::OverlayView>);
+    void addOverlayView(std::unique_ptr<srb::view::OverlayView>);
     void rerenderPage(bool sizeChanged = false) override;
     void rerenderRect(double x, double y, double width, double height) override;
 
@@ -76,12 +76,12 @@ public:
      * @brief This draws the ToolView directly onto the buffer, deletes the view and repaints the given range
      *      Used to avoid blinking when a tool finished editing an element
      */
-    void drawAndDeleteToolView(xoj::view::ToolView* v, const Range& rg) override;
+    void drawAndDeleteToolView(srb::view::ToolView* v, const Range& rg) override;
     /**
      * @brief Simply deletes an overlay and any trace of it on the display (provided the overlay is contained in the
      * given range)
      */
-    void deleteOverlayView(xoj::view::OverlayView* v, const Range& rg) override;
+    void deleteOverlayView(srb::view::OverlayView* v, const Range& rg) override;
 
     double getZoom() const override;
     ZoomControl* getZoomControl() const override;
@@ -93,8 +93,8 @@ public:
     cairo_operator_t getHighlighterOperator() const override;
     // End of Repaintable interface
 
-    xoj::util::Point<double> toWidgetCoordinates(const xoj::util::Point<double>& p) const override;
-    xoj::util::Rectangle<double> toWidgetCoordinates(const xoj::util::Rectangle<double>& r) const override;
+    srb::util::Point<double> toWidgetCoordinates(const srb::util::Point<double>& p) const override;
+    srb::util::Rectangle<double> toWidgetCoordinates(const srb::util::Rectangle<double>& r) const override;
 
 
     void setSelected(bool selected);
@@ -110,7 +110,7 @@ public:
 
     void endSpline();
 
-    bool searchTextOnPage(const std::string& text, size_t index, size_t* occurrences, XojPdfRectangle* matchRect);
+    bool searchTextOnPage(const std::string& text, size_t index, size_t* occurrences, SrbPdfRectangle* matchRect);
 
     bool onKeyPressEvent(const KeyEvent& event);
     bool onKeyReleaseEvent(const KeyEvent& event);
@@ -135,28 +135,28 @@ public:
     TextEditor* getTextEditor();
 
     /**
-     * Returns a reference to the XojPage belonging to
+     * Returns a reference to the SrbPage belonging to
      * this PageView
      */
     const PageRef getPage() const;
 
-    XournalView* getXournal() const;
+    BoardView* getBoard() const;
 
     /**
-     * Returns the width of this XojPageView as displayed
+     * Returns the width of this SrbPageView as displayed
      * on the display taking into account the current zoom
      */
     int getDisplayWidth() const;
     double getDisplayWidthDouble() const;
     /**
-     * Returns the height of this XojPageView as displayed
+     * Returns the height of this SrbPageView as displayed
      * on the display taking into account the current zoom
      */
     int getDisplayHeight() const;
     double getDisplayHeightDouble() const;
 
     /// Returns the position of the upper-left corner in Layout pixel-coordinates
-    xoj::util::Point<int> getPixelPosition() const;
+    srb::util::Point<int> getPixelPosition() const;
 
 public:  // event handler
     bool onButtonPressEvent(const PositionInputData& pos);
@@ -174,18 +174,18 @@ public:  // event handler
     bool onButtonClickEvent(const PositionInputData& pos);
 
     /**
-     * This method actually repaints the XojPageView, triggering
+     * This method actually repaints the SrbPageView, triggering
      * a rerender call if necessary
      */
     bool paintPage(cairo_t* cr, GdkRectangle* rect);
 
     void deleteLaserPointerHandler();
 
-    void setGridCoordinates(xoj::util::Point<int> pos);
-    xoj::util::Point<int> getGridCoordinates() const;
+    void setGridCoordinates(srb::util::Point<int> pos);
+    srb::util::Point<int> getGridCoordinates() const;
 
 public:  // listener
-    void rectChanged(xoj::util::Rectangle<double>& rect) override;
+    void rectChanged(srb::util::Rectangle<double>& rect) override;
     void rangeChanged(Range& range) override;
     void pageChanged() override;
     void elementChanged(const Element* elem) override;
@@ -205,7 +205,7 @@ private:
      * @param child is added to the dialog before displaying.
      * @returns a pointer to the popover dialog.
      */
-    GtkWidget* makePopover(const XojPdfRectangle& rect, GtkWidget* child);
+    GtkWidget* makePopover(const SrbPdfRectangle& rect, GtkWidget* child);
 
     /**
      * @brief Display a popover with link-related actions, if one
@@ -216,7 +216,7 @@ private:
      * @param targetY the link must contain (targetX, targetY)
      * @returns true iff a URI link exists near/at (targetX, targetY) => a popover was shown
      */
-    bool displayLinkPopover(std::shared_ptr<XojPdfPage> page, double targetX, double targetY);
+    bool displayLinkPopover(std::shared_ptr<SrbPdfPage> page, double targetX, double targetY);
 
     /**
      * Shows the floating toolbox at the location of an input event
@@ -228,16 +228,16 @@ private:
      */
     void showPdfToolbox(const PositionInputData& pos);
 
-    void deleteView(xoj::view::OverlayView* v);
+    void deleteView(srb::view::OverlayView* v);
 
 private:
     PageRef page;
-    XournalView* xournal = nullptr;
+    BoardView* boardView = nullptr;
     Settings* settings = nullptr;
     std::unique_ptr<EraseHandler> eraser;
     std::unique_ptr<InputHandler> inputHandler;
 
-    std::vector<std::unique_ptr<xoj::view::OverlayView>> overlayViews;
+    std::vector<std::unique_ptr<srb::view::OverlayView>> overlayViews;
 
     /**
      * The selected (while selection)
@@ -264,7 +264,7 @@ private:
     bool visible = false;
     bool selected = false;
 
-    xoj::view::Mask buffer;
+    srb::view::Mask buffer;
     std::mutex drawingMutex;
 
     bool inEraser = false;
@@ -283,11 +283,11 @@ private:
     std::unique_ptr<SearchControl> search;
 
     std::mutex repaintRectMutex;
-    std::vector<xoj::util::Rectangle<double>> rerenderRects;
+    std::vector<srb::util::Rectangle<double>> rerenderRects;
     bool rerenderComplete = false;
     bool sizeChanged = false;
 
-    xoj::util::Point<int> gridCoordinates;  ///< Coordinates in the layout grid
+    srb::util::Point<int> gridCoordinates;  ///< Coordinates in the layout grid
 
 
     DeviceId currentSequenceDeviceId;

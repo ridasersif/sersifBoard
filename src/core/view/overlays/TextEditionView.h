@@ -4,7 +4,7 @@
  * View active text edition
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -20,15 +20,15 @@ class OverlayBase;
 class TextEditor;
 class Range;
 
-namespace xoj::util {
+namespace srb::util {
 template <typename T>
 class Rectangle;
 };
 
-namespace xoj::view {
+namespace srb::view {
 class Repaintable;
 
-class TextEditionView final: public ToolView, public xoj::util::Listener<TextEditionView> {
+class TextEditionView final: public ToolView, public srb::util::Listener<TextEditionView> {
 
 public:
     TextEditionView(const TextEditor* handler, Repaintable* parent);
@@ -42,8 +42,8 @@ public:
 
     bool isViewOf(const OverlayBase* overlay) const override;
 
-    xoj::util::Point<double> toWidgetCoordinates(const xoj::util::Point<double>& r) const;
-    xoj::util::Rectangle<double> toWidgetCoordinates(const xoj::util::Rectangle<double>& r) const;
+    srb::util::Point<double> toWidgetCoordinates(const srb::util::Point<double>& r) const;
+    srb::util::Rectangle<double> toWidgetCoordinates(const srb::util::Rectangle<double>& r) const;
     double getZoom() const;
 
     /**
@@ -70,4 +70,4 @@ public:
     // Width of the cursor in insertion mode (or at the end of a line)
     static constexpr int INSERTION_CURSOR_WIDTH_IN_PIXELS = 2;
 };
-};  // namespace xoj::view
+};  // namespace srb::view

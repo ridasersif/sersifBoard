@@ -13,16 +13,16 @@
 #include "control/Control.h"              // for Control
 #include "control/tools/EditSelection.h"  // for EditSelection
 #include "gui/MainWindow.h"               // for MainWindow
-#include "gui/PageView.h"                 // for XojPageView
-#include "gui/XournalView.h"              // for XournalView
-#include "gui/dialog/XojOpenDlg.h"        // for showOpenImageDialog
+#include "gui/PageView.h"                 // for SrbPageView
+#include "gui/BoardView.h"              // for BoardView
+#include "gui/dialog/SrbOpenDlg.h"        // for showOpenImageDialog
 #include "model/Image.h"
 #include "model/Layer.h"            // for Layer
 #include "model/PageRef.h"          // for PageRef
-#include "model/XojPage.h"          // for XojPage
+#include "model/SrbPage.h"          // for SrbPage
 #include "undo/InsertUndoAction.h"  // for InsertUndoAction
 #include "undo/UndoRedoHandler.h"   // for UndoRedoHandler
-#include "util/XojMsgBox.h"         // for XojMsgBox
+#include "util/SrbMsgBox.h"         // for SrbMsgBox
 #include "util/i18n.h"              // for _
 #include "util/raii/GObjectSPtr.h"  // for GObjectSPtr.h
 
@@ -32,12 +32,12 @@ ImageHandler::~ImageHandler() = default;
 
 
 void ImageHandler::chooseAndCreateImage(std::function<void(std::unique_ptr<Image>)> callback) {
-    xoj::OpenDlg::showOpenImageDialog(control->getGtkWindow(), control->getSettings(), false,
+    srb::OpenDlg::showOpenImageDialog(control->getGtkWindow(), control->getSettings(), false,
                                       [cb = std::move(callback), ctrl = control](fs::path p, bool) {
                                           auto img = ImageHandler::createImageFromFile(p);
 
                                           if (!img) {
-                                              XojMsgBox::showErrorToUser(ctrl->getGtkWindow(),
+                                              SrbMsgBox::showErrorToUser(ctrl->getGtkWindow(),
                                                                          _("Failed to load image"));
                                               return;
                                           }
@@ -69,13 +69,13 @@ auto ImageHandler::createImageFromFile(const fs::path& p) -> std::unique_ptr<Ima
         msg << _("Error while opening image file: ") << p.string() << '\n'
             << "Error code: " << e.code() << '\n'
             << "Explanatory string: " << e.what();
-        XojMsgBox::showErrorToUser(nullptr, msg.str());
+        SrbMsgBox::showErrorToUser(nullptr, msg.str());
         return nullptr;
     }
     // Render the image.
     if (auto opt = img->renderBuffer(); opt.has_value()) {
         // An error occurred
-        XojMsgBox::showErrorToUser(nullptr, opt.value());
+        SrbMsgBox::showErrorToUser(nullptr, opt.value());
         return nullptr;
     }
 
@@ -89,9 +89,9 @@ bool ImageHandler::addImageToDocument(std::unique_ptr<Image> img, PageRef page, 
         control->getUndoRedoHandler()->addUndoAction(std::make_unique<InsertUndoAction>(page, layer, img.get()));
     }
 
-    XournalView* xournal = control->getWindow()->getXournal();
-    auto pageNr = xournal->getCurrentPage();
-    auto* view = xournal->getViewFor(pageNr);
+    BoardView* boardView = control->getWindow()->getBoard();
+    auto pageNr = boardView->getCurrentPage();
+    auto* view = boardView->getViewFor(pageNr);
 
     if (view->getPage() != page) {
         g_warning("Active page changed while you selected the image. Aborting.");
@@ -99,11 +99,11 @@ bool ImageHandler::addImageToDocument(std::unique_ptr<Image> img, PageRef page, 
     }
 
     auto sel = SelectionFactory::createFromFloatingElement(control, page, layer, view, std::move(img));
-    control->getWindow()->getXournal()->setSelection(sel.release());
+    control->getWindow()->getBoard()->setSelection(sel.release());
     return true;
 }
 
-static inline double getScalingToFitInPage(const xoj::util::Rectangle<double>& frame, PageRef page) {
+static inline double getScalingToFitInPage(const srb::util::Rectangle<double>& frame, PageRef page) {
     if (frame.x + frame.width > page->getWidth() || frame.y + frame.height > page->getHeight()) {
         double const maxScalingX = (page->getWidth() - frame.x) / frame.width;
         double const maxScalingY = (page->getHeight() - frame.y) / frame.height;
@@ -112,12 +112,12 @@ static inline double getScalingToFitInPage(const xoj::util::Rectangle<double>& f
     return 1.;
 }
 
-void ImageHandler::automaticScaling(Image& img, const xoj::util::Point<double>& p, PageRef page) {
+void ImageHandler::automaticScaling(Image& img, const srb::util::Point<double>& p, PageRef page) {
     double scaling = getScalingToFitInPage({p, img.getNaturalSize()}, page);
     img.setTransformation({scaling, 0, 0, scaling, p});
 }
 
-void ImageHandler::automaticScaling(Image& img, const xoj::util::Rectangle<double>& frame, PageRef page) {
+void ImageHandler::automaticScaling(Image& img, const srb::util::Rectangle<double>& frame, PageRef page) {
     double scaling = getScalingToFitInPage(frame, page);
 
     if (auto [width, height] = img.getNaturalSize(); width > 0 && height > 0) [[likely]] {
@@ -128,9 +128,9 @@ void ImageHandler::automaticScaling(Image& img, const xoj::util::Rectangle<doubl
     }
 }
 
-void ImageHandler::insertImageWithSize(PageRef page, const xoj::util::Rectangle<double>& space) {
+void ImageHandler::insertImageWithSize(PageRef page, const srb::util::Rectangle<double>& space) {
     chooseAndCreateImage([space, page, ctrl = control](std::unique_ptr<Image> img) {
-        xoj_assert(img);
+        srb_assert(img);
 
         if (static_cast<int>(space.width) != 0 && static_cast<int>(space.height) != 0) {
             // scale down
@@ -138,7 +138,7 @@ void ImageHandler::insertImageWithSize(PageRef page, const xoj::util::Rectangle<
             const double scaling = std::min(space.height / height, space.width / width);
 
             // center
-            xoj::util::Point<double> move = space.getOrigin();
+            srb::util::Point<double> move = space.getOrigin();
             if (scaling * height < space.height) {
                 move.y += (space.height - scaling * height) * 0.5;
             }

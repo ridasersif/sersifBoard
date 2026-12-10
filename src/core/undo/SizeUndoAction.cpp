@@ -7,9 +7,9 @@
 #include "model/Document.h"
 #include "model/Point.h"      // for Point
 #include "model/Stroke.h"     // for Stroke
-#include "model/XojPage.h"    // for XojPage
+#include "model/SrbPage.h"    // for SrbPage
 #include "undo/UndoAction.h"  // for UndoAction
-#include "util/Assert.h"      // for xoj_assert
+#include "util/Assert.h"      // for srb_assert
 #include "util/Range.h"       // for Range
 #include "util/i18n.h"        // for _
 
@@ -49,7 +49,7 @@ SizeUndoAction::~SizeUndoAction() {
 
 auto SizeUndoAction::getPressure(Stroke* s) -> vector<double> {
     size_t count = s->getPointCount();
-    xoj_assert(count >= 2);
+    srb_assert(count >= 2);
     vector<double> data;
     data.reserve(count);
     for (size_t i = 0; i < count; i++) {

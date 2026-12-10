@@ -1,9 +1,9 @@
 /*
  * Sersif Board
  *
- * Modular Sersif Studio Settings Modal (Themes, Pen & Tablet, Workspace, System)
+ * Unified Sersif Board Settings Modal
  *
- * @author Sersif Académie
+ * @author Sersif Board Contributors
  * @license GNU GPLv2 or later
  */
 
@@ -19,6 +19,6 @@ class Control;
 class SersifSettingsModal {
 public:
     static void show(GtkWindow* parent, Control* control, std::function<void(const std::string&)> onApplyTheme,
-                     std::function<void()> onOpenSystemPrefs, std::function<void()> onOpenAbout = nullptr,
+                     std::function<void()> onOpenSystemPrefs = nullptr, std::function<void()> onOpenAbout = nullptr,
                      std::function<void()> onRefreshLayout = nullptr);
 };

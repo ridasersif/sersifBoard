@@ -103,7 +103,13 @@ void ToolbarData::load(GKeyFile* config, const char* group, const Palette& color
         gchar** list = g_key_file_get_string_list(config, group, keys[i], &keyLen, nullptr);
 
         for (gsize x = 0; x < keyLen; x++) {
-            e.addItem(filterDeprecatedItemNames(StringUtils::trim(std::string(list[x]))));
+            std::string itemName = filterDeprecatedItemNames(StringUtils::trim(std::string(list[x])));
+            if (itemName.empty() || itemName == "COMPASS" || itemName == "SETSQUARE" ||
+                itemName == "ROTATION_SNAPPING" || itemName == "GRID_SNAPPING" ||
+                StringUtils::startsWith(itemName, "Plugin::")) {
+                continue;
+            }
+            e.addItem(std::move(itemName));
         }
 
         g_strfreev(list);

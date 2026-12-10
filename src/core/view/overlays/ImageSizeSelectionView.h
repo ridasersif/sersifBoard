@@ -4,7 +4,7 @@
  * Displays a Rectangle to see while selecting space for an image
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -20,10 +20,10 @@
 class ImageSizeSelection;
 class Range;
 
-namespace xoj::view {
+namespace srb::view {
 class Repaintable;
 
-class ImageSizeSelectionView: public OverlayView, public xoj::util::Listener<ImageSizeSelectionView> {
+class ImageSizeSelectionView: public OverlayView, public srb::util::Listener<ImageSizeSelectionView> {
 public:
     ImageSizeSelectionView(const ImageSizeSelection* imageSizeSelection, Repaintable* parent, Color selectionColor);
     virtual ~ImageSizeSelectionView() noexcept;
@@ -53,4 +53,4 @@ private:
     static constexpr std::array<const double, 2> DASH_PATTERN = {6.0, 4.0};
 };
 
-};  // namespace xoj::view
+};  // namespace srb::view

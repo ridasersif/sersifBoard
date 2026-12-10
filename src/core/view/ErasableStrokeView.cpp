@@ -11,7 +11,7 @@
 #include "model/Point.h"                  // for Point
 #include "model/Stroke.h"                 // for Stroke, StrokeTool::HIGHLIG...
 #include "model/eraser/ErasableStroke.h"  // for ErasableStroke, ErasableStr...
-#include "util/Assert.h"                  // for xoj_assert
+#include "util/Assert.h"                  // for srb_assert
 #include "util/Color.h"                   // for cairo_set_source_rgbi
 #include "util/Interval.h"                // for Interval
 #include "util/Rectangle.h"               // for Rectangle
@@ -21,8 +21,8 @@
 #include "StrokeView.h"    // for StrokeView, StrokeView::CAI...
 #include "config-debug.h"  // for DEBUG_ERASABLE_STROKE_BOXES
 
-using xoj::util::Rectangle;
-using namespace xoj::view;
+using srb::util::Rectangle;
+using namespace srb::view;
 
 ErasableStrokeView::ErasableStrokeView(const ErasableStroke& erasableStroke): erasableStroke(erasableStroke) {}
 
@@ -39,7 +39,7 @@ void ErasableStrokeView::draw(cairo_t* cr) const {
 
     const std::vector<Point>& data = stroke.getPointVector();
 
-    xoj::util::CairoSaveGuard guard(cr);
+    srb::util::CairoSaveGuard guard(cr);
 
     if (stroke.hasPressure()) {
         double dashOffset = 0;
@@ -208,7 +208,7 @@ void ErasableStrokeView::paintFilledHighlighter(cairo_t* cr, cairo_operator_t op
         return;
     }
 
-    xoj::util::CairoSaveGuard guard(cr);
+    srb::util::CairoSaveGuard guard(cr);
 
     const auto linecap = StrokeView::CAIRO_LINE_CAP[stroke.getStrokeCapStyle()];
 
@@ -220,7 +220,7 @@ void ErasableStrokeView::paintFilledHighlighter(cairo_t* cr, cairo_operator_t op
     cairo_matrix_t matrix;
     cairo_get_matrix(cr, &matrix);
     // We assume the matrix is an homothety
-    xoj_assert(matrix.xx == matrix.yy && matrix.xy == 0 && matrix.yx == 0);
+    srb_assert(matrix.xx == matrix.yy && matrix.xy == 0 && matrix.yx == 0);
 
     // Initialise the cairo context
     cairo_set_operator(cr, op);

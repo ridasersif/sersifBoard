@@ -4,7 +4,7 @@
  * Abstract GUI class, which loads the glade objects
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -40,7 +40,7 @@ private:
     /**
      * The Glade resources
      */
-    xoj::util::GObjectSPtr<GtkBuilder> builder;
+    srb::util::GObjectSPtr<GtkBuilder> builder;
 
     /**
      * Our search paths

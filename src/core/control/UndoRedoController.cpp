@@ -7,25 +7,25 @@
 
 #include "control/tools/EditSelection.h"  // for EditSelection
 #include "gui/MainWindow.h"               // for MainWindow
-#include "gui/XournalView.h"              // for XournalView
+#include "gui/BoardView.h"              // for BoardView
 #include "model/Document.h"               // for Document
 #include "model/ElementInsertionPosition.h"
 #include "model/Layer.h"                  // for Layer
 #include "model/PageRef.h"                // for PageRef
-#include "model/XojPage.h"                // for XojPage
+#include "model/SrbPage.h"                // for SrbPage
 #include "undo/UndoRedoHandler.h"         // for UndoRedoHandler
 
 #include "Control.h"  // for Control
 
-class XojPageView;
+class SrbPageView;
 
 UndoRedoController::UndoRedoController(Control* control): control(control) {}
 
 UndoRedoController::~UndoRedoController() = default;
 
 void UndoRedoController::before() {
-    XournalView* xournal = control->getXournalView();
-    EditSelection* selection = xournal ? xournal->getSelection() : nullptr;
+    BoardView* boardView = control->getBoardView();
+    EditSelection* selection = boardView ? boardView->getSelection() : nullptr;
     if (selection != nullptr) {
         layer = selection->getSourceLayer();
         elements = selection->getElementsView().clone();
@@ -47,8 +47,8 @@ void UndoRedoController::after() {
     PageRef page = control->getCurrentPage();
     std::unique_lock lock(*doc);
     size_t pageNo = doc->indexOf(page);
-    XournalView* xournal = control->getXournalView();
-    XojPageView* view = xournal ? xournal->getViewFor(pageNo) : nullptr;
+    BoardView* boardView = control->getBoardView();
+    SrbPageView* view = boardView ? boardView->getViewFor(pageNo) : nullptr;
 
     if (!view || !page) {
         // The page may have been undone
@@ -67,7 +67,7 @@ void UndoRedoController::after() {
         lock.unlock();  // For all other paths, the lock is released via ~unique_lock()
         auto [sel, bounds] =
                 SelectionFactory::createFromFloatingElements(control, page, layer, view, std::move(removedElements));
-        xournal->setSelection(sel.release());
+        boardView->setSelection(sel.release());
         page->fireRangeChanged(bounds);
     }
 }

@@ -4,7 +4,7 @@
  * A Compass view
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -37,7 +37,7 @@ class ZoomControl;
  * outline of the Compass or at the marked radius (with angle 0).
  */
 
-namespace xoj::view {
+namespace srb::view {
 class Repaintable;
 
 class CompassView: public GeometryToolView {
@@ -102,4 +102,4 @@ private:
 public:
     static constexpr double LINE_WIDTH_IN_CM = .02;
 };
-};  // namespace xoj::view
+};  // namespace srb::view

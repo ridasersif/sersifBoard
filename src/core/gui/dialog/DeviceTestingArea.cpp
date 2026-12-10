@@ -9,7 +9,7 @@
 
 #include "control/settings/Settings.h"
 #include "gui/Builder.h"
-#include "gui/dialog/XojSaveDlg.h"
+#include "gui/dialog/SrbSaveDlg.h"
 #include "gui/inputdevices/InputContext.h"
 #include "gui/inputdevices/InputEvents.h"
 #include "gui/inputdevices/PrintEvent.h"
@@ -161,7 +161,7 @@ static void saveLog(const std::stringstream& fullLog, const std::stringstream& e
 #else
             addSource("settings.xml", zip_source_file(zip, char_cast(settings.u8string().c_str()), 0, -1));
 #endif
-            auto version = xoj::util::getVersionInfo();
+            auto version = srb::util::getVersionInfo();
             addSource("version.txt", zip_source_buffer(zip, version.data(), version.length(), 0));
 
             errorCode = zip_close(zip);
@@ -171,8 +171,8 @@ static void saveLog(const std::stringstream& fullLog, const std::stringstream& e
         }
     };
 
-    auto popup = xoj::popup::PopupWindowWrapper<xoj::SaveExportDialog>(
-            nullptr, fs::path(), _("Export Logs"), _("Export"), xoj::FileTypes::ZIP, std::move(callback));
+    auto popup = srb::popup::PopupWindowWrapper<srb::SaveExportDialog>(
+            nullptr, fs::path(), _("Export Logs"), _("Export"), srb::FileTypes::ZIP, std::move(callback));
     popup.showNative(GTK_WINDOW(gtk_widget_get_ancestor(parent, GTK_TYPE_WINDOW)));
 }
 
@@ -181,7 +181,7 @@ DeviceTestingArea::DeviceTestingArea(GladeSearchpath* gladeSearchPath, GtkBox* p
         gladeSearchPath(gladeSearchPath),
         emulateTipContactOnButtonPress(settings->getInputSystemTPCButtonEnabled()),
         inputContext(std::make_unique<InputContext>(settings, *this)),
-        ancestorScrolledWindow(gtk_widget_get_ancestor(GTK_WIDGET(parent), GTK_TYPE_SCROLLED_WINDOW), xoj::util::ref),
+        ancestorScrolledWindow(gtk_widget_get_ancestor(GTK_WIDGET(parent), GTK_TYPE_SCROLLED_WINDOW), srb::util::ref),
         data(std::make_unique<Data>()) {
     data->log << std::setprecision(6);
     data->log.imbue(std::locale::classic());
@@ -204,7 +204,7 @@ DeviceTestingArea::DeviceTestingArea(GladeSearchpath* gladeSearchPath, GtkBox* p
                               gtk_text_buffer_set_text(dd->view, dd->log->str().c_str(), -1);
                           }),
                           new D{&data->ellipsizedLog, GTK_TEXT_BUFFER(builder.getObject("logbuffer"))},
-                          xoj::util::closure_notify_cb<D>, GConnectFlags(0));
+                          srb::util::closure_notify_cb<D>, GConnectFlags(0));
 
     auto* cbEmulateTipContactOnButtonPress = builder.get("cbEmulateTipContactOnButtonPress");
     gtk_check_button_set_active(GTK_CHECK_BUTTON(cbEmulateTipContactOnButtonPress), emulateTipContactOnButtonPress);
@@ -232,7 +232,7 @@ DeviceTestingArea::DeviceTestingArea(GladeSearchpath* gladeSearchPath, GtkBox* p
 
     g_signal_connect(builder.get("btnAllDevices"), "clicked", G_CALLBACK(+[](GtkButton* btn, gpointer d) {
                          auto* self = static_cast<DeviceTestingArea*>(d);
-                         auto dlg = xoj::popup::PopupWindowWrapper<DeviceListDialog>(self->gladeSearchPath,
+                         auto dlg = srb::popup::PopupWindowWrapper<DeviceListDialog>(self->gladeSearchPath,
                                                                                      self->settings);
                          dlg.show(GTK_WINDOW(gtk_widget_get_ancestor(GTK_WIDGET(btn), GTK_TYPE_WINDOW)));
                      }),
@@ -241,28 +241,28 @@ DeviceTestingArea::DeviceTestingArea(GladeSearchpath* gladeSearchPath, GtkBox* p
 
     lastDeviceClassConfig = std::make_unique<DeviceClassConfigGui>(
             gladeSearchPath, GTK_BOX(builder.get("boxLastDevice")), settings, true);
-    drawingArea.reset(builder.get("testArea"), xoj::util::ref);
+    drawingArea.reset(builder.get("testArea"), srb::util::ref);
 
-    mouseIndicators[0].reset(builder.get("mouse-in-use"), xoj::util::ref);
-    mouseIndicators[GDK_BUTTON_PRIMARY].reset(builder.get("mouse-left"), xoj::util::ref);
-    mouseIndicators[GDK_BUTTON_MIDDLE].reset(builder.get("mouse-middle"), xoj::util::ref);
-    mouseIndicators[GDK_BUTTON_SECONDARY].reset(builder.get("mouse-right"), xoj::util::ref);
-    mouseIndicators[4].reset(builder.get("mouse-4"), xoj::util::ref);
-    mouseIndicators[5].reset(builder.get("mouse-5"), xoj::util::ref);
-    stylusIndicators[0].reset(builder.get("stylus-hover"), xoj::util::ref);
-    stylusIndicators[1].reset(builder.get("stylus-tip"), xoj::util::ref);
-    stylusIndicators[2].reset(builder.get("stylus-1"), xoj::util::ref);
-    stylusIndicators[3].reset(builder.get("stylus-2"), xoj::util::ref);
-    eraserIndicators[0].reset(builder.get("eraser-hover"), xoj::util::ref);
-    eraserIndicators[1].reset(builder.get("eraser-tip"), xoj::util::ref);
-    touchIndicators[0].reset(builder.get("touch-1"), xoj::util::ref);
-    touchIndicators[1].reset(builder.get("touch-2"), xoj::util::ref);
-    touchIndicators[2].reset(builder.get("touch-3"), xoj::util::ref);
-    touchIndicators[3].reset(builder.get("touch-4"), xoj::util::ref);
-    touchIndicators[4].reset(builder.get("touch-5"), xoj::util::ref);
+    mouseIndicators[0].reset(builder.get("mouse-in-use"), srb::util::ref);
+    mouseIndicators[GDK_BUTTON_PRIMARY].reset(builder.get("mouse-left"), srb::util::ref);
+    mouseIndicators[GDK_BUTTON_MIDDLE].reset(builder.get("mouse-middle"), srb::util::ref);
+    mouseIndicators[GDK_BUTTON_SECONDARY].reset(builder.get("mouse-right"), srb::util::ref);
+    mouseIndicators[4].reset(builder.get("mouse-4"), srb::util::ref);
+    mouseIndicators[5].reset(builder.get("mouse-5"), srb::util::ref);
+    stylusIndicators[0].reset(builder.get("stylus-hover"), srb::util::ref);
+    stylusIndicators[1].reset(builder.get("stylus-tip"), srb::util::ref);
+    stylusIndicators[2].reset(builder.get("stylus-1"), srb::util::ref);
+    stylusIndicators[3].reset(builder.get("stylus-2"), srb::util::ref);
+    eraserIndicators[0].reset(builder.get("eraser-hover"), srb::util::ref);
+    eraserIndicators[1].reset(builder.get("eraser-tip"), srb::util::ref);
+    touchIndicators[0].reset(builder.get("touch-1"), srb::util::ref);
+    touchIndicators[1].reset(builder.get("touch-2"), srb::util::ref);
+    touchIndicators[2].reset(builder.get("touch-3"), srb::util::ref);
+    touchIndicators[3].reset(builder.get("touch-4"), srb::util::ref);
+    touchIndicators[4].reset(builder.get("touch-5"), srb::util::ref);
 
     inputContext->connect(drawingArea.get(), /* connectKeyboardHandler */ false, [data = data.get()](GdkEvent* e) {
-        xoj::input::printGdkEvent(data->allGdkEvents, e, data->timeReference);
+        srb::input::printGdkEvent(data->allGdkEvents, e, data->timeReference);
     });
 
     gtk_drawing_area_set_draw_func(GTK_DRAWING_AREA(drawingArea.get()), draw, &data->lastEvs, nullptr);
@@ -287,7 +287,7 @@ bool DeviceTestingArea::handle(const InputEvent& e, HandlerType handlerType) {
         }
     }
     data->log << "Handler " << handlerTypeToString[handlerType] << " received:\n";
-    xoj::input::printEvent(data->log, e, data->timeReference);
+    srb::input::printEvent(data->log, e, data->timeReference);
 
     if (e.type != MOTION_EVENT || e.device != data->lastMotionDevice) {
         if (data->nbOfConsecutiveMotionEvents > 1) {
@@ -302,11 +302,11 @@ bool DeviceTestingArea::handle(const InputEvent& e, HandlerType handlerType) {
             data->lastMotionDevice = nullptr;
         }
         data->ellipsizedLog << "Handler " << handlerTypeToString[handlerType] << " received:\n";
-        xoj::input::printEvent(data->ellipsizedLog, e, data->timeReference);
+        srb::input::printEvent(data->ellipsizedLog, e, data->timeReference);
     } else {
         if (data->nbOfConsecutiveMotionEvents == 0) {
             data->ellipsizedLog << "Handler " << handlerTypeToString[handlerType] << " received:\n";
-            xoj::input::printEvent(data->ellipsizedLog, e, data->timeReference);
+            srb::input::printEvent(data->ellipsizedLog, e, data->timeReference);
             data->lastMotionDevice = e.device;
         }
         data->nbOfConsecutiveMotionEvents++;
@@ -333,13 +333,13 @@ bool DeviceTestingArea::handle(const InputEvent& e, HandlerType handlerType) {
     };
 
     // The mouse rarely issues LEAVE_EVENT. We turn off the "in-use" indicator after a short time of inactivity
-    auto resetInUseTimer = [](xoj::util::GSourceURef& timer, GtkWidget* indicator) {
+    auto resetInUseTimer = [](srb::util::GSourceURef& timer, GtkWidget* indicator) {
         if (!timer) {
             gtk_widget_add_css_class(indicator, "pressed");
         }
         struct cbData {
             GtkWidget* indicator;
-            xoj::util::GSourceURef* timer;
+            srb::util::GSourceURef* timer;
         };
         timer = g_timeout_add_full(
                 G_PRIORITY_DEFAULT, IN_USE_RESET_DELAY,
@@ -349,7 +349,7 @@ bool DeviceTestingArea::handle(const InputEvent& e, HandlerType handlerType) {
                     data->timer->consume();
                     return G_SOURCE_REMOVE;
                 },
-                new cbData{indicator, &timer}, xoj::util::destroy_cb<cbData>);
+                new cbData{indicator, &timer}, srb::util::destroy_cb<cbData>);
     };
 
     if (e.type == BUTTON_PRESS_EVENT) {

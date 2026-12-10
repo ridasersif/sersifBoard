@@ -4,7 +4,7 @@
  * The configuration for a language in the Settings Dialog
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -31,7 +31,7 @@ public:
 private:
     std::vector<std::string> availableLocales;
 
-    xoj::util::WidgetSPtr comboBox;
+    srb::util::WidgetSPtr comboBox;
 
     Settings* settings;
 };

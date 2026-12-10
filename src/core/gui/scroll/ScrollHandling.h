@@ -4,7 +4,7 @@
  * Scroll handling for different scroll implementations
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -12,7 +12,7 @@
 
 #include <gtk/gtk.h>
 
-namespace xoj::util {
+namespace srb::util {
 template <typename T>
 struct Point;
 }
@@ -26,7 +26,7 @@ public:
 public:
     GtkAdjustment* getHorizontal();
     GtkAdjustment* getVertical();
-    xoj::util::Point<double> getPosition() const;
+    srb::util::Point<double> getPosition() const;
 
 private:
     GtkAdjustment* adjHorizontal = nullptr;

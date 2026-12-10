@@ -4,7 +4,7 @@
  * gtk_builder wrapper to parse ui files
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -27,7 +27,7 @@ public:
 
     inline GObject* getObject(std::string_view name) {
         GObject* res = gtk_builder_get_object(builder.get(), name.data());
-        xoj_assert_message(res, std::string("ERROR: Builder::get: Could not find UI object: ") + name.data() + "\n");
+        srb_assert_message(res, std::string("ERROR: Builder::get: Could not find UI object: ") + name.data() + "\n");
         return res;
     }
 
@@ -37,5 +37,5 @@ private:
     /**
      * The Glade resources
      */
-    xoj::util::GObjectSPtr<GtkBuilder> builder;
+    srb::util::GObjectSPtr<GtkBuilder> builder;
 };

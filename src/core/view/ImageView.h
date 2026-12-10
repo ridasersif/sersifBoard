@@ -4,7 +4,7 @@
  * Displays a Image Element
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -15,7 +15,7 @@
 
 class Image;
 
-class xoj::view::ImageView: public xoj::view::ElementView {
+class srb::view::ImageView: public srb::view::ElementView {
 public:
     ImageView(const Image* image);
     virtual ~ImageView();

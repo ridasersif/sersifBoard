@@ -4,7 +4,7 @@
  * Rudimentary port of C++23's std::move_only_function
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -15,7 +15,7 @@
 #include <type_traits>
 #include <utility>
 
-namespace xoj::util {
+namespace srb::util {
 template <class T>
 class move_only_function final {};
 
@@ -67,4 +67,4 @@ private:
     std::unique_ptr<void, void (*)(void*)> callable{nullptr, +[](void*) {}};
     void (*invoke)(void*, Args...) = nullptr;
 };
-}  // namespace xoj::util
+}  // namespace srb::util

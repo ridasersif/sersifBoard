@@ -18,14 +18,14 @@
 #include "model/Element.h"                        // for Element, ELEMENT_ST...
 #include "model/LineStyle.h"                      // for LineStyle
 #include "model/Point.h"                          // for Point, Point::NO_PR...
-#include "util/Assert.h"                          // for xoj_assert
+#include "util/Assert.h"                          // for srb_assert
 #include "util/BasePointerIterator.h"             // for BasePointerIterator
 #include "util/Interval.h"                        // for Interval
 #include "util/Matrix.h"                          // for Matrix
 #include "util/PairView.h"                        // for PairView<>::BaseIte...
 #include "util/PairView.h"                        // for PairView
 #include "util/PlaceholderString.h"               // for PlaceholderString
-#include "util/Point.h"                           // for xoj::util::Point<>
+#include "util/Point.h"                           // for srb::util::Point<>
 #include "util/Rectangle.h"                       // for Rectangle
 #include "util/SmallVector.h"                     // for SmallVector
 #include "util/TinyVector.h"                      // for TinyVector
@@ -37,7 +37,7 @@
 #include "PathParameter.h"  // for PathParameter
 #include "config-debug.h"   // for ENABLE_ERASER_DEBUG
 
-using xoj::util::Rectangle;
+using srb::util::Rectangle;
 
 #define COMMA ,
 // #define ENABLE_ERASER_DEBUG // See config-debug.h.in
@@ -112,9 +112,9 @@ auto Stroke::cloneStroke() const -> std::unique_ptr<Stroke> {
 auto Stroke::clone() const -> ElementPtr { return this->cloneStroke(); }
 
 std::unique_ptr<Stroke> Stroke::cloneSection(const PathParameter& lowerBound, const PathParameter& upperBound) const {
-    xoj_assert(lowerBound.isValid() && upperBound.isValid());
-    xoj_assert(lowerBound <= upperBound);
-    xoj_assert(upperBound.index < this->points.size() - 1);
+    srb_assert(lowerBound.isValid() && upperBound.isValid());
+    srb_assert(lowerBound <= upperBound);
+    srb_assert(upperBound.index < this->points.size() - 1);
 
     auto s = std::make_unique<Stroke>();
     s->applyStyleFrom(this);
@@ -137,9 +137,9 @@ std::unique_ptr<Stroke> Stroke::cloneSection(const PathParameter& lowerBound, co
 
 std::unique_ptr<Stroke> Stroke::cloneCircularSectionOfClosedStroke(const PathParameter& startParam,
                                                                    const PathParameter& endParam) const {
-    xoj_assert(startParam.isValid() && endParam.isValid());
-    xoj_assert(endParam < startParam);
-    xoj_assert(startParam.index < this->points.size() - 1);
+    srb_assert(startParam.isValid() && endParam.isValid());
+    srb_assert(endParam < startParam);
+    srb_assert(startParam.index < this->points.size() - 1);
 
     auto s = std::make_unique<Stroke>();
     s->applyStyleFrom(this);
@@ -150,7 +150,7 @@ std::unique_ptr<Stroke> Stroke::cloneCircularSectionOfClosedStroke(const PathPar
 
     auto startIt = std::next(this->points.cbegin(), (std::ptrdiff_t)startParam.index + 1);
     // Skip the last point: points.back().equalPos(points.front()) == true and we want this point only once
-    xoj_assert(startIt != this->points.cend());
+    srb_assert(startIt != this->points.cend());
     std::copy(startIt, std::prev(this->points.cend()), std::back_inserter(s->points));
 
     auto endIt = std::next(this->points.cbegin(), (std::ptrdiff_t)endParam.index + 1);
@@ -272,7 +272,7 @@ auto Stroke::getPoint(size_t index) const -> Point {
 }
 
 Point Stroke::getPoint(PathParameter parameter) const {
-    xoj_assert(parameter.isValid() && parameter.index < this->points.size() - 1);
+    srb_assert(parameter.isValid() && parameter.index < this->points.size() - 1);
 
     const Point& p = this->points[parameter.index];
     Point res = p.relativeLineTo(this->points[parameter.index + 1], parameter.t);
@@ -287,8 +287,8 @@ void Stroke::setPointVectorInternal(const Range* const snappingBox) {
         // We cannot deduce the bounding box from the snapping box if the stroke has pressure values
         this->sizeCalculated = false;
     } else {
-        xoj_assert(snappingBox->isValid());
-        this->snappedBounds = xoj::util::Rectangle<double>(*snappingBox);
+        srb_assert(snappingBox->isValid());
+        this->snappedBounds = srb::util::Rectangle<double>(*snappingBox);
 
         this->boundingBox.x = snappingBox->minX - 0.5 * this->width;
         this->boundingBox.y = snappingBox->minY - 0.5 * this->width;
@@ -328,13 +328,13 @@ void Stroke::move(double dx, double dy) {
     Element::snappedBounds = Element::snappedBounds.translated(dx, dy);
 }
 
-auto Stroke::getOrigin() const -> const xoj::util::Point<double>& {
-    xoj_assert(!this->points.empty());
+auto Stroke::getOrigin() const -> const srb::util::Point<double>& {
+    srb_assert(!this->points.empty());
     return points.front().getPosition();
 }
 
 void Stroke::rotate(double x0, double y0, double th) {
-    auto matrix = xoj::util::Matrix::TRANSLATION(x0, y0);
+    auto matrix = srb::util::Matrix::TRANSLATION(x0, y0);
     matrix = matrix.rotate(th);
     matrix = matrix.translate(-x0, -y0);
 
@@ -350,7 +350,7 @@ void Stroke::rotate(double x0, double y0, double th) {
 void Stroke::scale(double x0, double y0, double fx, double fy, double rotation, bool restoreLineWidth) {
     double fz = (restoreLineWidth) ? 1 : sqrt(std::abs(fx * fy));
 
-    auto matrix = xoj::util::Matrix::TRANSLATION(x0, y0);
+    auto matrix = srb::util::Matrix::TRANSLATION(x0, y0);
     matrix = matrix.rotate(rotation);
     matrix = matrix.scale(fx, fy);
     matrix = matrix.rotate(-rotation);
@@ -388,7 +388,7 @@ void Stroke::updateBoundsLastTwoPressures() {
     }
 
     auto const pointCount = this->getPointCount();
-    xoj_assert(pointCount >= 2);
+    srb_assert(pointCount >= 2);
 
     Point& p = this->points.back();
     Point& p2 = this->points[pointCount - 2];
@@ -411,7 +411,7 @@ void Stroke::scalePressure(double factor) {
 
 void Stroke::setLastPressure(double pressure) {
     if (!this->points.empty()) {
-        xoj_assert(pressure != Point::NO_PRESSURE);
+        srb_assert(pressure != Point::NO_PRESSURE);
         Point& back = this->points.back();
         back.z = pressure;
     }
@@ -502,10 +502,10 @@ auto Stroke::intersects(double x, double y, double halfEraserSize) const -> bool
 double Stroke::distanceTo(double x, double y) const {
     double distance = std::numeric_limits<double>::max();
     for (auto&& [p1, p2]: PairView(this->points)) {
-        xoj::util::Point<double> v(p2.x - p1.x, p2.y - p1.y);
+        srb::util::Point<double> v(p2.x - p1.x, p2.y - p1.y);
         double ratio = std::clamp(((x - p1.x) * v.x + (y - p1.y) * v.y) / (v.x * v.x + v.y * v.y), 0., 1.);
         /// Projection of (x,y) onto the segment [p1,p2]
-        xoj::util::Point<double> projection(p1.x + ratio * v.x, p1.y + ratio * v.y);
+        srb::util::Point<double> projection(p1.x + ratio * v.x, p1.y + ratio * v.y);
         double width = p1.z == Point::NO_PRESSURE ? this->width : p1.z;
         distance = std::clamp(std::hypot(x - projection.x, y - projection.y) - .5 * width, 0., distance);
     }
@@ -596,7 +596,7 @@ auto Stroke::intersectWithPaddedBox(const PaddedBox& box) const -> IntersectionP
 
 auto Stroke::intersectWithPaddedBox(const PaddedBox& box, size_t firstIndex, size_t lastIndex) const
         -> IntersectionParametersContainer {
-    xoj_assert(firstIndex <= lastIndex && lastIndex < this->points.size() - 1);
+    srb_assert(firstIndex <= lastIndex && lastIndex < this->points.size() - 1);
 
     const auto innerBox = box.getInnerRectangle();
     const auto outerBox = box.getOuterRectangle();
@@ -678,7 +678,7 @@ auto Stroke::intersectWithPaddedBox(const PaddedBox& box, size_t firstIndex, siz
                 if (p.isInside(outerBox) != (result.size() % 2 != 0)) {
                     // The stroke bounced back on the box border and never got in or out
                     // Remove the last intersection point
-                    xoj_assert(!result.empty());
+                    srb_assert(!result.empty());
                     result.pop_back();
                 }
             }
@@ -704,7 +704,7 @@ auto Stroke::intersectWithPaddedBox(const PaddedBox& box, size_t firstIndex, siz
                                             << outerIntersection << ")" << std::endl;
                             })
                 } else {
-                    xoj_assert(!result.empty());
+                    srb_assert(!result.empty());
                     DEBUG_ERASER(debugstream << "|  |  ** popping   (" << std::setw(3) << result.back().index << ","
                                              << std::setw(20) << result.back().t << ")" << std::endl;)
                     result.pop_back();
@@ -726,7 +726,7 @@ auto Stroke::intersectWithPaddedBox(const PaddedBox& box, size_t firstIndex, siz
 
     auto isHalfTangentAtLastKnotGoingTowardInnerBox =
             [&innerBox, &outerBox](const Point& lastKnot, const Point& halfTangentControlPoint) -> bool {
-        xoj_assert(lastKnot.isInside(outerBox));
+        srb_assert(lastKnot.isInside(outerBox));
         std::optional<Interval<double>> innerLineIntersections =
                 intersectLineWithRectangle(lastKnot, halfTangentControlPoint, innerBox);
         return innerLineIntersections && innerLineIntersections.value().max < 0.0;

@@ -4,7 +4,7 @@
  * PDF Page GLib Implementation
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -19,10 +19,10 @@
 #include <cairo.h>    // for cairo_t, cairo_region_t
 #include <poppler.h>  // for PopplerPage
 
-#include "pdf/base/XojPdfPage.h"  // for XojPdfRectangle (ptr only), XojPdfP...
+#include "pdf/base/SrbPdfPage.h"  // for SrbPdfRectangle (ptr only), SrbPdfP...
 
 
-class PopplerGlibPage: public XojPdfPage {
+class PopplerGlibPage: public SrbPdfPage {
 public:
     PopplerGlibPage(PopplerPage* page, PopplerDocument* doc, std::shared_ptr<std::mutex> mutex);
     PopplerGlibPage(const PopplerGlibPage& other);
@@ -36,13 +36,13 @@ public:
     void render(cairo_t* cr) const override;
     void renderForPrinting(cairo_t* cr) const override;
 
-    std::vector<XojPdfRectangle> findText(const std::string& text) override;
+    std::vector<SrbPdfRectangle> findText(const std::string& text) override;
 
-    std::string selectText(const XojPdfRectangle& rect, XojPdfPageSelectionStyle style) override;
+    std::string selectText(const SrbPdfRectangle& rect, SrbPdfPageSelectionStyle style) override;
 
-    cairo_region_t* selectTextRegion(const XojPdfRectangle& rect, XojPdfPageSelectionStyle style) override;
+    cairo_region_t* selectTextRegion(const SrbPdfRectangle& rect, SrbPdfPageSelectionStyle style) override;
 
-    TextSelection selectTextLines(const XojPdfRectangle& rect, XojPdfPageSelectionStyle style) override;
+    TextSelection selectTextLines(const SrbPdfRectangle& rect, SrbPdfPageSelectionStyle style) override;
 
     auto getLinks() -> std::vector<Link> override;
 

@@ -12,7 +12,7 @@
 #include "control/Control.h"                            // for Control
 #include "control/DeviceListHelper.h"                   // for InputDevice
 #include "control/settings/Settings.h"                  // for Settings
-#include "gui/XournalView.h"                            // for XournalView
+#include "gui/BoardView.h"                            // for BoardView
 #include "gui/dialog/DeviceTestingArea.h"               // for DeviceTestingArea
 #include "gui/inputdevices/GeometryToolInputHandler.h"  // for GeometryToolInputHandler
 #include "gui/inputdevices/HandRecognition.h"           // for HandRecognition
@@ -21,7 +21,7 @@
 #include "gui/inputdevices/StylusInputHandler.h"        // for StylusInputHa...
 #include "gui/inputdevices/TouchDrawingInputHandler.h"  // for TouchDrawingI...
 #include "gui/inputdevices/TouchInputHandler.h"         // for TouchInputHan...
-#include "util/Assert.h"                                // for xoj_assert
+#include "util/Assert.h"                                // for srb_assert
 #include "util/gdk4_helper.h"
 #include "util/glib_casts.h"  // for wrap_for_g_callback
 #include "util/gtk4_helper.h"
@@ -36,7 +36,7 @@
 class ScrollHandling;
 class ToolHandler;
 
-InputContext::InputContext(XournalView* view, ScrollHandling* scrollHandling):
+InputContext::InputContext(BoardView* view, ScrollHandling* scrollHandling):
         view(view),
         scrollHandling(scrollHandling),
         settings(view->getControl()->getSettings()),
@@ -79,13 +79,13 @@ static gboolean keyboardCallback(GtkEventControllerKey* self, guint keyval, guin
 }
 
 InputContext::~InputContext() {
-    // Destructor is called in xournal_widget_dispose, so it can still accept events
+    // Destructor is called in gtk_sersif_board_dispose, so it can still accept events
     g_signal_handler_disconnect(this->widget, signal_id);
 }
 
 void InputContext::connect(GtkWidget* pWidget, bool connectKeyboardHandler,
                            std::optional<std::function<void(GdkEvent*)>> logfunction) {
-    xoj_assert(!this->widget && pWidget);
+    srb_assert(!this->widget && pWidget);
     this->widget = pWidget;
     gtk_widget_set_support_multidevice(widget, true);
 
@@ -131,7 +131,7 @@ void InputContext::connect(GtkWidget* pWidget, bool connectKeyboardHandler,
                     data->logfunction(event);
                     return data->self->handle(event);
                 }),
-                new D{this, logfunction.value()}, xoj::util::closure_notify_cb<D>, GConnectFlags(0));
+                new D{this, logfunction.value()}, srb::util::closure_notify_cb<D>, GConnectFlags(0));
     }
 }
 
@@ -152,10 +152,10 @@ auto InputContext::handle(GdkEvent* sourceEvent) -> bool {
     InputEvent event = InputEvents::translateEvent(
             sourceEvent, this->getSettings(),
             this->view ?
-                    xoj::util::Point<double>{
-                            gtk_adjustment_get_value(GTK_XOURNAL(this->view->getWidget())->hadjustment),
-                            gtk_adjustment_get_value(GTK_XOURNAL(this->view->getWidget())->vadjustment)} :
-                    xoj::util::Point<double>{0., 0.});
+                    srb::util::Point<double>{
+                            gtk_adjustment_get_value(GTK_SERSIF_BOARD(this->view->getWidget())->hadjustment),
+                            gtk_adjustment_get_value(GTK_SERSIF_BOARD(this->view->getWidget())->vadjustment)} :
+                    srb::util::Point<double>{0., 0.});
 
     // Add the device to the list of known devices if it is currently unknown
     if (gdk_device_get_device_type(sourceDevice) != GDK_DEVICE_TYPE_MASTER &&
@@ -212,9 +212,9 @@ auto InputContext::handle(GdkEvent* sourceEvent) -> bool {
     return false;
 }
 
-auto InputContext::getXournal() const -> GtkXournal* { return GTK_XOURNAL(widget); }
+auto InputContext::getBoard() const -> GtkSersifBoard* { return GTK_SERSIF_BOARD(widget); }
 
-auto InputContext::getView() const -> XournalView* { return view; }
+auto InputContext::getView() const -> BoardView* { return view; }
 
 auto InputContext::getSettings() const -> Settings* { return settings; }
 
@@ -311,7 +311,7 @@ void InputContext::printDebug(GdkEvent* event) {
         } else {
             std::cout << "Device Class:\t: none (source device is NULL)\n";
         }
-        xoj::input::printGdkEvent(std::cout, event, 0);
+        srb::input::printGdkEvent(std::cout, event, 0);
     };
 
 #ifndef DEBUG_INPUT_PRINT_ALL_MOTION_EVENTS

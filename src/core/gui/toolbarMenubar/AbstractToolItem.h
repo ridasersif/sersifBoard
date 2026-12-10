@@ -4,7 +4,7 @@
  * Part of the customizable toolbars
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -45,9 +45,9 @@ public:
     auto operator=(AbstractToolItem&&) -> AbstractToolItem& = delete;  // Implement if desired
 
 public:
-    virtual xoj::util::WidgetSPtr createItem(bool horizontal) = 0;
+    virtual srb::util::WidgetSPtr createItem(bool horizontal) = 0;
 
-    xoj::util::WidgetSPtr createToolItem(bool horizontal);
+    srb::util::WidgetSPtr createToolItem(bool horizontal);
 
     const std::string& getId() const;
     Category getCategory() const;

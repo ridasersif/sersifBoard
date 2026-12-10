@@ -37,7 +37,7 @@ using std::string;
 
 constexpr auto const* DEFAULT_FONT = "Sans";
 constexpr auto DEFAULT_FONT_SIZE = 12;
-constexpr auto DEFAULT_TOOLBAR = "Portrait";
+constexpr auto DEFAULT_TOOLBAR = "Sersif Board";
 
 /// Zoomstep value for Ctrl - and Zoom In and Out Button. Effect depends on dpi (REAL_PERCENTAGE_VALUE * zoom100Value)
 constexpr auto DEFAULT_ZOOM_STEP{10.};
@@ -121,14 +121,14 @@ void Settings::loadDefault() {
 
     this->stylusCursorType = STYLUS_CURSOR_DOT;
     this->eraserVisibility = ERASER_VISIBILITY_ALWAYS;
-    this->iconTheme = ICON_THEME_LUCIDE;
+    this->iconTheme = ICON_THEME_EMOJI;
     this->themeVariant = THEME_VARIANT_USE_SYSTEM;
-    this->sersifTheme = "crimson";
+    this->sersifTheme = "eclipse";
     this->lastPdfDockPath.clear();
     this->lastPdfDockPage = 0;
     {
         const gchar* docsDir = g_get_user_special_dir(G_USER_DIRECTORY_DOCUMENTS);
-        fs::path wsPath = docsDir ? fs::path(xoj::util::utf8(docsDir)) / "Sersif Board" :
+        fs::path wsPath = docsDir ? fs::path(srb::util::utf8(docsDir)) / "Sersif Board" :
                                     Util::getConfigFolder() / "projects";
         auto u8 = wsPath.u8string();
         this->sersifWorkspaceFolder.assign(reinterpret_cast<const char*>(u8.data()), u8.size());
@@ -175,8 +175,8 @@ void Settings::loadDefault() {
     this->touchDrawing = false;
     this->gtkTouchInertialScrolling = true;
 
-    this->defaultSaveName = xoj::util::utf8(_("%F-Note-%H-%M")).str();
-    this->defaultPdfExportName = xoj::util::utf8(_("%{name}_annotated")).str();
+    this->defaultSaveName = srb::util::utf8(_("%F-Note-%H-%M")).str();
+    this->defaultPdfExportName = srb::util::utf8(_("%{name}_annotated")).str();
 
     // Eraser
     this->buttonConfig[BUTTON_ERASER] = std::make_unique<ButtonConfig>(TOOL_ERASER, Colors::black, TOOL_SIZE_NONE,
@@ -222,13 +222,13 @@ void Settings::loadDefault() {
     this->preloadPagesAfter = 5U;
     this->eagerPageCleanup = true;
 
-    this->selectionBorderColor = Color{0xbe123cU};
-    this->selectionMarkerColor = Colors::xopp_cornflowerblue;
+    this->selectionBorderColor = Color{0x0189F9U};
+    this->selectionMarkerColor = Colors::srb_cornflowerblue;
     this->activeSelectionColor = Colors::lawngreen;
 
     this->recolorParameters = {false, false, Recolor(ColorU8{198, 208, 245}, ColorU8{48, 52, 70})};
 
-    this->backgroundColor = Color{0x22050eU};
+    this->backgroundColor = Color{0x141C29U};
 
     // clang-format off
 	this->pageTemplateSettings.parse("xoj/template\ncopyLastPageSize=false\ncopyLastPageSettings=false\nsize=841.889764x595.275591\nbackgroundType=plain\nbackgroundColor=#ffffff\n");
@@ -439,13 +439,25 @@ void Settings::parseItem(xmlDocPtr doc, xmlNodePtr cur) {
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("zoomGesturesEnabled")) == 0) {
         this->zoomGesturesEnabled = xmlStrcmp(value, reinterpret_cast<const xmlChar*>("true")) == 0;
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("selectedToolbar")) == 0) {
-        this->selectedToolbar = reinterpret_cast<const char*>(value);
+        std::string tb = reinterpret_cast<const char*>(value);
+        if (tb.empty() || tb == "Portrait" || tb == "Sersif Studio Blackboard" || tb == "All in" ||
+            tb == "All Tools" || tb == "Tablet mode" || tb == "Right hand Note Taking" || tb == "Empty Toolbar") {
+            this->selectedToolbar = DEFAULT_TOOLBAR;
+        } else if (tb == "Toolbar Left") {
+            this->selectedToolbar = "Left-Handed";
+        } else if (tb == "Toolbar Right") {
+            this->selectedToolbar = "Right-Handed";
+        } else if (tb == "Floating Toolbox (experimental)") {
+            this->selectedToolbar = "Floating Toolbox";
+        } else {
+            this->selectedToolbar = std::move(tb);
+        }
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("lastSavePath")) == 0) {
-        this->lastSavePath = fs::path(xoj::util::utf8(value));
+        this->lastSavePath = fs::path(srb::util::utf8(value));
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("lastOpenPath")) == 0) {
-        this->lastOpenPath = fs::path(xoj::util::utf8(value));
+        this->lastOpenPath = fs::path(srb::util::utf8(value));
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("lastImagePath")) == 0) {
-        this->lastImagePath = fs::path(xoj::util::utf8(value));
+        this->lastImagePath = fs::path(srb::util::utf8(value));
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("edgePanSpeed")) == 0) {
         this->edgePanSpeed = tempg_ascii_strtod(reinterpret_cast<const char*>(value), nullptr);
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("edgePanMaxMult")) == 0) {
@@ -527,7 +539,7 @@ void Settings::parseItem(xmlDocPtr doc, xmlNodePtr cur) {
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("themeVariant")) == 0) {
         this->themeVariant = themeVariantFromString(reinterpret_cast<const char*>(value));
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("sersifTheme")) == 0) {
-        this->sersifTheme = reinterpret_cast<const char*>(value);
+        this->sersifTheme = normalizeSersifTheme(reinterpret_cast<const char*>(value));
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("lastPdfDockPath")) == 0) {
         this->lastPdfDockPath = reinterpret_cast<const char*>(value);
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("lastPdfDockPage")) == 0) {
@@ -543,11 +555,6 @@ void Settings::parseItem(xmlDocPtr doc, xmlNodePtr cur) {
         this->sersifOpenProjectsStr = reinterpret_cast<const char*>(value);
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("sersifVscodeAutoSave")) == 0) {
         this->sersifVscodeAutoSave = xmlStrcmp(value, reinterpret_cast<const xmlChar*>("true")) == 0;
-    } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("sersifMarketplaceUrl")) == 0) {
-        std::string v = reinterpret_cast<const char*>(value);
-        if (!v.empty()) {
-            this->sersifMarketplaceUrl = std::move(v);
-        }
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("highlightPosition")) == 0) {
         this->highlightPosition = xmlStrcmp(value, reinterpret_cast<const xmlChar*>("true")) == 0;
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("cursorHighlightColor")) == 0) {
@@ -561,9 +568,9 @@ void Settings::parseItem(xmlDocPtr doc, xmlNodePtr cur) {
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("useStockIcons")) == 0) {
         this->useStockIcons = xmlStrcmp(value, reinterpret_cast<const xmlChar*>("true")) == 0;
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("defaultSaveName")) == 0) {
-        this->defaultSaveName = xoj::util::utf8(value).str();
+        this->defaultSaveName = srb::util::utf8(value).str();
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("defaultPdfExportName")) == 0) {
-        this->defaultPdfExportName = xoj::util::utf8(value).str();
+        this->defaultPdfExportName = srb::util::utf8(value).str();
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("pluginEnabled")) == 0) {
         this->pluginEnabled = reinterpret_cast<const char*>(value);
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("pluginDisabled")) == 0) {
@@ -573,7 +580,7 @@ void Settings::parseItem(xmlDocPtr doc, xmlNodePtr cur) {
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("sizeUnit")) == 0) {
         this->sizeUnit = reinterpret_cast<const char*>(value);
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("audioFolder")) == 0) {
-        this->audioFolder = fs::path(xoj::util::utf8(value));
+        this->audioFolder = fs::path(srb::util::utf8(value));
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("autosaveEnabled")) == 0) {
         this->autosaveEnabled = xmlStrcmp(value, reinterpret_cast<const xmlChar*>("true")) == 0;
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("autosaveTimeout")) == 0) {
@@ -724,7 +731,7 @@ void Settings::parseItem(xmlDocPtr doc, xmlNodePtr cur) {
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("latexSettings.defaultText")) == 0) {
         this->latexSettings.defaultText = reinterpret_cast<char*>(value);
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("latexSettings.globalTemplatePath")) == 0) {
-        this->latexSettings.globalTemplatePath = fs::path(xoj::util::utf8(value));
+        this->latexSettings.globalTemplatePath = fs::path(srb::util::utf8(value));
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("latexSettings.genCmd")) == 0) {
         this->latexSettings.genCmd = reinterpret_cast<char*>(value);
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("latexSettings.sourceViewThemeId")) == 0) {
@@ -789,7 +796,7 @@ void Settings::parseItem(xmlDocPtr doc, xmlNodePtr cur) {
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("colorPalette")) == 0) {
         std::string_view paletteConfig = std::string_view{reinterpret_cast<const char*>(value)};
         if (!paletteConfig.empty()) {
-            this->colorPaletteSetting = fs::path(xoj::util::utf8(paletteConfig));
+            this->colorPaletteSetting = fs::path(srb::util::utf8(paletteConfig));
         }
     }
     /**/
@@ -851,7 +858,7 @@ void Settings::loadButtonConfig() {
                     }
                 }
 
-                if (xoj::tool::hasCapability(type, TOOL_CAP_SIZE)) {
+                if (srb::tool::hasCapability(type, TOOL_CAP_SIZE)) {
                     std::string sSize;
                     if (e.getString("size", sSize)) {
                         cfg->size = toolSizeFromString(sSize);
@@ -861,7 +868,7 @@ void Settings::loadButtonConfig() {
                     }
                 }
 
-                if (xoj::tool::hasCapability(type, TOOL_CAP_COLOR)) {
+                if (srb::tool::hasCapability(type, TOOL_CAP_COLOR)) {
                     if (int iColor; e.getInt("color", iColor)) {
                         cfg->color = Color(as_unsigned(iColor));
                     } else {
@@ -1008,11 +1015,11 @@ void Settings::saveButtonConfig() {
                 e.setString("eraserMode", eraserTypeToString(cfg->eraserMode).data());
             }
 
-            if (xoj::tool::hasCapability(type, TOOL_CAP_SIZE)) {
+            if (srb::tool::hasCapability(type, TOOL_CAP_SIZE)) {
                 e.setString("size", toolSizeToString(cfg->size).data());
             }
 
-            if (xoj::tool::hasCapability(type, TOOL_CAP_COLOR) && cfg->color) {
+            if (srb::tool::hasCapability(type, TOOL_CAP_COLOR) && cfg->color) {
                 e.setIntHex("color", int32_t(uint32_t(*cfg->color)));
             }
         }
@@ -1129,7 +1136,7 @@ void Settings::save() {
                    "\"hover\", \"touch\"");
 
     xmlNode = saveProperty("iconTheme", iconThemeToString(this->iconTheme), root);
-    ATTACH_COMMENT("The icon theme, allowed values are \"iconsColor\", \"iconsLucide\"");
+    ATTACH_COMMENT("The icon theme, canonical value is \"iconsEmoji\"");
 
     xmlNode = saveProperty("themeVariant", themeVariantToString(this->themeVariant), root);
     SAVE_STRING_PROP(sersifTheme);
@@ -1139,7 +1146,6 @@ void Settings::save() {
     SAVE_STRING_PROP(sersifActiveProject);
     SAVE_STRING_PROP(sersifOpenProjectsStr);
     SAVE_BOOL_PROP(sersifVscodeAutoSave);
-    SAVE_STRING_PROP(sersifMarketplaceUrl);
     ATTACH_COMMENT("Dark/light mode, allowed values are \"useSystem\", \"forceLight\", \"forceDark\"");
 
     SAVE_BOOL_PROP(highlightPosition);
@@ -1598,10 +1604,11 @@ void Settings::setThemeVariant(ThemeVariant theme) {
 auto Settings::getSersifTheme() const -> const std::string& { return this->sersifTheme; }
 
 void Settings::setSersifTheme(const std::string& theme) {
-    if (this->sersifTheme == theme) {
+    const std::string normalized = normalizeSersifTheme(theme);
+    if (this->sersifTheme == normalized) {
         return;
     }
-    this->sersifTheme = theme;
+    this->sersifTheme = normalized;
     save();
 }
 
@@ -1636,16 +1643,6 @@ void Settings::setSersifWorkspaceFolder(const std::string& folder) {
 }
 
 auto Settings::getSersifActiveProject() const -> const std::string& { return this->sersifActiveProject; }
-
-auto Settings::getSersifMarketplaceUrl() const -> const std::string& { return this->sersifMarketplaceUrl; }
-
-void Settings::setSersifMarketplaceUrl(const std::string& url) {
-    if (this->sersifMarketplaceUrl == url) {
-        return;
-    }
-    this->sersifMarketplaceUrl = url;
-    save();
-}
 
 void Settings::setSersifActiveProject(const std::string& path) {
     if (this->sersifActiveProject == path) {
@@ -1948,13 +1945,13 @@ void Settings::setSizeUnit(const string& sizeUnit) {
 }
 
 /**
- * Get size index in XOJ_UNITS
+ * Get size index in SRB_UNITS
  */
 auto Settings::getSizeUnitIndex() const -> int {
     string unit = getSizeUnit();
 
-    for (int i = 0; i < XOJ_UNIT_COUNT; i++) {
-        if (unit == XOJ_UNITS[i].name) {
+    for (int i = 0; i < SRB_UNIT_COUNT; i++) {
+        if (unit == SRB_UNITS[i].name) {
             return i;
         }
     }
@@ -1963,14 +1960,14 @@ auto Settings::getSizeUnitIndex() const -> int {
 }
 
 /**
- * Set size index in XOJ_UNITS
+ * Set size index in SRB_UNITS
  */
 void Settings::setSizeUnitIndex(int sizeUnitId) {
-    if (sizeUnitId < 0 || sizeUnitId >= XOJ_UNIT_COUNT) {
+    if (sizeUnitId < 0 || sizeUnitId >= SRB_UNIT_COUNT) {
         sizeUnitId = 0;
     }
 
-    setSizeUnit(XOJ_UNITS[sizeUnitId].name);
+    setSizeUnit(SRB_UNITS[sizeUnitId].name);
 }
 
 void Settings::setShowPairedPages(bool showPairedPages) {
@@ -2400,9 +2397,9 @@ void Settings::setBackgroundColor(Color color) {
     save();
 }
 
-auto Settings::getFont() -> XojFont& { return this->font; }
+auto Settings::getFont() -> SrbFont& { return this->font; }
 
-void Settings::setFont(const XojFont& font) {
+void Settings::setFont(const SrbFont& font) {
     this->font = font;
     save();
 }

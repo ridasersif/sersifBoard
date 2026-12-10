@@ -1,10 +1,10 @@
 /*
  * Sersif Board
  *
- * This file is part of the Xournal UnitTests
+ * This file is part of the Sersif Board UnitTests
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -35,7 +35,7 @@ class UnrenderedPaletteTabTest: public GtkTest {
         GtkListBox* optionsList = nullptr;
         createAndSetupWidgets(app, &grid, &mainLabel, &optionsList);
 
-        const fs::path palettePath{GET_TESTFILE(u8"palettes/xournalpp.gpl")};
+        const fs::path palettePath{GET_TESTFILE(u8"palettes/sersif-board.gpl")};
 
         GladeSearchpath gladeSearchPath{};
         gladeSearchPath.addSearchDirectory(GET_UI_FOLDER);
@@ -53,14 +53,16 @@ class RenderedPaletteTabTest: public GtkTest {
         GtkListBox* optionsList = nullptr;
         createAndSetupWidgets(app, &grid, &mainLabel, &optionsList);
 
-        const fs::path palettePath{GET_TESTFILE(u8"palettes/xournalpp.gpl")};
+        const fs::path palettePath{GET_TESTFILE(u8"palettes/sersif-board.gpl")};
 
         GladeSearchpath gladeSearchPath{};
         gladeSearchPath.addSearchDirectory(GET_UI_FOLDER);
         const std::vector<fs::path> paletteDirectories{palettePath.parent_path()};
         SettingsDialogPaletteTab paletteTab{&gladeSearchPath, paletteDirectories};
         paletteTab.renderPaletteTab(palettePath);
-        EXPECT_EQ(palettePath.u8string(), paletteTab.getSelectedPalette().value().u8string());
+        ASSERT_TRUE(paletteTab.getSelectedPalette().has_value());
+        EXPECT_EQ(palettePath.lexically_normal().generic_u8string(),
+                  paletteTab.getSelectedPalette().value().lexically_normal().generic_u8string());
     }
 };
 TEST_F(RenderedPaletteTabTest, renderedPaletteTabShouldNotChangeSelectedColorPalette) {}

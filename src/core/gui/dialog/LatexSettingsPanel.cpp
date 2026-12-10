@@ -17,12 +17,12 @@
 #include "control/latex/LatexGenerator.h"    // for LatexGenerator::GenError
 #include "control/settings/LatexSettings.h"  // for LatexSettings
 #include "gui/Builder.h"
-#include "gui/dialog/XojOpenDlg.h"
-#include "model/Font.h"              // for XojFont
+#include "gui/dialog/SrbOpenDlg.h"
+#include "model/Font.h"              // for SrbFont
 #include "util/Color.h"              // for Color
 #include "util/PathUtil.h"           // for fromGFile, getTmpDir...
 #include "util/PlaceholderString.h"  // for PlaceholderString
-#include "util/XojMsgBox.h"
+#include "util/SrbMsgBox.h"
 #include "util/gtk4_helper.h"
 #include "util/i18n.h"  // for FS, _F, _
 #include "util/raii/CStringWrapper.h"
@@ -51,7 +51,7 @@ LatexSettingsPanel::LatexSettingsPanel(GladeSearchpath* gladeSearchPath):
 
     g_signal_connect(templateFileButton, "clicked", G_CALLBACK(+[](GtkButton* btn, gpointer d) {
                          auto* self = static_cast<LatexSettingsPanel*>(d);
-                         xoj::OpenDlg::showOpenTexDialog(
+                         srb::OpenDlg::showOpenTexDialog(
                                  GTK_WINDOW(gtk_widget_get_ancestor(GTK_WIDGET(btn), GTK_TYPE_WINDOW)),
                                  self->latexTemplateFile, [self](fs::path p) { self->setTemplateFile(p); });
                      }),
@@ -140,7 +140,7 @@ void LatexSettingsPanel::save(LatexSettings& settings) {
             gtk_check_button_get_active(GTK_CHECK_BUTTON(builder.get("cbSyntaxHighlight")));
 
     GtkFontChooser* fontSelector = GTK_FONT_CHOOSER(builder.get("selBtnEditorFont"));
-    settings.editorFont = xoj::util::OwnedCString::assumeOwnership(gtk_font_chooser_get_font(fontSelector)).get();
+    settings.editorFont = srb::util::OwnedCString::assumeOwnership(gtk_font_chooser_get_font(fontSelector)).get();
     settings.useCustomEditorFont = !gtk_check_button_get_active(this->cbUseSystemFont);
     settings.editorWordWrap = gtk_check_button_get_active(GTK_CHECK_BUTTON(builder.get("cbWordWrap")));
 
@@ -190,7 +190,7 @@ void LatexSettingsPanel::checkDeps() {
         fail = true;
     }
 
-    XojMsgBox::showMessageToUser(GTK_WINDOW(gtk_widget_get_ancestor(GTK_WIDGET(panel), GTK_TYPE_WINDOW)), msg,
+    SrbMsgBox::showMessageToUser(GTK_WINDOW(gtk_widget_get_ancestor(GTK_WIDGET(panel), GTK_TYPE_WINDOW)), msg,
                                  fail ? GTK_MESSAGE_ERROR : GTK_MESSAGE_INFO);
 }
 

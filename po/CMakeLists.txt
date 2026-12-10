@@ -19,7 +19,7 @@ if (XGETTEXT_FOUND)
     OPTIONS --from-code=UTF-8
 
     SRCFILES
-      "${PROJECT_SOURCE_DIR}/src/*.cpp"
+      "${PROJECT_SOURCE_DIR}/src/*.cpp;${PROJECT_SOURCE_DIR}/src/*.h"
 
     GLADEFILES
       "${PROJECT_SOURCE_DIR}/ui/*.glade;${PROJECT_SOURCE_DIR}/ui/*.xml"

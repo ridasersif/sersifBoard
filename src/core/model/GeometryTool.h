@@ -4,7 +4,7 @@
  * A geometry tool
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -30,12 +30,12 @@ enum GeometryToolType { SETSQUARE, COMPASS };
  * translated. User coordinates are specified in cm.
  */
 
-namespace xoj::util {
+namespace srb::util {
 template <class T>
 class DispatchPool;
 }
 
-namespace xoj::view {
+namespace srb::view {
 class GeometryToolView;
 };
 
@@ -58,16 +58,16 @@ public:
     double getHeight() const;
     void setRotation(double rotation);
     double getRotation() const;
-    const xoj::util::Point<double>& getOrigin() const;
-    void setOrigin(const xoj::util::Point<double>& o);
+    const srb::util::Point<double>& getOrigin() const;
+    void setOrigin(const srb::util::Point<double>& o);
 
     cairo_matrix_t getMatrix() const;
 
     Stroke* getStroke() const;
     void setStroke(Stroke* s);
 
-    const std::shared_ptr<xoj::util::DispatchPool<xoj::view::GeometryToolView>>& getViewPool() const;
-    const std::shared_ptr<xoj::util::DispatchPool<GeometryToolInputHandler>>& getHandlerPool() const;
+    const std::shared_ptr<srb::util::DispatchPool<srb::view::GeometryToolView>>& getViewPool() const;
+    const std::shared_ptr<srb::util::DispatchPool<GeometryToolInputHandler>>& getHandlerPool() const;
 
     virtual void notify(bool resetMask = false) const = 0;  // calls the update method of all observers
     /**
@@ -92,11 +92,11 @@ protected:
     /**
      * @brief the tool's origin
      */
-    xoj::util::Point<double> origin;
+    srb::util::Point<double> origin;
 
     Stroke* stroke = nullptr;
 
-    std::shared_ptr<xoj::util::DispatchPool<xoj::view::GeometryToolView>> viewPool;
+    std::shared_ptr<srb::util::DispatchPool<srb::view::GeometryToolView>> viewPool;
 
     /**
      * @brief Bounding box of the geometry tool and stroke after its last update

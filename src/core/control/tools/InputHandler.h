@@ -4,7 +4,7 @@
  * Handles input and optimizes the stroke
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -24,16 +24,16 @@ class Stroke;
 class PositionInputData;
 struct KeyEvent;
 
-namespace xoj::view {
+namespace srb::view {
 class OverlayView;
 class Repaintable;
-};  // namespace xoj::view
+};  // namespace srb::view
 
 /**
  * @brief A base class to handle pointer input
  *
- * The InputHandler receives various events from a XojPageView
- * and updates the XojPageView to display strokes being
+ * The InputHandler receives various events from a SrbPageView
+ * and updates the SrbPageView to display strokes being
  * drawn
  */
 class InputHandler: public OverlayBase {
@@ -43,37 +43,37 @@ public:
 
 public:
     /**
-     * This method is called from the XojPageView as soon
+     * This method is called from the SrbPageView as soon
      * as the pointer is moved while this InputHandler
      * is active. It is used to update internal data
-     * structures and queue repaints of the XojPageView
+     * structures and queue repaints of the SrbPageView
      * if necessary
      */
     virtual bool onMotionNotifyEvent(const PositionInputData& pos, double zoom) = 0;
 
     /**
-     * This method is called from the XojPageView when a keypress is detected.
+     * This method is called from the SrbPageView when a keypress is detected.
      * It is used to update internal data structures and queue
-     * repaints of the XojPageView if necessary.
+     * repaints of the SrbPageView if necessary.
      */
     virtual bool onKeyPressEvent(const KeyEvent& event) = 0;
     virtual bool onKeyReleaseEvent(const KeyEvent& event) = 0;
 
     /**
      * The current input device for stroken, do not react on other devices (linke mices)
-     * This method is called from the XojPageView as soon
+     * This method is called from the SrbPageView as soon
      * as the pointer is released.
      */
     virtual void onButtonReleaseEvent(const PositionInputData& pos, double zoom) = 0;
 
     /**
-     * This method is called from the XojPageView as soon
+     * This method is called from the SrbPageView as soon
      * as the pointer is pressed.
      */
     virtual void onButtonPressEvent(const PositionInputData& pos, double zoom) = 0;
 
     /**
-     * This method is called from the XojPageView as soon
+     * This method is called from the SrbPageView as soon
      * as the pointer is pressed a second time.
      */
     virtual void onButtonDoublePressEvent(const PositionInputData& pos, double zoom) = 0;
@@ -85,7 +85,7 @@ public:
      */
     virtual void onSequenceCancelEvent() = 0;
 
-    virtual std::unique_ptr<xoj::view::OverlayView> createView(xoj::view::Repaintable* parent) const = 0;
+    virtual std::unique_ptr<srb::view::OverlayView> createView(srb::view::Repaintable* parent) const = 0;
 
     Stroke* getStroke() const;
 

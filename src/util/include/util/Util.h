@@ -1,10 +1,10 @@
 /*
  * Sersif Board
  *
- * Xournal util functions
+ * Sersif Board util functions
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -68,7 +68,7 @@ void execInUiThread(Fun&& callback, gint priority = G_PRIORITY_DEFAULT_IDLE) {
             (*fun)();
             return G_SOURCE_REMOVE;
         };
-        gdk_threads_add_idle_full(priority, fn, new auto(std::forward<Fun>(callback)), &xoj::util::destroy_cb<Fun>);
+        gdk_threads_add_idle_full(priority, fn, new auto(std::forward<Fun>(callback)), &srb::util::destroy_cb<Fun>);
     }
 }
 

@@ -4,7 +4,7 @@
  * Range
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -13,7 +13,7 @@
 
 #include <limits>
 
-namespace xoj::util {
+namespace srb::util {
 template <typename Float>
 class Rectangle;
 template <typename Float>
@@ -25,10 +25,10 @@ public:
     Range() = default;  // Empty range
     Range(double x, double y): minX(x), minY(y), maxX(x), maxY(y) {}
     Range(double minX, double minY, double maxX, double maxY): minX(minX), minY(minY), maxX(maxX), maxY(maxY) {}
-    explicit Range(const xoj::util::Rectangle<double>& r);
+    explicit Range(const srb::util::Rectangle<double>& r);
 
     void addPoint(double x, double y);
-    void addPoint(const xoj::util::Point<double>& p);
+    void addPoint(const srb::util::Point<double>& p);
 
     [[nodiscard]] Range unite(const Range& other) const;
     [[nodiscard]] Range intersect(const Range& other) const;
@@ -44,7 +44,7 @@ public:
     [[nodiscard]] bool empty() const;
     [[nodiscard]] bool isValid() const;  ///< A valid range is in particular not empty
     [[nodiscard]] bool contains(double x, double y) const;
-    [[nodiscard]] bool contains(const xoj::util::Rectangle<double>& r) const;
+    [[nodiscard]] bool contains(const srb::util::Rectangle<double>& r) const;
 
     double minX = std::numeric_limits<double>::max();
     double minY = std::numeric_limits<double>::max();

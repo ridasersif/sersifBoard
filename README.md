@@ -1,332 +1,144 @@
 # <img src="ui/pixmaps/ma.sersifacademie.sersifboard.svg" align="left" width="100" height="100"> <br> Sersif Board
 
-**Sersif Board** — Tableau blanc interactif, studio pédagogique et annotation PDF de **Sersif Académie** (`taalim.sersifacademie.ma`), basé sur le projet open source **Sersif Board** (GNU GPLv2+).
+**Sersif Board** is a fast, modern, cross-platform interactive whiteboard, scientific teaching studio, and PDF annotation suite developed by **Rida Sersif** in **2026** for **Sersif Académie** (`taalim.sersifacademie.ma`).
 
-## Translations
+**Copyright © 2026 Rida Sersif — Developed by Rida Sersif in 2026** · Licensed under the **GNU General Public License v2.0 or later (GNU GPLv2+)**.
 
-Would you like to see Sersif Board in your own language? Translators are welcome to contribute to Sersif Board.
+---
 
-You can contribute translations on [Crowdin](https://crowdin.com/project/xournalpp/).
+## Highlights & Studio Features
 
-Interested in translating a new language? Discuss on [Matrix](https://matrix.to/#/#xournalpp_xournalpp:gitter.im) or create a [new issue](https://github.com/xournalpp/xournalpp/issues) to unlock the language on Crowdin.
+Engineered in C++20 with GTK3 for Windows, Linux, and macOS, **Sersif Board** combines responsive low-latency ink rendering with a studio-grade pedagogical workflow:
 
-**Thanks in advance!**
+### Studio Experience
+- **Native `.srb` File Format** — Dedicated gzipped XML document format (`<sersifboard>` root, MIME `application/x-srb`) with attached background PDF support (`.srb.bg.pdf`), workspace boards, session drafts, autosave, and full backward compatibility for opening and editing legacy `.xopp` and `.xoj` files.
+- **6 Built-In Studio Themes** — Instant live theme switching across headerbars, toolbars, sidebars, and modals:
+  1. **Eclipse** (Studio Dark)
+  2. **Light** (Studio Light)
+  3. **Ocean**
+  4. **Forest**
+  5. **Sand**
+  6. **Lavender**
+- **Emoji-Style Studio Icons** — Crisp, high-contrast custom emoji-style toolbar and action icons (`sersif-*` / `srb-*`) crafted for immediate legibility on classroom projectors, interactive displays, and pen tablets.
+- **Split PDF Dock & Smooth Crop Transfer Animation** — Dock reference PDFs directly beside your whiteboard canvas, crop any diagram, exercise, or theorem region, and transfer it smoothly onto your active board with an animated flight/crop transfer.
+- **Multi-Tab Workspace & Project Explorer** — Manage courses, chapters, and boards directly from the integrated sidebar alongside page previews, PDF bookmarks, and independent drawing layers.
 
-## Features
+### Drawing, Scientific & Teaching Tools
+- **Pressure-Sensitive Stylus & Pen Tablet Support** — Works with Wacom, Huion, XP-Pen, and touch/pen displays, with configurable input stabilization and button-to-tool mapping.
+- **Drawing & Geometry Instruments** — Pen, highlighter, laser pointer, configurable eraser modes, stroke styles (solid, dashed, dash-dotted, dotted), geometric shapes (line, arrow, circle, rectangle, spline), shape filling, resizing, rotation, grid snapping, plus interactive **set-square** and **compass** tools.
+- **PDF Annotation & Text Interaction** — Annotate directly over PDFs, select/copy/highlight/underline/strikethrough PDF text, and follow internal or external PDF links.
+- **LaTeX Formula Editor** — Built-in resizable LaTeX editor with syntax highlighting and customizable templates (requires a local TeX distribution).
+- **Rich Backgrounds & Templates** — Ruled, graph, dotted, isometric, and chalkboard/studio backgrounds with custom page templates and `.gpl` color palettes (`sersif-board.gpl`).
+- **Text, Images & Audio** — Add styled text and images, and record/play back audio synchronized with handwritten notes.
+- **Export & Scripting** — Export boards to **PDF**, **SVG**, **PNG**, or legacy **`.xoj`** via GUI or CLI; extend workflows with **Lua** plugins; multilingual interface support.
 
-Sersif Board (/ˌzɚnl̟ˌplʌsˈplʌs/) is a hand note-taking software written in C++ with the target of flexibility, functionality and speed.
-Stroke recognizer and other parts are based on Xournal Code, which you can find at [SourceForge](http://sourceforge.net/projects/xournal/).
+---
 
-Sersif Board features:
-
-- Supports pressure-sensitive styluses and digital pen tables (e.g. Wacom, Huion, XP Pen, etc. tablets)
-- Paper backgrounds for note-taking, scratch paper, or whiteboarding
-- Annotate on top of PDFs
-- Select text from the background PDF, copy, highlight or underline it or strike it through
-- Follow links from the background PDF
-- Export to a variety of formats including SVG, PNG and PDF, both from the GUI and command line
-- Different drawing tools (e.g. pen, highlighter) and stroke styles (e.g. solid, dotted)
-- Shape drawing (line, arrow, circle, rectangle, spline)
-- Use the set-square and compass tools for measurements or as a guide for drawing straight lines, circular arcs and radii
-- Fill shape functionality
-- Shape resizing and rotation
-- Rotation and grid snapping for precise alignment of objects
-- Input stabilization for smoother writing/drawing
-- Text tool for adding text in different fonts, colors, and sizes
-- Enhanced support for image insertion
-- Eraser with multiple configurations
-- LaTeX support (requires a working LaTeX installation) with customizable template and a resizable editor with syntax highlighting
-- Sidebar containing page previews with advanced page sorting, PDF bookmarks and layers (can be individually hidden/edited)
-- Allows mapping different tools/colors etc. to stylus/mouse buttons
-- Customizable toolbar with multiple configurations, e.g. to optimize toolbar for portrait/landscape
-- Custom color palette support using the .gpl format
-- Page template definitions
-- Bug reporting, auto-save, and auto backup tools
-- Audio recording and playback alongside with handwritten notes
-- Multi language support (over 20 languages supported)
-- Plugins using Lua scripting
-
+## Interface Previews
 
 <table>
 <tr>
 <td>
 
-## GNU/Linux
+### GNU/Linux
 
-<img src="readme/main.png" width=100% title="Sersif Board on GNU/Linux"/>
-
-</td><td>
-
-## Windows 10
-
-<img src="readme/main-win.png" width=100% title="Sersif Board on Windows 10"/>
-
-</td></tr><tr><td>
-
-## macOS Catalina
-
-<img src="readme/main-mac.png" width=100% title="Sersif Board on macOS Catalina"/>
+<img src="readme/main.png" width="100%" title="Sersif Board on GNU/Linux"/>
 
 </td><td>
-
-## Sersif Board Mobile on Chromium OS
-
-<img src="https://gitlab.com/TheOneWithTheBraid/xournalpp_mobile/-/raw/master/fastlane/metadata/android/en_US/images/tenInchScreenshots/03.png" width=100% title="Sersif Board Mobile on Chromium OS"/>
-
-</td></tr><tr><td>
-
-## Toolbar / Page Background / Layer
-
-Multiple page background, easy selectable on the toolbar
-<img src="readme/background.png" width=100% title="Changing the page background in Sersif Board"/>
-
-</td><td>
-
-## Layer sidebar and advanced layer selection
-
-<img src="readme/layer.png" width=100% title="Layers in Sersif Board"/>
-
-</td></tr><tr><td>
-
-## Multiple predefined and fully customizable toolbars
-
-<img src="readme/toolbar.png" width=100% title="Custom toolbars in Sersif Board"/>
-
-</td></tr></table>
-
-## User Guide
-
-Check out the [website](https://xournalpp.github.io/guide/overview/) for a detailed user guide.
-
-## Installing
-
-The official releases of Sersif Board can be found on the
-[Releases](https://github.com/xournalpp/xournalpp/releases) page. We provide
-binaries for Debian, Ubuntu, macOS and Windows.
-For other GNU/Linux distributions (or older/newer ones), we also provide an
-AppImage that is binary compatible with any distribution released around or
-after Ubuntu 22.04. For installing Sersif Board Mobile on handheld devices, please check out the [Mobile & web app section](#mobile--web-app)
-
-**A note for Ubuntu/Debian users**: The official binaries that we provide are
-only compatible with the _specific version of Debian or Ubuntu_ indicated by the
-file name. For example, if you are on Ubuntu 20.04, the binary whose name
-contains `Ubuntu-bionic` is _only_ compatible with Ubuntu 18.04. If your system
-is not one of the specific Debian or Ubuntu versions that are supported by the
-official binaries, we recommend you use either the PPA (Ubuntu only), the Flatpak, or the
-AppImage.
-
-There is also an _unstable_, [automated nightly
-release](https://github.com/xournalpp/xournalpp/releases/tag/nightly) that
-includes the very latest features and bug fixes.
-
-With the help of the community, Sersif Board is also available on official repositories
-of some popular GNU/Linux distros and platforms.
-
-[![Packaging status](https://repology.org/badge/vertical-allrepos/xournalpp.svg?columns=5)](https://repology.org/project/xournalpp/versions)
-
-
-### Debian
-
-On Debian bookworm and Debian sid the `xournalpp` package (stable version) is contained in the official repositories. Simply install via
-
-```sh
-sudo apt install xournalpp
-```
-
-There are also the official [Stable releases](https://github.com/xournalpp/xournalpp/releases) and
-_unstable_ [automated nightly releases](https://github.com/xournalpp/xournalpp/releases/tag/nightly).
-
-### Ubuntu and derivatives
-
-On distros based on Ubuntu 22.04 Jammy Jellyfish (and later) the `xournalpp` package (stable version) is contained in the official repositories.
-Simply install via
-
-```sh
-sudo apt install xournalpp
-```
-
-#### Stable PPA
-The latest stable version is available via the following [_unofficial_ PPA](https://github.com/xournalpp/xournalpp/issues/1013#issuecomment-692656810):
-
-```sh
-sudo add-apt-repository ppa:apandada1/xournalpp-stable
-sudo apt update
-sudo apt install xournalpp
-```
-
-#### Unstable PPA
-An _unstable_, nightly release is available for Ubuntu-based distributions via the following PPA:
-
-```sh
-sudo add-apt-repository ppa:andreasbutti/xournalpp-master
-sudo apt update
-sudo apt install xournalpp
-```
-
-This PPA is provided by the Sersif Board team. While it has the latest features and
-bug fixes, it has also not been tested thoroughly and may break periodically (we
-try our best not to break things, though).
-
-### Fedora
-
-The [released version of
-xournalpp](https://src.fedoraproject.org/rpms/xournalpp) is available in the
-[main repository](https://bodhi.fedoraproject.org/updates/?packages=xournalpp)
-via _Software_ application or the following command:
-
-```sh
-sudo dnf install xournalpp
-```
-
-or
-
-```sh
-pkcon install xournalpp
-```
-
-The bleeding edge packages synced to xournalpp git master on a daily basis are available from [COPR luya/xournalpp](https://copr.fedorainfracloud.org/coprs/luya/xournalpp/).
-[![Copr build status](https://copr.fedorainfracloud.org/coprs/luya/xournalpp/package/xournalpp/status_image/last_build.png)](https://copr.fedorainfracloud.org/coprs/luya/xournalpp/package/xournalpp/)
-
-### openSUSE
-
-On openSUSE Tumbleweed, the released version of Sersif Board is available from the
-main repository:
-
-```sh
-sudo zypper in xournalpp
-```
-
-For openSUSE Leap 15.0 and earlier, use the install link from
-[X11:Utilities](https://software.opensuse.org//download.html?project=X11%3AUtilities&package=xournalpp).
-
-For all versions of openSUSE, bleeding edge packages synced to xournalpp git
-master on a weekly basis are available from
-[home:badshah400:Staging](https://software.opensuse.org//download.html?project=home%3Abadshah400%3AStaging&package=xournalpp).
-
-### Arch Linux
-
-The latest stable release is available [in the [extra]
-repository](https://www.archlinux.org/packages/extra/x86_64/xournalpp/).
-
-To build the latest state of the master branch yourself, use [this AUR
-package](https://aur.archlinux.org/packages/xournalpp-git/).
-
-### Solus
-
-The latest stable release is available in the main repository:
-
-```sh
-sudo eopkg it xournalpp
-```
-
-
-### Chrome OS
-
-You can [enable the linux container](https://support.google.com/chromebook/answer/9145439?hl=en), and install the [Debian package](https://github.com/xournalpp/xournalpp?tab=readme-ov-file#debian) from the official Debian repositories.
-```sh
-sudo apt install xournalpp
-```
-
-### Flatpak
-
-The Sersif Board team officially supports a [FlatHub
-release](https://flathub.org/apps/details/com.github.xournalpp.xournalpp), which
-can be installed with
-
-```sh
-flatpak install flathub com.github.xournalpp.xournalpp
-```
-
-Note that for Sersif Board to work properly, you must have at least one GTK theme
-and one icon theme installed on Flatpak. To enable LaTeX support, you will also
-need to install the TeX Live extension:
-
-```sh
-flatpak install flathub org.freedesktop.Sdk.Extension.texlive
-```
-
-The Flatpak manifest can be found at the [Sersif Board Flatpak packaging
-repository](https://github.com/flathub/com.github.xournalpp.xournalpp), and all
-Flatpak-related packaging issues should be reported there.
-
-### Android
-
-Android is supported by Sersif Board Mobile. It can be downloaded [from F-Droid](https://f-droid.org/en/packages/online.xournal.mobile/) or you can [build](#building-the-mobile-app) it.
-
-
-### iOS
-
-Unfortunately, the iOS app is not published yet in the Apple App Store. Read [this](#mobile--web-app) to learn, why. Anyway, in the [Building section](#building-the-mobile-app) you can learn how to build an early preview.
 
 ### Windows
 
-Official Windows releases are provided on the [Releases
-page](https://github.com/xournalpp/xournalpp/releases).
+<img src="readme/main-win.png" width="100%" title="Sersif Board on Windows"/>
 
-You can also download it from the Microsoft Store (supports automated updates):
-
-<a href="https://apps.microsoft.com/detail/9nn1hhct0p1x?referrer=appbadge&mode=full" target="_blank"  rel="noopener noreferrer">
-	<img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200"/>
-</a>
-
-Our official GitHub release is also available via [winget](https://github.com/microsoft/winget-pkgs/tree/master/manifests/x/Xournal%2B%2B/Xournal%2B%2B). Open PowerShell and run:
-
-```sh
-winget install -e --id Sersif Board.Sersif Board
-```
-
-You can also install it via [Scoop](https://scoop.sh/):
-
-```sh
-scoop bucket add extras
-scoop install extras/xournalpp
-```
-You can easily update Sersif Board with winget or scoop.
-
+</td></tr><tr><td>
 
 ### macOS
 
-Releases for macOS are provided on the [Releases
-page](https://github.com/xournalpp/xournalpp/releases).
-However, the app will refuse to run due to Apple policies (see https://github.com/xournalpp/xournalpp/issues/6185). Run the following commands one by one to make it work:
+<img src="readme/main-mac.png" width="100%" title="Sersif Board on macOS"/>
+
+</td><td>
+
+### Page Backgrounds & Templates
+
+<img src="readme/background.png" width="100%" title="Page backgrounds in Sersif Board"/>
+
+</td></tr><tr><td>
+
+### Layer Sidebar & Controls
+
+<img src="readme/layer.png" width="100%" title="Layers in Sersif Board"/>
+
+</td><td>
+
+### Customizable Studio Toolbars
+
+<img src="readme/toolbar.png" width="100%" title="Custom toolbars in Sersif Board"/>
+
+</td></tr></table>
+
+---
+
+## Native `.srb` File Format & Legacy Compatibility
+
+Sersif Board saves documents in its native **`.srb`** format (`application/x-srb`):
+
+- **Structure**: A compact gzipped XML archive using the `<sersifboard>` root element to store pages, vector strokes, text, LaTeX formulas, embedded images, layers, and background definitions.
+- **Attached PDF Backgrounds**: When attaching a PDF background, Sersif Board stores the companion PDF cleanly alongside the board as `<name>.srb.bg.pdf`.
+- **Autosave & Recovery**: Automatic backups are written as `.autosave.srb` and emergency crash recovery files as `emergencysave.srb`.
+- **Legacy `.xopp` & `.xoj` Compatibility**:
+  - Sersif Board seamlessly reads legacy `.xopp` and `.xoj` files (including legacy `.xopp.bg.pdf` companion PDFs).
+  - Saving an opened legacy `.xopp` file in place preserves its `<xournal>` root tag for interchange, while new files and *Save As* default to `.srb`.
+  - Exporting to legacy `.xoj` remains supported (note that Sersif Board-specific extensions are omitted in `.xoj` exports).
+
+---
+
+## Building from Source
+
+Sersif Board is written in **C++20** and built with **CMake** and **Ninja**.
+
+### Quick Build (Platform-Independent)
+
+```sh
+mkdir build
+cd build
+cmake .. -DCMAKE_INSTALL_PREFIX=install -DCMAKE_BUILD_TYPE=RelWithDebInfo -G Ninja
+cmake --build .
+cmake --build . --target install
 ```
-xattr -c /Applications/Sersif Board.app
-codesign --force --deep --sign - /Applications/Sersif Board.app
+
+Run the installed binary from `build/`:
+
+```sh
+./install/bin/SersifBoard
 ```
-And for those who type it out, don't forget to type the hyphen (`-`) between `--sign` and `/Applications/Sersif Board.app`
 
-## Building
+To build and run the test suite:
 
-We support building on three operating systems:
+```sh
+cmake .. -DENABLE_GTEST=ON -G Ninja
+cmake --build . --target test-units
+ctest --output-on-failure
+```
 
-- [Linux](readme/LinuxBuild.md)
-- [macOS](readme/MacBuild.md)
-- [Windows](readme/WindowsBuild.md)
-- [Windows on ARM (not officially supported)](readme/WindowsBuildArm.md)
+### Platform-Specific Build Guides
 
+- [Compilation & Testing Overview](readme/Compile.md)
+- [Windows (MSYS2 UCRT64)](readme/WindowsBuild.md)
+- [Windows on ARM (MSYS2 CLANGARM64, experimental)](readme/WindowsBuildArm.md)
+- [Linux (Debian/Ubuntu, Arch, Fedora, openSUSE, Solus)](readme/LinuxBuild.md)
+- [macOS (Homebrew & `.app` Bundle)](readme/MacBuild.md)
+- [Release & Versioning Process](readme/Releases.md)
 
-## File format
-
-The file extension `.xopp` is a gzipped XML file. PDFs are not embedded into the file, so if the PDF is deleted, the background is lost. `.xopp` is basically the same file format as `.xoj`, which is used by Xournal. Therefore, Sersif Board is able to read `.xoj` files, and can also export to `.xoj`. As soon as notes are exported to a `.xoj` file, all Sersif Board specific extensions like additional background types, are lost.
-
-`.xopp` files can theoretically be read by Xournal, as long as you do not use any new features. Xournal does not open files that contain new attributes or unknown values, so Sersif Board will add the extension `.xopp` to all saved files to indicate the potential presence of Sersif Board-only features.
-
-All new files will be saved as `.xopp`. If an `.xoj` file that was created by Xournal is opened, the Save-As dialog will be displayed on save. If the `.xoj` file was created by Sersif Board, the file will be overwritten on save and the file extension will not change.
-
-**We are currently introducing a new file format that can efficiently store attached PDF files and other attachments internally. We will still allow for attachments that are linked to external files. Please refer to [#937](https://github.com/xournalpp/xournalpp/issues/937) for further details.**
-
-## Mobile & web app
-
-From mid 2020 to May 2021, a Flutter-written mobile app for **Android** and **iOS** (unreleased) and the **web**
-has been developed, which supports the file format and most of the basic features of Sersif Board.
-Unfortunately development has stalled and we have lost contact to the (single) developer. The web app is no longer available.
-You can still check out the [separate repository on GitLab](https://gitlab.com/TheOneWithTheBraid/xournalpp_mobile) or install it from [F-Droid](https://f-droid.org/en/packages/online.xournal.mobile/).
-
-### Building the mobile app
-
-- [Android Build](https://gitlab.com/TheOneWithTheBraid/xournalpp_mobile#getting-started)
-- [iOS Build](https://gitlab.com/TheOneWithTheBraid/xournalpp_mobile#getting-started)
+---
 
 ## Contributing
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md). If your pull request does not need Sersif Board to be built to test it (e.g. for a README update), you can prepend [skip ci] to the title of the commit to disable CI running.
+Contributions, bug reports, translations, and feature proposals for **Sersif Board** are welcome! Please read [CONTRIBUTING.md](./CONTRIBUTING.md) for development setup, C++20 coding conventions, and pull request guidelines.
+
+---
+
+## Authorship, License & Legal Attribution
+
+- **Sersif Board** — **Copyright © 2026 Rida Sersif** (**Sersif Académie**, [taalim.sersifacademie.ma](https://taalim.sersifacademie.ma/)). Developed by **Rida Sersif** in **2026**.
+- **License**: Sersif Board is free and open-source software licensed under the **GNU General Public License, version 2 or (at your option) any later version (GNU GPLv2+)**. See the verbatim license text in [LICENSE](./LICENSE).
+- **Upstream Open-Source Attribution**: Sersif Board is built upon the open-source **Xournal++** codebase (and portions of **Xournal**), both distributed under the GNU GPLv2+. In full compliance with the GNU GPLv2+, all upstream copyright notices, contributor credits, and third-party asset licenses are preserved in [AUTHORS](./AUTHORS), [copyright.txt](./copyright.txt), and [debian/copyright](./debian/copyright).

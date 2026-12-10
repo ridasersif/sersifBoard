@@ -35,8 +35,8 @@
             <property name="can-focus">False</property>
             <property name="column-homogeneous">True</property>
             <child>
-              <object class="GtkImage" id="XournalIcon">
-                <property name="name">XournalIcon</property>
+              <object class="GtkImage" id="SersifIcon">
+                <property name="name">SersifIcon</property>
                 <property name="visible">True</property>
                 <property name="can-focus">False</property>
                 <property name="pixbuf">pixmaps/ma.sersifacademie.sersifboard.svg</property>
@@ -92,7 +92,8 @@
                 <property name="visible">True</property>
                 <property name="can-focus">False</property>
                 <property name="label" translatable="yes">&lt;span size="xx-large" weight="bold"&gt;Sersif Board&lt;/span&gt;
-&lt;i&gt;Sersif Académie Studio&lt;/i&gt;</property>
+&lt;i&gt;Interactive Whiteboard Studio&lt;/i&gt;
+&lt;small&gt;Developed by Rida Sersif (2026) • GNU GPLv2+&lt;/small&gt;</property>
                 <property name="use-markup">True</property>
                 <property name="justify">center</property>
               </object>
@@ -180,12 +181,12 @@ Luya Tshimbalanga</property>
                   </packing>
                 </child>
                 <child>
-                  <object class="GtkLabel" id="lbXournal">
-                    <property name="name">lbXournal</property>
+                  <object class="GtkLabel" id="lbSersif">
+                    <property name="name">lbSersif</property>
                     <property name="visible">True</property>
                     <property name="can-focus">False</property>
-                    <property name="label" translatable="yes">Partially based on Xournal
-by Denis Auroux</property>
+                    <property name="label" translatable="yes">Developed by Rida Sersif (2026) • GNU GPLv2+
+Based on Xournal++ &amp;amp; Xournal (upstream GPLv2+)</property>
                     <property name="use-markup">True</property>
                     <property name="justify">center</property>
                   </object>
@@ -355,7 +356,10 @@ by Denis Auroux</property>
                     <property name="visible">True</property>
                     <property name="can-focus">False</property>
                     <property name="margin-top">5</property>
-                    <property name="label">Andreas Butti
+                    <property name="label">Rida Sersif (2026)
+—
+Upstream contributors:
+Andreas Butti
 Wilson Brenna
 Marek Pikuła
 Peter Klausing

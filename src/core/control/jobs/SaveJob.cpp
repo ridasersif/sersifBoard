@@ -7,14 +7,14 @@
 
 #include "control/Control.h"              // for Control
 #include "control/jobs/BlockingJob.h"     // for BlockingJob
-#include "control/xojfile/SaveHandler.h"  // for SaveHandler
+#include "control/srbfile/SaveHandler.h"  // for SaveHandler
 #include "model/Document.h"               // for Document
 #include "model/PageRef.h"                // for PageRef
 #include "model/PageType.h"               // for PageType
-#include "model/XojPage.h"                // for XojPage
-#include "pdf/base/XojPdfPage.h"          // for XojPdfPageSPtr, XojPdfPage
+#include "model/SrbPage.h"                // for SrbPage
+#include "pdf/base/SrbPdfPage.h"          // for SrbPdfPageSPtr, SrbPdfPage
 #include "util/PathUtil.h"                // for clearExtensions, safeRename...
-#include "util/XojMsgBox.h"               // for XojMsgBox
+#include "util/SrbMsgBox.h"               // for SrbMsgBox
 #include "util/i18n.h"                    // for FS, _, _F
 #include "view/DocumentView.h"            // for DocumentView
 
@@ -36,7 +36,7 @@ void SaveJob::run() {
 
 void SaveJob::afterRun() {
     if (!this->lastError.empty()) {
-        XojMsgBox::showErrorToUser(control->getGtkWindow(), this->lastError);
+        SrbMsgBox::showErrorToUser(control->getGtkWindow(), this->lastError);
         callback(false);
     } else {
         this->control->resetSavedStatus();
@@ -48,7 +48,7 @@ void SaveJob::updatePreview(Control* control) {
     const int previewSize = 128;
 
     Document* doc = control->getDocument();
-    xoj::util::CairoSurfaceSPtr crBuffer;
+    srb::util::CairoSurfaceSPtr crBuffer;
 
     doc->lock_shared();
     if (doc->getPageCount() > 0) {
@@ -68,24 +68,24 @@ void SaveJob::updatePreview(Control* control) {
         height *= zoom;
 
         crBuffer.reset(cairo_image_surface_create(CAIRO_FORMAT_ARGB32, ceil_cast<int>(width), ceil_cast<int>(height)),
-                       xoj::util::adopt);
+                       srb::util::adopt);
 
         cairo_t* cr = cairo_create(crBuffer.get());
         cairo_scale(cr, zoom, zoom);
 
-        xoj::view::BackgroundFlags flags = xoj::view::BACKGROUND_SHOW_ALL;
+        srb::view::BackgroundFlags flags = srb::view::BACKGROUND_SHOW_ALL;
 
         // We don't have access to a PdfCache on which DocumentView relies for PDF backgrounds.
         // We thus print the PDF background by hand.
         if (page->getBackgroundType().isPdfPage()) {
             auto pgNo = page->getPdfPageNr();
-            XojPdfPageSPtr popplerPage = doc->getPdfPage(pgNo);
+            SrbPdfPageSPtr popplerPage = doc->getPdfPage(pgNo);
             if (popplerPage) {
                 popplerPage->render(cr);
             }
-            flags.showPDF = xoj::view::HIDE_PDF_BACKGROUND;  // Already printed (if any)
+            flags.showPDF = srb::view::HIDE_PDF_BACKGROUND;  // Already printed (if any)
         } else {
-            flags.forceBackgroundColor = xoj::view::FORCE_AT_LEAST_BACKGROUND_COLOR;
+            flags.forceBackgroundColor = srb::view::FORCE_AT_LEAST_BACKGROUND_COLOR;
         }
 
         DocumentView view;

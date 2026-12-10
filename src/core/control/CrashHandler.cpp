@@ -5,7 +5,7 @@
 #include <iostream>
 #include <string>
 
-#include "control/xojfile/SaveHandler.h"  // for SaveHandler
+#include "control/srbfile/SaveHandler.h"  // for SaveHandler
 #include "util/PathUtil.h"
 #include "util/Stacktrace.h"
 #include "util/VersionInfo.h"
@@ -30,7 +30,7 @@ void emergencySave() {
 
     std::cerr << "Trying to emergency save the current open document..." << std::endl;
 
-    auto const& filepath = Util::getConfigFile("emergencysave.xopp");
+    auto const& filepath = Util::getConfigFile("emergencysave.srb");
 
     SaveHandler handler;
     handler.prepareSave(document, filepath);
@@ -51,7 +51,7 @@ extern "C" void crashHandler(int sig) {
     std::cerr << "\n\n\n*************************************************************************\n\n";
     std::cerr << "[Crash Handler] Crashed " << crash << " time(s) with signal " << sig << std::endl;
     if (crash == 1) {  // Avoid a loop in case we crash again on emergencySave()
-        std::cerr << xoj::util::getVersionInfo() << std::endl;
+        std::cerr << srb::util::getVersionInfo() << std::endl;
 
         std::cerr << "\nTry to get a stacktrace...\n";
 

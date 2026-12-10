@@ -8,8 +8,8 @@
 
 #include "model/AudioContent.h"  // for AudioContent
 #include "model/Element.h"        // for ELEMENT_TEXT, Eleme...
-#include "model/Font.h"           // for XojFont
-#include "pdf/base/XojPdfPage.h"  // for XojPdfRectangle
+#include "model/Font.h"           // for SrbFont
+#include "pdf/base/SrbPdfPage.h"  // for SrbPdfRectangle
 #include "util/Rectangle.h"       // for Rectangle
 #include "util/Stacktrace.h"      // for Stacktrace
 #include "util/StringUtils.h"
@@ -19,7 +19,7 @@
 #include "util/serializing/ObjectInputStream.h"   // for ObjectInputStream
 #include "util/serializing/ObjectOutputStream.h"  // for ObjectOutputStream
 
-using xoj::util::Rectangle;
+using srb::util::Rectangle;
 
 Text::Text(): RectangularElement(ELEMENT_TEXT) {
     this->font.setName("Sans");
@@ -45,10 +45,10 @@ auto Text::cloneText() const -> std::unique_ptr<Text> {
 
 auto Text::clone() const -> ElementPtr { return cloneText(); }
 
-auto Text::getFont() -> XojFont& { return font; }
-auto Text::getFont() const -> const XojFont& { return font; }
+auto Text::getFont() -> SrbFont& { return font; }
+auto Text::getFont() const -> const SrbFont& { return font; }
 
-void Text::setFont(const XojFont& font) {
+void Text::setFont(const SrbFont& font) {
     this->font = font;
     sizeCalculated = false;
 }
@@ -78,7 +78,7 @@ Text::Boxes Text::computeBoxesForLayout(PangoLayout* layout, double wrapWidth) {
     PangoRectangle box;
     pango_layout_get_extents(layout, nullptr, &box);
 
-    xoj::util::Point<double> offset{static_cast<double>(box.x) / PANGO_SCALE, static_cast<double>(box.y) / PANGO_SCALE};
+    srb::util::Point<double> offset{static_cast<double>(box.x) / PANGO_SCALE, static_cast<double>(box.y) / PANGO_SCALE};
 
     Boxes res;
 
@@ -107,18 +107,18 @@ void Text::calcSize() const {
 
     const auto& matrix = this->getTransformation();
     this->boundingBox = matrix * this->effectiveBounds;
-    this->snappedBounds = matrix * xoj::util::Rectangle<double>{{0, 0}, this->naturalSize};
+    this->snappedBounds = matrix * srb::util::Rectangle<double>{{0, 0}, this->naturalSize};
 
     this->sizeCalculated = true;
 }
 
 void Text::setInEditing(bool inEditing) { this->inEditing = inEditing; }
 
-auto Text::createPangoLayout() const -> xoj::util::GObjectSPtr<PangoLayout> {
-    xoj::util::GObjectSPtr<PangoContext> c(pango_font_map_create_context(pango_cairo_font_map_get_default()),
-                                           xoj::util::adopt);
+auto Text::createPangoLayout() const -> srb::util::GObjectSPtr<PangoLayout> {
+    srb::util::GObjectSPtr<PangoContext> c(pango_font_map_create_context(pango_cairo_font_map_get_default()),
+                                           srb::util::adopt);
     pango_context_set_round_glyph_positions(c.get(), false);  // Avoid weird glyph positioning on small fonts
-    xoj::util::GObjectSPtr<PangoLayout> layout(pango_layout_new(c.get()), xoj::util::adopt);
+    srb::util::GObjectSPtr<PangoLayout> layout(pango_layout_new(c.get()), srb::util::adopt);
 
     pango_layout_set_width(layout.get(),
                            this->wrapWidth == NO_WRAP ? -1 : round_cast<int>(this->wrapWidth * PANGO_SCALE));
@@ -180,7 +180,7 @@ void Text::readSerialized(ObjectInputStream& in) {
     in.endObject();
 }
 
-auto Text::findText(const std::string& search) const -> std::vector<XojPdfRectangle> {
+auto Text::findText(const std::string& search) const -> std::vector<SrbPdfRectangle> {
     size_t patternLength = search.length();
     if (patternLength == 0) {
         return {};
@@ -195,10 +195,10 @@ auto Text::findText(const std::string& search) const -> std::vector<XojPdfRectan
 
     const auto& origin = this->getOrigin();
 
-    std::vector<XojPdfRectangle> list;
+    std::vector<SrbPdfRectangle> list;
 
     for (size_t pos = text.find(pattern); pos != std::string::npos; pos = text.find(pattern, pos + 1)) {
-        XojPdfRectangle mark;
+        SrbPdfRectangle mark;
         PangoRectangle rect = {0};
         pango_layout_index_to_pos(layout.get(), static_cast<int>(pos), &rect);
         mark.x1 = (static_cast<double>(rect.x)) / PANGO_SCALE + origin.x;

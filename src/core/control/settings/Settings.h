@@ -1,10 +1,10 @@
 /*
  * Sersif Board
  *
- * Xournal Settings
+ * Sersif Board Settings
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -25,7 +25,7 @@
 #include <libxml/tree.h>  // for xmlNodePtr, xmlDocPtr
 
 #include "control/tools/StrokeStabilizerEnum.h"  // for AveragingMethod, Pre...
-#include "model/Font.h"                          // for XojFont
+#include "model/Font.h"                          // for SrbFont
 #include "util/Color.h"                          // for Color
 
 #include "LatexSettings.h"         // for LatexSettings
@@ -158,8 +158,8 @@ public:
     /**
      * The last used font
      */
-    XojFont& getFont();
-    void setFont(const XojFont& font);
+    SrbFont& getFont();
+    void setFont(const SrbFont& font);
 
     /**
      * The selected Toolbar
@@ -366,8 +366,6 @@ public:
     std::vector<std::string> getSersifOpenProjects() const;
     void setSersifVscodeAutoSave(bool enabled);
     bool isSersifVscodeAutoSave() const;
-    void setSersifMarketplaceUrl(const std::string& url);
-    const std::string& getSersifMarketplaceUrl() const;
 
     SidebarNumberingStyle getSidebarNumberingStyle() const;
     void setSidebarNumberingStyle(SidebarNumberingStyle numberingStyle);
@@ -501,7 +499,7 @@ public:
     std::string const& getSizeUnit() const;
 
     /**
-     * Get size index in XOJ_UNITS
+     * Get size index in SRB_UNITS
      */
     int getSizeUnitIndex() const;
 
@@ -511,7 +509,7 @@ public:
     void setSizeUnit(const std::string& sizeUnit);
 
     /**
-     * Set size index in XOJ_UNITS
+     * Set size index in SRB_UNITS
      */
     void setSizeUnitIndex(int sizeUnitId);
 
@@ -725,9 +723,9 @@ private:
 
     /**
      * Sersif Studio active visual theme id:
-     * "crimson" | "cyan" | "violet" | "gold" | "light" | "dark"
+     * "eclipse" | "light" | "ocean" | "forest" | "sand" | "lavender"
      */
-    std::string sersifTheme = "crimson";
+    std::string sersifTheme = "eclipse";
     std::string lastPdfDockPath;
     int lastPdfDockPage = 0;
 
@@ -735,7 +733,6 @@ private:
     std::string sersifActiveProject;
     std::string sersifOpenProjectsStr;
     bool sersifVscodeAutoSave = true;
-    std::string sersifMarketplaceUrl = "http://127.0.0.1:4780/catalog.json";
 
     /**
      * Sidebar page number style
@@ -826,7 +823,7 @@ private:
     /**
      * The last used font
      */
-    XojFont font;
+    SrbFont font;
 
     /**
      * Base speed (as a percentage of visible canvas) of edge pan per
@@ -1064,7 +1061,7 @@ private:
     Color activeSelectionColor{};
 
     /**
-     * The color for Xournal page background
+     * The color for Sersif Board page background
      */
     Color backgroundColor{};
 
@@ -1080,7 +1077,7 @@ private:
     PageTemplateSettings pageTemplateSettings;
 
     /**
-     * Unit, see XOJ_UNITS
+     * Unit, see SRB_UNITS
      */
     std::string sizeUnit;
 

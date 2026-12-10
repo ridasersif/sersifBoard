@@ -4,7 +4,7 @@
  * Latex dialog for the internal editor
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -42,7 +42,7 @@ public:
 
 private:
     // Text field
-    xoj::util::GObjectSPtr<GtkCssProvider> cssProvider;  ///< For tex code display font and size
+    srb::util::GObjectSPtr<GtkCssProvider> cssProvider;  ///< For tex code display font and size
     GtkWidget* texBox;
     GtkTextBuffer* textBuffer;
 

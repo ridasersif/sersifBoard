@@ -5,7 +5,7 @@
 #include "util/raii/CairoWrappers.h"
 #include "view/Repaintable.h"  // for Repaintable
 
-using namespace xoj::view;
+using namespace srb::view;
 
 constexpr double LINE_WIDTH = 1.0;  // Should not exceed Link::PADDING
 constexpr Color LINE_COLOR{Colors::red};
@@ -22,7 +22,7 @@ void LinkHighlightView::on(FlagDirtyRegionRequest, const Range& rg) { this->pare
 void LinkHighlightView::deleteOn(FinalizationRequest, const Range& rg) { this->parent->deleteOverlayView(this, rg); }
 
 void LinkHighlightView::draw(cairo_t* cr) const {
-    xoj::util::CairoSaveGuard saveGuard(cr);
+    srb::util::CairoSaveGuard saveGuard(cr);
     for (const auto& optRect: {handler->getHighlightRect(), handler->getSelectRect()}) {
         if (optRect.has_value()) {
             auto rect = optRect.value();

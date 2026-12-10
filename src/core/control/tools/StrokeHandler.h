@@ -4,7 +4,7 @@
  * Handles input of strokes
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -26,16 +26,16 @@ class Layer;
 class PositionInputData;
 class Stroke;
 
-namespace xoj::util {
+namespace srb::util {
 template <class T>
 class DispatchPool;
 };
 
-namespace xoj::view {
+namespace srb::view {
 class OverlayView;
 class Repaintable;
 class StrokeToolView;
-};  // namespace xoj::view
+};  // namespace srb::view
 
 namespace StrokeStabilizer {
 class Base;
@@ -43,13 +43,13 @@ class Active;
 }  // namespace StrokeStabilizer
 
 /**
- * @brief The stroke handler draws a stroke on a XojPageView
+ * @brief The stroke handler draws a stroke on a SrbPageView
  *
  * The stroke is drawn using a cairo_surface_t* as a mask:
  * As the pointer moves on the canvas single segments are
  * drawn opaquely on the initially transparent masking
  * surface. The surface is used to mask the stroke
- * when drawing it to the XojPageView
+ * when drawing it to the SrbPageView
  */
 class StrokeHandler: public InputHandler {
 public:
@@ -71,9 +71,9 @@ public:
      */
     void paintTo(Point point);
 
-    auto createView(xoj::view::Repaintable* parent) const -> std::unique_ptr<xoj::view::OverlayView> override;
+    auto createView(srb::view::Repaintable* parent) const -> std::unique_ptr<srb::view::OverlayView> override;
 
-    const std::shared_ptr<xoj::util::DispatchPool<xoj::view::StrokeToolView>>& getViewPool() const;
+    const std::shared_ptr<srb::util::DispatchPool<srb::view::StrokeToolView>>& getViewPool() const;
 
 protected:
     /**
@@ -100,7 +100,7 @@ private:
      */
     std::unique_ptr<StrokeStabilizer::Base> stabilizer;
 
-    std::shared_ptr<xoj::util::DispatchPool<xoj::view::StrokeToolView>> viewPool;
+    std::shared_ptr<srb::util::DispatchPool<srb::view::StrokeToolView>> viewPool;
 
     friend class StrokeStabilizer::Active;
 

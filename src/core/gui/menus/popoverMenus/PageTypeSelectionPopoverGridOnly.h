@@ -4,7 +4,7 @@
  * Handles page selection menu
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -19,7 +19,7 @@
 #include "gui/menus/PageTypeSelectionMenuBase.h"
 #include "util/raii/GObjectSPtr.h"
 
-namespace xoj::popup {
+namespace srb::popup {
 class PageTemplateDialog;
 }
 class PageTypeHandler;
@@ -29,17 +29,17 @@ class Settings;
 class PageTypeSelectionPopoverGridOnly final: public PageTypeSelectionMenuBase {
 public:
     PageTypeSelectionPopoverGridOnly(PageTypeHandler* typesHandler, const Settings* settings,
-                                     xoj::popup::PageTemplateDialog* parent);
+                                     srb::popup::PageTemplateDialog* parent);
     ~PageTypeSelectionPopoverGridOnly() = default;
 
 public:
     inline GtkWidget* getPopover() { return popover.get(); }
 
 private:
-    xoj::util::WidgetSPtr createPopover();
+    srb::util::WidgetSPtr createPopover();
     void entrySelected(const PageTypeInfo* info) override;
 
 private:
-    xoj::popup::PageTemplateDialog* parent;
-    xoj::util::WidgetSPtr popover;
+    srb::popup::PageTemplateDialog* parent;
+    srb::util::WidgetSPtr popover;
 };

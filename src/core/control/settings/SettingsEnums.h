@@ -4,14 +4,15 @@
  * Enum definition used for tools
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
 
 #pragma once
 
-#include <string>  // for string
+#include <string>       // for string
+#include <string_view>  // for string_view
 
 
 /**
@@ -87,6 +88,7 @@ enum EraserVisibility {
 enum IconTheme {
     ICON_THEME_COLOR = 0,
     ICON_THEME_LUCIDE = 1,
+    ICON_THEME_EMOJI = 2,
 };
 
 enum ThemeVariant { THEME_VARIANT_USE_SYSTEM, THEME_VARIANT_FORCE_LIGHT, THEME_VARIANT_FORCE_DARK };
@@ -173,6 +175,8 @@ constexpr auto iconThemeToString(IconTheme iconTheme) -> const char* {
             return "iconsColor";
         case ICON_THEME_LUCIDE:
             return "iconsLucide";
+        case ICON_THEME_EMOJI:
+            return "iconsEmoji";
         default:
             return "unknown";
     }
@@ -209,3 +213,15 @@ EraserVisibility eraserVisibilityFromString(const std::string& eraserVisibilityS
 IconTheme iconThemeFromString(const std::string& iconThemeStr);
 ThemeVariant themeVariantFromString(const std::string& themeVariantStr);
 EmptyLastPageAppendType emptyLastPageAppendFromString(const std::string& str);
+
+inline auto normalizeSersifTheme(std::string_view theme) -> std::string {
+    if (theme == "eclipse" || theme == "light" || theme == "ocean" || theme == "forest" || theme == "sand" ||
+        theme == "lavender") {
+        return std::string(theme);
+    }
+    return "eclipse";
+}
+
+inline auto isLightSersifTheme(std::string_view theme) -> bool {
+    return theme == "light" || theme == "sand" || theme == "lavender";
+}

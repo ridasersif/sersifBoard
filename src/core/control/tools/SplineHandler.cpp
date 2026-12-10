@@ -15,24 +15,24 @@
 #include "control/tools/InputHandler.h"            // for InputHandler
 #include "control/tools/SnapToGridInputHandler.h"  // for SnapToGridInputHan...
 #include "control/zoom/ZoomControl.h"
-#include "gui/XournalppCursor.h"                 // for XournalppCursor
+#include "gui/SersifCursor.h"                 // for SersifCursor
 #include "gui/inputdevices/InputEvents.h"        // for KeyEvent
 #include "gui/inputdevices/PositionInputData.h"  // for PositionInputData
 #include "model/Document.h"                      // for Document
 #include "model/Layer.h"                         // for Layer
 #include "model/SplineSegment.h"                 // for SplineSegment
 #include "model/Stroke.h"                        // for Stroke
-#include "model/XojPage.h"                       // for XojPage
+#include "model/SrbPage.h"                       // for SrbPage
 #include "undo/InsertUndoAction.h"               // for InsertUndoAction
 #include "undo/UndoRedoHandler.h"                // for UndoRedoHandler
-#include "util/Assert.h"                         // for xoj_assert
+#include "util/Assert.h"                         // for srb_assert
 #include "util/DispatchPool.h"
 #include "view/overlays/SplineToolView.h"
 
 SplineHandler::SplineHandler(Control* control, const PageRef& page):
         InputHandler(control, page),
         snappingHandler(control->getSettings()),
-        viewPool(std::make_shared<xoj::util::DispatchPool<xoj::view::SplineToolView>>()) {
+        viewPool(std::make_shared<srb::util::DispatchPool<srb::view::SplineToolView>>()) {
     snappingHandler.setPageRef(page);
     this->control->getZoomControl()->addZoomListener(this);
     this->knotsAttractionRadius = KNOTS_ATTRACTION_RADIUS_IN_PIXELS / this->control->getZoomControl()->getZoom();
@@ -40,8 +40,8 @@ SplineHandler::SplineHandler(Control* control, const PageRef& page):
 
 SplineHandler::~SplineHandler() { this->control->getZoomControl()->removeZoomListener(this); }
 
-std::unique_ptr<xoj::view::OverlayView> SplineHandler::createView(xoj::view::Repaintable* parent) const {
-    return std::make_unique<xoj::view::SplineToolView>(this, parent);
+std::unique_ptr<srb::view::OverlayView> SplineHandler::createView(srb::view::Repaintable* parent) const {
+    return std::make_unique<srb::view::SplineToolView>(this, parent);
 }
 
 constexpr double SHIFT_AMOUNT = 1.0;
@@ -55,7 +55,7 @@ auto SplineHandler::onKeyPressEvent(const KeyEvent& event) -> bool {
         return false;
     }
 
-    xoj_assert(!this->knots.empty() && this->knots.size() == this->tangents.size());
+    srb_assert(!this->knots.empty() && this->knots.size() == this->tangents.size());
     Range rg = this->computeLastSegmentRepaintRange();
 
     switch (event.keyval) {
@@ -64,7 +64,7 @@ auto SplineHandler::onKeyPressEvent(const KeyEvent& event) -> bool {
                 return true;
             }
             this->deleteLastKnotWithTangent();
-            xoj_assert(!this->knots.empty() && this->knots.size() == this->tangents.size());
+            srb_assert(!this->knots.empty() && this->knots.size() == this->tangents.size());
             const Point& p = this->knots.back();
             const Point& t = this->tangents.back();
             rg.addPoint(p.x - t.x, p.y - t.y);  // Ensure the tangent vector gets its color updated
@@ -124,7 +124,7 @@ auto SplineHandler::onKeyPressEvent(const KeyEvent& event) -> bool {
             return false;
     }
 
-    this->viewPool->dispatch(xoj::view::SplineToolView::FLAG_DIRTY_REGION, rg);
+    this->viewPool->dispatch(srb::view::SplineToolView::FLAG_DIRTY_REGION, rg);
     return true;
 }
 
@@ -141,7 +141,7 @@ auto SplineHandler::onMotionNotifyEvent(const PositionInputData& pos, double zoo
         return false;
     }
 
-    xoj_assert(!this->knots.empty() && this->knots.size() == this->tangents.size());
+    srb_assert(!this->knots.empty() && this->knots.size() == this->tangents.size());
 
     Range rg = this->computeLastSegmentRepaintRange();
     if (this->isButtonPressed) {
@@ -169,7 +169,7 @@ auto SplineHandler::onMotionNotifyEvent(const PositionInputData& pos, double zoo
     }
     rg = rg.unite(this->computeLastSegmentRepaintRange());
 
-    this->viewPool->dispatch(xoj::view::SplineToolView::FLAG_DIRTY_REGION, rg);
+    this->viewPool->dispatch(srb::view::SplineToolView::FLAG_DIRTY_REGION, rg);
     return true;
 }
 
@@ -185,7 +185,7 @@ void SplineHandler::onSequenceCancelEvent() {
     } else {
         auto rg = this->computeLastSegmentRepaintRange();
         this->deleteLastKnotWithTangent();
-        this->viewPool->dispatch(xoj::view::SplineToolView::FLAG_DIRTY_REGION, rg);
+        this->viewPool->dispatch(srb::view::SplineToolView::FLAG_DIRTY_REGION, rg);
     }
 }
 
@@ -210,15 +210,15 @@ void SplineHandler::onButtonPressEvent(const PositionInputData& pos, double zoom
 
     if (!stroke) {
         // This should only happen right after the SplineHandler's creation, before any views got attached
-        xoj_assert(this->viewPool->empty());
+        srb_assert(this->viewPool->empty());
 
         stroke = createStroke(this->control);
-        xoj_assert(this->knots.empty() && this->tangents.empty());
+        srb_assert(this->knots.empty() && this->tangents.empty());
         this->buttonDownPoint = Point(pos.x / zoom, pos.y / zoom);
         this->currPoint = snappingHandler.snapToGrid(this->buttonDownPoint, pos.isAltDown());
         this->addKnot(this->currPoint);
     } else {
-        xoj_assert(!this->knots.empty());
+        srb_assert(!this->knots.empty());
         this->buttonDownPoint = Point(pos.x / zoom, pos.y / zoom);
         this->currPoint = snappingHandler.snap(this->buttonDownPoint, knots.back(), pos.isAltDown());
         double dist = this->buttonDownPoint.lineLengthTo(this->knots.front());
@@ -226,11 +226,11 @@ void SplineHandler::onButtonPressEvent(const PositionInputData& pos, double zoom
             this->addKnotWithTangent(this->knots.front(), this->tangents.front());
             this->inFirstKnotAttractionZone = true;
             auto rg = this->computeLastSegmentRepaintRange();
-            this->viewPool->dispatch(xoj::view::SplineToolView::FLAG_DIRTY_REGION, rg);
+            this->viewPool->dispatch(srb::view::SplineToolView::FLAG_DIRTY_REGION, rg);
         } else if (validMotion(currPoint, this->knots.back())) {
             this->addKnot(this->currPoint);
             auto rg = this->computeLastSegmentRepaintRange();
-            this->viewPool->dispatch(xoj::view::SplineToolView::FLAG_DIRTY_REGION, rg);
+            this->viewPool->dispatch(srb::view::SplineToolView::FLAG_DIRTY_REGION, rg);
         }
     }
 }
@@ -252,14 +252,14 @@ void SplineHandler::clearTinySpline() {
     this->tangents.clear();
     this->stroke.reset();
     // Repaints and deletes the views
-    this->viewPool->dispatchAndClear(xoj::view::SplineToolView::FINALIZATION_REQUEST, rg);
+    this->viewPool->dispatchAndClear(srb::view::SplineToolView::FINALIZATION_REQUEST, rg);
 }
 
 void SplineHandler::finalizeSpline() {
-    xoj_assert(this->stroke);
+    srb_assert(this->stroke);
 
     auto optData = getData();
-    xoj_assert(optData);
+    srb_assert(optData);
     auto& data = optData.value();
 
     if (data.knots.size() < 2) {  // This is not a valid spline
@@ -281,7 +281,7 @@ void SplineHandler::finalizeSpline() {
     layer->addElement(std::move(stroke));
     doc->unlock();
     auto rg = this->computeTotalRepaintRange(data, ptr->getWidth());
-    this->viewPool->dispatchAndClear(xoj::view::SplineToolView::FINALIZATION_REQUEST, rg);
+    this->viewPool->dispatchAndClear(srb::view::SplineToolView::FINALIZATION_REQUEST, rg);
 
     // Wait until this finishes before releasing `stroke`, so that PageView::elementChanged does not needlessly rerender
     // the stroke
@@ -302,12 +302,12 @@ void SplineHandler::addKnotWithTangent(const Point& p, const Point& t) {
 }
 
 void SplineHandler::modifyLastTangent(const Point& t) {
-    xoj_assert(!this->tangents.empty());
+    srb_assert(!this->tangents.empty());
     this->tangents.back() = t;
 }
 
 void SplineHandler::deleteLastKnotWithTangent() {
-    xoj_assert(this->knots.size() > 1 && this->knots.size() == this->tangents.size());
+    srb_assert(this->knots.size() > 1 && this->knots.size() == this->tangents.size());
     this->knots.pop_back();
     this->tangents.pop_back();
 }
@@ -339,7 +339,7 @@ auto SplineHandler::computeTotalRepaintRange(const Data& data, double strokeWidt
 }
 
 Range SplineHandler::computeLastSegmentRepaintRange() const {
-    xoj_assert(!this->knots.empty() && this->knots.size() == this->tangents.size());
+    srb_assert(!this->knots.empty() && this->knots.size() == this->tangents.size());
 
     Range rg(this->currPoint.x, this->currPoint.y);
     const Point& p = this->knots.back();
@@ -372,7 +372,7 @@ Range SplineHandler::computeLastSegmentRepaintRange() const {
     return rg;
 }
 
-auto SplineHandler::getViewPool() const -> const std::shared_ptr<xoj::util::DispatchPool<xoj::view::SplineToolView>>& {
+auto SplineHandler::getViewPool() const -> const std::shared_ptr<srb::util::DispatchPool<srb::view::SplineToolView>>& {
     return viewPool;
 }
 
@@ -385,7 +385,7 @@ auto SplineHandler::getData() const -> std::optional<Data> {
 }
 
 auto SplineHandler::linearizeSpline(const SplineHandler::Data& data) -> std::vector<Point> {
-    xoj_assert(!data.knots.empty() && data.knots.size() == data.tangents.size());
+    srb_assert(!data.knots.empty() && data.knots.size() == data.tangents.size());
 
     std::vector<Point> result;
 

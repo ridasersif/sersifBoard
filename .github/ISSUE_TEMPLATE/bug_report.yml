@@ -1,5 +1,6 @@
+# Sersif Board — Copyright (C) 2026 Rida Sersif (Sersif Académie, GNU GPLv2+)
 name: Bug Report
-description: Create a report to help us improve Sersif Board.
+description: Report a bug to help improve Sersif Board (developed by Rida Sersif, 2026).
 labels: bug
 body:
   - type: dropdown
@@ -8,7 +9,7 @@ body:
       description: Select the operating system that you use.
       options:
         - Windows
-        - Mac OS
+        - macOS
         - Linux
         - BSD
     validations:
@@ -17,7 +18,7 @@ body:
     attributes:
       label: (Linux only) Distribution
       description: What distribution of Linux do you use?
-      placeholder: e.g. Ubuntu, Arch Linux, etc.
+      placeholder: e.g. Ubuntu, Debian, Arch Linux, Fedora, etc.
   - type: input
     attributes:
       label: (Linux only) Desktop Environment
@@ -25,7 +26,7 @@ body:
       placeholder: e.g. GNOME, KDE Plasma, etc.
   - type: dropdown
     attributes:
-      label: (Linux Only) Display Server
+      label: (Linux only) Display Server
       description: What display server do you use?
       options:
         - X.Org
@@ -34,20 +35,20 @@ body:
     attributes:
       label: Installation Method
       description: How was Sersif Board installed?
-      placeholder: e.g. Official Release, Flatpak, Snap, PPA, etc.
+      placeholder: e.g. Windows Installer (SersifBoard-setup.exe), Portable Build, .deb, AppImage, Built from Source
     validations:
       required: true
   - type: input
     attributes:
       label: Sersif Board Version
-      description: What version of Sersif Board do you use? (This can be obtained by running `xournalpp --version`, or in the "About" window).
-      placeholder: e.g. 1.0.16, specific commit, specific branch etc.
+      description: What version of Sersif Board do you use? (Obtain this by running `SersifBoard --version` or from the "About" window.)
+      placeholder: e.g. 1.3.8+sersif, specific commit, specific branch
     validations:
       required: true
   - type: input
     attributes:
       label: libgtk Version
-      description: What version of libgtk do you use? (This can be obtained by running `xournalpp --version`, or in the "About" window).
+      description: What version of libgtk do you use? (Shown in `SersifBoard --version` or the "About" window.)
     validations:
       required: true
   - type: textarea
@@ -72,5 +73,4 @@ body:
   - type: textarea
     attributes:
       label: Additional Context
-      description: Add any other information or context about the problem here. If your bug is an input related problem, please provide [input logs](https://github.com/xournalpp/xournalpp/wiki/How-to-provide-debug-info-for-input-related-bugs).
-        
+      description: Add any other relevant context, screenshots, sample `.srb`/`.xopp` files, active Studio Theme, or tablet/stylus details here.

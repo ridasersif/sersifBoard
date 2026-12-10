@@ -4,7 +4,7 @@
 #include <cstddef>  // for size_t
 
 #include "util/StringUtils.h"
-#include "util/XojMsgBox.h"   // for XojMsgBox
+#include "util/SrbMsgBox.h"   // for SrbMsgBox
 #include "util/i18n.h"        // for _
 #include "util/safe_casts.h"  // for as_signed
 
@@ -115,7 +115,7 @@ const char* TOOLBAR_INI_HEADER =
         " Available buttons:\n"
         " File: NEW,OPEN,SAVE,SAVEPDF,PRINT\n"
         "\n"
-        " Edit: UNDO,REDO,CUT,COPY,PASTE,SEARCH,DELETE,ROTATION_SNAPPING,GRID_SNAPPING\n"
+        " Edit: UNDO,REDO,CUT,COPY,PASTE,SEARCH,DELETE\n"
         "\n"
         " View: "
         "PAIRED_PAGES,PRESENTATION_MODE,FULLSCREEN,MANAGE_TOOLBAR,CUSTOMIZE_TOOLBAR,ZOOM_OUT,ZOOM_IN,ZOOM_FIT,ZOOM_"
@@ -125,10 +125,10 @@ const char* TOOLBAR_INI_HEADER =
         "GOTO_FIRST,GOTO_BACK,GOTO_PAGE,GOTO_NEXT,GOTO_LAST,NAVIGATE_BACK,NAVIGATE_FORWARD,GOTO_PREVIOUS_LAYER,\n"
         "             GOTO_NEXT_LAYER,GOTO_TOP_LAYER,GOTO_NEXT_ANNOTATED_PAGE\n"
         "\n"
-        " Journal: INSERT_NEW_PAGE,DELETE_CURRENT_PAGE\n"
+        " Board: INSERT_NEW_PAGE,DELETE_CURRENT_PAGE\n"
         "\n"
         " Tool: PEN,PLAIN,DASHED,DASH-/ "
-        "DOTTED,DOTTED,ERASER,HIGHLIGHTER,TEXT,MATH_TEX,IMAGE,DEFAULT_TOOL,SHAPE_RECOGNIZER,SELECT_PDF_TEXT_LINEAR,\n"
+        "DOTTED,DOTTED,ERASER,HIGHLIGHTER,LASER_POINTER,TEXT,MATH_TEX,IMAGE,DEFAULT_TOOL,SHAPE_RECOGNIZER,SELECT_PDF_TEXT_LINEAR,\n"
         "       "
         "SELECT_PDF_TEXT_RECT,DRAW_RECTANGLE,DRAW_ELLIPSE,DRAW_ARROW,DRAW_DOUBLE_ARROW,DRAW_COORDINATE_SYSTEM,RULER,"
         "DRAW_SPLINE,\n"
@@ -136,7 +136,7 @@ const char* TOOLBAR_INI_HEADER =
         "SELECT_REGION,SELECT_RECTANGLE,SELECT_MULTILAYER_REGION,SELECT_MULTILAYER_RECTANGLE,SELECT_OBJECT,VERTICAL_"
         "SPACE,PLAY_OBJECT,\n"
         "       "
-        "HAND,SETSQUARE,COMPASS,SELECT_FONT,AUDIO_RECORDING,AUDIO_PAUSE_PLAYBACK,AUDIO_STOP_PLAYBACK,AUDIO_SEEK_"
+        "HAND,SELECT_FONT,AUDIO_RECORDING,AUDIO_PAUSE_PLAYBACK,AUDIO_STOP_PLAYBACK,AUDIO_SEEK_"
         "FORWARDS,AUDIO_SEEK_BACKWARDS\n"
 
         "  Notice: ERASER and PEN also have drop down menus to select the type, SELECT are all selection tools, with "
@@ -184,7 +184,7 @@ void ToolbarModel::save(fs::path const& filepath) const {
 
     GError* error = nullptr;
     if (!g_file_set_contents(char_cast(filepath.u8string().c_str()), data, as_signed(len), &error)) {
-        XojMsgBox::showErrorToUser(nullptr, error->message);
+        SrbMsgBox::showErrorToUser(nullptr, error->message);
         g_error_free(error);
     }
 

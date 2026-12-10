@@ -1,6 +1,6 @@
 #include "Link.h"
 
-#include "model/Font.h"                           // for XojFont
+#include "model/Font.h"                           // for SrbFont
 #include "util/Color.h"                           // for Colors
 #include "util/Point.h"                           // for Point
 #include "util/Rectangle.h"                       // for Rectangle
@@ -26,11 +26,11 @@ void Link::setUrl(std::string url) { this->url = url; }
 
 std::string Link::getUrl() const { return this->url; }
 
-void Link::setFont(const XojFont& font) { this->font = font; }
+void Link::setFont(const SrbFont& font) { this->font = font; }
 
-auto Link::getFont() -> XojFont& { return this->font; }
+auto Link::getFont() -> SrbFont& { return this->font; }
 
-auto Link::getFont() const -> const XojFont& { return this->font; }
+auto Link::getFont() const -> const SrbFont& { return this->font; }
 
 void Link::serialize(ObjectOutputStream& out) const {
     out.writeObject("Link");
@@ -81,17 +81,17 @@ void Link::calcSize() const {
     int w = 0, h = 0;
     pango_layout_get_size(layout.get(), &w, &h);
     this->naturalSize = {static_cast<double>(w) / PANGO_SCALE, static_cast<double>(h) / PANGO_SCALE};
-    this->snappedBounds = this->transformationMatrix * xoj::util::Rectangle<double>({0, 0}, this->naturalSize);
-    this->boundingBox = xoj::util::Rectangle<double>(this->snappedBounds.x - PADDING, this->snappedBounds.y - PADDING,
+    this->snappedBounds = this->transformationMatrix * srb::util::Rectangle<double>({0, 0}, this->naturalSize);
+    this->boundingBox = srb::util::Rectangle<double>(this->snappedBounds.x - PADDING, this->snappedBounds.y - PADDING,
                                                      this->snappedBounds.width + 2 * PADDING,
                                                      this->snappedBounds.height + 2 * PADDING);
     sizeCalculated = true;
 };
 
-auto Link::createPangoLayout() const -> xoj::util::GObjectSPtr<PangoLayout> {
-    xoj::util::GObjectSPtr<PangoContext> context(pango_context_new(), xoj::util::adopt);
+auto Link::createPangoLayout() const -> srb::util::GObjectSPtr<PangoLayout> {
+    srb::util::GObjectSPtr<PangoContext> context(pango_context_new(), srb::util::adopt);
     pango_context_set_font_map(context.get(), pango_cairo_font_map_get_default());
-    xoj::util::GObjectSPtr<PangoLayout> layout(pango_layout_new(context.get()), xoj::util::adopt);
+    srb::util::GObjectSPtr<PangoLayout> layout(pango_layout_new(context.get()), srb::util::adopt);
     PangoAttrList* attrList = pango_attr_list_new();
     pango_attr_list_insert(attrList, pango_attr_underline_new(PANGO_UNDERLINE_SINGLE));
     pango_layout_set_attributes(layout.get(), attrList);

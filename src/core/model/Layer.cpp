@@ -9,7 +9,7 @@
 
 #include "model/Element.h"  // for Element, Element::Index, Element::Inval...
 #include "model/ElementInsertionPosition.h"
-#include "util/Assert.h"      // for xoj_assert
+#include "util/Assert.h"      // for srb_assert
 #include "util/Stacktrace.h"  // for Stacktrace
 #include "util/safe_casts.h"
 
@@ -101,7 +101,7 @@ auto Layer::removeElementsAt(InsertionOrderRef const& elts) -> InsertionOrder {
     res.reserve(elts.size());
     auto endIndex = static_cast<Element::Index>(elements.size());
     for (auto&& [e, p]: elts) {
-        xoj_assert(e);
+        srb_assert(e);
         auto pos = p;
         if (pos < 0 || pos > endIndex || elements[static_cast<size_t>(pos)].get() != e) {
             pos = indexOf(e);
@@ -133,7 +133,7 @@ void Layer::setVisible(bool visible) { this->visible = visible; }
 
 auto Layer::getElements() -> std::vector<ElementPtr>& { return this->elements; }
 
-auto Layer::getElementsView() const -> xoj::util::PointerContainerView<std::vector<ElementPtr>> {
+auto Layer::getElementsView() const -> srb::util::PointerContainerView<std::vector<ElementPtr>> {
     return this->elements;
 }
 

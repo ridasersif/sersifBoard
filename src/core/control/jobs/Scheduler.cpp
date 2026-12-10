@@ -4,7 +4,7 @@
 #include <cstdint>    // for uint64_t
 
 #include "control/jobs/Job.h"  // for Job, JOB_TYPE_RENDER
-#include "util/Assert.h"       // for xoj_assert
+#include "util/Assert.h"       // for srb_assert
 #include "util/glib_casts.h"   // for wrap_for_once_v
 
 #include "config-debug.h"  // for DEBUG_SCHEDULER
@@ -97,7 +97,7 @@ auto Scheduler::getNextJobUnlocked(bool onlyNotRender, bool* hasRenderJobs) -> J
         } else if (!queue.empty()) {
             job = queue.front();
             queue.pop_front();
-            xoj_assert(job != nullptr);
+            srb_assert(job != nullptr);
 
             return job;
         }
@@ -184,7 +184,7 @@ auto Scheduler::jobThreadCallback(Scheduler* scheduler) -> gpointer {
 
                 if (hasOnlyRenderJobs) {
                     if (auto id = scheduler->jobRenderThreadTimerId.exchange(g_timeout_add(
-                                static_cast<guint>(diff), xoj::util::wrap_for_once_v<jobRenderThreadTimer>, scheduler));
+                                static_cast<guint>(diff), srb::util::wrap_for_once_v<jobRenderThreadTimer>, scheduler));
                         id != 0) {
                         g_source_remove(id);
                     }

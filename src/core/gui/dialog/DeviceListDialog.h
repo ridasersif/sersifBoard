@@ -4,7 +4,7 @@
  * Dialog listing known devices
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -33,5 +33,5 @@ private:
     Settings* settings;
     std::vector<DeviceClassConfigGui> deviceClassConfigs;
 
-    xoj::util::GtkWindowUPtr window;
+    srb::util::GtkWindowUPtr window;
 };

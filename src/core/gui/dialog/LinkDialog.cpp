@@ -38,25 +38,25 @@ LinkDialog::LinkDialog(Control* control, std::function<void(LinkDialog*)> callba
     this->linkTypeChooser = GTK_COMBO_BOX_TEXT(builder.get("cbLinkPrefix"));
     this->urlPrefixChanged(this->linkTypeChooser);
 
-    g_signal_connect(G_OBJECT(okButton), "clicked", xoj::util::wrap_for_g_callback_v<okButtonClicked>, this);
-    g_signal_connect(G_OBJECT(cancelButton), "clicked", xoj::util::wrap_for_g_callback_v<cancelButtonClicked>, this);
+    g_signal_connect(G_OBJECT(okButton), "clicked", srb::util::wrap_for_g_callback_v<okButtonClicked>, this);
+    g_signal_connect(G_OBJECT(cancelButton), "clicked", srb::util::wrap_for_g_callback_v<cancelButtonClicked>, this);
 
 #if GTK_MAJOR_VERSION == 3
-    g_signal_connect(G_OBJECT(layoutLeft), "released", xoj::util::wrap_for_g_callback_v<layoutToggledLeft>, this);
-    g_signal_connect(G_OBJECT(layoutCenter), "released", xoj::util::wrap_for_g_callback_v<layoutToggledCenter>, this);
-    g_signal_connect(G_OBJECT(layoutRight), "released", xoj::util::wrap_for_g_callback_v<layoutToggledRight>, this);
+    g_signal_connect(G_OBJECT(layoutLeft), "released", srb::util::wrap_for_g_callback_v<layoutToggledLeft>, this);
+    g_signal_connect(G_OBJECT(layoutCenter), "released", srb::util::wrap_for_g_callback_v<layoutToggledCenter>, this);
+    g_signal_connect(G_OBJECT(layoutRight), "released", srb::util::wrap_for_g_callback_v<layoutToggledRight>, this);
 #else
-    g_signal_connect(G_OBJECT(layoutLeft), "clicked", xoj::util::wrap_for_g_callback_v<layoutToggledLeft>, this);
-    g_signal_connect(G_OBJECT(layoutCenter), "clicked", xoj::util::wrap_for_g_callback_v<layoutToggledCenter>, this);
-    g_signal_connect(G_OBJECT(layoutRight), "clicked", xoj::util::wrap_for_g_callback_v<layoutToggledRight>, this);
+    g_signal_connect(G_OBJECT(layoutLeft), "clicked", srb::util::wrap_for_g_callback_v<layoutToggledLeft>, this);
+    g_signal_connect(G_OBJECT(layoutCenter), "clicked", srb::util::wrap_for_g_callback_v<layoutToggledCenter>, this);
+    g_signal_connect(G_OBJECT(layoutRight), "clicked", srb::util::wrap_for_g_callback_v<layoutToggledRight>, this);
 #endif
 
-    g_signal_connect(G_OBJECT(linkTypeChooser), "changed", xoj::util::wrap_for_g_callback_v<urlPrefixChangedClb>, this);
+    g_signal_connect(G_OBJECT(linkTypeChooser), "changed", srb::util::wrap_for_g_callback_v<urlPrefixChangedClb>, this);
 }
 
 LinkDialog::~LinkDialog() { this->callbackCancel(); };
 
-void LinkDialog::preset(XojFont font, std::string text, std::string url, TextAlignment layout) {
+void LinkDialog::preset(SrbFont font, std::string text, std::string url, TextAlignment layout) {
     GtkTextBuffer* textBuffer = gtk_text_view_get_buffer(this->textInput);
     GtkTextIter start, end;
     gtk_text_buffer_get_bounds(textBuffer, &start, &end);
@@ -115,9 +115,9 @@ void LinkDialog::layoutToggled(TextAlignment layout) {
 
 TextAlignment LinkDialog::getLayout() { return this->layout; }
 
-XojFont LinkDialog::getFont() {
-    auto font = xoj::util::OwnedCString::assumeOwnership(gtk_font_chooser_get_font(this->fontChooser));
-    return XojFont(font.get());
+SrbFont LinkDialog::getFont() {
+    auto font = srb::util::OwnedCString::assumeOwnership(gtk_font_chooser_get_font(this->fontChooser));
+    return SrbFont(font.get());
 }
 
 void LinkDialog::urlPrefixChanged(GtkComboBoxText* eventSource) {

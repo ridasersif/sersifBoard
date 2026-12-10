@@ -12,8 +12,8 @@
 #include "control/jobs/ImageExport.h"       // for ImageExport, EXPORT_GRAPH...
 #include "control/jobs/ProgressListener.h"  // for DummyProgressListener
 #include "model/Document.h"                 // for Document
-#include "pdf/base/XojPdfExport.h"          // for XojPdfExport
-#include "pdf/base/XojPdfExportFactory.h"   // for XojPdfExportFactory
+#include "pdf/base/SrbPdfExport.h"          // for SrbPdfExport
+#include "pdf/base/SrbPdfExportFactory.h"   // for SrbPdfExportFactory
 #include "util/ElementRange.h"              // for parse, PageRangeVector
 #include "util/i18n.h"                      // for _
 #include "util/raii/GObjectSPtr.h"          // for GObjectSPtr
@@ -66,7 +66,7 @@ void exportImg(Document* doc, fs::path outfile, const char* range, const char* l
 
 void exportPdf(Document* doc, const fs::path& output, const char* range, const char* layerRange,
                ExportBackgroundType exportBackground, bool progressiveMode, PdfExportBackend backend) {
-    std::unique_ptr<XojPdfExport> pdfe = XojPdfExportFactory::createExport(doc, nullptr, backend);
+    std::unique_ptr<SrbPdfExport> pdfe = SrbPdfExportFactory::createExport(doc, nullptr, backend);
     pdfe->setExportBackground(exportBackground);
 
     // Check if we're trying to overwrite the background PDF file

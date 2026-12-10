@@ -4,7 +4,7 @@
  * A GeometryTool view
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -29,7 +29,7 @@ class ZoomControl;
  * @brief A class that renders a geometry tool
  */
 
-namespace xoj::view {
+namespace srb::view {
 class Repaintable;
 
 constexpr double rad(double n) { return n * M_PI / 180.; }
@@ -37,7 +37,7 @@ constexpr double rad(int n) { return rad(static_cast<double>(n)); }
 constexpr double deg(double a) { return a * 180.0 / M_PI; }
 inline double cathete(double h, double o) { return std::sqrt(std::pow(h, 2) - std::pow(o, 2)); }
 
-class GeometryToolView: public ToolView, public ZoomListener, public xoj::util::Listener<GeometryToolView> {
+class GeometryToolView: public ToolView, public ZoomListener, public srb::util::Listener<GeometryToolView> {
 
 public:
     GeometryToolView(const GeometryTool* geometryTool, Repaintable* parent, ZoomControl* zoomControl);
@@ -129,4 +129,4 @@ private:
     mutable Mask mask;
     ZoomControl* zoomControl;
 };
-};  // namespace xoj::view
+};  // namespace srb::view

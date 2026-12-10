@@ -10,7 +10,7 @@
 
 #include "model/Point.h"            // for Point
 #include "model/Stroke.h"           // for Stroke, IntersectionParameter...
-#include "util/Assert.h"            // for xoj_assert
+#include "util/Assert.h"            // for srb_assert
 #include "util/Range.h"             // for Range
 #include "util/SmallVector.h"       // for SmallVector
 #include "util/UnionOfIntervals.h"  // for UnionOfIntervals
@@ -18,7 +18,7 @@
 #include "ErasableStrokeOverlapTree.h"  // for ErasableStroke::OverlapTree
 #include "PaddedBox.h"                  // for PaddedBox
 
-using xoj::util::Rectangle;
+using srb::util::Rectangle;
 
 ErasableStroke::ErasableStroke(const Stroke& stroke): stroke(stroke) {
     const auto& pts = this->stroke.getPointVector();
@@ -42,7 +42,7 @@ void ErasableStroke::beginErasure(const IntersectionParametersContainer& paddedI
         return;
     }
 
-    xoj_assert(paddedIntersections.size() % 2 == 0);
+    srb_assert(paddedIntersections.size() % 2 == 0);
 
     UnionOfIntervals<PathParameter> sections;
     // Contains the removed sections

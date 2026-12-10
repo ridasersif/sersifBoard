@@ -4,7 +4,7 @@
  * Virtual class for showing overlays (e.g. active tools, selections and so on)
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -18,7 +18,7 @@
 
 class Range;
 
-namespace xoj::view {
+namespace srb::view {
 
 /**
  * @brief Mask class: a cairo surface and its context to draw on, with the later purpose of blitting or using as a
@@ -83,9 +83,9 @@ private:
     template <typename DPIInfoType>
     void constructorImpl(DPIInfoType dpiInfo, const Range& extent, double zoom, cairo_content_t contentType);
 
-    xoj::util::CairoSPtr cr;
+    srb::util::CairoSPtr cr;
     int xOffset = 0;
     int yOffset = 0;
     double zoom = 1.0;
 };
-};  // namespace xoj::view
+};  // namespace srb::view

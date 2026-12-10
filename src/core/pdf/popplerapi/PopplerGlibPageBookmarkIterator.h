@@ -4,7 +4,7 @@
  * PDF Bookmark iterator interface
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -13,12 +13,12 @@
 
 #include <poppler.h>  // for PopplerDocument, Popple...
 
-#include "pdf/base/XojPdfBookmarkIterator.h"  // for XojPdfBookmarkIterator
+#include "pdf/base/SrbPdfBookmarkIterator.h"  // for SrbPdfBookmarkIterator
 
-class XojPdfAction;
+class SrbPdfAction;
 
 
-class PopplerGlibPageBookmarkIterator: public XojPdfBookmarkIterator {
+class PopplerGlibPageBookmarkIterator: public SrbPdfBookmarkIterator {
 public:
     PopplerGlibPageBookmarkIterator(PopplerIndexIter* iter, PopplerDocument* document);
     ~PopplerGlibPageBookmarkIterator() override;
@@ -26,8 +26,8 @@ public:
 public:
     bool next() override;
     bool isOpen() override;
-    XojPdfBookmarkIterator* getChildIter() override;
-    XojPdfAction* getAction() override;
+    SrbPdfBookmarkIterator* getChildIter() override;
+    SrbPdfAction* getAction() override;
 
 private:
     PopplerIndexIter* iter;

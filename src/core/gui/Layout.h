@@ -1,10 +1,10 @@
 /*
  * Sersif Board
  *
- * Handles the layout of the pages within a Xournal document
+ * Handles the layout of the pages within a Sersif Board document
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -21,27 +21,27 @@
 
 #include "LayoutMapper.h"  // for LayoutMapper
 
-class XojPageView;
-class XournalView;
+class SrbPageView;
+class BoardView;
 class ScrollHandling;
 class Range;
 
-namespace xoj::util {
+namespace srb::util {
 template <typename T>
 struct Point;
 template <typename T>
 class Rectangle;
-};  // namespace xoj::util
+};  // namespace srb::util
 
 /**
- * @brief The Layout manager for the XournalWidget
+ * @brief The Layout manager for the BoardWidget
  *
- * This class manages the layout of the XojPageView's contained
- * in the XournalWidget
+ * This class manages the layout of the SrbPageView's contained
+ * in the BoardWidget
  */
 class Layout final {
 public:
-    Layout(XournalView* view, ScrollHandling* scrollHandling);
+    Layout(BoardView* view, ScrollHandling* scrollHandling);
 
 public:
     // Todo(Fabian): move to ScrollHandling also it must not depend on Layout
@@ -56,7 +56,7 @@ public:
      */
     void scrollAbs(double x, double y);
 
-    // Todo(Fabian): move to XournalView
+    // Todo(Fabian): move to BoardView
     /**
      * Changes the adjustments in such a way as to make sure that
      * the given Rectangle is visible
@@ -78,11 +78,11 @@ public:
     /// Returns the width of the entire Layout - excluding centering padding
     int getMinimalPixelWidth() const;
 
-    // Todo(Fabian): move to XournalView this must not depend on Layout directly
+    // Todo(Fabian): move to BoardView this must not depend on Layout directly
     /**
      * Returns the Rectangle which is currently visible - in pixel coordinates
      */
-    xoj::util::Rectangle<double> getVisibleRect();
+    srb::util::Rectangle<double> getVisibleRect();
 
 
     /// recalculate and resize Layout
@@ -90,14 +90,14 @@ public:
 
     /**
      * Recompute the centering paddings (to center the content if the allocation is too big)
-     * @params the size of the GtkAllocation of the GtkXournal instance - or -1 for computation from the GtkAdjustments
+     * @params the size of the GtkAllocation of the GtkSersifBoard instance - or -1 for computation from the GtkAdjustments
      */
     void recomputeCenteringPadding(int allocWidth = -1, int allocHeight = -1);
 
     // Todo(Fabian): move to View:
     /**
-     * Updates the current XojPageView. The XojPageView is selected based on
-     * the percentage of the visible area of the XojPageView relative
+     * Updates the current SrbPageView. The SrbPageView is selected based on
+     * the percentage of the visible area of the SrbPageView relative
      * to its total area.
      */
     void updateVisibility();
@@ -105,7 +105,7 @@ public:
     /**
      * Return the pageview containing coordinates (in pixel coordinates)
      */
-    XojPageView* getPageViewAt(int x, int y) const;
+    SrbPageView* getPageViewAt(int x, int y) const;
 
     /**
      * Return the page index found (or std::nullopt if not found) when moving by the given offsets from the ref page
@@ -119,16 +119,16 @@ public:
      *
      * @param ref The reference point, in pixel coordinates
      */
-    xoj::util::Point<int> getFixedPaddingBeforePoint(const xoj::util::Point<double>& ref) const;
+    srb::util::Point<int> getFixedPaddingBeforePoint(const srb::util::Point<double>& ref) const;
 
     /// Get the zoom-dependent padding, added to center the page when zoomed out
-    xoj::util::Point<int> getCenteringPadding() const;
+    srb::util::Point<int> getCenteringPadding() const;
 
     /// Returns a list of the indices of the visible pages
     std::vector<size_t> getVisiblePages() const;
 
-    xoj::util::Point<int> getPixelCoordinatesOfEntry(xoj::util::Point<int> gridCoords) const;
-    xoj::util::Point<int> getPixelCoordinatesOfEntry(size_t n) const;
+    srb::util::Point<int> getPixelCoordinatesOfEntry(srb::util::Point<int> gridCoords) const;
+    srb::util::Point<int> getPixelCoordinatesOfEntry(size_t n) const;
 
     /**
      * Execute the given function for each entry that intersects the range. entryIndex is the entry, intersection is the
@@ -136,14 +136,14 @@ public:
      */
     void forEachEntriesIntersectingRange(
             const Range& rg,
-            std::function<void(size_t entryIndex, const Range& intersection, xoj::util::Point<int> pixelPosition)> fun)
+            std::function<void(size_t entryIndex, const Range& intersection, srb::util::Point<int> pixelPosition)> fun)
             const;
 
 protected:
     /// Same as above but does not lock the mutex
-    xoj::util::Point<int> getPixelCoordinatesOfEntryUnsafe(xoj::util::Point<int> gridCoords) const;
+    srb::util::Point<int> getPixelCoordinatesOfEntryUnsafe(srb::util::Point<int> gridCoords) const;
     /// Same as above but does not lock the mutex
-    xoj::util::Point<int> getPixelCoordinatesOfEntryUnsafe(size_t n) const;
+    srb::util::Point<int> getPixelCoordinatesOfEntryUnsafe(size_t n) const;
 
     /// Same as above but does not lock the mutex
     int getTotalPixelWidthUnsafe() const;
@@ -157,7 +157,7 @@ protected:
     void recomputeCenteringPaddingUnsafe(int allocWidth, int allocHeight);
 
     /// Convert pixel-coordinates to the grid position containing them
-    GridPosition getGridPositionAtUnsafe(const xoj::util::Point<double>& p) const;
+    GridPosition getGridPositionAtUnsafe(const srb::util::Point<double>& p) const;
 
     // Todo(Fabian): move to ScrollHandling also it must not depend on Layout
     static void horizontalScrollChanged(GtkAdjustment* adjustment, Layout* layout);
@@ -191,10 +191,10 @@ public:
 private:
     struct PixelCounter;  ///< Used to get the pixel coordinates of entries
 
-    XournalView* view = nullptr;
+    BoardView* view = nullptr;
     ScrollHandling* scrollHandling = nullptr;
 
-    std::vector<size_t> previouslyVisiblePages;  ///< indexes of pages with XojPageView::isVisible() == true
+    std::vector<size_t> previouslyVisiblePages;  ///< indexes of pages with SrbPageView::isVisible() == true
 
     PreCalculated pc{};
 

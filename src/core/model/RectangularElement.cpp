@@ -10,7 +10,7 @@ static constexpr auto SERIALIZATION_NAME = "RectangularElement";
 
 RectangularElement::RectangularElement(ElementType type): Element(type) {}
 
-void RectangularElement::setTransformation(const xoj::util::Matrix& m) {
+void RectangularElement::setTransformation(const srb::util::Matrix& m) {
     this->transformationMatrix = m;
     this->sizeCalculated = false;
 }
@@ -18,26 +18,26 @@ void RectangularElement::setTransformation(const xoj::util::Matrix& m) {
 void RectangularElement::move(double dx, double dy) {
     this->boundingBox = this->boundingBox.translated(dx, dy);
     this->snappedBounds = this->snappedBounds.translated(dx, dy);
-    this->transformationMatrix = xoj::util::Matrix::TRANSLATION(dx, dy) * this->transformationMatrix;
+    this->transformationMatrix = srb::util::Matrix::TRANSLATION(dx, dy) * this->transformationMatrix;
 }
 
 void RectangularElement::scale(double x0, double y0, double fx, double fy, double rotation, bool restoreLineWidth) {
-    this->transformationMatrix = xoj::util::Matrix::TRANSLATION(x0, y0) * xoj::util::Matrix::ROTATION(rotation) *
-                                 xoj::util::Matrix::SCALING(fx, fy) * xoj::util::Matrix::ROTATION(-rotation) *
-                                 xoj::util::Matrix::TRANSLATION(-x0, -y0) * this->transformationMatrix;
+    this->transformationMatrix = srb::util::Matrix::TRANSLATION(x0, y0) * srb::util::Matrix::ROTATION(rotation) *
+                                 srb::util::Matrix::SCALING(fx, fy) * srb::util::Matrix::ROTATION(-rotation) *
+                                 srb::util::Matrix::TRANSLATION(-x0, -y0) * this->transformationMatrix;
     this->sizeCalculated = false;
 }
 
 void RectangularElement::rotate(double x0, double y0, double th) {
-    this->transformationMatrix = xoj::util::Matrix::TRANSLATION(x0, y0) * xoj::util::Matrix::ROTATION(th) *
-                                 xoj::util::Matrix::TRANSLATION(-x0, -y0) * this->transformationMatrix;
+    this->transformationMatrix = srb::util::Matrix::TRANSLATION(x0, y0) * srb::util::Matrix::ROTATION(th) *
+                                 srb::util::Matrix::TRANSLATION(-x0, -y0) * this->transformationMatrix;
     this->sizeCalculated = false;
 }
 
 auto RectangularElement::distanceTo(double x, double y) const -> double {
-    auto p = this->transformationMatrix.inverse() * xoj::util::Point<double>(x, y);
+    auto p = this->transformationMatrix.inverse() * srb::util::Point<double>(x, y);
     // Coordinates of the point in the rectangle that is the closest to p, in local Element coordinates
-    xoj::util::Point<double> proj(std::clamp(p.x, 0., naturalSize.width), std::clamp(p.y, 0., naturalSize.height));
+    srb::util::Point<double> proj(std::clamp(p.x, 0., naturalSize.width), std::clamp(p.y, 0., naturalSize.height));
     // Go back to page coordinates and compute the distance
     return (this->transformationMatrix * proj).distance({x, y});
 }
@@ -46,8 +46,8 @@ auto RectangularElement::isInSelection(ShapeContainer* container) const -> bool 
     // We consider a rectangular element is selected if its 4 corners are selected.
     // This is not perfect and could give counterintuitive results in corner cases when using the lasso
     const auto& origin = this->transformationMatrix.shift;
-    const auto v1 = this->transformationMatrix * xoj::util::Point<double>{0., naturalSize.height};
-    const auto v2 = this->transformationMatrix * xoj::util::Point<double>{naturalSize.width, 0.};
+    const auto v1 = this->transformationMatrix * srb::util::Point<double>{0., naturalSize.height};
+    const auto v2 = this->transformationMatrix * srb::util::Point<double>{naturalSize.width, 0.};
     for (auto&& p: {origin, v1, v2, v1 + v2 - origin}) {
         // The 4 corners of the parallelogram cutting out our element (after transformation)
         if (!container->contains(p.x, p.y)) {
@@ -57,7 +57,7 @@ auto RectangularElement::isInSelection(ShapeContainer* container) const -> bool 
     return true;
 }
 
-auto RectangularElement::getNaturalSize() const -> const xoj::util::Size<double>& {
+auto RectangularElement::getNaturalSize() const -> const srb::util::Size<double>& {
     if (!sizeCalculated) {
         calcSize();
     }
@@ -86,7 +86,7 @@ void RectangularElement::readSerialized(ObjectInputStream& in) {
 
     Element::readSerialized(in);
 
-    xoj::util::Matrix m;
+    srb::util::Matrix m;
     m.xx = in.readDouble();
     m.yx = in.readDouble();
     m.xy = in.readDouble();

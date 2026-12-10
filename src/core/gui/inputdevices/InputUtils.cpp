@@ -15,7 +15,7 @@ bool InputUtils::applyButton(ToolHandler* toolHandler, Settings* settings, Butto
     if (toolHandler->pointActiveToolToButtonTool(button)) {
         ButtonConfig* cfg = settings->getButtonConfig(button);
 
-        xoj_assert(cfg->getAction() != TOOL_NONE);
+        srb_assert(cfg->getAction() != TOOL_NONE);
         cfg->applyNoChangeSettings(toolHandler, button);
         return true;
     }

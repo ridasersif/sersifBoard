@@ -4,7 +4,7 @@
  * Scroll handler
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -15,7 +15,7 @@
 
 #include "gui/widgets/SpinPageAdapter.h"  // for SpinPageListener
 #include "model/PageRef.h"                // for PageRef
-#include "pdf/base/XojPdfPage.h"          // for XojPdfRectangle
+#include "pdf/base/SrbPdfPage.h"          // for SrbPdfRectangle
 
 class Control;
 class LinkDestination;
@@ -32,15 +32,15 @@ public:
     void goToLastPage();
     void goToFirstPage();
 
-    void scrollToPage(const PageRef& page, XojPdfRectangle rect = {0, 0, -1, -1});
-    void scrollToPage(size_t page, XojPdfRectangle rect = {0, 0, -1, -1});
+    void scrollToPage(const PageRef& page, SrbPdfRectangle rect = {0, 0, -1, -1});
+    void scrollToPage(size_t page, SrbPdfRectangle rect = {0, 0, -1, -1});
 
     /**
      * Jump to a page, recording a navigation point first.
      * Use this for user-initiated jumps (search, goto dialog, etc.)
      */
-    void jumpToPage(const PageRef& page, XojPdfRectangle rect = {0, 0, -1, -1});
-    void jumpToPage(size_t page, XojPdfRectangle rect = {0, 0, -1, -1});
+    void jumpToPage(const PageRef& page, SrbPdfRectangle rect = {0, 0, -1, -1});
+    void jumpToPage(size_t page, SrbPdfRectangle rect = {0, 0, -1, -1});
 
     void scrollToAnnotatedPage(bool next);
 

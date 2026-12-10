@@ -4,7 +4,7 @@
  * Part of the customizable toolbars
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -30,7 +30,7 @@ public:
     GtkWidget* getNewToolIcon() const override;
     std::string getToolDisplayName() const override;
 
-    xoj::util::WidgetSPtr createItem(bool horizontal) override;
+    srb::util::WidgetSPtr createItem(bool horizontal) override;
 
 private:
     ActionRef gAction;  ///< Points to the GAction corresponding to Action::FONT

@@ -4,7 +4,7 @@
  * View pdf selections
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -20,10 +20,10 @@ class OverlayBase;
 class PdfElemSelection;
 class Range;
 
-namespace xoj::view {
+namespace srb::view {
 class Repaintable;
 
-class PdfElementSelectionView final: public OverlayView, public xoj::util::Listener<PdfElementSelectionView> {
+class PdfElementSelectionView final: public OverlayView, public srb::util::Listener<PdfElementSelectionView> {
 
 public:
     PdfElementSelectionView(const PdfElemSelection* selection, Repaintable* parent, Color selectionColor);
@@ -54,4 +54,4 @@ public:
     // Opacity of the background
     static constexpr double SELECTION_OPACITY = 0.3;
 };
-};  // namespace xoj::view
+};  // namespace srb::view

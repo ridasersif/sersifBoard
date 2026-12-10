@@ -4,7 +4,7 @@
  * Dialog with export settings
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -23,7 +23,7 @@
 class GladeSearchpath;
 struct ExportParameters;
 
-namespace xoj::popup {
+namespace srb::popup {
 class ExportDialog {
 public:
     ExportDialog(GladeSearchpath* gladeSearchPath, size_t currentPage, size_t pageCount, bool hasPdfBackground,
@@ -42,7 +42,7 @@ private:
     static void onSuccessCallback(ExportDialog* self);
 
 private:
-    xoj::util::GtkWindowUPtr window;
+    srb::util::GtkWindowUPtr window;
 
     size_t currentPage = 0;
     size_t pageCount = 0;
@@ -54,4 +54,4 @@ private:
 
     std::function<void(std::unique_ptr<ExportParameters>)> callbackFun;
 };
-};  // namespace xoj::popup
+};  // namespace srb::popup

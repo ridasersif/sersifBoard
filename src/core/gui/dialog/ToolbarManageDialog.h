@@ -4,7 +4,7 @@
  * Toolbar edit dialog
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -49,12 +49,12 @@ private:
 
 private:
     ToolbarModel* tbModel;
-    xoj::util::GObjectSPtr<GtkListStore> model;
+    srb::util::GObjectSPtr<GtkListStore> model;
 
     GtkTreeView* tree;
     GtkWidget* copyButton;
     GtkWidget* deleteButton;
 
-    xoj::util::GtkWindowUPtr window;
+    srb::util::GtkWindowUPtr window;
     std::function<void()> callback;
 };

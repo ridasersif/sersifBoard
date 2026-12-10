@@ -23,18 +23,17 @@ struct WritingPreset {
     double drag;
     double mass;
     int smoothnessPct;
-    bool pressure;
 };
 
 constexpr std::array<WritingPreset, 4> WRITING_PRESETS = {{
-        {"Direct (Brut)", "0% latence • Suivi 1:1 instantané", StrokeStabilizer::AveragingMethod::NONE,
-         StrokeStabilizer::Preprocessor::NONE, 0.30, 0.60, 2, 0.25, 2.5, 0, true},
-        {"Écriture Douce ★", "Zéro lag (<4ms) • Lissage léger", StrokeStabilizer::AveragingMethod::VELOCITY_GAUSSIAN,
-         StrokeStabilizer::Preprocessor::NONE, 0.65, 0.80, 3, 0.30, 3.2, 22, true},
-        {"Calligraphie", "Plume souple • Courbes veloutées", StrokeStabilizer::AveragingMethod::VELOCITY_GAUSSIAN,
-         StrokeStabilizer::Preprocessor::INERTIA, 1.80, 1.00, 7, 0.42, 4.0, 68, true},
-        {"Maths & Schémas", "Traits nets • Réactivité immédiate", StrokeStabilizer::AveragingMethod::ARITHMETIC,
-         StrokeStabilizer::Preprocessor::NONE, 0.55, 0.70, 2, 0.28, 3.0, 16, true},
+        {"Direct (Raw)", "0% latency • Instant 1:1 tracking", StrokeStabilizer::AveragingMethod::NONE,
+         StrokeStabilizer::Preprocessor::NONE, 0.30, 0.60, 2, 0.25, 2.5, 0},
+        {"Smooth Writing", "Zero lag (<4ms) • Light smoothing", StrokeStabilizer::AveragingMethod::VELOCITY_GAUSSIAN,
+         StrokeStabilizer::Preprocessor::NONE, 0.65, 0.80, 3, 0.30, 3.2, 22},
+        {"Calligraphy", "Fluid nib • Flowing curves", StrokeStabilizer::AveragingMethod::VELOCITY_GAUSSIAN,
+         StrokeStabilizer::Preprocessor::INERTIA, 1.80, 1.00, 7, 0.42, 4.0, 68},
+        {"Math & Diagrams", "Crisp strokes • Immediate response", StrokeStabilizer::AveragingMethod::ARITHMETIC,
+         StrokeStabilizer::Preprocessor::NONE, 0.55, 0.70, 2, 0.28, 3.0, 16},
 }};
 
 int detectActivePreset(const Settings* s) {
@@ -101,30 +100,34 @@ GtkWidget* PenStylePopoverFactory::createPopover() const {
     GtkWidget* popover = gtk_popover_new();
     gtk_widget_set_name(popover, "sersifPenPopover");
 
-    GtkWidget* root = gtk_box_new(GTK_ORIENTATION_VERTICAL, 8);
+    GtkWidget* root = gtk_box_new(GTK_ORIENTATION_VERTICAL, 10);
     gtk_widget_add_css_class(root, "sersif-pop-root");
-    gtk_widget_set_size_request(root, 286, -1);
+    gtk_widget_set_size_request(root, 320, -1);
     gtk_popover_set_child(GTK_POPOVER(popover), root);
 
-    // 1. Type de trait (compact horizontal segmented bar)
-    GtkWidget* lineTitle = gtk_label_new("Type de trait");
+    // 1. Line Style (full-width sleek segmented toggle bar without radio bullets)
+    GtkWidget* lineTitle = gtk_label_new("Line Style");
     gtk_widget_set_halign(lineTitle, GTK_ALIGN_START);
     gtk_widget_add_css_class(lineTitle, "sersif-pop-section");
     gtk_box_append(GTK_BOX(root), lineTitle);
 
-    GtkWidget* lineRow = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 4);
+    GtkWidget* lineRow = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 6);
+    gtk_box_set_homogeneous(GTK_BOX(lineRow), TRUE);
     GtkRadioButton* group = nullptr;
     const char* actionName = Action_toString(Action::TOOL_PEN_LINE_STYLE);
     for (const auto& e: lineStyleEntries) {
         GtkWidget* btn = gtk_radio_button_new_from_widget(group);
         group = GTK_RADIO_BUTTON(btn);
+        gtk_toggle_button_set_mode(GTK_TOGGLE_BUTTON(btn), FALSE);
+        gtk_widget_set_hexpand(btn, TRUE);
         gtk_widget_add_css_class(btn, "sersif-pen-line-pill");
         gtk_widget_set_tooltip_text(btn, e.name.c_str());
-        xoj::util::gtk::setRadioButtonActionName(GTK_RADIO_BUTTON(btn), "win", actionName);
+        srb::util::gtk::setRadioButtonActionName(GTK_RADIO_BUTTON(btn), "win", actionName);
         gtk_actionable_set_action_target_value(GTK_ACTIONABLE(btn), e.target.get());
         if (!e.icon.empty()) {
-            gtk_button_set_child(GTK_BUTTON(btn),
-                                 gtk_image_new_from_icon_name(e.icon.c_str(), GTK_ICON_SIZE_MENU));
+            GtkWidget* img = gtk_image_new_from_icon_name(e.icon.c_str(), GTK_ICON_SIZE_LARGE_TOOLBAR);
+            gtk_image_set_pixel_size(GTK_IMAGE(img), 20);
+            gtk_button_set_child(GTK_BUTTON(btn), img);
         } else {
             gtk_button_set_label(GTK_BUTTON(btn), e.name.c_str());
         }
@@ -138,8 +141,8 @@ GtkWidget* PenStylePopoverFactory::createPopover() const {
 
     gtk_box_append(GTK_BOX(root), gtk_separator_new(GTK_ORIENTATION_HORIZONTAL));
 
-    // 2. Confort d'écriture & Lissage (Handwriting Studio Presets)
-    GtkWidget* comfortTitle = gtk_label_new("Confort d'écriture (Stylet)");
+    // 2. Stylus Writing Comfort & Smoothing
+    GtkWidget* comfortTitle = gtk_label_new("Stylus Writing Comfort");
     gtk_widget_set_halign(comfortTitle, GTK_ALIGN_START);
     gtk_widget_add_css_class(comfortTitle, "sersif-pop-section");
     gtk_box_append(GTK_BOX(root), comfortTitle);
@@ -154,8 +157,8 @@ GtkWidget* PenStylePopoverFactory::createPopover() const {
     gtk_widget_add_css_class(smoothValueLbl, "sersif-pop-badge");
 
     GtkWidget* grid = gtk_grid_new();
-    gtk_grid_set_row_spacing(GTK_GRID(grid), 5);
-    gtk_grid_set_column_spacing(GTK_GRID(grid), 5);
+    gtk_grid_set_row_spacing(GTK_GRID(grid), 6);
+    gtk_grid_set_column_spacing(GTK_GRID(grid), 6);
     gtk_grid_set_column_homogeneous(GTK_GRID(grid), true);
 
     const int activePreset = detectActivePreset(settings);
@@ -215,7 +218,6 @@ GtkWidget* PenStylePopoverFactory::createPopover() const {
                     st->settings->setStabilizerMass(p.mass);
                     st->settings->setStabilizerCuspDetection(true);
                     st->settings->setStabilizerFinalizeStroke(true);
-                    st->settings->setPressureSensitivity(p.pressure);
                     *(st->updating) = true;
                     gtk_range_set_value(GTK_RANGE(st->slider), p.smoothnessPct);
                     gtk_label_set_text(GTK_LABEL(st->valLbl), (std::to_string(p.smoothnessPct) + "%").c_str());
@@ -229,7 +231,7 @@ GtkWidget* PenStylePopoverFactory::createPopover() const {
 
     // 3. Smoothness intensity slider
     GtkWidget* smoothRow = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 8);
-    GtkWidget* smoothLbl = gtk_label_new("Lissage du tracé");
+    GtkWidget* smoothLbl = gtk_label_new("Stroke Smoothing");
     gtk_widget_add_css_class(smoothLbl, "sersif-pop-inline-lbl");
     gtk_widget_set_hexpand(smoothLbl, true);
     gtk_widget_set_halign(smoothLbl, GTK_ALIGN_START);
@@ -256,26 +258,6 @@ GtkWidget* PenStylePopoverFactory::createPopover() const {
                 applySmoothnessValue(sd->settings, pct);
             }),
             sdata, +[](gpointer data, GClosure*) { delete static_cast<SliderData*>(data); }, GConnectFlags(0));
-
-    // 4. Pressure sensitivity switch
-    GtkWidget* pressRow = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 8);
-    GtkWidget* pressLbl = gtk_label_new("Sensibilité à la pression");
-    gtk_widget_add_css_class(pressLbl, "sersif-pop-inline-lbl");
-    gtk_widget_set_hexpand(pressLbl, true);
-    gtk_widget_set_halign(pressLbl, GTK_ALIGN_START);
-    GtkWidget* pressSwitch = gtk_switch_new();
-    gtk_switch_set_active(GTK_SWITCH(pressSwitch), settings ? settings->isPressureSensitivity() : TRUE);
-    g_signal_connect_data(
-            pressSwitch, "notify::active",
-            G_CALLBACK(+[](GObject* sw, GParamSpec*, gpointer ptr) {
-                if (auto* s = static_cast<Settings*>(ptr)) {
-                    s->setPressureSensitivity(gtk_switch_get_active(GTK_SWITCH(sw)));
-                }
-            }),
-            settings, nullptr, GConnectFlags(0));
-    gtk_box_append(GTK_BOX(pressRow), pressLbl);
-    gtk_box_append(GTK_BOX(pressRow), pressSwitch);
-    gtk_box_append(GTK_BOX(root), pressRow);
 
     gtk_widget_show_all(root);
     return popover;

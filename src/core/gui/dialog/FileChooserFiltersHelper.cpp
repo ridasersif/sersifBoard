@@ -2,7 +2,7 @@
 
 #include "util/i18n.h"
 
-namespace xoj {
+namespace srb {
 void addFilterAllFiles(GtkFileChooser* fc) {
     GtkFileFilter* filter = gtk_file_filter_new();
     gtk_file_filter_set_name(filter, _("All files"));
@@ -14,11 +14,13 @@ void addFilterSupported(GtkFileChooser* fc) {
     GtkFileFilter* filter = gtk_file_filter_new();
     gtk_file_filter_set_name(filter, _("Supported files"));
 #ifndef _WIN32
+    gtk_file_filter_add_mime_type(filter, FileTypes::SRB.mimetype);
     gtk_file_filter_add_mime_type(filter, FileTypes::XOJ.mimetype);
     gtk_file_filter_add_mime_type(filter, FileTypes::XOPP.mimetype);
     gtk_file_filter_add_mime_type(filter, FileTypes::XOPT.mimetype);
     gtk_file_filter_add_mime_type(filter, FileTypes::PDF.mimetype);
 #else
+    gtk_file_filter_add_pattern(filter, (std::string("*.") + FileTypes::SRB.extension).c_str());
     gtk_file_filter_add_pattern(filter, (std::string("*.") + FileTypes::XOJ.extension).c_str());
     gtk_file_filter_add_pattern(filter, (std::string("*.") + FileTypes::XOPP.extension).c_str());
     gtk_file_filter_add_pattern(filter, (std::string("*.") + FileTypes::XOPT.extension).c_str());
@@ -57,4 +59,4 @@ void addFilterTex(GtkFileChooser* fc) {
 #endif
     gtk_file_chooser_add_filter(fc, filter);
 }
-};  // namespace xoj
+};  // namespace srb

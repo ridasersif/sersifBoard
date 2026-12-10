@@ -4,31 +4,31 @@
 
 #include "control/Control.h"
 #include "control/layer/LayerController.h"
-#include "gui/XournalView.h"
-#include "gui/XournalppCursor.h"
+#include "gui/BoardView.h"
+#include "gui/SersifCursor.h"
 #include "model/Document.h"
 #include "model/GeometryTool.h"
 #include "model/Stroke.h"
-#include "model/XojPage.h"
+#include "model/SrbPage.h"
 #include "undo/InsertUndoAction.h"
 
-using xoj::util::Rectangle;
+using srb::util::Rectangle;
 
 constexpr double MARK_SIZE = 2.;
 
-GeometryToolController::GeometryToolController(XojPageView* view, GeometryTool* geometryTool):
+GeometryToolController::GeometryToolController(SrbPageView* view, GeometryTool* geometryTool):
         view(view), geometryTool(geometryTool) {}
 
 GeometryToolController::~GeometryToolController() = default;
 
-void GeometryToolController::translate(const xoj::util::Point<double>& offset) {
+void GeometryToolController::translate(const srb::util::Point<double>& offset) {
     geometryTool->setOrigin(geometryTool->getOrigin() + offset);
     geometryTool->notify();
 }
 
-void GeometryToolController::rotate(double da, const xoj::util::Point<double>& center) {
+void GeometryToolController::rotate(double da, const srb::util::Point<double>& center) {
     const auto offset = geometryTool->getOrigin() - center;
-    geometryTool->setOrigin(center + xoj::util::Point<double>(offset.x * std::cos(da) - offset.y * std::sin(da),
+    geometryTool->setOrigin(center + srb::util::Point<double>(offset.x * std::cos(da) - offset.y * std::sin(da),
                                                               offset.x * std::sin(da) + offset.y * std::cos(da)));
     this->rotate(da);
 }
@@ -38,7 +38,7 @@ void GeometryToolController::rotate(double da) {
 }
 
 
-void GeometryToolController::scale(double f, const xoj::util::Point<double>& center) {
+void GeometryToolController::scale(double f, const srb::util::Point<double>& center) {
     geometryTool->setOrigin(center + (geometryTool->getOrigin() - center) * f);
     this->scale(f);
 }
@@ -49,7 +49,7 @@ void GeometryToolController::scale(double f) {
 
 
 void GeometryToolController::markOrigin() {
-    const auto control = view->getXournal()->getControl();
+    const auto control = view->getBoard()->getControl();
     const auto h = control->getToolHandler();
     auto cross = std::make_unique<Stroke>();
     cross->setWidth(h->getToolThickness(TOOL_PEN)[TOOL_SIZE_FINE]);
@@ -78,8 +78,8 @@ void GeometryToolController::markOrigin() {
 }
 
 void GeometryToolController::addStrokeToLayer() {
-    const auto xournal = view->getXournal();
-    const auto control = xournal->getControl();
+    const auto boardView = view->getBoard();
+    const auto control = boardView->getControl();
     const auto doc = control->getDocument();
     const auto page = view->getPage();
 
@@ -94,11 +94,11 @@ void GeometryToolController::addStrokeToLayer() {
     const Rectangle<double>& rect = ptr->getBoundingBox();
     view->rerenderRect(rect.x, rect.y, rect.width, rect.height);
     geometryTool->setStroke(nullptr);
-    xournal->getCursor()->updateCursor();
+    boardView->getCursor()->updateCursor();
 }
 
 void GeometryToolController::initializeStroke() {
-    const auto h = view->getXournal()->getControl()->getToolHandler();
+    const auto h = view->getBoard()->getControl()->getToolHandler();
     stroke = std::make_unique<Stroke>();
     geometryTool->setStroke(stroke.get());
     stroke->setWidth(h->getThickness());
@@ -123,4 +123,4 @@ void GeometryToolController::initializeStroke() {
 
 auto GeometryToolController::getPage() const -> const PageRef { return view->getPage(); }
 
-auto GeometryToolController::getView() const -> XojPageView* { return view; }
+auto GeometryToolController::getView() const -> SrbPageView* { return view; }

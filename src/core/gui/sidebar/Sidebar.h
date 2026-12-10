@@ -4,7 +4,7 @@
  * The Sidebar
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -80,9 +80,6 @@ public:
 
     GtkWidget* getActivityBar() const { return this->activityRail; }
     void onSidebarVisibilityChanged(bool visible);
-    void refreshGitStatusAsync();
-    void toggleGitSidebar();
-    void toggleExtensionsSidebar();
 
 public:
     // DocumentListener interface
@@ -135,12 +132,7 @@ private:
     GtkWidget* sidebarContents = nullptr;
     GtkWidget* activityRail = nullptr;
     GtkWidget* actExplorerBtn = nullptr;
-    GtkWidget* actGitBtn = nullptr;
-    GtkWidget* actGitBadge = nullptr;
     GtkWidget* actPagesBtn = nullptr;
-    GtkWidget* actExtBtn = nullptr;
-    size_t gitTabIdx{static_cast<size_t>(-1)};
-    size_t extTabIdx{static_cast<size_t>(-1)};
     size_t lastPagesTabIdx{1};
     bool sidebarPanelVisible = true;
     bool syncingActivityBtns = false;

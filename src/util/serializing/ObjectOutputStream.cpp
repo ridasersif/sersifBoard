@@ -4,12 +4,12 @@
 
 #include <cairo.h>  // for CAIRO_STATUS_SUCCESS
 
-#include "util/Assert.h"                      // for xoj_assert
+#include "util/Assert.h"                      // for srb_assert
 #include "util/serializing/ObjectEncoding.h"  // for ObjectEncoding
 #include "util/serializing/Serializable.h"    // for XML_VERSION_STR
 
 ObjectOutputStream::ObjectOutputStream(ObjectEncoding* encoder) {
-    xoj_assert(encoder != nullptr);
+    srb_assert(encoder != nullptr);
     this->encoder = encoder;
 
     writeString(XML_VERSION_STR);

@@ -5,15 +5,15 @@
 #include "util/i18n.h"
 #include "util/raii/GObjectSPtr.h"  // for WidgetSPtr
 
-static constexpr const char* ICON_NAME = "xopp-spacer";
+static constexpr const char* ICON_NAME = "srb-spacer";
 
 SpacerItem::SpacerItem(const char* id): AbstractToolItem(id, Category::SEPARATORS) {}
 
-auto SpacerItem::createItem(bool horizontal) -> xoj::util::WidgetSPtr {
+auto SpacerItem::createItem(bool horizontal) -> srb::util::WidgetSPtr {
     GtkToolItem* toolItem = gtk_separator_tool_item_new();
     gtk_separator_tool_item_set_draw(GTK_SEPARATOR_TOOL_ITEM(toolItem), false);
     gtk_tool_item_set_expand(toolItem, true);
-    return xoj::util::WidgetSPtr(GTK_WIDGET(toolItem), xoj::util::adopt);
+    return srb::util::WidgetSPtr(GTK_WIDGET(toolItem), srb::util::adopt);
 }
 
 auto SpacerItem::getToolDisplayName() const -> std::string { return _("Spacer"); }

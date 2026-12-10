@@ -2,14 +2,14 @@
 
 #include "util/Rectangle.h"  // for Rectangle
 
-using namespace xoj::view;
+using namespace srb::view;
 
 ImageSizeSelection::ImageSizeSelection(double x, double y):
         startX(x),
         startY(y),
         endX(x),
         endY(y),
-        viewPool(std::make_shared<xoj::util::DispatchPool<ImageSizeSelectionView>>()) {}
+        viewPool(std::make_shared<srb::util::DispatchPool<ImageSizeSelectionView>>()) {}
 
 void ImageSizeSelection::updatePosition(double x, double y) {
     Range old(startX, startY);
@@ -18,10 +18,10 @@ void ImageSizeSelection::updatePosition(double x, double y) {
     this->endX = x;
     this->endY = y;
 
-    this->viewPool->dispatch(xoj::view::ImageSizeSelectionView::FLAG_DIRTY_REGION, old);
+    this->viewPool->dispatch(srb::view::ImageSizeSelectionView::FLAG_DIRTY_REGION, old);
 }
 
-auto ImageSizeSelection::getSelectedSpace() const -> xoj::util::Rectangle<double> {
+auto ImageSizeSelection::getSelectedSpace() const -> srb::util::Rectangle<double> {
     const double width = this->startX < this->endX ? this->endX - this->startX : this->startX - this->endX;
     const double height = this->startY < this->endY ? this->endY - this->startY : this->startY - this->endY;
     const double x = this->startX < this->endX ? this->startX : this->endX;
@@ -32,5 +32,5 @@ auto ImageSizeSelection::getSelectedSpace() const -> xoj::util::Rectangle<double
 void ImageSizeSelection::finalize() {
     Range box(startX, startY);
     box.addPoint(endX, endY);
-    this->viewPool->dispatchAndClear(xoj::view::ImageSizeSelectionView::FINALIZATION_REQUEST, box);
+    this->viewPool->dispatchAndClear(srb::view::ImageSizeSelectionView::FINALIZATION_REQUEST, box);
 }

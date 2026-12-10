@@ -1,18 +1,54 @@
 #include "ColorIcon.h"
 
-#include <cmath>  // for M_PI
+#include <algorithm>  // for clamp
+#include <cmath>      // for M_PI, atan2, fabs, fmod, hypot
+#include <cstdint>    // for uint32_t, uint8_t
 
 #include "util/raii/CairoWrappers.h"
 #include "util/raii/GObjectSPtr.h"
 
 namespace ColorIcon {
 namespace {
+void hsvToRgb(double hDeg, double s, double v, double& outR, double& outG, double& outB) {
+    const double h = std::fmod(std::fmod(hDeg, 360.0) + 360.0, 360.0) / 60.0;
+    const double c = v * s;
+    const double x = c * (1.0 - std::fabs(std::fmod(h, 2.0) - 1.0));
+    const double m = v - c;
+
+    double r = 0.0;
+    double g = 0.0;
+    double b = 0.0;
+    if (h < 1.0) {
+        r = c;
+        g = x;
+    } else if (h < 2.0) {
+        r = x;
+        g = c;
+    } else if (h < 3.0) {
+        g = c;
+        b = x;
+    } else if (h < 4.0) {
+        g = x;
+        b = c;
+    } else if (h < 5.0) {
+        r = x;
+        b = c;
+    } else {
+        r = c;
+        b = x;
+    }
+    outR = r + m;
+    outG = g + m;
+    outB = b + m;
+}
+}  // namespace
+namespace {
 auto drawColorSurface(Color color, int size, int scale, bool circle, std::optional<Color> secondaryColor)
-        -> xoj::util::CairoSurfaceSPtr {
-    xoj::util::CairoSurfaceSPtr buf(cairo_image_surface_create(CAIRO_FORMAT_ARGB32, size * scale, size * scale),
-                                    xoj::util::adopt);
+        -> srb::util::CairoSurfaceSPtr {
+    srb::util::CairoSurfaceSPtr buf(cairo_image_surface_create(CAIRO_FORMAT_ARGB32, size * scale, size * scale),
+                                    srb::util::adopt);
     cairo_surface_set_device_scale(buf.get(), scale, scale);
-    xoj::util::CairoSPtr cr(cairo_create(buf.get()), xoj::util::adopt);
+    srb::util::CairoSPtr cr(cairo_create(buf.get()), srb::util::adopt);
 
     Util::cairo_set_source_rgbi(cr.get(), color, 1);
 
@@ -66,59 +102,74 @@ auto newGtkImage(Color color, int size, bool circle, std::optional<Color> second
 }
 
 /**
- * Create a sleek 4-sector chromatic wheel GtkImage matching modern board palettes
+ * Create a smooth, vivid full-spectrum rainbow color wheel GtkImage
  */
 auto newColorWheelGtkImage(Color activeColor, int size) -> GtkWidget* {
     constexpr int SCALE = 2;
-    xoj::util::CairoSurfaceSPtr buf(cairo_image_surface_create(CAIRO_FORMAT_ARGB32, size * SCALE, size * SCALE),
-                                    xoj::util::adopt);
-    cairo_surface_set_device_scale(buf.get(), SCALE, SCALE);
-    xoj::util::CairoSPtr cr(cairo_create(buf.get()), xoj::util::adopt);
+    const int pxSize = size * SCALE;
+    srb::util::CairoSurfaceSPtr buf(cairo_image_surface_create(CAIRO_FORMAT_ARGB32, pxSize, pxSize),
+                                    srb::util::adopt);
+    cairo_surface_flush(buf.get());
 
+    unsigned char* data = cairo_image_surface_get_data(buf.get());
+    const int stride = cairo_image_surface_get_stride(buf.get());
+    const double pxCenter = 0.5 * pxSize;
+    const double pxRadius = (0.5 * size - 1.0) * SCALE;
+
+    for (int y = 0; y < pxSize; ++y) {
+        auto* row = reinterpret_cast<uint32_t*>(data + y * stride);
+        for (int x = 0; x < pxSize; ++x) {
+            const double dx = (x + 0.5) - pxCenter;
+            const double dy = (y + 0.5) - pxCenter;
+            const double dist = std::hypot(dx, dy);
+            const double cov = std::clamp(pxRadius + 0.5 - dist, 0.0, 1.0);
+            if (cov <= 0.0) {
+                row[x] = 0U;
+                continue;
+            }
+            const double normR = std::clamp(dist / pxRadius, 0.0, 1.0);
+            const double angleDeg = std::atan2(dy, dx) * (180.0 / M_PI);
+            // Smooth full-spectrum rainbow matching mockup COLOR_SELECT
+            const double hueDeg = std::fmod(angleDeg + 450.0, 360.0);
+            const double sat = std::clamp(0.18 + 0.82 * std::pow(normR, 0.72), 0.0, 1.0);
+            double r = 1.0;
+            double g = 1.0;
+            double b = 1.0;
+            hsvToRgb(hueDeg, sat, 1.0, r, g, b);
+
+            const auto a8 = static_cast<uint8_t>(std::lround(cov * 255.0));
+            const auto r8 = static_cast<uint8_t>(std::lround(r * cov * 255.0));
+            const auto g8 = static_cast<uint8_t>(std::lround(g * cov * 255.0));
+            const auto b8 = static_cast<uint8_t>(std::lround(b * cov * 255.0));
+            row[x] = (static_cast<uint32_t>(a8) << 24) | (static_cast<uint32_t>(r8) << 16) |
+                     (static_cast<uint32_t>(g8) << 8) | static_cast<uint32_t>(b8);
+        }
+    }
+    cairo_surface_mark_dirty(buf.get());
+    cairo_surface_set_device_scale(buf.get(), SCALE, SCALE);
+
+    srb::util::CairoSPtr cr(cairo_create(buf.get()), srb::util::adopt);
     const double cx = 0.5 * size;
     const double cy = 0.5 * size;
     const double r = cx - 1.0;
 
-    // 4 vivid chromatic petals (top-right orange/coral, bottom-right violet/magenta, bottom-left cyan, top-left lime)
-    struct Sector {
-        double a0;
-        double a1;
-        double red;
-        double green;
-        double blue;
-    };
-    const Sector sectors[] = {
-            {-M_PI * 0.5 + 0.08, 0.0 - 0.08, 0.97, 0.49, 0.24},         // Top-Right Coral Orange
-            {0.0 + 0.08, M_PI * 0.5 - 0.08, 0.80, 0.28, 0.86},          // Bottom-Right Violet Magenta
-            {M_PI * 0.5 + 0.08, M_PI - 0.08, 0.27, 0.75, 0.88},         // Bottom-Left Sky Cyan
-            {M_PI + 0.08, M_PI * 1.5 - 0.08, 0.55, 0.80, 0.26},         // Top-Left Fresh Lime
-    };
-
-    for (const auto& s: sectors) {
-        cairo_move_to(cr.get(), cx, cy);
-        cairo_arc(cr.get(), cx, cy, r, s.a0, s.a1);
-        cairo_close_path(cr.get());
-        cairo_set_source_rgb(cr.get(), s.red, s.green, s.blue);
-        cairo_fill(cr.get());
-    }
-
-    // Crisp white 4-point star separator lines in center
-    cairo_set_source_rgba(cr.get(), 1.0, 1.0, 1.0, 0.96);
-    cairo_set_line_width(cr.get(), 1.5);
-    cairo_move_to(cr.get(), cx - r, cy);
-    cairo_line_to(cr.get(), cx + r, cy);
-    cairo_move_to(cr.get(), cx, cy - r);
-    cairo_line_to(cr.get(), cx, cy + r);
+    // Crisp subtle white outer rim so rainbow wheel pops cleanly on all 6 themes
+    cairo_arc(cr.get(), cx, cy, r - 0.35, 0, 2 * M_PI);
+    cairo_set_source_rgba(cr.get(), 1.0, 1.0, 1.0, 0.85);
+    cairo_set_line_width(cr.get(), 0.9);
     cairo_stroke(cr.get());
 
-    // Center diamond / dot reflecting custom selection subtly
-    cairo_arc(cr.get(), cx, cy, r * 0.26, 0, 2 * M_PI);
-    cairo_set_source_rgb(cr.get(), 1.0, 1.0, 1.0);
+    // Center indicator dot reflecting activeColor inside crisp white halo
+    cairo_arc(cr.get(), cx, cy, r * 0.30, 0, 2 * M_PI);
+    cairo_set_source_rgba(cr.get(), 1.0, 1.0, 1.0, 0.96);
     cairo_fill(cr.get());
 
-    cairo_arc(cr.get(), cx, cy, r * 0.14, 0, 2 * M_PI);
-    Util::cairo_set_source_rgbi(cr.get(), activeColor, 0.92);
-    cairo_fill(cr.get());
+    cairo_arc(cr.get(), cx, cy, r * 0.19, 0, 2 * M_PI);
+    Util::cairo_set_source_rgbi(cr.get(), activeColor, 1.0);
+    cairo_fill_preserve(cr.get());
+    cairo_set_source_rgba(cr.get(), 0.06, 0.09, 0.16, 0.25);
+    cairo_set_line_width(cr.get(), 0.5);
+    cairo_stroke(cr.get());
 
     GtkWidget* w = gtk_image_new_from_surface(buf.get());
     gtk_widget_show(w);
@@ -129,9 +180,9 @@ auto newColorWheelGtkImage(Color activeColor, int size) -> GtkWidget* {
  * Create a new GdkPixbuf* with preview color
  */
 auto newGdkPixbuf(Color color, int size, bool circle, std::optional<Color> secondaryColor)
-        -> xoj::util::GObjectSPtr<GdkPixbuf> {
+        -> srb::util::GObjectSPtr<GdkPixbuf> {
     auto buf = drawColorSurface(color, size, 1, circle, secondaryColor);
-    return xoj::util::GObjectSPtr<GdkPixbuf>(gdk_pixbuf_get_from_surface(buf.get(), 0, 0, size, size),
-                                             xoj::util::adopt);
+    return srb::util::GObjectSPtr<GdkPixbuf>(gdk_pixbuf_get_from_surface(buf.get(), 0, 0, size, size),
+                                             srb::util::adopt);
 }
 };  // namespace ColorIcon

@@ -9,7 +9,7 @@
 #include "control/actions/ActionDatabase.h"
 #include "enums/Action.enum.h"
 #include "gui/MainWindow.h"
-#include "gui/XournalView.h"
+#include "gui/BoardView.h"
 #include "model/Document.h"
 #include "util/Rectangle.h"
 #include "util/Util.h"
@@ -25,8 +25,8 @@ NavigationHistory::NavState NavigationHistory::captureState() const {
         return state;
     }
 
-    auto* xournal = win->getXournal();
-    if (!xournal) {
+    auto* boardView = win->getBoard();
+    if (!boardView) {
         return state;
     }
 
@@ -42,7 +42,7 @@ NavigationHistory::NavState NavigationHistory::captureState() const {
         return state;
     }
 
-    std::unique_ptr<xoj::util::Rectangle<double>> visibleRect(xournal->getVisibleRect(pageNo));
+    std::unique_ptr<srb::util::Rectangle<double>> visibleRect(boardView->getVisibleRect(pageNo));
     if (visibleRect) {
         state.rect = *visibleRect;
     }

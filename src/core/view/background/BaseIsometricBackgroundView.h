@@ -4,7 +4,7 @@
  * Base class for isometric backgrounds
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -19,7 +19,7 @@
 
 class BackgroundConfig;
 
-namespace xoj::view {
+namespace srb::view {
 class BaseIsometricBackgroundView: public OneColorBackgroundView {
 public:
     BaseIsometricBackgroundView(double pageWidth, double pageHeight, Color backgroundColor,
@@ -35,7 +35,7 @@ protected:
 protected:
     double triangleSize = 14.17;  // 5mm
 
-    constexpr static Color DEFAULT_LINE_COLOR = Colors::xopp_silver;
-    constexpr static Color ALT_DEFAULT_LINE_COLOR = Colors::xopp_darkslategray;
+    constexpr static Color DEFAULT_LINE_COLOR = Colors::srb_silver;
+    constexpr static Color ALT_DEFAULT_LINE_COLOR = Colors::srb_darkslategray;
 };
-};  // namespace xoj::view
+};  // namespace srb::view

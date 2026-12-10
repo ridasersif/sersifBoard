@@ -9,29 +9,29 @@
 #include "util/Assert.h"
 #include "util/raii/GVariantSPtr.h"
 
-namespace xoj::util::gtk {
+namespace srb::util::gtk {
 
 static GAction* findAction(GtkActionable* w) {
     const char* name = gtk_actionable_get_action_name(w);
     if (!name) {
-        g_warning("xoj::util::gtk::findAction: No action name set");
+        g_warning("srb::util::gtk::findAction: No action name set");
         return nullptr;
     }
     std::string_view namesv = name;
     size_t dotpos = namesv.find(".");
     if (dotpos == std::string_view::npos) {
-        g_warning("xoj::util::gtk::findAction: Action name is not of the form \"namespace.name\": %s", name);
+        g_warning("srb::util::gtk::findAction: Action name is not of the form \"namespace.name\": %s", name);
         return nullptr;
     }
     std::string groupname(namesv.substr(0, dotpos));
     GActionGroup* win = gtk_widget_get_action_group(GTK_WIDGET(w), groupname.c_str());
     if (!win) {
         // Most likely the widget just got removed from the toplevel
-        g_debug("xoj::util::gtk::findAction: could not find action group \"%s\"", groupname.data());
+        g_debug("srb::util::gtk::findAction: could not find action group \"%s\"", groupname.data());
         return nullptr;
     }
     if (!G_IS_ACTION_MAP(win)) {
-        g_warning("xoj::util::gtk::findAction: GActionGroup is not a GActionMap");
+        g_warning("srb::util::gtk::findAction: GActionGroup is not a GActionMap");
         return nullptr;
     }
     auto shortname = namesv.substr(dotpos + 1);
@@ -52,7 +52,7 @@ void setToggleButtonUnreleasable(GtkToggleButton* btn) {
 
                          g_signal_connect_object(
                                  btn, "toggled", G_CALLBACK(+[](GtkToggleButton* btn, gpointer a) {
-                                     xoj::util::GVariantSPtr state(g_action_get_state(G_ACTION(a)), xoj::util::adopt);
+                                     srb::util::GVariantSPtr state(g_action_get_state(G_ACTION(a)), srb::util::adopt);
                                      GVariant* target = gtk_actionable_get_action_target_value(GTK_ACTIONABLE(btn));
                                      if (bool active = g_variant_equal(state.get(), target);
                                          active && !gtk_toggle_button_get_active(btn)) {
@@ -120,7 +120,7 @@ void setRadioButtonActionName(GtkRadioButton* btn, const char* actionNamespace, 
                     g_warning("Could not find action group \"%s\"", data->actionNamespace.c_str());
                     return;
                 }
-                xoj_assert(G_IS_ACTION_MAP(win));
+                srb_assert(G_IS_ACTION_MAP(win));
                 auto* action = g_action_map_lookup_action(G_ACTION_MAP(win), data->actionName.c_str());
                 if (!action) {
                     g_warning("Could not find action \"win.%s\"", data->actionName.c_str());
@@ -131,12 +131,12 @@ void setRadioButtonActionName(GtkRadioButton* btn, const char* actionNamespace, 
                     // btn owns the return GVariant of gtk_actionable_get_action_target_value()
                     GVariant* target = gtk_actionable_get_action_target_value(GTK_ACTIONABLE(btn));
                     // action does not own the return GVariant and it is not floating either!
-                    xoj::util::GVariantSPtr state(g_action_get_state(G_ACTION(action)), xoj::util::adopt);
+                    srb::util::GVariantSPtr state(g_action_get_state(G_ACTION(action)), srb::util::adopt);
                     gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(btn), g_variant_equal(target, state.get()));
                 }
 
                 static auto toggledCallback = +[](GtkToggleButton* btn, gpointer action) {
-                    xoj_assert(gtk_actionable_get_action_target_value(GTK_ACTIONABLE(btn)));
+                    srb_assert(gtk_actionable_get_action_target_value(GTK_ACTIONABLE(btn)));
                     if (gtk_toggle_button_get_active(btn)) {
                         g_action_change_state(G_ACTION(action),
                                               gtk_actionable_get_action_target_value(GTK_ACTIONABLE(btn)));
@@ -149,9 +149,9 @@ void setRadioButtonActionName(GtkRadioButton* btn, const char* actionNamespace, 
                             // btn owns the return GVariant of gtk_actionable_get_action_target_value()
                             GVariant* target = gtk_actionable_get_action_target_value(GTK_ACTIONABLE(btn));
                             // action does not own the return GVariant and it is not floating either!
-                            xoj::util::GVariantSPtr state(g_action_get_state(G_ACTION(action)), xoj::util::adopt);
-                            xoj_assert(target);
-                            xoj_assert(state);
+                            srb::util::GVariantSPtr state(g_action_get_state(G_ACTION(action)), srb::util::adopt);
+                            srb_assert(target);
+                            srb_assert(state);
                             if (g_variant_equal(target, state.get()) &&
                                 !gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(btn))) {
                                 g_signal_handlers_block_by_func(btn, (gpointer)toggledCallback, action);
@@ -180,4 +180,4 @@ void fixActionableInitialSensitivity(GtkActionable* w) {
 }
 
 #endif
-};  // namespace xoj::util::gtk
+};  // namespace srb::util::gtk

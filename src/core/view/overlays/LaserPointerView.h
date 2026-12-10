@@ -4,7 +4,7 @@
  * View active Laser pointer strokes
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -25,11 +25,11 @@ class ZoomControl;
 class LaserPointerHandler;
 class StrokeHandler;
 
-namespace xoj::view {
+namespace srb::view {
 class Repaintable;
 class StrokeToolView;
 
-class LaserPointerView final: public OverlayView, public xoj::util::Listener<LaserPointerView> {
+class LaserPointerView final: public OverlayView, public srb::util::Listener<LaserPointerView> {
 
 public:
     LaserPointerView(const LaserPointerHandler* handler, Repaintable* parent);
@@ -80,4 +80,4 @@ private:
     uint8_t alpha = 255;  ///< for fadeout
     Range extents;        ///< for fadeout repaints
 };
-};  // namespace xoj::view
+};  // namespace srb::view

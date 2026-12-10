@@ -4,7 +4,7 @@
  * Dialog to configure page template for new pages
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -23,7 +23,7 @@ class Settings;
 class ToolMenuHandler;
 class PageTypeSelectionPopoverGridOnly;
 
-namespace xoj::popup {
+namespace srb::popup {
 class PageTemplateDialog final {
 public:
     PageTemplateDialog(GladeSearchpath* gladeSearchPath, Settings* settings, ToolMenuHandler* toolmenu,
@@ -54,7 +54,7 @@ private:
 
 private:
     GladeSearchpath* gladeSearchPath;  // For opening subdialogs as needed
-    xoj::util::GtkWindowUPtr window;
+    srb::util::GtkWindowUPtr window;
 
     Settings* settings;
     ToolMenuHandler* toolMenuHandler;
@@ -77,4 +77,4 @@ private:
     GtkToggleButton* copyLastPageButton;
     GtkToggleButton* copyLastPageSizeButton;
 };
-};  // namespace xoj::popup
+};  // namespace srb::popup

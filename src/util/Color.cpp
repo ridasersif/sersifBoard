@@ -4,7 +4,7 @@
 #include <iomanip>    // for operator<<, setfill, setw
 #include <sstream>    // for operator<<, stringstream, basic_ostream, char_t...
 
-#include "util/Assert.h"  // for xoj_assert
+#include "util/Assert.h"  // for srb_assert
 #include "util/serdesstream.h"  // for serdes_stream
 
 float Util::as_grayscale_color(Color color) {

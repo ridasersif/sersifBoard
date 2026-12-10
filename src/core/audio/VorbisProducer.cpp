@@ -15,7 +15,7 @@
 #include "audio/SNDFileCpp.h"  // for make_snd_file, xoj
 #include "util/StringUtils.h"
 
-using namespace xoj;
+using namespace srb;
 
 constexpr auto sample_buffer_size = size_t{16384U};
 

@@ -14,20 +14,20 @@
 #include "control/settings/Settings.h"            // for Settings
 #include "gui/Builder.h"                          // for Builder
 #include "gui/dialog/FileChooserFiltersHelper.h"  // for addFilterXopt
-#include "gui/dialog/XojOpenDlg.h"                // for XojOpenDlg
+#include "gui/dialog/SrbOpenDlg.h"                // for SrbOpenDlg
 #include "gui/menus/popoverMenus/PageTypeSelectionPopoverGridOnly.h"
 #include "gui/toolbarMenubar/ToolMenuHandler.h"
-#include "model/FormatDefinitions.h"  // for FormatUnits, XOJ_UNITS
+#include "model/FormatDefinitions.h"  // for FormatUnits, SRB_UNITS
 #include "model/PageType.h"           // for PageType
 #include "util/Color.h"               // for GdkRGBA_to_argb, rgb_t...
 #include "util/PathUtil.h"            // for fromGFile, readString
 #include "util/PopupWindowWrapper.h"  // for PopupWindowWrapper
-#include "util/XojMsgBox.h"           // for XojMsgBox
+#include "util/SrbMsgBox.h"           // for SrbMsgBox
 #include "util/i18n.h"                // for _
 #include "util/serdesstream.h"        // for serdes_stream
 
 #include "FormatDialog.h"  // for FormatDialog
-#include "XojSaveDlg.h"
+#include "SrbSaveDlg.h"
 #include "filesystem.h"  // for path
 
 class GladeSearchpath;
@@ -35,7 +35,7 @@ class GladeSearchpath;
 constexpr auto UI_FILE = "pageTemplate.glade";
 constexpr auto UI_DIALOG_NAME = "templateDialog";
 
-using namespace xoj::popup;
+using namespace srb::popup;
 
 PageTemplateDialog::PageTemplateDialog(GladeSearchpath* gladeSearchPath, Settings* settings, ToolMenuHandler* toolmenu,
                                        PageTypeHandler* types):
@@ -132,13 +132,13 @@ void PageTemplateDialog::saveToFile() {
             out << parent->model.toString();
         }
     };
-    auto popup = xoj::popup::PopupWindowWrapper<SaveExportDialog>(settings, std::move(saveFilename), _("Save File"),
-                                                                  _("Save"), xoj::FileTypes::XOPT, std::move(callback));
+    auto popup = srb::popup::PopupWindowWrapper<SaveExportDialog>(settings, std::move(saveFilename), _("Save File"),
+                                                                  _("Save"), srb::FileTypes::XOPT, std::move(callback));
     popup.showNative(GTK_WINDOW(this->getWindow()));
 }
 
 void PageTemplateDialog::loadFromFile() {
-    xoj::OpenDlg::showOpenTemplateDialog(this->getWindow(), settings, [this](fs::path path) {
+    srb::OpenDlg::showOpenTemplateDialog(this->getWindow(), settings, [this](fs::path path) {
         auto contents = Util::readString(path);
         if (!contents.has_value()) {
             return;
@@ -150,7 +150,7 @@ void PageTemplateDialog::loadFromFile() {
 }
 
 void PageTemplateDialog::updatePageSize() {
-    const FormatUnits* formatUnit = &XOJ_UNITS[settings->getSizeUnitIndex()];
+    const FormatUnits* formatUnit = &SRB_UNITS[settings->getSizeUnitIndex()];
 
     char buffer[64];
     sprintf(buffer, "%0.2lf", model.getPageWidth() / formatUnit->scale);
@@ -166,7 +166,7 @@ void PageTemplateDialog::updatePageSize() {
 }
 
 void PageTemplateDialog::showPageSizeDialog() {
-    auto popup = xoj::popup::PopupWindowWrapper<xoj::popup::FormatDialog>(gladeSearchPath, settings,
+    auto popup = srb::popup::PopupWindowWrapper<srb::popup::FormatDialog>(gladeSearchPath, settings,
                                                                           model.getPageWidth(), model.getPageHeight(),
                                                                           [dlg = this](double width, double height) {
                                                                               dlg->model.setPageWidth(width);

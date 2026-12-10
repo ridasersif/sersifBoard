@@ -5,7 +5,7 @@
  * Such a view is not allowed to modify the pointed objects.
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -17,7 +17,7 @@
 
 #include "util/safe_casts.h"
 
-namespace xoj::util {
+namespace srb::util {
 /**
  * template class for wrapping a base iterator into an iterator for a view
  *
@@ -74,4 +74,4 @@ public:
 
     base_it it;
 };
-}  // namespace xoj::util
+}  // namespace srb::util

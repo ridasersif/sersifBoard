@@ -5,7 +5,7 @@
 #include "control/Control.h"   // for Control
 #include "control/jobs/Job.h"  // for JOB_TYPE_BLOCKING, JobType
 #include "gui/MainWindow.h"    // for MainWindow
-#include "gui/XournalView.h"   // for XournalView
+#include "gui/BoardView.h"   // for BoardView
 #include "util/Util.h"         // for execInUiThread
 #include "util/glib_casts.h"   // for wrap_for_once_v
 
@@ -18,7 +18,7 @@ void BlockingJob::execute() {
 
     Util::execInUiThread([control = this->control]() {
         control->unblock();
-        control->getWindow()->getXournal()->requestFocus();
+        control->getWindow()->getBoard()->requestFocus();
     });
 }
 

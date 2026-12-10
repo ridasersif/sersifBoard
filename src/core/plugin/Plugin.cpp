@@ -7,9 +7,9 @@
 #include <glib-object.h>  // for G_CALLBACK, g_signal_connect
 #include <glib.h>         // for g_key_file_free, g_warning, g_free
 
-#include "util/Assert.h"     // for xoj_assert
+#include "util/Assert.h"     // for srb_assert
 #include "util/PathUtil.h"   // for toGFilename
-#include "util/XojMsgBox.h"  // for XojMsgBox
+#include "util/SrbMsgBox.h"  // for SrbMsgBox
 
 #include "config-features.h"  // for ENABLE_PLUGINS
 
@@ -19,7 +19,6 @@
 
 #include "gui/toolbarMenubar/PluginPlaceholderLabel.h"  // for the PlaceholderLabel Plugin
 #include "gui/toolbarMenubar/ToolMenuHandler.h"         // for ToolMenuHandler
-#include "service/SmartInkService.h"                    // for SmartInkService::registerFontDirectory
 #include "util/i18n.h"                                  // for _
 #include "util/raii/GObjectSPtr.h"
 
@@ -45,7 +44,7 @@ Plugin::Plugin(Control* control, std::string name, fs::path path):
 }
 
 auto Plugin::getPluginFromLua(lua_State* lua) -> Plugin* {
-    lua_getfield(lua, LUA_REGISTRYINDEX, "Xournalpp_Plugin");
+    lua_getfield(lua, LUA_REGISTRYINDEX, "SersifBoard_Plugin");
 
     if (lua_islightuserdata(lua, -1)) {
         auto* data = static_cast<Plugin*>(lua_touserdata(lua, -1));
@@ -87,9 +86,9 @@ size_t Plugin::populateMenuSection(GtkApplicationWindow* win, size_t startId) {
 
     // The menu should never be populated twice.
     // If this assert ever fails, do not recreate the GSimpleAction's below
-    xoj_assert(!menuSection);
+    srb_assert(!menuSection);
 
-    this->menuSection.reset(g_menu_new(), xoj::util::adopt);
+    this->menuSection.reset(g_menu_new(), srb::util::adopt);
 
     // Non-owning map from parent path to submenu GMenu
     std::map<std::string, GMenu*> submenuMap;
@@ -137,8 +136,8 @@ size_t Plugin::populateMenuSection(GtkApplicationWindow* win, size_t startId) {
 
         GMenu* parentMenu = self(self, parentPrefix);
         GMenu* submenu = g_menu_new();
-        xoj::util::GObjectSPtr<GMenuItem> item(g_menu_item_new_submenu(segment.c_str(), G_MENU_MODEL(submenu)),
-                                               xoj::util::adopt);
+        srb::util::GObjectSPtr<GMenuItem> item(g_menu_item_new_submenu(segment.c_str(), G_MENU_MODEL(submenu)),
+                                               srb::util::adopt);
         g_menu_append_item(parentMenu, item.get());
         submenuMap[parentPath] = submenu;
         return submenu;
@@ -149,10 +148,10 @@ size_t Plugin::populateMenuSection(GtkApplicationWindow* win, size_t startId) {
 
         std::string actionName = G_ACTION_NAME_PREFIX;
         actionName += std::to_string(startId++);
-        m.action.reset(g_simple_action_new(actionName.c_str(), nullptr), xoj::util::adopt);
+        m.action.reset(g_simple_action_new(actionName.c_str(), nullptr), srb::util::adopt);
 
         actionName = "win." + actionName;
-        xoj::util::GObjectSPtr<GMenuItem> entry(g_menu_item_new(m.label.c_str(), actionName.c_str()), xoj::util::adopt);
+        srb::util::GObjectSPtr<GMenuItem> entry(g_menu_item_new(m.label.c_str(), actionName.c_str()), srb::util::adopt);
 
         g_menu_append_item(parentMenu, entry.get());
 
@@ -229,7 +228,7 @@ void Plugin::loadIni() {
     LOAD_FROM_INI(version, "about", "version");
     LOAD_FROM_INI(description, "about", "description");
 
-    if (version == "<xournalpp>") {
+    if (version == "<sersif-board>" || version == "<xournalpp>") {
         version = PROJECT_VERSION;
     }
 
@@ -246,7 +245,7 @@ void Plugin::loadIni() {
     this->valid = true;
 }
 
-void Plugin::registerXournalppLibs(lua_State* luaPtr) {
+void Plugin::registerBoardLibs(lua_State* luaPtr) {
     for (auto const& lib: loadedlibs) {
         luaL_requiref(luaPtr, lib.name, lib.func, 1);
         // remove lib
@@ -308,7 +307,7 @@ void Plugin::loadScript() {
     int status = luaL_loadfile(lua.get(), luafile.string().c_str());
     if (status != LUA_OK) {
         const char* errMsg = lua_tostring(lua.get(), -1);
-        XojMsgBox::showPluginMessage(name, errMsg, true);
+        SrbMsgBox::showPluginMessage(name, errMsg, true);
 
         // Error out if file can't be read
         g_warning("Could not load plugin Lua file. Error: \"%s\", error code: %d (syntax error: %s)", errMsg, status, status == LUA_ERRSYNTAX ? "true" : "false");
@@ -318,17 +317,16 @@ void Plugin::loadScript() {
 
     // Register Plugin object to Lua instance
     lua_pushlightuserdata(lua.get(), this);
-    lua_setfield(lua.get(), LUA_REGISTRYINDEX, "Xournalpp_Plugin");
+    lua_setfield(lua.get(), LUA_REGISTRYINDEX, "SersifBoard_Plugin");
 
-    registerXournalppLibs(lua.get());
+    registerBoardLibs(lua.get());
 
     addPluginToLuaPath();
-    sersif::service::SmartInkService::registerFontDirectory(this->path / "fonts");
 
     // Run the loaded Lua script
     if (lua_pcall(lua.get(), 0, 0, 0) != LUA_OK) {
         const char* errMsg = lua_tostring(lua.get(), -1);
-        XojMsgBox::showPluginMessage(name, errMsg, true);
+        SrbMsgBox::showPluginMessage(name, errMsg, true);
 
         g_warning("Could not run plugin Lua file: \"%s\", error: \"%s\"", char_cast(luafile.u8string().c_str()),
                   errMsg);
@@ -350,7 +348,7 @@ auto Plugin::callFunction(const std::string& fnc, ptrdiff_t mode) -> bool {
     // Run the function
     if (lua_pcall(lua.get(), numArgs, 0, 0)) {
         const char* errMsg = lua_tostring(lua.get(), -1);
-        XojMsgBox::showPluginMessage(name, errMsg, true);
+        SrbMsgBox::showPluginMessage(name, errMsg, true);
 
         g_warning("Error in Plugin: \"%s\", error: \"%s\"", name.c_str(), errMsg);
         return false;
@@ -367,7 +365,7 @@ auto Plugin::callFunction(const std::string& fnc, const char* s) -> bool {
     // Run the function
     if (lua_pcall(lua.get(), 1, 0, 0)) {
         const char* errMsg = lua_tostring(lua.get(), -1);
-        XojMsgBox::showPluginMessage(name, errMsg, true);
+        SrbMsgBox::showPluginMessage(name, errMsg, true);
 
         g_warning("Error in Plugin: \"%s\", error: \"%s\"", name.c_str(), errMsg);
         return false;

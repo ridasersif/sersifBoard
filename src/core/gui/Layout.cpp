@@ -12,36 +12,36 @@
 #include "control/Control.h"            // for Control
 #include "control/settings/Settings.h"  // for Settings
 #include "gui/LayoutMapper.h"           // for LayoutMapper, GridPosition
-#include "gui/PageView.h"               // for XojPageView
+#include "gui/PageView.h"               // for SrbPageView
 #include "gui/scroll/ScrollHandling.h"  // for ScrollHandling
 #include "model/Document.h"             // for Document
 #include "util/Range.h"                 // for Range
 #include "util/Rectangle.h"             // for Rectangle
 #include "util/safe_casts.h"            // for strict_cast, as_signed, as_si...
 
-#include "XournalView.h"  // for XournalView
+#include "BoardView.h"  // for BoardView
 
 /**
  * Padding outside the pages, including shadow
  */
-constexpr auto const XOURNAL_PADDING = 10;
+constexpr auto const BOARD_PADDING = 10;
 
 /**
  * Allowance for shadow between page pairs in paired page mode
  */
-constexpr auto const XOURNAL_ROOM_FOR_SHADOW = 3;
+constexpr auto const BOARD_ROOM_FOR_SHADOW = 3;
 
 /**
  * Padding between the pages
  */
-constexpr auto const XOURNAL_PADDING_BETWEEN = 15;
+constexpr auto const BOARD_PADDING_BETWEEN = 15;
 
 
-Layout::Layout(XournalView* view, ScrollHandling* scrollHandling): view(view), scrollHandling(scrollHandling) {
+Layout::Layout(BoardView* view, ScrollHandling* scrollHandling): view(view), scrollHandling(scrollHandling) {
     g_signal_connect(scrollHandling->getHorizontal(), "value-changed",
-                     xoj::util::wrap_for_g_callback_v<horizontalScrollChanged>, this);
+                     srb::util::wrap_for_g_callback_v<horizontalScrollChanged>, this);
     g_signal_connect(scrollHandling->getVertical(), "value-changed",
-                     xoj::util::wrap_for_g_callback_v<verticalScrollChanged>, this);
+                     srb::util::wrap_for_g_callback_v<verticalScrollChanged>, this);
 }
 
 static inline void afterMove(Layout* layout, GtkWidget* w) {
@@ -139,8 +139,8 @@ public:
          */
         value_type operator*() const {
             return *it * parent->zoom + parent->padding +
-                   XOURNAL_PADDING_BETWEEN * static_cast<double>(std::distance(parent->b, it)) +
-                   .5 * XOURNAL_PADDING_BETWEEN;
+                   BOARD_PADDING_BETWEEN * static_cast<double>(std::distance(parent->b, it)) +
+                   .5 * BOARD_PADDING_BETWEEN;
         }
 
         // input iterator
@@ -197,11 +197,11 @@ public:
 };
 
 void Layout::forEachEntriesIntersectingRange(
-        const Range& rg, std::function<void(size_t, const Range&, xoj::util::Point<int>)> fun) const {
+        const Range& rg, std::function<void(size_t, const Range&, srb::util::Point<int>)> fun) const {
     if (rg.empty()) {
         return;
     }
-    xoj_assert(rg.isValid());
+    srb_assert(rg.isValid());
     const double zoom = this->view->getZoom();
 
     std::lock_guard g{pc.m};
@@ -246,7 +246,7 @@ void Layout::forEachEntriesIntersectingRange(
 
 void Layout::updateVisibility() {
     auto visibleRg = Range(getVisibleRect());
-    xoj::util::Point<int> center(round_cast<int>(.5 * (visibleRg.minX + visibleRg.maxX)),
+    srb::util::Point<int> center(round_cast<int>(.5 * (visibleRg.minX + visibleRg.maxX)),
                                  round_cast<int>(.5 * (visibleRg.minY + visibleRg.maxY)));
 
     // Data to select page based on visibility
@@ -254,7 +254,7 @@ void Layout::updateVisibility() {
     double mostPagePercent = 0;
 
     std::vector<size_t> visiblePages;
-    forEachEntriesIntersectingRange(visibleRg, [&](size_t index, const Range& intersection, xoj::util::Point<int> pos) {
+    forEachEntriesIntersectingRange(visibleRg, [&](size_t index, const Range& intersection, srb::util::Point<int> pos) {
         auto& pageView = this->view->getViewPages()[index];
         pageView->setIsVisible(true);
         visiblePages.emplace_back(index);
@@ -270,11 +270,11 @@ void Layout::updateVisibility() {
     });
 
     std::sort(visiblePages.begin(), visiblePages.end());
-    xoj_assert(std::is_sorted(this->previouslyVisiblePages.begin(), this->previouslyVisiblePages.end()));
+    srb_assert(std::is_sorted(this->previouslyVisiblePages.begin(), this->previouslyVisiblePages.end()));
 
     auto it = visiblePages.begin();
     for (auto&& s: this->previouslyVisiblePages) {
-        xoj_assert(s < this->view->getViewPages().size());
+        srb_assert(s < this->view->getViewPages().size());
         while (it != visiblePages.end() && *it < s) {
             it++;
         }
@@ -294,8 +294,8 @@ auto Layout::getVisiblePages() const -> std::vector<size_t> {
     return previouslyVisiblePages;
 }
 
-auto Layout::getVisibleRect() -> xoj::util::Rectangle<double> {
-    return xoj::util::Rectangle<double>(gtk_adjustment_get_value(scrollHandling->getHorizontal()),
+auto Layout::getVisibleRect() -> srb::util::Rectangle<double> {
+    return srb::util::Rectangle<double>(gtk_adjustment_get_value(scrollHandling->getHorizontal()),
                                         gtk_adjustment_get_value(scrollHandling->getVertical()),
                                         gtk_adjustment_get_page_size(scrollHandling->getHorizontal()),
                                         gtk_adjustment_get_page_size(scrollHandling->getVertical()));
@@ -338,8 +338,8 @@ void Layout::computePrecalculated() {
                      std::back_inserter(pc.stretchableVerticalPixelsAfterRow));
 
     auto* settings = view->getControl()->getSettings();
-    pc.paddingTop = XOURNAL_PADDING;
-    pc.paddingBottom = XOURNAL_PADDING;
+    pc.paddingTop = BOARD_PADDING;
+    pc.paddingBottom = BOARD_PADDING;
     if (settings->getUnlimitedScrolling()) {
         pc.paddingTop += round_cast<int>(gtk_adjustment_get_page_size(scrollHandling->getVertical()));
         pc.paddingBottom = pc.paddingTop;
@@ -348,8 +348,8 @@ void Layout::computePrecalculated() {
         pc.paddingBottom += settings->getAddVerticalSpaceAmountBelow();
     }
 
-    pc.paddingLeft = XOURNAL_PADDING;
-    pc.paddingRight = XOURNAL_PADDING;
+    pc.paddingLeft = BOARD_PADDING;
+    pc.paddingRight = BOARD_PADDING;
     if (settings->getUnlimitedScrolling()) {
         pc.paddingLeft += round_cast<int>(gtk_adjustment_get_page_size(scrollHandling->getHorizontal()));
         pc.paddingRight = pc.paddingLeft;
@@ -399,21 +399,21 @@ void Layout::recalculate() {
     gtk_widget_queue_draw(view->getWidget());
 }
 
-auto Layout::getFixedPaddingBeforePoint(const xoj::util::Point<double>& ref) const -> xoj::util::Point<int> {
+auto Layout::getFixedPaddingBeforePoint(const srb::util::Point<double>& ref) const -> srb::util::Point<int> {
     std::lock_guard g{pc.m};
     auto pos = getGridPositionAtUnsafe(ref);
-    int paddingY = strict_cast<int>(pos.row) * XOURNAL_PADDING_BETWEEN + pc.paddingTop;
+    int paddingY = strict_cast<int>(pos.row) * BOARD_PADDING_BETWEEN + pc.paddingTop;
     int paddingX =
             [&](int col) {
                 if (!pc.mapper.isPairedPages()) {
                     // No page pairing or we haven't rendered enough pages in the row for page pairing to have an effect
-                    return col * XOURNAL_PADDING_BETWEEN;
+                    return col * BOARD_PADDING_BETWEEN;
                 } else {
-                    auto columnPadding = XOURNAL_PADDING_BETWEEN + col * XOURNAL_PADDING_BETWEEN;
+                    auto columnPadding = BOARD_PADDING_BETWEEN + col * BOARD_PADDING_BETWEEN;
                     if (col % 2 == 0) {
-                        return columnPadding - XOURNAL_ROOM_FOR_SHADOW;
+                        return columnPadding - BOARD_ROOM_FOR_SHADOW;
                     } else {
-                        return columnPadding + XOURNAL_ROOM_FOR_SHADOW;
+                        return columnPadding + BOARD_ROOM_FOR_SHADOW;
                     }
                 }
             }(strict_cast<int>(pos.col)) +
@@ -421,7 +421,7 @@ auto Layout::getFixedPaddingBeforePoint(const xoj::util::Point<double>& ref) con
     return {paddingX, paddingY};
 }
 
-auto Layout::getCenteringPadding() const -> xoj::util::Point<int> {
+auto Layout::getCenteringPadding() const -> srb::util::Point<int> {
     std::lock_guard g{pc.m};
     return {pc.horizontalCenteringPadding, pc.verticalCenteringPadding};
 }
@@ -459,7 +459,7 @@ void Layout::ensureRectIsVisible(int x, int y, int width, int height) {
     this->delayUpdate = DelayStatus::NO_DELAY;
 }
 
-auto Layout::getGridPositionAtUnsafe(const xoj::util::Point<double>& p) const -> GridPosition {
+auto Layout::getGridPositionAtUnsafe(const srb::util::Point<double>& p) const -> GridPosition {
     // We do a binary search to find the grid position
     double zoom = this->view->getZoom();
     auto verticalPixels = PixelCounter::makeVertical(this->pc, zoom);
@@ -472,10 +472,10 @@ auto Layout::getGridPositionAtUnsafe(const xoj::util::Point<double>& p) const ->
     return GridPosition{foundCol, foundRow};
 }
 
-auto Layout::getPageViewAt(int x, int y) const -> XojPageView* {
+auto Layout::getPageViewAt(int x, int y) const -> SrbPageView* {
     auto optionalPage = [&]() {
         std::lock_guard g{pc.m};
-        return pc.mapper.at(getGridPositionAtUnsafe(xoj::util::Point<double>(x, y)));
+        return pc.mapper.at(getGridPositionAtUnsafe(srb::util::Point<double>(x, y)));
     }();
 
     if (optionalPage && this->view->getViewPages()[*optionalPage]->containsPoint(x, y, false)) {
@@ -507,7 +507,7 @@ auto Layout::getMinimalPixelHeight() const -> int {
 
 auto Layout::getMinimalPixelHeightUnsafe() const -> int {
     auto rowCount = pc.mapper.getRows();
-    return pc.paddingTop + pc.paddingBottom + strict_cast<int>(rowCount - 1) * XOURNAL_PADDING_BETWEEN +
+    return pc.paddingTop + pc.paddingBottom + strict_cast<int>(rowCount - 1) * BOARD_PADDING_BETWEEN +
            ceil_cast<int>(pc.stretchableVerticalPixelsAfterRow.back() * view->getZoom());
 }
 
@@ -527,34 +527,34 @@ auto Layout::getMinimalPixelWidth() const -> int {
 
 auto Layout::getMinimalPixelWidthUnsafe() const -> int {
     auto colCount = pc.mapper.getColumns();
-    return pc.paddingLeft + pc.paddingRight + strict_cast<int>(colCount - 1) * XOURNAL_PADDING_BETWEEN +
+    return pc.paddingLeft + pc.paddingRight + strict_cast<int>(colCount - 1) * BOARD_PADDING_BETWEEN +
            ceil_cast<int>(pc.stretchableHorizontalPixelsAfterColumn.back() * view->getZoom());
 }
 
-auto Layout::getPixelCoordinatesOfEntry(xoj::util::Point<int> gridCoords) const -> xoj::util::Point<int> {
+auto Layout::getPixelCoordinatesOfEntry(srb::util::Point<int> gridCoords) const -> srb::util::Point<int> {
     std::lock_guard g{pc.m};
     return getPixelCoordinatesOfEntryUnsafe(gridCoords);
 }
 
-auto Layout::getPixelCoordinatesOfEntry(size_t n) const -> xoj::util::Point<int> {
+auto Layout::getPixelCoordinatesOfEntry(size_t n) const -> srb::util::Point<int> {
     std::lock_guard g{pc.m};
     return getPixelCoordinatesOfEntryUnsafe(n);
 }
 
-static xoj::util::Point<int> getPixelCoords(const Layout::PreCalculated& pc, const GridPosition& pos, XojPageView& pv) {
+static srb::util::Point<int> getPixelCoords(const Layout::PreCalculated& pc, const GridPosition& pos, SrbPageView& pv) {
     double zoom = pv.getZoom();
     return {floor_cast<int>(((pos.col == 0 ? 0. : pc.stretchableHorizontalPixelsAfterColumn[pos.col - 1]) +
                              .5 * (pc.widthCols[pos.col] - pv.getWidth())) *
                             zoom) +
-                    strict_cast<int>(pos.col) * XOURNAL_PADDING_BETWEEN + pc.paddingLeft +
+                    strict_cast<int>(pos.col) * BOARD_PADDING_BETWEEN + pc.paddingLeft +
                     pc.horizontalCenteringPadding,
             floor_cast<int>(((pos.row == 0 ? 0. : pc.stretchableVerticalPixelsAfterRow[pos.row - 1]) +
                              .5 * (pc.heightRows[pos.row] - pv.getHeight())) *
                             zoom) +
-                    strict_cast<int>(pos.row) * XOURNAL_PADDING_BETWEEN + pc.paddingTop + pc.verticalCenteringPadding};
+                    strict_cast<int>(pos.row) * BOARD_PADDING_BETWEEN + pc.paddingTop + pc.verticalCenteringPadding};
 }
 
-auto Layout::getPixelCoordinatesOfEntryUnsafe(xoj::util::Point<int> gridCoords) const -> xoj::util::Point<int> {
+auto Layout::getPixelCoordinatesOfEntryUnsafe(srb::util::Point<int> gridCoords) const -> srb::util::Point<int> {
     GridPosition pos{size_t(gridCoords.x), size_t(gridCoords.y)};
 
     auto optionalPage = pc.mapper.at(pos);
@@ -566,6 +566,6 @@ auto Layout::getPixelCoordinatesOfEntryUnsafe(xoj::util::Point<int> gridCoords) 
     }
 }
 
-auto Layout::getPixelCoordinatesOfEntryUnsafe(size_t n) const -> xoj::util::Point<int> {
+auto Layout::getPixelCoordinatesOfEntryUnsafe(size_t n) const -> srb::util::Point<int> {
     return getPixelCoords(this->pc, pc.mapper.at(n), *this->view->getViewPages()[n]);
 }

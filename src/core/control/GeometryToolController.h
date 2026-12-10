@@ -4,7 +4,7 @@
  * A geometry tool controller
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -29,7 +29,7 @@ class Stroke;
 
 class GeometryToolController {
 public:
-    GeometryToolController(XojPageView* view, GeometryTool* geometryTool);
+    GeometryToolController(SrbPageView* view, GeometryTool* geometryTool);
     virtual ~GeometryToolController();
 
 public:
@@ -37,14 +37,14 @@ public:
      * @brief translates the geometry tool in x- and y-direction
      * @param offset the translation vector (in document coordinates)
      */
-    void translate(const xoj::util::Point<double>& offset);
+    void translate(const srb::util::Point<double>& offset);
 
     /**
      * @brief rotates the geometry tool around then given rotation center
      * @param da the rotation angle
      * @param center the rotation center (in document coordinates
      */
-    void rotate(double da, const xoj::util::Point<double>& center);
+    void rotate(double da, const srb::util::Point<double>& center);
     /// Rotates around the tool's origin
     void rotate(double da);
 
@@ -53,7 +53,7 @@ public:
      * @param f the scaling factor
      * @param center the scaling center (in document coordinates)
      */
-    void scale(double f, const xoj::util::Point<double>& center);
+    void scale(double f, const srb::util::Point<double>& center);
     /// Rescales around the tools origin
     void scale(double f);
 
@@ -75,7 +75,7 @@ public:
     /**
      * @brief the page view of the page with respect to which the geometry tool is initialized
      */
-    XojPageView* getView() const;
+    SrbPageView* getView() const;
 
     /**
      * @brief the page with respect to which the setsquare is initialized
@@ -89,7 +89,7 @@ public:
     virtual GeometryToolType getType() const = 0;
 
 protected:
-    XojPageView* view;
+    SrbPageView* view;
 
     /**
      * @brief the underlying geometry tool

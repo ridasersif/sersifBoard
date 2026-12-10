@@ -4,7 +4,7 @@
  * Class for staves backgrounds
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -19,7 +19,7 @@
 
 class BackgroundConfig;
 
-namespace xoj::view {
+namespace srb::view {
 class StavesBackgroundView: public OneColorBackgroundView {
 public:
     StavesBackgroundView(double pageWidth, double pageHeight, Color backgroundColor, const BackgroundConfig& config);
@@ -38,4 +38,4 @@ protected:
     constexpr static double STAVES_SPACING = 40.0;  // Between two staves
     constexpr static double LINES_SPACING = 5.0;    // Between two lines within a staff
 };
-};  // namespace xoj::view
+};  // namespace srb::view

@@ -20,18 +20,18 @@
 #include "enums/Action.enum.h"
 #include "gui/MainWindow.h"
 #include "gui/SearchBar.h"
-#include "gui/XournalView.h"
+#include "gui/BoardView.h"
 #include "gui/dialog/RenameLayerDialog.h"
 #include "gui/toolbarMenubar/ToolMenuHandler.h"
 #include "model/Document.h"
 #include "model/Font.h"
 #include "model/StrokeStyle.h"
-#include "model/XojPage.h"
+#include "model/SrbPage.h"
 #include "plugin/PluginController.h"
 #include "util/Assert.h"
 #include "util/PopupWindowWrapper.h"
 #include "util/Util.h"
-#include "util/XojMsgBox.h"
+#include "util/SrbMsgBox.h"
 #include "util/i18n.h"
 
 #include "ActionDatabase.h"
@@ -208,7 +208,7 @@ template <>
 struct ActionProperties<Action::DELETE> {
     static void callback(GSimpleAction*, GVariant*, Control* ctrl) {
         auto* ac = ctrl->getActiveControl();
-        if (!ac->getXournalView()->actionDelete()) {
+        if (!ac->getBoardView()->actionDelete()) {
             ac->deleteSelection();
         }
     }
@@ -219,7 +219,7 @@ struct ActionProperties<Action::ARRANGE_SELECTION_ORDER> {
     using parameter_type = EditSelection::OrderChange;
     static void callback(GSimpleAction*, GVariant* p, Control* ctrl) {
         auto change = getGVariantValue<EditSelection::OrderChange>(p);
-        xoj_assert(change <= EditSelection::OrderChange::SendToBack);
+        srb_assert(change <= EditSelection::OrderChange::SendToBack);
         ctrl->getActiveControl()->reorderSelection(change);
     }
 };
@@ -379,7 +379,7 @@ struct ActionProperties<Action::SET_COLUMNS_OR_ROWS> {
     static void callback(GSimpleAction* ga, GVariant* p, Control* ctrl) {
         g_simple_action_set_state(ga, p);
         int value = g_variant_get_int32(p);
-        xoj_assert(value != 0);
+        srb_assert(value != 0);
         if (value > 0) {
             ctrl->setViewColumns(value);
         } else {
@@ -463,7 +463,7 @@ struct ActionProperties<Action::ZOOM> {
     static void callback(GSimpleAction* ga, GVariant* p, Control* ctrl) {
         g_simple_action_set_state(ga, p);
         double scale = g_variant_get_double(p);
-        xoj_assert(scale >= DEFAULT_ZOOM_MIN && scale <= DEFAULT_ZOOM_MAX);
+        srb_assert(scale >= DEFAULT_ZOOM_MIN && scale <= DEFAULT_ZOOM_MAX);
         Util::execInUiThread([scale, zoomctrl = ctrl->getActiveControl()->getZoomControl()]() {
             double newZoom = zoomctrl->getZoom100Value() * scale;
             zoomctrl->setZoomFitMode(false);
@@ -599,7 +599,7 @@ struct ActionProperties<Action::SELECT_TOOL> {
     static void callback(GSimpleAction* ga, GVariant* p, Control* ctrl) {
         g_simple_action_set_state(ga, p);
         ToolType tt = getGVariantValue<ToolType>(p);
-        xoj_assert(tt < TOOL_END_ENTRY);
+        srb_assert(tt < TOOL_END_ENTRY);
         if (requiresClearedSelection(tt)) {
             ctrl->clearSelection();
         }
@@ -689,7 +689,7 @@ struct ActionProperties<Action::TOOL_PEN_SIZE> {
     static void callback(GSimpleAction* ga, GVariant* p, Control* ctrl) {
         g_simple_action_set_state(ga, p);
         ToolSize size = getGVariantValue<ToolSize>(p);
-        xoj_assert(size < TOOL_SIZE_NONE);
+        srb_assert(size < TOOL_SIZE_NONE);
         ctrl->getToolHandler()->setPenSize(size);
         ctrl->penSizeChanged();
     }
@@ -731,7 +731,7 @@ struct ActionProperties<Action::TOOL_ERASER_SIZE> {
     static void callback(GSimpleAction* ga, GVariant* p, Control* ctrl) {
         g_simple_action_set_state(ga, p);
         ToolSize size = getGVariantValue<ToolSize>(p);
-        xoj_assert(size < TOOL_SIZE_NONE);
+        srb_assert(size < TOOL_SIZE_NONE);
         ctrl->getToolHandler()->setEraserSize(size);
         ctrl->eraserSizeChanged();
     }
@@ -758,7 +758,7 @@ struct ActionProperties<Action::TOOL_HIGHLIGHTER_SIZE> {
     static void callback(GSimpleAction* ga, GVariant* p, Control* ctrl) {
         g_simple_action_set_state(ga, p);
         ToolSize size = getGVariantValue<ToolSize>(p);
-        xoj_assert(size < TOOL_SIZE_NONE);
+        srb_assert(size < TOOL_SIZE_NONE);
         ctrl->getToolHandler()->setHighlighterSize(size);
         ctrl->highlighterSizeChanged();
     }
@@ -812,7 +812,7 @@ struct ActionProperties<Action::FONT> {
     static std::string initialState(Control* ctrl) { return ctrl->getSettings()->getFont().asString(); }
     static void callback(GSimpleAction* ga, GVariant* p, Control* ctrl) {
         g_simple_action_set_state(ga, p);
-        ctrl->getActiveControl()->fontChanged(XojFont(g_variant_get_string(p, nullptr)));
+        ctrl->getActiveControl()->fontChanged(SrbFont(g_variant_get_string(p, nullptr)));
     }
 };
 
@@ -868,7 +868,7 @@ struct ActionProperties<Action::AUDIO_RECORD> {
         } else {
             g_simple_action_set_state(ga, g_variant_new_boolean(!enabled));
             Util::execInUiThread([win = ctrl->getGtkWindow()]() {
-                XojMsgBox::showErrorToUser(win, _("Recorder could not be started."));
+                SrbMsgBox::showErrorToUser(win, _("Recorder could not be started."));
             });
         }
 #else
@@ -959,7 +959,7 @@ struct ActionProperties<Action::PLUGIN_MANAGER> {
 /** Help menu **/
 template <>
 struct ActionProperties<Action::HELP> {
-    static void callback(GSimpleAction*, GVariant*, Control* ctrl) { XojMsgBox::showHelp(ctrl->getGtkWindow()); }
+    static void callback(GSimpleAction*, GVariant*, Control* ctrl) { SrbMsgBox::showHelp(ctrl->getGtkWindow()); }
 };
 
 template <>
@@ -987,7 +987,7 @@ struct ActionProperties<Action::TOOL_SIZE> {
     static void callback(GSimpleAction* ga, GVariant* p, Control* ctrl) {
         g_simple_action_set_state(ga, p);
         ToolSize size = getGVariantValue<ToolSize>(p);
-        xoj_assert(size < TOOL_SIZE_NONE);
+        srb_assert(size < TOOL_SIZE_NONE);
         ctrl->getActiveControl()->setToolSize(size);
     }
 };
@@ -1096,7 +1096,7 @@ struct ActionProperties<Action::LAYER_MERGE_DOWN> {
 template <>
 struct ActionProperties<Action::LAYER_RENAME> {
     static void callback(GSimpleAction*, GVariant*, Control* ctrl) {
-        xoj::popup::PopupWindowWrapper<RenameLayerDialog> dialog(
+        srb::popup::PopupWindowWrapper<RenameLayerDialog> dialog(
                 ctrl->getGladeSearchPath(), ctrl->getUndoRedoHandler(), ctrl->getLayerController(),
                 ctrl->getLayerController()->getCurrentPage()->getSelectedLayer());
         dialog.show(ctrl->getGtkWindow());

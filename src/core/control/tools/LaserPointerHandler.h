@@ -4,7 +4,7 @@
  * Handles a laser pointer that draws temporary strokes
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -21,23 +21,23 @@
 class Control;
 class PositionInputData;
 class TemporaryStrokeHandler;
-class XojPageView;
+class SrbPageView;
 
-namespace xoj::util {
+namespace srb::util {
 template <class T>
 class DispatchPool;
 };
 
 
-namespace xoj::view {
+namespace srb::view {
 class OverlayView;
 class Repaintable;
 class LaserPointerView;
-};  // namespace xoj::view
+};  // namespace srb::view
 
 class LaserPointerHandler: public OverlayBase {
 public:
-    LaserPointerHandler(XojPageView* pageView, Control* control, const PageRef& page);
+    LaserPointerHandler(SrbPageView* pageView, Control* control, const PageRef& page);
     ~LaserPointerHandler() override;
 
     void onSequenceCancelEvent();
@@ -45,9 +45,9 @@ public:
     void onButtonReleaseEvent(const PositionInputData& pos, double zoom);
     void onButtonPressEvent(const PositionInputData& pos, double zoom);
 
-    auto createView(xoj::view::Repaintable* parent) const -> std::unique_ptr<xoj::view::OverlayView>;
+    auto createView(srb::view::Repaintable* parent) const -> std::unique_ptr<srb::view::OverlayView>;
 
-    inline auto getViewPool() const -> std::shared_ptr<xoj::util::DispatchPool<xoj::view::LaserPointerView>> {
+    inline auto getViewPool() const -> std::shared_ptr<srb::util::DispatchPool<srb::view::LaserPointerView>> {
         return viewPool;
     }
 
@@ -57,14 +57,14 @@ private:
 
 private:
     std::unique_ptr<TemporaryStrokeHandler> strokehandler;
-    std::shared_ptr<xoj::util::DispatchPool<xoj::view::LaserPointerView>> viewPool;
+    std::shared_ptr<srb::util::DispatchPool<srb::view::LaserPointerView>> viewPool;
 
     // Used only to pass on to (Temporary)StrokeHandler
     Control* ctrl;
     PageRef page;
-    XojPageView* pageView;
+    SrbPageView* pageView;
 
-    xoj::util::GSourceURef fadeoutTimer;
+    srb::util::GSourceURef fadeoutTimer;
     uint8_t fadeoutAlpha = 255;
     const unsigned int fadeoutStartDelay;
     bool hasFinishedStrokes;

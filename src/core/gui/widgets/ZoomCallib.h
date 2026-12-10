@@ -3,8 +3,8 @@
  *
  * Control to callibrate the zoom to fit the display DPI
  *
- * @author Xournal Team
- * http://xournal.sf.net
+ * @author Original open-source contributors (see AUTHORS)
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GPL
  */

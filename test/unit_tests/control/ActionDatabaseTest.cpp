@@ -1,10 +1,10 @@
 /*
  * Sersif Board
  *
- * This file is part of the Xournal UnitTests
+ * This file is part of the Sersif Board UnitTests
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -52,12 +52,12 @@ static auto setupImpl(std::index_sequence<As...>) {
     return expectedTypes;
 }
 
-static const auto expectedTypes = setupImpl(std::make_index_sequence<xoj::to_underlying(Action::ENUMERATOR_COUNT)>());
+static const auto expectedTypes = setupImpl(std::make_index_sequence<srb::to_underlying(Action::ENUMERATOR_COUNT)>());
 
 void exploreMenu(GMenuModel* m) {
     int n = g_menu_model_get_n_items(m);
     for (int i = 0; i < n; i++) {
-        xoj::util::GVariantSPtr val(g_menu_model_get_item_attribute_value(m, i, "action", nullptr), xoj::util::adopt);
+        srb::util::GVariantSPtr val(g_menu_model_get_item_attribute_value(m, i, "action", nullptr), srb::util::adopt);
 
         if (val) {
             std::string value = g_variant_get_string(val.get(), nullptr);
@@ -73,8 +73,8 @@ void exploreMenu(GMenuModel* m) {
             }
             auto a = opta.value();
 
-            xoj::util::GVariantSPtr target(g_menu_model_get_item_attribute_value(m, i, "target", nullptr),
-                                           xoj::util::adopt);
+            srb::util::GVariantSPtr target(g_menu_model_get_item_attribute_value(m, i, "target", nullptr),
+                                           srb::util::adopt);
             if (target) {
                 EXPECT_TRUE(g_variant_type_equal(g_variant_get_type(target.get()), expectedTypes[a]));
             } else {
@@ -83,9 +83,9 @@ void exploreMenu(GMenuModel* m) {
         }
 
         {
-            xoj::util::GObjectSPtr<GMenuLinkIter> it(g_menu_model_iterate_item_links(m, i), xoj::util::adopt);
+            srb::util::GObjectSPtr<GMenuLinkIter> it(g_menu_model_iterate_item_links(m, i), srb::util::adopt);
             while (g_menu_link_iter_next(it.get())) {
-                xoj::util::GObjectSPtr<GMenuModel> subm(g_menu_link_iter_get_value(it.get()), xoj::util::adopt);
+                srb::util::GObjectSPtr<GMenuModel> subm(g_menu_link_iter_get_value(it.get()), srb::util::adopt);
                 exploreMenu(subm.get());
             }
         }
@@ -94,7 +94,7 @@ void exploreMenu(GMenuModel* m) {
 };  // namespace
 
 TEST(ActionDatabaseTest, testActionTargetMatch) {
-    xoj::util::GObjectSPtr<GtkBuilder> builder(gtk_builder_new(), xoj::util::adopt);
+    srb::util::GObjectSPtr<GtkBuilder> builder(gtk_builder_new(), srb::util::adopt);
 
     GError* error = nullptr;
     auto filepath = fs::path(GET_UI_FOLDER) / MENU_XML_FILE;

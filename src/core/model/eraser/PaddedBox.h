@@ -4,7 +4,7 @@
  * @brief Small structure for a square with a padding
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -19,10 +19,10 @@ struct PaddedBox {
     double halfSize;
     double halfSizeWithPadding;
 
-    xoj::util::Rectangle<double> getInnerRectangle() const {
+    srb::util::Rectangle<double> getInnerRectangle() const {
         return {center.x - halfSize, center.y - halfSize, 2 * halfSize, 2 * halfSize};
     }
-    xoj::util::Rectangle<double> getOuterRectangle() const {
+    srb::util::Rectangle<double> getOuterRectangle() const {
         return {center.x - halfSizeWithPadding, center.y - halfSizeWithPadding, 2 * halfSizeWithPadding,
                 2 * halfSizeWithPadding};
     }

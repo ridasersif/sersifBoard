@@ -1,13 +1,14 @@
+# Sersif Board — Copyright (C) 2026 Rida Sersif (Sersif Académie, GNU GPLv2+)
 name: Crash Report
-description: Create a report to help us improve Sersif Board.
+description: Report a crash to help improve Sersif Board (developed by Rida Sersif, 2026).
 labels: bug,crash
 body:
   - type: input
     id: os
     attributes:
-      label: Operating System/Distribution
-      description: What OS/Distribution do you use?
-      placeholder: e.g. Windows 10, MacOS 13, Ubuntu 22.04, Arch Linux, etc.
+      label: Operating System / Distribution
+      description: What OS or Linux distribution do you use?
+      placeholder: e.g. Windows 11, macOS 14, Ubuntu 24.04, Arch Linux, etc.
   - type: input
     id: desktop
     attributes:
@@ -17,7 +18,7 @@ body:
   - type: dropdown
     id: displayserver
     attributes:
-      label: (Linux Only) Display Server
+      label: (Linux only) Display Server
       description: What display server do you use?
       options:
         - X11
@@ -26,40 +27,39 @@ body:
     attributes:
       label: Installation Method
       description: How was Sersif Board installed?
-      placeholder: e.g. Official Release, Flatpak, Snap, PPA, etc.
+      placeholder: e.g. Windows Installer (SersifBoard-setup.exe), Portable Build, .deb, AppImage, Built from Source
     validations:
       required: true
   - type: input
     id: version
     attributes:
       label: Sersif Board Version
-      description: What version of Sersif Board do you use? (This can be obtained by running `xournalpp --version`, or in the "About" window).
-      placeholder: e.g. 1.0.16, specific commit, specific branch etc.
+      description: What version of Sersif Board do you use? (Obtain this by running `SersifBoard --version` or from the "About" window.)
+      placeholder: e.g. 1.3.8+sersif, specific commit, specific branch
     validations:
       required: true
   - type: input
     id: gtk
     attributes:
       label: libgtk Version
-      description: What version of libgtk do you use? (This can be obtained by running `xournalpp --version`, or in the "About" window).
+      description: What version of libgtk do you use? (Shown in `SersifBoard --version` or the "About" window.)
     validations:
       required: true
   - type: textarea
     attributes:
       label: Steps to Reproduce
-      description: Steps to reproduce the behaviour.
+      description: Steps to reproduce the crash.
       placeholder: "1. Step 1\n2. Step 2\n3. etc."
     validations:
       required: true
   - type: textarea
     id: log
     attributes:
-      label: Crash log
-      description: Upload/Paste here the crash log (a drag-n-drop will work)
+      label: Crash Log
+      description: Upload or paste the crash log (and any `emergencysave.srb` notes if applicable).
     validations:
       required: true
   - type: textarea
     attributes:
       label: Additional Context
-      description: Add any other information or context about the problem here.
-        
+      description: Add any other relevant context, active Studio Theme, PDF Dock usage, or hardware details here.

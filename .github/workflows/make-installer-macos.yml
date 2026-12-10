@@ -58,7 +58,7 @@ jobs:
           (cd mac-setup && ./build-app.sh $HOME/gtk)                    # populates a folder mac-setup/SersifBoard.app
 
           export VERSION=$(cat build/VERSION | sed '1q;d')
-          export OUTPUT="xournalpp-$VERSION${{ inputs.artifact_version_suffix }}-macOS-${{runner.arch}}.dmg"
+          export OUTPUT="sersif-board-$VERSION${{ inputs.artifact_version_suffix }}-macOS-${{runner.arch}}.dmg"
 
           (cd mac-setup && ./build-dmg.sh SersifBoard.app $OUTPUT)  # makes an installer out of this folder
 

@@ -10,7 +10,7 @@
 #include "control/settings/Settings.h"  // for Settings
 #include "util/PathUtil.h"              // for getGettextFilepath, getLocale...
 #include "util/StringUtils.h"           // for StringUtils
-#include "util/XojMsgBox.h"             // for XojMsgBox
+#include "util/SrbMsgBox.h"             // for SrbMsgBox
 #include "util/i18n.h"                  // for _
 #include "util/safe_casts.h"            // for as_unsigned
 
@@ -18,7 +18,7 @@
 #include "filesystem.h"  // for directory_iterator, operator/
 
 LanguageConfigGui::LanguageConfigGui(GtkBox* parent, Settings* settings):
-        comboBox(gtk_combo_box_text_new(), xoj::util::adopt), settings(settings) {
+        comboBox(gtk_combo_box_text_new(), srb::util::adopt), settings(settings) {
     gtk_box_append(parent, comboBox.get());
 #if GTK_MAJOR_VERSION == 3
     gtk_widget_show_all(comboBox.get());
@@ -64,7 +64,7 @@ LanguageConfigGui::LanguageConfigGui(GtkBox* parent, Settings* settings):
                 prefPos != endi) {
                 return prefPos;
             }
-            XojMsgBox::showErrorToUser(nullptr, _("Previously selected language not available anymore!"));
+            SrbMsgBox::showErrorToUser(nullptr, _("Previously selected language not available anymore!"));
         }
         // Use system default
         return availableLocales.begin();

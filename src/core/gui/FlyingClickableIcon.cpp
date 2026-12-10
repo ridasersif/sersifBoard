@@ -8,10 +8,10 @@
 #include "util/gtk4_helper.h"
 
 #include "MainWindow.h"  // for MainWindow
-#include "XournalView.h"
+#include "BoardView.h"
 
 
-static xoj::util::Point<char> anchorToPoint(FlyingClickableIcon::Anchor a) {
+static srb::util::Point<char> anchorToPoint(FlyingClickableIcon::Anchor a) {
     switch (a) {
         case FlyingClickableIcon::Anchor::WEST:
             return {0, 1};
@@ -32,15 +32,15 @@ static xoj::util::Point<char> anchorToPoint(FlyingClickableIcon::Anchor a) {
         case FlyingClickableIcon::Anchor::SOUTH:
             return {1, 2};
         default:
-            xoj_assert(false);
+            srb_assert(false);
             return {1, 1};
     }
 }
 
 FlyingClickableIcon::FlyingClickableIcon(MainWindow* theMainWindow, const char* icon, Anchor a):
         mainWindow(theMainWindow),
-        overlay(GTK_OVERLAY(gtk_widget_get_ancestor(mainWindow->getXournal()->getWidget(), GTK_TYPE_OVERLAY))),
-        widget(gtk_image_new_from_icon_name(icon), xoj::util::adopt),
+        overlay(GTK_OVERLAY(gtk_widget_get_ancestor(mainWindow->getBoard()->getWidget(), GTK_TYPE_OVERLAY))),
+        widget(gtk_image_new_from_icon_name(icon), srb::util::adopt),
         anchor(anchorToPoint(a)) {
     gtk_widget_add_css_class(widget.get(), "flying-icon");
     gtk_widget_add_css_class(widget.get(), "background");
@@ -50,7 +50,7 @@ FlyingClickableIcon::FlyingClickableIcon(MainWindow* theMainWindow, const char* 
     auto* w = gtk_event_box_new();
     gtk_event_box_set_visible_window(GTK_EVENT_BOX(w), false);
     gtk_container_add(GTK_CONTAINER(w), this->widget.get());
-    this->widget.reset(w, xoj::util::adopt);
+    this->widget.reset(w, srb::util::adopt);
 
     gtk_widget_set_can_focus(widget.get(), false);
     gtk_widget_show_all(this->widget.get());
@@ -59,7 +59,7 @@ FlyingClickableIcon::FlyingClickableIcon(MainWindow* theMainWindow, const char* 
     // position overlay widgets
     signals.emplace_back(std::make_pair(G_OBJECT(overlay),
                                         g_signal_connect(overlay, "get-child-position",
-                                                         xoj::util::wrap_for_g_callback_v<getOverlayPosition>, this)));
+                                                         srb::util::wrap_for_g_callback_v<getOverlayPosition>, this)));
     gtk_overlay_add_overlay(overlay, this->widget.get());
 }
 
@@ -70,7 +70,7 @@ FlyingClickableIcon::~FlyingClickableIcon() {
     }
 }
 
-void FlyingClickableIcon::setPosition(xoj::util::Point<int> position) {
+void FlyingClickableIcon::setPosition(srb::util::Point<int> position) {
     this->position = position;
     if (gtk_widget_get_visible(this->widget.get())) {
         gtk_widget_queue_resize(this->widget.get());  // should trigger the icon to move
@@ -98,7 +98,7 @@ auto FlyingClickableIcon::getOverlayPosition(GtkOverlay* overlay, GtkWidget* wid
 
     // Then translate into Overlay coordinates
     GtkWidget* scrolledWindow =
-            gtk_widget_get_ancestor(self->mainWindow->getXournal()->getWidget(), GTK_TYPE_SCROLLED_WINDOW);
+            gtk_widget_get_ancestor(self->mainWindow->getBoard()->getWidget(), GTK_TYPE_SCROLLED_WINDOW);
     gtk_widget_translate_coordinates(scrolledWindow, GTK_WIDGET(overlay), allocation->x, allocation->y, &allocation->x,
                                      &allocation->y);
 

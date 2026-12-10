@@ -5,26 +5,26 @@
 
 #include "control/Control.h"
 #include "model/Document.h"
-#include "model/Font.h"       // for XojFont
+#include "model/Font.h"       // for SrbFont
 #include "model/Text.h"       // for Text
-#include "model/XojPage.h"    // for XojPage
+#include "model/SrbPage.h"    // for SrbPage
 #include "undo/UndoAction.h"  // for UndoAction
 #include "util/Rectangle.h"   // for Rectangle
 #include "util/i18n.h"        // for _
 
-using xoj::util::Rectangle;
+using srb::util::Rectangle;
 
 class FontUndoActionEntry {
 public:
-    FontUndoActionEntry(Text* e, const XojFont& oldFont, const XojFont& newFont) {
+    FontUndoActionEntry(Text* e, const SrbFont& oldFont, const SrbFont& newFont) {
         this->e = e;
         this->oldFont = oldFont;
         this->newFont = newFont;
     }
 
     Text* e;
-    XojFont oldFont;
-    XojFont newFont;
+    SrbFont oldFont;
+    SrbFont newFont;
 };
 
 FontUndoAction::FontUndoAction(const PageRef& page, Layer* layer): UndoAction("FontUndoAction") {
@@ -37,7 +37,7 @@ FontUndoAction::~FontUndoAction() {
     this->data.clear();
 }
 
-void FontUndoAction::addStroke(Text* e, const XojFont& oldFont, const XojFont& newFont) {
+void FontUndoAction::addStroke(Text* e, const SrbFont& oldFont, const SrbFont& newFont) {
     this->data.push_back(new FontUndoActionEntry(e, oldFont, newFont));
 }
 
@@ -58,7 +58,7 @@ auto FontUndoAction::undo(Control* control) -> bool {
 
     doc->unlock();
 
-    xoj_assert(!r.empty());
+    srb_assert(!r.empty());
     this->page->fireRangeChanged(r);
 
     return true;
@@ -81,7 +81,7 @@ auto FontUndoAction::redo(Control* control) -> bool {
 
     doc->unlock();
 
-    xoj_assert(!r.empty());
+    srb_assert(!r.empty());
     this->page->fireRangeChanged(r);
 
     return true;

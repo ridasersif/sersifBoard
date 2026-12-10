@@ -4,7 +4,7 @@
  * Handles page selection menus -- Base
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -49,7 +49,7 @@ private:
 protected:
     std::optional<PageType> selectedPT;
 
-    xoj::util::GObjectSPtr<GSimpleAction> typeSelectionAction;
+    srb::util::GObjectSPtr<GSimpleAction> typeSelectionAction;
 
     PageTypeHandler* types;
 

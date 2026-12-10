@@ -4,7 +4,7 @@
  * Lua API, application library
  *
  * @author Sersif Board Team
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -40,16 +40,13 @@
 #include "enums/Action.enum.h"
 #include "gui/Layout.h"
 #include "gui/MainWindow.h"
-#include "gui/Sersif3DOverlayManager.h"
-#include "gui/SersifSmartInkDialog.h"
-#include "gui/XournalView.h"
-#include "service/SmartInkService.h"
+#include "gui/BoardView.h"
 #include "gui/dialog/FileChooserFiltersHelper.h"
-#include "gui/dialog/XojOpenDlg.h"  // for XojO...
-#include "gui/dialog/XojSaveDlg.h"  // for XojS...
+#include "gui/dialog/SrbOpenDlg.h"  // for XojO...
+#include "gui/dialog/SrbSaveDlg.h"  // for XojS...
 #include "gui/sidebar/Sidebar.h"
 #include "gui/toolbarMenubar/model/ColorPalette.h"  // for Palette
-#include "gui/widgets/XournalWidget.h"
+#include "gui/widgets/BoardWidget.h"
 #include "model/Document.h"
 #include "model/Element.h"
 #include "model/Font.h"
@@ -59,14 +56,14 @@
 #include "model/Stroke.h"
 #include "model/StrokeStyle.h"
 #include "model/Text.h"
-#include "model/XojPage.h"  // IWYU pragma: keep for XojPage
+#include "model/SrbPage.h"  // IWYU pragma: keep for SrbPage
 #include "plugin/Plugin.h"
 #include "undo/InsertUndoAction.h"
 #include "util/GVariantTemplate.h"    // for makeGVariant
 #include "util/PathUtil.h"            // for clea...
 #include "util/PopupWindowWrapper.h"  // for PopupWindowWrapper
 #include "util/StringUtils.h"
-#include "util/XojMsgBox.h"
+#include "util/SrbMsgBox.h"
 #include "util/i18n.h"              // for _
 #include "util/raii/GObjectSPtr.h"  // for GObjectSPtr (font validation)
 #include "util/safe_casts.h"        // for round_cast, as_signed, as_unsigned
@@ -99,7 +96,7 @@ static std::tuple<std::optional<std::string>,       // Error
         getElementsFromHelper(Control* control, const std::string& type, ElementType elType) {
     std::vector<std::tuple<const Element*, std::optional<size_t>, std::optional<size_t>>> elements = {};
     if (type == "all") {
-        auto sel = control->getWindow()->getXournal()->getSelection();
+        auto sel = control->getWindow()->getBoard()->getSelection();
         if (sel) {
             control->clearSelection();  // otherwise texts in the selection won't be recognized
         }
@@ -119,7 +116,7 @@ static std::tuple<std::optional<std::string>,       // Error
             }
         }
     } else if (type == "page") {
-        auto sel = control->getWindow()->getXournal()->getSelection();
+        auto sel = control->getWindow()->getBoard()->getSelection();
         if (sel) {
             control->clearSelection();  // otherwise texts in the selection won't be recognized
         }
@@ -137,7 +134,7 @@ static std::tuple<std::optional<std::string>,       // Error
             layerID++;
         }
     } else if (type == "layer") {
-        auto sel = control->getWindow()->getXournal()->getSelection();
+        auto sel = control->getWindow()->getBoard()->getSelection();
         if (sel) {
             control->clearSelection();  // otherwise texts in the selection won't be recognized
         }
@@ -148,7 +145,7 @@ static std::tuple<std::optional<std::string>,       // Error
             }
         }
     } else if (type == "selection") {
-        auto sel = control->getWindow()->getXournal()->getSelection();
+        auto sel = control->getWindow()->getBoard()->getSelection();
         if (sel) {
             auto v = sel->getElementsView();
             for (auto e = v.begin(); e != v.end(); ++e) {
@@ -198,8 +195,8 @@ static std::tuple<std::optional<std::string>,       // Error
  */
 static int applib_glib_rename(lua_State* L) {
     GError* err = nullptr;
-    xoj::util::GObjectSPtr<GFile> to(g_file_new_for_path(lua_tostring(L, -1)), xoj::util::adopt);
-    xoj::util::GObjectSPtr<GFile> from(g_file_new_for_path(lua_tostring(L, -2)), xoj::util::adopt);
+    srb::util::GObjectSPtr<GFile> to(g_file_new_for_path(lua_tostring(L, -1)), srb::util::adopt);
+    srb::util::GObjectSPtr<GFile> from(g_file_new_for_path(lua_tostring(L, -2)), srb::util::adopt);
 
     g_file_move(from.get(), to.get(), G_FILE_COPY_OVERWRITE, nullptr, nullptr, nullptr, &err);
     if (err) {
@@ -237,9 +234,9 @@ static int applib_saveAs(lua_State* L) {
     const char* filename = luaL_checkstring(L, -1);
 
     // Create a 'Save As' native dialog
-    xoj::util::GObjectSPtr<GtkFileChooserNative> native(
+    srb::util::GObjectSPtr<GtkFileChooserNative> native(
             gtk_file_chooser_native_new(_("Save file"), nullptr, GTK_FILE_CHOOSER_ACTION_SAVE, nullptr, nullptr),
-            xoj::util::adopt);
+            srb::util::adopt);
 
     // If user tries to overwrite a file, ask if it's OK
     gtk_file_chooser_set_do_overwrite_confirmation(GTK_FILE_CHOOSER(native.get()), TRUE);
@@ -296,7 +293,7 @@ static int applib_fileDialogSave(lua_State* L) {
         }
     };
 
-    auto popup = xoj::popup::PopupWindowWrapper<xoj::SaveExportDialog>(ctrl->getSettings(), std::move(suggestedPath),
+    auto popup = srb::popup::PopupWindowWrapper<srb::SaveExportDialog>(ctrl->getSettings(), std::move(suggestedPath),
                                                                        _("Save File"), _("Save"), std::move(callback));
     popup.showNative(GTK_WINDOW(ctrl->getWindow()->getWindow()));
 
@@ -319,9 +316,9 @@ static int applib_fileDialogSave(lua_State* L) {
  *   path = app.getFilePath({'*.bmp', '*.png'})
  */
 static int applib_getFilePath(lua_State* L) {
-    xoj::util::GObjectSPtr<GtkFileChooserNative> native(
+    srb::util::GObjectSPtr<GtkFileChooserNative> native(
             gtk_file_chooser_native_new(_("Open file"), nullptr, GTK_FILE_CHOOSER_ACTION_OPEN, nullptr, nullptr),
-            xoj::util::adopt);
+            srb::util::adopt);
     gint res;
     int args_returned = 0;  // change to 1 if user chooses file
     char* filename;
@@ -396,7 +393,7 @@ static int applib_fileDialogOpen(lua_State* L) {
     Plugin* plugin = Plugin::getPluginFromLua(L);
     Control* ctrl = plugin->getControl();
 
-    xoj::OpenDlg::showMultiFormatDialog(ctrl->getGtkWindow(), formats,
+    srb::OpenDlg::showMultiFormatDialog(ctrl->getGtkWindow(), formats,
                                         [plugin, callback = std::string(callback)](fs::path path) {
                                             g_message("%s", (_F("file: {1}") % path.string()).c_str());
                                             plugin->callFunction(callback, path.string().c_str());
@@ -421,7 +418,7 @@ static int applib_msgbox(lua_State* L) {
 
     lua_pushnil(L);  // initial key for table traversal with `next`
 
-    std::vector<XojMsgBox::Button> buttons;
+    std::vector<SrbMsgBox::Button> buttons;
 
     while (lua_next(L, 2) != 0) {
         int index = static_cast<int>(lua_tointeger(L, -2));
@@ -433,7 +430,7 @@ static int applib_msgbox(lua_State* L) {
 
     Plugin* plugin = Plugin::getPluginFromLua(L);
 
-    int result = XojMsgBox::askPluginQuestion(plugin->getName(), msg, buttons);
+    int result = SrbMsgBox::askPluginQuestion(plugin->getName(), msg, buttons);
     lua_pushinteger(L, result);
     return 1;
 }
@@ -465,7 +462,7 @@ static int applib_openDialog(lua_State* L) {
 
     lua_pushnil(L);  // initial key for table traversal with `next`
 
-    std::vector<XojMsgBox::Button> buttons;
+    std::vector<SrbMsgBox::Button> buttons;
 
     while (lua_next(L, 2) != 0) {
         int index = static_cast<int>(lua_tointeger(L, -2));
@@ -483,7 +480,7 @@ static int applib_openDialog(lua_State* L) {
     const std::string& pluginName = plugin->getName();
     auto header = (error ? std::string("<b>Error in </b>") : "") + std::string("Sersif Board Plugin «") + pluginName + "»";
 
-    XojMsgBox::askQuestionWithMarkup(nullptr, header, msg, buttons, [cb, plugin](int response) {
+    SrbMsgBox::askQuestionWithMarkup(nullptr, header, msg, buttons, [cb, plugin](int response) {
         if (cb != "" && response >= 1) {
             plugin->callFunction(cb, static_cast<ptrdiff_t>(response));
         }
@@ -1528,7 +1525,7 @@ static int applib_addTexts(lua_State* L) {
     Tool& tool = toolHandler->getTool(TOOL_TEXT);
     Color default_color = tool.getColor();
     // default font
-    XojFont& default_font = settings->getFont();
+    SrbFont& default_font = settings->getFont();
 
     size_t numTexts = lua_rawlen(L, -1);
     for (size_t a = 1; a <= numTexts; a++) {
@@ -1577,7 +1574,7 @@ static int applib_addTexts(lua_State* L) {
         }
         text->setText(lua_tostring(L, -8));
 
-        XojFont font{};
+        SrbFont font{};
         font.setName(luaL_optstring(L, -6, default_font.getName().c_str()));
         font.setSize(luaL_optnumber(L, -5, default_font.getSize()));
         text->setFont(font);
@@ -1836,7 +1833,7 @@ static int applib_addLinks(lua_State* L) {
     Tool& tool = toolHandler->getTool(TOOL_LINK);
     Color default_color = tool.getColor();
     // default font
-    XojFont& default_font = settings->getFont();
+    SrbFont& default_font = settings->getFont();
 
     size_t numLinks = lua_rawlen(L, -1);
     for (size_t a = 1; a <= numLinks; a++) {
@@ -1894,7 +1891,7 @@ static int applib_addLinks(lua_State* L) {
 
         link->setAlignment(static_cast<TextAlignment::Value>(luaL_optinteger(L, -7, TextAlignment::LEFT)));
 
-        XojFont font{};
+        SrbFont font{};
         font.setName(luaL_optstring(L, -5, default_font.getName().c_str()));
         font.setSize(luaL_optnumber(L, -4, default_font.getSize()));
         link->setFont(font);
@@ -1919,7 +1916,7 @@ static int applib_addLinks(lua_State* L) {
         if (!lua_isnumber(L, -1)) {  // Check if y was provided
             return luaL_error(L, "Missing Y-Coordinate!/must be a number");
         }
-        link->setTransformation(xoj::util::Matrix::TRANSLATION(lua_tonumber(L, -2), lua_tonumber(L, -1)));
+        link->setTransformation(srb::util::Matrix::TRANSLATION(lua_tonumber(L, -2), lua_tonumber(L, -1)));
 
         lua_pop(L, 10);  // remove values read out from the link table + link-table itself
 
@@ -2468,7 +2465,7 @@ static int applib_changeBackgroundPdfPageNr(lua_State* L) {
         // no need to set a type, if we set the page number the type is also set
         page->setBackgroundPdfPageNr(selected);
 
-        XojPdfPageSPtr p = doc->getPdfPage(selected);
+        SrbPdfPageSPtr p = doc->getPdfPage(selected);
         page->setSize(p->getWidth(), p->getHeight());
     } else {
         return luaL_error(L, "Pdf page number %d does not exist!", selected + 1);
@@ -2485,7 +2482,7 @@ static int applib_changeBackgroundPdfPageNr(lua_State* L) {
  * lua_setfield(L, -2, "rectangleTable");  // add rectangle table to other table
  * after this function
  */
-static void pushRectangleHelper(lua_State* L, xoj::util::Rectangle<double> rect) {
+static void pushRectangleHelper(lua_State* L, srb::util::Rectangle<double> rect) {
     lua_pushnumber(L, rect.width);
     lua_setfield(L, -2, "width");
     lua_pushnumber(L, rect.height);
@@ -2759,7 +2756,7 @@ static int applib_getToolInfo(lua_State* L) {
         lua_setfield(L, -2, "size");  // end of "size" table
     } else if (strcmp(mode, "text") == 0) {
         Settings* settings = control->getSettings();
-        XojFont& font = settings->getFont();
+        SrbFont& font = settings->getFont();
         std::string fontname = font.getName();
         double size = font.getSize();
 
@@ -2780,7 +2777,7 @@ static int applib_getToolInfo(lua_State* L) {
         lua_setfield(L, -2, "color");                                // insert
         // results in {font={name="fontname", size=0}, color=0x0}
     } else if (strcmp(mode, "selection") == 0) {
-        auto sel = control->getWindow()->getXournal()->getSelection();
+        auto sel = control->getWindow()->getBoard()->getSelection();
         if (!sel) {
             return luaL_error(L, "There is no selection! ");
         }
@@ -2810,7 +2807,7 @@ static int applib_getToolInfo(lua_State* L) {
  * @return {pages:{pageWidth:number, pageHeight:number, isAnnotated:boolean, pageTypeFormat:string,
  * pageTypeConfig:string, backgroundColor:integer, pdfBackgroundPageNo:integer, layers:{isVisible:boolean,
  * isAnnotated:boolean}[], currentLayer:integer}[], currentPage:integer, pdfBackgroundFilename:string,
- * xoppFilename:string}
+ * srbFilename:string, xoppFilename:string}
  *
  * The shape of the returned Lua table will be:
  * {
@@ -2838,8 +2835,9 @@ static int applib_getToolInfo(lua_State* L) {
  *     ...
  *   }
  *   "currentPage" = integer,
- *   "pdfBackgroundFilename" = string (empty if there is none)
- *   "xoppFilename" = string (empty if there is none)
+ *   "pdfBackgroundFilename" = string (empty if there is none),
+ *   "srbFilename" = string (empty if there is none),
+ *   "xoppFilename" = string (legacy alias of srbFilename; empty if there is none)
  * }
  *
  * Example: local docStructure = app.getDocumentStructure()
@@ -2934,8 +2932,12 @@ static int applib_getDocumentStructure(lua_State* L) {
     lua_pushstring(L, doc->getPdfFilepath().string().c_str());  // value
     lua_setfield(L, -2, "pdfBackgroundFilename");               // insert
 
-    lua_pushstring(L, doc->getFilepath().string().c_str());  // value
-    lua_setfield(L, -2, "xoppFilename");                     // insert
+    const auto docFilepathStr = doc->getFilepath().string();
+    lua_pushstring(L, docFilepathStr.c_str());  // value
+    lua_setfield(L, -2, "srbFilename");         // insert
+
+    lua_pushstring(L, docFilepathStr.c_str());  // legacy alias
+    lua_setfield(L, -2, "xoppFilename");        // insert
 
     return 1;
 }
@@ -3060,7 +3062,7 @@ static int applib_getScrollPos(lua_State* L) {
 static int applib_getPageLabel(lua_State* L) {
     const Plugin* plugin = Plugin::getPluginFromLua(L);
     const Control* control = plugin->getControl();
-    const XojPdfDocument& doc = control->getDocument()->getPdfDocument();
+    const SrbPdfDocument& doc = control->getDocument()->getPdfDocument();
 
     const size_t pagenr = static_cast<size_t>(luaL_checkinteger(L, 1)) - 1;
 
@@ -3828,8 +3830,8 @@ static int applib_getFolder(lua_State* L) {
 static int applib_clearSelection(lua_State* L) {
     Plugin* plugin = Plugin::getPluginFromLua(L);
     Control* control = plugin->getControl();
-    XournalView* xournal = control->getWindow()->getXournal();
-    xournal->clearSelection();
+    BoardView* boardView = control->getWindow()->getBoard();
+    boardView->clearSelection();
     return 0;
 }
 
@@ -3849,9 +3851,9 @@ static int applib_addToSelection(lua_State* L) {
     Plugin* plugin = Plugin::getPluginFromLua(L);
     Control* control = plugin->getControl();
     PageRef page = control->getCurrentPage();
-    XournalView* xournal = control->getWindow()->getXournal();
-    EditSelection* sel = xournal->getSelection();
-    XojPageView* view = xournal->getViewFor(control->getCurrentPageNo());
+    BoardView* boardView = control->getWindow()->getBoard();
+    EditSelection* sel = boardView->getSelection();
+    SrbPageView* view = boardView->getViewFor(control->getCurrentPageNo());
 
     std::unordered_set<void*> refs;
     // stack now contains: -1 => table
@@ -3878,7 +3880,7 @@ static int applib_addToSelection(lua_State* L) {
 
     auto newSel = sel ? SelectionFactory::addElementsFromActiveLayer(control, sel, insertionOrder) :
                         SelectionFactory::createFromElementsOnActiveLayer(control, page, view, insertionOrder);
-    xournal->setSelection(newSel.release());
+    boardView->setSelection(newSel.release());
 
     return 0;
 }
@@ -3975,7 +3977,7 @@ static bool isFontDescriptionValid(const std::string& fontDescription) {
     }
 
     // Create a temporary Pango context
-    xoj::util::GObjectSPtr<PangoContext> context(pango_font_map_create_context(fontMap), xoj::util::adopt);
+    srb::util::GObjectSPtr<PangoContext> context(pango_font_map_create_context(fontMap), srb::util::adopt);
     if (!context) {
         return false;
     }
@@ -3997,8 +3999,8 @@ static bool isFontDescriptionValid(const std::string& fontDescription) {
     // Load the font to verify it can be resolved with the specified attributes
     bool result = false;
     if (familyValid) {
-        xoj::util::GObjectSPtr<PangoFont> font(pango_font_map_load_font(fontMap, context.get(), desc),
-                                               xoj::util::adopt);
+        srb::util::GObjectSPtr<PangoFont> font(pango_font_map_load_font(fontMap, context.get(), desc),
+                                               srb::util::adopt);
         result = (font != nullptr);
     }
 
@@ -4089,7 +4091,7 @@ static int applib_getFont(lua_State* L) {
     Control* control = plugin->getControl();
     Settings* settings = control->getSettings();
 
-    XojFont& currentFont = settings->getFont();
+    SrbFont& currentFont = settings->getFont();
 
     lua_newtable(L);
     lua_pushstring(L, currentFont.getName().c_str());
@@ -4125,7 +4127,7 @@ static int applib_setFont(lua_State* L) {
         return luaL_error(L, "setFont requires one argument (string or table)");
     }
 
-    XojFont newFont;
+    SrbFont newFont;
 
     // Parse font specification based on argument type
     if (lua_isstring(L, 1)) {
@@ -4137,9 +4139,9 @@ static int applib_setFont(lua_State* L) {
             return luaL_error(L, "Font description '%s' is not valid or not available on this system", fontDesc);
         }
 
-        newFont = XojFont(fontDesc);
+        newFont = SrbFont(fontDesc);
 
-        // XojFont constructor handles format validation for string input
+        // SrbFont constructor handles format validation for string input
         if (newFont.getName().empty() || newFont.getSize() <= 0) {
             return luaL_error(L, "Invalid font specification");
         }
@@ -4158,7 +4160,7 @@ static int applib_setFont(lua_State* L) {
         }
 
         // Get current font for partial updates
-        XojFont& currentFont = settings->getFont();
+        SrbFont& currentFont = settings->getFont();
         std::string currentName = currentFont.getName();
         double currentSize = currentFont.getSize();
 
@@ -4201,7 +4203,7 @@ static int applib_setFont(lua_State* L) {
 
         lua_pop(L, 2);
 
-        newFont = XojFont(name, size);
+        newFont = SrbFont(name, size);
     } else {
         return luaL_error(L, "Font must be either a string or a table with 'name' and/or 'size' fields");
     }
@@ -4211,370 +4213,6 @@ static int applib_setFont(lua_State* L) {
     std::string fontStr = newFont.asString();
     control->getActionDatabase()->fireChangeActionState(Action::FONT, fontStr.c_str());
 
-    return 0;
-}
-
-/**
- * Displays an interactive, backgroundless 3D mesh floating over the whiteboard canvas.
- * Drag to rotate 360°, right-drag/Alt+drag to move, scroll to resize, or stamp to board.
- */
-static int applib_show3DMesh(lua_State* L) {
-    Plugin* plugin = Plugin::getPluginFromLua(L);
-    Control* ctrl = plugin ? plugin->getControl() : nullptr;
-    MainWindow* win = ctrl ? ctrl->getWindow() : nullptr;
-    Sersif3DOverlayManager* mgr = win ? win->get3DOverlayManager() : nullptr;
-    if (!mgr) {
-        return luaL_error(L, "3D overlay manager is not initialized.");
-    }
-
-    luaL_checktype(L, 1, LUA_TTABLE);
-    Sersif3DMeshSpec spec;
-
-    lua_getfield(L, 1, "id");
-    if (lua_isstring(L, -1)) {
-        spec.id = lua_tostring(L, -1);
-    }
-    lua_pop(L, 1);
-
-    lua_getfield(L, 1, "title");
-    if (lua_isstring(L, -1)) {
-        spec.title = lua_tostring(L, -1);
-    }
-    lua_pop(L, 1);
-
-    lua_getfield(L, 1, "size");
-    if (lua_isnumber(L, -1)) {
-        spec.sizePx = lua_tonumber(L, -1);
-    }
-    lua_pop(L, 1);
-
-    lua_getfield(L, 1, "yaw");
-    if (lua_isnumber(L, -1)) {
-        spec.initialYaw = lua_tonumber(L, -1);
-    }
-    lua_pop(L, 1);
-
-    lua_getfield(L, 1, "pitch");
-    if (lua_isnumber(L, -1)) {
-        spec.initialPitch = lua_tonumber(L, -1);
-    }
-    lua_pop(L, 1);
-
-    lua_getfield(L, 1, "roll");
-    if (lua_isnumber(L, -1)) {
-        spec.initialRoll = lua_tonumber(L, -1);
-    }
-    lua_pop(L, 1);
-
-    lua_getfield(L, 1, "edgeColor");
-    if (lua_isinteger(L, -1)) {
-        spec.edgeColor = static_cast<uint32_t>(as_unsigned(lua_tointeger(L, -1)));
-    }
-    lua_pop(L, 1);
-
-    lua_getfield(L, 1, "faceColor");
-    if (lua_isinteger(L, -1)) {
-        spec.faceColor = static_cast<uint32_t>(as_unsigned(lua_tointeger(L, -1)));
-    }
-    lua_pop(L, 1);
-
-    lua_getfield(L, 1, "edgeWidth");
-    if (lua_isnumber(L, -1)) {
-        spec.edgeWidth = lua_tonumber(L, -1);
-    }
-    lua_pop(L, 1);
-
-    lua_getfield(L, 1, "showHiddenDashed");
-    if (lua_isboolean(L, -1)) {
-        spec.showHiddenDashed = lua_toboolean(L, -1) != 0;
-    }
-    lua_pop(L, 1);
-
-    lua_getfield(L, 1, "showFaces");
-    if (lua_isboolean(L, -1)) {
-        spec.showFaces = lua_toboolean(L, -1) != 0;
-    }
-    lua_pop(L, 1);
-
-    lua_getfield(L, 1, "showAxes");
-    if (lua_isboolean(L, -1)) {
-        spec.showAxes = lua_toboolean(L, -1) != 0;
-    }
-    lua_pop(L, 1);
-
-    lua_getfield(L, 1, "replaceExisting");
-    if (lua_isboolean(L, -1)) {
-        spec.replaceExisting = lua_toboolean(L, -1) != 0;
-    }
-    lua_pop(L, 1);
-
-    lua_getfield(L, 1, "vertices");
-    if (!lua_istable(L, -1)) {
-        lua_pop(L, 1);
-        return luaL_error(L, "app.show3DMesh requires a 'vertices' array.");
-    }
-    size_t vlen = lua_rawlen(L, -1);
-    for (size_t i = 1; i <= vlen; ++i) {
-        lua_rawgeti(L, -1, static_cast<lua_Integer>(i));
-        if (lua_istable(L, -1)) {
-            Sersif3DVec3 v{};
-            lua_rawgeti(L, -1, 1);
-            v.x = lua_tonumber(L, -1);
-            lua_pop(L, 1);
-            lua_rawgeti(L, -1, 2);
-            v.y = lua_tonumber(L, -1);
-            lua_pop(L, 1);
-            lua_rawgeti(L, -1, 3);
-            v.z = lua_tonumber(L, -1);
-            lua_pop(L, 1);
-            spec.vertices.push_back(v);
-        }
-        lua_pop(L, 1);
-    }
-    lua_pop(L, 1);
-
-    lua_getfield(L, 1, "edges");
-    if (lua_istable(L, -1)) {
-        size_t elen = lua_rawlen(L, -1);
-        for (size_t i = 1; i <= elen; ++i) {
-            lua_rawgeti(L, -1, static_cast<lua_Integer>(i));
-            if (lua_istable(L, -1)) {
-                lua_rawgeti(L, -1, 1);
-                lua_Integer a = lua_tointeger(L, -1);
-                lua_pop(L, 1);
-                lua_rawgeti(L, -1, 2);
-                lua_Integer b = lua_tointeger(L, -1);
-                lua_pop(L, 1);
-                if (a >= 1 && b >= 1 && static_cast<size_t>(a) <= spec.vertices.size() &&
-                    static_cast<size_t>(b) <= spec.vertices.size()) {
-                    Sersif3DEdge edge{};
-                    edge.a = static_cast<size_t>(a - 1);
-                    edge.b = static_cast<size_t>(b - 1);
-                    edge.color = spec.edgeColor;
-                    edge.width = spec.edgeWidth;
-                    lua_getfield(L, -1, "color");
-                    if (lua_isinteger(L, -1)) {
-                        edge.color = static_cast<uint32_t>(as_unsigned(lua_tointeger(L, -1)));
-                    }
-                    lua_pop(L, 1);
-                    lua_getfield(L, -1, "width");
-                    if (lua_isnumber(L, -1)) {
-                        edge.width = lua_tonumber(L, -1);
-                    }
-                    lua_pop(L, 1);
-                    lua_getfield(L, -1, "dashed");
-                    if (lua_isboolean(L, -1)) {
-                        edge.dashed = lua_toboolean(L, -1) != 0;
-                    }
-                    lua_pop(L, 1);
-                    spec.edges.push_back(edge);
-                }
-            }
-            lua_pop(L, 1);
-        }
-    }
-    lua_pop(L, 1);
-
-    lua_getfield(L, 1, "faces");
-    if (lua_istable(L, -1)) {
-        size_t flen = lua_rawlen(L, -1);
-        for (size_t i = 1; i <= flen; ++i) {
-            lua_rawgeti(L, -1, static_cast<lua_Integer>(i));
-            if (lua_istable(L, -1)) {
-                Sersif3DFace face{};
-                face.color = spec.faceColor;
-                size_t klen = lua_rawlen(L, -1);
-                for (size_t k = 1; k <= klen; ++k) {
-                    lua_rawgeti(L, -1, static_cast<lua_Integer>(k));
-                    lua_Integer vi = lua_tointeger(L, -1);
-                    lua_pop(L, 1);
-                    if (vi >= 1 && static_cast<size_t>(vi) <= spec.vertices.size()) {
-                        face.indices.push_back(static_cast<size_t>(vi - 1));
-                    }
-                }
-                lua_getfield(L, -1, "color");
-                if (lua_isinteger(L, -1)) {
-                    face.color = static_cast<uint32_t>(as_unsigned(lua_tointeger(L, -1)));
-                }
-                lua_pop(L, 1);
-                if (face.indices.size() >= 3) {
-                    spec.faces.push_back(std::move(face));
-                }
-            }
-            lua_pop(L, 1);
-        }
-    }
-    lua_pop(L, 1);
-
-    if (win) {
-        win->closeExtensionDetailView();
-    }
-    uint64_t uid = mgr->showMesh(spec);
-    lua_pushinteger(L, static_cast<lua_Integer>(uid));
-    return 1;
-}
-
-static int applib_duplicate3DOverlay(lua_State* L) {
-    Plugin* plugin = Plugin::getPluginFromLua(L);
-    Control* ctrl = plugin ? plugin->getControl() : nullptr;
-    MainWindow* win = ctrl ? ctrl->getWindow() : nullptr;
-    Sersif3DOverlayManager* mgr = win ? win->get3DOverlayManager() : nullptr;
-    if (!mgr) {
-        return luaL_error(L, "3D overlay manager is not initialized.");
-    }
-    lua_Integer uid = luaL_checkinteger(L, 1);
-    uint64_t newUid = (uid > 0) ? mgr->duplicateByUid(static_cast<uint64_t>(uid)) : 0;
-    lua_pushinteger(L, static_cast<lua_Integer>(newUid));
-    return 1;
-}
-
-static int applib_clear3DOverlays(lua_State* L) {
-    Plugin* plugin = Plugin::getPluginFromLua(L);
-    Control* ctrl = plugin ? plugin->getControl() : nullptr;
-    MainWindow* win = ctrl ? ctrl->getWindow() : nullptr;
-    if (Sersif3DOverlayManager* mgr = win ? win->get3DOverlayManager() : nullptr) {
-        mgr->clearAll();
-    }
-    return 0;
-}
-
-static int applib_beautifyInk(lua_State* L) {
-    Plugin* plugin = Plugin::getPluginFromLua(L);
-    Control* ctrl = plugin ? plugin->getControl() : nullptr;
-    MainWindow* win = ctrl ? ctrl->getWindow() : nullptr;
-    if (!ctrl) {
-        return luaL_error(L, "Control unavailable.");
-    }
-
-    auto scope = sersif::service::SmartInkScope::Selection;
-    auto cfg = sersif::service::SmartInkService::loadConfig();
-
-    if (lua_gettop(L) >= 1 && lua_istable(L, 1)) {
-        lua_getfield(L, 1, "scope");
-        if (lua_isstring(L, -1)) {
-            std::string sc = lua_tostring(L, -1);
-            if (sc == "page") {
-                scope = sersif::service::SmartInkScope::CurrentPage;
-            } else if (sc == "all") {
-                scope = sersif::service::SmartInkScope::AllPages;
-            } else {
-                scope = sersif::service::SmartInkScope::Selection;
-            }
-        }
-        lua_pop(L, 1);
-
-        lua_getfield(L, 1, "fontName");
-        if (lua_isstring(L, -1)) {
-            cfg.fontName = lua_tostring(L, -1);
-        }
-        lua_pop(L, 1);
-
-        lua_getfield(L, 1, "fontSize");
-        if (lua_isnumber(L, -1)) {
-            cfg.fontSize = lua_tonumber(L, -1);
-        }
-        lua_pop(L, 1);
-
-        lua_getfield(L, 1, "language");
-        if (lua_isstring(L, -1)) {
-            cfg.language = lua_tostring(L, -1);
-        }
-        lua_pop(L, 1);
-
-        lua_getfield(L, 1, "colorMode");
-        if (lua_isstring(L, -1)) {
-            cfg.colorMode = lua_tostring(L, -1);
-        }
-        lua_pop(L, 1);
-
-        lua_getfield(L, 1, "fixSpelling");
-        if (lua_isboolean(L, -1)) {
-            cfg.fixSpelling = lua_toboolean(L, -1) != 0;
-        }
-        lua_pop(L, 1);
-
-        lua_getfield(L, 1, "beautifyShapes");
-        if (lua_isboolean(L, -1)) {
-            cfg.beautifyShapes = lua_toboolean(L, -1) != 0;
-        }
-        lua_pop(L, 1);
-
-        lua_getfield(L, 1, "alignLines");
-        if (lua_isboolean(L, -1)) {
-            cfg.alignLines = lua_toboolean(L, -1) != 0;
-        }
-        lua_pop(L, 1);
-    }
-
-    if (win) {
-        win->closeExtensionDetailView();
-        if (auto* sb = win->getSelectionBarManager()) {
-            sb->showToast("⏳ Analyse et conversion en arrière-plan...", false);
-        }
-    }
-
-    sersif::service::SmartInkService::beautifyAsync(
-            ctrl, scope, cfg, [win](sersif::service::SmartInkResult res) {
-                if (win && win->getSelectionBarManager()) {
-                    if (res.ok) {
-                        win->getSelectionBarManager()->showToast("✨ " + res.summaryMessage + "  (Ctrl+Z)", false);
-                    } else {
-                        win->getSelectionBarManager()->showToast(res.errorMessage, true);
-                    }
-                }
-            });
-    return 0;
-}
-
-static int applib_openSmartInkConfig(lua_State* L) {
-    Plugin* plugin = Plugin::getPluginFromLua(L);
-    Control* ctrl = plugin ? plugin->getControl() : nullptr;
-    MainWindow* win = ctrl ? ctrl->getWindow() : nullptr;
-    if (win) {
-        win->closeExtensionDetailView();
-    }
-    showSersifSmartInkConfigDialog(win, ctrl);
-    return 0;
-}
-
-static int applib_registerSelectionAction(lua_State* L) {
-    Plugin* plugin = Plugin::getPluginFromLua(L);
-    Control* ctrl = plugin ? plugin->getControl() : nullptr;
-    MainWindow* win = ctrl ? ctrl->getWindow() : nullptr;
-    SersifSelectionBarManager* sb = win ? win->getSelectionBarManager() : nullptr;
-    if (!sb) {
-        return 0;
-    }
-
-    luaL_checktype(L, 1, LUA_TTABLE);
-    SersifSelectionActionSpec spec;
-    spec.plugin = plugin;
-
-    lua_getfield(L, 1, "id");
-    spec.id = luaL_optstring(L, -1, plugin ? plugin->getName().c_str() : "sel-action");
-    lua_pop(L, 1);
-
-    lua_getfield(L, 1, "label");
-    spec.label = luaL_optstring(L, -1, "Action");
-    lua_pop(L, 1);
-
-    lua_getfield(L, 1, "callback");
-    spec.callback = luaL_optstring(L, -1, "");
-    lua_pop(L, 1);
-
-    lua_getfield(L, 1, "secondaryLabel");
-    if (lua_isstring(L, -1)) {
-        spec.secondaryLabel = lua_tostring(L, -1);
-    }
-    lua_pop(L, 1);
-
-    lua_getfield(L, 1, "secondaryCallback");
-    if (lua_isstring(L, -1)) {
-        spec.secondaryCallback = lua_tostring(L, -1);
-    }
-    lua_pop(L, 1);
-
-    sb->registerAction(spec);
     return 0;
 }
 
@@ -4635,12 +4273,6 @@ static const luaL_Reg applib[] = {
         {"getFonts", applib_getFonts},
         {"getFont", applib_getFont},
         {"setFont", applib_setFont},
-        {"show3DMesh", applib_show3DMesh},
-        {"duplicate3DOverlay", applib_duplicate3DOverlay},
-        {"clear3DOverlays", applib_clear3DOverlays},
-        {"beautifyInk", applib_beautifyInk},
-        {"openSmartInkConfig", applib_openSmartInkConfig},
-        {"registerSelectionAction", applib_registerSelectionAction},
         // Placeholder
         // {"MSG_BT_OK", nullptr},
         {nullptr, nullptr}};

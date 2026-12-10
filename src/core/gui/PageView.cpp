@@ -25,7 +25,7 @@
 #include "control/Tool.h"                           // for Tool
 #include "control/ToolEnums.h"                      // for DRAWING_TYPE_SPLINE
 #include "control/ToolHandler.h"                    // for ToolHandler
-#include "control/jobs/XournalScheduler.h"          // for XournalScheduler
+#include "control/jobs/SersifScheduler.h"          // for SersifScheduler
 #include "control/layer/LayerController.h"          // for LayerControl
 #include "control/settings/Settings.h"              // for Settings
 #include "control/tools/ArrowHandler.h"             // for ArrowHandler
@@ -60,21 +60,21 @@
 #include "model/Stroke.h"                           // for Stroke
 #include "model/TexImage.h"                         // for TexImage
 #include "model/Text.h"                             // for Text
-#include "model/XojPage.h"                          // for XojPage
-#include "pdf/base/XojPdfAction.h"                  // for XojPdfAction
-#include "pdf/base/XojPdfDocument.h"                // for XojPdfDocument
-#include "pdf/base/XojPdfPage.h"                    // for XojPdfRectangle
+#include "model/SrbPage.h"                          // for SrbPage
+#include "pdf/base/SrbPdfAction.h"                  // for SrbPdfAction
+#include "pdf/base/SrbPdfDocument.h"                // for SrbPdfDocument
+#include "pdf/base/SrbPdfPage.h"                    // for SrbPdfRectangle
 #include "undo/DeleteUndoAction.h"                  // for DeleteUndoAction
 #include "undo/InsertUndoAction.h"                  // for InsertUndoAction
 #include "undo/MoveUndoAction.h"                    // for MoveUndoAction
 #include "undo/TextBoxUndoAction.h"                 // for TextBoxUndoAction
 #include "undo/UndoRedoHandler.h"                   // for UndoRedoHandler
-#include "util/Assert.h"                            // for xoj_assert
+#include "util/Assert.h"                            // for srb_assert
 #include "util/Color.h"                             // for rgb_to_GdkRGBA
 #include "util/Range.h"                             // for Range
 #include "util/Rectangle.h"                         // for Rectangle
 #include "util/Util.h"                              // for npos
-#include "util/XojMsgBox.h"                         // for XojMsgBox
+#include "util/SrbMsgBox.h"                         // for SrbMsgBox
 #include "util/gtk4_helper.h"                       // for gtk_box_append
 #include "util/i18n.h"                              // for _F, FC, FS, _
 #include "util/raii/CLibrariesSPtr.h"               // for adopt
@@ -89,48 +89,48 @@
 
 #include "PageViewFindObjectHelper.h"  // for SelectObject, Pla...
 #include "RepaintHandler.h"            // for RepaintHandler
-#include "XournalView.h"               // for XournalView
-#include "XournalppCursor.h"           // for XournalppCursor
+#include "BoardView.h"               // for BoardView
+#include "SersifCursor.h"           // for SersifCursor
 #include "filesystem.h"                // for path
 
 class OverlayBase;
 
 using std::string;
-using xoj::util::Rectangle;
+using srb::util::Rectangle;
 
-XojPageView::XojPageView(XournalView* xournal, const PageRef& page):
+SrbPageView::SrbPageView(BoardView* boardView, const PageRef& page):
         page(page),
-        xournal(xournal),
-        settings(xournal->getControl()->getSettings()),
-        eraser(std::make_unique<EraseHandler>(xournal->getControl()->getUndoRedoHandler(),
-                                              xournal->getControl()->getDocument(), this->page,
-                                              xournal->getControl()->getToolHandler(), this)),
+        boardView(boardView),
+        settings(boardView->getControl()->getSettings()),
+        eraser(std::make_unique<EraseHandler>(boardView->getControl()->getUndoRedoHandler(),
+                                              boardView->getControl()->getDocument(), this->page,
+                                              boardView->getControl()->getToolHandler(), this)),
         oldtext(nullptr) {
     this->registerToHandler(this->page);
 }
 
-XojPageView::~XojPageView() {
+SrbPageView::~SrbPageView() {
     this->unregisterFromHandler();
 
-    this->xournal->getControl()->getScheduler()->removePage(this);
+    this->boardView->getControl()->getScheduler()->removePage(this);
 
     this->overlayViews.clear();
     endText();
     deleteViewBuffer();  // Ensures the mutex is locked during the buffer's destruction
 }
 
-void XojPageView::addOverlayView(std::unique_ptr<xoj::view::OverlayView> overlay) {
+void SrbPageView::addOverlayView(std::unique_ptr<srb::view::OverlayView> overlay) {
     this->overlayViews.emplace_back(std::move(overlay));
 }
 
-void XojPageView::setIsVisible(bool visible) { this->visible = visible; }
+void SrbPageView::setIsVisible(bool visible) { this->visible = visible; }
 
-void XojPageView::deleteViewBuffer() {
+void SrbPageView::deleteViewBuffer() {
     std::lock_guard lock(this->drawingMutex);
     this->buffer.reset();
 }
 
-auto XojPageView::containsPoint(int x, int y, bool local) const -> bool {
+auto SrbPageView::containsPoint(int x, int y, bool local) const -> bool {
     if (!local) {
         auto p = this->getPixelPosition();
         return p.x <= x && x <= p.x + this->getDisplayWidth() && p.y <= y && y <= p.y + this->getDisplayHeight();
@@ -140,24 +140,24 @@ auto XojPageView::containsPoint(int x, int y, bool local) const -> bool {
     return x >= 0 && y >= 0 && x <= this->getWidth() && y <= this->getHeight();
 }
 
-auto XojPageView::searchTextOnPage(const std::string& text, size_t index, size_t* occurrences,
-                                   XojPdfRectangle* matchRect) -> bool {
+auto SrbPageView::searchTextOnPage(const std::string& text, size_t index, size_t* occurrences,
+                                   SrbPdfRectangle* matchRect) -> bool {
     if (!this->search) {
         if (text.empty()) {
             return true;
         }
 
         auto pNr = this->page->getPdfPageNr();
-        XojPdfPageSPtr pdf = nullptr;
+        SrbPdfPageSPtr pdf = nullptr;
         if (pNr != npos) {
-            Document* doc = xournal->getControl()->getDocument();
+            Document* doc = boardView->getControl()->getDocument();
 
             doc->lock_shared();
             pdf = doc->getPdfPage(pNr);
             doc->unlock_shared();
         }
         this->search = std::make_unique<SearchControl>(page, pdf);
-        this->overlayViews.emplace_back(std::make_unique<xoj::view::SearchResultView>(
+        this->overlayViews.emplace_back(std::make_unique<srb::view::SearchResultView>(
                 this->search.get(), this, settings->getSelectionColor(), settings->getActiveSelectionColor()));
     }
 
@@ -168,13 +168,13 @@ auto XojPageView::searchTextOnPage(const std::string& text, size_t index, size_t
     return found;
 }
 
-void XojPageView::endText() { this->textEditor.reset(); }
+void SrbPageView::endText() { this->textEditor.reset(); }
 
-void XojPageView::endLink() { this->linkHandler.reset(); }
+void SrbPageView::endLink() { this->linkHandler.reset(); }
 
-void XojPageView::startText(double x, double y) {
-    this->xournal->endTextAllPages(this);
-    this->xournal->getControl()->getSearchBar()->showSearchBar(false);
+void SrbPageView::startText(double x, double y) {
+    this->boardView->endTextAllPages(this);
+    this->boardView->getControl()->getSearchBar()->showSearchBar(false);
 
     if (this->textEditor != nullptr) {
         if (!this->textEditor->isEventInEditor(x, y)) {
@@ -185,53 +185,53 @@ void XojPageView::startText(double x, double y) {
     }
 
     if (this->textEditor == nullptr) {
-        this->textEditor = std::make_unique<TextEditor>(xournal->getControl(), page, xournal->getWidget(), x, y);
-        this->overlayViews.emplace_back(std::make_unique<xoj::view::TextEditionView>(this->textEditor.get(), this));
+        this->textEditor = std::make_unique<TextEditor>(boardView->getControl(), page, boardView->getWidget(), x, y);
+        this->overlayViews.emplace_back(std::make_unique<srb::view::TextEditionView>(this->textEditor.get(), this));
     }
 }
 
-void XojPageView::startLink() {
-    this->xournal->endLinkAllPages(this);
+void SrbPageView::startLink() {
+    this->boardView->endLinkAllPages(this);
     if (this->linkHandler == nullptr) {
-        this->linkHandler = std::make_unique<LinkHandler>(xournal);
+        this->linkHandler = std::make_unique<LinkHandler>(boardView);
         this->overlayViews.emplace_back(this->linkHandler->createView(this));
     }
 }
 
 #ifndef NDEBUG
-// used in xoj_assert()
-[[maybe_unused]] static bool hasNoViewOf(const std::vector<std::unique_ptr<xoj::view::OverlayView>>& views,
+// used in srb_assert()
+[[maybe_unused]] static bool hasNoViewOf(const std::vector<std::unique_ptr<srb::view::OverlayView>>& views,
                                          const OverlayBase* o) {
     return std::find_if(views.begin(), views.end(), [o](auto& v) { return v->isViewOf(o); }) == views.end();
 }
 #endif
 
-static void eraseViewsOf(std::vector<std::unique_ptr<xoj::view::OverlayView>>& views, const OverlayBase* o) {
+static void eraseViewsOf(std::vector<std::unique_ptr<srb::view::OverlayView>>& views, const OverlayBase* o) {
     views.erase(std::remove_if(views.begin(), views.end(), [o](auto& v) { return v->isViewOf(o); }), views.end());
-    xoj_assert(hasNoViewOf(views, o));
+    srb_assert(hasNoViewOf(views, o));
 }
 
-void XojPageView::endSpline() {
+void SrbPageView::endSpline() {
     if (SplineHandler* h = dynamic_cast<SplineHandler*>(this->inputHandler.get()); h) {
         h->finalizeSpline();
-        xoj_assert(hasNoViewOf(overlayViews, inputHandler.get()));
+        srb_assert(hasNoViewOf(overlayViews, inputHandler.get()));
         this->inputHandler.reset();
     }
 }
 
-void XojPageView::deleteLaserPointerHandler() {
-    xoj_assert(hasNoViewOf(overlayViews, laserPointer.get()));
+void SrbPageView::deleteLaserPointerHandler() {
+    srb_assert(hasNoViewOf(overlayViews, laserPointer.get()));
     laserPointer.reset();
 }
 
-auto XojPageView::onButtonPressEvent(const PositionInputData& pos) -> bool {
+auto SrbPageView::onButtonPressEvent(const PositionInputData& pos) -> bool {
     if (currentSequenceDeviceId) {
         // An input sequence is already under way from another device
         return false;
     }
     currentSequenceDeviceId = pos.deviceId;
 
-    Control* control = xournal->getControl();
+    Control* control = boardView->getControl();
 
     if (!this->selected) {
         control->firePageSelected(this->page);
@@ -246,11 +246,11 @@ auto XojPageView::onButtonPressEvent(const PositionInputData& pos) -> bool {
         return false;
     }
 
-    double zoom = xournal->getZoom();
+    double zoom = boardView->getZoom();
     x /= zoom;
     y /= zoom;
 
-    XournalppCursor* cursor = xournal->getCursor();
+    SersifCursor* cursor = boardView->getCursor();
     cursor->setMouseDown(true);
 
     if (((h->getToolType() == TOOL_PEN || h->getToolType() == TOOL_HIGHLIGHTER) &&
@@ -264,12 +264,12 @@ auto XojPageView::onButtonPressEvent(const PositionInputData& pos) -> bool {
              * This is a workaround to avoid mem leaks and segfaults
              * This `if` statement can probably be replaced by an `assert` once #4377 is fixed
              */
-            g_warning("InputHandler already exists upon XojPageView::onButtonPressEvent. Deleting it (and its views)");
+            g_warning("InputHandler already exists upon SrbPageView::onButtonPressEvent. Deleting it (and its views)");
             eraseViewsOf(this->overlayViews, this->inputHandler.get());
             this->inputHandler.reset();
         }
 
-        Control* control = this->xournal->getControl();
+        Control* control = this->boardView->getControl();
         switch (h->getDrawingType()) {
             case DRAWING_TYPE_LINE:
                 this->inputHandler = std::make_unique<RulerHandler>(control, getPage());
@@ -298,7 +298,7 @@ auto XojPageView::onButtonPressEvent(const PositionInputData& pos) -> bool {
     } else if ((h->getToolType() == TOOL_PEN || h->getToolType() == TOOL_HIGHLIGHTER) &&
                h->getDrawingType() == DRAWING_TYPE_SPLINE) {
         if (!this->inputHandler) {
-            this->inputHandler = std::make_unique<SplineHandler>(this->xournal->getControl(), getPage());
+            this->inputHandler = std::make_unique<SplineHandler>(this->boardView->getControl(), getPage());
             this->inputHandler->onButtonPressEvent(pos, zoom);
             this->overlayViews.emplace_back(this->inputHandler->createView(this));
         } else {
@@ -320,8 +320,8 @@ auto XojPageView::onButtonPressEvent(const PositionInputData& pos) -> bool {
             control->getUndoRedoHandler()->addUndoAction(this->verticalSpace->finalize());
             this->verticalSpace.reset();
         }
-        auto* zoomControl = this->getXournal()->getControl()->getZoomControl();
-        this->verticalSpace = std::make_unique<VerticalToolHandler>(this->page, this->getXournal()->getControl(), y,
+        auto* zoomControl = this->getBoard()->getControl()->getZoomControl();
+        this->verticalSpace = std::make_unique<VerticalToolHandler>(this->page, this->getBoard()->getControl(), y,
                                                                     pos.isControlDown());
         this->overlayViews.emplace_back(this->verticalSpace->createView(this, zoomControl, this->settings));
     } else if (h->getToolType() == TOOL_SELECT_RECT || h->getToolType() == TOOL_SELECT_REGION ||
@@ -331,10 +331,10 @@ auto XojPageView::onButtonPressEvent(const PositionInputData& pos) -> bool {
         if (h->getToolType() == TOOL_SELECT_RECT) {
             if (!selector) {
                 this->selector = std::make_unique<RectangularSelector>(x, y);
-                this->overlayViews.emplace_back(std::make_unique<xoj::view::SelectorView>(
+                this->overlayViews.emplace_back(std::make_unique<srb::view::SelectorView>(
                         this->selector.get(), this, this->settings->getSelectionColor()));
             } else {
-                xoj_assert_message(
+                srb_assert_message(
                         settings->getInputSystemTPCButtonEnabled(),
                         "the selection has already been created by a stylus button press while the stylus was "
                         "hovering!");
@@ -342,10 +342,10 @@ auto XojPageView::onButtonPressEvent(const PositionInputData& pos) -> bool {
         } else if (h->getToolType() == TOOL_SELECT_REGION) {
             if (!selector) {
                 this->selector = std::make_unique<LassoSelector>(x, y);
-                this->overlayViews.emplace_back(std::make_unique<xoj::view::SelectorView>(
+                this->overlayViews.emplace_back(std::make_unique<srb::view::SelectorView>(
                         this->selector.get(), this, this->settings->getSelectionColor()));
             } else {
-                xoj_assert_message(
+                srb_assert_message(
                         settings->getInputSystemTPCButtonEnabled(),
                         "the selection has already been created by a stylus button press while the stylus was "
                         "hovering!");
@@ -353,10 +353,10 @@ auto XojPageView::onButtonPressEvent(const PositionInputData& pos) -> bool {
         } else if (h->getToolType() == TOOL_SELECT_MULTILAYER_RECT) {
             if (!selector) {
                 this->selector = std::make_unique<RectangularSelector>(x, y, /*multiLayer*/ true);
-                this->overlayViews.emplace_back(std::make_unique<xoj::view::SelectorView>(
+                this->overlayViews.emplace_back(std::make_unique<srb::view::SelectorView>(
                         this->selector.get(), this, this->settings->getSelectionColor()));
             } else {
-                xoj_assert_message(
+                srb_assert_message(
                         settings->getInputSystemTPCButtonEnabled(),
                         "the selection has already been created by a stylus button press while the stylus was "
                         "hovering!");
@@ -364,10 +364,10 @@ auto XojPageView::onButtonPressEvent(const PositionInputData& pos) -> bool {
         } else if (h->getToolType() == TOOL_SELECT_MULTILAYER_REGION) {
             if (!selector) {
                 this->selector = std::make_unique<LassoSelector>(x, y, /*multiLayer*/ true);
-                this->overlayViews.emplace_back(std::make_unique<xoj::view::SelectorView>(
+                this->overlayViews.emplace_back(std::make_unique<srb::view::SelectorView>(
                         this->selector.get(), this, this->settings->getSelectionColor()));
             } else {
-                xoj_assert_message(
+                srb_assert_message(
                         settings->getInputSystemTPCButtonEnabled(),
                         "the selection has already been created by a stylus button press while the stylus was "
                         "hovering!");
@@ -392,11 +392,11 @@ auto XojPageView::onButtonPressEvent(const PositionInputData& pos) -> bool {
                 pdfToolbox->selectionStyle = PdfElemSelection::selectionStyleForToolType(h->getToolType());
                 auto sel = pdfToolbox->newSelection(x, y);
                 this->overlayViews.emplace_back(
-                        std::make_unique<xoj::view::PdfElementSelectionView>(sel, this, settings->getSelectionColor()));
+                        std::make_unique<srb::view::PdfElementSelectionView>(sel, this, settings->getSelectionColor()));
             }
         } else if (h->getToolType() == TOOL_SELECT_OBJECT) {
             SelectObject select(this);
-            if (pos.isShiftDown() && xournal->getSelection()) {
+            if (pos.isShiftDown() && boardView->getSelection()) {
                 select.atAggregate(x, y);
             } else {
                 select.at(x, y);
@@ -408,7 +408,7 @@ auto XojPageView::onButtonPressEvent(const PositionInputData& pos) -> bool {
                 auto& status = *play.playbackStatus;
                 if (!status.success) {
                     string message = FS(_F("Unable to play audio recording {1}") % status.filename.u8string());
-                    XojMsgBox::showErrorToUser(this->xournal->getControl()->getGtkWindow(), message);
+                    SrbMsgBox::showErrorToUser(this->boardView->getControl()->getGtkWindow(), message);
                 }
             }
         }
@@ -420,7 +420,7 @@ auto XojPageView::onButtonPressEvent(const PositionInputData& pos) -> bool {
     } else if (h->getToolType() == TOOL_IMAGE) {
         // start selecting the size for the image
         this->imageSizeSelection = std::make_unique<ImageSizeSelection>(x, y);
-        this->overlayViews.emplace_back(std::make_unique<xoj::view::ImageSizeSelectionView>(
+        this->overlayViews.emplace_back(std::make_unique<srb::view::ImageSizeSelectionView>(
                 this->imageSizeSelection.get(), this, settings->getSelectionColor()));
     }
 
@@ -429,8 +429,8 @@ auto XojPageView::onButtonPressEvent(const PositionInputData& pos) -> bool {
     return true;
 }
 
-auto XojPageView::onButtonClickEvent(const PositionInputData& pos) -> bool {
-    Control* control = xournal->getControl();
+auto SrbPageView::onButtonClickEvent(const PositionInputData& pos) -> bool {
+    Control* control = boardView->getControl();
     double x = pos.x;
     double y = pos.y;
 
@@ -447,21 +447,21 @@ auto XojPageView::onButtonClickEvent(const PositionInputData& pos) -> bool {
     return true;
 }
 
-auto XojPageView::onButtonDoublePressEvent(const PositionInputData& pos) -> bool {
+auto SrbPageView::onButtonDoublePressEvent(const PositionInputData& pos) -> bool {
     // This method assumes that it is called after onButtonPressEvent but before
     // onButtonReleaseEvent
-    double zoom = this->xournal->getZoom();
+    double zoom = this->boardView->getZoom();
     double x = pos.x / zoom;
     double y = pos.y / zoom;
     if (x < 0 || y < 0) {
         return false;
     }
 
-    ToolHandler* toolHandler = this->xournal->getControl()->getToolHandler();
+    ToolHandler* toolHandler = this->boardView->getControl()->getToolHandler();
     ToolType toolType = toolHandler->getToolType();
     DrawingType drawingType = toolHandler->getDrawingType();
 
-    EditSelection* selection = xournal->getSelection();
+    EditSelection* selection = boardView->getSelection();
     bool hasNoModifiers = !pos.isShiftDown() && !pos.isControlDown();
 
     if (hasNoModifiers && selection != nullptr) {
@@ -479,7 +479,7 @@ auto XojPageView::onButtonDoublePressEvent(const PositionInputData& pos) -> bool
             const Element* object = *it;
             ElementType elemType = object->getType();
             if (elemType == ELEMENT_TEXT) {
-                this->xournal->clearSelection();
+                this->boardView->clearSelection();
                 toolHandler->selectTool(TOOL_TEXT);
                 toolHandler->fireToolChanged();
                 // Simulate a button press; there's too many things that we
@@ -498,15 +498,15 @@ auto XojPageView::onButtonDoublePressEvent(const PositionInputData& pos) -> bool
         this->startText(x, y);
         this->textEditor->selectAtCursor(TextEditor::SelectType::WORD);
     } else if (toolType == TOOL_SELECT_PDF_TEXT_LINEAR || toolType == TOOL_SELECT_PDF_TEXT_RECT) {
-        auto* pdfToolbox = this->xournal->getControl()->getWindow()->getPdfToolbox();
+        auto* pdfToolbox = this->boardView->getControl()->getWindow()->getPdfToolbox();
         if (auto* selection = pdfToolbox->getSelection()) {
-            pdfToolbox->selectionStyle = XojPdfPageSelectionStyle::Word;
+            pdfToolbox->selectionStyle = SrbPdfPageSelectionStyle::Word;
             selection->currentPos(x, y, pdfToolbox->selectionStyle);
         }
     } else if (drawingType == DRAWING_TYPE_SPLINE) {
         if (this->inputHandler) {
             this->inputHandler->onButtonDoublePressEvent(pos, zoom);
-            xoj_assert(hasNoViewOf(overlayViews, inputHandler.get()));
+            srb_assert(hasNoViewOf(overlayViews, inputHandler.get()));
             this->inputHandler.reset();
         }
     } else if (toolType == TOOL_LINK) {
@@ -516,44 +516,44 @@ auto XojPageView::onButtonDoublePressEvent(const PositionInputData& pos) -> bool
     return true;
 }
 
-auto XojPageView::onButtonTriplePressEvent(const PositionInputData& pos) -> bool {
+auto SrbPageView::onButtonTriplePressEvent(const PositionInputData& pos) -> bool {
     // This method assumes that it is called after onButtonDoubleEvent but before
     // onButtonReleaseEvent
-    double zoom = this->xournal->getZoom();
+    double zoom = this->boardView->getZoom();
     double x = pos.x / zoom;
     double y = pos.y / zoom;
     if (x < 0 || y < 0) {
         return false;
     }
 
-    ToolHandler* toolHandler = this->xournal->getControl()->getToolHandler();
+    ToolHandler* toolHandler = this->boardView->getControl()->getToolHandler();
     ToolType toolType = toolHandler->getToolType();
 
     if (toolType == TOOL_TEXT) {
         this->startText(x, y);
         this->textEditor->selectAtCursor(TextEditor::SelectType::PARAGRAPH);
     } else if (toolType == TOOL_SELECT_PDF_TEXT_LINEAR || toolType == TOOL_SELECT_PDF_TEXT_RECT) {
-        auto* pdfToolbox = this->xournal->getControl()->getWindow()->getPdfToolbox();
+        auto* pdfToolbox = this->boardView->getControl()->getWindow()->getPdfToolbox();
         if (auto* selection = pdfToolbox->getSelection()) {
-            pdfToolbox->selectionStyle = XojPdfPageSelectionStyle::Line;
+            pdfToolbox->selectionStyle = SrbPdfPageSelectionStyle::Line;
             selection->currentPos(x, y, pdfToolbox->selectionStyle);
         }
     }
     return true;
 }
 
-auto XojPageView::onMotionNotifyEvent(const PositionInputData& pos) -> bool {
+auto SrbPageView::onMotionNotifyEvent(const PositionInputData& pos) -> bool {
     if (currentSequenceDeviceId && currentSequenceDeviceId != pos.deviceId) {
         // This motion event is not from the device which started the sequence: reject it
         return false;
     }
 
-    double zoom = xournal->getZoom();
+    double zoom = boardView->getZoom();
     double x = pos.x / zoom;
     double y = pos.y / zoom;
 
-    ToolHandler* h = xournal->getControl()->getToolHandler();
-    auto* pdfToolbox = this->xournal->getControl()->getWindow()->getPdfToolbox();
+    ToolHandler* h = boardView->getControl()->getToolHandler();
+    auto* pdfToolbox = this->boardView->getControl()->getWindow()->getPdfToolbox();
 
     if (this->inputHandler && this->inputHandler->onMotionNotifyEvent(pos, zoom)) {
         // input handler used this event
@@ -566,7 +566,7 @@ auto XojPageView::onMotionNotifyEvent(const PositionInputData& pos) -> bool {
     } else if (this->verticalSpace) {
         this->verticalSpace->currentPos(x, y);
     } else if (this->textEditor) {
-        XournalppCursor* cursor = getXournal()->getCursor();
+        SersifCursor* cursor = getBoard()->getCursor();
         cursor->setInvisible(false);
 
         this->textEditor->mouseMoved(x, y);
@@ -582,7 +582,7 @@ auto XojPageView::onMotionNotifyEvent(const PositionInputData& pos) -> bool {
     return false;
 }
 
-void XojPageView::onSequenceCancelEvent(DeviceId deviceId) {
+void SrbPageView::onSequenceCancelEvent(DeviceId deviceId) {
     if (currentSequenceDeviceId != deviceId) {
         // This motion event is not from the device which started the sequence: reject it
         return;
@@ -595,11 +595,11 @@ void XojPageView::onSequenceCancelEvent(DeviceId deviceId) {
         if (auto* h = dynamic_cast<SplineHandler*>(this->inputHandler.get()); h) {
             // SplineHandler can survive a sequence cancellation
             if (!h->getStroke()) {
-                xoj_assert(hasNoViewOf(overlayViews, inputHandler.get()));
+                srb_assert(hasNoViewOf(overlayViews, inputHandler.get()));
                 this->inputHandler.reset();
             }
         } else {
-            xoj_assert(hasNoViewOf(overlayViews, inputHandler.get()));
+            srb_assert(hasNoViewOf(overlayViews, inputHandler.get()));
             this->inputHandler.reset();
         }
     } else if (this->laserPointer) {
@@ -607,7 +607,7 @@ void XojPageView::onSequenceCancelEvent(DeviceId deviceId) {
     }
 }
 
-void XojPageView::onTapEvent(const PositionInputData& pos) {
+void SrbPageView::onTapEvent(const PositionInputData& pos) {
     if (this->inputHandler) {
         /*
          * We only want tap events to trigger special actions if no tool is currently under use
@@ -619,16 +619,16 @@ void XojPageView::onTapEvent(const PositionInputData& pos) {
         this->inputHandler->onButtonReleaseEvent(pos, zoom);
         if (!this->inputHandler->getStroke()) {
             // The InputHandler finalized its edition
-            xoj_assert(hasNoViewOf(overlayViews, inputHandler.get()));
+            srb_assert(hasNoViewOf(overlayViews, inputHandler.get()));
             this->inputHandler.reset();
         }
         return;
     }
 
-    auto* settings = xournal->getControl()->getSettings();
+    auto* settings = boardView->getControl()->getSettings();
     bool doAction = settings->getDoActionOnStrokeFiltered();
     if (settings->getTrySelectOnStrokeFiltered()) {
-        double zoom = xournal->getZoom();
+        double zoom = boardView->getZoom();
         SelectObject select(this);
         if (pos.isShiftDown()) {
             if (select.atAggregate(pos.x / zoom, pos.y / zoom)) {
@@ -647,15 +647,15 @@ void XojPageView::onTapEvent(const PositionInputData& pos) {
     }
 }
 
-auto XojPageView::showPdfToolbox(const PositionInputData& pos) -> void {
+auto SrbPageView::showPdfToolbox(const PositionInputData& pos) -> void {
     // Convert to the widget-coordinate system
-    auto p = xoj::util::Point{pos.x, pos.y} - this->xournal->getScrollHandling()->getPosition();
-    auto q = xoj::util::Point{round_cast<int>(p.x), round_cast<int>(p.y)} + this->getPixelPosition();
+    auto p = srb::util::Point{pos.x, pos.y} - this->boardView->getScrollHandling()->getPosition();
+    auto q = srb::util::Point{round_cast<int>(p.x), round_cast<int>(p.y)} + this->getPixelPosition();
 
-    this->getXournal()->getControl()->getWindow()->getPdfToolbox()->show(q.x, q.y);
+    this->getBoard()->getControl()->getWindow()->getPdfToolbox()->show(q.x, q.y);
 }
 
-void XojPageView::deleteView(xoj::view::OverlayView* view) {
+void SrbPageView::deleteView(srb::view::OverlayView* view) {
     auto it = std::find_if(this->overlayViews.begin(), this->overlayViews.end(),
                            [view](const auto& v) { return view == v.get(); });
     if (it != this->overlayViews.end()) {
@@ -663,16 +663,16 @@ void XojPageView::deleteView(xoj::view::OverlayView* view) {
     }
 }
 
-auto XojPageView::onButtonReleaseEvent(const PositionInputData& pos) -> bool {
-    double zoom = xournal->getZoom();
+auto SrbPageView::onButtonReleaseEvent(const PositionInputData& pos) -> bool {
+    double zoom = boardView->getZoom();
     auto x = round_cast<int>(pos.x / zoom);
     auto y = round_cast<int>(pos.y / zoom);
 
     if (this->startEditingOnButtonRelease) {
         this->startEditingOnButtonRelease = false;
-        if (this->xournal->getSelection()) {
-            this->xournal->clearSelection();
-            ToolHandler* h = this->xournal->getControl()->getToolHandler();
+        if (this->boardView->getSelection()) {
+            this->boardView->clearSelection();
+            ToolHandler* h = this->boardView->getControl()->getToolHandler();
             h->selectTool(TOOL_LINK);
             h->fireToolChanged();
         }
@@ -686,21 +686,21 @@ auto XojPageView::onButtonReleaseEvent(const PositionInputData& pos) -> bool {
     }
     currentSequenceDeviceId.reset();
 
-    Control* control = xournal->getControl();
+    Control* control = boardView->getControl();
 
     if (this->inputHandler) {
-        double zoom = xournal->getZoom();
+        double zoom = boardView->getZoom();
         this->inputHandler->onButtonReleaseEvent(pos, zoom);
 
         ToolHandler* h = control->getToolHandler();
         bool isDrawingTypeSpline = h->getDrawingType() == DRAWING_TYPE_SPLINE;
         if (!isDrawingTypeSpline || !this->inputHandler->getStroke()) {  // The Spline Tool finalizes drawing manually
-            xoj_assert(hasNoViewOf(overlayViews, inputHandler.get()));
+            srb_assert(hasNoViewOf(overlayViews, inputHandler.get()));
             this->inputHandler.reset();
         }
     } else if (auto tt = control->getToolHandler()->getToolType();
                this->laserPointer && (tt == TOOL_LASER_POINTER_PEN || tt == TOOL_LASER_POINTER_HIGHLIGHTER)) {
-        this->laserPointer->onButtonReleaseEvent(pos, xournal->getZoom());
+        this->laserPointer->onButtonReleaseEvent(pos, boardView->getZoom());
     } else if (control->getToolHandler()->getToolType() == TOOL_LINK) {
         startLink();
         this->linkHandler->select(this->getPage(), x, y, pos.isControlDown(), this);
@@ -708,24 +708,24 @@ auto XojPageView::onButtonReleaseEvent(const PositionInputData& pos) -> bool {
 
     if (this->inEraser) {
         this->inEraser = false;
-        Document* doc = this->xournal->getControl()->getDocument();
+        Document* doc = this->boardView->getControl()->getDocument();
         doc->lock();
         this->eraser->finalize();
         doc->unlock();
     }
     if (this->inLatex) {
         this->inLatex = false;
-        const double zoom = xournal->getZoom();
+        const double zoom = boardView->getZoom();
         LatexController::insertLatex(this->page, control, pos.x / zoom, pos.y / zoom);
     }
     if (this->inLatexDoubleClick) {
         this->inLatexDoubleClick = false;
-        this->xournal->clearSelection();
-        const double zoom = xournal->getZoom();
-        ToolHandler* toolHandler = this->xournal->getControl()->getToolHandler();
+        this->boardView->clearSelection();
+        const double zoom = boardView->getZoom();
+        ToolHandler* toolHandler = this->boardView->getControl()->getToolHandler();
         toolHandler->selectTool(TOOL_LATEX);
         toolHandler->fireToolChanged();
-        LatexController::insertLatex(this->page, this->xournal->getControl(), pos.x / zoom, pos.y / zoom);
+        LatexController::insertLatex(this->page, this->boardView->getControl(), pos.x / zoom, pos.y / zoom);
     }
 
     if (this->verticalSpace) {
@@ -742,10 +742,10 @@ auto XojPageView::onButtonReleaseEvent(const PositionInputData& pos) -> bool {
     }
 
     ToolType toolType = control->getToolHandler()->getActiveTool()->getToolType();
-    if (xoj::tool::isPdfSelectionTool(toolType)) {
-        const double zoom = xournal->getZoom();
+    if (srb::tool::isPdfSelectionTool(toolType)) {
+        const double zoom = boardView->getZoom();
         // Attempt PDF selection
-        auto& pdfDoc = this->xournal->getDocument()->getPdfDocument();
+        auto& pdfDoc = this->boardView->getDocument()->getPdfDocument();
         if (this->getPage()->getPdfPageNr() != npos) {
             auto page = pdfDoc.getPage(this->getPage()->getPdfPageNr());
 
@@ -757,24 +757,24 @@ auto XojPageView::onButtonReleaseEvent(const PositionInputData& pos) -> bool {
     }
 
     if (this->selector) {
-        const bool aggregate = pos.isShiftDown() && xournal->getSelection();
+        const bool aggregate = pos.isShiftDown() && boardView->getSelection();
         size_t layerOfFinalizedSel = this->selector->finalize(this->page, aggregate, control->getDocument());
 
         if (layerOfFinalizedSel) {
-            xournal->setSelection([&]() {
+            boardView->setSelection([&]() {
                 if (aggregate) {
                     // Aggregate selection
                     auto sel = selector->releaseElements();
-                    return SelectionFactory::addElementsFromActiveLayer(control, xournal->getSelection(), sel);
+                    return SelectionFactory::addElementsFromActiveLayer(control, boardView->getSelection(), sel);
                 } else {
                     // if selection->multiLayer == true, the selected objects might be on another layer
-                    xournal->getControl()->getLayerController()->switchToLay(layerOfFinalizedSel);
+                    boardView->getControl()->getLayerController()->switchToLay(layerOfFinalizedSel);
                     return SelectionFactory::createFromElementsOnActiveLayer(control, page, this,
                                                                              selector->releaseElements());
                 }
             }()
                                           .release());
-        } else if (const double zoom = xournal->getZoom(); selector->userTapped(zoom)) {
+        } else if (const double zoom = boardView->getZoom(); selector->userTapped(zoom)) {
             if (aggregate) {
                 SelectObject(this).atAggregate(pos.x / zoom, pos.y / zoom);
             } else {
@@ -799,7 +799,7 @@ auto XojPageView::onButtonReleaseEvent(const PositionInputData& pos) -> bool {
     return false;
 }
 
-auto XojPageView::onKeyPressEvent(const KeyEvent& event) -> bool {
+auto SrbPageView::onKeyPressEvent(const KeyEvent& event) -> bool {
     if (this->textEditor) {
         if (this->textEditor->onKeyPressEvent(event)) {
             return true;
@@ -827,16 +827,16 @@ auto XojPageView::onKeyPressEvent(const KeyEvent& event) -> bool {
     return false;
 }
 
-auto XojPageView::onKeyReleaseEvent(const KeyEvent& event) -> bool {
+auto SrbPageView::onKeyReleaseEvent(const KeyEvent& event) -> bool {
     if (this->textEditor && this->textEditor->onKeyReleaseEvent(event)) {
         return true;
     }
 
     if (this->inputHandler && this->inputHandler->onKeyReleaseEvent(event)) {
-        DrawingType drawingType = this->xournal->getControl()->getToolHandler()->getDrawingType();
+        DrawingType drawingType = this->boardView->getControl()->getToolHandler()->getDrawingType();
         if (drawingType == DRAWING_TYPE_SPLINE) {  // Spline drawing has been finalized
             if (this->inputHandler) {
-                xoj_assert(hasNoViewOf(overlayViews, inputHandler.get()));
+                srb_assert(hasNoViewOf(overlayViews, inputHandler.get()));
                 this->inputHandler.reset();
             }
         }
@@ -851,23 +851,23 @@ auto XojPageView::onKeyReleaseEvent(const KeyEvent& event) -> bool {
     return false;
 }
 
-void XojPageView::rerenderPage(bool sizeChanged) {
+void SrbPageView::rerenderPage(bool sizeChanged) {
     this->rerenderComplete = true;
     this->sizeChanged = sizeChanged;
-    this->xournal->getControl()->getScheduler()->addRerenderPage(this);
+    this->boardView->getControl()->getScheduler()->addRerenderPage(this);
 }
 
-void XojPageView::repaintPage() const { xournal->getRepaintHandler()->repaintPage(this); }
+void SrbPageView::repaintPage() const { boardView->getRepaintHandler()->repaintPage(this); }
 
-void XojPageView::repaintArea(double x1, double y1, double x2, double y2) const {
-    double zoom = xournal->getZoom();
-    xournal->getRepaintHandler()->repaintPageArea(this, floor_cast<int>(x1 * zoom), floor_cast<int>(y1 * zoom),
+void SrbPageView::repaintArea(double x1, double y1, double x2, double y2) const {
+    double zoom = boardView->getZoom();
+    boardView->getRepaintHandler()->repaintPageArea(this, floor_cast<int>(x1 * zoom), floor_cast<int>(y1 * zoom),
                                                   ceil_cast<int>(x2 * zoom), ceil_cast<int>(y2 * zoom));
 }
 
-void XojPageView::flagDirtyRegion(const Range& rg) const { repaintArea(rg.minX, rg.minY, rg.maxX, rg.maxY); }
+void SrbPageView::flagDirtyRegion(const Range& rg) const { repaintArea(rg.minX, rg.minY, rg.maxX, rg.maxY); }
 
-void XojPageView::drawAndDeleteToolView(xoj::view::ToolView* v, const Range& rg) {
+void SrbPageView::drawAndDeleteToolView(srb::view::ToolView* v, const Range& rg) {
     if (v->isViewOf(this->inputHandler.get()) || v->isViewOf(this->verticalSpace.get()) ||
         v->isViewOf(this->textEditor.get())) {
         // Draw the inputHandler's view onto the page buffer.
@@ -881,46 +881,46 @@ void XojPageView::drawAndDeleteToolView(xoj::view::ToolView* v, const Range& rg)
     this->deleteOverlayView(v, rg);
 }
 
-void XojPageView::deleteOverlayView(xoj::view::OverlayView* v, const Range& rg) {
+void SrbPageView::deleteOverlayView(srb::view::OverlayView* v, const Range& rg) {
     this->deleteView(v);
     if (!rg.empty()) {
-        xoj_assert(rg.isValid());
+        srb_assert(rg.isValid());
         this->flagDirtyRegion(rg);
     }
 }
 
-double XojPageView::getZoom() const { return xournal->getZoom(); }
+double SrbPageView::getZoom() const { return boardView->getZoom(); }
 
-ZoomControl* XojPageView::getZoomControl() const { return this->getXournal()->getControl()->getZoomControl(); }
+ZoomControl* SrbPageView::getZoomControl() const { return this->getBoard()->getControl()->getZoomControl(); }
 
-Range XojPageView::getVisiblePart() const {
-    std::unique_ptr<xoj::util::Rectangle<double>> rect(xournal->getVisibleRect(this));
+Range SrbPageView::getVisiblePart() const {
+    std::unique_ptr<srb::util::Rectangle<double>> rect(boardView->getVisibleRect(this));
     if (rect) {
         return Range(*rect);
     }
     return Range();  // empty range
 }
 
-double XojPageView::getWidth() const { return page->getWidth(); }
+double SrbPageView::getWidth() const { return page->getWidth(); }
 
-double XojPageView::getHeight() const { return page->getHeight(); }
+double SrbPageView::getHeight() const { return page->getHeight(); }
 
-cairo_operator_t XojPageView::getHighlighterOperator() const { return page->getHighlighterOperator(); }
+cairo_operator_t SrbPageView::getHighlighterOperator() const { return page->getHighlighterOperator(); }
 
-auto XojPageView::toWidgetCoordinates(const xoj::util::Point<double>& q) const -> xoj::util::Point<double> {
+auto SrbPageView::toWidgetCoordinates(const srb::util::Point<double>& q) const -> srb::util::Point<double> {
     double zoom = this->getZoom();
     auto p = this->getPixelPosition();
-    auto scrollDelta = this->getXournal()->getScrollHandling()->getPosition();
+    auto scrollDelta = this->getBoard()->getScrollHandling()->getPosition();
     return {q.x * zoom + p.x - scrollDelta.x, q.y * zoom + p.y - scrollDelta.y};
 }
-auto XojPageView::toWidgetCoordinates(const xoj::util::Rectangle<double>& r) const -> xoj::util::Rectangle<double> {
+auto SrbPageView::toWidgetCoordinates(const srb::util::Rectangle<double>& r) const -> srb::util::Rectangle<double> {
     double zoom = this->getZoom();
     auto p = this->getPixelPosition();
-    auto scrollDelta = this->getXournal()->getScrollHandling()->getPosition();
+    auto scrollDelta = this->getBoard()->getScrollHandling()->getPosition();
     return {r.x * zoom + p.x - scrollDelta.x, r.y * zoom + p.y - scrollDelta.y, r.width * zoom, r.height * zoom};
 }
 
-void XojPageView::rerenderRect(double x, double y, double width, double height) {
+void SrbPageView::rerenderRect(double x, double y, double width, double height) {
     if (this->rerenderComplete) {
         return;
     }
@@ -943,21 +943,21 @@ void XojPageView::rerenderRect(double x, double y, double width, double height) 
     this->rerenderRects.push_back(rect);
     this->repaintRectMutex.unlock();
 
-    this->xournal->getControl()->getScheduler()->addRerenderPage(this);
+    this->boardView->getControl()->getScheduler()->addRerenderPage(this);
 }
 
-void XojPageView::setSelected(bool selected) {
+void SrbPageView::setSelected(bool selected) {
     this->selected = selected;
 
     if (selected) {
-        this->xournal->requestFocus();
-        this->xournal->getRepaintHandler()->repaintPageBorder(this);
+        this->boardView->requestFocus();
+        this->boardView->getRepaintHandler()->repaintPageBorder(this);
     } else {
         this->endSpline();
     }
 }
 
-auto XojPageView::cut() -> bool {
+auto SrbPageView::cut() -> bool {
     if (this->textEditor) {
         this->textEditor->cutToClipboard();
         return true;
@@ -965,7 +965,7 @@ auto XojPageView::cut() -> bool {
     return false;
 }
 
-auto XojPageView::copy() -> bool {
+auto SrbPageView::copy() -> bool {
     if (this->textEditor) {
         this->textEditor->copyToClipboard();
         return true;
@@ -973,7 +973,7 @@ auto XojPageView::copy() -> bool {
     return false;
 }
 
-auto XojPageView::paste() -> bool {
+auto SrbPageView::paste() -> bool {
     if (this->textEditor) {
         this->textEditor->pasteFromClipboard();
         return true;
@@ -981,7 +981,7 @@ auto XojPageView::paste() -> bool {
     return false;
 }
 
-auto XojPageView::actionDelete() -> bool {
+auto SrbPageView::actionDelete() -> bool {
     if (this->textEditor) {
         this->textEditor->deleteFromCursor(GTK_DELETE_CHARS, 1);
         return true;
@@ -989,7 +989,7 @@ auto XojPageView::actionDelete() -> bool {
     return false;
 }
 
-void XojPageView::drawLoadingPage(cairo_t* cr) {
+void SrbPageView::drawLoadingPage(cairo_t* cr) {
     static const string txtLoading = _("Loading...");
 
     cairo_set_source_rgb(cr, 1, 1, 1);
@@ -1008,7 +1008,7 @@ void XojPageView::drawLoadingPage(cairo_t* cr) {
     rerenderPage();
 }
 
-bool XojPageView::displayLinkPopover(std::shared_ptr<XojPdfPage> page, double pageX, double pageY) {
+bool SrbPageView::displayLinkPopover(std::shared_ptr<SrbPdfPage> page, double pageX, double pageY) {
     // Search for selected link
     const auto links = page->getLinks();
 
@@ -1039,7 +1039,7 @@ bool XojPageView::displayLinkPopover(std::shared_ptr<XojPdfPage> page, double pa
         } else {
             size_t pdfPage = dest->getPdfPage();
 
-            Document* doc = xournal->getControl()->getDocument();
+            Document* doc = boardView->getControl()->getDocument();
             doc->lock_shared();
             const size_t pageId = doc->findPdfPage(pdfPage);
             doc->unlock_shared();
@@ -1053,17 +1053,17 @@ bool XojPageView::displayLinkPopover(std::shared_ptr<XojPdfPage> page, double pa
             }
             gtk_box_append(GTK_BOX(box), button);
 
-            using State = std::tuple<XojPageView*, std::shared_ptr<const LinkDestination>, GtkWidget*>;
+            using State = std::tuple<SrbPageView*, std::shared_ptr<const LinkDestination>, GtkWidget*>;
             g_signal_connect_data(GTK_BUTTON(button), "clicked", G_CALLBACK(+[](GtkButton* bt, gpointer state) {
-                                      XojPageView* self;
+                                      SrbPageView* self;
                                       std::shared_ptr<const LinkDestination> dest;
                                       GtkWidget* popover;
                                       std::tie(self, dest, popover) = *static_cast<State*>(state);
 
-                                      self->getXournal()->getControl()->getScrollHandler()->scrollToLinkDest(*dest);
+                                      self->getBoard()->getControl()->getScrollHandler()->scrollToLinkDest(*dest);
                                       gtk_popover_popdown(GTK_POPOVER(popover));
                                   }),
-                                  new State(this, dest, popover), xoj::util::closure_notify_cb<State>,
+                                  new State(this, dest, popover), srb::util::closure_notify_cb<State>,
                                   (GConnectFlags)0);
         }
 
@@ -1075,14 +1075,14 @@ bool XojPageView::displayLinkPopover(std::shared_ptr<XojPdfPage> page, double pa
     return false;
 }
 
-GtkWidget* XojPageView::makePopover(const XojPdfRectangle& rect, GtkWidget* child) {
-    double zoom = xournal->getZoom();
+GtkWidget* SrbPageView::makePopover(const SrbPdfRectangle& rect, GtkWidget* child) {
+    double zoom = boardView->getZoom();
 
-    GtkWidget* popover = gtk_popover_new(this->getXournal()->getWidget());
+    GtkWidget* popover = gtk_popover_new(this->getBoard()->getWidget());
     gtk_popover_set_child(GTK_POPOVER(popover), child);
 
     auto p = getPixelPosition();
-    auto q = this->getXournal()->getScrollHandling()->getPosition();
+    auto q = this->getBoard()->getScrollHandling()->getPosition();
     auto x = floor_cast<int>(p.x - q.x + rect.x1 * zoom);
     auto y = floor_cast<int>(p.y - q.y + rect.y1 * zoom);
     auto w = ceil_cast<int>((rect.x2 - rect.x1) * zoom);
@@ -1095,15 +1095,15 @@ GtkWidget* XojPageView::makePopover(const XojPdfRectangle& rect, GtkWidget* chil
     return popover;
 }
 
-auto XojPageView::paintPage(cairo_t* cr, GdkRectangle* rect) -> bool {
+auto SrbPageView::paintPage(cairo_t* cr, GdkRectangle* rect) -> bool {
 
-    double zoom = xournal->getZoom();
-    xoj::util::CairoSaveGuard saveGuard(cr);
+    double zoom = boardView->getZoom();
+    srb::util::CairoSaveGuard saveGuard(cr);
     cairo_scale(cr, zoom, zoom);
 
     {
         std::lock_guard lock(this->drawingMutex);  // Lock the mutex first
-        xoj::util::CairoSaveGuard saveGuard(cr);   // see comment at the end of the scope
+        srb::util::CairoSaveGuard saveGuard(cr);   // see comment at the end of the scope
         if (!this->hasBuffer()) {
             drawLoadingPage(cr);
             return true;
@@ -1134,43 +1134,43 @@ auto XojPageView::paintPage(cairo_t* cr, GdkRectangle* rect) -> bool {
  * GETTER / SETTER
  */
 
-auto XojPageView::isSelected() const -> bool { return selected; }
+auto SrbPageView::isSelected() const -> bool { return selected; }
 
-auto XojPageView::hasBuffer() const -> bool { return this->buffer.isInitialized(); }
+auto SrbPageView::hasBuffer() const -> bool { return this->buffer.isInitialized(); }
 
-auto XojPageView::getSelectionColor() -> GdkRGBA { return Util::rgb_to_GdkRGBA(settings->getSelectionColor()); }
+auto SrbPageView::getSelectionColor() -> GdkRGBA { return Util::rgb_to_GdkRGBA(settings->getSelectionColor()); }
 
-auto XojPageView::getTextEditor() -> TextEditor* { return textEditor.get(); }
+auto SrbPageView::getTextEditor() -> TextEditor* { return textEditor.get(); }
 
-auto XojPageView::getPixelPosition() const -> xoj::util::Point<int> {
-    return this->xournal->getLayout()->getPixelCoordinatesOfEntry(this->gridCoordinates);
+auto SrbPageView::getPixelPosition() const -> srb::util::Point<int> {
+    return this->boardView->getLayout()->getPixelCoordinatesOfEntry(this->gridCoordinates);
 }
 
-auto XojPageView::getPage() const -> const PageRef { return page; }
+auto SrbPageView::getPage() const -> const PageRef { return page; }
 
-auto XojPageView::getXournal() const -> XournalView* { return this->xournal; }
+auto SrbPageView::getBoard() const -> BoardView* { return this->boardView; }
 
-auto XojPageView::getDisplayWidth() const -> int {
-    return round_cast<int>(this->page->getWidth() * this->xournal->getZoom());
+auto SrbPageView::getDisplayWidth() const -> int {
+    return round_cast<int>(this->page->getWidth() * this->boardView->getZoom());
 }
 
-auto XojPageView::getDisplayHeight() const -> int {
-    return round_cast<int>(this->page->getHeight() * this->xournal->getZoom());
+auto SrbPageView::getDisplayHeight() const -> int {
+    return round_cast<int>(this->page->getHeight() * this->boardView->getZoom());
 }
 
-auto XojPageView::getDisplayWidthDouble() const -> double { return this->page->getWidth() * this->xournal->getZoom(); }
+auto SrbPageView::getDisplayWidthDouble() const -> double { return this->page->getWidth() * this->boardView->getZoom(); }
 
-auto XojPageView::getDisplayHeightDouble() const -> double {
-    return this->page->getHeight() * this->xournal->getZoom();
+auto SrbPageView::getDisplayHeightDouble() const -> double {
+    return this->page->getHeight() * this->boardView->getZoom();
 }
 
-void XojPageView::rectChanged(Rectangle<double>& rect) { rerenderRect(rect.x, rect.y, rect.width, rect.height); }
+void SrbPageView::rectChanged(Rectangle<double>& rect) { rerenderRect(rect.x, rect.y, rect.width, rect.height); }
 
-void XojPageView::rangeChanged(Range& range) { rerenderRange(range); }
+void SrbPageView::rangeChanged(Range& range) { rerenderRange(range); }
 
-void XojPageView::pageChanged() { rerenderPage(); }
+void SrbPageView::pageChanged() { rerenderPage(); }
 
-void XojPageView::elementChanged(const Element* elem) {
+void SrbPageView::elementChanged(const Element* elem) {
     /*
      * The input handlers issue an elementChanged event when creating an element.
      * There is however no need to redraw the element in this case: the element was already painted to the buffer via a
@@ -1188,19 +1188,19 @@ void XojPageView::elementChanged(const Element* elem) {
     }
 }
 
-void XojPageView::elementsChanged(const std::vector<const Element*>& elements, const Range& range) {
+void SrbPageView::elementsChanged(const std::vector<const Element*>& elements, const Range& range) {
     if (!range.empty()) {
         rerenderRange(range);
     }
 }
 
-void XojPageView::showFloatingToolbox(const PositionInputData& pos) {
+void SrbPageView::showFloatingToolbox(const PositionInputData& pos) {
     // Convert to the widget-coordinate system
-    auto p = xoj::util::Point{pos.x, pos.y} - this->xournal->getScrollHandling()->getPosition();
-    auto q = xoj::util::Point{round_cast<int>(p.x), round_cast<int>(p.y)} + this->getPixelPosition();
+    auto p = srb::util::Point{pos.x, pos.y} - this->boardView->getScrollHandling()->getPosition();
+    auto q = srb::util::Point{round_cast<int>(p.x), round_cast<int>(p.y)} + this->getPixelPosition();
 
-    this->getXournal()->getControl()->getWindow()->getFloatingToolbox()->show(q.x, q.y);
+    this->getBoard()->getControl()->getWindow()->getFloatingToolbox()->show(q.x, q.y);
 }
 
-void XojPageView::setGridCoordinates(xoj::util::Point<int> coords) { this->gridCoordinates = coords; }
-auto XojPageView::getGridCoordinates() const -> xoj::util::Point<int> { return this->gridCoordinates; }
+void SrbPageView::setGridCoordinates(srb::util::Point<int> coords) { this->gridCoordinates = coords; }
+auto SrbPageView::getGridCoordinates() const -> srb::util::Point<int> { return this->gridCoordinates; }

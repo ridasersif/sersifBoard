@@ -4,7 +4,7 @@
  * C-type strings wrapper, taking ownership of the data.
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -14,7 +14,7 @@
 #include <cstddef>  // for size_t
 #include <string_view>
 
-namespace xoj::util {
+namespace srb::util {
 inline namespace raii {
 class OwnedCString final {
 public:
@@ -55,4 +55,4 @@ private:
     char* data = nullptr;
 };
 };  // namespace raii
-};  // namespace xoj::util
+};  // namespace srb::util

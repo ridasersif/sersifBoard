@@ -19,10 +19,6 @@
      <attribute name="label" translatable="yes">Recent _Documents</attribute>
     </submenu>
     <item>
-     <attribute name="label" translatable="yes">_Annotate PDF</attribute>
-     <attribute name="action">win.annotate-pdf</attribute>
-    </item>
-    <item>
      <attribute name="label" translatable="yes">Save</attribute>
      <attribute name="action">win.save</attribute>
      <attribute name="accel">&lt;Ctrl&gt;s</attribute>
@@ -438,7 +434,7 @@
    </section>
   </submenu>
   <submenu>
-   <attribute name="label" translatable="yes">_Journal</attribute>
+   <attribute name="label" translatable="yes">_Board</attribute>
    <section id="menu7">
     <item>
      <attribute name="label" translatable="yes">New Page _Before</attribute>
@@ -464,10 +460,6 @@
     <item>
      <attribute name="label" translatable="yes">Move Page _Down</attribute>
      <attribute name="action">win.move-page-towards-end</attribute>
-    </item>
-    <item>
-     <attribute name="label" translatable="yes">Append New PDF Pages</attribute>
-     <attribute name="action">win.append-new-pdf-pages</attribute>
     </item>
     <item>
      <attribute name="label" translatable="yes">Configure Page Template</attribute>
@@ -514,7 +506,7 @@
      <attribute name="label" translatable="yes">Paper _Color</attribute>
      <attribute name="action">win.paper-background-color</attribute>
     </item>
-    <submenu id="menuJournalPaperBackground">
+    <submenu id="menuBoardPaperBackground">
      <attribute name="label" translatable="yes">Paper B_ackground</attribute>
     </submenu>
    </section>
@@ -674,14 +666,6 @@
      <attribute name="target" type="t">13</attribute> <!-- TOOL_HAND -->
      <attribute name="accel">&lt;Ctrl&gt;&lt;Shift&gt;a</attribute>
     </item>
-    <item>
-     <attribute name="label" translatable="yes">Setsquare</attribute>
-     <attribute name="action">win.setsquare</attribute>
-    </item>
-    <item>
-     <attribute name="label" translatable="yes">Compass</attribute>
-     <attribute name="action">win.compass</attribute>
-    </item>
    </section>
    <section>
     <submenu>
@@ -777,17 +761,12 @@
      </section>
      <section>
       <item>
-       <attribute name="label" translatable="yes">_standard</attribute>
+       <attribute name="label" translatable="yes">_Standard</attribute>
        <attribute name="action">win.tool-eraser-type</attribute>
        <attribute name="target" type="t">1</attribute> <!-- ERASER_TYPE_DEFAULT -->
       </item>
       <item>
-       <attribute name="label" translatable="yes">_whiteout</attribute>
-       <attribute name="action">win.tool-eraser-type</attribute>
-       <attribute name="target" type="t">2</attribute> <!-- ERASER_TYPE_WHITEOUT -->
-      </item>
-      <item>
-       <attribute name="label" translatable="yes">_delete strokes</attribute>
+       <attribute name="label" translatable="yes">_Delete Strokes</attribute>
        <attribute name="action">win.tool-eraser-type</attribute>
        <attribute name="target" type="t">3</attribute> <!-- ERASER_TYPE_DELETE_STROKE -->
       </item>
@@ -881,10 +860,6 @@
     <item>
      <attribute name="label" translatable="yes">Help</attribute>
      <attribute name="action">win.help</attribute>
-    </item>
-    <item>
-     <attribute name="label" translatable="yes">Run Gtk3 demo</attribute>
-     <attribute name="action">win.demo</attribute>
     </item>
     <item>
      <attribute name="label" translatable="yes">About</attribute>

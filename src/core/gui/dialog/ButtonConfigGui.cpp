@@ -198,12 +198,10 @@ void ButtonConfigGui::loadSettings() {
 
     gtk_combo_box_set_active(GTK_COMBO_BOX(this->cbDrawingType), cfg->drawingType);
 
-    if (cfg->eraserMode == ERASER_TYPE_DEFAULT) {
+    if (cfg->eraserMode == ERASER_TYPE_DEFAULT || cfg->eraserMode == ERASER_TYPE_WHITEOUT) {
         gtk_combo_box_set_active(GTK_COMBO_BOX(cbEraserType), 1);
-    } else if (cfg->eraserMode == ERASER_TYPE_WHITEOUT) {
-        gtk_combo_box_set_active(GTK_COMBO_BOX(cbEraserType), 2);
     } else if (cfg->eraserMode == ERASER_TYPE_DELETE_STROKE) {
-        gtk_combo_box_set_active(GTK_COMBO_BOX(cbEraserType), 3);
+        gtk_combo_box_set_active(GTK_COMBO_BOX(cbEraserType), 2);
     } else {
         gtk_combo_box_set_active(GTK_COMBO_BOX(cbEraserType), 0);
     }
@@ -263,8 +261,6 @@ void ButtonConfigGui::saveSettings() {
     if (eraserMode == 1) {
         cfg->eraserMode = ERASER_TYPE_DEFAULT;
     } else if (eraserMode == 2) {
-        cfg->eraserMode = ERASER_TYPE_WHITEOUT;
-    } else if (eraserMode == 3) {
         cfg->eraserMode = ERASER_TYPE_DELETE_STROKE;
     } else {
         cfg->eraserMode = ERASER_TYPE_NONE;
@@ -296,12 +292,12 @@ void ButtonConfigGui::enableDisableTools() {
     gtk_tree_model_get_value(model, &iter, 2, &value);
     auto action = static_cast<ToolType>(g_value_get_int(&value));
 
-    gtk_widget_set_visible(cbThickness, action != TOOL_NONE && xoj::tool::hasCapability(action, TOOL_CAP_SIZE));
-    bool hasColor = action != TOOL_NONE && xoj::tool::hasCapability(action, TOOL_CAP_COLOR);
+    gtk_widget_set_visible(cbThickness, action != TOOL_NONE && srb::tool::hasCapability(action, TOOL_CAP_SIZE));
+    bool hasColor = action != TOOL_NONE && srb::tool::hasCapability(action, TOOL_CAP_COLOR);
     gtk_widget_set_visible(cbColor, hasColor);
     gtk_widget_set_visible(colorButton, hasColor);
     gtk_widget_set_sensitive(colorButton, gtk_combo_box_get_active(GTK_COMBO_BOX(cbColor)) == 1);
-    gtk_widget_set_visible(cbDrawingType, action != TOOL_NONE && xoj::tool::hasCapability(action, TOOL_CAP_RECTANGLE));
+    gtk_widget_set_visible(cbDrawingType, action != TOOL_NONE && srb::tool::hasCapability(action, TOOL_CAP_RECTANGLE));
     gtk_widget_set_visible(cbEraserType, action == TOOL_ERASER);
     gtk_widget_set_visible(cbStrokeType, action == TOOL_PEN);
 }

@@ -5,7 +5,7 @@
  * platform dependent code to open std::filesystem::paths
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -23,7 +23,7 @@
 
 #include "filesystem.h"
 
-namespace xoj::audio {
+namespace srb::audio {
 
 struct SNDFILE_Deleter {
     void operator()(SNDFILE* file) { sf_close(file); }
@@ -58,4 +58,4 @@ inline auto make_snd_file(fs::path const& file, int mode, SF_INFO* info) {
     return SNDFileGuard{sf_open_pp(file, mode, info)};
 }
 
-}  // namespace xoj::audio
+}  // namespace srb::audio

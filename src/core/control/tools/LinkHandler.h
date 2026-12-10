@@ -4,7 +4,7 @@
  * Link handler (for Link Tool)
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -23,30 +23,30 @@
 #include "model/PageRef.h"              // for PageRef
 
 class Control;
-class XournalView;
-class XojPageView;
+class BoardView;
+class SrbPageView;
 class LinkPopover;
 class Link;
 
-namespace xoj::util {
+namespace srb::util {
 template <class T>
 class Rectangle;
-}  // namespace xoj::util
+}  // namespace srb::util
 
-namespace xoj::util {
+namespace srb::util {
 template <class T>
 class DispatchPool;
 };
 
-namespace xoj::view {
+namespace srb::view {
 class OverlayView;
 class Repaintable;
 class LinkHighlightView;
-};  // namespace xoj::view
+};  // namespace srb::view
 
 class LinkHandler: public ZoomListener, public OverlayBase {
 public:
-    LinkHandler(XournalView* view);
+    LinkHandler(BoardView* view);
     ~LinkHandler();
 
     /* Called on mouse double click event
@@ -55,25 +55,25 @@ public:
 
     /* Called on mouse single click event
      * -> Make link permanently selected (red border + popover), or tries to open the link when contrlDown = CTRL */
-    void select(const PageRef& page, const int x, const int y, const bool controlDown, XojPageView* pageView);
+    void select(const PageRef& page, const int x, const int y, const bool controlDown, SrbPageView* pageView);
 
     /** Called on mouse move / hover event
      * -> Make link temporary highlighted (red border + popover) as long mouse above element */
-    void highlight(const PageRef& page, const int x, const int y, XojPageView* pageView);
+    void highlight(const PageRef& page, const int x, const int y, SrbPageView* pageView);
 
     void zoomChanged() override;
 
-    auto createView(xoj::view::Repaintable* parent) const -> std::unique_ptr<xoj::view::OverlayView>;
+    auto createView(srb::view::Repaintable* parent) const -> std::unique_ptr<srb::view::OverlayView>;
 
-    const std::shared_ptr<xoj::util::DispatchPool<xoj::view::LinkHighlightView>>& getViewPool() const {
+    const std::shared_ptr<srb::util::DispatchPool<srb::view::LinkHighlightView>>& getViewPool() const {
         return viewPool;
     }
 
-    std::optional<xoj::util::Rectangle<double>> getHighlightRect() const;
-    std::optional<xoj::util::Rectangle<double>> getSelectRect() const;
+    std::optional<srb::util::Rectangle<double>> getHighlightRect() const;
+    std::optional<srb::util::Rectangle<double>> getSelectRect() const;
 
 private:
-    XournalView* view;
+    BoardView* view;
     Control* control;
 
     auto isHighlighted(const Link* link) const -> bool;
@@ -84,5 +84,5 @@ private:
     std::unique_ptr<LinkPopover> highlightPopover;
     std::unique_ptr<LinkPopover> selectPopover;
 
-    std::shared_ptr<xoj::util::DispatchPool<xoj::view::LinkHighlightView>> viewPool;
+    std::shared_ptr<srb::util::DispatchPool<srb::view::LinkHighlightView>> viewPool;
 };

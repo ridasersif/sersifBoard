@@ -20,13 +20,13 @@
 #include "control/tools/EditSelection.h"        // for EditSelection
 #include "control/zoom/ZoomControl.h"           // for ZoomControl
 #include "gui/Layout.h"                         // for Layout
-#include "gui/PageView.h"                       // for XojPageView
-#include "gui/XournalView.h"                    // for XournalView
-#include "gui/XournalppCursor.h"                // for XournalppCursor
+#include "gui/PageView.h"                       // for SrbPageView
+#include "gui/BoardView.h"                    // for BoardView
+#include "gui/SersifCursor.h"                // for SersifCursor
 #include "gui/scroll/ScrollHandling.h"          // for ScrollHandling
-#include "gui/widgets/XournalWidget.h"          // for GtkXournal
+#include "gui/widgets/BoardWidget.h"          // for GtkSersifBoard
 #include "model/Point.h"                        // for Point, Point::NO_PRES...
-#include "util/Assert.h"                        // for xoj_assert
+#include "util/Assert.h"                        // for srb_assert
 #include "util/Point.h"                         // for Point
 #include "util/Util.h"                          // for execInUiThread
 #include "util/safe_casts.h"
@@ -64,15 +64,15 @@ void PenInputHandler::handleScrollEvent(InputEvent const& event) {
         return;
     }
 
-    if (this->scrollOffsetVector == xoj::util::Point<double>(0., 0.)) {
+    if (this->scrollOffsetVector == srb::util::Point<double>(0., 0.)) {
         this->scrollOffsetVector = this->scrollStartPosition - event.absolute;
 
         Util::execInUiThread([&]() {
-            this->inputContext->getXournal()->layout->scrollRelative(this->scrollOffsetVector.x,
+            this->inputContext->getBoard()->layout->scrollRelative(this->scrollOffsetVector.x,
                                                                      this->scrollOffsetVector.y);
 
             // Scrolling done, so reset our counters
-            this->scrollOffsetVector = xoj::util::Point<double>(0., 0.);
+            this->scrollOffsetVector = srb::util::Point<double>(0., 0.);
         });
 
         // Update the reference for the scroll-offset
@@ -86,7 +86,7 @@ auto PenInputHandler::actionStart(InputEvent const& event) -> bool {
     this->lastActionStartTimeStamp = event.timestamp;
     this->sequenceStartPosition = event.absolute;
 
-    XojPageView* currentPage = this->getPageAtCurrentPosition(event);
+    SrbPageView* currentPage = this->getPageAtCurrentPosition(event);
     // set reference data for handling of entering/leaving page
     this->updateLastEvent(event);
 
@@ -111,10 +111,10 @@ auto PenInputHandler::actionStart(InputEvent const& event) -> bool {
     this->penInWidget = true;
     this->sequenceStartPage = currentPage;
 
-    GtkXournal* xournal = this->inputContext->getXournal();
+    GtkSersifBoard* board = this->inputContext->getBoard();
 
     // hand tool don't change the selection, so you can scroll e.g. with your touchscreen without remove the selection
-    bool changeSelection = xournal->selection && toolType != TOOL_HAND;
+    bool changeSelection = board->selection && toolType != TOOL_HAND;
     if ((event.state & GDK_SHIFT_MASK)) {
         // When tap single selection is enabled
         if (toolHandler->supportsTapFilter() && inputContext->getSettings()->getStrokeFilterEnabled()) {
@@ -126,25 +126,25 @@ auto PenInputHandler::actionStart(InputEvent const& event) -> bool {
         }
     }
     if (changeSelection) {
-        EditSelection* selection = xournal->selection;
+        EditSelection* selection = board->selection;
 
-        XojPageView* view = selection->getView();
+        SrbPageView* view = selection->getView();
         PositionInputData selectionPos = this->getInputDataRelativeToCurrentPage(view, event);
 
         // Check if event modifies selection instead of page
         CursorSelectionType selType =
-                selection->getSelectionTypeForPos(selectionPos.x, selectionPos.y, xournal->view->getZoom());
+                selection->getSelectionTypeForPos(selectionPos.x, selectionPos.y, board->view->getZoom());
         if (selType) {
 
             if (selType == CURSOR_SELECTION_MOVE && modifier3) {
                 selection->copySelection();
             }
 
-            xournal->selection->mouseDown(selType, selectionPos.x, selectionPos.y);
+            board->selection->mouseDown(selType, selectionPos.x, selectionPos.y);
             return true;
         }
         if (currentPage) {
-            xournal->view->clearSelection();
+            board->view->clearSelection();
             changeTool(event);
             // stop early to prevent drawing when clicking outside of the selection with the intention of deselecting
             if (toolHandler->isDrawingTool()) {
@@ -167,7 +167,7 @@ auto PenInputHandler::actionStart(InputEvent const& event) -> bool {
         this->scrollStartPosition = event.absolute;
     }
 
-    XournalppCursor* cursor = xournal->view->getCursor();
+    SersifCursor* cursor = board->view->getCursor();
     cursor->setMouseDown(true);
 
     // Forward event to page
@@ -188,11 +188,11 @@ auto PenInputHandler::actionStart(InputEvent const& event) -> bool {
     return true;
 }
 
-double PenInputHandler::inferPressureValue(PositionInputData const& pos, XojPageView* page) {
+double PenInputHandler::inferPressureValue(PositionInputData const& pos, SrbPageView* page) {
     PositionInputData lastPos = getInputDataRelativeToCurrentPage(page, this->lastEvent);
 
     double dt = (pos.timestamp - lastPos.timestamp) / 10.0;
-    double distance = xoj::util::Point<double>(pos.x, pos.y).distance(xoj::util::Point<double>(lastPos.x, lastPos.y));
+    double distance = srb::util::Point<double>(pos.x, pos.y).distance(srb::util::Point<double>(lastPos.x, lastPos.y));
     double inverseSpeed = dt / (distance + 0.001);
 
     // This doesn't have to be exact. Arctan is used here for its sigmoid-like shape,
@@ -214,7 +214,7 @@ double PenInputHandler::inferPressureValue(PositionInputData const& pos, XojPage
     return (newPressure * 1.1 + 0.8) / 2.0;
 }
 
-double PenInputHandler::filterPressure(PositionInputData const& pos, XojPageView* page) {
+double PenInputHandler::filterPressure(PositionInputData const& pos, SrbPageView* page) {
     if (pressureMode == PressureMode::NO_PRESSURE) {
         return Point::NO_PRESSURE;
     }
@@ -223,7 +223,7 @@ double PenInputHandler::filterPressure(PositionInputData const& pos, XojPageView
     if (pressureMode == PressureMode::INFERRED_PRESSURE) {
         filteredPressure = inferPressureValue(pos, page);
     } else {
-        xoj_assert(pressureMode == PressureMode::DEVICE_PRESSURE);
+        srb_assert(pressureMode == PressureMode::DEVICE_PRESSURE);
         /**
          * On some devices, the pressure value of some events is missing. Use the last recorded pressure value then.
          */
@@ -237,7 +237,7 @@ double PenInputHandler::filterPressure(PositionInputData const& pos, XojPageView
     }
 
     Settings* settings = this->inputContext->getSettings();
-    xoj_assert(settings->getMinimumPressure() >= 0.01);
+    srb_assert(settings->getMinimumPressure() >= 0.01);
     return std::max(settings->getMinimumPressure(), filteredPressure * settings->getPressureMultiplier());
 }
 
@@ -295,7 +295,7 @@ auto PenInputHandler::actionMotion(InputEvent const& event) -> bool {
     }
 
 
-    GtkXournal* xournal = this->inputContext->getXournal();
+    GtkSersifBoard* board = this->inputContext->getBoard();
     ToolHandler* toolHandler = this->inputContext->getToolHandler();
 
     // If this is a drag starting outside the page area, we'd have set active tool to HAND.
@@ -314,36 +314,36 @@ auto PenInputHandler::actionMotion(InputEvent const& event) -> bool {
     }
 
     bool isShiftDown = (event.state & GDK_SHIFT_MASK);
-    bool handleSelectionMove = xournal->selection != nullptr;
+    bool handleSelectionMove = board->selection != nullptr;
 
-    if (xournal->selection && isSelectToolTypeSingleLayer(toolHandler->getToolType()) &&
-        !xournal->selection->isMoving()) {
+    if (board->selection && isSelectToolTypeSingleLayer(toolHandler->getToolType()) &&
+        !board->selection->isMoving()) {
         if (isShiftDown || this->deviceClassPressed) {
             handleSelectionMove = false;
             // Cursor mode to match the multiple-selection mode
-            xournal->view->getCursor()->setMouseSelectionType(CURSOR_SELECTION_NONE);
+            board->view->getCursor()->setMouseSelectionType(CURSOR_SELECTION_NONE);
         }
     }
 
     if (handleSelectionMove) {
-        EditSelection* selection = xournal->selection;
-        XojPageView* view = selection->getView();
+        EditSelection* selection = board->selection;
+        SrbPageView* view = selection->getView();
 
         PositionInputData pos = this->getInputDataRelativeToCurrentPage(view, event);
 
-        if (xournal->selection->isMoving()) {
+        if (board->selection->isMoving()) {
             selection->mouseMove(pos.x, pos.y, pos.isAltDown());
         } else if (!isShiftDown) {
-            CursorSelectionType selType = selection->getSelectionTypeForPos(pos.x, pos.y, xournal->view->getZoom());
-            xournal->view->getCursor()->setMouseSelectionType(selType);
+            CursorSelectionType selType = selection->getSelectionTypeForPos(pos.x, pos.y, board->view->getZoom());
+            board->view->getCursor()->setMouseSelectionType(selType);
         }
         return true;
     }
 
     // Check if page was left / entered
-    XojPageView* lastEventPage = getPageAtCurrentPosition(this->lastEvent);
-    XojPageView* lastHitEventPage = getPageAtCurrentPosition(this->lastHitEvent);
-    XojPageView* currentPage = getPageAtCurrentPosition(event);
+    SrbPageView* lastEventPage = getPageAtCurrentPosition(this->lastEvent);
+    SrbPageView* lastHitEventPage = getPageAtCurrentPosition(this->lastHitEvent);
+    SrbPageView* currentPage = getPageAtCurrentPosition(event);
 
     if (!toolHandler->isSinglePageTool()) {
         /*
@@ -377,7 +377,7 @@ auto PenInputHandler::actionMotion(InputEvent const& event) -> bool {
     }
 
     // Update the cursor
-    xournal->view->getCursor()->setInsidePage(currentPage != nullptr);
+    board->view->getCursor()->setInsidePage(currentPage != nullptr);
 
     // Selections and single-page elements will always work on one page so we need to handle them differently
     if (this->sequenceStartPage && toolHandler->isSinglePageTool()) {
@@ -414,10 +414,10 @@ auto PenInputHandler::actionMotion(InputEvent const& event) -> bool {
 }
 
 auto PenInputHandler::actionEnd(InputEvent const& event) -> bool {
-    GtkXournal* xournal = inputContext->getXournal();
-    XournalppCursor* cursor = xournal->view->getCursor();
+    GtkSersifBoard* board = inputContext->getBoard();
+    SersifCursor* cursor = board->view->getCursor();
     ToolHandler* toolHandler = inputContext->getToolHandler();
-    EditSelection* selection = xournal->view->getSelection();
+    EditSelection* selection = board->view->getSelection();
 
     cursor->setMouseDown(false);
 
@@ -429,13 +429,13 @@ auto PenInputHandler::actionEnd(InputEvent const& event) -> bool {
     if (toolHandler->supportsTapFilter()) {
         if (inputContext->getSettings()->getStrokeFilterEnabled()) {
             // Tapping/Clicking in the selection delete button should still delete the selection
-            cancelAction |= (event.state & GDK_SHIFT_MASK) && xournal->selection != nullptr && !selection->isDeleting();
+            cancelAction |= (event.state & GDK_SHIFT_MASK) && board->selection != nullptr && !selection->isDeleting();
         }
     }
 
     if (cancelAction) {
         // Cancel the sequence and trigger the necessary action
-        XojPageView* pageUnderTap = this->sequenceStartPage ? this->sequenceStartPage : getPageAtCurrentPosition(event);
+        SrbPageView* pageUnderTap = this->sequenceStartPage ? this->sequenceStartPage : getPageAtCurrentPosition(event);
         if (pageUnderTap) {
             PositionInputData pos = getInputDataRelativeToCurrentPage(pageUnderTap, event);
             pageUnderTap->onSequenceCancelEvent(pos.deviceId);
@@ -460,7 +460,7 @@ auto PenInputHandler::actionEnd(InputEvent const& event) -> bool {
         this->sequenceStartPage->onButtonReleaseEvent(pos);
     } else {
         // Relay the event to the page
-        XojPageView* currentPage = getPageAtCurrentPosition(event);
+        SrbPageView* currentPage = getPageAtCurrentPosition(event);
 
         /*
          * Use the last active page if you can't find a page under the cursor position.
@@ -482,8 +482,8 @@ auto PenInputHandler::actionEnd(InputEvent const& event) -> bool {
     }
 
     // Reset the selection
-    EditSelection* tmpSelection = xournal->selection;
-    xournal->selection = nullptr;
+    EditSelection* tmpSelection = board->selection;
+    board->selection = nullptr;
     this->sequenceStartPage = nullptr;
 
     if (toolHandler->pointActiveToolToToolbarTool()) {
@@ -492,7 +492,7 @@ auto PenInputHandler::actionEnd(InputEvent const& event) -> bool {
 
     // we need this workaround so it's possible to select something with the middle button
     if (tmpSelection) {
-        xournal->view->setSelection(tmpSelection);
+        board->view->setSelection(tmpSelection);
     }
 
     this->inputRunning = false;
@@ -506,7 +506,7 @@ void PenInputHandler::actionPerform(InputEvent const& event) {
               this->modifier3 ? "true" : "false");
 #endif
 
-    XojPageView* currentPage = this->getPageAtCurrentPosition(event);
+    SrbPageView* currentPage = this->getPageAtCurrentPosition(event);
     if (currentPage == nullptr) {
         return;
     }
@@ -576,8 +576,8 @@ void PenInputHandler::actionLeaveWindow(InputEvent const& event) {
 
             while (!this->penInWidget) {
                 Util::execInUiThread([&]() {
-                    GtkXournal* xournal = this->inputContext->getXournal();
-                    xournal->layout->scrollRelative(offsetX, offsetY);
+                    GtkSersifBoard* board = this->inputContext->getBoard();
+                    board->layout->scrollRelative(offsetX, offsetY);
                 });
 
                 // sleep for half a second until we scroll again

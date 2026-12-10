@@ -7,7 +7,7 @@ poppler.tar.xz
 openjpeg*
 gtk-mac-bundler
 gtk-mac-bundler-venv
-.xournalpp*
+.sersifboard*
 *.zip
 gtk-mac-integration
 portaudio

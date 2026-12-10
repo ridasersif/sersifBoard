@@ -4,7 +4,7 @@
  * Displays the content of a selection
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -19,10 +19,10 @@
 class Selector;
 class Range;
 
-namespace xoj::view {
+namespace srb::view {
 class Repaintable;
 
-class SelectorView: public OverlayView, public xoj::util::Listener<SelectorView> {
+class SelectorView: public OverlayView, public srb::util::Listener<SelectorView> {
 public:
     SelectorView(const Selector* selector, Repaintable* parent, Color selectorColor);
     virtual ~SelectorView() noexcept;
@@ -48,4 +48,4 @@ private:
     static constexpr double BORDER_WIDTH_IN_PIXELS = 1;
     static constexpr double FILLING_OPACITY = 0.3;
 };
-};  // namespace xoj::view
+};  // namespace srb::view

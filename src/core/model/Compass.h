@@ -4,7 +4,7 @@
  * A compass model
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -20,7 +20,7 @@
  * translated. User coordinates are specified in cm.
  */
 
-namespace xoj::view {
+namespace srb::view {
 class CompassView;
 };
 

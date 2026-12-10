@@ -4,7 +4,7 @@
  * Poppler GLib Implementation
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -19,22 +19,22 @@
 #include <glib.h>     // for GError, gpointer, gsize
 #include <poppler.h>  // for PopplerDocument
 
-#include "pdf/base/XojPdfDocumentInterface.h"  // for XojPdfDocumentInterface
-#include "pdf/base/XojPdfPage.h"               // for XojPdfPageSPtr
+#include "pdf/base/SrbPdfDocumentInterface.h"  // for SrbPdfDocumentInterface
+#include "pdf/base/SrbPdfPage.h"               // for SrbPdfPageSPtr
 
 #include "filesystem.h"  // for path
 
-class XojPdfBookmarkIterator;
+class SrbPdfBookmarkIterator;
 
-class PopplerGlibDocument: public XojPdfDocumentInterface {
+class PopplerGlibDocument: public SrbPdfDocumentInterface {
 public:
     PopplerGlibDocument();
     PopplerGlibDocument(const PopplerGlibDocument& doc);
     ~PopplerGlibDocument() override;
 
 public:
-    void assign(XojPdfDocumentInterface* doc) override;
-    bool equals(XojPdfDocumentInterface* doc) const override;
+    void assign(SrbPdfDocumentInterface* doc) override;
+    bool equals(SrbPdfDocumentInterface* doc) const override;
 
 public:
     bool save(fs::path const& filepath, GError** error) const override;
@@ -43,9 +43,9 @@ public:
     bool isLoaded() const override;
     void reset() override;
 
-    XojPdfPageSPtr getPage(size_t page) const override;
+    SrbPdfPageSPtr getPage(size_t page) const override;
     size_t getPageCount() const override;
-    XojPdfBookmarkIterator* getContentsIter() const override;
+    SrbPdfBookmarkIterator* getContentsIter() const override;
 
 private:
     PopplerDocument* document = nullptr;

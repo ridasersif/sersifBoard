@@ -49,7 +49,7 @@ static inline void buildLabel(Builder& builder, OpacityFeature opacityFeature) {
                         FC(_F("<b>{1}</b>\n{2}{3}") % toolOptionsDesc % selectOpacityFor % opacityFeatureDesc));
 }
 
-xoj::popup::SelectOpacityDialog::SelectOpacityDialog(GladeSearchpath* gladeSearchPath, int alpha,
+srb::popup::SelectOpacityDialog::SelectOpacityDialog(GladeSearchpath* gladeSearchPath, int alpha,
                                                      OpacityFeature feature,
                                                      std::function<void(int, OpacityFeature)> callback):
         opacityFeature(feature), callback(callback) {
@@ -84,16 +84,16 @@ xoj::popup::SelectOpacityDialog::SelectOpacityDialog(GladeSearchpath* gladeSearc
 #endif
 }
 
-xoj::popup::SelectOpacityDialog::~SelectOpacityDialog() = default;
+srb::popup::SelectOpacityDialog::~SelectOpacityDialog() = default;
 
 const int PREVIEW_WIDTH = 70;
 const int PREVIEW_HEIGTH = 50;
 const int PREVIEW_BORDER = 10;
 
-void xoj::popup::SelectOpacityDialog::setPreviewImage(int alpha) {
-    xoj::util::CairoSurfaceSPtr surface(cairo_image_surface_create(CAIRO_FORMAT_ARGB32, PREVIEW_WIDTH, PREVIEW_HEIGTH),
-                                        xoj::util::adopt);
-    xoj::util::CairoSPtr cairo(cairo_create(surface.get()), xoj::util::adopt);
+void srb::popup::SelectOpacityDialog::setPreviewImage(int alpha) {
+    srb::util::CairoSurfaceSPtr surface(cairo_image_surface_create(CAIRO_FORMAT_ARGB32, PREVIEW_WIDTH, PREVIEW_HEIGTH),
+                                        srb::util::adopt);
+    srb::util::CairoSPtr cairo(cairo_create(surface.get()), srb::util::adopt);
     cairo_t* cr = cairo.get();
 
     cairo_set_operator(cr, CAIRO_OPERATOR_SOURCE);
@@ -115,7 +115,7 @@ void xoj::popup::SelectOpacityDialog::setPreviewImage(int alpha) {
         cairo_stroke(cr);
     }
 
-    xoj::util::GObjectSPtr<GdkPixbuf> pixbuf(
-            gdk_pixbuf_get_from_surface(surface.get(), 0, 0, PREVIEW_WIDTH, PREVIEW_HEIGTH), xoj::util::adopt);
+    srb::util::GObjectSPtr<GdkPixbuf> pixbuf(
+            gdk_pixbuf_get_from_surface(surface.get(), 0, 0, PREVIEW_WIDTH, PREVIEW_HEIGTH), srb::util::adopt);
     gtk_image_set_from_pixbuf(previewImage, pixbuf.get());
 }

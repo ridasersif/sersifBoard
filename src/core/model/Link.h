@@ -4,7 +4,7 @@
  * A link element
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -18,7 +18,7 @@
 
 #include "util/raii/GObjectSPtr.h"  // For GObjectSPtr
 
-#include "Font.h"  // for XojFont
+#include "Font.h"  // for SrbFont
 #include "RectangularElement.h"
 #include "TextAlignment.h"
 
@@ -36,14 +36,14 @@ public:
     void setUrl(std::string url);
     std::string getUrl() const;
 
-    void setFont(const XojFont& font);
-    XojFont& getFont();
-    const XojFont& getFont() const;
+    void setFont(const SrbFont& font);
+    SrbFont& getFont();
+    const SrbFont& getFont() const;
 
     void setAlignment(TextAlignment alignment);
     TextAlignment getAlignment() const;
 
-    xoj::util::GObjectSPtr<PangoLayout> createPangoLayout() const;
+    srb::util::GObjectSPtr<PangoLayout> createPangoLayout() const;
 
 public:
     ElementPtr clone() const override;
@@ -57,7 +57,7 @@ protected:
     void calcSize() const override;
 
 private:
-    XojFont font;
+    SrbFont font;
     std::string text;
     std::string url;
     TextAlignment alignment = TextAlignment::LEFT;

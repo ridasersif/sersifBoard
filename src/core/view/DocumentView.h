@@ -4,7 +4,7 @@
  * Paints a page to a cairo context
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -19,7 +19,7 @@
 
 class PdfCache;
 
-namespace xoj::view {
+namespace srb::view {
 struct BackgroundFlags;
 };
 
@@ -37,7 +37,7 @@ public:
      * @param flags show/hide various background components
      */
     void drawPage(ConstPageRef page, cairo_t* cr, bool dontRenderEditingStroke,
-                  xoj::view::BackgroundFlags flags = xoj::view::BACKGROUND_SHOW_ALL);
+                  srb::view::BackgroundFlags flags = srb::view::BACKGROUND_SHOW_ALL);
 
     /**
      * Only draws the prescribed layers of the given page, regardless of the layer's current visibility.
@@ -49,7 +49,7 @@ public:
      */
     void drawLayersOfPage(const LayerRangeVector& layerRange, ConstPageRef page, cairo_t* cr,
                           bool dontRenderEditingStroke,
-                          xoj::view::BackgroundFlags flags = xoj::view::BACKGROUND_SHOW_ALL);
+                          srb::view::BackgroundFlags flags = srb::view::BACKGROUND_SHOW_ALL);
 
     /**
      * Mark stroke with Audio
@@ -71,7 +71,7 @@ public:
     /**
      * Draw the background
      */
-    void drawBackground(xoj::view::BackgroundFlags bgFlags) const;
+    void drawBackground(srb::view::BackgroundFlags bgFlags) const;
 
     /**
      * Draw background if there is no background shown, like in GIMP etc.

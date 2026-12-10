@@ -4,7 +4,7 @@
  * A TexImage on the document
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -38,7 +38,7 @@ public:
 
 public:
     /// Get the size [width, height] of the content, ignoring any resizing done in the app
-    xoj::util::Size<double> getNativeSize() const;
+    srb::util::Size<double> getNativeSize() const;
 
     /**
      * Returns the binary data (PDF or PNG (deprecated)).
@@ -88,12 +88,12 @@ private:
     /**
      * Tex PDF Document, if rendered as PDF
      */
-    xoj::util::GObjectSPtr<PopplerDocument> pdf;
+    srb::util::GObjectSPtr<PopplerDocument> pdf;
 
     /**
      * Tex image, if rendered as image. Note: this is deprecated and subject to removal in a later version.
      */
-    xoj::util::CairoSurfaceSPtr image;
+    srb::util::CairoSurfaceSPtr image;
 
     /**
      * PNG Image / PDF Document

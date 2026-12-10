@@ -4,7 +4,7 @@
  * View active stroke tool - abstract base class
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -25,10 +25,10 @@ class Range;
 class Stroke;
 class OverlayBase;
 
-namespace xoj::view {
+namespace srb::view {
 class Repaintable;
 
-class StrokeToolView: public BaseStrokeToolView, public xoj::util::Listener<StrokeToolView> {
+class StrokeToolView: public BaseStrokeToolView, public srb::util::Listener<StrokeToolView> {
 public:
     StrokeToolView(const StrokeHandler* strokeHandler, const Stroke& stroke, Repaintable* parent);
     virtual ~StrokeToolView() noexcept;
@@ -105,4 +105,4 @@ protected:
      */
     mutable Mask mask;
 };
-};  // namespace xoj::view
+};  // namespace srb::view

@@ -6,7 +6,7 @@
 #include "model/Stroke.h"    // for Stroke
 #include "model/TexImage.h"  // for TexImage
 #include "model/Text.h"      // for Text
-#include "util/Assert.h"     // for xoj_assert
+#include "util/Assert.h"     // for srb_assert
 
 #include "ImageView.h"     // for ImageView
 #include "LinkView.h"      // for LinkView
@@ -15,7 +15,7 @@
 #include "TextView.h"      // for TextView
 #include "View.h"          // for ElementView, view
 
-using namespace xoj::view;
+using namespace srb::view;
 
 auto ElementView::createFromElement(const Element* e) -> std::unique_ptr<ElementView> {
     switch (e->getType()) {
@@ -30,7 +30,7 @@ auto ElementView::createFromElement(const Element* e) -> std::unique_ptr<Element
         case ELEMENT_LINK:
             return std::make_unique<LinkView>(dynamic_cast<const Link*>(e));
         default:
-            xoj_assert_message(false, "ElementView::getFromElement: Unknown element type!");
+            srb_assert_message(false, "ElementView::getFromElement: Unknown element type!");
             return nullptr;
     }
 }

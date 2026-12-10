@@ -4,7 +4,7 @@
  * Displays a link element
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -20,7 +20,7 @@
 
 class Link;
 
-class xoj::view::LinkView: public xoj::view::ElementView {
+class srb::view::LinkView: public srb::view::ElementView {
 public:
     LinkView(const Link* link);
     ~LinkView() = default;
@@ -33,7 +33,7 @@ public:
     /**
      * Initialize a Pango layout
      */
-    static xoj::util::GObjectSPtr<PangoLayout> initPango(cairo_t* cr, const Link* l);
+    static srb::util::GObjectSPtr<PangoLayout> initPango(cairo_t* cr, const Link* l);
 
 private:
     const Link* link;

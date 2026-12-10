@@ -89,12 +89,12 @@ auto EllipseHandler::createShape(bool isAltDown, bool isShiftDown, bool isContro
 
     // The following std::transform() are only safe because no reallocations will happen (see reserve() above).
     // Symmetry for second quadrant
-    xoj_assert(shape.capacity() >= 2 * shape.size() - 1);
+    srb_assert(shape.capacity() >= 2 * shape.size() - 1);
     std::transform(std::next(shape.rbegin()), shape.rend(), std::back_inserter(shape),
                    [&](const Point& p) { return Point(2 * center_x - p.x, p.y); });
 
     // Symmetry for the second half
-    xoj_assert(shape.capacity() >= 2 * shape.size() - 1);
+    srb_assert(shape.capacity() >= 2 * shape.size() - 1);
     std::transform(std::next(shape.rbegin()), shape.rend(), std::back_inserter(shape),
                    [&](const Point& p) { return Point(p.x, 2 * center_y - p.y); });
 

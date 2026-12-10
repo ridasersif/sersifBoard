@@ -4,7 +4,7 @@
  * A link destination in a PDF Document
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -22,8 +22,8 @@
 struct _LinkDest;
 
 
-typedef struct _LinkDest XojLinkDest;
-typedef struct _LinkDestClass XojLinkDestClass;
+typedef struct _LinkDest SrbLinkDest;
+typedef struct _LinkDestClass SrbLinkDestClass;
 
 class LinkDestination {
 public:
@@ -98,11 +98,11 @@ enum {
 };
 
 #define TYPE_LINK_DEST (link_dest_get_type())
-#define LINK_DEST(object) (G_TYPE_CHECK_INSTANCE_CAST((object), TYPE_LINK_DEST, XojLinkDest))
-#define LINK_DEST_CLASS(klass) (G_TYPE_CHECK_CLASS_CAST((klass), TYPE_LINK_DEST, XojLinkDestClass))
+#define LINK_DEST(object) (G_TYPE_CHECK_INSTANCE_CAST((object), TYPE_LINK_DEST, SrbLinkDest))
+#define LINK_DEST_CLASS(klass) (G_TYPE_CHECK_CLASS_CAST((klass), TYPE_LINK_DEST, SrbLinkDestClass))
 #define IS_LINK_DEST(object) (G_TYPE_CHECK_INSTANCE_TYPE((object), TYPE_LINK_DEST))
 #define IS_LINK_DEST_CLASS(klass) (G_TYPE_CHECK_CLASS_TYPE((klass), TYPE_LINK_DEST))
-#define LINK_DEST_GET_CLASS(object) (G_TYPE_INSTANCE_GET_CLASS((object), TYPE_LINK_DEST, XojLinkDestClass))
+#define LINK_DEST_GET_CLASS(object) (G_TYPE_INSTANCE_GET_CLASS((object), TYPE_LINK_DEST, SrbLinkDestClass))
 
 GType link_dest_get_type(void);
-XojLinkDest* link_dest_new();
+SrbLinkDest* link_dest_new();

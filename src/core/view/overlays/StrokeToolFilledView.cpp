@@ -9,11 +9,11 @@
 #include "view/Repaintable.h"
 #include "view/StrokeViewHelper.h"
 
-using namespace xoj::view;
+using namespace srb::view;
 
 static const Point& setupFirstPoint(const Stroke& s) {
     const auto& pts = s.getPointVector();
-    xoj_assert(!pts.empty());
+    srb_assert(!pts.empty());
     return pts.front();
 }
 
@@ -36,7 +36,7 @@ void StrokeToolFilledView::drawFilling(cairo_t* cr, const std::vector<Point>& pt
 
 void StrokeToolFilledView::on(StrokeToolView::AddPointRequest, const Point& p) {
     this->singleDot = false;
-    xoj_assert(!this->pointBuffer.empty());
+    srb_assert(!this->pointBuffer.empty());
     Point lastPoint = this->pointBuffer.back();
     this->pointBuffer.emplace_back(p);
     auto rg = this->getRepaintRange(lastPoint, p);
@@ -50,12 +50,12 @@ void StrokeToolFilledView::on(StrokeToolView::StrokeReplacementRequest, const St
     this->filling.contour = this->pointBuffer;
     if (!this->pointBuffer.empty()) {
         const Point& fp = this->pointBuffer.front();
-        this->filling.firstPoint = xoj::util::Point<double>(fp.x, fp.y);
+        this->filling.firstPoint = srb::util::Point<double>(fp.x, fp.y);
     }
 }
 
 void StrokeToolFilledView::FillingData::appendSegments(const std::vector<Point>& pts) {
-    xoj_assert(!pts.empty());
+    srb_assert(!pts.empty());
     // Add new points to the contour
     // contour.back() == pts.front(), so we skip it.
     std::copy(std::next(pts.begin()), pts.end(), std::back_inserter(contour));

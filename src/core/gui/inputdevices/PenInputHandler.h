@@ -4,7 +4,7 @@
  * [Header description]
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -18,7 +18,7 @@
 
 class InputContext;
 class PositionInputData;
-class XojPageView;
+class SrbPageView;
 
 enum class PressureMode { NO_PRESSURE, DEVICE_PRESSURE, INFERRED_PRESSURE };
 
@@ -56,12 +56,12 @@ protected:
     /**
      * Start position to reference scroll offset
      */
-    xoj::util::Point<double> scrollStartPosition{0., 0.};
+    srb::util::Point<double> scrollStartPosition{0., 0.};
 
     /**
      * The scroll offset vector
      */
-    xoj::util::Point<double> scrollOffsetVector{0., 0.};
+    srb::util::Point<double> scrollOffsetVector{0., 0.};
 
     /**
      * Whether the current input sequence started outside of a page area (e.g. on the margins between or beside
@@ -78,14 +78,14 @@ protected:
     /**
      * Page a selection started at as we require this for motion updates
      */
-    XojPageView* sequenceStartPage = nullptr;
+    SrbPageView* sequenceStartPage = nullptr;
 
     /**
      * For tap event filtering. See Preferences->Drawing Area->Action on Tool Tap
      */
     guint32 lastActionEndTimeStamp = 0U;
     guint32 lastActionStartTimeStamp = 0U;
-    xoj::util::Point<double> sequenceStartPosition;
+    srb::util::Point<double> sequenceStartPosition;
 
 public:
     explicit PenInputHandler(InputContext* inputContext);
@@ -147,7 +147,7 @@ protected:
      * @param page The page the event is relative to.
      * @return The filtered pressure.
      */
-    double inferPressureValue(PositionInputData const& pos, XojPageView* page);
+    double inferPressureValue(PositionInputData const& pos, SrbPageView* page);
 
     /**
      * @brief Apply filters (e.g. minimum pressure, pressure inference, etc.) to
@@ -157,7 +157,7 @@ protected:
      * @param page The page the event is relative to
      * @return The filtered pressure.
      */
-    double filterPressure(PositionInputData const& pos, XojPageView* page);
+    double filterPressure(PositionInputData const& pos, SrbPageView* page);
 
     /**
      * @brief Detects whether the current input event is to be used as a selection

@@ -4,7 +4,7 @@
  * Undo action for font changes
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -21,7 +21,7 @@
 class FontUndoActionEntry;
 class Layer;
 class Text;
-class XojFont;
+class SrbFont;
 class Control;
 
 class FontUndoAction: public UndoAction {
@@ -34,7 +34,7 @@ public:
     bool redo(Control* control) override;
     std::string getText() override;
 
-    void addStroke(Text* e, const XojFont& oldFont, const XojFont& newFont);
+    void addStroke(Text* e, const SrbFont& oldFont, const SrbFont& newFont);
 
 private:
     std::vector<FontUndoActionEntry*> data;

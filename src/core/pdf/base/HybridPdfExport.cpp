@@ -10,8 +10,8 @@
 #include "control/jobs/ProgressListener.h"  // for ProgressListener
 #include "model/Document.h"                 // for Document
 #include "model/PageRef.h"                  // for PageRef
-#include "model/XojPage.h"                  // for XojPage
-#include "util/Assert.h"                    // for xoj_assert
+#include "model/SrbPage.h"                  // for SrbPage
+#include "util/Assert.h"                    // for srb_assert
 #include "util/i18n.h"                      // for _
 #include "util/serdesstream.h"              // for serdes_stream
 
@@ -19,7 +19,7 @@
 
 
 HybridPdfExport::HybridPdfExport(const Document* doc, ProgressListener* progressListener):
-        XojCairoPdfExport(doc, progressListener) {}
+        SrbCairoPdfExport(doc, progressListener) {}
 
 HybridPdfExport::~HybridPdfExport() = default;
 
@@ -40,7 +40,7 @@ auto HybridPdfExport::startPdf(std::stringstream& stream) -> bool {
 auto HybridPdfExport::createPdf(fs::path const& file, const PageRangeVector& range, bool progressiveMode) -> bool {
     if (progressiveMode || exportBackground == EXPORT_BACKGROUND_NONE) {
         // For progressive mode or without any background, cairo export seems enough.
-        return XojCairoPdfExport::createPdf(file, range, progressiveMode);
+        return SrbCairoPdfExport::createPdf(file, range, progressiveMode);
     }
     if (range.empty()) {
         this->lastError = _("No pages to export!");
@@ -59,7 +59,7 @@ auto HybridPdfExport::createPdf(fs::path const& file, const PageRangeVector& ran
 
     size_t count = 0;
     for (const auto& e: range) {
-        xoj_assert(e.last >= e.first);  // Ok, when the PageRangeVector was the result of parsing
+        srb_assert(e.last >= e.first);  // Ok, when the PageRangeVector was the result of parsing
         count += e.last - e.first + 1;  // Not accurate, if e.last is > doc->getPageCount()
     }
 

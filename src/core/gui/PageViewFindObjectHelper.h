@@ -4,7 +4,7 @@
  * Helper classes to find / select objects
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -24,14 +24,14 @@
 #include "control/tools/EditSelection.h"
 #include "gui/PageView.h"
 #include "model/Layer.h"
-#include "model/XojPage.h"
+#include "model/SrbPage.h"
 #include "util/safe_casts.h"
 
-#include "XournalView.h"
+#include "BoardView.h"
 
 class BaseSelectObject {
 public:
-    BaseSelectObject(XojPageView* view): view(view) {}
+    BaseSelectObject(SrbPageView* view): view(view) {}
 
     virtual ~BaseSelectObject() = default;
 
@@ -40,7 +40,7 @@ public:
         this->x = x;
         this->y = y;
 
-        Control* ctrl = this->view->getXournal()->getControl();
+        Control* ctrl = this->view->getBoard()->getControl();
 
         if (clearSelection) {
             ctrl->clearSelection();
@@ -67,14 +67,14 @@ protected:
     virtual bool checkLayer(const Layer* l) = 0;
 
 protected:
-    XojPageView* view{};
+    SrbPageView* view{};
     double x{0};
     double y{0};
 };
 
 class SelectObject: public BaseSelectObject {
 public:
-    SelectObject(XojPageView* view): BaseSelectObject(view), match(nullptr) {}
+    SelectObject(SrbPageView* view): BaseSelectObject(view), match(nullptr) {}
 
     ~SelectObject() override = default;
 
@@ -82,9 +82,9 @@ public:
         findAt(x, y, multiLayer);
 
         if (match) {
-            Control* ctrl = view->getXournal()->getControl();
+            Control* ctrl = view->getBoard()->getControl();
             auto sel = SelectionFactory::createFromElementOnActiveLayer(ctrl, view->getPage(), view, match, matchIndex);
-            view->xournal->setSelection(sel.release());
+            view->boardView->setSelection(sel.release());
             view->repaintPage();
             return true;
         }
@@ -93,14 +93,14 @@ public:
     }
 
     bool atAggregate(double x, double y) {
-        EditSelection* previousSelection = view->getXournal()->getSelection();
-        xoj_assert(previousSelection);
+        EditSelection* previousSelection = view->getBoard()->getSelection();
+        srb_assert(previousSelection);
 
         findAt(x, y, false, false);
         if (match) {
-            auto sel = SelectionFactory::addElementFromActiveLayer(view->getXournal()->getControl(), previousSelection,
+            auto sel = SelectionFactory::addElementFromActiveLayer(view->getBoard()->getControl(), previousSelection,
                                                                    match, matchIndex);
-            view->getXournal()->setSelection(sel.release());
+            view->getBoard()->setSelection(sel.release());
             view->repaintPage();
 
             return true;
@@ -142,7 +142,7 @@ private:
 
 class PlayObject: public BaseSelectObject {
 public:
-    PlayObject(XojPageView* view): BaseSelectObject(view), playbackStatus() {}
+    PlayObject(SrbPageView* view): BaseSelectObject(view), playbackStatus() {}
 
     ~PlayObject() override = default;
 
@@ -186,7 +186,7 @@ protected:
                 // Assume path exists
                 fn = path / fn;
             }
-            auto* audioController = view->getXournal()->getControl()->getAudioController();
+            auto* audioController = view->getBoard()->getControl()->getAudioController();
             if (!audioController) {
                 g_warning("Audio has been disabled");
                 return false;

@@ -4,7 +4,7 @@
  * A selection while you are selection, not for editing, only for selection
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -29,7 +29,7 @@ public:
     Selector(bool multiLayer);
     ~Selector() override;
 
-    using BoundaryPoint = xoj::util::Point<double>;
+    using BoundaryPoint = srb::util::Point<double>;
 
 public:
     /**
@@ -47,7 +47,7 @@ public:
      */
     virtual void extendAtPageEdges() = 0;
 
-    inline auto getViewPool() const -> const std::shared_ptr<xoj::util::DispatchPool<xoj::view::SelectorView>>& {
+    inline auto getViewPool() const -> const std::shared_ptr<srb::util::DispatchPool<srb::view::SelectorView>>& {
         return viewPool;
     }
 
@@ -73,7 +73,7 @@ protected:
 
     Range bbox;
 
-    std::shared_ptr<xoj::util::DispatchPool<xoj::view::SelectorView>> viewPool;
+    std::shared_ptr<srb::util::DispatchPool<srb::view::SelectorView>> viewPool;
 
     friend class EditSelection;
 };

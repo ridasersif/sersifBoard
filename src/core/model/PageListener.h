@@ -4,7 +4,7 @@
  * Page listener
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -17,10 +17,10 @@
 class Element;
 class PageHandler;
 class Range;
-namespace xoj::util {
+namespace srb::util {
 template <class T>
 class Rectangle;
-}  // namespace xoj::util
+}  // namespace srb::util
 
 class PageListener {
 public:
@@ -31,7 +31,7 @@ public:
     void registerToHandler(std::shared_ptr<PageHandler> const& handler);
     void unregisterFromHandler();
 
-    virtual void rectChanged(xoj::util::Rectangle<double>& rect) {}
+    virtual void rectChanged(srb::util::Rectangle<double>& rect) {}
     virtual void rangeChanged(Range& range) {}
     virtual void elementChanged(const Element* elem) {}
     virtual void elementsChanged(const std::vector<const Element*>& elements, const Range& range) {}

@@ -6,11 +6,11 @@
 #include "control/Control.h"                   // for Control
 #include "control/jobs/BaseExportJob.h"        // for BaseExportJob::ExportType
 #include "control/jobs/ExportParameters.h"     // for ExportParameters
-#include "control/xojfile/XojExportHandler.h"  // for XojExportHandler
+#include "control/srbfile/SrbExportHandler.h"  // for SrbExportHandler
 #include "model/Document.h"                    // for Document
-#include "pdf/base/XojPdfExport.h"             // for XojPdfExport
-#include "pdf/base/XojPdfExportFactory.h"      // for XojPdfExportFactory
-#include "util/XojMsgBox.h"                    // for XojMsgBox
+#include "pdf/base/SrbPdfExport.h"             // for SrbPdfExport
+#include "pdf/base/SrbPdfExportFactory.h"      // for SrbPdfExportFactory
+#include "util/SrbMsgBox.h"                    // for SrbMsgBox
 #include "util/i18n.h"                         // for _, FS, _F
 
 #include "ImageExport.h"  // for ImageExport, EXPORT_GR...
@@ -42,7 +42,7 @@ void CustomExportJob::run() {
         SaveJob::updatePreview(control);
         Document* doc = this->control->getDocument();
 
-        XojExportHandler h;
+        SrbExportHandler h;
         doc->lock_shared();
         h.prepareSave(doc, filepath);
         h.saveTo(filepath, this->control);
@@ -58,8 +58,8 @@ void CustomExportJob::run() {
         // the ui is blocked, so there should be no changes...
         Document* doc = control->getDocument();
 
-        std::unique_ptr<XojPdfExport> pdfe =
-                XojPdfExportFactory::createExport(doc, control, parameters->pdfExportBackend);
+        std::unique_ptr<SrbPdfExport> pdfe =
+                SrbPdfExportFactory::createExport(doc, control, parameters->pdfExportBackend);
 
         pdfe->setExportBackground(parameters->backgroundType);
 
@@ -74,6 +74,6 @@ void CustomExportJob::run() {
 
 void CustomExportJob::afterRun() {
     if (!this->lastError.empty()) {
-        XojMsgBox::showErrorToUser(control->getGtkWindow(), this->lastError);
+        SrbMsgBox::showErrorToUser(control->getGtkWindow(), this->lastError);
     }
 }

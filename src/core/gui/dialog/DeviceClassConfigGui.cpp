@@ -8,7 +8,7 @@
 #include "control/settings/Settings.h"       // for Settings
 #include "control/settings/SettingsEnums.h"  // for InputDeviceTypeOption
 #include "gui/Builder.h"                     // for Builder
-#include "util/Assert.h"                     // for xoj_assert
+#include "util/Assert.h"                     // for srb_assert
 #include "util/gtk4_helper.h"                // for gtk_box_append
 
 class GladeSearchpath;
@@ -55,7 +55,7 @@ void DeviceClassConfigGui::loadSettings() {
 
 void DeviceClassConfigGui::saveSettings() {
     const gchar* deviceClassId = gtk_combo_box_get_active_id(GTK_COMBO_BOX(this->cbDeviceClass));
-    xoj_assert(deviceClassId != nullptr);
+    srb_assert(deviceClassId != nullptr);
     auto deviceClass = static_cast<InputDeviceTypeOption>(g_ascii_strtoll(deviceClassId, nullptr, 10));
     this->settings->setDeviceClassForDevice(this->device.getName(), this->device.getSource(), deviceClass);
 }

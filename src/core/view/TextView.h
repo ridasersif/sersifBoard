@@ -4,7 +4,7 @@
  * Displays a text Element
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -22,7 +22,7 @@
 
 class Text;
 
-class xoj::view::TextView: public xoj::view::ElementView {
+class srb::view::TextView: public srb::view::ElementView {
 public:
     TextView(const Text* t);
     virtual ~TextView();
@@ -35,7 +35,7 @@ public:
     /**
      * Initialize a Pango layout
      */
-    static xoj::util::GObjectSPtr<PangoLayout> initPango(cairo_t* cr, const Text* t);
+    static srb::util::GObjectSPtr<PangoLayout> initPango(cairo_t* cr, const Text* t);
 
 private:
     const Text* text;

@@ -13,7 +13,7 @@
 #include "gui/toolbarMenubar/ToolMenuHandler.h"        // for ToolMenuHandler
 #include "gui/toolbarMenubar/icon/ColorIcon.h"         // for ColorIcon
 #include "gui/toolbarMenubar/model/ToolbarData.h"      // for ToolbarData
-#include "util/Assert.h"                               // for xoj_assert
+#include "util/Assert.h"                               // for srb_assert
 #include "util/NamedColor.h"                           // for NamedColor
 #include "util/PlaceholderString.h"                    // for PlaceholderString
 #include "util/gtk4_helper.h"
@@ -106,9 +106,9 @@ void ToolbarAdapter::prepareToolItem(GtkToolItem* it) {
         gtk_widget_realize(GTK_WIDGET(it));
         GdkDisplay* display = gtk_widget_get_display(GTK_WIDGET(it));
         GdkCursor* cursor = gdk_cursor_new_for_display(display, GDK_HAND2);
-        xoj_assert(cursor);
+        srb_assert(cursor);
         GdkWindow* window = gtk_widget_get_window(GTK_WIDGET(it));
-        xoj_assert(window);
+        srb_assert(window);
         gdk_window_set_cursor(window, cursor);
         g_object_unref(cursor);
     }

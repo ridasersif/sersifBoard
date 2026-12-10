@@ -4,7 +4,7 @@
  * The main Control
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -28,7 +28,7 @@ public:
     virtual void clipboardPasteEnabled(bool enabled) = 0;
     virtual void clipboardPasteText(std::string text) = 0;
     virtual void clipboardPasteImage(GdkPixbuf* img) = 0;
-    virtual void clipboardPasteXournal(ObjectInputStream& in) = 0;
+    virtual void clipboardPasteBoard(ObjectInputStream& in) = 0;
     virtual void deleteSelection() = 0;
 
     virtual ~ClipboardListener();
@@ -70,7 +70,7 @@ private:
     EditSelection* selection = nullptr;
 
     bool containsText = false;
-    bool containsXournal = false;
+    bool containsBoard = false;
     bool containsImage = false;
     bool pastePending = false;
 };

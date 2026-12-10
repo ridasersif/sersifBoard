@@ -11,7 +11,7 @@
 
 #include "util/PathUtil.h"  // for getConfigSubfolder, getStateSubfolder
 #include "util/StringUtils.h"
-#include "util/XojMsgBox.h"  // for XojMsgBox
+#include "util/SrbMsgBox.h"  // for SrbMsgBox
 #include "util/serdesstream.h"
 #include "util/utf8_view.h"
 
@@ -117,7 +117,7 @@ auto MetadataManager::loadList() -> std::vector<MetadataEntry> {
             }
         }
     } catch (const fs::filesystem_error& e) {
-        XojMsgBox::showErrorToUser(nullptr, e.what());
+        SrbMsgBox::showErrorToUser(nullptr, e.what());
         return data;
     }
 
@@ -151,7 +151,7 @@ auto MetadataManager::loadMetadataFile(fs::path const& path) -> std::optional<Me
     std::istringstream iss(line);
     std::string p;
     iss >> std::quoted(p);
-    entry.path = fs::path(xoj::util::utf8(p));
+    entry.path = fs::path(srb::util::utf8(p));
 
     if (!getline(infile, line) || line.length() < 6 || line.substr(0, 5) != "page=") {
         // Not valid

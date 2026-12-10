@@ -1,8 +1,5 @@
 #include "MainWindow.h"
 
-#include <regex>
-#include <tuple>
-
 #include <cairo.h>                  // for cairo_surface_destroy
 #include <gdk-pixbuf/gdk-pixbuf.h>  // for gdk_pixbuf_new_fr...
 #include <gdk/gdk.h>                // for gdk_screen_get_de...
@@ -14,7 +11,7 @@
 #include "control/DeviceListHelper.h"                   // for getSourceMapping
 #include "control/ScrollHandler.h"                      // for ScrollHandler
 #include "control/actions/ActionDatabase.h"             // for ActionDatabase
-#include "control/jobs/XournalScheduler.h"              // for XournalScheduler
+#include "control/jobs/SersifScheduler.h"              // for SersifScheduler
 #include "control/layer/LayerController.h"              // for LayerController
 #include "control/settings/Settings.h"                  // for Settings
 #include "control/settings/SettingsEnums.h"             // for SCROLLBAR_HIDE_HO...
@@ -23,9 +20,7 @@
 #include "gui/GladeGui.h"                               // for GladeGui
 #include "gui/PdfFloatingToolbox.h"                     // for PdfFloatingToolbox
 #include "gui/SearchBar.h"                              // for SearchBar
-#include "gui/Sersif3DOverlayManager.h"                 // for Sersif3DOverlayManager
 #include "gui/SersifPdfDockPanel.h"                     // for SersifPdfDockPanel
-#include "gui/SersifSmartInkDialog.h"                   // for SersifSelectionBarManager
 #include "gui/SersifSettingsModal.h"                    // for SersifSettingsModal
 #include "gui/inputdevices/InputEvents.h"               // for INPUT_DEVICE_TOUC...
 #include "gui/menus/menubar/Menubar.h"                  // for Menubar
@@ -36,13 +31,13 @@
 #include "gui/toolbarMenubar/model/ToolbarData.h"       // for ToolbarData
 #include "gui/toolbarMenubar/model/ToolbarModel.h"      // for ToolbarModel
 #include "gui/widgets/SpinPageAdapter.h"                // for SpinPageAdapter
-#include "gui/widgets/XournalWidget.h"                  // for gtk_xournal_get_l...
+#include "gui/widgets/BoardWidget.h"                  // for gtk_sersif_board_get_l...
 #include "util/GListView.h"                             // for GListView, GListV...
 #include "util/GtkUtil.h"                               // for getWidgetDPI
 #include "util/PathUtil.h"                              // for getConfigFile
 #include "util/StringUtils.h"                           // for char_cast
 #include "util/Util.h"                                  // for execInUiThread, npos
-#include "util/XojMsgBox.h"                             // for XojMsgBox
+#include "util/SrbMsgBox.h"                             // for SrbMsgBox
 #include "util/glib_casts.h"                            // for wrap_for_once_v
 #include "util/gtk4_helper.h"                           // for gtk_widget_get_width
 #include "util/i18n.h"                                  // for FS, _F
@@ -50,8 +45,8 @@
 
 #include "GladeSearchpath.h"     // for GladeSearchpath
 #include "ToolbarDefinitions.h"  // for TOOLBAR_DEFINITIO...
-#include "XournalView.h"         // for XournalView
-#include "XournalppCursor.h"     // for XournalppCursor
+#include "BoardView.h"         // for BoardView
+#include "SersifCursor.h"     // for SersifCursor
 #include "config-dev.h"          // for TOOLBAR_CONFIG
 #include "filesystem.h"          // for path, exists
 
@@ -74,10 +69,10 @@ MainWindow::MainWindow(GladeSearchpath* gladeSearchPath, Control* control, GtkAp
         menubar(std::make_unique<Menubar>()) {
     gtk_window_set_application(GTK_WINDOW(getWindow()), parent);
 
-    panedContainerWidget.reset(get("panelMainContents"), xoj::util::ref);
-    boxContainerWidget.reset(get("mainContentContainer"), xoj::util::ref);
-    mainContentWidget.reset(get("boxContents"), xoj::util::ref);
-    sidebarWidget.reset(get("sidebar"), xoj::util::ref);
+    panedContainerWidget.reset(get("panelMainContents"), srb::util::ref);
+    boxContainerWidget.reset(get("mainContentContainer"), srb::util::ref);
+    mainContentWidget.reset(get("boxContents"), srb::util::ref);
+    sidebarWidget.reset(get("sidebar"), srb::util::ref);
 
     loadMainCSS(gladeSearchPath, "sersifboard.css");
 
@@ -86,21 +81,21 @@ MainWindow::MainWindow(GladeSearchpath* gladeSearchPath, Control* control, GtkAp
     this->floatingToolbox = std::make_unique<FloatingToolbox>(this, overlay);
 
     for (size_t i = 0; i < TOOLBAR_DEFINITIONS_LEN; i++) {
-        this->toolbarWidgets[i].reset(get(TOOLBAR_DEFINITIONS[i].guiName), xoj::util::ref);
+        this->toolbarWidgets[i].reset(get(TOOLBAR_DEFINITIONS[i].guiName), srb::util::ref);
     }
 
-    initXournalWidget();
+    initBoardWidget();
 
     setSidebarVisible(control->getSettings()->isSidebarVisible());
 
     // Window handler
-    g_signal_connect(this->window, "delete-event", xoj::util::wrap_for_g_callback_v<deleteEventCallback>,
+    g_signal_connect(this->window, "delete-event", srb::util::wrap_for_g_callback_v<deleteEventCallback>,
                      this->control);
 #if GTK_MAJOR_VERSION == 3
-    g_signal_connect(this->window, "notify::is-maximized", xoj::util::wrap_for_g_callback_v<windowMaximizedCallback>,
+    g_signal_connect(this->window, "notify::is-maximized", srb::util::wrap_for_g_callback_v<windowMaximizedCallback>,
                      this);
 #else
-    g_signal_connect(this->window, "notify::maximized", xoj::util::wrap_for_g_callback_v<windowMaximizedCallback>,
+    g_signal_connect(this->window, "notify::maximized", srb::util::wrap_for_g_callback_v<windowMaximizedCallback>,
                      this);
 #endif
 
@@ -120,39 +115,12 @@ MainWindow::MainWindow(GladeSearchpath* gladeSearchPath, Control* control, GtkAp
             }),
             this);
 
-    // "watch over" all key events (+ Ctrl+Shift+G for VS Code-style Source Control toggle)
-    g_signal_connect(this->window, "key-press-event",
-                     G_CALLBACK(+[](GtkWidget* w, GdkEvent* e, gpointer selfPtr) -> gboolean {
-                         if (e && e->type == GDK_KEY_PRESS) {
-                             auto* ke = reinterpret_cast<GdkEventKey*>(e);
-                             const guint mods = ke->state & gtk_accelerator_get_default_mod_mask();
-                             if ((mods & (GDK_CONTROL_MASK | GDK_SHIFT_MASK)) == (GDK_CONTROL_MASK | GDK_SHIFT_MASK) &&
-                                 (ke->keyval == GDK_KEY_G || ke->keyval == GDK_KEY_g)) {
-                                 if (auto* mw = static_cast<MainWindow*>(selfPtr)) {
-                                     if (mw->control && mw->control->getSidebar()) {
-                                         mw->control->getSidebar()->toggleGitSidebar();
-                                         return TRUE;
-                                     }
-                                 }
-                             } else if ((mods & (GDK_CONTROL_MASK | GDK_SHIFT_MASK)) ==
-                                                (GDK_CONTROL_MASK | GDK_SHIFT_MASK) &&
-                                        (ke->keyval == GDK_KEY_X || ke->keyval == GDK_KEY_x)) {
-                                 if (auto* mw = static_cast<MainWindow*>(selfPtr)) {
-                                     if (mw->control && mw->control->getSidebar()) {
-                                         mw->control->getSidebar()->toggleExtensionsSidebar();
-                                         return TRUE;
-                                     }
-                                 }
-                             }
-                         }
-                         return gtk_window_propagate_key_event(GTK_WINDOW(w), reinterpret_cast<GdkEventKey*>(e));
-                     }),
-                     this);
-    g_signal_connect(this->window, "key-release-event",
-                     G_CALLBACK(+[](GtkWidget* w, GdkEvent* e, gpointer) -> gboolean {
-                         return gtk_window_propagate_key_event(GTK_WINDOW(w), reinterpret_cast<GdkEventKey*>(e));
-                     }),
-                     nullptr);
+    // "watch over" all key events
+    auto keyPropagate = +[](GtkWidget* w, GdkEvent* e, gpointer) {
+        return gtk_window_propagate_key_event(GTK_WINDOW(w), (GdkEventKey*)(e));
+    };
+    g_signal_connect(this->window, "key-press-event", G_CALLBACK(keyPropagate), nullptr);
+    g_signal_connect(this->window, "key-release-event", G_CALLBACK(keyPropagate), nullptr);
 
     updateScrollbarSidebarPosition();
 
@@ -190,7 +158,6 @@ void MainWindow::populate(GladeSearchpath* gladeSearchPath) {
     toolbar->populate(gladeSearchPath);
     menubar->populate(gladeSearchPath, this);
 
-    initPdfWorkspace();
     initSersifStudioChrome();
 
     // need to create tool buttons registered in plugins, so they can be added to toolbars
@@ -211,11 +178,8 @@ MainWindow::~MainWindow() {
                                      reinterpret_cast<gpointer*>(&this->sersifActiveTabLabel));
         this->sersifActiveTabLabel = nullptr;
     }
-    this->sersifSelectionBarManager.reset();
-    this->sersif3DOverlayManager.reset();
-    this->sersifExtDetailPanel.reset();
     this->sersifPdfPanel.reset();
-    this->pdfXournal.reset();
+    this->pdfBoard.reset();
     this->pdfScrollHandling.reset();
     this->pdfControl.reset();
 
@@ -228,127 +192,39 @@ MainWindow::~MainWindow() {
     }
 }
 
-struct ThemeProperties {
-    bool dark;
-    bool darkSuffix;
-    std::string rootname;  ///< Name without any putative -dark suffix
-};
-static ThemeProperties getThemeProperties(GtkWidget* w) {
-    xoj::util::OwnedCString name;
-    [[maybe_unused]] bool useEnv = false;
-    // Gtk prioritizes GTK_THEME over GtkSettings content
-    // cf https://gitlab.gnome.org/GNOME/gtk/blob/90d84a2af8b367bd5a5312b3fa3b67563462c0ef/gtk/gtksettings.c#L1567-L1622
-    if (auto* p = g_getenv("GTK_THEME")) {
-        *(name.contentReplacer()) = g_strdup(p);
-        useEnv = true;
-    } else {
-        g_object_get(gtk_widget_get_settings(w), "gtk-theme-name", name.contentReplacer(), nullptr);
-    }
-
-    // Try to figure out if the theme is dark or light
-    // Some themes handle their dark variant via "gtk-application-prefer-dark-theme" while other just append "-dark"
-    const std::regex nameparser("([a-zA-Z0-9_\\.-]+?)([:-][dD]ark)?");
-    std::cmatch sm;
-    std::regex_match(name.get(), sm, nameparser);
-
-    ThemeProperties props;
-    if (sm.size() < 3) {
-        g_warning("Fails to extract theme root name from: \"%s\"", name.get());
-        props.rootname = name.get();
-        props.darkSuffix = false;
-    } else {
-        props.rootname = sm[1];
-        props.darkSuffix = sm[2].length() > 0;
-    }
-    gboolean dark = false;
-
-#ifdef __APPLE__
-    if (!useEnv) {
-        CFStringRef interfaceStyle =
-                (CFStringRef)CFPreferencesCopyAppValue(CFSTR("AppleInterfaceStyle"), kCFPreferencesCurrentApplication);
-        if (interfaceStyle) {
-            char buffer[128];
-            if (CFStringGetCString(interfaceStyle, buffer, sizeof(buffer), kCFStringEncodingUTF8)) {
-                std::string style = buffer;
-                if (auto pos = style.find("Dark"); pos != std::string::npos) {
-                    dark = true;
-                }
-            }
-        }
-    }
-#else
-    g_object_get(gtk_widget_get_settings(w), "gtk-application-prefer-dark-theme", &dark, nullptr);
-#endif
-
-    g_debug("Extracted theme info: Name = %s, rootname = %s, dark = %s", name.get(), props.rootname.c_str(),
-            dark ? "true" : "false");
-
-    props.dark = props.darkSuffix || dark;  // Some themes handle their dark variant via this setting
-
-    return props;
-}
-
 void MainWindow::updateColorscheme() {
     g_signal_handlers_block_by_func(gtk_widget_get_settings(this->window),
                                     reinterpret_cast<gpointer>(G_CALLBACK(themeCallback)), this);
-    auto variant = control->getSettings()->getThemeVariant();
-    if (variant == THEME_VARIANT_USE_SYSTEM) {
-        gtk_settings_reset_property(gtk_widget_get_settings(this->window), "gtk-application-prefer-dark-theme");
-        if (modifiedGtkSettingsTheme) {
-            // Some bug in Gtk makes an infinite loop despite us blocking the signals
-            gtk_settings_reset_property(gtk_widget_get_settings(this->window), "gtk-theme-name");
-            modifiedGtkSettingsTheme = false;
-        }
-    }
-    auto props = getThemeProperties(this->window);
 
-    this->darkMode = (props.dark && variant != THEME_VARIANT_FORCE_LIGHT) || variant == THEME_VARIANT_FORCE_DARK;
+    const std::string sersifTheme = normalizeSersifTheme(control->getSettings()->getSersifTheme());
+    this->darkMode = !isLightSersifTheme(sersifTheme);
 
-    // Set up icons
+    // Unified full-color emoji icon search path (ui/icons)
     {
         const auto uiPath = this->getGladeSearchPath()->getFirstSearchPath();
-        const auto lightColorIcons = (uiPath / "iconsColor-light");
-        const auto darkColorIcons = (uiPath / "iconsColor-dark");
-        const auto lightLucideIcons = (uiPath / "iconsLucide-light");
-        const auto darkLucideIcons = (uiPath / "iconsLucide-dark");
-
-        // icon load order from lowest priority to highest priority
-        std::vector<fs::path> iconLoadOrder = {};
-        const auto chosenTheme = control->getSettings()->getIconTheme();
-        switch (chosenTheme) {
-            case ICON_THEME_COLOR:
-                iconLoadOrder = {darkLucideIcons, lightLucideIcons, darkColorIcons, lightColorIcons};
-                break;
-            case ICON_THEME_LUCIDE:
-                iconLoadOrder = {darkColorIcons, lightColorIcons, darkLucideIcons, lightLucideIcons};
-                break;
-            default:
-                g_message("Unknown icon theme!");
-        }
-
-        const std::string& sersifTheme = control->getSettings()->getSersifTheme();
-        const bool preferLightStrokeIcons = (sersifTheme != "light");
-        if (preferLightStrokeIcons) {
-            for (size_t i = 0; 2 * i + 1 < iconLoadOrder.size(); ++i) {
-                std::swap(iconLoadOrder[2 * i], iconLoadOrder[2 * i + 1]);
-            }
-        }
+        const auto unifiedIcons = (uiPath / "icons");
+        const std::string unifiedIconsStr = char_cast(unifiedIcons.u8string().c_str());
 
         GtkIconTheme* iconTheme = gtk_icon_theme_get_default();
         gchar** existingPaths = nullptr;
         gint existingCount = 0;
         gtk_icon_theme_get_search_path(iconTheme, &existingPaths, &existingCount);
         std::vector<std::string> rebuiltPaths;
-        // Highest priority first when calling gtk_icon_theme_set_search_path
-        for (auto it = iconLoadOrder.rbegin(); it != iconLoadOrder.rend(); ++it) {
-            rebuiltPaths.emplace_back(char_cast(it->u8string().c_str()));
-        }
+        rebuiltPaths.push_back(unifiedIconsStr);
         if (existingPaths) {
+            std::error_code ec;
             for (gint i = 0; i < existingCount; ++i) {
                 std::string p(existingPaths[i]);
-                if (p.find("iconsColor-") == std::string::npos && p.find("iconsLucide-") == std::string::npos) {
-                    rebuiltPaths.emplace_back(std::move(p));
+                if (p.find("iconsLucide-") != std::string::npos) {
+                    continue;
                 }
+                fs::path pFs(std::u8string_view(reinterpret_cast<const char8_t*>(p.data()), p.size()));
+                if (p == unifiedIconsStr ||
+                    (!ec && fs::exists(unifiedIcons, ec) && fs::exists(pFs, ec) &&
+                     fs::equivalent(pFs, unifiedIcons, ec))) {
+                    continue;
+                }
+                rebuiltPaths.emplace_back(std::move(p));
             }
             g_strfreev(existingPaths);
         }
@@ -361,52 +237,39 @@ void MainWindow::updateColorscheme() {
     }
 
     GtkStyleContext* context = gtk_widget_get_style_context(GTK_WIDGET(this->window));
-
     if (this->darkMode) {
         gtk_style_context_add_class(context, "darkMode");
-        g_object_set(gtk_widget_get_settings(this->window), "gtk-application-prefer-dark-theme", true, nullptr);
+        g_object_set(gtk_widget_get_settings(this->window), "gtk-application-prefer-dark-theme", TRUE, nullptr);
     } else {
         gtk_style_context_remove_class(context, "darkMode");
-        g_object_set(gtk_widget_get_settings(this->window), "gtk-application-prefer-dark-theme", false, nullptr);
-        if (props.darkSuffix) {  // The active theme is all dark. Remove the trailing "-dark"
-            g_object_set(gtk_widget_get_settings(this->window), "gtk-theme-name", props.rootname.c_str(), nullptr);
-            modifiedGtkSettingsTheme = true;
-        }
+        g_object_set(gtk_widget_get_settings(this->window), "gtk-application-prefer-dark-theme", FALSE, nullptr);
     }
 
-    {
-        gchar* name = nullptr;
-        g_object_get(gtk_widget_get_settings(this->window), "gtk-theme-name", &name, nullptr);
-        g_debug("Theme name: %s", name);
-        g_debug("Modified in GtkSettings: %s", modifiedGtkSettingsTheme ? "true" : "false");
-        g_free(name);
-        gboolean gtkdark = true;
-        g_object_get(gtk_widget_get_settings(this->window), "gtk-application-prefer-dark-theme", &gtkdark, nullptr);
-        g_debug("Theme variant: %s", gtkdark ? "dark" : "light");
-        g_debug("Icon theme: %s", iconThemeToString(control->getSettings()->getIconTheme()));
-    }
+    g_debug("Sersif theme: %s (%s), icon theme: %s", sersifTheme.c_str(), this->darkMode ? "dark" : "light",
+            iconThemeToString(control->getSettings()->getIconTheme()));
+
     g_signal_handlers_unblock_by_func(gtk_widget_get_settings(this->window), reinterpret_cast<gpointer>(themeCallback),
                                       this);
 }
 
-void MainWindow::initXournalWidget() {
-    winXournal = gtk_scrolled_window_new();
-    gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(winXournal), GTK_POLICY_EXTERNAL, GTK_POLICY_EXTERNAL);
-    gtk_widget_set_visible(gtk_scrolled_window_get_hscrollbar(GTK_SCROLLED_WINDOW(winXournal)), FALSE);
-    gtk_widget_set_visible(gtk_scrolled_window_get_vscrollbar(GTK_SCROLLED_WINDOW(winXournal)), FALSE);
+void MainWindow::initBoardWidget() {
+    winBoard = gtk_scrolled_window_new();
+    gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(winBoard), GTK_POLICY_EXTERNAL, GTK_POLICY_EXTERNAL);
+    gtk_widget_set_visible(gtk_scrolled_window_get_hscrollbar(GTK_SCROLLED_WINDOW(winBoard)), FALSE);
+    gtk_widget_set_visible(gtk_scrolled_window_get_vscrollbar(GTK_SCROLLED_WINDOW(winBoard)), FALSE);
 
     setGtkTouchscreenScrollingForDeviceMapping();
 
-    gtk_box_append(GTK_BOX(get("boxContents")), winXournal);
+    gtk_box_append(GTK_BOX(get("boxContents")), winBoard);
 
-    scrollHandling = std::make_unique<ScrollHandling>(GTK_SCROLLED_WINDOW(winXournal));
+    scrollHandling = std::make_unique<ScrollHandling>(GTK_SCROLLED_WINDOW(winBoard));
 
-    this->xournal = std::make_unique<XournalView>(winXournal, control, scrollHandling.get());
+    this->boardView = std::make_unique<BoardView>(winBoard, control, scrollHandling.get());
 
-    control->getZoomControl()->initZoomHandler(this->window, winXournal, xournal.get(), control);
-    gtk_widget_show_all(winXournal);
+    control->getZoomControl()->initZoomHandler(this->window, winBoard, boardView.get(), control);
+    gtk_widget_show_all(winBoard);
 
-    if (GtkWidget* w = this->xournal->getWidget()) {
+    if (GtkWidget* w = this->boardView->getWidget()) {
         gtk_widget_add_events(w, GDK_ENTER_NOTIFY_MASK | GDK_FOCUS_CHANGE_MASK);
         g_signal_connect(w, "enter-notify-event",
                          G_CALLBACK(+[](GtkWidget*, GdkEventCrossing*, gpointer selfPtr) -> gboolean {
@@ -427,15 +290,19 @@ void MainWindow::initXournalWidget() {
     }
 }
 
+namespace {
+void fitControlToPaneWidth(Control* ctrl);
+}  // namespace
+
 void MainWindow::initPdfWorkspace() {
     if (this->pdfControl) {
         return;
     }
     this->pdfControl = std::make_unique<Control>(this->control, this);
-    this->winPdfXournal = gtk_scrolled_window_new();
-    gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(this->winPdfXournal), GTK_POLICY_EXTERNAL, GTK_POLICY_EXTERNAL);
-    gtk_widget_set_visible(gtk_scrolled_window_get_hscrollbar(GTK_SCROLLED_WINDOW(this->winPdfXournal)), FALSE);
-    gtk_widget_set_visible(gtk_scrolled_window_get_vscrollbar(GTK_SCROLLED_WINDOW(this->winPdfXournal)), FALSE);
+    this->winPdfBoard = gtk_scrolled_window_new();
+    gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(this->winPdfBoard), GTK_POLICY_EXTERNAL, GTK_POLICY_EXTERNAL);
+    gtk_widget_set_visible(gtk_scrolled_window_get_hscrollbar(GTK_SCROLLED_WINDOW(this->winPdfBoard)), FALSE);
+    gtk_widget_set_visible(gtk_scrolled_window_get_vscrollbar(GTK_SCROLLED_WINDOW(this->winPdfBoard)), FALSE);
 
     InputDeviceClass touchscreenClass =
             DeviceListHelper::getSourceMapping(GDK_SOURCE_TOUCHSCREEN, this->control->getSettings());
@@ -444,16 +311,16 @@ void MainWindow::initPdfWorkspace() {
     if (!this->control->getSettings()->getGtkTouchInertialScrollingEnabled()) {
         touchScroll = false;
     }
-    gtk_scrolled_window_set_kinetic_scrolling(GTK_SCROLLED_WINDOW(this->winPdfXournal), touchScroll);
+    gtk_scrolled_window_set_kinetic_scrolling(GTK_SCROLLED_WINDOW(this->winPdfBoard), touchScroll);
 
-    this->pdfScrollHandling = std::make_unique<ScrollHandling>(GTK_SCROLLED_WINDOW(this->winPdfXournal));
-    this->pdfXournal =
-            std::make_unique<XournalView>(this->winPdfXournal, this->pdfControl.get(), this->pdfScrollHandling.get());
-    this->pdfControl->getZoomControl()->initZoomHandler(this->window, this->winPdfXournal, this->pdfXournal.get(),
+    this->pdfScrollHandling = std::make_unique<ScrollHandling>(GTK_SCROLLED_WINDOW(this->winPdfBoard));
+    this->pdfBoard =
+            std::make_unique<BoardView>(this->winPdfBoard, this->pdfControl.get(), this->pdfScrollHandling.get());
+    this->pdfControl->getZoomControl()->initZoomHandler(this->window, this->winPdfBoard, this->pdfBoard.get(),
                                                         this->pdfControl.get());
     this->pdfControl->initSecondaryWindow(this);
 
-    if (GtkWidget* w = this->pdfXournal->getWidget()) {
+    if (GtkWidget* w = this->pdfBoard->getWidget()) {
         gtk_widget_add_events(w, GDK_ENTER_NOTIFY_MASK | GDK_FOCUS_CHANGE_MASK);
         g_signal_connect(w, "enter-notify-event",
                          G_CALLBACK(+[](GtkWidget*, GdkEventCrossing*, gpointer selfPtr) -> gboolean {
@@ -473,7 +340,34 @@ void MainWindow::initPdfWorkspace() {
                          this);
     }
 
-    gtk_widget_show_all(this->winPdfXournal);
+    gtk_widget_show_all(this->winPdfBoard);
+
+    if (!this->sersifPdfPanedWidget) {
+        this->sersifPdfPanedWidget.reset(gtk_paned_new(GTK_ORIENTATION_HORIZONTAL), srb::util::adopt);
+        gtk_widget_set_name(this->sersifPdfPanedWidget.get(), "sersifPdfPaned");
+        gtk_paned_set_wide_handle(GTK_PANED(this->sersifPdfPanedWidget.get()), TRUE);
+        g_signal_connect(this->sersifPdfPanedWidget.get(), "notify::position",
+                         G_CALLBACK(+[](GObject*, GParamSpec*, gpointer selfPtr) {
+                             auto* mw = static_cast<MainWindow*>(selfPtr);
+                             if (!mw || !mw->pdfPanelVisible) {
+                                 return;
+                             }
+                             fitControlToPaneWidth(mw->control);
+                             fitControlToPaneWidth(mw->pdfControl.get());
+                         }),
+                         this);
+    }
+
+    if (!this->sersifPdfPanel) {
+        this->sersifPdfPanel = std::make_unique<SersifPdfDockPanel>(
+                this, this->control, this->pdfControl.get(), this->winPdfBoard, this->pdfBoard.get(), [this]() {
+                    if (this->sersifPdfToggleBtn) {
+                        gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(this->sersifPdfToggleBtn), FALSE);
+                    } else {
+                        this->setPdfPanelVisible(false);
+                    }
+                });
+    }
 }
 
 void MainWindow::setGtkTouchscreenScrollingForDeviceMapping() {
@@ -488,13 +382,13 @@ void MainWindow::setGtkTouchscreenScrollingEnabled(bool enabled) {
     if (!control->getSettings()->getGtkTouchInertialScrollingEnabled()) {
         enabled = false;
     }
-    gtk_scrolled_window_set_kinetic_scrolling(GTK_SCROLLED_WINDOW(winXournal), enabled);
-    if (winPdfXournal) {
-        gtk_scrolled_window_set_kinetic_scrolling(GTK_SCROLLED_WINDOW(winPdfXournal), enabled);
+    gtk_scrolled_window_set_kinetic_scrolling(GTK_SCROLLED_WINDOW(winBoard), enabled);
+    if (winPdfBoard) {
+        gtk_scrolled_window_set_kinetic_scrolling(GTK_SCROLLED_WINDOW(winPdfBoard), enabled);
     }
 }
 
-auto MainWindow::getLayout() const -> Layout* { return this->getXournal()->getLayout(); }
+auto MainWindow::getLayout() const -> Layout* { return this->getBoard()->getLayout(); }
 
 auto cancellable_cancel(GCancellable* cancel) -> bool {
     g_cancellable_cancel(cancel);
@@ -521,7 +415,7 @@ void MainWindow::dragDataRecived(GtkWidget* widget, GdkDragContext* dragContext,
         return;
     }
 
-    xoj::util::GObjectSPtr<GdkPixbuf> image(gtk_selection_data_get_pixbuf(data), xoj::util::adopt);
+    srb::util::GObjectSPtr<GdkPixbuf> image(gtk_selection_data_get_pixbuf(data), srb::util::adopt);
     if (image) {
         win->getActiveControl()->clipboardPasteImage(image.get());
 
@@ -535,9 +429,9 @@ void MainWindow::dragDataRecived(GtkWidget* widget, GdkDragContext* dragContext,
             const char* uri = uris[i];
 
             GCancellable* cancel = g_cancellable_new();
-            auto cancelTimeout = g_timeout_add(3000, xoj::util::wrap_for_once_v<cancellable_cancel>, cancel);
+            auto cancelTimeout = g_timeout_add(3000, srb::util::wrap_for_once_v<cancellable_cancel>, cancel);
 
-            xoj::util::GObjectSPtr<GFile> file(g_file_new_for_uri(uri), xoj::util::adopt);
+            srb::util::GObjectSPtr<GFile> file(g_file_new_for_uri(uri), srb::util::adopt);
             GError* err = nullptr;
             GFileInputStream* in = g_file_read(file.get(), cancel, &err);
             if (g_cancellable_is_cancelled(cancel)) {
@@ -545,8 +439,8 @@ void MainWindow::dragDataRecived(GtkWidget* widget, GdkDragContext* dragContext,
             }
 
             if (err == nullptr) {
-                xoj::util::GObjectSPtr<GdkPixbuf> pixbuf(
-                        gdk_pixbuf_new_from_stream(G_INPUT_STREAM(in), cancel, nullptr), xoj::util::adopt);
+                srb::util::GObjectSPtr<GdkPixbuf> pixbuf(
+                        gdk_pixbuf_new_from_stream(G_INPUT_STREAM(in), cancel, nullptr), srb::util::adopt);
                 if (g_cancellable_is_cancelled(cancel)) {
                     continue;
                 }
@@ -589,8 +483,8 @@ void MainWindow::updateScrollbarSidebarPosition() {
         gtk_widget_set_visible(gtk_scrolled_window_get_hscrollbar(scrolledWindow), FALSE);
         gtk_widget_set_visible(gtk_scrolled_window_get_vscrollbar(scrolledWindow), FALSE);
     };
-    hideCanvasScrollbars(this->winXournal);
-    hideCanvasScrollbars(this->winPdfXournal);
+    hideCanvasScrollbars(this->winBoard);
+    hideCanvasScrollbars(this->winPdfBoard);
 
     // Part 2: update sidebar position
     GtkPaned* paned = GTK_PANED(this->panedContainerWidget.get());
@@ -805,7 +699,7 @@ void MainWindow::updatePanedPosition(int contentWidth) {
             gulong* signal_id = new gulong{};
             *signal_id = g_signal_connect_data(
                     this->panedContainerWidget.get(), "size-allocate",
-                    xoj::util::wrap_for_g_callback_v<invertPanedPosition>, signal_id,
+                    srb::util::wrap_for_g_callback_v<invertPanedPosition>, signal_id,
                     [](gpointer d, GClosure*) { delete reinterpret_cast<gulong*>(d); }, GConnectFlags(0));
         }
     }
@@ -858,22 +752,22 @@ auto MainWindow::setFullscreen(bool enabled) const -> void {
 
 auto MainWindow::isDarkTheme() const -> bool { return this->darkMode; }
 
-auto MainWindow::getXournal() const -> XournalView* {
-    if (this->activeCanvasIsPdf && this->pdfPanelVisible && this->pdfXournal) {
-        return this->pdfXournal.get();
+auto MainWindow::getBoard() const -> BoardView* {
+    if (this->activeCanvasIsPdf && this->pdfPanelVisible && this->pdfBoard) {
+        return this->pdfBoard.get();
     }
-    return this->xournal.get();
+    return this->boardView.get();
 }
 
-auto MainWindow::getBoardXournal() const -> XournalView* { return this->xournal.get(); }
+auto MainWindow::getMainBoard() const -> BoardView* { return this->boardView.get(); }
 
-auto MainWindow::getPdfXournal() const -> XournalView* { return this->pdfXournal.get(); }
+auto MainWindow::getPdfBoard() const -> BoardView* { return this->pdfBoard.get(); }
 
-auto MainWindow::getXournalFor(const Control* ctrl) const -> XournalView* {
+auto MainWindow::getBoardFor(const Control* ctrl) const -> BoardView* {
     if (ctrl && this->pdfControl && ctrl == this->pdfControl.get()) {
-        return this->pdfXournal.get();
+        return this->pdfBoard.get();
     }
-    return this->xournal.get();
+    return this->boardView.get();
 }
 
 auto MainWindow::getActiveControl() const -> Control* {
@@ -884,7 +778,7 @@ auto MainWindow::getActiveControl() const -> Control* {
 }
 
 void MainWindow::setFocusedCanvas(bool isPdf) {
-    bool wantPdf = isPdf && this->pdfPanelVisible && this->pdfControl && this->pdfXournal;
+    bool wantPdf = isPdf && this->pdfPanelVisible && this->pdfControl && this->pdfBoard;
     if (wantPdf == this->activeCanvasIsPdf) {
         return;
     }
@@ -911,11 +805,7 @@ void MainWindow::toolbarSelected(const std::string& id) {
     const auto& toolbars = toolbar->getModel()->getToolbars();
     auto it = std::find_if(toolbars.begin(), toolbars.end(), [&](const auto& d) { return d->getId() == id; });
     if (it == toolbars.end()) {
-        it = std::find_if(toolbars.begin(), toolbars.end(),
-                          [](const auto& d) { return d->getId() == "Sersif Studio Blackboard"; });
-    }
-    if (it == toolbars.end()) {
-        it = std::find_if(toolbars.begin(), toolbars.end(), [](const auto& d) { return d->getId() == "Portrait"; });
+        it = std::find_if(toolbars.begin(), toolbars.end(), [](const auto& d) { return d->getId() == "Sersif Board"; });
     }
     if (it == toolbars.end() && !toolbars.empty()) {
         it = toolbars.begin();
@@ -967,6 +857,24 @@ void MainWindow::reloadToolbars() {
     ToolbarData* d = getSelectedToolbar();
     this->clearToolbar();
     this->toolbarSelected(d);
+    if (this->control) {
+        if (this->toolbar) {
+            this->toolbar->updateColorToolItems(this->control->getPalette());
+            if (this->control->getSettings() &&
+                this->control->getSettings()->getRecolorParameters().recolorizeMainView) {
+                this->toolbar->updateColorToolItemsRecoloring(
+                        this->control->getSettings()->getRecolorParameters().recolor);
+            }
+        }
+        this->control->toolColorChanged();
+        this->control->syncActionDatabaseState();
+        if (auto* xv = this->control->getBoardView()) {
+            xv->forceUpdatePagenumbers();
+        }
+        if (auto* lc = this->control->getLayerController()) {
+            lc->fireRebuildLayerMenu();
+        }
+    }
 }
 
 auto MainWindow::getSelectedToolbar() const -> ToolbarData* { return this->selectedToolbar; }
@@ -1014,11 +922,11 @@ void MainWindow::syncSersifDirtyUiState(bool isDirty) {
 
     if (this->sersifAutosaveStatusLbl && GTK_IS_LABEL(this->sersifAutosaveStatusLbl)) {
         if (isDirty) {
-            gtk_label_set_text(GTK_LABEL(this->sersifAutosaveStatusLbl), "● Modification…");
+            gtk_label_set_text(GTK_LABEL(this->sersifAutosaveStatusLbl), _("● Unsaved…"));
             gtk_widget_remove_css_class(this->sersifAutosaveStatusLbl, "sersif-autosave-saved");
             gtk_widget_add_css_class(this->sersifAutosaveStatusLbl, "sersif-autosave-pending");
         } else {
-            gtk_label_set_text(GTK_LABEL(this->sersifAutosaveStatusLbl), "✓ Auto-save");
+            gtk_label_set_text(GTK_LABEL(this->sersifAutosaveStatusLbl), _("✓ Auto-save"));
             gtk_widget_remove_css_class(this->sersifAutosaveStatusLbl, "sersif-autosave-pending");
             gtk_widget_add_css_class(this->sersifAutosaveStatusLbl, "sersif-autosave-saved");
         }
@@ -1056,43 +964,25 @@ void MainWindow::initSersifStudioChrome() {
 
     GtkWidget* headerBar = gtk_header_bar_new();
     gtk_widget_set_name(headerBar, "sersifHeaderBar");
+#ifdef __APPLE__
+    gtk_header_bar_set_show_close_button(GTK_HEADER_BAR(headerBar), FALSE);
+#else
     gtk_header_bar_set_show_close_button(GTK_HEADER_BAR(headerBar), TRUE);
     gtk_header_bar_set_decoration_layout(GTK_HEADER_BAR(headerBar), ":minimize,maximize,close");
+#endif
     this->sersifHeaderBar = headerBar;
 
-    // Gauche : Logo officiel Sersif Académie + Titre "Sersif Board" + Menu (File, Edit, View, ...)
+    // Left: Dynamic theme-colored rounded-square "S" badge + "Sersif Board" title + Menubar
     GtkWidget* brandLeft = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 8);
     gtk_widget_set_valign(brandLeft, GTK_ALIGN_CENTER);
 
-    GtkWidget* logoWidget = nullptr;
-    if (auto* sp = this->getGladeSearchPath()) {
-        fs::path logoPath = sp->findFile("pixmaps", "ma.sersifacademie.sersifboard.png");
-        if (!logoPath.empty() && fs::exists(logoPath)) {
-            GError* err = nullptr;
-            const int iconPx = 28;
-            const int scaleFactor = std::max(2, gtk_widget_get_scale_factor(headerBar));
-            xoj::util::GObjectSPtr<GdkPixbuf> pb(
-                    gdk_pixbuf_new_from_file_at_scale(
-                            logoPath.string().c_str(), iconPx * scaleFactor, iconPx * scaleFactor, TRUE, &err),
-                    xoj::util::adopt);
-            if (err) {
-                g_error_free(err);
-            }
-            if (pb) {
-                if (cairo_surface_t* surface = gdk_cairo_surface_create_from_pixbuf(pb.get(), scaleFactor, nullptr)) {
-                    logoWidget = gtk_image_new_from_surface(surface);
-                    cairo_surface_destroy(surface);
-                } else {
-                    logoWidget = gtk_image_new_from_pixbuf(pb.get());
-                }
-            }
-        }
-    }
-    if (!logoWidget) {
-        logoWidget = gtk_image_new_from_icon_name("xopp-tool-pencil", GTK_ICON_SIZE_MENU);
-    }
+    GtkWidget* logoWidget = gtk_label_new("S");
     gtk_widget_set_name(logoWidget, "sersifBrandEmblem");
+    gtk_widget_set_size_request(logoWidget, 26, 26);
     gtk_widget_set_valign(logoWidget, GTK_ALIGN_CENTER);
+    gtk_widget_set_halign(logoWidget, GTK_ALIGN_CENTER);
+    gtk_label_set_xalign(GTK_LABEL(logoWidget), 0.5f);
+    gtk_label_set_yalign(GTK_LABEL(logoWidget), 0.5f);
     gtk_box_append(GTK_BOX(brandLeft), logoWidget);
 
     GtkWidget* appTitle = gtk_label_new("Sersif Board");
@@ -1106,9 +996,15 @@ void MainWindow::initSersifStudioChrome() {
         gtk_widget_set_name(this->sersifMenuBar, "sersifTopMenubar");
         gtk_widget_set_valign(this->sersifMenuBar, GTK_ALIGN_CENTER);
         gtk_header_bar_pack_start(GTK_HEADER_BAR(headerBar), this->sersifMenuBar);
+
+        GtkWidget* hdrSep = gtk_separator_new(GTK_ORIENTATION_VERTICAL);
+        gtk_widget_add_css_class(hdrSep, "sersif-hdr-sep");
+        gtk_widget_set_valign(hdrSep, GTK_ALIGN_CENTER);
+        gtk_widget_set_size_request(hdrSep, 1, 20);
+        gtk_header_bar_pack_start(GTK_HEADER_BAR(headerBar), hdrSep);
     }
 
-    // Fusionner la barre supérieure (#tbTop1) directement dans le HeaderBar (réduit l'en-tête à 2 lignes)
+    // Merge top toolbar (#tbTop1) directly into HeaderBar to keep chrome compact
     if (GtkWidget* tbTop1 = get("tbTop1")) {
         if (GtkWidget* oldParent = gtk_widget_get_parent(tbTop1)) {
             g_object_ref(tbTop1);
@@ -1135,51 +1031,57 @@ void MainWindow::initSersifStudioChrome() {
     gtk_header_bar_set_title(GTK_HEADER_BAR(headerBar), "");
     gtk_header_bar_set_custom_title(GTK_HEADER_BAR(headerBar), emptyTitleBox);
 
-    // Droite : Paramètres Studio + Exporter PDF + Bouton Sersif AI (sans titre document encombrant)
+    // Right: Settings + Export PDF + Side-by-side PDF dock + Region snip tool
     GtkWidget* btnSettings = gtk_button_new();
     gtk_button_set_image(GTK_BUTTON(btnSettings),
                          gtk_image_new_from_icon_name("sersif-settings", GTK_ICON_SIZE_LARGE_TOOLBAR));
     gtk_button_set_always_show_image(GTK_BUTTON(btnSettings), TRUE);
     gtk_widget_set_can_focus(btnSettings, false);
-    gtk_widget_set_tooltip_text(btnSettings, "Paramètres & Thèmes Sersif Studio");
+    gtk_widget_set_tooltip_text(btnSettings, _("Sersif Studio Settings & Themes"));
     gtk_widget_add_css_class(btnSettings, "sersif-hdr-gear-btn");
     g_signal_connect_swapped(btnSettings, "clicked",
                              G_CALLBACK(+[](MainWindow* mw) { mw->showSersifSettingsModal(); }), this);
     gtk_header_bar_pack_end(GTK_HEADER_BAR(headerBar), btnSettings);
 
-    GtkWidget* btnExport = gtk_button_new_with_label("Exporter PDF");
+    GtkWidget* btnExport = gtk_button_new_with_label(_("Export PDF"));
     gtk_widget_set_can_focus(btnExport, false);
-    gtk_widget_set_tooltip_text(btnExport, "Exporter le document actif (Tableau ou PDF) en PDF");
+    gtk_widget_set_tooltip_text(btnExport, _("Export active document to PDF"));
     gtk_actionable_set_action_name(GTK_ACTIONABLE(btnExport), "win.export-as-pdf");
     gtk_widget_add_css_class(btnExport, "sersif-brand-cta");
     gtk_header_bar_pack_end(GTK_HEADER_BAR(headerBar), btnExport);
 
-    this->sersifPdfToggleBtn = gtk_toggle_button_new_with_label("📄 PDF");
+    this->sersifPdfToggleBtn = gtk_toggle_button_new_with_label("PDF");
+    GtkWidget* pdfToggleIcon = gtk_image_new_from_icon_name("sersif-pdf-doc", GTK_ICON_SIZE_MENU);
+    gtk_image_set_pixel_size(GTK_IMAGE(pdfToggleIcon), 16);
+    gtk_button_set_image(GTK_BUTTON(this->sersifPdfToggleBtn), pdfToggleIcon);
+    gtk_button_set_always_show_image(GTK_BUTTON(this->sersifPdfToggleBtn), TRUE);
     gtk_widget_set_can_focus(this->sersifPdfToggleBtn, false);
-    gtk_widget_set_tooltip_text(this->sersifPdfToggleBtn,
-                                "Ouvrir / annoter un document PDF côte-à-côte (redimensionnable)");
+    gtk_widget_set_tooltip_text(this->sersifPdfToggleBtn, _("Open or annotate a PDF side-by-side"));
     gtk_widget_add_css_class(this->sersifPdfToggleBtn, "sersif-pdf-toggle-btn");
     gtk_header_bar_pack_end(GTK_HEADER_BAR(headerBar), this->sersifPdfToggleBtn);
 
     // Unified region capture button placed neatly in HeaderBar beside PDF (away from Pen tool)
     this->sersifCaptureBtn = gtk_toggle_button_new();
-    GtkWidget* capIcon = gtk_image_new_from_icon_name("edit-cut-symbolic", GTK_ICON_SIZE_MENU);
+    GtkWidget* capIcon = gtk_image_new_from_icon_name("sersif-cut", GTK_ICON_SIZE_MENU);
     gtk_image_set_pixel_size(GTK_IMAGE(capIcon), 16);
     gtk_button_set_image(GTK_BUTTON(this->sersifCaptureBtn), capIcon);
     gtk_button_set_always_show_image(GTK_BUTTON(this->sersifCaptureBtn), TRUE);
     gtk_widget_set_can_focus(this->sersifCaptureBtn, FALSE);
     gtk_widget_add_css_class(this->sersifCaptureBtn, "sersif-pdf-toggle-btn");
     gtk_widget_add_css_class(this->sersifCaptureBtn, "sersif-capture-tool-btn");
-    gtk_widget_set_tooltip_text(this->sersifCaptureBtn, "Découper et déplacer une zone (Tableau ↔ PDF)");
+    gtk_widget_set_tooltip_text(this->sersifCaptureBtn, _("Snip and move region (Board ↔ PDF)"));
     g_signal_connect(this->sersifCaptureBtn, "toggled",
                      G_CALLBACK(+[](GtkToggleButton* b, gpointer selfPtr) {
                          auto* mw = static_cast<MainWindow*>(selfPtr);
-                         if (!mw || mw->sersifSyncingCaptureBtn || !mw->sersifPdfPanel) {
+                         if (!mw || mw->sersifSyncingCaptureBtn) {
                              return;
                          }
                          if (gtk_toggle_button_get_active(b)) {
-                             mw->sersifPdfPanel->startUnifiedCapture();
-                         } else {
+                             mw->initPdfWorkspace();
+                             if (mw->sersifPdfPanel) {
+                                 mw->sersifPdfPanel->startUnifiedCapture();
+                             }
+                         } else if (mw->sersifPdfPanel) {
                              mw->sersifPdfPanel->cancelActiveCrop();
                          }
                      }),
@@ -1188,7 +1090,7 @@ void MainWindow::initSersifStudioChrome() {
 
     this->sersifDocLabel = nullptr;
 
-    // Envelopper #tbTop2 dans une rangée horizontale pour loger le dock Plein Écran (visible uniquement en mode F11)
+    // Wrap #tbTop2 in a horizontal row to house the Fullscreen dock (visible only in F11 mode)
     if (GtkWidget* tbTop2 = get("tbTop2")) {
         if (GtkWidget* tbParent = gtk_widget_get_parent(tbTop2)) {
             gint tbPos = 1;
@@ -1200,6 +1102,8 @@ void MainWindow::initSersifStudioChrome() {
 
             g_object_ref(tbTop2);
             gtk_container_remove(GTK_CONTAINER(tbParent), tbTop2);
+            gtk_toolbar_set_icon_size(GTK_TOOLBAR(tbTop2), GTK_ICON_SIZE_LARGE_TOOLBAR);
+            gtk_toolbar_set_show_arrow(GTK_TOOLBAR(tbTop2), TRUE);
             gtk_widget_set_hexpand(tbTop2, TRUE);
             gtk_box_pack_start(GTK_BOX(top2Row), tbTop2, TRUE, TRUE, 0);
             g_object_unref(tbTop2);
@@ -1230,13 +1134,11 @@ void MainWindow::initSersifStudioChrome() {
                 gtk_box_pack_start(GTK_BOX(fsDock), sep, FALSE, FALSE, 2);
             };
 
-            addFsActionBtn("xopp-document-save", _("Save"), Action::SAVE);
-            addFsActionBtn("xopp-edit-undo", _("Undo"), Action::UNDO);
-            addFsActionBtn("xopp-edit-redo", _("Redo"), Action::REDO);
+            addFsActionBtn("srb-document-save", _("Save"), Action::SAVE);
+            addFsActionBtn("srb-edit-undo", _("Undo"), Action::UNDO);
+            addFsActionBtn("srb-edit-redo", _("Redo"), Action::REDO);
             addFsSep();
-            addFsActionBtn("xopp-page-add", _("Insert Page After"), Action::NEW_PAGE_AFTER);
-            addFsActionBtn("xopp-page-delete", _("Delete Page"), Action::DELETE_PAGE);
-            addFsActionBtn("xopp-document-export-pdf", _("Export as PDF"), Action::EXPORT_AS_PDF);
+            addFsActionBtn("srb-document-export-pdf", _("Export as PDF"), Action::EXPORT_AS_PDF);
             addFsSep();
 
             GtkWidget* fsSettingsBtn = gtk_button_new();
@@ -1245,16 +1147,21 @@ void MainWindow::initSersifStudioChrome() {
             gtk_button_set_image(GTK_BUTTON(fsSettingsBtn), fsGearImg);
             gtk_button_set_always_show_image(GTK_BUTTON(fsSettingsBtn), TRUE);
             gtk_widget_set_can_focus(fsSettingsBtn, FALSE);
-            gtk_widget_set_tooltip_text(fsSettingsBtn, "Paramètres & Thèmes Sersif Studio");
+            gtk_widget_set_tooltip_text(fsSettingsBtn, _("Sersif Studio Settings & Themes"));
             gtk_widget_add_css_class(fsSettingsBtn, "sersif-fs-btn");
             g_signal_connect_swapped(fsSettingsBtn, "clicked",
                                      G_CALLBACK(+[](MainWindow* mw) { mw->showSersifSettingsModal(); }), this);
             gtk_widget_show(fsSettingsBtn);
             gtk_box_pack_start(GTK_BOX(fsDock), fsSettingsBtn, FALSE, FALSE, 0);
 
-            GtkWidget* fsPdfBtn = gtk_toggle_button_new_with_label("📄 PDF");
+            GtkWidget* fsPdfBtn = gtk_toggle_button_new_with_label("PDF");
+            GtkWidget* fsPdfIcon = gtk_image_new_from_icon_name("sersif-pdf-doc", GTK_ICON_SIZE_MENU);
+            gtk_image_set_pixel_size(GTK_IMAGE(fsPdfIcon), 16);
+            gtk_widget_show(fsPdfIcon);
+            gtk_button_set_image(GTK_BUTTON(fsPdfBtn), fsPdfIcon);
+            gtk_button_set_always_show_image(GTK_BUTTON(fsPdfBtn), TRUE);
             gtk_widget_set_can_focus(fsPdfBtn, FALSE);
-            gtk_widget_set_tooltip_text(fsPdfBtn, "Ouvrir / annoter un document PDF côte-à-côte");
+            gtk_widget_set_tooltip_text(fsPdfBtn, _("Open or annotate a PDF side-by-side"));
             gtk_widget_add_css_class(fsPdfBtn, "sersif-pdf-toggle-btn");
             gtk_widget_show(fsPdfBtn);
             gtk_box_pack_start(GTK_BOX(fsDock), fsPdfBtn, FALSE, FALSE, 0);
@@ -1268,8 +1175,8 @@ void MainWindow::initSersifStudioChrome() {
                              }),
                              this);
 
-            GtkWidget* fsExitBtn = gtk_button_new_with_label("Quitter");
-            GtkWidget* fsExitImg = gtk_image_new_from_icon_name("xopp-fullscreen", GTK_ICON_SIZE_MENU);
+            GtkWidget* fsExitBtn = gtk_button_new_with_label(_("Exit"));
+            GtkWidget* fsExitImg = gtk_image_new_from_icon_name("srb-fullscreen", GTK_ICON_SIZE_MENU);
             gtk_widget_show(fsExitImg);
             gtk_button_set_image(GTK_BUTTON(fsExitBtn), fsExitImg);
             gtk_button_set_always_show_image(GTK_BUTTON(fsExitBtn), TRUE);
@@ -1306,7 +1213,7 @@ void MainWindow::initSersifStudioChrome() {
             GtkWidget* newTabBtn = gtk_button_new_with_label("+");
             gtk_widget_set_can_focus(newTabBtn, FALSE);
             gtk_widget_add_css_class(newTabBtn, "sersif-proj-tab-add");
-            gtk_widget_set_tooltip_text(newTabBtn, "Nouvel onglet / projet (Ctrl+N)");
+            gtk_widget_set_tooltip_text(newTabBtn, _("New tab / board (Ctrl+N)"));
             g_signal_connect_swapped(newTabBtn, "clicked",
                                      G_CALLBACK(+[](MainWindow* mw) {
                                          if (mw && mw->control) {
@@ -1316,9 +1223,9 @@ void MainWindow::initSersifStudioChrome() {
                                      this);
             gtk_box_pack_start(GTK_BOX(projBar), newTabBtn, FALSE, FALSE, 0);
 
-            GtkWidget* autoPill = gtk_label_new("✓ Auto-save");
+            GtkWidget* autoPill = gtk_label_new(_("✓ Auto-save"));
             gtk_widget_add_css_class(autoPill, "sersif-autosave-pill");
-            gtk_widget_set_tooltip_text(autoPill, "Sauvegarde automatique active (toutes les 12 s & à la fermeture)");
+            gtk_widget_set_tooltip_text(autoPill, _("Autosave active (every 12 s & on close)"));
             this->sersifAutosaveStatusLbl = autoPill;
             gtk_box_pack_end(GTK_BOX(projBar), autoPill, FALSE, FALSE, 0);
 
@@ -1344,29 +1251,6 @@ void MainWindow::initSersifStudioChrome() {
                      }),
                      this);
 
-    this->sersifPdfPanedWidget.reset(gtk_paned_new(GTK_ORIENTATION_HORIZONTAL), xoj::util::adopt);
-    gtk_widget_set_name(this->sersifPdfPanedWidget.get(), "sersifPdfPaned");
-    gtk_paned_set_wide_handle(GTK_PANED(this->sersifPdfPanedWidget.get()), TRUE);
-    g_signal_connect(this->sersifPdfPanedWidget.get(), "notify::position",
-                     G_CALLBACK(+[](GObject*, GParamSpec*, gpointer selfPtr) {
-                         auto* mw = static_cast<MainWindow*>(selfPtr);
-                         if (!mw || !mw->pdfPanelVisible) {
-                             return;
-                         }
-                         fitControlToPaneWidth(mw->control);
-                         fitControlToPaneWidth(mw->pdfControl.get());
-                     }),
-                     this);
-
-    this->sersifPdfPanel = std::make_unique<SersifPdfDockPanel>(
-            this, this->control, this->pdfControl.get(), this->winPdfXournal, this->pdfXournal.get(), [this]() {
-                if (this->sersifPdfToggleBtn) {
-                    gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(this->sersifPdfToggleBtn), FALSE);
-                } else {
-                    this->setPdfPanelVisible(false);
-                }
-            });
-
     g_signal_connect(this->sersifPdfToggleBtn, "toggled",
                      G_CALLBACK(+[](GtkToggleButton* btn, gpointer selfPtr) {
                          if (auto* mw = static_cast<MainWindow*>(selfPtr)) {
@@ -1376,8 +1260,15 @@ void MainWindow::initSersifStudioChrome() {
                      this);
 
     gtk_widget_show_all(headerBar);
+#ifdef __APPLE__
+    if (GtkWidget* mainBox = get("mainBox")) {
+        gtk_box_pack_start(GTK_BOX(mainBox), headerBar, FALSE, FALSE, 0);
+        gtk_box_reorder_child(GTK_BOX(mainBox), headerBar, 0);
+    }
+#else
     gtk_window_set_titlebar(GTK_WINDOW(this->window), headerBar);
     gtk_application_window_set_show_menubar(GTK_APPLICATION_WINDOW(this->window), FALSE);
+#endif
 
     // VS Code Left Activity Bar docked cleanly outside #sersifSidebarRevealer so it stays always accessible
     if (this->control && this->control->getSidebar() && this->boxContainerWidget) {
@@ -1392,7 +1283,7 @@ void MainWindow::initSersifStudioChrome() {
         }
     }
 
-    // Tiroir latéral fluide (#sersifSidebarRevealer)
+    // Smooth sidebar revealer (#sersifSidebarRevealer)
     if (!this->sersifSidebarRevealer && this->sidebarWidget && this->panedContainerWidget) {
         GtkPaned* paned = GTK_PANED(this->panedContainerWidget.get());
         GtkWidget* sidebar = this->sidebarWidget.get();
@@ -1435,18 +1326,18 @@ void MainWindow::initSersifStudioChrome() {
     }
 
     // Wrap main canvas in GtkOverlay (#sersifCanvasOverlay) for region capture tool (without drawer arrow button)
-    if (this->winXournal && this->mainContentWidget) {
-        if (GtkWidget* boxParent = gtk_widget_get_parent(this->winXournal);
+    if (this->winBoard && this->mainContentWidget) {
+        if (GtkWidget* boxParent = gtk_widget_get_parent(this->winBoard);
             boxParent && !GTK_IS_OVERLAY(boxParent)) {
             GtkWidget* overlay = gtk_overlay_new();
             gtk_widget_set_name(overlay, "sersifCanvasOverlay");
             gtk_widget_set_hexpand(overlay, TRUE);
             gtk_widget_set_vexpand(overlay, TRUE);
 
-            g_object_ref(this->winXournal);
-            gtk_container_remove(GTK_CONTAINER(boxParent), this->winXournal);
-            gtk_container_add(GTK_CONTAINER(overlay), this->winXournal);
-            g_object_unref(this->winXournal);
+            g_object_ref(this->winBoard);
+            gtk_container_remove(GTK_CONTAINER(boxParent), this->winBoard);
+            gtk_container_add(GTK_CONTAINER(overlay), this->winBoard);
+            g_object_unref(this->winBoard);
 
             gtk_box_pack_start(GTK_BOX(boxParent), overlay, TRUE, TRUE, 0);
             gtk_widget_show_all(overlay);
@@ -1456,62 +1347,118 @@ void MainWindow::initSersifStudioChrome() {
         }
     }
 
-    if (this->sersifCanvasOverlay) {
-        this->sersif3DOverlayManager = std::make_unique<Sersif3DOverlayManager>(this, this->control);
-        this->sersifSelectionBarManager = std::make_unique<SersifSelectionBarManager>(this, this->control);
-    }
-
     applySersifTheme(this->control->getSettings()->getSersifTheme(), false);
 }
+
+namespace {
+struct SersifThemePalette {
+    const char* id;
+    const char* bg;
+    const char* headerBg;
+    const char* surface;
+    const char* surfaceAlt;
+    const char* pillWell;
+    const char* border;
+    const char* text;
+    const char* mutedText;
+    const char* accent;
+    const char* accentHover;
+    const char* accentText;
+    const char* activeToolBg;
+    const char* activeToolBorder;
+    const char* activeRingOuter;
+    const char* activeRingInner;
+    const char* badgeBg;
+    const char* hoverBg;
+    const char* inputBg;
+    const char* menuHoverBg;
+    const char* menuHoverText;
+    const char* switchOff;
+    const char* canvasSurroundBgCss;
+    uint32_t canvasSurroundBgHex;
+    uint32_t selectionBorderHex;
+    bool isLight;
+};
+
+const SersifThemePalette& getSersifThemePalette(const std::string& rawThemeId) {
+    static constexpr SersifThemePalette PALETTE_ECLIPSE{
+            "eclipse",  "#141C29", "#151F2B", "#182231", "#111824", "#0F1622", "#2A374B", "#F1F5F9", "#94A3B8",
+            "#0189F9",  "#249CFF", "#FFFFFF", "#0082FE", "#38BDF8", "#FFFFFF", "#0189F9", "#0E8BF4", "#243144",
+            "#101722",  "#0B4B82", "#FFFFFF", "#334155", "#141C29", 0x141C29U, 0x0189F9U, false};
+    static constexpr SersifThemePalette PALETTE_LIGHT{
+            "light",    "#F5F8FD", "#FAFBFD", "#FFFFFF", "#EEF4FB", "#E8F0FA", "#D3DFEC", "#1E293B", "#64748B",
+            "#038AFF",  "#0073DC", "#FFFFFF", "#D7EEFE", "#038AFF", "#038AFF", "#FFFFFF", "#038AFF", "#E3EDF8",
+            "#FFFFFF",  "#DCECFB", "#005EA8", "#CBD5E1", "#EEF4FB", 0xEEF4FBU, 0x038AFFU, true};
+    static constexpr SersifThemePalette PALETTE_OCEAN{
+            "ocean",    "#023F6B", "#024570", "#044C7A", "#01355A", "#013152", "#1B6799", "#F8FAFC", "#BAE6FD",
+            "#0098F8",  "#22ADFF", "#FFFFFF", "#008EFE", "#56C2FF", "#FFFFFF", "#0098F8", "#0F8BD3", "#0B5B8F",
+            "#013254",  "#0078C8", "#FFFFFF", "#1D6799", "#02375E", 0x02375EU, 0x0098F8U, false};
+    static constexpr SersifThemePalette PALETTE_FOREST{
+            "forest",   "#003A21", "#034D2A", "#064E2D", "#02321C", "#012B18", "#186B45", "#F0FDF4", "#A7F3D0",
+            "#04AF49",  "#16C95E", "#FFFFFF", "#08BC58", "#34D399", "#FFFFFF", "#04AF49", "#10B954", "#0D613B",
+            "#012F1A",  "#058A3D", "#FFFFFF", "#1E6B47", "#02321C", 0x02321CU, 0x04AF49U, false};
+    static constexpr SersifThemePalette PALETTE_SAND{
+            "sand",     "#FAF0E4", "#FDF3E9", "#FFF7EE", "#F4E7D7", "#EFE0CE", "#DCC5AC", "#3B2412", "#7C5E44",
+            "#A1642D",  "#B87639", "#FFFFFF", "#F5D6AC", "#A1642D", "#78350F", "#FFFFFF", "#A1642D", "#EFE0CE",
+            "#FFFFFF",  "#F3DEC5", "#3B2412", "#D5BD9F", "#F4E7D7", 0xF4E7D7U, 0xA1642DU, true};
+    static constexpr SersifThemePalette PALETTE_LAVENDER{
+            "lavender", "#EDE5FD", "#EEE4FC", "#F5EEFF", "#E4D7FB", "#DFCFF9", "#C7B1EE", "#2E1A47", "#6D5494",
+            "#7856E0",  "#8A6AE8", "#FFFFFF", "#D8B4FE", "#7856E0", "#5B21B6", "#FFFFFF", "#7856E0", "#E1D1FA",
+            "#FFFFFF",  "#DDD0FA", "#4C1D95", "#C7B1EE", "#E5D9FB", 0xE5D9FBU, 0x7856E0U, true};
+
+    const std::string id = normalizeSersifTheme(rawThemeId);
+    if (id == "light") {
+        return PALETTE_LIGHT;
+    }
+    if (id == "ocean") {
+        return PALETTE_OCEAN;
+    }
+    if (id == "forest") {
+        return PALETTE_FOREST;
+    }
+    if (id == "sand") {
+        return PALETTE_SAND;
+    }
+    if (id == "lavender") {
+        return PALETTE_LAVENDER;
+    }
+    return PALETTE_ECLIPSE;
+}
+}  // namespace
 
 void MainWindow::applySersifTheme(const std::string& rawThemeId, bool updateCanvasBg) {
     if (!this->window || !this->control) {
         return;
     }
-    const std::string themeId =
-            (rawThemeId == "cyan" || rawThemeId == "violet" || rawThemeId == "gold" || rawThemeId == "light" ||
-             rawThemeId == "dark" || rawThemeId == "crimson") ?
-                    rawThemeId :
-                    std::string("crimson");
+    const std::string themeId = normalizeSersifTheme(rawThemeId);
+    const auto& pal = getSersifThemePalette(themeId);
 
     Settings* settings = this->control->getSettings();
     settings->setSersifTheme(themeId);
 
     GtkStyleContext* ctx = gtk_widget_get_style_context(GTK_WIDGET(this->window));
-    for (const char* cls: {"sersif-theme-crimson", "sersif-theme-cyan", "sersif-theme-violet", "sersif-theme-gold",
-                           "sersif-theme-light", "sersif-theme-dark"}) {
+    for (const char* cls: {"sersif-theme-eclipse", "sersif-theme-light", "sersif-theme-ocean", "sersif-theme-forest",
+                           "sersif-theme-sand", "sersif-theme-lavender", "sersif-theme-dark", "sersif-is-dark",
+                           "sersif-is-light"}) {
         gtk_style_context_remove_class(ctx, cls);
     }
     gtk_style_context_add_class(ctx, ("sersif-theme-" + themeId).c_str());
+    gtk_style_context_add_class(ctx, pal.isLight ? "sersif-is-light" : "sersif-is-dark");
 
-    Color bgCol{0x22050eU};
-    Color selCol{0xbe123cU};
-    if (themeId == "cyan") {
-        bgCol = Color{0x031820U};
-        selCol = Color{0x0891b2U};
-    } else if (themeId == "violet") {
-        bgCol = Color{0x140529U};
-        selCol = Color{0x7c3aedU};
-    } else if (themeId == "gold") {
-        bgCol = Color{0x180d03U};
-        selCol = Color{0xd97706U};
-    } else if (themeId == "light") {
-        bgCol = Color{0xeef1f5U};
-        selCol = Color{0x2563ebU};
-    } else if (themeId == "dark") {
-        bgCol = Color{0x0d1117U};
-        selCol = Color{0x38bdf8U};
-    }
+    const Color bgCol{pal.canvasSurroundBgHex};
+    const Color selCol{pal.selectionBorderHex};
 
     auto isThemeDefaultBg = [](uint32_t c) {
         const uint32_t rgb = c & 0x00FFFFFFU;
         return rgb == 0x22050eU || rgb == 0x031820U || rgb == 0x140529U || rgb == 0x180d03U || rgb == 0xeef1f5U ||
-               rgb == 0x0d1117U;
+               rgb == 0x0d1117U || rgb == 0x1e1e1eU || rgb == 0xf3f3f3U || rgb == 0x141C29U || rgb == 0xEEF4FBU ||
+               rgb == 0x02375EU || rgb == 0x02321CU || rgb == 0xF4E7D7U || rgb == 0xE5D9FBU;
     };
     auto isThemeDefaultBorder = [](uint32_t c) {
         const uint32_t rgb = c & 0x00FFFFFFU;
         return rgb == 0xbe123cU || rgb == 0x0891b2U || rgb == 0x7c3aedU || rgb == 0xd97706U || rgb == 0x2563ebU ||
-               rgb == 0x38bdf8U || rgb == 0xFF0000U;
+               rgb == 0x38bdf8U || rgb == 0x007accU || rgb == 0xFF0000U || rgb == 0x0189F9U || rgb == 0x038AFFU ||
+               rgb == 0x0098F8U || rgb == 0x04AF49U || rgb == 0xA1642DU || rgb == 0x7856E0U;
     };
 
     if (updateCanvasBg) {
@@ -1519,11 +1466,14 @@ void MainWindow::applySersifTheme(const std::string& rawThemeId, bool updateCanv
         settings->setBorderColor(selCol);
         updateColorscheme();
         reloadToolbars();
-        if (this->winXournal) {
-            gtk_widget_queue_draw(this->winXournal);
+        if (this->control->getSidebar()) {
+            this->control->getSidebar()->layout();
         }
-        if (this->winPdfXournal) {
-            gtk_widget_queue_draw(this->winPdfXournal);
+        if (this->winBoard) {
+            gtk_widget_queue_draw(this->winBoard);
+        }
+        if (this->winPdfBoard) {
+            gtk_widget_queue_draw(this->winPdfBoard);
         }
         gtk_widget_queue_draw(this->window);
     } else {
@@ -1533,224 +1483,555 @@ void MainWindow::applySersifTheme(const std::string& rawThemeId, bool updateCanv
         if (isThemeDefaultBorder(uint32_t(settings->getBorderColor()))) {
             settings->setBorderColor(selCol);
         }
+        updateColorscheme();
     }
 
     applySersifGlobalThemeCss(themeId);
 }
 
-void MainWindow::applySersifGlobalThemeCss(const std::string& themeId) {
-    struct Palette {
-        const char* surface;
-        const char* surfaceAlt;
-        const char* headerBg;
-        const char* border;
-        const char* textPrimary;
-        const char* textMuted;
-        const char* accent;
-        const char* accentHover;
-        const char* linkCol;
-        const char* btnBg;
-        const char* hoverBg;
-        const char* inputBg;
-        const char* menuBg;
-        const char* menuText;
-        const char* menuAccel;
-        const char* menuHoverBg;
-        const char* menuHoverText;
-        const char* menuDisabled;
-        const char* tooltipBg;
-        const char* tooltipText;
-        const char* checkUnchecked;
-        const char* switchOff;
-    };
-
-    Palette p{};
-    if (themeId == "cyan") {
-        p = {"#051d27", "#03141b", "#072836", "rgba(34, 211, 238, 0.24)", "#ecfeff", "#67e8f9",
-             "#0891b2", "#06b6d4", "#22d3ee", "#093040", "rgba(6, 182, 212, 0.22)", "#031218",
-             "#062430", "#ecfeff", "#67e8f9", "rgba(8, 145, 178, 0.36)", "#ffffff", "#4b7b8a",
-             "#041821", "#ecfeff", "#093040", "rgba(255, 255, 255, 0.16)"};
-    } else if (themeId == "violet") {
-        p = {"#17092b", "#100520", "#220d3f", "rgba(192, 132, 252, 0.24)", "#faf5ff", "#d8b4fe",
-             "#7c3aed", "#8b5cf6", "#c084fc", "#28104a", "rgba(139, 92, 246, 0.24)", "#0d0419",
-             "#1d0b36", "#faf5ff", "#c4b5fd", "rgba(124, 58, 237, 0.36)", "#ffffff", "#6d5b8a",
-             "#120624", "#faf5ff", "#28104a", "rgba(255, 255, 255, 0.16)"};
-    } else if (themeId == "gold") {
-        p = {"#1b1005", "#120a03", "#291807", "rgba(251, 191, 36, 0.24)", "#fffbeb", "#fcd34d",
-             "#d97706", "#f59e0b", "#fbbf24", "#321e08", "rgba(217, 119, 6, 0.24)", "#100902",
-             "#221406", "#fffbeb", "#fcd34d", "rgba(217, 119, 6, 0.34)", "#ffffff", "#856d47",
-             "#160c04", "#fffbeb", "#321e08", "rgba(255, 255, 255, 0.16)"};
-    } else if (themeId == "light") {
-        p = {"#f8fafc", "#f1f5f9", "#ffffff", "#cbd5e1", "#0f172a", "#64748b",
-             "#2563eb", "#1d4ed8", "#2563eb", "#ffffff", "#eff6ff", "#ffffff",
-             "#ffffff", "#0f172a", "#64748b", "#eff6ff", "#1d4ed8", "#94a3b8",
-             "#0f172a", "#f8fafc", "#ffffff", "#cbd5e1"};
-    } else if (themeId == "dark") {
-        p = {"#161b22", "#0d1117", "#0d1117", "rgba(148, 163, 184, 0.22)", "#f8fafc", "#94a3b8",
-             "#0284c7", "#38bdf8", "#38bdf8", "#21262d", "rgba(56, 189, 248, 0.18)", "#0d1117",
-             "#161b22", "#f8fafc", "#94a3b8", "rgba(56, 189, 248, 0.20)", "#ffffff", "#64748b",
-             "#0d1117", "#f8fafc", "#0d1117", "rgba(255, 255, 255, 0.18)"};
-    } else {
-        // crimson ("Sang de Gazelle")
-        p = {"#1d060e", "#14040a", "#2a0814", "rgba(251, 113, 133, 0.24)", "#fff1f2", "#fda4af",
-             "#e11d48", "#f43f5e", "#fb7185", "#330a18", "rgba(225, 29, 72, 0.24)", "#120308",
-             "#230711", "#fff1f2", "#fda4af", "rgba(225, 29, 72, 0.34)", "#ffffff", "#8f5b69",
-             "#18040b", "#fff1f2", "#330a18", "rgba(255, 255, 255, 0.16)"};
-    }
+void MainWindow::applySersifGlobalThemeCss(const std::string& rawThemeId) {
+    const auto& p = getSersifThemePalette(rawThemeId);
+    const char* wellBorder = p.isLight ? "rgba(15, 23, 42, 0.12)" : "rgba(255, 255, 255, 0.13)";
+    const char* colorHoverBg = p.isLight ? "rgba(15, 23, 42, 0.06)" : "rgba(255, 255, 255, 0.08)";
+    const std::string ringShadow = p.isLight ?
+                                           "0 0 0 2px #FFFFFF, 0 2px 5px rgba(15, 23, 42, 0.18)" :
+                                           (std::string("0 0 0 2px ") + p.accent);
 
     std::string css;
-    css.reserve(4096);
-    css += std::string("menu, contextmenu, popover.menu { background-color: ") + p.menuBg +
-           "; background-image: none; border: 1px solid " + p.border +
-           "; border-radius: 12px; padding: 6px; }\n";
-    css += std::string("menu menuitem, popover.menu modelbutton { color: ") + p.menuText +
-           "; background-color: transparent; background-image: none; border-radius: 8px; padding: 6px 12px; }\n";
-    css += std::string("menu menuitem label, menu menuitem arrow, menu menuitem image, popover.menu modelbutton label { color: ") +
-           p.menuText + "; }\n";
-    css += std::string("menu menuitem accelerator { color: ") + p.menuAccel + "; font-size: 11.5px; }\n";
-    css += std::string("menu menuitem:hover, popover.menu modelbutton:hover { background-color: ") + p.menuHoverBg +
-           "; background-image: none; color: " + p.menuHoverText + "; }\n";
-    css += std::string("menu menuitem:hover label, menu menuitem:hover arrow, menu menuitem:hover image, menu menuitem:hover accelerator, popover.menu modelbutton:hover label { color: ") +
-           p.menuHoverText + "; }\n";
-    css += std::string("menu menuitem:disabled label, menu menuitem:disabled accelerator, popover.menu modelbutton:disabled label { color: ") +
-           p.menuDisabled + "; }\n";
-    css += std::string("menu separator, popover.menu separator { background-color: ") + p.border +
-           "; margin: 5px 8px; min-height: 1px; }\n";
-    css += std::string("menu menuitem check:checked, menu menuitem radio:checked { color: ") + p.accent + "; }\n";
+    css.reserve(16384);
 
-    css += std::string("tooltip, tooltip.background { background-color: ") + p.tooltipBg +
-           "; background-image: none; color: " + p.tooltipText + "; border: 1px solid " + p.border +
-           "; border-radius: 9px; padding: 5px 10px; }\n";
-    css += std::string("tooltip label { color: ") + p.tooltipText + "; font-size: 12px; }\n";
+    // 1. Base & Statusbar
+    css += std::string("window#mainWindow, #mainBox, #mainContainerBox, #mainContentContainer, #statusbar, #statusbar1 { "
+                       "background-color: ") +
+           p.bg + "; background-image: none; color: " + p.text + "; }\n";
+    css += std::string("#lbState { color: ") + p.mutedText + "; }\n";
+    css += "button, toolbutton, togglebutton, menubutton, button:focus, toolbutton:focus, togglebutton:focus, "
+           "menubutton:focus { outline-style: none; outline-width: 0px; }\n";
 
-    css += std::string("dialog, messagedialog, filechooserdialog, colorchooserdialog, fontchooserdialog, window#aboutDialog { background-color: ") +
-           p.surface + "; background-image: none; color: " + p.textPrimary + "; }\n";
-    css += std::string("dialog .dialog-vbox, dialog > box, messagedialog .dialog-vbox, window#aboutDialog > box { background-color: ") +
-           p.surface + "; color: " + p.textPrimary + "; }\n";
-    css += std::string("dialog viewport, dialog scrolledwindow, dialog list { background-color: transparent; color: ") +
-           p.textPrimary + "; }\n";
-    css += std::string("dialog headerbar, messagedialog headerbar, filechooserdialog headerbar { background-color: ") +
-           p.headerBg + "; background-image: none; border-bottom: 1px solid " + p.border + "; color: " + p.textPrimary + "; }\n";
-    css += std::string("dialog headerbar title, messagedialog headerbar title { color: ") + p.textPrimary + "; font-weight: 700; }\n";
-    css += std::string("dialog label, messagedialog label, filechooserdialog label, window#aboutDialog label { color: ") +
-           p.textPrimary + "; }\n";
-    css += std::string("dialog label:disabled, dialog .dim-label { color: ") + p.textMuted + "; }\n";
-    css += std::string("dialog linkbutton label, window#aboutDialog linkbutton label { color: ") + p.linkCol + "; }\n";
-    css += std::string("dialog .dialog-action-area, messagedialog .dialog-action-area, filechooserdialog .dialog-action-area { background-color: ") +
-           p.surfaceAlt + "; border-top: 1px solid " + p.border + "; padding: 10px 14px; }\n";
+    // 2. HeaderBar & Brand Emblem
+    css += std::string("headerbar#sersifHeaderBar { background-color: ") + p.headerBg +
+           "; background-image: none; border-bottom: 1px solid " + p.border + "; color: " + p.text + "; }\n";
+    css += "headerbar#sersifHeaderBar button, headerbar#sersifHeaderBar togglebutton, headerbar#sersifHeaderBar toolbar, "
+           "headerbar#sersifHeaderBar toolbutton, headerbar#sersifHeaderBar menuitem, "
+           "headerbar#sersifHeaderBar .sersif-pdf-toggle-btn, headerbar#sersifHeaderBar .sersif-brand-cta, "
+           "headerbar#sersifHeaderBar .sersif-hdr-gear-btn { -GtkWidget-window-dragging: false; }\n";
+    css += "headerbar#sersifHeaderBar #sersifTopMenubar, #sersifTopMenubar { background-color: transparent; background-image: none; border: none; box-shadow: none; }\n";
+    css += std::string("#sersifTopMenubar > menuitem { color: ") + p.text + "; }\n";
+    css += "#sersifTopMenubar > menuitem label { color: inherit; }\n";
+    css += std::string("#sersifTopMenubar > menuitem:hover, #sersifTopMenubar > menuitem:active { background-color: ") +
+           p.hoverBg + "; color: " + p.text + "; }\n";
+    css += std::string("#sersifBrandEmblem { background-color: ") + p.badgeBg +
+           "; background-image: none; color: #ffffff; border-radius: 8px; min-width: 26px; min-height: 26px; "
+           "font-weight: 800; font-size: 16px; padding: 0px; "
+           "box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.25); }\n";
+    css += std::string(".sersif-brand-title { color: ") + p.text + "; }\n";
+    css += std::string(".sersif-hdr-sep { background-color: ") + p.border + "; min-width: 1px; margin: 6px 6px; }\n";
+    css += std::string(".sersif-brand-cta { background-color: ") + p.accent +
+           "; background-image: none; border: 1px solid " + p.accent + "; border-radius: 8px; padding: 4px 14px; color: " +
+           p.accentText + "; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.22); }\n";
+    css += std::string(".sersif-brand-cta:hover { background-color: ") + p.accentHover + "; border-color: " +
+           p.accentHover + "; color: " + p.accentText + "; }\n";
+    css += std::string(".sersif-pdf-toggle-btn, headerbar#sersifHeaderBar button.sersif-capture-tool-btn { background-color: ") +
+           p.surface + "; background-image: none; border: 1px solid " + p.border + "; border-radius: 8px; color: " +
+           p.text + "; }\n";
+    css += std::string(".sersif-pdf-toggle-btn:hover, headerbar#sersifHeaderBar button.sersif-capture-tool-btn:hover { background-color: ") +
+           p.hoverBg + "; border-color: " + p.accent + "; color: " + p.text + "; }\n";
+    css += std::string(".sersif-pdf-toggle-btn:checked, headerbar#sersifHeaderBar button.sersif-capture-tool-btn:checked { background-color: ") +
+           p.accent + "; border-color: " + p.accent + "; color: " + p.accentText + "; }\n";
+    css += std::string(".sersif-hdr-gear-btn { background-color: transparent; background-image: none; border-color: transparent; color: ") +
+           p.mutedText + "; }\n";
+    css += std::string(".sersif-hdr-gear-btn:hover { background-color: ") + p.hoverBg + "; border-color: " + p.border +
+           "; color: " + p.text + "; }\n";
+    css += std::string("headerbar#sersifHeaderBar button.titlebutton { color: ") + p.text +
+           "; background-color: transparent; }\n";
+    css += std::string("headerbar#sersifHeaderBar button.titlebutton:hover { background-color: ") + p.hoverBg +
+           "; color: " + p.text + "; }\n";
+    css += "headerbar#sersifHeaderBar button.titlebutton.close:hover { background-color: #c72e2e; color: #ffffff; }\n";
+    css += std::string("headerbar#sersifHeaderBar #tbTop1.sersif-header-toolbar, #tbTop1.sersif-header-toolbar { "
+                       "background-color: transparent; background-image: none; border: none; box-shadow: none; color: ") +
+           p.text + "; }\n";
+    css += "headerbar#sersifHeaderBar #tbTop1.sersif-header-toolbar button { border-radius: 7px; }\n";
+    css += "headerbar#sersifHeaderBar #tbTop1.sersif-header-toolbar button:disabled { opacity: 0.55; }\n";
+    css += std::string("headerbar#sersifHeaderBar #tbTop1.sersif-header-toolbar separator { background-color: ") +
+           p.border + "; }\n";
 
-    css += std::string("dialog button, messagedialog button, filechooserdialog button, window#aboutDialog button { background-color: ") +
-           p.btnBg + "; background-image: none; border: 1px solid " + p.border + "; color: " + p.textPrimary +
-           "; border-radius: 10px; }\n";
-    css += std::string("dialog button label, messagedialog button label, filechooserdialog button label, window#aboutDialog button label { color: ") +
-           p.textPrimary + "; }\n";
-    css += std::string("dialog button:hover, messagedialog button:hover, filechooserdialog button:hover, window#aboutDialog button:hover { background-color: ") +
+    // 3. Top, Side, Bottom & Fullscreen Toolbars
+    css += std::string("#tbTop1 { background-color: ") + p.surface +
+           "; background-image: none; border-top: 1px solid " + p.border + "; border-bottom: 1px solid " + p.border +
+           "; color: " + p.text + "; }\n";
+    css += std::string("#tbTop2 { background-color: ") + p.surface +
+           "; background-image: none; border-top: 1px solid " + p.border + "; border-bottom: 1px solid " + p.border +
+           "; padding: 5px 12px; min-height: 40px; color: " + p.text + "; }\n";
+    css += std::string("#tbTop2 separator { background-color: ") + p.border + "; min-width: 1px; margin: 7px 6px; }\n";
+    css += std::string("#tbBottom1, #tbBottom2 { background-color: ") + p.surfaceAlt +
+           "; background-image: none; border-top: 1px solid " + p.border + "; border-bottom: none; padding: 4px 10px; "
+           "min-height: 34px; color: " + p.text + "; }\n";
+    css += std::string("#tbLeft1, #tbLeft2, #tbRight1, #tbRight2 { background-color: ") + p.surface +
+           "; background-image: none; border: 1px solid " + p.border + "; color: " + p.text + "; }\n";
+    css += std::string("toolbar label, #tbTop1 label, #tbTop2 label, #tbBottom1 label, #tbBottom2 label, #tbTop1 fontbutton label { color: ") +
+           p.text + "; }\n";
+    css += std::string("#tbTop1 fontbutton { background-color: ") + p.inputBg +
+           "; background-image: none; border: 1px solid " + p.border + "; color: " + p.text + "; }\n";
+    css += std::string("toolbar button, #tbBottom1 button, #tbBottom2 button { color: ") + p.text + "; }\n";
+    css += "#tbBottom1 button, #tbBottom2 button { border-radius: 8px; }\n";
+    css += std::string("toolbar button:hover, #tbBottom1 button:hover, #tbBottom2 button:hover { background-color: ") +
+           p.hoverBg + "; border-color: " + p.border + "; color: " + p.text + "; }\n";
+    css += std::string("toolbar button:checked, togglebutton:checked, #tbBottom1 button:checked, #tbBottom2 button:checked { "
+                       "background-color: ") +
+           p.activeToolBg + "; background-image: none; border: 1px solid " + p.activeToolBorder + "; color: " + p.text +
+           "; }\n";
+    css += std::string("toolbar separator { background-color: ") + p.border + "; }\n";
+    css += std::string("#sersifFsDock { background-color: ") + p.surface +
+           "; background-image: none; border: 1px solid " + p.border + "; color: " + p.text + "; }\n";
+    css += std::string(".sersif-fs-btn { background-color: transparent; color: ") + p.text +
+           "; border-color: transparent; }\n";
+    css += std::string(".sersif-fs-btn:hover { background-color: ") + p.hoverBg + "; border-color: " + p.border +
+           "; color: " + p.text + "; }\n";
+    css += std::string(".sersif-fs-sep { background-color: ") + p.border + "; }\n";
+    css += std::string(".sersif-fs-exit-btn { background-color: ") + p.accent +
+           "; background-image: none; border: 1px solid " + p.accent + "; color: " + p.accentText + "; }\n";
+    css += std::string(".sersif-fs-exit-btn:hover { background-color: ") + p.accentHover + "; border-color: " +
+           p.accentHover + "; }\n";
+    css += std::string("#tbBottom1 spinbutton { background-color: ") + p.inputBg +
+           "; background-image: none; border: 1px solid " + p.border + "; border-radius: 8px; min-height: 26px; color: " +
+           p.text + "; }\n";
+    css += std::string("#tbBottom1 spinbutton entry { background-color: transparent; color: ") + p.text + "; }\n";
+    css += std::string("#tbBottom1 spinbutton button { color: ") + p.text + "; border-radius: 6px; }\n";
+    css += std::string("#tbBottom1 combobox button, #tbBottom1 combobox cellview, "
+                       "#tbBottom1 button.toggle, #tbBottom1 menubutton, #tbBottom1 menubutton > button { "
+                       "background-color: ") +
+           p.inputBg + "; background-image: none; border: 1px solid " + p.border + "; border-radius: 8px; color: " +
+           p.text + "; }\n";
+    css += std::string("#tbBottom1 combobox button:hover, #tbBottom1 button.toggle:hover, "
+                       "#tbBottom1 menubutton:hover, #tbBottom1 menubutton > button:hover { background-color: ") +
            p.hoverBg + "; border-color: " + p.accent + "; }\n";
-    css += std::string("dialog button.suggested-action, messagedialog button.suggested-action, window#aboutDialog button.suggested-action { background-color: ") +
-           p.accent + "; background-image: none; border-color: " + p.accent + "; color: #ffffff; }\n";
-    css += std::string("dialog button.suggested-action:hover, window#aboutDialog button.suggested-action:hover { background-color: ") +
-           p.accentHover + "; border-color: " + p.accentHover + "; }\n";
-    css += "dialog button.suggested-action label, messagedialog button.suggested-action label, window#aboutDialog button.suggested-action label { color: #ffffff; font-weight: 700; }\n";
-    css += "dialog button.destructive-action, dialog button.destructive-action label { background-color: #e11d48; border-color: #be123c; color: #ffffff; }\n";
+    css += std::string("#tbBottom1 button.toggle:checked, #tbBottom1 menubutton:checked > button { background-color: ") +
+           p.activeToolBg + "; border-color: " + p.activeToolBorder + "; color: " + p.text + "; }\n";
+    css += "#tbBottom1 scale { min-width: 96px; }\n";
+    css += std::string("#tbBottom1 scale trough { background-color: ") + p.switchOff + "; }\n";
+    css += std::string("#tbBottom1 scale highlight { background-color: ") + p.accent +
+           "; background-image: none; }\n";
+    css += std::string("#tbBottom1 scale slider { background-color: #ffffff; border: 2px solid ") + p.accent +
+           "; min-width: 14px; min-height: 14px; border-radius: 999px; }\n";
 
-    css += std::string("dialog notebook, dialog notebook stack { background-color: ") + p.surface + "; color: " + p.textPrimary + "; }\n";
-    css += std::string("dialog notebook header { background-color: ") + p.surfaceAlt + "; border-bottom: 1px solid " + p.border + "; }\n";
-    css += std::string("dialog notebook header tab, dialog notebook header tab label { color: ") + p.textMuted + "; background-color: transparent; }\n";
-    css += std::string("dialog notebook header tab:checked { background-color: ") + p.surface +
-           "; box-shadow: inset 0 -2.5px 0 " + p.accent + "; }\n";
-    css += std::string("dialog notebook header tab:checked label { color: ") + p.textPrimary + "; }\n";
+    // 4. Creative Toolbar Pill Wells (M1 + M4 Contract — toolbutton & toolitem)
+    css += std::string("#tbTop2 .sersif-tool-well-item { background-color: ") + p.pillWell +
+           "; background-image: none; border-top: 1px solid " + wellBorder + "; border-bottom: 1px solid " + wellBorder +
+           "; margin: 2px 0px; padding: 3px 2px; box-shadow: none; }\n";
+    css += std::string("#tbTop2 .sersif-tool-well-first { border-left: 1px solid ") + wellBorder +
+           "; border-top-left-radius: 12px; border-bottom-left-radius: 12px; padding-left: 6px; margin-left: 3px; }\n";
+    css += "#tbTop2 .sersif-tool-well-mid { border-left: none; border-right: none; }\n";
+    css += std::string("#tbTop2 .sersif-tool-well-last { border-right: 1px solid ") + wellBorder +
+           "; border-top-right-radius: 12px; border-bottom-right-radius: 12px; padding-right: 6px; margin-right: 3px; }\n";
+    css += "#tbTop2 .sersif-tool-well-item button, #tbTop2 button { border-radius: 9px; }\n";
+    css += "#tbTop2 menubutton, #tbTop2 button.sersif-modal-trigger-arrow { border-radius: 9px; min-width: 14px; padding: 2px 3px; }\n";
+    css += std::string("#tbTop2 button:checked { background-color: ") + p.activeToolBg +
+           "; background-image: none; border: 1px solid " + p.activeToolBorder + "; border-radius: 9px; color: " +
+           p.text + "; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22); }\n";
 
-    css += std::string("dialog entry, dialog spinbutton, dialog textview, dialog textview text, dialog combobox button, popover entry, popover spinbutton { background-color: ") +
-           p.inputBg + "; background-image: none; border: 1px solid " + p.border + "; color: " + p.textPrimary + "; }\n";
-    css += std::string("dialog entry:focus, dialog spinbutton:focus { border-color: ") + p.accent + "; }\n";
-    css += std::string("dialog treeview, dialog treeview.view, filechooserdialog treeview { background-color: ") +
-           p.inputBg + "; color: " + p.textPrimary + "; }\n";
-    css += std::string("dialog treeview:selected, dialog list row:selected, dialog list row:selected label { background-color: ") +
-           p.accent + "; color: #ffffff; }\n";
-    css += std::string("dialog frame > border { border-color: ") + p.border + "; border-radius: 10px; }\n";
-    css += std::string("dialog separator { background-color: ") + p.border + "; }\n";
+    // 5. Color Palette Capsule & Active Selection Ring (M1 + M3 Contract)
+    css += std::string("#tbTop2 .sersif-color-toolitem { background-color: ") + p.pillWell +
+           "; background-image: none; border-top: 1px solid " + wellBorder + "; border-bottom: 1px solid " + wellBorder +
+           "; margin: 2px 0px; padding: 4px 2px; box-shadow: none; }\n";
+    css += std::string("#tbTop2 .sersif-color-pill-first { border-left: 1px solid ") + wellBorder +
+           "; border-top-left-radius: 14px; border-bottom-left-radius: 14px; padding-left: 10px; margin-left: 4px; }\n";
+    css += "#tbTop2 .sersif-color-pill-mid { border-left: none; border-right: none; }\n";
+    css += std::string("#tbTop2 .sersif-color-pill-last { border-right: 1px solid ") + wellBorder +
+           "; border-top-right-radius: 14px; border-bottom-right-radius: 14px; padding-right: 10px; margin-right: 4px; }\n";
+    css += "#tbTop2 button.sersif-color-btn, toolbar button.sersif-color-btn { border-radius: 999px; padding: 2px; margin: 1px 3px; min-width: 26px; min-height: 26px; border: 2px solid transparent; background-color: transparent; background-image: none; box-shadow: none; outline-style: none; outline-width: 0px; }\n";
+    css += std::string("#tbTop2 button.sersif-color-btn:hover, toolbar button.sersif-color-btn:hover { background-color: ") +
+           colorHoverBg + "; border: 2px solid " + p.mutedText + "; border-radius: 999px; }\n";
+    css += std::string("#tbTop2 button.sersif-color-btn:checked, toolbar button.sersif-color-btn:checked { background-color: ") +
+           p.pillWell + "; border: 2.5px solid " + p.activeRingOuter + "; box-shadow: " + ringShadow +
+           "; border-radius: 999px; }\n";
+    css += "#tbTop2 button.sersif-color-picker-btn, toolbar button.sersif-color-picker-btn { border-radius: 999px; padding: 2px; margin: 1px 1px 1px 4px; min-width: 26px; min-height: 26px; border: 1px solid transparent; background-color: transparent; background-image: none; box-shadow: none; outline-style: none; outline-width: 0px; }\n";
+    css += std::string("#tbTop2 button.sersif-color-picker-btn:hover, toolbar button.sersif-color-picker-btn:hover { background-color: ") +
+           colorHoverBg + "; border-color: " + p.accent + "; border-radius: 999px; }\n";
 
-    css += std::string("dialog checkbutton check, dialog radiobutton radio { background-color: ") + p.checkUnchecked +
-           "; border-color: " + p.border + "; }\n";
-    css += std::string("dialog checkbutton check:checked, dialog radiobutton radio:checked { background-color: ") +
-           p.accent + "; border-color: " + p.accent + "; color: #ffffff; }\n";
-    css += std::string("dialog switch { background-color: ") + p.switchOff + "; }\n";
-    css += std::string("dialog switch:checked { background-color: ") + p.accent + "; }\n";
-    css += std::string("dialog scale highlight, dialog progressbar progress { background-color: ") + p.accent + "; }\n";
-    css += std::string("dialog scrollbar slider { background-color: ") + p.border + "; border-radius: 999px; }\n";
+    // 6. Project Tabs
+    css += std::string("#sersifProjectTabsBar { background-color: ") + p.surfaceAlt + "; border-top: 1px solid " +
+           p.border + "; border-bottom: 1px solid " + p.border + "; }\n";
+    css += std::string(".sersif-proj-tab { border-right: 1px solid ") + p.border + "; }\n";
+    css += std::string(".sersif-proj-tab:hover { background-color: ") + p.hoverBg + "; }\n";
+    css += std::string(".sersif-proj-tab-active { background-color: ") + p.surface + "; border-top: 2px solid " +
+           p.accent + "; }\n";
+    css += std::string(".sersif-proj-tab-btn, .sersif-proj-tab-close, .sersif-proj-tab-add { color: ") +
+           p.mutedText + "; }\n";
+    css += std::string(".sersif-proj-tab-active .sersif-proj-tab-btn { color: ") + p.text + "; }\n";
+    css += std::string(".sersif-proj-tab-close:hover, .sersif-proj-tab-add:hover { background-color: ") + p.hoverBg +
+           "; color: " + p.text + "; }\n";
+    css += std::string(".sersif-autosave-pill { background-color: ") +
+           (p.isLight ? "#ecfdf5" : "rgba(16, 185, 129, 0.16)") + "; color: " + (p.isLight ? "#047857" : "#6ee7b7") +
+           "; }\n";
+    css += std::string(".sersif-autosave-pending { background-color: ") +
+           (p.isLight ? "#fffbeb" : "rgba(245, 158, 11, 0.18)") + "; color: " + (p.isLight ? "#b45309" : "#fcd34d") +
+           "; }\n";
 
-    // Pill buttons & keycaps in SersifSettingsModal synchronized with active theme
-    css += std::string("window#sersifSettingsModal .sersif-pill-btn { background-color: ") + p.btnBg +
-           "; border-color: " + p.border + "; color: " + p.textPrimary + "; }\n";
-    css += std::string("window#sersifSettingsModal .sersif-pill-btn:hover { background-color: ") + p.hoverBg +
-           "; border-color: " + p.accent + "; }\n";
-    css += std::string("window#sersifSettingsModal .sersif-pill-btn:checked { background-color: ") + p.accent +
-           "; border-color: " + p.accent + "; color: #ffffff; }\n";
-    css += "window#sersifSettingsModal .sersif-pill-btn:checked label { color: #ffffff; }\n";
-    css += std::string("window#sersifSettingsModal .sersif-shortcut-key { background-color: ") + p.hoverBg +
-           "; border-color: " + p.border + "; color: " + p.textPrimary + "; }\n";
+    // 7. ActivityBar & Sidebar
+    css += std::string("#sersifActivityBar { background-color: ") + p.surfaceAlt + "; border-right: 1px solid " +
+           p.border + "; }\n";
+    css += std::string(".sersif-act-btn:hover { background-color: ") + p.hoverBg + "; }\n";
+    css += std::string(".sersif-act-btn:checked { border-left: 3px solid ") + p.accent + "; background-color: " +
+           p.hoverBg + "; }\n";
+    css += std::string("window#mainWindow #sidebar, #sidebar { background-color: ") + p.surfaceAlt +
+           "; background-image: none; border-right: 1px solid " + p.border + "; color: " + p.text + "; }\n";
+    css += std::string("#sidebar label { color: ") + p.text + "; }\n";
+    css += std::string("#sidebar .sersif-sidebar-top-row { border-bottom-color: ") + p.border + "; }\n";
+    css += "#sersifVsSidebarRoot { background-color: transparent; }\n";
+    css += std::string("#sidebar .sersif-vs-view-title, #sidebar .sersif-vs-chevron, #sidebar .sersif-vs-acc-title { color: ") +
+           p.text + "; }\n";
+    css += ".sersif-vs-acc-hdr { background-color: transparent; }\n";
+    css += std::string(".sersif-vs-acc-toggle:hover { background-color: ") + p.hoverBg + "; }\n";
+    css += std::string(".sersif-vs-ico-btn { color: ") + p.mutedText + "; }\n";
+    css += std::string(".sersif-vs-ico-btn:hover { background-color: ") + p.hoverBg + "; color: " + p.text + "; }\n";
+    css += std::string(".sersif-vs-tree { background-color: transparent; color: ") + p.text + "; }\n";
+    css += std::string(".sersif-vs-tree:hover { background-color: ") + p.hoverBg + "; }\n";
+    css += std::string(".sersif-vs-tree:selected { background-color: ") + p.menuHoverBg + "; color: " +
+           p.menuHoverText + "; }\n";
+    css += std::string(".sersif-vs-inline-row { background-color: ") + p.surface + "; }\n";
+    css += std::string(".sersif-vs-inline-prefix { color: ") + p.mutedText + "; }\n";
+    css += std::string("entry.sersif-vs-inline-entry { background-color: ") + p.inputBg + "; color: " + p.text +
+           "; caret-color: " + p.text + "; border: 1px solid " + p.accent + "; }\n";
+    css += std::string("#sidebarContents button { color: ") + p.text + "; }\n";
+    css += std::string("#sidebarContents button:hover { background-color: ") + p.hoverBg + "; border-color: " + p.border +
+           "; }\n";
+    css += std::string("#sidebar #bxSidebarTopActions button, #sidebar #bxSidebarTopActions button.sersif-sidebar-tab-btn, #sidebar #buttonCloseSidebar { "
+                       "background-color: ") +
+           p.surface + "; border-color: " + p.border + "; color: " + p.text + "; }\n";
+    css += std::string("#sidebar #bxSidebarTopActions button:hover, #sidebar #bxSidebarTopActions button.sersif-sidebar-tab-btn:hover, #sidebar #buttonCloseSidebar:hover { "
+                       "background-color: ") +
+           p.hoverBg + "; border-color: " + p.border + "; color: " + p.text + "; }\n";
+    css += std::string("#sidebar #bxSidebarTopActions button:checked, #sidebar #bxSidebarTopActions button.sersif-sidebar-tab-btn:checked { "
+                       "background-color: ") +
+           p.activeToolBg + "; border-color: " + p.activeToolBorder + "; color: " + p.text + "; }\n";
+    css += std::string("#sidebar .sersif-sidebar-bottom-bar { border-top-color: ") + p.border + "; }\n";
+    css += std::string(".sersif-sidebar-bottom-bar button { background-color: ") + p.surface + "; border-color: " +
+           p.border + "; color: " + p.text + "; }\n";
+    css += std::string(".sersif-sidebar-bottom-bar button:hover { background-color: ") + p.hoverBg + "; border-color: " +
+           p.border + "; }\n";
+    css += std::string("#sidebar .sersif-sidebar-bottom-bar button.sersif-sidebar-add-btn { background-color: ") +
+           p.accent + "; border-color: " + p.accent + "; color: " + p.accentText + "; }\n";
+    css += std::string("#sidebar .sersif-sidebar-bottom-bar button.sersif-sidebar-add-btn:hover { background-color: ") +
+           p.accentHover + "; }\n";
+
+    // 8. Popovers, Floating Toolboxes & PDF Dock
+    css += std::string("popover, popover.background, popover.toolbar, #sersifPenPopover, #sersifNewPagePopover { background-color: ") +
+           p.surface + "; background-image: none; border: 1px solid " + p.border + "; color: " + p.text + "; }\n";
+    css += std::string("popover .sersif-pop-root { background-color: transparent; border: none; color: ") + p.text +
+           "; }\n";
+    css += std::string("popover label, popover.background label, #sersifPdfDock popover label { color: ") + p.text +
+           "; }\n";
+    css += std::string("popover separator, #sersifPenPopover separator { background-color: ") + p.border + "; }\n";
+    css += std::string("popover .sersif-pop-title, popover .sersif-pop-section, popover .sersif-pop-inline-lbl { color: ") +
+           p.text + "; }\n";
+    css += std::string("popover .sersif-pen-sub, popover .sersif-pop-none-lbl { color: ") + p.mutedText + "; }\n";
+    css += std::string("popover .sersif-pop-badge, window#sersifSettingsModal .sersif-pop-badge, "
+                       "window#sersifPageConfigModal .sersif-pop-badge, "
+                       "window#sersifSettingsModal .sersif-modal-page label.sersif-pop-badge { background-color: ") +
+           p.pillWell + "; border: 1px solid " + p.border + "; color: " + p.text + "; }\n";
+    css += std::string("popover.toolbar button { background-color: transparent; border-color: transparent; color: ") +
+           p.text + "; }\n";
+    css += std::string("popover.toolbar button:hover { background-color: ") + p.hoverBg + "; border-color: " + p.border +
+           "; color: " + p.text + "; }\n";
+    css += std::string("popover.toolbar button:checked { background-color: ") + p.activeToolBg +
+           "; border: 1px solid " + p.activeToolBorder + "; color: " + p.text + "; }\n";
+    css += std::string("#sersifPenPopover .sersif-pen-line-pill, popover .sersif-pop-special-pill, "
+                       "popover .sersif-pop-tile, popover .sersif-pop-thumb-btn, popover .sersif-pop-orient-btn, "
+                       "popover .sersif-pop-btn-outline, popover .sersif-combo button { background-color: ") +
+           p.surfaceAlt + "; background-image: none; border: 1px solid " + p.border + "; color: " + p.text + "; }\n";
+    css += std::string("#sersifPenPopover .sersif-pen-line-pill:hover, popover .sersif-pop-special-pill:hover, "
+                       "popover .sersif-pop-tile:hover, popover .sersif-pop-thumb-btn:hover, popover .sersif-pop-orient-btn:hover, "
+                       "popover .sersif-pop-btn-outline:hover { background-color: ") +
+           p.hoverBg + "; border-color: " + p.accent + "; color: " + p.text + "; }\n";
+    css += std::string("#sersifPenPopover .sersif-pen-line-pill:checked, popover .sersif-pop-special-pill:checked, "
+                       "popover .sersif-pop-tile:checked, popover .sersif-pop-thumb-btn:checked, popover .sersif-pop-orient-btn:checked { "
+                       "background-color: ") +
+           p.activeToolBg + "; border: 1px solid " + p.activeToolBorder + "; color: " + p.text + "; }\n";
+    css += std::string("popover .sersif-pop-swatch:hover { border-color: ") + p.mutedText + "; }\n";
+    css += std::string("popover .sersif-pop-swatch:checked { border-color: ") + p.accent + "; background-color: " +
+           p.activeToolBg + "; }\n";
+    css += std::string("popover .sersif-pop-swatch-custom { background-color: ") + p.surfaceAlt +
+           "; border-color: " + p.mutedText + "; color: " + p.text + "; }\n";
+    css += std::string("#sersifPenPopover switch { background-color: ") + p.switchOff + "; }\n";
+    css += std::string("#sersifPenPopover switch:checked { background-color: ") + p.accent + "; }\n";
+    css += std::string("#sersifPenPopover scale trough { background-color: ") + p.switchOff + "; }\n";
+    css += std::string("#sersifPenPopover scale highlight { background-color: ") + p.accent + "; }\n";
+    css += std::string("#sersifPenPopover scale slider { background-color: #ffffff; border: 2px solid ") + p.accent +
+           "; }\n";
+
+    css += std::string("#floatingToolbox > box, #pdfFloatingToolGrid { background-color: ") + p.surface +
+           "; border: 1px solid " + p.border + "; color: " + p.text + "; }\n";
+    css += std::string("#floatingToolbox button, #pdfFloatingToolGrid button { color: ") + p.text + "; }\n";
+    css += std::string("#floatingToolbox button:hover, #pdfFloatingToolGrid button:hover { background-color: ") +
+           p.hoverBg + "; border-color: " + p.border + "; color: " + p.text + "; }\n";
+    css += std::string("#floatingToolbox button:checked { background-color: ") + p.activeToolBg +
+           "; border-color: " + p.activeToolBorder + "; color: " + p.text + "; }\n";
+
     css += std::string("#sersifPdfDock { background-color: ") + p.surface + "; border-left: 1px solid " + p.border +
-           "; color: " + p.textPrimary + "; }\n";
-    css += std::string("#sersifPdfDock popover, popover.background { background-color: ") + p.menuBg +
-           "; border: 1px solid " + p.border + "; color: " + p.textPrimary + "; }\n";
-    css += std::string("#sersifPdfDock popover label, popover.background label { color: ") + p.textPrimary + "; }\n";
+           "; color: " + p.text + "; }\n";
     css += std::string("#sersifPdfDock .sersif-pdf-hdr { background-color: ") + p.surfaceAlt +
            "; border-bottom: 1px solid " + p.border + "; }\n";
-    css += std::string("#sersifPdfDock .sersif-pdf-title { color: ") + p.textPrimary + "; }\n";
-    css += std::string("#sersifPdfDock .sersif-pdf-dim { color: ") + p.textMuted + "; }\n";
-    css += std::string("#sersifPdfDock .sersif-pdf-badge { background-color: ") + p.btnBg + "; border-color: " +
-           p.border + "; color: " + p.textPrimary + "; }\n";
+    css += std::string("#sersifPdfDock .sersif-pdf-title { color: ") + p.text + "; }\n";
+    css += std::string("#sersifPdfDock .sersif-pdf-dim { color: ") + p.mutedText + "; }\n";
+    css += std::string("#sersifPdfDock .sersif-pdf-badge { background-color: ") + p.surfaceAlt +
+           "; border-color: " + p.border + "; color: " + p.text + "; }\n";
     css += std::string("#sersifPdfDock .sersif-pdf-icon-btn { background-image: none; box-shadow: none; background-color: ") +
-           p.btnBg + "; border-color: " + p.border + "; color: " + p.textPrimary + "; }\n";
+           p.surfaceAlt + "; border-color: " + p.border + "; color: " + p.text + "; }\n";
     css += std::string("#sersifPdfDock .sersif-pdf-icon-btn:hover { background-color: ") + p.hoverBg +
            "; border-color: " + p.accent + "; }\n";
     css += std::string("#sersifPdfDock .sersif-pdf-icon-btn:checked { background-color: ") + p.accent +
-           "; border-color: " + p.accent + "; color: #ffffff; }\n";
+           "; border-color: " + p.accent + "; color: " + p.accentText + "; }\n";
     css += std::string("#sersifPdfDock .sersif-pdf-header { background-color: ") + p.surface +
            "; border-bottom: 1px solid " + p.border + "; padding: 4px 8px; }\n";
     css += std::string("#sersifPdfDock .sersif-pdf-page-badge { background-image: none; box-shadow: none; background-color: ") +
-           p.btnBg + "; border: 1px solid " + p.border + "; border-radius: 6px; padding: 3px 9px; color: " +
-           p.textPrimary + "; font-size: 12px; font-weight: 600; }\n";
-    css += std::string("#sersifPdfDock .sersif-pdf-page-badge label { color: ") + p.textPrimary + "; }\n";
+           p.surfaceAlt + "; border: 1px solid " + p.border + "; border-radius: 4px; padding: 3px 10px; color: " +
+           p.text + "; font-size: 13px; font-weight: 600; }\n";
+    css += std::string("#sersifPdfDock .sersif-pdf-page-badge label { color: ") + p.text + "; }\n";
     css += std::string("#sersifPdfDock .sersif-pdf-page-badge:hover { background-color: ") + p.hoverBg +
            "; border-color: " + p.accent + "; }\n";
     css += std::string("#sersifPdfDock .sersif-pdf-action-btn { background-image: none; box-shadow: none; background-color: ") +
-           p.btnBg + "; border: 1px solid " + p.border + "; border-radius: 7px; padding: 4px 10px; color: " +
-           p.textPrimary + "; font-size: 12px; font-weight: 600; }\n";
+           p.surfaceAlt + "; border: 1px solid " + p.border + "; border-radius: 4px; padding: 4px 11px; color: " +
+           p.text + "; font-size: 13px; font-weight: 600; }\n";
     css += std::string("#sersifPdfDock .sersif-pdf-action-btn label, #sersifPdfDock .sersif-pdf-action-btn image { color: ") +
-           p.textPrimary + "; }\n";
+           p.text + "; }\n";
     css += std::string("#sersifPdfDock .sersif-pdf-action-btn:hover { background-color: ") + p.hoverBg +
            "; border-color: " + p.accent + "; }\n";
     css += std::string("#sersifPdfDock .sersif-pdf-action-btn:checked { background-color: ") + p.accent +
-           "; border-color: " + p.accent + "; color: #ffffff; }\n";
+           "; border-color: " + p.accent + "; color: " + p.accentText + "; }\n";
     css += "#sersifPdfDock .sersif-pdf-action-btn:checked label, #sersifPdfDock .sersif-pdf-action-btn:checked image { color: #ffffff; }\n";
-    css += std::string(".sersif-crop-pill-bar { background-color: ") + p.surface + "; border: 1.5px solid " +
-           p.accent + "; border-radius: 12px; padding: 6px 10px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35); }\n";
-    css += std::string(".sersif-crop-pill-bar label { color: ") + p.textPrimary + "; font-size: 12px; font-weight: 600; }\n";
-    css += std::string(".sersif-crop-pill-btn { background-image: none; box-shadow: none; background-color: ") +
-           p.btnBg + "; border: 1px solid " + p.border + "; border-radius: 8px; padding: 5px 11px; color: " +
-           p.textPrimary + "; font-size: 12px; font-weight: 600; }\n";
-    css += std::string(".sersif-crop-pill-btn:hover { background-color: ") + p.hoverBg + "; border-color: " +
-           p.accent + "; }\n";
-    css += std::string(".sersif-crop-pill-primary { background-image: none; box-shadow: none; background-color: ") +
-           p.accent + "; border: 1px solid " + p.accent + "; border-radius: 8px; padding: 5px 12px; color: #ffffff; font-size: 12px; font-weight: 700; }\n";
-    css += ".sersif-crop-pill-primary label { color: #ffffff; }\n";
-    css += std::string(".sersif-crop-arrow-btn { background-image: none; background-color: ") + p.surface +
-           "; border: 1.5px solid #38bdf8; border-radius: 999px; min-width: 44px; min-height: 30px; padding: 3px 12px; color: " +
-           p.textPrimary + "; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.42); }\n";
-    css += ".sersif-crop-arrow-btn image { color: #38bdf8; }\n";
-    css += ".sersif-crop-arrow-btn:hover { background-color: #0284c7; border-color: #7dd3fc; }\n";
-    css += ".sersif-crop-arrow-btn:hover image { color: #ffffff; }\n";
-    css += "headerbar#sersifHeaderBar button, headerbar#sersifHeaderBar togglebutton, headerbar#sersifHeaderBar toolbar, headerbar#sersifHeaderBar toolbutton, headerbar#sersifHeaderBar .sersif-pdf-toggle-btn, headerbar#sersifHeaderBar .sersif-brand-cta, headerbar#sersifHeaderBar .sersif-hdr-gear-btn { -GtkWidget-window-dragging: false; }\n";
-    css += std::string("#sersifPdfDock .sersif-pdf-canvas-bg { background-color: ") +
-           (themeId == "light" ? "#e2e8f0" : "#111827") + "; }\n";
+    css += std::string("#sersifPdfDock .sersif-pdf-canvas-bg { background-color: ") + p.canvasSurroundBgCss + "; }\n";
     css += std::string("#sersifPdfPaned > separator { background-color: ") + p.border + "; min-width: 6px; }\n";
     css += std::string("#sersifPdfPaned > separator:hover { background-color: ") + p.accent + "; }\n";
-    css += std::string(".sersif-pdf-toggle-btn:checked { background-color: ") + p.accent + "; border-color: " +
-           p.accent + "; color: #ffffff; }\n";
-    css += std::string("headerbar#sersifHeaderBar button.sersif-capture-tool-btn { padding: 4px 10px; }\n");
-    css += std::string("headerbar#sersifHeaderBar button.sersif-capture-tool-btn:checked { background-color: ") + p.accent +
-           "; border-color: " + p.accent + "; color: #ffffff; }\n";
+    css += std::string(".sersif-crop-pill-bar { background-color: ") + p.surface + "; border: 1px solid " + p.accent +
+           "; border-radius: 6px; padding: 6px 10px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28); }\n";
+    css += std::string(".sersif-crop-pill-bar label { color: ") + p.text + "; font-size: 13px; font-weight: 600; }\n";
+    css += std::string(".sersif-crop-pill-btn { background-image: none; box-shadow: none; background-color: ") +
+           p.surfaceAlt + "; border: 1px solid " + p.border + "; border-radius: 4px; padding: 5px 11px; color: " +
+           p.text + "; font-size: 13px; font-weight: 600; }\n";
+    css += std::string(".sersif-crop-pill-btn:hover { background-color: ") + p.hoverBg + "; border-color: " + p.accent +
+           "; }\n";
+    css += std::string(".sersif-crop-pill-primary { background-image: none; box-shadow: none; background-color: ") +
+           p.accent + "; border: 1px solid " + p.accent + "; border-radius: 4px; padding: 5px 12px; color: " +
+           p.accentText + "; font-size: 13px; font-weight: 700; }\n";
+    css += ".sersif-crop-pill-primary label { color: #ffffff; }\n";
+    css += std::string(".sersif-crop-arrow-btn { background-image: none; background-color: ") + p.surface +
+           "; border: 1px solid " + p.accent + "; border-radius: 999px; min-width: 44px; min-height: 30px; padding: 3px 12px; color: " +
+           p.text + "; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.30); }\n";
+    css += std::string(".sersif-crop-arrow-btn image { color: ") + p.accent + "; }\n";
+    css += std::string(".sersif-crop-arrow-btn:hover { background-color: ") + p.accentHover + "; border-color: " +
+           p.accent + "; }\n";
+    css += ".sersif-crop-arrow-btn:hover image { color: #ffffff; }\n";
+
+    // 9. Menus, Tooltips & Native Dialogs
+    css += std::string("menu, contextmenu, window.popup, window.popup > menu { background-color: ") + p.surface +
+           "; background-image: none; border: 1px solid " + p.border +
+           "; border-radius: 0px; box-shadow: none; padding: 4px; }\n";
+    css += std::string("popover.menu { background-color: ") + p.surface +
+           "; background-image: none; border: 1px solid " + p.border +
+           "; border-radius: 6px; box-shadow: none; padding: 4px; }\n";
+    css += std::string("menu menuitem, popover.menu modelbutton { color: ") + p.text +
+           "; background-color: transparent; background-image: none; border-radius: 4px; padding: 5px 10px; }\n";
+    css += std::string("menu menuitem label, menu menuitem arrow, menu menuitem image, popover.menu modelbutton label { color: ") +
+           p.text + "; }\n";
+    css += std::string("menu menuitem accelerator { color: ") + p.mutedText + "; font-size: 12px; }\n";
+    css += std::string("menu menuitem:hover, popover.menu modelbutton:hover { background-color: ") + p.menuHoverBg +
+           "; background-image: none; color: " + p.menuHoverText + "; }\n";
+    css += std::string("menu menuitem:hover label, menu menuitem:hover arrow, menu menuitem:hover image, "
+                       "menu menuitem:hover accelerator, popover.menu modelbutton:hover label { color: ") +
+           p.menuHoverText + "; }\n";
+    css += std::string("menu menuitem:disabled label, menu menuitem:disabled accelerator, popover.menu modelbutton:disabled label { color: ") +
+           p.mutedText + "; }\n";
+    css += std::string("menu separator, popover.menu separator { background-color: ") + p.border +
+           "; margin: 4px 6px; min-height: 1px; }\n";
+    css += std::string("menu menuitem check:checked, menu menuitem radio:checked { color: ") + p.accent + "; }\n";
+
+    css += std::string("tooltip, tooltip.background { background-color: ") + p.surface +
+           "; background-image: none; color: " + p.text + "; border: 1px solid " + p.border +
+           "; border-radius: 4px; padding: 5px 10px; }\n";
+    css += std::string("tooltip label { color: ") + p.text + "; font-size: 12px; }\n";
+
+    css += std::string("dialog, messagedialog, filechooserdialog, colorchooserdialog, fontchooserdialog, window#aboutDialog { "
+                       "background-color: ") +
+           p.surface + "; background-image: none; color: " + p.text + "; }\n";
+    css += std::string("dialog .dialog-vbox, dialog > box, messagedialog .dialog-vbox, window#aboutDialog > box { background-color: ") +
+           p.surface + "; color: " + p.text + "; }\n";
+    css += std::string("dialog viewport, dialog scrolledwindow, dialog list { background-color: transparent; color: ") +
+           p.text + "; }\n";
+    css += std::string("dialog headerbar, messagedialog headerbar, filechooserdialog headerbar { background-color: ") +
+           p.headerBg + "; background-image: none; border-bottom: 1px solid " + p.border + "; color: " + p.text +
+           "; }\n";
+    css += std::string("dialog headerbar title, messagedialog headerbar title { color: ") + p.text +
+           "; font-weight: 700; }\n";
+    css += std::string("dialog label, messagedialog label, filechooserdialog label, window#aboutDialog label { color: ") +
+           p.text + "; }\n";
+    css += std::string("dialog label:disabled, dialog .dim-label { color: ") + p.mutedText + "; }\n";
+    css += std::string("dialog linkbutton label, window#aboutDialog linkbutton label { color: ") + p.accent + "; }\n";
+    css += std::string("dialog .dialog-action-area, messagedialog .dialog-action-area, filechooserdialog .dialog-action-area { background-color: ") +
+           p.surfaceAlt + "; border-top: 1px solid " + p.border + "; padding: 10px 14px; }\n";
+    css += std::string("dialog button, messagedialog button, filechooserdialog button, window#aboutDialog button { background-color: ") +
+           p.surfaceAlt + "; background-image: none; border: 1px solid " + p.border + "; color: " + p.text +
+           "; border-radius: 4px; }\n";
+    css += std::string("dialog button label, messagedialog button label, filechooserdialog button label, window#aboutDialog button label { color: ") +
+           p.text + "; }\n";
+    css += std::string("dialog button:hover, messagedialog button:hover, filechooserdialog button:hover, window#aboutDialog button:hover { background-color: ") +
+           p.hoverBg + "; border-color: " + p.accent + "; }\n";
+    css += std::string("dialog button.suggested-action, messagedialog button.suggested-action, window#aboutDialog button.suggested-action { background-color: ") +
+           p.accent + "; background-image: none; border-color: " + p.accent + "; color: " + p.accentText + "; }\n";
+    css += std::string("dialog button.suggested-action:hover, window#aboutDialog button.suggested-action:hover { background-color: ") +
+           p.accentHover + "; border-color: " + p.accentHover + "; }\n";
+    css += "dialog button.suggested-action label, messagedialog button.suggested-action label, window#aboutDialog button.suggested-action label { color: #ffffff; font-weight: 700; }\n";
+    css += "dialog button.destructive-action, dialog button.destructive-action label { background-color: #c72e2e; border-color: #a1260d; color: #ffffff; }\n";
+    css += std::string("dialog notebook, dialog notebook stack { background-color: ") + p.surface + "; color: " + p.text +
+           "; }\n";
+    css += std::string("dialog notebook header { background-color: ") + p.surfaceAlt + "; border-bottom: 1px solid " +
+           p.border + "; }\n";
+    css += std::string("dialog notebook header tab, dialog notebook header tab label { color: ") + p.mutedText +
+           "; background-color: transparent; }\n";
+    css += std::string("dialog notebook header tab:checked { background-color: ") + p.surface +
+           "; box-shadow: inset 0 -2px 0 " + p.accent + "; }\n";
+    css += std::string("dialog notebook header tab:checked label { color: ") + p.text + "; }\n";
+    css += std::string("dialog notebook frame > border { border-color: ") + p.border + "; }\n";
+    css += std::string("dialog notebook frame > label { color: ") + p.text + "; }\n";
+
+    // 10. Settings & Page Config Modals
+    css += "window#sersifSettingsModal, window#sersifPageConfigModal { background-color: transparent; border: none; box-shadow: none; }\n";
+    css += std::string(".sersif-modal-root { background-color: ") + p.surface + "; border: 1px solid " + p.border +
+           "; color: " + p.text + "; }\n";
+    css += std::string("#sersifModalHeader { background-color: ") + p.headerBg +
+           "; background-image: none; border-bottom: 1px solid " + p.border + "; }\n";
+    css += std::string(".sersif-modal-hdr-ico { background-color: ") + p.pillWell + "; border: 1px solid " + p.border +
+           "; color: " + p.accent + "; }\n";
+    css += std::string(".sersif-modal-title { color: ") + p.text + "; }\n";
+    css += std::string(".sersif-modal-subtitle { color: ") + p.mutedText + "; }\n";
+    css += std::string("#sersifModalCloseBtn { color: ") + p.mutedText + "; }\n";
+    css += std::string("#sersifModalCloseBtn:hover { background-color: ") + p.hoverBg + "; color: " + p.text + "; }\n";
+    css += std::string("#sersifModalNav { background-color: ") + p.surfaceAlt + "; border-right: 1px solid " + p.border +
+           "; }\n";
+    css += std::string("#sersifModalFooter { background-color: ") + p.surfaceAlt + "; border-top: 1px solid " + p.border +
+           "; }\n";
+    css += std::string(".sersif-modal-page { background-color: ") + p.surface + "; color: " + p.text + "; }\n";
+    css += std::string("window#sersifSettingsModal .sersif-modal-page label, "
+                       "window#sersifPageConfigModal .sersif-modal-page label, "
+                       "window#sersifSettingsModal .sersif-pop-inline-lbl, "
+                       "window#sersifPageConfigModal .sersif-pop-inline-lbl { color: ") +
+           p.text + "; }\n";
+    css += std::string("window#sersifSettingsModal .sersif-pen-sub, window#sersifPageConfigModal .sersif-pen-sub { color: ") +
+           p.mutedText + "; }\n";
+    css += std::string(".sersif-modal-card { background-color: ") + p.surfaceAlt + "; border: 1px solid " + p.border +
+           "; color: " + p.text + "; }\n";
+    css += std::string(".sersif-theme-card { background-color: ") + p.surfaceAlt +
+           "; background-image: none; border: 1px solid " + p.border + "; color: " + p.text + "; }\n";
+    css += std::string(".sersif-theme-card:hover { background-color: ") + p.hoverBg + "; border-color: " + p.accent +
+           "; }\n";
+    css += std::string(".sersif-theme-card:checked { background-color: ") + p.activeToolBg + "; border: 2px solid " +
+           p.activeToolBorder + "; }\n";
+    css += std::string(".sersif-theme-title { color: ") + p.text + "; }\n";
+    css += std::string(".sersif-theme-badge { background-color: ") + p.pillWell + "; color: " + p.mutedText + "; }\n";
+    css += std::string(".sersif-theme-card:checked .sersif-theme-badge { background-color: ") + p.accent +
+           "; color: " + p.accentText + "; }\n";
+    css += std::string(".sersif-modal-nav-btn { color: ") + p.text + "; }\n";
+    css += std::string(".sersif-modal-nav-btn:hover { background-color: ") + p.hoverBg + "; color: " + p.text + "; }\n";
+    css += std::string(".sersif-modal-nav-btn:checked { background-color: ") + p.activeToolBg + "; border-color: " +
+           p.activeToolBorder + "; color: " + p.text + "; }\n";
+    css += std::string(".sersif-modal-check-badge { background-color: ") + p.accent + "; color: " + p.accentText +
+           "; }\n";
+    css += std::string(".sersif-modal-sec-lbl { color: ") + p.text + "; }\n";
+    css += std::string(".sersif-modal-sec-ico { color: ") + p.accent + "; }\n";
+    css += std::string(".sersif-modal-cfg-btn, .sersif-modal-btn-cancel { background-color: ") + p.surfaceAlt +
+           "; background-image: none; border: 1px solid " + p.border + "; color: " + p.text + "; }\n";
+    css += std::string(".sersif-modal-cfg-btn label, .sersif-modal-btn-cancel label { color: ") + p.text + "; }\n";
+    css += std::string(".sersif-modal-cfg-btn:hover, .sersif-modal-btn-cancel:hover { background-color: ") + p.hoverBg +
+           "; border-color: " + p.accent + "; color: " + p.text + "; }\n";
+    css += std::string(".sersif-modal-cfg-btn:checked { background-color: ") + p.activeToolBg + "; border: 2px solid " +
+           p.activeToolBorder + "; color: " + p.text + "; }\n";
+    css += std::string(".sersif-pop-btn-primary { background-color: ") + p.accent +
+           "; background-image: none; border: 1px solid " + p.accent + "; color: " + p.accentText + "; }\n";
+    css += std::string(".sersif-pop-btn-primary:hover { background-color: ") + p.accentHover + "; border-color: " +
+           p.accentHover + "; }\n";
+    css += ".sersif-pop-btn-primary label { color: #ffffff; }\n";
+    css += std::string("window#sersifSettingsModal .sersif-pill-btn { background-color: ") + p.surfaceAlt +
+           "; background-image: none; border-color: " + p.border + "; color: " + p.text + "; }\n";
+    css += std::string("window#sersifSettingsModal .sersif-pill-btn:hover { background-color: ") + p.hoverBg +
+           "; border-color: " + p.accent + "; }\n";
+    css += std::string("window#sersifSettingsModal .sersif-pill-btn:checked { background-color: ") + p.accent +
+           "; border-color: " + p.accent + "; color: " + p.accentText + "; }\n";
+    css += "window#sersifSettingsModal .sersif-pill-btn:checked label { color: #ffffff; }\n";
+    css += std::string("window#sersifSettingsModal .sersif-shortcut-key { background-color: ") + p.hoverBg +
+           "; border-color: " + p.border + "; color: " + p.text + "; }\n";
+    css += std::string(".sersif-modal-orient-pill, .sersif-modal-board-card, .sersif-modal-paper-card, "
+                       ".sersif-modal-brand-card, .sersif-modal-special-row { background-color: ") +
+           p.surfaceAlt + "; background-image: none; border: 1px solid " + p.border + "; color: " + p.text + "; }\n";
+    css += std::string(".sersif-modal-orient-pill:hover, .sersif-modal-board-card:hover, .sersif-modal-paper-card:hover, "
+                       ".sersif-modal-brand-card:hover, .sersif-modal-special-row:hover { background-color: ") +
+           p.hoverBg + "; border-color: " + p.accent + "; }\n";
+    css += std::string(".sersif-modal-orient-pill:checked, .sersif-modal-board-card:checked, .sersif-modal-paper-card:checked, "
+                       ".sersif-modal-brand-card:checked, .sersif-modal-special-row:checked { background-color: ") +
+           p.activeToolBg + "; border: 2px solid " + p.activeToolBorder + "; color: " + p.text + "; }\n";
+    css += std::string(".sersif-modal-paper-lbl { color: ") + p.text + "; }\n";
+    css += std::string(".sersif-modal-none-box { background-color: ") + p.pillWell + "; border-color: " + p.border +
+           "; }\n";
+    css += std::string("#sersifModalPreviewPane { background-color: ") + p.surfaceAlt + "; border-left: 1px solid " +
+           p.border + "; }\n";
+    css += std::string(".sersif-modal-preview-stage { background-color: ") + p.pillWell + "; border: 1px solid " +
+           p.border + "; }\n";
+    css += std::string(".sersif-modal-preview-meta { background-color: ") + p.surface + "; border: 1px solid " +
+           p.border + "; }\n";
+    css += std::string(".sersif-modal-preview-meta-lbl { color: ") + p.text + "; }\n";
+    css += std::string(".sersif-modal-preview-badge { background-color: ") + p.pillWell + "; color: " + p.text + "; }\n";
+
+    // Form controls across dialogs, modals & popovers
+    css += std::string("dialog entry, dialog spinbutton, dialog textview, dialog textview text, dialog combobox button, "
+                       "window#sersifSettingsModal entry, window#sersifSettingsModal spinbutton, window#sersifSettingsModal textview, window#sersifSettingsModal textview text, window#sersifSettingsModal combobox button, "
+                       "window#sersifPageConfigModal entry, window#sersifPageConfigModal spinbutton, window#sersifPageConfigModal textview, window#sersifPageConfigModal textview text, window#sersifPageConfigModal combobox button, "
+                       "popover entry, popover spinbutton { background-color: ") +
+           p.inputBg + "; background-image: none; border: 1px solid " + p.border + "; color: " + p.text + "; }\n";
+    css += std::string("dialog entry:focus, dialog spinbutton:focus, "
+                       "window#sersifSettingsModal entry:focus, window#sersifSettingsModal spinbutton:focus, "
+                       "window#sersifPageConfigModal entry:focus, window#sersifPageConfigModal spinbutton:focus { border-color: ") +
+           p.accent + "; }\n";
+    css += std::string("dialog treeview, dialog treeview.view, filechooserdialog treeview, "
+                       "window#sersifSettingsModal treeview, window#sersifSettingsModal treeview.view, "
+                       "window#sersifSettingsModal list, window#sersifPageConfigModal list, "
+                       "window#sersifPageConfigModal treeview, window#sersifPageConfigModal treeview.view { background-color: ") +
+           p.inputBg + "; color: " + p.text + "; }\n";
+    css += std::string("dialog treeview:selected, dialog list row:selected, dialog list row:selected label, "
+                       "window#sersifSettingsModal treeview:selected, window#sersifSettingsModal list row:selected, window#sersifSettingsModal list row:selected label, "
+                       "window#sersifPageConfigModal treeview:selected, window#sersifPageConfigModal list row:selected, window#sersifPageConfigModal list row:selected label { background-color: ") +
+           p.menuHoverBg + "; color: " + p.menuHoverText + "; }\n";
+    css += std::string("dialog frame > border, window#sersifSettingsModal frame > border, window#sersifPageConfigModal frame > border { border-color: ") +
+           p.border + "; border-radius: 6px; }\n";
+    css += std::string("window#sersifSettingsModal notebook frame > label, window#sersifPageConfigModal notebook frame > label { color: ") +
+           p.text + "; }\n";
+    css += std::string("dialog separator, window#sersifSettingsModal separator, window#sersifPageConfigModal separator { background-color: ") +
+           p.border + "; }\n";
+    css += std::string("dialog checkbutton, dialog radiobutton, window#sersifSettingsModal checkbutton, window#sersifSettingsModal radiobutton, "
+                       "window#sersifPageConfigModal checkbutton, window#sersifPageConfigModal radiobutton { color: ") +
+           p.text + "; }\n";
+    css += std::string("dialog checkbutton check, dialog radiobutton radio, "
+                       "window#sersifSettingsModal checkbutton check, window#sersifSettingsModal radiobutton radio, "
+                       "window#sersifPageConfigModal checkbutton check, window#sersifPageConfigModal radiobutton radio { background-color: ") +
+           p.inputBg + "; background-image: none; border-color: " + p.border + "; }\n";
+    css += std::string("dialog checkbutton check:checked, dialog radiobutton radio:checked, "
+                       "window#sersifSettingsModal checkbutton check:checked, window#sersifSettingsModal radiobutton radio:checked, "
+                       "window#sersifPageConfigModal checkbutton check:checked, window#sersifPageConfigModal radiobutton radio:checked { background-color: ") +
+           p.accent + "; background-image: none; border-color: " + p.accent + "; color: #ffffff; }\n";
+    css += std::string("dialog switch, window#sersifSettingsModal switch, window#sersifPageConfigModal switch { background-color: ") +
+           p.switchOff + "; background-image: none; }\n";
+    css += std::string("dialog switch:checked, window#sersifSettingsModal switch:checked, window#sersifPageConfigModal switch:checked { background-color: ") +
+           p.accent + "; background-image: none; }\n";
+    css += "dialog switch slider, window#sersifSettingsModal switch slider, window#sersifPageConfigModal switch slider { background-color: #ffffff; background-image: none; border-radius: 999px; }\n";
+    css += std::string("dialog scale trough, window#sersifSettingsModal scale trough, window#sersifPageConfigModal scale trough { background-color: ") +
+           p.switchOff + "; border-radius: 999px; }\n";
+    css += std::string("dialog scale highlight, dialog progressbar progress, "
+                       "window#sersifSettingsModal scale highlight, window#sersifSettingsModal progressbar progress, "
+                       "window#sersifPageConfigModal scale highlight, window#sersifPageConfigModal progressbar progress { background-color: ") +
+           p.accent + "; border-radius: 999px; }\n";
+    css += std::string("dialog scale slider, window#sersifSettingsModal scale slider, window#sersifPageConfigModal scale slider { background-color: #ffffff; border: 2px solid ") +
+           p.accent + "; border-radius: 999px; }\n";
+    css += std::string("window#sersifSettingsModal scale value, window#sersifPageConfigModal scale value { color: ") +
+           p.text + "; }\n";
+    css += std::string("dialog scrollbar slider, window#sersifSettingsModal scrollbar slider, window#sersifPageConfigModal scrollbar slider { background-color: ") +
+           p.border + "; border-radius: 999px; }\n";
 
     if (!this->sersifGlobalThemeProvider) {
         this->sersifGlobalThemeProvider = gtk_css_provider_new();
@@ -1773,11 +2054,7 @@ void MainWindow::showSersifSettingsModal() {
     SersifSettingsModal::show(
             GTK_WINDOW(this->window), this->control,
             [this](const std::string& themeId) { this->applySersifTheme(themeId, true); },
-            [this]() {
-                if (this->control) {
-                    this->control->showSettings();
-                }
-            },
+            nullptr,
             [this]() {
                 if (this->control) {
                     this->control->showAbout();
@@ -1798,12 +2075,15 @@ void MainWindow::syncCaptureButtonState(bool active) {
 }
 
 void MainWindow::onPdfDockButtonToggled(GtkToggleButton* sourceBtn) {
-    if (this->sersifSyncingPdfBtns || !sourceBtn || !this->sersifPdfPanel) {
+    if (this->sersifSyncingPdfBtns || !sourceBtn) {
         return;
     }
     this->sersifSyncingPdfBtns = true;
     gboolean active = gtk_toggle_button_get_active(sourceBtn);
-    if (active == TRUE && !this->sersifPdfPanel->hasDocument()) {
+    if (active == TRUE) {
+        this->initPdfWorkspace();
+    }
+    if (active == TRUE && this->sersifPdfPanel && !this->sersifPdfPanel->hasDocument()) {
         if (!this->sersifPdfPanel->tryRestoreLastPdf() && !this->sersifPdfPanel->showOpenFileDialog()) {
             active = FALSE;
         }
@@ -1819,6 +2099,9 @@ void MainWindow::onPdfDockButtonToggled(GtkToggleButton* sourceBtn) {
 }
 
 void MainWindow::setPdfPanelVisible(bool visible) {
+    if (visible) {
+        this->initPdfWorkspace();
+    }
     if (!this->sersifPdfPanel || !this->sersifPdfPanedWidget || visible == this->pdfPanelVisible) {
         return;
     }
@@ -1834,7 +2117,7 @@ void MainWindow::setPdfPanelVisible(bool visible) {
             this->maximized || (this->window && gtk_window_is_maximized(GTK_WINDOW(this->window)));
 
     if (!visible) {
-        this->sersifPdfPanel->cancelActiveCrop();
+        this->sersifPdfPanel->onPdfDockHidden();
     }
 
     if (visible) {
@@ -1927,7 +2210,7 @@ auto MainWindow::getToolMenuHandler() const -> ToolMenuHandler* { return this->t
 
 void MainWindow::loadMainCSS(GladeSearchpath* gladeSearchPath, const gchar* cssFilename) {
     auto filepath = gladeSearchPath->findFile("", cssFilename);
-    xoj::util::GObjectSPtr<GtkCssProvider> provider(gtk_css_provider_new(), xoj::util::adopt);
+    srb::util::GObjectSPtr<GtkCssProvider> provider(gtk_css_provider_new(), srb::util::adopt);
     gtk_css_provider_load_from_path(provider.get(), char_cast(filepath.u8string().c_str()), nullptr);
     gtk_style_context_add_provider_for_screen(gdk_screen_get_default(), GTK_STYLE_PROVIDER(provider.get()),
                                               GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
@@ -1940,7 +2223,7 @@ FloatingToolbox* MainWindow::getFloatingToolbox() const { return this->floatingT
 void MainWindow::setDPI() const {
     double dpiScale = 1.0;
     if (auto dpi = this->getControl()->getSettings()->getDisplayDpi(); dpi == -1) {
-        auto res = xoj::util::gtk::getWidgetDPI(this->window);
+        auto res = srb::util::gtk::getWidgetDPI(this->window);
         dpiScale = res.value_or(Util::DPI_NORMALIZATION_FACTOR) / Util::DPI_NORMALIZATION_FACTOR;
     } else {
         dpiScale = dpi / Util::DPI_NORMALIZATION_FACTOR;
@@ -1984,8 +2267,7 @@ void MainWindow::refreshSersifProjectTabsBar() {
     std::error_code ec;
     for (const auto& tStr: tabs) {
         fs::path tp(std::u8string_view(reinterpret_cast<const char8_t*>(tStr.data()), tStr.size()));
-        const bool isActive = !this->extDetailOpen && !activeEff.empty() &&
-                              (tp == activeEff || fs::equivalent(tp, activeEff, ec));
+        const bool isActive = !activeEff.empty() && (tp == activeEff || fs::equivalent(tp, activeEff, ec));
 
         GtkWidget* tabWrap = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 2);
         gtk_widget_add_css_class(tabWrap, "sersif-proj-tab");
@@ -2008,7 +2290,7 @@ void MainWindow::refreshSersifProjectTabsBar() {
         auto u8Stem = tp.stem().u8string();
         std::string stemStr(reinterpret_cast<const char*>(u8Stem.data()), u8Stem.size());
         if (stemStr.empty()) {
-            stemStr = "Brouillon";
+            stemStr = _("Draft");
         }
         std::string baseStem = stemStr;
         if (isActive && isDirty) {
@@ -2026,72 +2308,33 @@ void MainWindow::refreshSersifProjectTabsBar() {
         gtk_box_append(GTK_BOX(h), lbl);
         gtk_button_set_child(GTK_BUTTON(mainBtn), h);
 
-        using TabAction = std::tuple<MainWindow*, Control*, fs::path>;
+        using TabAction = std::pair<Control*, fs::path>;
         g_signal_connect_data(
                 mainBtn, "clicked",
                 G_CALLBACK(+[](GtkButton*, gpointer d) {
                     auto* p = static_cast<TabAction*>(d);
-                    if (std::get<0>(*p)) {
-                        std::get<0>(*p)->closeExtensionDetailView();
-                    }
-                    if (std::get<1>(*p)) {
-                        std::get<1>(*p)->openProjectTab(std::get<2>(*p));
+                    if (p->first) {
+                        p->first->openProjectTab(p->second);
                     }
                 }),
-                new TabAction(this, this->control, tp),
+                new TabAction(this->control, tp),
                 +[](gpointer d, GClosure*) { delete static_cast<TabAction*>(d); }, GConnectFlags(0));
         gtk_box_pack_start(GTK_BOX(tabWrap), mainBtn, FALSE, FALSE, 0);
 
         GtkWidget* closeBtn = gtk_button_new_with_label("×");
         gtk_widget_set_can_focus(closeBtn, FALSE);
         gtk_widget_add_css_class(closeBtn, "sersif-proj-tab-close");
-        gtk_widget_set_tooltip_text(closeBtn, "Fermer l'onglet (sauvegardé automatiquement)");
+        gtk_widget_set_tooltip_text(closeBtn, _("Close tab (auto-saved)"));
         g_signal_connect_data(
                 closeBtn, "clicked",
                 G_CALLBACK(+[](GtkButton*, gpointer d) {
                     auto* p = static_cast<TabAction*>(d);
-                    if (std::get<0>(*p)) {
-                        std::get<0>(*p)->closeExtensionDetailView();
-                    }
-                    if (std::get<1>(*p)) {
-                        std::get<1>(*p)->closeProjectTab(std::get<2>(*p));
+                    if (p->first) {
+                        p->first->closeProjectTab(p->second);
                     }
                 }),
-                new TabAction(this, this->control, tp),
+                new TabAction(this->control, tp),
                 +[](gpointer d, GClosure*) { delete static_cast<TabAction*>(d); }, GConnectFlags(0));
-        gtk_box_pack_start(GTK_BOX(tabWrap), closeBtn, FALSE, FALSE, 0);
-
-        gtk_box_pack_start(GTK_BOX(this->sersifProjectTabsList), tabWrap, FALSE, FALSE, 0);
-    }
-
-    if (this->extDetailOpen && this->sersifExtDetailPanel) {
-        GtkWidget* tabWrap = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 2);
-        gtk_widget_add_css_class(tabWrap, "sersif-proj-tab");
-        gtk_widget_add_css_class(tabWrap, "sersif-proj-tab-active");
-
-        GtkWidget* mainBtn = gtk_button_new();
-        gtk_widget_set_can_focus(mainBtn, FALSE);
-        gtk_widget_add_css_class(mainBtn, "sersif-proj-tab-btn");
-
-        GtkWidget* h = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 7);
-        GtkWidget* ico = gtk_image_new_from_icon_name("sersif-act-extensions", GTK_ICON_SIZE_MENU);
-        gtk_image_set_pixel_size(GTK_IMAGE(ico), 16);
-        gtk_box_append(GTK_BOX(h), ico);
-
-        GtkWidget* lbl = gtk_label_new(this->sersifExtDetailPanel->getCurrentTitle().c_str());
-        gtk_label_set_ellipsize(GTK_LABEL(lbl), PANGO_ELLIPSIZE_END);
-        gtk_label_set_max_width_chars(GTK_LABEL(lbl), 24);
-        gtk_widget_add_css_class(lbl, "sersif-proj-tab-lbl");
-        gtk_box_append(GTK_BOX(h), lbl);
-        gtk_button_set_child(GTK_BUTTON(mainBtn), h);
-        gtk_box_pack_start(GTK_BOX(tabWrap), mainBtn, FALSE, FALSE, 0);
-
-        GtkWidget* closeBtn = gtk_button_new_with_label("×");
-        gtk_widget_set_can_focus(closeBtn, FALSE);
-        gtk_widget_add_css_class(closeBtn, "sersif-proj-tab-close");
-        gtk_widget_set_tooltip_text(closeBtn, "Revenir au tableau");
-        g_signal_connect_swapped(closeBtn, "clicked",
-                                 G_CALLBACK(+[](MainWindow* mw) { mw->closeExtensionDetailView(); }), this);
         gtk_box_pack_start(GTK_BOX(tabWrap), closeBtn, FALSE, FALSE, 0);
 
         gtk_box_pack_start(GTK_BOX(this->sersifProjectTabsList), tabWrap, FALSE, FALSE, 0);
@@ -2099,63 +2342,4 @@ void MainWindow::refreshSersifProjectTabsBar() {
 
     this->syncSersifDirtyUiState(isDirty);
     gtk_widget_show_all(this->sersifProjectTabsList);
-}
-
-void MainWindow::openExtensionDetailView(const sersif::service::MarketplaceExtension* marketExt, Plugin* installedPlugin,
-                                         bool isInstalling, bool userRemovable,
-                                         SersifExtensionDetailPanel::Callbacks callbacks) {
-    if (!this->mainContentWidget) {
-        return;
-    }
-    this->sersifExtDetailPanel = std::make_unique<SersifExtensionDetailPanel>(this->control, std::move(callbacks));
-
-    // Remove previous detail widget if any before packing the refreshed panel widget
-    GList* mcChildren = gtk_container_get_children(GTK_CONTAINER(this->mainContentWidget.get()));
-    for (GList* it = mcChildren; it != nullptr; it = it->next) {
-        GtkWidget* w = GTK_WIDGET(it->data);
-        if (g_strcmp0(gtk_widget_get_name(w), "sersifExtDetailPanel") == 0) {
-            gtk_container_remove(GTK_CONTAINER(this->mainContentWidget.get()), w);
-        }
-    }
-    g_list_free(mcChildren);
-
-    GtkWidget* detailWidget = this->sersifExtDetailPanel->getWidget();
-    gtk_box_pack_start(GTK_BOX(this->mainContentWidget.get()), detailWidget, TRUE, TRUE, 0);
-    this->sersifExtDetailPanel->showExtension(marketExt, installedPlugin, isInstalling, userRemovable);
-
-    if (this->sersifCanvasOverlay) {
-        gtk_widget_hide(this->sersifCanvasOverlay);
-    } else if (this->winXournal) {
-        gtk_widget_hide(this->winXournal);
-    }
-    gtk_widget_show(detailWidget);
-    this->extDetailOpen = true;
-    refreshSersifProjectTabsBar();
-}
-
-void MainWindow::refreshExtensionDetailViewIfOpen(const std::string& extId,
-                                                  const sersif::service::MarketplaceExtension* marketExt,
-                                                  Plugin* installedPlugin, bool isInstalling, bool userRemovable) {
-    if (!this->extDetailOpen || !this->sersifExtDetailPanel ||
-        this->sersifExtDetailPanel->getCurrentId() != extId) {
-        return;
-    }
-    this->sersifExtDetailPanel->showExtension(marketExt, installedPlugin, isInstalling, userRemovable);
-    refreshSersifProjectTabsBar();
-}
-
-void MainWindow::closeExtensionDetailView() {
-    if (!this->extDetailOpen) {
-        return;
-    }
-    this->extDetailOpen = false;
-    if (this->sersifExtDetailPanel) {
-        gtk_widget_hide(this->sersifExtDetailPanel->getWidget());
-    }
-    if (this->sersifCanvasOverlay) {
-        gtk_widget_show(this->sersifCanvasOverlay);
-    } else if (this->winXournal) {
-        gtk_widget_show(this->winXournal);
-    }
-    refreshSersifProjectTabsBar();
 }

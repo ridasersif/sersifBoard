@@ -4,7 +4,7 @@
  * Abstract representation of slider-based tools.
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -34,7 +34,7 @@ public:
         g_action_change_state(G_ACTION(gAction), makeGVariant(state));
     }
 
-    static xoj::util::WidgetSPtr createItem(AbstractSliderItem* self, bool horizontal) {
+    static srb::util::WidgetSPtr createItem(AbstractSliderItem* self, bool horizontal) {
         GtkOrientation orientation = horizontal ? GTK_ORIENTATION_HORIZONTAL : GTK_ORIENTATION_VERTICAL;
         const double min = FinalSliderType::scaleFunction(self->range.min);
         const double max = FinalSliderType::scaleFunction(self->range.max);
@@ -53,7 +53,7 @@ public:
         gtk_widget_set_can_focus(GTK_WIDGET(slider), false);  // todo(gtk4) not necessary anymore
 
         // gAction does not own the return GVariant and it is not floating either!
-        xoj::util::GVariantSPtr state(g_action_get_state(G_ACTION(self->gAction.get())), xoj::util::adopt);
+        srb::util::GVariantSPtr state(g_action_get_state(G_ACTION(self->gAction.get())), srb::util::adopt);
         gtk_range_set_value(slider, FinalSliderType::scaleFunction(getGVariantValue<double>(state.get())));
 
         g_signal_connect_object(slider, "value-changed", G_CALLBACK(valueChangedCb), self->gAction.get(),
@@ -62,8 +62,8 @@ public:
         g_signal_connect_object(
                 self->gAction.get(), "notify::state", G_CALLBACK(+[](GObject* action, GParamSpec*, gpointer slider) {
                     // action does not own the return GVariant and it is not floating either!
-                    xoj::util::GVariantSPtr state(g_action_get_state(G_ACTION(action)), xoj::util::adopt);
-                    xoj_assert(state);
+                    srb::util::GVariantSPtr state(g_action_get_state(G_ACTION(action)), srb::util::adopt);
+                    srb_assert(state);
                     g_signal_handlers_block_by_func(slider, (gpointer)valueChangedCb, action);
                     gtk_range_set_value(GTK_RANGE(slider),
                                         FinalSliderType::scaleFunction(getGVariantValue<double>(state.get())));
@@ -71,7 +71,7 @@ public:
                 }),
                 slider, GConnectFlags(0));
 
-        xoj::util::gtk::setWidgetFollowActionEnabled(GTK_WIDGET(slider), G_ACTION(self->gAction.get()));
+        srb::util::gtk::setWidgetFollowActionEnabled(GTK_WIDGET(slider), G_ACTION(self->gAction.get()));
 
         if constexpr (FinalSliderType::DISPLAY_VALUE) {
             gtk_scale_set_draw_value(GTK_SCALE(slider), true);
@@ -83,6 +83,6 @@ public:
                     nullptr, nullptr);
         }
 
-        return xoj::util::WidgetSPtr(GTK_WIDGET(slider), xoj::util::adopt);
+        return srb::util::WidgetSPtr(GTK_WIDGET(slider), srb::util::adopt);
     }
 };

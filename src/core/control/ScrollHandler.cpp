@@ -7,12 +7,12 @@
 #include "control/NavigationHistory.h"    // for NavigationHistory
 #include "control/zoom/ZoomControl.h"     // for ZoomControl
 #include "gui/MainWindow.h"               // for MainWindow
-#include "gui/XournalView.h"              // for XournalView
+#include "gui/BoardView.h"              // for BoardView
 #include "gui/sidebar/Sidebar.h"          // for Sidebar
 #include "gui/widgets/SpinPageAdapter.h"  // for SpinPageAdapter
 #include "model/Document.h"               // for Document
 #include "model/LinkDestination.h"        // for LinkDestination
-#include "model/XojPage.h"                // for XojPage
+#include "model/SrbPage.h"                // for SrbPage
 #include "util/Util.h"                    // for npos
 
 #include "Control.h"  // for Control
@@ -22,13 +22,13 @@ ScrollHandler::ScrollHandler(Control* control): control(control) {}
 ScrollHandler::~ScrollHandler() = default;
 
 void ScrollHandler::goToPreviousPage() {
-    if (auto* xv = this->control->getXournalView()) {
+    if (auto* xv = this->control->getBoardView()) {
         scrollToPage(xv->getCurrentPage() - 1);
     }
 }
 
 void ScrollHandler::goToNextPage() {
-    if (auto* xv = this->control->getXournalView()) {
+    if (auto* xv = this->control->getBoardView()) {
         scrollToPage(xv->getCurrentPage() + 1);
     }
 }
@@ -52,7 +52,7 @@ void ScrollHandler::goToFirstPage() {
     }
 }
 
-void ScrollHandler::scrollToPage(const PageRef& page, XojPdfRectangle rect) {
+void ScrollHandler::scrollToPage(const PageRef& page, SrbPdfRectangle rect) {
     Document* doc = this->control->getDocument();
 
     doc->lock_shared();
@@ -64,17 +64,17 @@ void ScrollHandler::scrollToPage(const PageRef& page, XojPdfRectangle rect) {
     }
 }
 
-void ScrollHandler::scrollToPage(size_t page, XojPdfRectangle rect) {
-    XournalView* xv = this->control->getXournalView();
+void ScrollHandler::scrollToPage(size_t page, SrbPdfRectangle rect) {
+    BoardView* xv = this->control->getBoardView();
     if (xv == nullptr) {
-        g_warning("XournalView is nullptr!");
+        g_warning("BoardView is nullptr!");
         return;
     }
 
     xv->scrollTo(page, rect);
 }
 
-void ScrollHandler::jumpToPage(const PageRef& page, XojPdfRectangle rect) {
+void ScrollHandler::jumpToPage(const PageRef& page, SrbPdfRectangle rect) {
     Document* doc = this->control->getDocument();
 
     doc->lock_shared();
@@ -86,7 +86,7 @@ void ScrollHandler::jumpToPage(const PageRef& page, XojPdfRectangle rect) {
     }
 }
 
-void ScrollHandler::jumpToPage(size_t page, XojPdfRectangle rect) {
+void ScrollHandler::jumpToPage(size_t page, SrbPdfRectangle rect) {
     this->control->getNavigationHistory()->recordNavPoint();
     scrollToPage(page, rect);
 }
@@ -132,7 +132,7 @@ void ScrollHandler::scrollToAnnotatedPage(bool next) {
 }
 
 auto ScrollHandler::isPageVisible(size_t page, int* visibleHeight) -> bool {
-    XournalView* xv = this->control->getXournalView();
+    BoardView* xv = this->control->getBoardView();
     if (!xv) {
         if (visibleHeight) {
             *visibleHeight = 0;

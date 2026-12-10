@@ -4,7 +4,7 @@
  * Page handler
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -19,10 +19,10 @@
 class Element;
 class PageListener;
 class Range;
-namespace xoj::util {
+namespace srb::util {
 template <class T>
 class Rectangle;
-}  // namespace xoj::util
+}  // namespace srb::util
 
 class PageHandler {
 public:
@@ -30,7 +30,7 @@ public:
     virtual ~PageHandler();
 
 public:
-    void fireRectChanged(xoj::util::Rectangle<double>& rect);
+    void fireRectChanged(srb::util::Rectangle<double>& rect);
     void fireRangeChanged(Range& range);
     void fireElementChanged(const Element* elem);
     /**

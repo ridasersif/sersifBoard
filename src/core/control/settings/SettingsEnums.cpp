@@ -43,8 +43,11 @@ auto iconThemeFromString(const std::string& iconThemeStr) -> IconTheme {
     if (iconThemeStr == "iconsLucide") {
         return ICON_THEME_LUCIDE;
     }
+    if (iconThemeStr == "iconsEmoji") {
+        return ICON_THEME_EMOJI;
+    }
     g_warning("Settings::Unknown icon theme: %s\n", iconThemeStr.c_str());
-    return ICON_THEME_COLOR;
+    return ICON_THEME_EMOJI;
 }
 
 auto themeVariantFromString(const std::string& themeVariantStr) -> ThemeVariant {

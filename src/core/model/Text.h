@@ -4,7 +4,7 @@
  * A text element
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -20,13 +20,13 @@
 #include "util/raii/GObjectSPtr.h"
 
 #include "AudioContent.h"
-#include "Font.h"  // for XojFont
+#include "Font.h"  // for SrbFont
 #include "RectangularElement.h"
 #include "TextAlignment.h"
 
 class ObjectInputStream;
 class ObjectOutputStream;
-class XojPdfRectangle;
+class SrbPdfRectangle;
 
 class Text: public RectangularElement, public AudioContent {
 public:
@@ -36,9 +36,9 @@ public:
     static constexpr double NO_WRAP = -1;
 
 public:
-    void setFont(const XojFont& font);
-    XojFont& getFont();
-    const XojFont& getFont() const;
+    void setFont(const SrbFont& font);
+    SrbFont& getFont();
+    const SrbFont& getFont() const;
     double getFontSize() const;       // same result as getFont()->getSize(), but const
     std::string getFontName() const;  // same result as getFont()->getName(), but const
 
@@ -48,7 +48,7 @@ public:
     void setInEditing(bool inEditing);
     bool isInEditing() const;
 
-    xoj::util::GObjectSPtr<PangoLayout> createPangoLayout() const;
+    srb::util::GObjectSPtr<PangoLayout> createPangoLayout() const;
     void updatePangoFont(PangoLayout* layout) const;
 
     /// Set the text's wrapping width. Use Text::NO_WRAP to disable wrapping
@@ -72,9 +72,9 @@ public:
     void readSerialized(ObjectInputStream& in) override;
 
     struct Boxes {
-        xoj::util::Size<double> theoreticalSize;
+        srb::util::Size<double> theoreticalSize;
         /// Could be larger or smaller than the theoretical size, and there could be an offset
-        xoj::util::Rectangle<double> effectiveBounds;
+        srb::util::Rectangle<double> effectiveBounds;
     };
     /// Get the boxes out of a Pango context, ignoring any affine transformation
     static Boxes computeBoxesForLayout(PangoLayout* layout, double wrapWidth);
@@ -83,10 +83,10 @@ protected:
     void calcSize() const override;
 
 public:
-    std::vector<XojPdfRectangle> findText(const std::string& search) const;
+    std::vector<SrbPdfRectangle> findText(const std::string& search) const;
 
 private:
-    XojFont font;
+    SrbFont font;
 
     std::string text;
 
@@ -95,7 +95,7 @@ private:
      *
      * Could be larger or smaller than the theoretical size this->naturalSize, and there could be an offset
      */
-    mutable xoj::util::Rectangle<double> effectiveBounds;
+    mutable srb::util::Rectangle<double> effectiveBounds;
 
     double wrapWidth = NO_WRAP;  ///< NO_WRAP for no wrap
     TextAlignment align = TextAlignment::LEFT;

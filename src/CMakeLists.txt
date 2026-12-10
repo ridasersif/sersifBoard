@@ -5,12 +5,12 @@ cmake_policy(VERSION 3.13)
 
 
 ##############################
-# xoj default option target
+# srb default option target
 ##############################
 
 add_library(defaults INTERFACE)
 target_include_directories(defaults INTERFACE ${PROJECT_BINARY_DIR}/src)
-add_library(xoj::defaults ALIAS defaults)
+add_library(srb::defaults ALIAS defaults)
 if (MSVC) # clang-cl.exe, cl.exe
   target_compile_definitions(defaults INTERFACE NOMINMAX WIN32_LEAN_AND_MEAN)
   target_compile_options(defaults INTERFACE -utf-8)
@@ -31,72 +31,72 @@ endif (DEV_ENABLE_GCOV)
 add_subdirectory(util)
 
 ##############################
-# xournalpp-core
+# sersif-board-core
 ##############################
 
 add_subdirectory(core)
 
 ##############################
-# xournalpp-wrapper: catches crashes
+# sersif-board-wrapper: catches crashes
 ##############################
 
 # The crash dialog's ui file is stored as gresource to make sure the wrapper is standalone
 find_program(GLIB_COMPILE_RESOURCES NAMES glib-compile-resources REQUIRED)
 
-set(XOURNAL_WRAPPER_GRESOURCE_C   xournalpp-wrapper.gresource.c)
-set(XOURNAL_WRAPPER_GRESOURCE_XML exe/xournalpp-wrapper.gresource.xml)
+set(SERSIF_WRAPPER_GRESOURCE_C   sersifboard-wrapper.gresource.c)
+set(SERSIF_WRAPPER_GRESOURCE_XML exe/sersifboard-wrapper.gresource.xml)
 
 add_custom_command(
-    OUTPUT ${XOURNAL_WRAPPER_GRESOURCE_C}
+    OUTPUT ${SERSIF_WRAPPER_GRESOURCE_C}
     WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
     COMMAND ${GLIB_COMPILE_RESOURCES}
     ARGS
         --generate-source
         --sourcedir=${CMAKE_SOURCE_DIR}
-        --target=${CMAKE_CURRENT_BINARY_DIR}/${XOURNAL_WRAPPER_GRESOURCE_C}
-        ${XOURNAL_WRAPPER_GRESOURCE_XML}
+        --target=${CMAKE_CURRENT_BINARY_DIR}/${SERSIF_WRAPPER_GRESOURCE_C}
+        ${SERSIF_WRAPPER_GRESOURCE_XML}
     VERBATIM
-    MAIN_DEPENDENCY ${XOURNAL_WRAPPER_GRESOURCE_XML}
+    MAIN_DEPENDENCY ${SERSIF_WRAPPER_GRESOURCE_XML}
     DEPENDS
         ${CMAKE_SOURCE_DIR}/ui/crashDialog.glade
 )
 
 add_custom_target(
-    xournalpp-wrapper-resource
-    DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/${XOURNAL_WRAPPER_GRESOURCE_C}
+    sersif-board-wrapper-resource
+    DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/${SERSIF_WRAPPER_GRESOURCE_C}
 )
 
-add_executable(xournalpp-wrapper exe/Xournalpp-wrapper.cpp ${CMAKE_CURRENT_BINARY_DIR}/${XOURNAL_WRAPPER_GRESOURCE_C})
+add_executable(sersif-board-wrapper exe/SersifBoard-wrapper.cpp ${CMAKE_CURRENT_BINARY_DIR}/${SERSIF_WRAPPER_GRESOURCE_C})
 set_source_files_properties(
-    ${CMAKE_CURRENT_BINARY_DIR}/${XOURNAL_WRAPPER_GRESOURCE_C}
+    ${CMAKE_CURRENT_BINARY_DIR}/${SERSIF_WRAPPER_GRESOURCE_C}
     PROPERTIES GENERATED TRUE
 )
 
-add_dependencies(xournalpp-wrapper xournalpp-wrapper-resource)
-target_link_libraries(xournalpp-wrapper
-        PUBLIC xoj::defaults xoj::util xoj::external_modules)
-set_target_properties(xournalpp-wrapper PROPERTIES OUTPUT_NAME "SersifBoard-wrapper"
+add_dependencies(sersif-board-wrapper sersif-board-wrapper-resource)
+target_link_libraries(sersif-board-wrapper
+        PUBLIC srb::defaults srb::util srb::external_modules)
+set_target_properties(sersif-board-wrapper PROPERTIES OUTPUT_NAME "SersifBoard-wrapper"
         RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}"
         MACOSX_BUNDLE $<IF:$<PLATFORM_ID:Darwin>,TRUE,${CMAKE_MACOSX_BUNDLE}>
         WIN32_EXECUTABLE $<IF:$<PLATFORM_ID:Windows>,TRUE,${CMAKE_WIN32_EXECUTABLE}>
         )
-target_include_directories(xournalpp-wrapper PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
+target_include_directories(sersif-board-wrapper PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
 
 
 ##############################
-# xournalpp main program
+# sersif-board main program
 ##############################
 
-add_executable(xournalpp exe/Xournalpp.cpp)
-target_link_libraries(xournalpp PRIVATE xoj::core xoj::util)
-set_target_properties(xournalpp PROPERTIES OUTPUT_NAME "SersifBoard"
+add_executable(sersif-board exe/SersifBoard.cpp)
+target_link_libraries(sersif-board PRIVATE srb::core srb::util)
+set_target_properties(sersif-board PROPERTIES OUTPUT_NAME "SersifBoard"
         RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}"
         MACOSX_BUNDLE $<IF:$<PLATFORM_ID:Darwin>,TRUE,${CMAKE_MACOSX_BUNDLE}>
         WIN32_EXECUTABLE $<IF:$<PLATFORM_ID:Windows>,TRUE,${CMAKE_WIN32_EXECUTABLE}>
         )
 if (WIN32)
   # Make sure Windows executable has all symbols
-  target_link_options(xournalpp PRIVATE "-Wl,--export-all-symbols")
+  target_link_options(sersif-board PRIVATE "-Wl,--export-all-symbols")
 endif()
 
 ###############################
@@ -113,9 +113,9 @@ endif()
 
 if (APPLE)
   # MacOS specific source files
-  file (GLOB xournalpp-sources-osx exe/osx/*.cpp exe/osx/*.h)
-  target_sources(xournalpp PRIVATE ${xournalpp-sources-osx})
-  target_include_directories(xournalpp PRIVATE exe)
+  file (GLOB sersif-board-sources-osx exe/osx/*.cpp exe/osx/*.h)
+  target_sources(sersif-board PRIVATE ${sersif-board-sources-osx})
+  target_include_directories(sersif-board PRIVATE exe)
 endif()
 
 if (WIN32)
@@ -141,16 +141,16 @@ if (WIN32)
   )
   unset(ICON_SIZES)
   unset(ICON_DEPS)
-  add_custom_target(xournalpp_icon DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/win32/sersifboard.ico)
-  add_dependencies(xournalpp xournalpp_icon)
-  add_dependencies(xournalpp-wrapper xournalpp_icon)
+  add_custom_target(sersif_board_icon DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/win32/sersifboard.ico)
+  add_dependencies(sersif-board sersif_board_icon)
+  add_dependencies(sersif-board-wrapper sersif_board_icon)
   
   # windows specific source files
-  target_sources(xournalpp PRIVATE exe/win32/console.cpp)
-  target_sources(xournalpp-wrapper PRIVATE exe/win32/console.cpp)
+  target_sources(sersif-board PRIVATE exe/win32/console.cpp)
+  target_sources(sersif-board-wrapper PRIVATE exe/win32/console.cpp)
   if (MSVC)
-    target_sources(xournalpp PRIVATE exe/win32/gui_main.cpp)
-    target_sources(xournalpp-wrapper PRIVATE exe/win32/gui_main.cpp)
+    target_sources(sersif-board PRIVATE exe/win32/gui_main.cpp)
+    target_sources(sersif-board-wrapper PRIVATE exe/win32/gui_main.cpp)
   endif()
   
   # windows specific appinfo
@@ -160,20 +160,20 @@ if (WIN32)
   endif()
   enable_language(RC)
 
-  configure_file(exe/win32/xpp.rc.in ${CMAKE_CURRENT_BINARY_DIR}/win32/xpp.rc)
-  target_sources(xournalpp PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/win32/xpp.rc)
-  target_sources(xournalpp-wrapper PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/win32/xpp.rc)
+  configure_file(exe/win32/sersifboard.rc.in ${CMAKE_CURRENT_BINARY_DIR}/win32/sersifboard.rc)
+  target_sources(sersif-board PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/win32/sersifboard.rc)
+  target_sources(sersif-board-wrapper PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/win32/sersifboard.rc)
 endif ()
 # Until here
 ################################
 
-install(TARGETS xournalpp-wrapper
+install(TARGETS sersif-board-wrapper
         RUNTIME DESTINATION bin
-        COMPONENT xournalpp-wrapper
+        COMPONENT sersif-board-wrapper
         )
-install(TARGETS xournalpp
+install(TARGETS sersif-board
         RUNTIME DESTINATION bin
-        COMPONENT xournalpp
+        COMPONENT sersif-board
         )
 
-add_subdirectory(xoj-preview-extractor)
+add_subdirectory(srb-preview-extractor)

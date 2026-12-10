@@ -7,7 +7,7 @@
 
 struct _cairo;
 
-namespace xoj::util {
+namespace srb::util {
 /**
  * A 2D matrix for affine transformations.
  * xx xy shift.x
@@ -66,7 +66,7 @@ struct Matrix {
     }
 
     /// Apply the matrix without the offset
-    [[nodiscard]] constexpr xoj::util::Point<double> applyToVector(const xoj::util::Point<double>& v) const {
+    [[nodiscard]] constexpr srb::util::Point<double> applyToVector(const srb::util::Point<double>& v) const {
         return {xx * v.x + xy * v.y, yx * v.x + yy * v.y};
     }
     /// Apply the matrix with the offset
@@ -84,6 +84,6 @@ struct Matrix {
     double yy = 1.0;      ///< y scale
     Point<double> shift;  ///< translation
 };
-}  // namespace xoj::util
+}  // namespace srb::util
 
-auto operator<<(std::ostream& os, xoj::util::Matrix const& m) -> std::ostream&;
+auto operator<<(std::ostream& os, srb::util::Matrix const& m) -> std::ostream&;

@@ -4,7 +4,7 @@
  * A flying icon widget on the drawing area
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -31,7 +31,7 @@ public:
 
 public:
     /// Move the icon at the provided coordinates (in widget-coordinates).
-    void setPosition(xoj::util::Point<int> position);
+    void setPosition(srb::util::Point<int> position);
 
     inline GtkWidget* getWidget() { return widget.get(); }
     /// Signals added this way will be disconnected upon destruction
@@ -47,12 +47,12 @@ private:
 private:
     MainWindow* mainWindow;
     GtkOverlay* overlay;  //< Parent overlay
-    xoj::util::raii::WidgetSPtr widget;
+    srb::util::raii::WidgetSPtr widget;
 
-    xoj::util::Point<char> anchor = {};  // 0 = anchor WEST/NORTH, 1 = CENTER, 2 = anchor EAST/SOUTH
+    srb::util::Point<char> anchor = {};  // 0 = anchor WEST/NORTH, 1 = CENTER, 2 = anchor EAST/SOUTH
 
     /// Communicating with getOverlayPosition callback
-    xoj::util::Point<int> position = {};
+    srb::util::Point<int> position = {};
 
     std::vector<std::pair<GObject*, gulong>> signals;
 };

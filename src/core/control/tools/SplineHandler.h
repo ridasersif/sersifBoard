@@ -4,7 +4,7 @@
  * Handles input to draw a spline consisting of linear and cubic spline segments
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -28,16 +28,16 @@
 class PositionInputData;
 class Control;
 
-namespace xoj::util {
+namespace srb::util {
 template <class T>
 class DispatchPool;
 };
 
-namespace xoj::view {
+namespace srb::view {
 class OverlayView;
 class Repaintable;
 class SplineToolView;
-};  // namespace xoj::view
+};  // namespace srb::view
 
 /**
  * @brief Helper structure for communication with the views
@@ -69,7 +69,7 @@ public:
     SplineHandler(Control* control, const PageRef& page);
     ~SplineHandler() override;
 
-    std::unique_ptr<xoj::view::OverlayView> createView(xoj::view::Repaintable* parent) const override;
+    std::unique_ptr<srb::view::OverlayView> createView(srb::view::Repaintable* parent) const override;
 
     void onSequenceCancelEvent() override;
     bool onMotionNotifyEvent(const PositionInputData& pos, double zoom) override;
@@ -85,7 +85,7 @@ public:
     void zoomChanged() override;
 
 public:
-    const std::shared_ptr<xoj::util::DispatchPool<xoj::view::SplineToolView>>& getViewPool() const;
+    const std::shared_ptr<srb::util::DispatchPool<srb::view::SplineToolView>>& getViewPool() const;
 
     using Data = SplineHandlerData;
     std::optional<Data> getData() const;
@@ -123,7 +123,7 @@ private:
     bool inFirstKnotAttractionZone = false;
     SnapToGridInputHandler snappingHandler;
 
-    std::shared_ptr<xoj::util::DispatchPool<xoj::view::SplineToolView>> viewPool;
+    std::shared_ptr<srb::util::DispatchPool<srb::view::SplineToolView>> viewPool;
 
     static constexpr double KNOTS_ATTRACTION_RADIUS_IN_PIXELS = 10.0;  // for circling the spline's knots
 };

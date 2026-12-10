@@ -4,7 +4,7 @@
  * A preview entry in a sidebar
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -94,10 +94,10 @@ protected:
     std::mutex drawingMutex{};
 
     /// Buffer because of performance reasons
-    xoj::util::CairoSurfaceSPtr buffer;
+    srb::util::CairoSurfaceSPtr buffer;
 
     /// The main widget, containing the miniature
-    xoj::util::WidgetSPtr button;
+    srb::util::WidgetSPtr button;
 
     friend class PreviewJob;
 };

@@ -9,7 +9,7 @@
 #include "util/raii/CairoWrappers.h"
 #include "view/Repaintable.h"
 
-using namespace xoj::view;
+using namespace srb::view;
 
 SelectorView::SelectorView(const Selector* selector, Repaintable* parent, Color selectorColor):
         OverlayView(parent), selector(selector), selectorColor(selectorColor) {
@@ -25,7 +25,7 @@ void SelectorView::draw(cairo_t* cr) const {
         return;
     }
 
-    xoj::util::CairoSaveGuard saveGuard(cr);  // cairo_save
+    srb::util::CairoSaveGuard saveGuard(cr);  // cairo_save
 
     // set the line always the same size on display
     cairo_set_line_width(cr, BORDER_WIDTH_IN_PIXELS / this->parent->getZoom());
@@ -50,7 +50,7 @@ void SelectorView::on(SelectorView::FlagDirtyRegionRequest, Range rg) {
     this->parent->flagDirtyRegion(rg);
 }
 
-void xoj::view::SelectorView::deleteOn(xoj::view::SelectorView::DeleteViewsRequest, Range rg) {
+void srb::view::SelectorView::deleteOn(srb::view::SelectorView::DeleteViewsRequest, Range rg) {
     rg.addPadding(BORDER_WIDTH_IN_PIXELS / this->parent->getZoom());
     this->parent->deleteOverlayView(this, rg);
 }

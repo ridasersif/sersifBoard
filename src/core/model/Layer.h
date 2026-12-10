@@ -4,7 +4,7 @@
  * A layer on a page
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -80,7 +80,7 @@ public:
      */
     auto getElements() -> std::vector<ElementPtr>&;
 
-    auto getElementsView() const -> xoj::util::PointerContainerView<std::vector<ElementPtr>>;
+    auto getElementsView() const -> srb::util::PointerContainerView<std::vector<ElementPtr>>;
 
     /**
      * Returns whether or not the Layer is empty

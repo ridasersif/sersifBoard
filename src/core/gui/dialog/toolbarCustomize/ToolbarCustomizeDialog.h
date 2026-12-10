@@ -4,7 +4,7 @@
  * Toolbar edit dialog
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -87,7 +87,7 @@ private:
     const std::vector<ColorToolItemDragData> colorItemData;
     static std::array<SeparatorData, 2> separators;
 
-    xoj::util::GtkWindowUPtr window;
+    srb::util::GtkWindowUPtr window;
     GtkNotebook* notebook;
     Palette palette;
 };

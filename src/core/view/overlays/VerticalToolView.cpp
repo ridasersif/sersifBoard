@@ -7,7 +7,7 @@
 #include "view/Repaintable.h"
 #include "view/View.h"
 
-using namespace xoj::view;
+using namespace srb::view;
 
 VerticalToolView::VerticalToolView(const VerticalToolHandler* handler, Repaintable* parent, ZoomControl* zoomControl,
                                    const Settings* settings):
@@ -22,7 +22,7 @@ VerticalToolView::~VerticalToolView() noexcept {
 }
 
 void VerticalToolView::draw(cairo_t* cr) const {
-    xoj::util::CairoSaveGuard saveGuard(cr);
+    srb::util::CairoSaveGuard saveGuard(cr);
 
     const double startY = toolHandler->getStartY();
     const double endY = toolHandler->getEndY();
@@ -40,13 +40,13 @@ void VerticalToolView::draw(cairo_t* cr) const {
 }
 
 void VerticalToolView::drawWithoutDrawingAids(cairo_t* cr) const {
-    xoj::util::CairoSaveGuard saveGuard(cr);
+    srb::util::CairoSaveGuard saveGuard(cr);
 
     if (!mask.isInitialized()) {
         // Initialize the mask on first call, when changing sides or upon zoom change
         mask = createMask(cr);
-        xoj::view::ElementContainerView v(this->toolHandler);
-        v.draw(xoj::view::Context::createDefault(mask.get()));
+        srb::view::ElementContainerView v(this->toolHandler);
+        v.draw(srb::view::Context::createDefault(mask.get()));
     }
 
     cairo_translate(cr, 0, toolHandler->getEndY() - toolHandler->getStartY());

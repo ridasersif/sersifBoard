@@ -10,8 +10,8 @@
 #include <glib.h>  // for g_warning
 
 #include "control/settings/Settings.h"  // for Settings
-#include "pdf/base/XojPdfDocument.h"    // for XojPdfDocument
-#include "util/Assert.h"                // for xoj_assert
+#include "pdf/base/SrbPdfDocument.h"    // for SrbPdfDocument
+#include "util/Assert.h"                // for srb_assert
 #include "util/Range.h"                 // for Range
 #include "util/i18n.h"                  // for _
 #include "util/safe_casts.h"            // for as_unsigned
@@ -29,13 +29,13 @@ public:
      * @param popplerPage
      * @param buffer is the result of rendering popplerPage
      */
-    PdfCacheEntry(XojPdfPageSPtr popplerPage, xoj::view::Mask&& buffer):
-            popplerPage(std::move(popplerPage)), buffer(std::forward<xoj::view::Mask>(buffer)) {}
+    PdfCacheEntry(SrbPdfPageSPtr popplerPage, srb::view::Mask&& buffer):
+            popplerPage(std::move(popplerPage)), buffer(std::forward<srb::view::Mask>(buffer)) {}
 
     ~PdfCacheEntry() = default;
 
-    XojPdfPageSPtr popplerPage;
-    xoj::view::Mask buffer;
+    SrbPdfPageSPtr popplerPage;
+    srb::view::Mask buffer;
 };
 
 static double getPercentZoomChange(double oldZoom, double newZoom) {
@@ -43,7 +43,7 @@ static double getPercentZoomChange(double oldZoom, double newZoom) {
     return std::abs(oldZoom - newZoom) * 100.0 / averagedZoom;
 }
 
-PdfCache::PdfCache(const XojPdfDocument& doc, Settings* settings): pdfDocument(doc) { updateSettings(settings); }
+PdfCache::PdfCache(const SrbPdfDocument& doc, Settings* settings): pdfDocument(doc) { updateSettings(settings); }
 
 PdfCache::~PdfCache() = default;
 
@@ -67,8 +67,8 @@ void PdfCache::evictAllExcept(const std::unordered_set<size_t>& retainedPdfPages
     std::lock_guard<std::mutex> lock(this->renderMutex);
 
     for (auto& entry: this->data) {
-        xoj_assert(entry);
-        xoj_assert(entry->popplerPage);
+        srb_assert(entry);
+        srb_assert(entry->popplerPage);
 
         const size_t pdfPageNo = static_cast<size_t>(entry->popplerPage->getPageId());
         if (retainedPdfPages.find(pdfPageNo) == retainedPdfPages.end()) {
@@ -89,9 +89,9 @@ auto PdfCache::lookup(size_t pdfPageNo) const -> const PdfCacheEntry* {
     return nullptr;
 }
 
-auto PdfCache::cache(XojPdfPageSPtr popplerPage, xoj::view::Mask&& buffer) -> const PdfCacheEntry* {
-    xoj_assert(this->maxSize > 0);
-    xoj_assert(popplerPage);
+auto PdfCache::cache(SrbPdfPageSPtr popplerPage, srb::view::Mask&& buffer) -> const PdfCacheEntry* {
+    srb_assert(this->maxSize > 0);
+    srb_assert(popplerPage);
     const auto pageId = popplerPage->getPageId();
 
     auto existingIt = std::find_if(this->data.begin(), this->data.end(),
@@ -105,7 +105,7 @@ auto PdfCache::cache(XojPdfPageSPtr popplerPage, xoj::view::Mask&& buffer) -> co
     }
 
     this->data.emplace_front(
-            std::make_unique<PdfCacheEntry>(std::move(popplerPage), std::forward<xoj::view::Mask>(buffer)));
+            std::make_unique<PdfCacheEntry>(std::move(popplerPage), std::forward<srb::view::Mask>(buffer)));
 
     return this->data.front().get();
 }
@@ -135,7 +135,7 @@ void PdfCache::render(cairo_t* cr, size_t pdfPageNo, double zoom, double pageWid
             return;
         }
 
-        xoj::view::Mask buffer(cairo_get_target(cr), Range(0, 0, popplerPage->getWidth(), popplerPage->getHeight()),
+        srb::view::Mask buffer(cairo_get_target(cr), Range(0, 0, popplerPage->getWidth(), popplerPage->getHeight()),
                                renderZoom, CAIRO_CONTENT_COLOR_ALPHA);
         popplerPage->render(buffer.get());
         if (this->maxSize == 0) {

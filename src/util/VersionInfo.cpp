@@ -45,7 +45,7 @@ static bool isWin32() { return GDK_IS_WIN32_DISPLAY(gdk_display_get_default()); 
 static bool isWin32() { return false; }
 #endif
 
-namespace xoj::util {
+namespace srb::util {
 const char* getGdkBackend() {
     if (gdk_display_get_default()) {
         if (isX11()) {
@@ -66,7 +66,7 @@ const char* getGdkBackend() {
     }
 }
 
-std::string getXournalppVersion() {
+std::string getSersifBoardVersion() {
     auto str = std::string("Sersif Board") + " " + PROJECT_VERSION;
     if (!std::string(GIT_COMMIT_ID).empty()) {
         str = str + " (" + GIT_COMMIT_ID + " from " + GIT_ORIGIN_OWNER + "/" + GIT_BRANCH + ")";
@@ -75,14 +75,14 @@ std::string getXournalppVersion() {
 }
 
 std::string getOsInfo() {
-    auto osInfo = xoj::util::OwnedCString::assumeOwnership(g_get_os_info(G_OS_INFO_KEY_NAME));
+    auto osInfo = srb::util::OwnedCString::assumeOwnership(g_get_os_info(G_OS_INFO_KEY_NAME));
     if (!osInfo) {
-        osInfo = xoj::util::OwnedCString::assumeOwnership(g_get_os_info(G_OS_INFO_KEY_PRETTY_NAME));
+        osInfo = srb::util::OwnedCString::assumeOwnership(g_get_os_info(G_OS_INFO_KEY_PRETTY_NAME));
     }
     if (osInfo) {
-        xoj::util::OwnedCString osVersion;
+        srb::util::OwnedCString osVersion;
         for (auto key: {G_OS_INFO_KEY_VERSION, G_OS_INFO_KEY_VERSION_ID, G_OS_INFO_KEY_VERSION_CODENAME}) {
-            osVersion = xoj::util::OwnedCString::assumeOwnership(g_get_os_info(key));
+            osVersion = srb::util::OwnedCString::assumeOwnership(g_get_os_info(key));
             if (osVersion) {
                 break;
             }
@@ -101,7 +101,7 @@ std::string getVersionInfo() {
     std::stringstream str;
     str.imbue(std::locale::classic());
 
-    str << getXournalppVersion() << std::endl;
+    str << getSersifBoardVersion() << std::endl;
 
     str << "├──libgtk: " << gtk_get_major_version() << "." << gtk_get_minor_version() << "." << gtk_get_micro_version()
         << std::endl;
@@ -117,4 +117,4 @@ std::string getVersionInfo() {
 
     return str.str();
 }
-};  // namespace xoj::util
+};  // namespace srb::util

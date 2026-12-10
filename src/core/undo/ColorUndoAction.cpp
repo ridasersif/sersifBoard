@@ -6,12 +6,12 @@
 #include "control/Control.h"
 #include "model/Document.h"
 #include "model/Element.h"    // for Element
-#include "model/XojPage.h"    // for XojPage
+#include "model/SrbPage.h"    // for SrbPage
 #include "undo/UndoAction.h"  // for UndoAction
 #include "util/Rectangle.h"   // for Rectangle
 #include "util/i18n.h"        // for _
 
-using xoj::util::Rectangle;
+using srb::util::Rectangle;
 
 class ColorUndoActionEntry {
 public:
@@ -50,7 +50,7 @@ auto ColorUndoAction::undo(Control* control) -> bool {
 
     doc->unlock();
 
-    xoj_assert(!range.empty());
+    srb_assert(!range.empty());
     this->page->fireRangeChanged(range);
 
     return true;
@@ -72,7 +72,7 @@ auto ColorUndoAction::redo(Control* control) -> bool {
 
     doc->unlock();
 
-    xoj_assert(!range.empty());
+    srb_assert(!range.empty());
     this->page->fireRangeChanged(range);
 
     return true;

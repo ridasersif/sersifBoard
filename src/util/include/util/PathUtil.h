@@ -4,7 +4,7 @@
  * Helper for reading / writing files
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -47,9 +47,9 @@ namespace Util {
 [[maybe_unused]] [[nodiscard]] std::string getEscapedPath(const fs::path& path);
 
 /**
- * @return true if this file has .xopp or .xoj extension
+ * @return true if this file has .srb, .xopp or .xoj extension
  */
-[[maybe_unused]] [[nodiscard]] bool hasXournalFileExt(const fs::path& path);
+[[maybe_unused]] [[nodiscard]] bool hasBoardFileExt(const fs::path& path);
 
 /**
  * @return true if this file has a pdf extension
@@ -70,10 +70,10 @@ namespace Util {
 [[nodiscard]] bool isAbsolute(const fs::path& path);
 
 /**
- * Clear the xournal extensions ignoring case (.xoj, .xopp)
+ * Clear the Sersif Board / Xournal extensions ignoring case (.srb, .xoj, .xopp)
  *
  * @param ext An extension to clear additionally, eg .pdf (would also clear
- *  .PDF.xopp etc.)
+ *  .PDF.srb, .PDF.xopp etc.)
  */
 void clearExtensions(fs::path& path, const std::string& ext = "");
 
@@ -84,7 +84,7 @@ void clearExtensions(fs::path& path, const std::string& ext = "");
 
 
 [[maybe_unused]] [[nodiscard]] fs::path fromGFile(GFile* file);
-[[maybe_unused]] [[nodiscard]] xoj::util::GObjectSPtr<GFile> toGFile(fs::path const& path);
+[[maybe_unused]] [[nodiscard]] srb::util::GObjectSPtr<GFile> toGFile(fs::path const& path);
 
 /**
  * Stores a string in the encoding used by glib for filepaths
@@ -107,7 +107,7 @@ private:
     GFilename() = default;
 
     /// We use a variant to minimize the number of copies of the string
-    std::variant<const char*, xoj::util::OwnedCString, std::u8string> value;
+    std::variant<const char*, srb::util::OwnedCString, std::u8string> value;
 };
 [[maybe_unused]] [[nodiscard]] fs::path fromGFilename(const char* path);
 [[maybe_unused]] [[nodiscard]] GFilename toGFilename(fs::path const& path);
@@ -121,11 +121,11 @@ private:
 
 enum class PathStorageMode { AS_ABSOLUTE_PATH, AS_RELATIVE_PATH };
 /**
- * A Xournalpp file may include references to other PDF, PNG, etc. files on disk. This function converts an asset path
- * to a string destined for storage (e.g. in a .xopp file).
+ * A Sersif Board / Xournalpp file may include references to other PDF, PNG, etc. files on disk. This function converts an asset path
+ * to a string destined for storage (e.g. in a .srb or .xopp file).
  *
  * If mode == ABSOLUTE, the path is made absolute before being converted to string
- * If mode == RELATIVE, this function assumes the .xopp file is in the directory `base` and it attempts to convert
+ * If mode == RELATIVE, this function assumes the board file is in the directory `base` and it attempts to convert
  *      `assetPath` to a relative path, relative to `base`.
  *      If it is unable to create a relative path, it will return the path unchanged
  *

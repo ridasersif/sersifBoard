@@ -4,14 +4,13 @@
  * Plugin main controller
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
 
 #pragma once
 
-#include <functional>
 #include <memory>
 #include <string>
 #include <utility>
@@ -51,22 +50,7 @@ public:
      */
     void showPluginManager() const;
 
-    const std::vector<std::unique_ptr<Plugin>>& getPlugins() const { return this->plugins; }
-
-    /// Install or reload a plugin directory dynamically into the running session & persist enabled state.
-    Plugin* installOrReloadUserPlugin(const fs::path& pluginDir, GtkApplicationWindow* win);
-
-    /// Uninstall a user-installed plugin cleanly and persist settings.
-    bool uninstallUserPlugin(const std::string& pluginName, const fs::path& pluginDir);
-
-    /// Enable or disable a plugin and save to Settings.
-    void setPluginEnabledAndPersist(const std::string& pluginName, bool enabled);
-
-    void setMenuAddedCallback(std::function<void(const std::string&, GMenuModel*)> cb);
-
 private:
-    void persistPluginStates() const;
-
     /**
      * The main controller
      */
@@ -77,6 +61,4 @@ private:
      * Todo: replace with boost::flat_map
      */
     std::vector<std::unique_ptr<Plugin>> plugins;
-    size_t nextMenuActionId = 0;
-    std::function<void(const std::string&, GMenuModel*)> menuAddedCallback;
 };

@@ -4,7 +4,7 @@
  * Displays a background image
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -17,7 +17,7 @@
 
 struct BackgroundImage;
 
-namespace xoj::view {
+namespace srb::view {
 class ImageBackgroundView: public BackgroundView {
 public:
     ImageBackgroundView(double pageWidth, double pageHeight, const BackgroundImage& image);
@@ -30,4 +30,4 @@ public:
 private:
     const BackgroundImage& image;
 };
-};  // namespace xoj::view
+};  // namespace srb::view

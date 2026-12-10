@@ -6,10 +6,10 @@
 #include "util/Matrix.h"
 
 TEST(UtilMatrix, testCairo) {
-    xoj::util::Matrix m{1, 2, 3, -5, {6, -2}};
+    srb::util::Matrix m{1, 2, 3, -5, {6, -2}};
     cairo_matrix_t n = std::bit_cast<cairo_matrix_t>(m);
 
-    auto expectEq = [](const xoj::util::Matrix& m, const cairo_matrix_t& n) {
+    auto expectEq = [](const srb::util::Matrix& m, const cairo_matrix_t& n) {
         EXPECT_DOUBLE_EQ(m.xx, n.xx);
         EXPECT_DOUBLE_EQ(m.yx, n.yx);
         EXPECT_DOUBLE_EQ(m.xy, n.xy);
@@ -36,7 +36,7 @@ TEST(UtilMatrix, testCairo) {
     m = m.rotate(1);
     expectEq(m, n);
 
-    xoj::util::Point<double> p{3, -5};
+    srb::util::Point<double> p{3, -5};
     auto q = p;
     p = m * p;
     cairo_matrix_transform_point(&n, &q.x, &q.y);

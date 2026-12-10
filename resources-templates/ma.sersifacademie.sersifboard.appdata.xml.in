@@ -8,11 +8,10 @@
   <developer_name>Sersif Academie</developer_name>
   <description>
     <p>
-      Sersif Board is a hand note-taking software written in C++ with the target of
-      flexibility, functionality and speed. Stroke recognizer and other parts are
-      based on Xournal Code, which you can find at sourceforge. It supports GNU/Linux
-      (e.g. Ubuntu, Debian, Arch, SUSE), macOS and Windows. Supports pen input
-      from devices such as Wacom Tablets.
+      Sersif Board is an interactive whiteboard, scientific teaching studio, and
+      hand note-taking software written in C++ with the target of flexibility,
+      functionality and speed. It supports GNU/Linux (e.g. Ubuntu, Debian, Arch,
+      SUSE), macOS and Windows. Supports pen input from devices such as Wacom Tablets.
     </p>
     <p>
       Sersif Board features:
@@ -48,21 +47,21 @@
   </description>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-2.0</project_license>
-  <url type="bugtracker">https://github.com/xournalpp/xournalpp/issues</url>
-  <url type="help">https://xournalpp.github.io/community/help/</url>
-  <url type="homepage">https://xournalpp.github.io/</url>
+  <url type="bugtracker">https://github.com/ridasersif/sersifBoard/issues</url>
+  <url type="help">https://taalim.sersifacademie.ma/</url>
+  <url type="homepage">https://taalim.sersifacademie.ma/</url>
   <screenshots>
     <screenshot type="default">
-      <image>https://raw.githubusercontent.com/xournalpp/xournalpp-examples/6aaf99756b0cc6a9d600b72490766330601daa67/appdata/screenshots_1.2.7/Note_taking.png</image>
-      <caption>Note taking</caption>
+      <image>https://raw.githubusercontent.com/ridasersif/sersifBoard/main/readme/main.png</image>
+      <caption>Sersif Board workspace</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/xournalpp/xournalpp-examples/6aaf99756b0cc6a9d600b72490766330601daa67/appdata/screenshots_1.2.7/pdf_annotation.png</image>
-      <caption>PDF annotation</caption>
+      <image>https://raw.githubusercontent.com/ridasersif/sersifBoard/main/readme/toolbar.png</image>
+      <caption>Customizable studio toolbar</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/xournalpp/xournalpp-examples/6aaf99756b0cc6a9d600b72490766330601daa67/appdata/screenshots_1.2.7/LaTeX_with_customized_preamble.png</image>
-      <caption>LaTeX with customized preamble</caption>
+      <image>https://raw.githubusercontent.com/ridasersif/sersifBoard/main/readme/layer.png</image>
+      <caption>Layers and page management</caption>
     </screenshot>
   </screenshots>
   <branding>
@@ -73,11 +72,12 @@
   <provides>
     <id>sersif-board.desktop</id>
     <binary>SersifBoard</binary>
+    <mediatype>application/x-srb</mediatype>
     <mediatype>application/x-xojpp</mediatype>
     <mediatype>application/x-xopp</mediatype>
     <mediatype>application/x-xopt</mediatype>
   </provides>
-  <update_contact>webmaster_AT_huberulrich.de</update_contact>
+  <update_contact>support_AT_sersifacademie.ma</update_contact>
   <content_rating type="oars-1.0" />
   <releases>
     <!-- Could be automated more:

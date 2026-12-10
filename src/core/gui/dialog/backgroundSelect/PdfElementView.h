@@ -4,7 +4,7 @@
  * PDF view
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -13,7 +13,7 @@
 
 #include <cairo.h>  // for cairo_t
 
-#include "pdf/base/XojPdfPage.h"  // for XojPdfPageSPtr
+#include "pdf/base/SrbPdfPage.h"  // for SrbPdfPageSPtr
 
 #include "BaseElementView.h"  // for BaseElementView
 
@@ -21,7 +21,7 @@ class PdfPagesDialog;
 
 class PdfElementView: public BaseElementView {
 public:
-    PdfElementView(size_t id, XojPdfPageSPtr page, PdfPagesDialog* dlg);
+    PdfElementView(size_t id, SrbPdfPageSPtr page, PdfPagesDialog* dlg);
     ~PdfElementView() override;
 
 protected:
@@ -46,7 +46,7 @@ public:
     void setHideIfUsed(bool hideIfUsed);
 
 private:
-    XojPdfPageSPtr page;
+    SrbPdfPageSPtr page;
 
     /**
      * This page is already used as background

@@ -6,7 +6,7 @@
  * All methods are unlocked, you need to lock the document before you change something and unlock after.
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -24,8 +24,8 @@
 #include <glib.h>     // for gpointer, gsize
 #include <gtk/gtk.h>  // for GtkTreeModel, GtkTreeIter, GtkT...
 
-#include "pdf/base/XojPdfDocument.h"  // for XojPdfDocument
-#include "pdf/base/XojPdfPage.h"      // for XojPdfPageSPtr
+#include "pdf/base/SrbPdfDocument.h"  // for SrbPdfDocument
+#include "pdf/base/SrbPdfPage.h"      // for SrbPdfPageSPtr
 #include "util/PathUtil.h"            // for PathStorageMode
 #include "util/raii/GObjectSPtr.h"    // for GObjectSptr
 
@@ -33,7 +33,7 @@
 #include "filesystem.h"  // for path
 
 class DocumentHandler;
-class XojPdfBookmarkIterator;
+class SrbPdfBookmarkIterator;
 
 class Document {
 public:
@@ -50,8 +50,8 @@ public:
 
     size_t getPageCount() const;
     size_t getPdfPageCount() const;
-    XojPdfPageSPtr getPdfPage(size_t page) const;
-    const XojPdfDocument& getPdfDocument() const;
+    SrbPdfPageSPtr getPdfPage(size_t page) const;
+    const SrbPdfDocument& getPdfDocument() const;
 
     void insertPage(const PageRef& p, size_t position);
     void addPage(const PageRef& p);
@@ -93,8 +93,8 @@ public:
 
     bool isAttachPdf() const;
 
-    xoj::util::CairoSurfaceSPtr getPreview() const;
-    void setPreview(xoj::util::CairoSurfaceSPtr preview);
+    srb::util::CairoSurfaceSPtr getPreview() const;
+    void setPreview(srb::util::CairoSurfaceSPtr preview);
 
     void lock();
     void unlock();
@@ -111,14 +111,14 @@ private:
     void freeTreeContentModel();
     static bool freeTreeContentEntry(GtkTreeModel* treeModel, GtkTreePath* path, GtkTreeIter* iter, Document* doc);
 
-    void buildTreeContentsModel(GtkTreeIter* parent, XojPdfBookmarkIterator* iter);
+    void buildTreeContentsModel(GtkTreeIter* parent, SrbPdfBookmarkIterator* iter);
     void updateIndexPageNumbers();
     static bool fillPageLabels(GtkTreeModel* treeModel, GtkTreePath* path, GtkTreeIter* iter, Document* doc);
 
 private:
     DocumentHandler* handler = nullptr;
 
-    XojPdfDocument pdfDocument;
+    SrbPdfDocument pdfDocument;
 
     fs::path filepath;
     fs::path pdfFilepath;
@@ -158,7 +158,7 @@ private:
     /**
      * The bookmark contents model
      */
-    xoj::util::GObjectSPtr<GtkTreeModel> contentsModel;
+    srb::util::GObjectSPtr<GtkTreeModel> contentsModel;
 
     /**
      *  create a backup before save
@@ -168,7 +168,7 @@ private:
     /**
      * The preview for the file
      */
-    xoj::util::CairoSurfaceSPtr preview;
+    srb::util::CairoSurfaceSPtr preview;
 
     /**
      * The lock of the document

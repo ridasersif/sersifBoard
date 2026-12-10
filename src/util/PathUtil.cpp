@@ -16,7 +16,7 @@
 #include "util/PlaceholderString.h"  // for PlaceholderString
 #include "util/StringUtils.h"        // for replace_pair, StringUtils
 #include "util/Util.h"               // for getPid, execInUiThread
-#include "util/XojMsgBox.h"          // for XojMsgBox
+#include "util/SrbMsgBox.h"          // for SrbMsgBox
 #include "util/i18n.h"               // for FS, _F, FORMAT_STR
 #include "util/raii/CStringWrapper.h"
 #include "util/safe_casts.h"  // for as_signed
@@ -129,7 +129,7 @@ auto Util::readString(fs::path const& path, bool showErrorToUser, std::ios_base:
     } catch (const std::exception& e) {
         if (showErrorToUser) {
             const auto msg = FS(_F("Error reading \"{1}\":\n{2}") % path.u8string() % e.what());
-            XojMsgBox::showErrorToUser(nullptr, msg);
+            SrbMsgBox::showErrorToUser(nullptr, msg);
         }
     }
     return std::nullopt;
@@ -141,9 +141,9 @@ auto Util::getEscapedPath(const fs::path& path) -> std::string {
     return escaped;
 }
 
-auto Util::hasXournalFileExt(const fs::path& path) -> bool {
+auto Util::hasBoardFileExt(const fs::path& path) -> bool {
     auto extension = StringUtils::toLowerCase(path.extension().string());
-    return extension == ".xoj" || extension == ".xopp";
+    return extension == ".srb" || extension == ".xoj" || extension == ".xopp";
 }
 
 auto Util::hasPdfFileExt(const fs::path& path) -> bool {
@@ -174,14 +174,17 @@ auto Util::isAbsolute(const fs::path& path) -> bool {
 }
 
 auto Util::clearExtensions(fs::path& path, const std::string& ext) -> void {
-    auto rm_ext = [&path](const std::string ext) {
-        if (StringUtils::toLowerCase(path.extension().string()) == StringUtils::toLowerCase(ext)) {
+    auto rm_ext = [&path](const std::string& e) -> bool {
+        if (StringUtils::toLowerCase(path.extension().string()) == StringUtils::toLowerCase(e)) {
             path.replace_extension("");
+            return true;
         }
+        return false;
     };
 
-    rm_ext(".xoj");
-    rm_ext(".xopp");
+    if (!rm_ext(".srb") && !rm_ext(".xopp")) {
+        rm_ext(".xoj");
+    }
     if (!ext.empty()) {
         rm_ext(ext);
     }
@@ -192,7 +195,7 @@ Util::GFilename::GFilename(const fs::path& p) {
     if (!g_get_filename_charsets(nullptr)) {
         // g_filename are NOT utf-8 encoded
         GError* err = nullptr;
-        value = xoj::util::OwnedCString::assumeOwnership(
+        value = srb::util::OwnedCString::assumeOwnership(
                 g_filename_from_utf8(char_cast(p.u8string().c_str()), -1, nullptr, nullptr, &err));
         if (err) {
             g_warning("Failed to convert g_filename from utf8 with error code: %d\n%s", err->code, err->message);
@@ -210,11 +213,11 @@ Util::GFilename::GFilename(const char* p): value(p) {}
 
 auto Util::GFilename::assumeOwnerhip(char* p) -> GFilename {
     GFilename f;
-    f.value = xoj::util::OwnedCString::assumeOwnership(p);
+    f.value = srb::util::OwnedCString::assumeOwnership(p);
     return f;
 }
 const char* Util::GFilename::c_str() const {
-    if (const auto* p = get_if<xoj::util::OwnedCString>(&value); p) {
+    if (const auto* p = get_if<srb::util::OwnedCString>(&value); p) {
         return p->get();
     } else if (const auto* q = get_if<const char*>(&value); q) {
         return *q;
@@ -228,14 +231,14 @@ std::optional<fs::path> Util::GFilename::toPath() const {
         // g_filename are NOT utf-8 encoded
         GError* err = nullptr;
         auto utf8 =
-                xoj::util::OwnedCString::assumeOwnership(g_filename_to_utf8(this->c_str(), -1, nullptr, nullptr, &err));
+                srb::util::OwnedCString::assumeOwnership(g_filename_to_utf8(this->c_str(), -1, nullptr, nullptr, &err));
         if (err) {
             g_warning("Failed to convert g_filename to utf8 with error code: %d\n%s", err->code, err->message);
             g_error_free(err);
             return std::nullopt;
         }
         if (utf8) {
-            return fs::path(xoj::util::utf8(utf8.get()));
+            return fs::path(srb::util::utf8(utf8.get()));
         } else {
             // Conversion failed?
             g_warning("Failed to convert g_filename to utf8: the resulting string is empty");
@@ -245,7 +248,7 @@ std::optional<fs::path> Util::GFilename::toPath() const {
 #endif
     {
         if (const char* p = this->c_str(); p) {
-            return fs::path(xoj::util::utf8(p));
+            return fs::path(srb::util::utf8(p));
         } else {
             return std::nullopt;
         }
@@ -289,8 +292,8 @@ auto Util::fromGFile(GFile* file) -> fs::path {
     return GFilename(g_file_peek_path(file)).toPath().value_or(fs::path());
 }
 
-auto Util::toGFile(fs::path const& path) -> xoj::util::GObjectSPtr<GFile> {
-    return xoj::util::GObjectSPtr<GFile>(g_file_new_for_path(GFilename(path).c_str()), xoj::util::adopt);
+auto Util::toGFile(fs::path const& path) -> srb::util::GObjectSPtr<GFile> {
+    return srb::util::GObjectSPtr<GFile>(g_file_new_for_path(GFilename(path).c_str()), srb::util::adopt);
 }
 
 auto Util::fromGFilename(const char* path) -> fs::path { return GFilename(path).toPath().value_or(fs::path()); }
@@ -322,7 +325,7 @@ auto Util::getGettextFilepath(fs::path const& localeDir) -> fs::path {
 
 auto Util::getAutosaveFilepath() -> fs::path {
     fs::path p(getCacheSubfolder("autosaves"));
-    p /= std::to_string(getPid()) + ".xopp";
+    p /= std::to_string(getPid()) + ".srb";
     return p;
 }
 
@@ -357,7 +360,7 @@ auto Util::getDataSubfolder(const fs::path& subfolder) -> fs::path {
 static auto buildUserStateDir() -> fs::path {
 #if _WIN32
     // Windows: state directory is same as data directory (and the path is necessarily in utf-8)
-    return fs::path(xoj::util::utf8(g_get_user_data_dir()));
+    return fs::path(srb::util::utf8(g_get_user_data_dir()));
 #else
     // Unix: $XDG_STATE_HOME or ~/.local/state
     const char* xdgStateHome = std::getenv("XDG_STATE_HOME");
@@ -456,7 +459,7 @@ auto Util::ensureFolderExists(const fs::path& p) -> fs::path {
         fs::create_directories(p);
     } catch (const fs::filesystem_error& fe) {
         std::string msg = FS(_F("Could not create folder: {1}\nFailed with error: {2}") % p.u8string() % fe.what());
-        Util::execInUiThread([msg = std::move(msg)]() { XojMsgBox::showErrorToUser(nullptr, msg); });
+        Util::execInUiThread([msg = std::move(msg)]() { SrbMsgBox::showErrorToUser(nullptr, msg); });
     }
     return p;
 }
@@ -467,7 +470,7 @@ auto Util::normalizeAssetPath(const fs::path& asset, const fs::path& base, PathS
             fs::path basenormal = base.empty() ? fs::current_path() : fs::absolute(base).lexically_normal();
             return fs::absolute(asset).lexically_proximate(basenormal).lexically_normal().generic_u8string();
         } else {
-            xoj_assert(mode == PathStorageMode::AS_ABSOLUTE_PATH);
+            srb_assert(mode == PathStorageMode::AS_ABSOLUTE_PATH);
             return fs::absolute(asset).lexically_normal().generic_u8string();
         }
     } catch (const fs::filesystem_error& fe) {

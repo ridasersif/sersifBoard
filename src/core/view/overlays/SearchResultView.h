@@ -4,7 +4,7 @@
  * View highlighting search results
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -19,10 +19,10 @@
 class OverlayBase;
 class SearchControl;
 
-namespace xoj::view {
+namespace srb::view {
 class Repaintable;
 
-class SearchResultView final: public OverlayView, public xoj::util::Listener<SearchResultView> {
+class SearchResultView final: public OverlayView, public srb::util::Listener<SearchResultView> {
 
 public:
     SearchResultView(const SearchControl* searchControl, Repaintable* parent, Color frameColor,
@@ -54,4 +54,4 @@ public:
     // Opacity of the background
     static constexpr double BACKGROUND_OPACITY = 0.3;
 };
-};  // namespace xoj::view
+};  // namespace srb::view

@@ -4,7 +4,7 @@
  * Handle touchscreen zooming and panning.
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -31,13 +31,13 @@ private:
     GdkEventSequence* secondarySequence{};
 
     double startZoomDistance = 0.0;
-    xoj::util::Point<double> lastZoomScrollCenter{};
+    srb::util::Point<double> lastZoomScrollCenter{};
 
-    xoj::util::Point<double> priLastAbs{-1.0, -1.0};
-    xoj::util::Point<double> secLastAbs{-1.0, -1.0};
+    srb::util::Point<double> priLastAbs{-1.0, -1.0};
+    srb::util::Point<double> secLastAbs{-1.0, -1.0};
 
-    xoj::util::Point<double> priLastRel{-1.0, -1.0};
-    xoj::util::Point<double> secLastRel{-1.0, -1.0};
+    srb::util::Point<double> priLastRel{-1.0, -1.0};
+    srb::util::Point<double> secLastRel{-1.0, -1.0};
 
     // True, if a zoom sequence may be started by a motion event.
     bool startZoomReady{false};

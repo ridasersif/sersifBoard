@@ -4,7 +4,7 @@
  * The recent opened files
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -65,10 +65,10 @@ private:
      * </submenu>
      * and the section separator does not appear in this case...
      */
-    xoj::util::GObjectSPtr<GMenu> recentFilesSubmenu;
-    xoj::util::GObjectSPtr<GMenu> menuXoppFiles;
-    xoj::util::GObjectSPtr<GMenu> menuPdfFiles;
-    xoj::util::GObjectSPtr<GSimpleAction> openFileAction;
-    xoj::util::GObjectSPtr<GSimpleAction> clearListAction;
-    xoj::util::GObjectSPtr<GSimpleAction> removeFileAction;
+    srb::util::GObjectSPtr<GMenu> recentFilesSubmenu;
+    srb::util::GObjectSPtr<GMenu> menuXoppFiles;
+    srb::util::GObjectSPtr<GMenu> menuPdfFiles;
+    srb::util::GObjectSPtr<GSimpleAction> openFileAction;
+    srb::util::GObjectSPtr<GSimpleAction> clearListAction;
+    srb::util::GObjectSPtr<GSimpleAction> removeFileAction;
 };

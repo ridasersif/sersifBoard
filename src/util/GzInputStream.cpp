@@ -7,14 +7,14 @@
 
 #include <zlib.h>  // for gzclose, gzread, gzeof, gzerror
 
-#include "util/Assert.h"  // for xoj_assert
+#include "util/Assert.h"  // for srb_assert
 #include "util/GzUtil.h"  // for GzUtil
 #include "util/i18n.h"    // for FS, _F
 
 #include "filesystem.h"  // for path
 
 
-namespace xoj::util {
+namespace srb::util {
 
 GzInputStream::GzInputStream(): file(nullptr) {}
 
@@ -28,7 +28,7 @@ GzInputStream::~GzInputStream() {
 
 
 auto GzInputStream::read(char* buffer, unsigned int len) noexcept -> int {
-    xoj_assert_message(this->file, "File must be opened before reading.");
+    srb_assert_message(this->file, "File must be opened before reading.");
     const int bytesRead = gzread(this->file, buffer, len);
 
     if (bytesRead > 0) {
@@ -41,7 +41,7 @@ auto GzInputStream::read(char* buffer, unsigned int len) noexcept -> int {
 }
 
 void GzInputStream::open(const fs::path& filepath) {
-    xoj_assert(!this->file);
+    srb_assert(!this->file);
     this->file = GzUtil::openPath(filepath, "r");
 
     if (!this->file) {
@@ -70,4 +70,4 @@ void GzInputStream::close() {
     }
 }
 
-}  // namespace xoj::util
+}  // namespace srb::util

@@ -96,7 +96,7 @@ auto strokeTypeFromString(const std::string& type) -> StrokeType {
     return STROKE_TYPE_NONE;
 }
 
-bool xoj::tool::isPdfSelectionTool(ToolType toolType) {
+bool srb::tool::isPdfSelectionTool(ToolType toolType) {
     return toolType == TOOL_SELECT_PDF_TEXT_LINEAR || toolType == TOOL_SELECT_PDF_TEXT_RECT;
 }
 
@@ -137,8 +137,8 @@ static constexpr auto makeToolCaps() {
     return caps;
 }
 
-auto xoj::tool::typeToCapabilities(ToolType type) -> ToolCapabilities {
+auto srb::tool::typeToCapabilities(ToolType type) -> ToolCapabilities {
     static constexpr auto caps = makeToolCaps();
-    xoj_assert(type >= TOOL_PEN && type - TOOL_PEN < TOOL_COUNT);
+    srb_assert(type >= TOOL_PEN && type - TOOL_PEN < TOOL_COUNT);
     return static_cast<ToolCapabilities>(caps[type - TOOL_PEN]);
 }

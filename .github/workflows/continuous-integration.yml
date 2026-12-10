@@ -3,10 +3,11 @@ name: Build
 on:
   pull_request:
     branches: 
+      - "main"
       - "master"
       - "release-*"
     paths-ignore:
-      - 'po/xournalpp.pot'
+      - 'po/sersif-board.pot'
       - 'po/*.po'
 
 env:

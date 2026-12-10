@@ -4,7 +4,7 @@
 
 #include <glib.h>
 
-namespace xoj::util {
+namespace srb::util {
 inline namespace raii {
 OwnedCString::OwnedCString(OwnedCString&& s): data(std::exchange(s.data, nullptr)) {}
 OwnedCString& OwnedCString::operator=(OwnedCString&& s) {
@@ -32,4 +32,4 @@ char** OwnedCString::contentReplacer() {
     return &data;
 }
 };  // namespace raii
-};  // namespace xoj::util
+};  // namespace srb::util

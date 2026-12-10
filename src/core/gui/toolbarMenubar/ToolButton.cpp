@@ -26,10 +26,10 @@ ToolButton::ToolButton(std::string id, Category cat, Action action, GVariant* ta
         iconName(std::move(iconName)),
         description(std::move(description)),
         action(action),
-        target(target, xoj::util::refsink),
+        target(target, srb::util::refsink),
         toggle(true) {}
 
-auto ToolButton::createItem(bool horizontal) -> xoj::util::WidgetSPtr {
+auto ToolButton::createItem(bool horizontal) -> srb::util::WidgetSPtr {
     GtkWidget* btn = toggle ? gtk_toggle_button_new() : gtk_button_new();
     gtk_widget_set_can_focus(btn, false);  // todo(gtk4) not necessary anymore
     gtk_button_set_child(GTK_BUTTON(btn), getNewToolIcon());
@@ -37,7 +37,7 @@ auto ToolButton::createItem(bool horizontal) -> xoj::util::WidgetSPtr {
     gtk_actionable_set_action_name(GTK_ACTIONABLE(btn), (std::string("win.") + Action_toString(action)).c_str());
     if (target) {
         gtk_actionable_set_action_target_value(GTK_ACTIONABLE(btn), target.get());
-        xoj::util::gtk::setToggleButtonUnreleasable(GTK_TOGGLE_BUTTON(btn));
+        srb::util::gtk::setToggleButtonUnreleasable(GTK_TOGGLE_BUTTON(btn));
     }
 
     // For the sake of deprecated GtkToolbar, wrap the button in a GtkToolItem
@@ -116,11 +116,11 @@ auto ToolButton::createItem(bool horizontal) -> xoj::util::WidgetSPtr {
         if (target) {
             gtk_actionable_set_action_target_value(GTK_ACTIONABLE(proxy), target.get());
         }
-        xoj::util::gtk::fixActionableInitialSensitivity(GTK_ACTIONABLE(proxy));
+        srb::util::gtk::fixActionableInitialSensitivity(GTK_ACTIONABLE(proxy));
         return proxy;
     };
     gtk_tool_item_set_proxy_menu_item(it, "", createProxy());
-    return xoj::util::WidgetSPtr(GTK_WIDGET(it), xoj::util::adopt);
+    return srb::util::WidgetSPtr(GTK_WIDGET(it), srb::util::adopt);
 }
 
 auto ToolButton::getToolDisplayName() const -> std::string { return description; }

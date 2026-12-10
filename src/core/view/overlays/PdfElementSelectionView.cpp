@@ -6,7 +6,7 @@
 
 class Range;
 
-using namespace xoj::view;
+using namespace srb::view;
 
 PdfElementSelectionView::PdfElementSelectionView(const PdfElemSelection* selection, Repaintable* parent,
                                                  Color selectionColor):
@@ -17,7 +17,7 @@ PdfElementSelectionView::PdfElementSelectionView(const PdfElemSelection* selecti
 PdfElementSelectionView::~PdfElementSelectionView() noexcept { this->unregisterFromPool(); }
 
 void PdfElementSelectionView::draw(cairo_t* cr) const {
-    xoj::util::CairoSaveGuard saveGuard(cr);
+    srb::util::CairoSaveGuard saveGuard(cr);
 
     if (auto reg = selection->getSelectedRegion(); reg && !cairo_region_is_empty(reg)) {
         gdk_cairo_region(cr, reg);

@@ -4,7 +4,7 @@
  * A Sidebar preview widget
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -66,7 +66,7 @@ private:
     int toolbarHeight = 0;
 
     /// Container box for the preview and the button
-    xoj::util::WidgetSPtr box;
+    srb::util::WidgetSPtr box;
 
     /// Visibility checkbox
     GtkWidget* cbVisible = nullptr;

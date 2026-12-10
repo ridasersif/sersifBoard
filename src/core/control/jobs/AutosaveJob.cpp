@@ -5,12 +5,12 @@
 #include "control/Control.h"              // for Control
 #include "control/jobs/Job.h"             // for JOB_TYPE_AUTOSAVE, JobType
 #include "control/settings/Settings.h"    // for Settings
-#include "control/xojfile/SaveHandler.h"  // for SaveHandler
+#include "control/srbfile/SaveHandler.h"  // for SaveHandler
 #include "model/Document.h"               // for Document
 #include "undo/UndoRedoHandler.h"         // for UndoRedoHandler
 #include "util/PathUtil.h"                // for clearExtensions, getAutosav...
 #include "util/Util.h"                    // for execInUiThread
-#include "util/XojMsgBox.h"               // for XojMsgBox
+#include "util/SrbMsgBox.h"               // for SrbMsgBox
 #include "util/i18n.h"                    // for FS, _F
 
 #include "filesystem.h"  // for path
@@ -21,7 +21,7 @@ AutosaveJob::~AutosaveJob() = default;
 
 void AutosaveJob::afterRun() {
     std::string msg = FS(_F("Error while autosaving: {1}") % this->error);
-    XojMsgBox::showErrorToUser(control->getGtkWindow(), msg);
+    SrbMsgBox::showErrorToUser(control->getGtkWindow(), msg);
 }
 
 void AutosaveJob::run() {
@@ -46,7 +46,7 @@ void AutosaveJob::run() {
             filepath.replace_filename(fs::path(".") += filepath.filename());
         }
         Util::clearExtensions(filepath);
-        filepath += ".autosave.xopp";
+        filepath += ".autosave.srb";
     } else if (filepath.has_parent_path()) {
         std::error_code ec;
         fs::create_directories(filepath.parent_path(), ec);

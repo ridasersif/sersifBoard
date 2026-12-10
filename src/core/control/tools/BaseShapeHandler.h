@@ -4,7 +4,7 @@
  * Handles input of the ruler
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -26,12 +26,12 @@
 
 class PositionInputData;
 
-namespace xoj::util {
+namespace srb::util {
 template <class T>
 class DispatchPool;
 }
 
-namespace xoj::view {
+namespace srb::view {
 class OverlayView;
 class Repaintable;
 class ShapeToolView;
@@ -54,9 +54,9 @@ public:
     bool onKeyPressEvent(const KeyEvent& event) override;
     bool onKeyReleaseEvent(const KeyEvent& event) override;
 
-    std::unique_ptr<xoj::view::OverlayView> createView(xoj::view::Repaintable* parent) const override;
+    std::unique_ptr<srb::view::OverlayView> createView(srb::view::Repaintable* parent) const override;
 
-    const std::shared_ptr<xoj::util::DispatchPool<xoj::view::ShapeToolView>>& getViewPool() const;
+    const std::shared_ptr<srb::util::DispatchPool<srb::view::ShapeToolView>>& getViewPool() const;
 
     /**
      * @brief Get the shape's points.
@@ -112,5 +112,5 @@ protected:
     Point buttonDownPoint;  // used for tapSelect and filtering - never snapped to grid.
     Point startPoint;       // May be snapped to grid
 
-    std::shared_ptr<xoj::util::DispatchPool<xoj::view::ShapeToolView>> viewPool;
+    std::shared_ptr<srb::util::DispatchPool<srb::view::ShapeToolView>> viewPool;
 };

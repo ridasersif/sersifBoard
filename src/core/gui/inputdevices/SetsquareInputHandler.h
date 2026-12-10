@@ -4,7 +4,7 @@
  * Input handler for the setsquare.
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -26,7 +26,7 @@ struct InputEvent;
 class SetsquareInputHandler: public GeometryToolInputHandler {
 
 public:
-    explicit SetsquareInputHandler(XournalView* xournalView, GeometryToolController* controller);
+    explicit SetsquareInputHandler(BoardView* boardView, GeometryToolController* controller);
     ~SetsquareInputHandler() noexcept override;
 
 private:

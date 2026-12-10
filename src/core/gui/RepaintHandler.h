@@ -4,35 +4,35 @@
  * Class for render and repaint pages
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
 
 #pragma once
 
-class XojPageView;
-class XournalView;
+class SrbPageView;
+class BoardView;
 
 class RepaintHandler {
 public:
-    RepaintHandler(XournalView* xournal);
+    RepaintHandler(BoardView* boardView);
     virtual ~RepaintHandler();
 
 public:
     /**
      * Repaint a page
      */
-    void repaintPage(const XojPageView* view);
+    void repaintPage(const SrbPageView* view);
 
     /// Repaint a page area, coordinates are in pixel-coordinates, relative to the page's upper-left corner
-    void repaintPageArea(const XojPageView* view, int x1, int y1, int x2, int y2);
+    void repaintPageArea(const SrbPageView* view, int x1, int y1, int x2, int y2);
 
     /**
      * Repaints the page border (at least)
      */
-    void repaintPageBorder(const XojPageView* view);
+    void repaintPageBorder(const SrbPageView* view);
 
 private:
-    XournalView* xournal;
+    BoardView* boardView;
 };

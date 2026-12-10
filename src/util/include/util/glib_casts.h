@@ -5,7 +5,7 @@
  * will be removed later
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -19,7 +19,7 @@
 #include <glib-object.h>
 #include <glib.h>
 
-namespace xoj::util {
+namespace srb::util {
 
 namespace detail {
 
@@ -150,4 +150,4 @@ static_assert(std::is_same_v<decltype(wrap<tester1>()), gboolean (*)(int*, doubl
 static_assert(std::is_same_v<decltype(wrap<tester2>()), uint64_t (*)(int*, double*, void*)>);
 #endif
 
-}  // namespace xoj::util
+}  // namespace srb::util

@@ -7,7 +7,7 @@
 #include "util/Color.h"
 #include "util/Util.h"  // for cairo_set_dash_from_vector
 
-using namespace xoj::view;
+using namespace srb::view;
 
 /**
  * @brief To avoid rendering artefact (due to antialiasing?) we add a padding when clearing out the mask (for filled
@@ -16,8 +16,8 @@ using namespace xoj::view;
 constexpr double MASK_CLEARANCE_PADDING = 1;
 
 static const Stroke& safeGetStroke(const InputHandler* h) {
-    xoj_assert(h);
-    xoj_assert(h->getStroke());
+    srb_assert(h);
+    srb_assert(h->getStroke());
     return *h->getStroke();
 }
 

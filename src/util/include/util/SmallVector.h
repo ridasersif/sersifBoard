@@ -4,7 +4,7 @@
  * A small-vector-optimized data structure, with data in the stack when it's small enough, in the heap otherwise
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -138,7 +138,7 @@ public:
         if (nb < N) {
             ::new (&dataArray[nb]) T(std::forward<Args>(args)...);
         } else if (nb == N) {
-            xoj_assert(end() == begin() + N);
+            srb_assert(end() == begin() + N);
             dataVector.reserve(N + 1);
             std::move(dataArrayBegin(), dataArrayEnd(), std::back_inserter(dataVector));
             dataArrayClear();
@@ -160,7 +160,7 @@ public:
                 dataVector.pop_back();
             }
         } else {
-            xoj_assert(nb != 0);
+            srb_assert(nb != 0);
             std::destroy_at(dataArray.data() + nb - 1);
         }
         --nb;
@@ -209,7 +209,7 @@ public:
 private:
     iterator dataArrayBegin() { return dataArray.data(); }
     iterator dataArrayEnd() {
-        xoj_assert(nb <= N);
+        srb_assert(nb <= N);
         return dataArray.data() + nb;
     }
     void dataArrayClear() { std::destroy(dataArrayBegin(), dataArrayEnd()); }

@@ -4,7 +4,7 @@
  * Draw stroke
  *
  * @author Original open-source contributors (see AUTHORS)
- * https://github.com/xournalpp/xournalpp
+ * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
  * @license GNU GPLv2 or later
  */
@@ -18,7 +18,7 @@
 class LineStyle;
 class Point;
 
-namespace xoj::view::StrokeViewHelper {
+namespace srb::view::StrokeViewHelper {
 
 /**
  * @brief Simply adds the points to a cairo context, as a single path
@@ -37,4 +37,4 @@ void drawNoPressure(cairo_t* cr, const std::vector<Point>& pts, const double str
  *      Effectively, the return value equals dashOffset + length of the path.
  */
 double drawWithPressure(cairo_t* cr, const std::vector<Point>& pts, const LineStyle& lineStyle, double dashOffset = 0);
-};  // namespace xoj::view::StrokeViewHelper
+};  // namespace srb::view::StrokeViewHelper
