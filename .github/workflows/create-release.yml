@@ -26,7 +26,7 @@ on:
 
 env:
   build-targets-json: '.github/available-build-targets.json'
-  build-type: 'RelWithDebInfo'           # Customize the CMake build type here (Release, Debug, RelWithDebInfo, etc.)
+  build-type: 'Release'                   # Stripped optimized release builds (Release, Debug, RelWithDebInfo)
   nightly-build-branch: 'main'
 
 jobs:

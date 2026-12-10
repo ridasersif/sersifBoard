@@ -21,7 +21,7 @@ runs:
           mingw-w64-${{inputs.msys_package_env}}-cmake
           mingw-w64-${{inputs.msys_package_env}}-make
           mingw-w64-${{inputs.msys_package_env}}-ninja
-          mingw-w64-${{inputs.msys_package_env}}-gettext
+          mingw-w64-${{inputs.msys_package_env}}-gettext-tools
           mingw-w64-${{inputs.msys_package_env}}-poppler
           mingw-w64-${{inputs.msys_package_env}}-gtk3
           mingw-w64-${{inputs.msys_package_env}}-libsndfile
@@ -35,11 +35,11 @@ runs:
           mingw-w64-${{inputs.msys_package_env}}-lua-luarocks
           mingw-w64-${{inputs.msys_package_env}}-qpdf
           mingw-w64-${{inputs.msys_package_env}}-zstd
-          mingw-w64-${{inputs.msys_package_env}}-nsis
+          mingw-w64-ucrt-x86_64-nsis
           mingw-w64-${{inputs.msys_package_env}}-gtest
     - shell: msys2 {0}
       run: |
-        # install LuaGObject via luarocks as long as there is no MinGW package
-        # If this command fails because of a new Lua version, update package.sh as well
-        luarocks install --lua-version=5.5 LuaGObject
+        # install LuaGObject via luarocks as long as there is no MinGW package (optional on ARM64)
+        LUA_VER="$(lua -e 'print(_VERSION:match("%d+%.%d+"))' 2>/dev/null || echo 5.5)"
+        luarocks install --lua-version="$LUA_VER" LuaGObject || true
 

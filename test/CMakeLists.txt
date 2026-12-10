@@ -28,14 +28,23 @@ if (${DOWNLOAD_GTEST})
   set(FETCHCONTENT_UPDATES_DISCONNECTED ON)
   FetchContent_MakeAvailable(googletest)
 else ()
-  # Use system GoogleTest
-  find_package(GTest)
-  if (NOT ${GTEST_FOUND})
+  # Use system GoogleTest (prefer modern GTestConfig targets, fall back to FindGTest module)
+  find_package(GTest CONFIG QUIET)
+  if (NOT GTest_FOUND)
+    find_package(GTest QUIET)
+  endif ()
+  if (NOT GTest_FOUND AND NOT GTEST_FOUND)
     message(FATAL_ERROR
       "googletest not found. If you would like to download it automatically, add\n"
       "    -DDOWNLOAD_GTEST=on\n"
       "to the cmake command."
     )
+  endif ()
+  if (TARGET GTest::gtest AND NOT TARGET gtest)
+    add_library(gtest ALIAS GTest::gtest)
+  endif ()
+  if (TARGET GTest::gtest_main AND NOT TARGET gtest_main)
+    add_library(gtest_main ALIAS GTest::gtest_main)
   endif ()
 endif ()
 

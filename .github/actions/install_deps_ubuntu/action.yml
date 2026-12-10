@@ -39,6 +39,7 @@ runs:
           libgtest-dev
           libgtksourceview-4-dev
           libqpdf-dev
+          libzstd-dev
           libcurl4-openssl-dev
       run: |
         if command -v sudo >/dev/null 2>&1; then SUDO=sudo; else SUDO=""; fi

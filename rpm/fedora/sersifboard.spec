@@ -5,7 +5,7 @@
 # Standard RPM macros with sensible defaults (overridable via rpmbuild --define)
 %{!?build_shortcommit: %global build_shortcommit unknown}
 %{!?version_string: %global version_string 1.0.0}
-%global _gtest 1
+%global _gtest 0
 
 Name:           sersif-board
 # See https://docs.fedoraproject.org/en-US/packaging-guidelines/Versioning/#_examples

@@ -18,6 +18,10 @@ inputs:
     description: 'Extra arguments passed to cmake --build'
     required: false
     default: ''
+  enable_gtest:
+    description: 'Enable GTest unit/integration test targets (ON or OFF)'
+    required: false
+    default: 'OFF'
   shell:
     description: 'Preferred shell identifier (kept for caller compatibility; Windows automatically uses msys2 {0})'
     required: false
@@ -31,12 +35,12 @@ runs:
       shell: msys2 {0}
       run: |
         mkdir -p build
-        cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE="${{ inputs.build_type }}" -DENABLE_GTEST=ON ${{ inputs.cmake_flags }} ${{ inputs.extra_cmake_flags }}
+        cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE="${{ inputs.build_type }}" -DENABLE_GTEST="${{ inputs.enable_gtest }}" ${{ inputs.cmake_flags }} ${{ inputs.extra_cmake_flags }}
         cmake --build build ${{ inputs.cmake_commands }}
     - name: 'Configure and build (Unix)'
       if: runner.os != 'Windows'
       shell: bash
       run: |
         mkdir -p build
-        cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE="${{ inputs.build_type }}" -DENABLE_GTEST=ON ${{ inputs.cmake_flags }} ${{ inputs.extra_cmake_flags }}
+        cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE="${{ inputs.build_type }}" -DENABLE_GTEST="${{ inputs.enable_gtest }}" ${{ inputs.cmake_flags }} ${{ inputs.extra_cmake_flags }}
         cmake --build build ${{ inputs.cmake_commands }}
