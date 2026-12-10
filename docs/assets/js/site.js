@@ -10,6 +10,8 @@
       "nav.ariaLabel": "Primary",
       "nav.menu": "Menu",
       "nav.overview": "Overview",
+      "nav.downloads": "Downloads",
+      "nav.screenshots": "Screenshots",
       "nav.gettingStarted": "Getting Started",
       "nav.building": "Building & License",
       "nav.releases": "Releases",
@@ -18,7 +20,7 @@
       "theme.dark": "Dark theme",
       "theme.light": "Light theme",
       "footer.copyright":
-        '<strong>Sersif Board V1.0.0</strong> — Copyright © 2026 Rida Sersif (<a href="https://taalim.sersifacademie.ma/">Sersif Académie</a>).',
+        '<strong>Sersif Board V1.0.0</strong> — Copyright © 2026 <strong>Rida Sersif</strong>.',
       "footer.license":
         'Licensed under GNU GPLv2+. Built upon the open-source Xournal++ and Xournal projects (<code>AUTHORS</code>, <code>copyright.txt</code>, <code>LICENSE</code>).',
       "footer.repo": "GitHub Repository",
@@ -27,17 +29,29 @@
       "index.title": "Sersif Board V1.0.0 — Interactive Whiteboard & Scientific Teaching Studio",
       "index.description":
         "Sersif Board V1.0.0 is a fast, modern, cross-platform interactive whiteboard, scientific teaching studio, and PDF annotation suite developed by Rida Sersif (2026).",
-      "index.hero.badge": "Version V1.0.0 (1.0.0) · GNU GPLv2+",
+      "index.hero.badge": "Version V1.0.0 · Windows · macOS · Linux · GNU GPLv2+",
       "index.hero.heading": "Interactive Whiteboard & Scientific Teaching Studio",
       "index.hero.lead":
-        'Engineered in C++20 and GTK3 for Windows, Linux, and macOS, <strong>Sersif Board</strong> delivers low-latency stylus ink, split PDF docking, native <code>.srb</code> boards, and six studio themes built for classrooms and live lectures.',
+        'Engineered in C++20 and GTK3 for Windows, macOS, and Linux, <strong>Sersif Board</strong> delivers zero-lag stylus ink, a split PDF dock with animated crop transfer, native <code>.srb</code> boards, and six live studio themes crafted for live lectures.',
       "index.hero.ctaDownload": "Download V1.0.0",
       "index.hero.ctaReleases": "GitHub Releases (v1.0.0)",
       "index.hero.ctaGuide": "Getting Started Guide",
       "index.hero.credit":
-        "Created and developed by <strong>Rida Sersif</strong> (2026) · <strong>Sersif Académie</strong> · Built upon Xournal++ &amp; Xournal.",
+        "Created and developed by <strong>Rida Sersif</strong> (2026) · Open Source (GNU GPLv2+).",
       "index.hero.imgAlt":
-        "Sersif Board main studio workspace showing drawing tools, sidebar previews, and canvas",
+        "Real screenshot of Sersif Board V1.0.0 in Éclipse Dark Pro showing the emoji toolbar, Explorer sidebar, and a physics damped oscillator lesson",
+      "index.hero.imgCaption":
+        "Sersif Board V1.0.0 in Éclipse Dark Pro — scientific graph board, emoji studio toolbar, Explorer project sidebar, and instant autosave.",
+      "index.stats.ink": "Zero-Lag Ink Hot Path",
+      "index.stats.binary": "Stripped Native C++20 Binary",
+      "index.stats.themes": "Live Studio Color Themes",
+      "index.stats.i18n": "AR (RTL) · FR · EN · ES UI",
+      "index.downloads.detectedOs": "Recommended for your device",
+      "lightbox.openAria": "Inspect full-size screenshot",
+      "lightbox.clickZoom": "Click to zoom",
+      "lightbox.prev": "Previous",
+      "lightbox.next": "Next",
+      "lightbox.close": "Close",
 
       "index.highlights.heading": "What’s New in V1.0.0",
       "index.highlights.intro":
@@ -91,50 +105,70 @@
       "index.features.heading": "Studio Capabilities",
       "index.features.intro":
         "Designed for teachers, researchers, and students who need crisp handwriting, mathematical tools, and seamless PDF workflows without sluggish web wrappers.",
-      "index.features.f1Title": "Native <code>.srb</code> Format",
+      "index.features.f1Title": "Native <code>.srb</code> Format & Compatibility",
       "index.features.f1Body":
-        'Compact gzipped XML format (<code>&lt;sersifboard&gt;</code>, MIME <code>application/x-srb</code>) with companion <code>.srb.bg.pdf</code> backgrounds, autosave, and full compatibility with <code>.xopp</code> and <code>.xoj</code> files.',
-      "index.features.f2Title": "6 Built-In Studio Themes",
+        'Compact gzipped XML format (<code>&lt;sersifboard&gt;</code>, MIME <code>application/x-srb</code>) with companion <code>.srb.bg.pdf</code> backgrounds, smart autosave, and full backward compatibility with <code>.xopp</code> and <code>.xoj</code> files.',
+      "index.features.f2Title": "Zero-Lag Ink & Memory Budgets",
       "index.features.f2Body":
-        "Switch live between six cohesive color palettes styled across headerbars, toolbars, sidebars, and modals:",
-      "index.features.f3Title": "Split PDF Dock & Crop Transfer",
+        "Optimized C++20/Cairo hot path (<0.04 ms per stylus event), smart stroke smoothing, byte-bounded LRU PDF caching, and zero main-thread stalls while writing.",
+      "index.features.f3Title": "Split PDF Dock & Animated Crop Transfer",
       "index.features.f3Body":
-        "Dock reference PDFs side-by-side next to your board, crop any exercise or diagram region, and send it smoothly onto the active canvas.",
-      "index.features.f4Title": "Scientific Tools & Lua Plugins",
+        "Dock reference PDFs side-by-side next to your board, crop any exercise or diagram region, and send it smoothly onto the active canvas with a fluid 60 fps transfer animation.",
+      "index.features.f4Title": "Smart Shapes, LaTeX & Lua Plugins",
       "index.features.f4Body":
-        "Interactive set-square and compass instruments, geometric shapes, coordinate grids, built-in LaTeX formula editor, audio-synchronized notes, and extensible Lua scripting.",
+        "Automatic stroke recognizer, geometric shapes and coordinate axes, built-in LaTeX formula editor, multi-layer canvas, Explorer project tabs, and extensible Lua scripting.",
       "index.features.f5Title": "Automatic Update Checks",
       "index.features.f5Body":
         "Optional startup background checks and on-demand manual checks via <strong>Help → Check for Updates...</strong> notify you with a direct link whenever a new GitHub Release is published.",
       "index.features.f6Title": "Emoji Studio Icons & 100% Localization",
       "index.features.f6Body":
-        'Crisp emoji-style studio icons alongside complete 100% UI translations in <strong>English</strong> (<code>en</code>/<code>en_GB</code>), <strong>Français</strong> (<code>fr</code>), <strong>Español</strong> (<code>es</code>), and <strong>العربية</strong> (<code>ar</code>).',
+        'Crisp full-color emoji-style studio icons alongside complete 100% UI translations in <strong>العربية</strong> (<code>ar</code> RTL), <strong>Français</strong> (<code>fr</code>), <strong>English</strong> (<code>en</code>/<code>en_GB</code>), and <strong>Español</strong> (<code>es</code>).',
 
-      "themes.eclipse": "Eclipse",
-      "themes.light": "Light",
-      "themes.ocean": "Ocean",
-      "themes.forest": "Forest",
-      "themes.sand": "Sand",
-      "themes.lavender": "Lavender",
+      "themes.eclipse": "Éclipse Dark Pro",
+      "themes.light": "Clair Pro",
+      "themes.ocean": "Océan Blue",
+      "themes.forest": "Forêt Green",
+      "themes.sand": "Sable Warm",
+      "themes.lavender": "Lavande Purple",
 
-      "index.gallery.heading": "Interface Previews",
+      "index.themeShowcase.heading": "Interactive 6-Theme Studio Preview",
+      "index.themeShowcase.intro":
+        "Click any theme below to inspect real screenshots of Sersif Board V1.0.0 across different board styles, paper templates, and classroom layouts.",
+      "index.themeShowcase.tablistAria": "Sersif Board studio themes",
+      "index.themeShowcase.altEclipse": "Sersif Board V1.0.0 in Éclipse Dark Pro with scientific graph board",
+      "index.themeShowcase.capEclipse":
+        "Éclipse Dark Pro + Scientific Graph Board — Damped harmonic oscillator physics lesson with Explorer sidebar and emoji studio toolbar.",
+      "index.themeShowcase.altLight": "Sersif Board V1.0.0 in Clair Pro with isometric 3D geometry grid",
+      "index.themeShowcase.capLight":
+        "Clair Pro + Isometric 3D Grid — Crisp 3D cube geometry, space diagonal vectors, and daylight high-contrast studio chrome.",
+      "index.themeShowcase.altOcean": "Sersif Board V1.0.0 in Océan Blue with ruled notebook paper and French UI",
+      "index.themeShowcase.capOcean":
+        "Océan Blue + Ruled Notebook Paper — Integral calculus lesson shown with the complete 100% French studio interface.",
+      "index.themeShowcase.altForest": "Sersif Board V1.0.0 in Forêt Green with classic dark blackboard",
+      "index.themeShowcase.capForest":
+        "Forêt Green + Classic Green Blackboard — Organic chemistry benzene synthesis drawn with bright chalk colors on a matte slate board.",
+      "index.themeShowcase.altSand": "Sersif Board V1.0.0 in Sable Warm with dotted paper mind-map",
+      "index.themeShowcase.capSand":
+        "Sable Warm + Dotted Bullet Paper — Warm eye-comfort cream paper ideal for mind-maps, study notes, and long reading sessions.",
+      "index.themeShowcase.altLavender": "Sersif Board V1.0.0 in Lavande Purple with midnight dark board trigonometry",
+      "index.themeShowcase.capLavender":
+        "Lavande Purple + Midnight Dotted Board — Trigonometry unit circle with neon vector projections on a dark dotted canvas.",
+
+      "index.gallery.heading": "Real Interface & Feature Screenshots",
       "index.gallery.intro":
-        "Explore Sersif Board across desktop platforms, customizable toolbars, layer controls, and scientific backgrounds.",
-      "index.gallery.g1Alt": "Sersif Board running on Windows with studio toolbar and canvas",
-      "index.gallery.g1Cap": "Sersif Board on Windows with native GTK3 studio styling.",
-      "index.gallery.g2Alt": "Sersif Board running on macOS with document view",
-      "index.gallery.g2Cap": "Sersif Board on macOS supporting Retina displays and stylus tablets.",
-      "index.gallery.g3Alt":
-        "Background paper template selector showing ruled, graph, and dotted layouts",
-      "index.gallery.g3Cap": "Ruled, graph, dotted, isometric, and custom page backgrounds.",
-      "index.gallery.g4Alt":
-        "Layer management sidebar controlling visibility and active drawing layer",
-      "index.gallery.g4Cap":
-        "Independent drawing layers for solutions, overlays, and PDF annotations.",
-      "index.gallery.g5Alt":
-        "Customizable studio toolbar layout and color palette controls",
-      "index.gallery.g5Cap":
-        "Customizable emoji-style studio toolbars crafted for classroom clarity.",
+        "Every preview below is captured directly from Sersif Board V1.0.0. Click any screenshot to open the full-resolution viewer.",
+      "index.gallery.g1Alt": "Real screenshot of Sersif Board Split PDF Dock cropping a physics PDF slide directly onto the annotated whiteboard",
+      "index.gallery.g1Cap": "Split PDF Dock & Animated Crop Transfer — dock textbooks side-by-side and crop exercises directly onto the board.",
+      "index.gallery.g2Alt": "Real screenshot of Sersif Board V1.0.0 running with 100% Arabic RTL interface and dark chalkboard physics lesson",
+      "index.gallery.g2Cap": "100% Native Arabic RTL Interface — complete right-to-left studio layout with dark scientific chalkboard.",
+      "index.gallery.g3Alt": "Real screenshot of Sersif Board V1.0.0 Paired Pages mode showing ruled paper, green blackboard, isometric 3D grid, and dotted paper side by side",
+      "index.gallery.g3Cap": "Paired Multi-Page View & All Board Styles — display ruled, dark chalkboard, isometric 3D, and dotted boards side by side.",
+      "index.gallery.g4Alt": "Real screenshot of Sersif Board V1.0.0 with 3D isometric grid in Clair Pro light mode",
+      "index.gallery.g4Cap": "3D Isometric Grid & Clair Pro Light — crisp vector zoom and geometric shapes for math and engineering lectures.",
+      "index.gallery.g5Alt": "Real screenshot of Sersif Board V1.0.0 with ruled notebook paper and 100% French UI in Océan Blue",
+      "index.gallery.g5Cap": "Ruled Notebook Paper & 100% French UI — calculus annotations with vector highlighter and Océan Blue styling.",
+      "index.gallery.g6Alt": "Real screenshot of Sersif Board V1.0.0 classic dark green blackboard chemistry synthesis in Forêt Green",
+      "index.gallery.g6Cap": "Classic Dark Green Blackboard — high-contrast chalk drawing for chemistry, physics, and live projection.",
 
       "guide.title": "Getting Started & Installation Guide | Sersif Board V1.0.0",
       "guide.description":
@@ -252,7 +286,7 @@
         'Build with Homebrew or JHBuild dependencies and package <code>SersifBoard.app</code> into a distributable <code>.dmg</code>. See <code>readme/MacBuild.md</code>.',
       "build.s4Heading": "4. Authorship, GNU GPLv2+ License & Upstream Attribution",
       "build.s4P1":
-        '<strong>Sersif Board V1.0.0</strong> is Copyright © 2026 <strong>Rida Sersif</strong> (<a href="https://taalim.sersifacademie.ma/">Sersif Académie</a>), created and maintained by Rida Sersif and distributed under the <strong>GNU General Public License, version 2 or later (GNU GPLv2+)</strong>.',
+        '<strong>Sersif Board V1.0.0</strong> is Copyright © 2026 <strong>Rida Sersif</strong>, created and maintained by Rida Sersif and distributed under the <strong>GNU General Public License, version 2 or later (GNU GPLv2+)</strong>.',
       "build.s4P2":
         'Sersif Board is built upon the open-source <strong>Xournal++</strong> codebase and portions of <strong>Xournal</strong>, both licensed under GNU GPLv2+. All upstream copyright notices, contributor credits, and third-party asset licenses are preserved verbatim in <code>LICENSE</code>, <code>AUTHORS</code>, <code>copyright.txt</code>, and <code>debian/copyright</code> in the <a href="https://github.com/ridasersif/sersifBoard">GitHub repository</a>.'
     },
@@ -262,6 +296,8 @@
       "nav.ariaLabel": "Navigation principale",
       "nav.menu": "Menu",
       "nav.overview": "Présentation",
+      "nav.downloads": "Téléchargements",
+      "nav.screenshots": "Captures d’écran",
       "nav.gettingStarted": "Démarrer",
       "nav.building": "Compilation et licence",
       "nav.releases": "Versions",
@@ -270,7 +306,7 @@
       "theme.dark": "Thème sombre",
       "theme.light": "Thème clair",
       "footer.copyright":
-        '<strong>Sersif Board V1.0.0</strong> — Copyright © 2026 Rida Sersif (<a href="https://taalim.sersifacademie.ma/">Sersif Académie</a>).',
+        '<strong>Sersif Board V1.0.0</strong> — Copyright © 2026 <strong>Rida Sersif</strong>.',
       "footer.license":
         'Distribué sous licence GNU GPLv2+. Basé sur les projets libres Xournal++ et Xournal (<code>AUTHORS</code>, <code>copyright.txt</code>, <code>LICENSE</code>).',
       "footer.repo": "Dépôt GitHub",
@@ -279,17 +315,29 @@
       "index.title": "Sersif Board V1.0.0 — Tableau blanc interactif et studio d’enseignement scientifique",
       "index.description":
         "Sersif Board V1.0.0 est un tableau blanc interactif rapide et multiplateforme, un studio d’enseignement scientifique et une suite d’annotation PDF développés par Rida Sersif (2026).",
-      "index.hero.badge": "Version V1.0.0 (1.0.0) · GNU GPLv2+",
+      "index.hero.badge": "Version V1.0.0 · Windows · macOS · Linux · GNU GPLv2+",
       "index.hero.heading": "Tableau blanc interactif et studio d’enseignement scientifique",
       "index.hero.lead":
-        'Conçu en C++20 et GTK3 pour Windows, Linux et macOS, <strong>Sersif Board</strong> offre une encre de stylet à faible latence, un volet PDF partagé, des tableaux natifs <code>.srb</code> et six thèmes de studio pensés pour la classe et les cours en direct.',
+        'Conçu en C++20 et GTK3 pour Windows, macOS et Linux, <strong>Sersif Board</strong> offre une encre de stylet sans latence, un volet PDF partagé avec recadrage animé, des tableaux natifs <code>.srb</code> et six thèmes de studio en direct.',
       "index.hero.ctaDownload": "Télécharger V1.0.0",
       "index.hero.ctaReleases": "GitHub Releases (v1.0.0)",
       "index.hero.ctaGuide": "Guide d’installation",
       "index.hero.credit":
-        "Créé et développé par <strong>Rida Sersif</strong> (2026) · <strong>Sersif Académie</strong> · Basé sur Xournal++ et Xournal.",
+        "Créé et développé par <strong>Rida Sersif</strong> (2026) · Logiciel libre (GNU GPLv2+).",
       "index.hero.imgAlt":
-        "Espace de travail principal de Sersif Board affichant les outils de dessin, l’aperçu latéral et le canevas",
+        "Capture réelle de Sersif Board V1.0.0 en thème Éclipse Dark Pro montrant la barre d’outils emoji, l’Explorateur et un cours sur l’oscillateur harmonique",
+      "index.hero.imgCaption":
+        "Sersif Board V1.0.0 en thème Éclipse Dark Pro — papier millimétré scientifique, barre d’outils studio, explorateur de projets et sauvegarde automatique.",
+      "index.stats.ink": "Latence d’encre ultra-faible",
+      "index.stats.binary": "Binaire natif C++20 allégé",
+      "index.stats.themes": "Thèmes de studio en direct",
+      "index.stats.i18n": "Interface AR (RTL) · FR · EN · ES",
+      "index.downloads.detectedOs": "Recommandé pour votre système",
+      "lightbox.openAria": "Afficher la capture en plein écran",
+      "lightbox.clickZoom": "Cliquer pour agrandir",
+      "lightbox.prev": "Précédent",
+      "lightbox.next": "Suivant",
+      "lightbox.close": "Fermer",
 
       "index.highlights.heading": "Nouveautés de la version V1.0.0",
       "index.highlights.intro":
@@ -343,45 +391,70 @@
       "index.features.heading": "Capacités du studio",
       "index.features.intro":
         "Conçu pour les enseignants, chercheurs et étudiants qui exigent une écriture fluide, des instruments scientifiques et un flux PDF rapide sans surcouche web lente.",
-      "index.features.f1Title": "Format natif <code>.srb</code>",
+      "index.features.f1Title": "Format natif <code>.srb</code> et compatibilité",
       "index.features.f1Body":
-        'Format XML compressé (<code>&lt;sersifboard&gt;</code>, MIME <code>application/x-srb</code>) avec arrière-plans <code>.srb.bg.pdf</code>, sauvegarde automatique et compatibilité <code>.xopp</code> / <code>.xoj</code>.',
-      "index.features.f2Title": "6 thèmes de studio intégrés",
+        'Format XML compressé (<code>&lt;sersifboard&gt;</code>, MIME <code>application/x-srb</code>) avec arrière-plans <code>.srb.bg.pdf</code>, sauvegarde automatique et compatibilité complète <code>.xopp</code> / <code>.xoj</code>.',
+      "index.features.f2Title": "Encre sans latence et gestion mémoire",
       "index.features.f2Body":
-        "Basculez en direct entre six palettes harmonisées appliquées aux barres d’outils, panneaux latéraux et fenêtres :",
+        "Chemin critique C++20/Cairo optimisé (<0,04 ms par événement de stylet), lissage intelligent du trait, cache PDF LRU borné en mémoire et aucun blocage pendant l’écriture.",
       "index.features.f3Title": "Volet PDF partagé et recadrage animé",
       "index.features.f3Body":
-        "Affichez un PDF de référence côte à côte avec votre tableau, recadrez un exercice ou un schéma et transférez-le directement sur le canevas.",
-      "index.features.f4Title": "Outils scientifiques et greffons Lua",
+        "Affichez un PDF de référence côte à côte avec votre tableau, recadrez un exercice ou un schéma et transférez-le avec une animation fluide à 60 ips sur le canevas.",
+      "index.features.f4Title": "Formes intelligentes, LaTeX et greffons Lua",
       "index.features.f4Body":
-        "Équerre et compas interactifs, formes géométriques, repères gradués, éditeur de formules LaTeX, notes synchronisées à l’audio et scripts Lua extensibles.",
+        "Reconnaissance automatique de formes, repères et géométrie vectorielle, éditeur de formules LaTeX intégré, gestion multi-calques, onglets projets et scripts Lua.",
       "index.features.f5Title": "Vérification automatique des mises à jour",
       "index.features.f5Body":
         "Contrôle discret au démarrage et vérification manuelle via <strong>Aide → Rechercher des mises à jour...</strong> avec lien direct vers chaque nouvelle version GitHub.",
       "index.features.f6Title": "Icônes studio nettes et traduction à 100 %",
       "index.features.f6Body":
-        'Icônes de style emoji haute lisibilité et traduction complète à 100 % en <strong>anglais</strong> (<code>en</code>/<code>en_GB</code>), <strong>français</strong> (<code>fr</code>), <strong>espagnol</strong> (<code>es</code>) et <strong>arabe</strong> (<code>ar</code>).',
+        'Icônes de style emoji haute lisibilité et traduction complète à 100 % en <strong>arabe</strong> (<code>ar</code> RTL), <strong>français</strong> (<code>fr</code>), <strong>anglais</strong> (<code>en</code>/<code>en_GB</code>) et <strong>espagnol</strong> (<code>es</code>).',
 
-      "themes.eclipse": "Éclipse",
-      "themes.light": "Clair",
-      "themes.ocean": "Océan",
-      "themes.forest": "Forêt",
-      "themes.sand": "Sable",
-      "themes.lavender": "Lavande",
+      "themes.eclipse": "Éclipse Dark Pro",
+      "themes.light": "Clair Pro",
+      "themes.ocean": "Océan Blue",
+      "themes.forest": "Forêt Green",
+      "themes.sand": "Sable Warm",
+      "themes.lavender": "Lavande Purple",
 
-      "index.gallery.heading": "Aperçus de l’interface",
+      "index.themeShowcase.heading": "Aperçu interactif des 6 thèmes de studio",
+      "index.themeShowcase.intro":
+        "Cliquez sur n’importe quel thème ci-dessous pour découvrir de vraies captures de Sersif Board V1.0.0 avec différents types de tableaux et styles de papier.",
+      "index.themeShowcase.tablistAria": "Thèmes du studio Sersif Board",
+      "index.themeShowcase.altEclipse": "Sersif Board V1.0.0 en thème Éclipse Dark Pro avec papier quadrillé",
+      "index.themeShowcase.capEclipse":
+        "Éclipse Dark Pro + Papier Quadrillé — Cours sur l’oscillateur harmonique amorti avec explorateur de projets et barre d’outils emoji.",
+      "index.themeShowcase.altLight": "Sersif Board V1.0.0 en thème Clair Pro avec grille isométrique 3D",
+      "index.themeShowcase.capLight":
+        "Clair Pro + Grille Isométrique 3D — Cube 3D vectoriel, vecteurs et thème clair haute précision pour amphithéâtres lumineux.",
+      "index.themeShowcase.altOcean": "Sersif Board V1.0.0 en thème Océan Blue avec papier ligné et interface française",
+      "index.themeShowcase.capOcean":
+        "Océan Blue + Papier Ligné à Marge — Cours de calcul intégral affiché avec l’interface 100 % française.",
+      "index.themeShowcase.altForest": "Sersif Board V1.0.0 en thème Forêt Green avec tableau noir classique",
+      "index.themeShowcase.capForest":
+        "Forêt Green + Tableau Noir Classique — Synthèse de chimie organique dessinée à la craie colorée sur fond ardoise vert foncé.",
+      "index.themeShowcase.altSand": "Sersif Board V1.0.0 en thème Sable Warm avec papier pointillé",
+      "index.themeShowcase.capSand":
+        "Sable Warm + Papier Pointillé — Papier crème anti-fatigue idéal pour les cartes mentales et la prise de notes prolongée.",
+      "index.themeShowcase.altLavender": "Sersif Board V1.0.0 en thème Lavande Purple avec tableau sombre trigonométrie",
+      "index.themeShowcase.capLavender":
+        "Lavande Purple + Tableau Sombre Pointillé — Cercle trigonométrique et projections vectorielles lumineuses.",
+
+      "index.gallery.heading": "Captures réelles de l’interface et des fonctionnalités",
       "index.gallery.intro":
-        "Découvrez Sersif Board sur les systèmes de bureau, ses barres d’outils personnalisables, la gestion des calques et les papiers scientifiques.",
-      "index.gallery.g1Alt": "Sersif Board sous Windows avec barre d’outils studio et canevas",
-      "index.gallery.g1Cap": "Sersif Board sous Windows avec style GTK3 natif.",
-      "index.gallery.g2Alt": "Sersif Board sous macOS avec vue document",
-      "index.gallery.g2Cap": "Sersif Board sous macOS avec prise en charge Retina et tablettes à stylet.",
-      "index.gallery.g3Alt": "Sélecteur de modèles de papier ligné, quadrillé et pointillé",
-      "index.gallery.g3Cap": "Arrière-plans lignés, millimétrés, pointillés, isométriques et personnalisés.",
-      "index.gallery.g4Alt": "Panneau latéral de gestion des calques",
-      "index.gallery.g4Cap": "Calques indépendants pour corrigés, superpositions et annotations PDF.",
-      "index.gallery.g5Alt": "Personnalisation de la barre d’outils et de la palette de couleurs",
-      "index.gallery.g5Cap": "Barres d’outils emoji personnalisables pensées pour la lisibilité en classe.",
+        "Chaque image ci-dessous est une capture authentique de Sersif Board V1.0.0. Cliquez sur une capture pour l’ouvrir en haute résolution.",
+      "index.gallery.g1Alt": "Capture réelle du volet PDF partagé transférant un extrait de cours sur le tableau blanc",
+      "index.gallery.g1Cap": "Volet PDF partagé et recadrage animé — gardez vos cours PDF côte à côte et recadrez les exercices sur le tableau.",
+      "index.gallery.g2Alt": "Capture réelle de Sersif Board V1.0.0 en interface arabe RTL 100 % sur tableau noir",
+      "index.gallery.g2Cap": "Interface Arabe RTL 100 % native — disposition complète de droite à gauche sur tableau noir scientifique.",
+      "index.gallery.g3Alt": "Capture réelle du mode pages couplées affichant 4 types de tableaux différents côte à côte",
+      "index.gallery.g3Cap": "Vue multi-pages couplées et tous les styles de tableaux — papier ligné, tableau noir, grille isométrique 3D et papier pointillé réunis.",
+      "index.gallery.g4Alt": "Capture réelle de la grille isométrique 3D en mode Clair Pro",
+      "index.gallery.g4Cap": "Grille isométrique 3D et thème Clair Pro — zoom vectoriel net et géométrie spatiale pour les cours de sciences.",
+      "index.gallery.g5Alt": "Capture réelle sur papier ligné avec l’interface française complète en thème Océan Blue",
+      "index.gallery.g5Cap": "Papier ligné et interface française 100 % — annotations d’analyse avec surligneur vectoriel en thème Océan Blue.",
+      "index.gallery.g6Alt": "Capture réelle sur tableau noir vert classique avec synthèse de chimie organique",
+      "index.gallery.g6Cap": "Tableau noir classique — dessin haute lisibilité à la craie pour la chimie, la physique et la vidéoprojection.",
 
       "guide.title": "Démarrer et guide d’installation | Sersif Board V1.0.0",
       "guide.description":
@@ -500,7 +573,7 @@
         'Compilez avec Homebrew ou JHBuild et empaquetez <code>SersifBoard.app</code> dans une image disque <code>.dmg</code>. Voir <code>readme/MacBuild.md</code>.',
       "build.s4Heading": "4. Paternité, licence GNU GPLv2+ et attributions amont",
       "build.s4P1":
-        '<strong>Sersif Board V1.0.0</strong> est Copyright © 2026 <strong>Rida Sersif</strong> (<a href="https://taalim.sersifacademie.ma/">Sersif Académie</a>), créé et maintenu par Rida Sersif sous licence <strong>GNU GPLv2 ou ultérieure (GNU GPLv2+)</strong>.',
+        '<strong>Sersif Board V1.0.0</strong> est Copyright © 2026 <strong>Rida Sersif</strong>, créé et maintenu par Rida Sersif sous licence <strong>GNU GPLv2 ou ultérieure (GNU GPLv2+)</strong>.',
       "build.s4P2":
         'Sersif Board s’appuie sur le code source libre de <strong>Xournal++</strong> et des composants de <strong>Xournal</strong>, tous deux sous licence GNU GPLv2+. L’ensemble des mentions légales et crédits d’origine est conservé intégralement dans <code>LICENSE</code>, <code>AUTHORS</code>, <code>copyright.txt</code> et <code>debian/copyright</code> sur le <a href="https://github.com/ridasersif/sersifBoard">dépôt GitHub</a>.'
     },
@@ -510,6 +583,8 @@
       "nav.ariaLabel": "التنقل الرئيسي",
       "nav.menu": "القائمة",
       "nav.overview": "نظرة عامة",
+      "nav.downloads": "التحميل",
+      "nav.screenshots": "لقطات حقيقية",
       "nav.gettingStarted": "دليل البدء والتثبيت",
       "nav.building": "البناء والترخيص",
       "nav.releases": "الإصدارات",
@@ -518,7 +593,7 @@
       "theme.dark": "الوضع الداكن",
       "theme.light": "الوضع الفاتح",
       "footer.copyright":
-        '<strong>Sersif Board V1.0.0</strong> — جميع الحقوق محفوظة © 2026 <strong>رضى سرسيف (Rida Sersif)</strong> (<a href="https://taalim.sersifacademie.ma/">أكاديمية سرسيف</a>).',
+        '<strong>Sersif Board V1.0.0</strong> — جميع الحقوق محفوظة © 2026 <strong>رضى سرسيف (Rida Sersif)</strong>.',
       "footer.license":
         'مرخّص بموجب رخصة GNU GPLv2+. مبني على المشروعين مفتوحي المصدر Xournal++ وXournal (ملفات <code>AUTHORS</code> و<code>copyright.txt</code> و<code>LICENSE</code>).',
       "footer.repo": "مستودع GitHub",
@@ -527,17 +602,29 @@
       "index.title": "Sersif Board V1.0.0 — السبورة التفاعلية واستوديو التدريس العلمي",
       "index.description":
         "Sersif Board V1.0.0 سبورة تفاعلية سريعة ومتعددة المنصات، واستوديو متكامل للتدريس العلمي والتعليق على ملفات PDF من تطوير رضى سرسيف (2026).",
-      "index.hero.badge": "الإصدار V1.0.0 (1.0.0) · رخصة GNU GPLv2+",
+      "index.hero.badge": "الإصدار V1.0.0 · ويندوز · ماك · لينكس · GNU GPLv2+",
       "index.hero.heading": "السبورة التفاعلية واستوديو التدريس العلمي",
       "index.hero.lead":
-        'طُوّر برنامج <strong>Sersif Board</strong> بلغة C++20 ومكتبة GTK3 لأنظمة ويندوز ولينكس وماك، ليقدّم حبراً رقمياً منخفض الكمون، ولوحة PDF جانبية مدمجة، وصيغة <code>.srb</code> الأصلية، وست سمات بصرية مصممة للفصول الدراسية والمحاضرات المباشرة.',
+        'طُوّر برنامج <strong>Sersif Board</strong> بلغة C++20 ومكتبة GTK3 لأنظمة ويندوز وماك ولينكس، ليقدّم حبراً رقمياً بلا تأخير، ولوحة PDF جانبية مع اقتصاص متحرك، وصيغة <code>.srb</code> الأصلية، وست سمات استوديو حيّة للشرح المباشر.',
       "index.hero.ctaDownload": "تحميل V1.0.0",
       "index.hero.ctaReleases": "إصدارات GitHub (v1.0.0)",
       "index.hero.ctaGuide": "دليل البدء والتثبيت",
       "index.hero.credit":
-        "من ابتكار وتطوير <strong>رضى سرسيف (Rida Sersif)</strong> (2026) · <strong>Sersif Académie</strong> · مبني على Xournal++ وXournal.",
+        "من ابتكار وتطوير <strong>رضى سرسيف (Rida Sersif)</strong> (2026) · برمجية حرة (GNU GPLv2+).",
       "index.hero.imgAlt":
-        "واجهة استوديو Sersif Board الرئيسية وتظهر فيها أدوات الرسم والشريط الجانبي ولوحة العمل",
+        "لقطة حقيقية لبرنامج Sersif Board V1.0.0 بسمة إكليبس الداكنة وتظهر فيها أدوات الرسم والمستكشف ودرس فيزياء",
+      "index.hero.imgCaption":
+        "Sersif Board V1.0.0 بسمة Éclipse Dark Pro — سبورة مربعات علمية، شريط أدوات استوديو، مستكشف المشاريع، وحفظ تلقائي فوري.",
+      "index.stats.ink": "استجابة فورية للقلم دون تقطّع",
+      "index.stats.binary": "ملف تنفيذي خفيف بـ C++20",
+      "index.stats.themes": "سمات استوديو حيّة ومباشرة",
+      "index.stats.i18n": "واجهة عربية (RTL) وفرنسية وإنجليزية وإسبانية",
+      "index.downloads.detectedOs": "موصى به لجهازك الحالي",
+      "lightbox.openAria": "عرض الصورة بالحجم الكامل",
+      "lightbox.clickZoom": "اضغط للتكبير",
+      "lightbox.prev": "السابق",
+      "lightbox.next": "التالي",
+      "lightbox.close": "إغلاق",
 
       "index.highlights.heading": "أبرز مستجدات الإصدار V1.0.0",
       "index.highlights.intro":
@@ -591,45 +678,70 @@
       "index.features.heading": "قدرات وإمكانات الاستوديو",
       "index.features.intro":
         "صُمّم للمعلمين والباحثين والطلبة الذين يحتاجون إلى خط يدوي دقيق، وأدوات هندسية ورياضية، ومعالجة سلسة لملفات PDF دون ثقل تطبيقات الويب.",
-      "index.features.f1Title": "صيغة الملفات الأصلية <code>.srb</code>",
+      "index.features.f1Title": "صيغة الملفات الأصلية <code>.srb</code> والتوافق",
       "index.features.f1Body":
-        'ملف XML مضغوط بفعالية (<code>&lt;sersifboard&gt;</code>، نوع MIME <code>application/x-srb</code>) مع خلفيات مرافقة <code>.srb.bg.pdf</code>، وحفظ تلقائي، وتوافق كامل مع ملفات <code>.xopp</code> و<code>.xoj</code>.',
-      "index.features.f2Title": "6 سمات استوديو مدمجة",
+        'ملف XML مضغوط بفعالية (<code>&lt;sersifboard&gt;</code>، نوع MIME <code>application/x-srb</code>) مع خلفيات مرافقة <code>.srb.bg.pdf</code>، وحفظ تلقائي ذكي، وتوافق كامل مع ملفات <code>.xopp</code> و<code>.xoj</code>.',
+      "index.features.f2Title": "حبر رقمي بلا تأخير وإدارة ذكية للذاكرة",
       "index.features.f2Body":
-        "بدّل فوراً بين ست لوحات ألوان متناسقة تشمل الأشرطة العلوية وأدوات الرسم والألواح الجانبية والنوافذ:",
-      "index.features.f3Title": "لوحة PDF الجانبية والاقتصاص المباشر",
+        "مسار رسم فائق السرعة بـ C++20 وCairo (أقل من 0.04 مللي ثانية لكل حركة قلم)، وتنعيم ذكي للخطوط، وذاكرة مؤقتة مضبوطة بالبايت لملفات PDF دون أي تقطّع أثناء الكتابة.",
+      "index.features.f3Title": "لوحة PDF الجانبية والاقتصاص المتحرك",
       "index.features.f3Body":
-        "ثبّت ملف PDF مرجعياً بجانب السبورة، واقتطع أي تمرين أو شكل هندسي وانقله بسلاسة إلى لوحة الرسم النشطة.",
-      "index.features.f4Title": "أدوات علمية وهندسية وإضافات Lua",
+        "ثبّت ملف PDF مرجعياً بجانب السبورة، واقتطع أي تمرين أو شكل هندسي وانقله بحركة انسيابية (60 إطاراً/ثانية) مباشرة إلى السبورة النشطة.",
+      "index.features.f4Title": "أشكال ذكية ومعادلات LaTeX وإضافات Lua",
       "index.features.f4Body":
-        "مثلث رسم (كوس) وفرجار تفاعليان، وأشكال هندسية، وشبكات إحداثيات، ومحرّر معادلات LaTeX مدمج، وملاحظات متزامنة مع الصوت، وإضافات برمجية بلغة Lua.",
+        "تعرّف تلقائي على الأشكال الهندسية والمحاور، ومحرّر معادلات LaTeX مدمج، ونظام طبقات متعدد، وتبويبات ومستكشف للمشاريع، وإضافات برمجية بلغة Lua.",
       "index.features.f5Title": "التحقق التلقائي من التحديثات",
       "index.features.f5Body":
         "فحص اختياري في الخلفية عند بدء التشغيل وفحص يدوي عبر <strong>مساعدة ← التحقق من التحديثات...</strong> لتنبيهك برابط مباشر فور توفر إصدار جديد على GitHub.",
       "index.features.f6Title": "أيقونات استوديو واضحة وتعريب شامل 100%",
       "index.features.f6Body":
-        'أيقونات واضحة بأسلوب إيموجي مخصصة لقاعات الدراسة إلى جانب ترجمة كاملة بنسبة 100% للغات <strong>العربية</strong> (<code>ar</code>) و<strong>الفرنسية</strong> (<code>fr</code>) و<strong>الإنجليزية</strong> (<code>en</code>/<code>en_GB</code>) و<strong>الإسبانية</strong> (<code>es</code>).',
+        'أيقونات واضحة بأسلوب إيموجي مخصصة لقاعات الدراسة إلى جانب ترجمة كاملة بنسبة 100% للغات <strong>العربية</strong> (<code>ar</code> RTL) و<strong>الفرنسية</strong> (<code>fr</code>) و<strong>الإنجليزية</strong> (<code>en</code>/<code>en_GB</code>) و<strong>الإسبانية</strong> (<code>es</code>).',
 
-      "themes.eclipse": "إكليبس (داكن)",
-      "themes.light": "فاتح",
-      "themes.ocean": "محيط",
-      "themes.forest": "غابة",
-      "themes.sand": "رمال",
-      "themes.lavender": "خزامى",
+      "themes.eclipse": "إكليبس الداكن (Éclipse)",
+      "themes.light": "الفاتح (Clair Pro)",
+      "themes.ocean": "المحيط (Océan)",
+      "themes.forest": "الغابة (Forêt)",
+      "themes.sand": "الرمال (Sable)",
+      "themes.lavender": "الخزامى (Lavande)",
 
-      "index.gallery.heading": "لقطات من واجهة البرنامج",
+      "index.themeShowcase.heading": "معاينة تفاعلية للسمات الست وأنماط السبورة",
+      "index.themeShowcase.intro":
+        "اضغط على أي سمة أدناه لمشاهدة لقطات حقيقية من Sersif Board V1.0.0 مع أشكال سبورات وخلفيات ورق متنوعة (مربعات، إيزومتري ثلاثي الأبعاد، مسطّر، سبورة سوداء، منقّط، ليلي).",
+      "index.themeShowcase.tablistAria": "سمات استوديو Sersif Board",
+      "index.themeShowcase.altEclipse": "لقطة حقيقية لـ Sersif Board V1.0.0 بسمة إكليبس مع سبورة مربعات علمية",
+      "index.themeShowcase.capEclipse":
+        "إكليبس الداكن + سبورة مربعات علمية — درس الهزاز التوافقي المخمّد مع مستكشف المشاريع وشريط الأدوات الملون.",
+      "index.themeShowcase.altLight": "لقطة حقيقية لـ Sersif Board V1.0.0 بسمة فاتح مع شبكة إيزومترية ثلاثية الأبعاد",
+      "index.themeShowcase.capLight":
+        "الفاتح (Clair Pro) + شبكة إيزومترية ثلاثية الأبعاد — رسم مكعب ثلاثي الأبعاد ومتجهات بدقة عالية للقاعات المضيئة.",
+      "index.themeShowcase.altOcean": "لقطة حقيقية لـ Sersif Board V1.0.0 بسمة المحيط مع ورق مسطّر وواجهة فرنسية",
+      "index.themeShowcase.capOcean":
+        "المحيط (Océan Blue) + ورق دفتر مسطّر بهامش — درس الحساب التكاملي مع الواجهة الفرنسية الكاملة 100%.",
+      "index.themeShowcase.altForest": "لقطة حقيقية لـ Sersif Board V1.0.0 بسمة الغابة مع سبورة خضراء كلاسيكية",
+      "index.themeShowcase.capForest":
+        "الغابة (Forêt Green) + سبورة طباشير خضراء كلاسيكية — درس الكيمياء العضوية بألوان طباشير عالية الوضوح.",
+      "index.themeShowcase.altSand": "لقطة حقيقية لـ Sersif Board V1.0.0 بسمة الرمال مع ورق منقّط للخرائط الذهنية",
+      "index.themeShowcase.capSand":
+        "الرمال (Sable Warm) + ورق منقّط كريمي — مريح للعين للخرائط الذهنية وتدوين الملاحظات الطويلة.",
+      "index.themeShowcase.altLavender": "لقطة حقيقية لـ Sersif Board V1.0.0 بسمة الخزامى مع سبورة داكنة للدائرة المثلثية",
+      "index.themeShowcase.capLavender":
+        "الخزامى (Lavande Purple) + سبورة ليلية منقّطة — الدائرة المثلثية والإسقاطات الشعاعية المضيئة.",
+
+      "index.gallery.heading": "لقطات حقيقية من واجهة البرنامج وميزاته",
       "index.gallery.intro":
-        "استكشف Sersif Board عبر مختلف أنظمة سطح المكتب، مع أشرطة الأدوات القابلة للتخصيص وإدارة الطبقات وخلفيات الورق العلمية.",
-      "index.gallery.g1Alt": "برنامج Sersif Board يعمل على نظام ويندوز مع شريط الأدوات ولوحة الرسم",
-      "index.gallery.g1Cap": "Sersif Board على نظام ويندوز بتنسيق استوديو GTK3 الأصيل.",
-      "index.gallery.g2Alt": "برنامج Sersif Board يعمل على نظام ماك مع عرض المستند",
-      "index.gallery.g2Cap": "Sersif Board على نظام ماك مع دعم شاشات Retina والألواح الرقمية.",
-      "index.gallery.g3Alt": "منتقي خلفيات الورق المسطّرة والمربعات والمنقّطة",
-      "index.gallery.g3Cap": "خلفيات صفحات مسطّرة وميليمترية ومنقّطة ومتساوية القياس ومخصّصة.",
-      "index.gallery.g4Alt": "الشريط الجانبي لإدارة الطبقات والتحكم في ظهورها",
-      "index.gallery.g4Cap": "طبقات رسم مستقلة للحلول والتوضيحات والتعليقات فوق ملفات PDF.",
-      "index.gallery.g5Alt": "تخطيط شريط أدوات الاستوديو القابل للتخصيص ولوحة الألوان",
-      "index.gallery.g5Cap": "أشرطة أدوات قابلة للتخصيص مصممة لوضوح العرض داخل القسم.",
+        "جميع الصور أدناه لقطات حقيقية ملتقطة مباشرة من Sersif Board V1.0.0. اضغط على أي صورة لعرضها بالحجم الكامل.",
+      "index.gallery.g1Alt": "لقطة حقيقية للوحة PDF الجانبية أثناء اقتطاع تمرين فيزياء إلى السبورة التفاعلية",
+      "index.gallery.g1Cap": "لوحة PDF الجانبية والاقتصاص المتحرك — افتح المقررات بجانب السبورة واقتطع التمارين مباشرة مع الشرح فوقها.",
+      "index.gallery.g2Alt": "لقطة حقيقية لواجهة Sersif Board V1.0.0 العربية الكاملة RTL مع سبورة طباشير علمية",
+      "index.gallery.g2Cap": "واجهة عربية كاملة 100% (RTL) — تخطيط كامل من اليمين إلى اليسار مع سبورة سوداء علمية للفيزياء.",
+      "index.gallery.g3Alt": "لقطة حقيقية لعرض الصفحات المزدوجة يُظهر 4 أنماط سبورات مختلفة معاً",
+      "index.gallery.g3Cap": "وضع الصفحات المزدوجة وتنوّع السبورات — عرض الورق المسطّر والسبورة السوداء والشبكة الإيزومترية والورق المنقّط جنباً إلى جنب.",
+      "index.gallery.g4Alt": "لقطة حقيقية للشبكة الإيزومترية ثلاثية الأبعاد في الوضع الفاتح",
+      "index.gallery.g4Cap": "الشبكة الإيزومترية 3D والوضع الفاتح — تكبير متجهي فائق الوضوح لدروس الهندسة والرياضيات.",
+      "index.gallery.g5Alt": "لقطة حقيقية على ورق دفتر مسطّر بالواجهة الفرنسية الكاملة في سمة المحيط",
+      "index.gallery.g5Cap": "الورق المسطّر والواجهة الفرنسية 100% — شرح التكاملات مع التمييز اللوني المتجهي وسمة المحيط.",
+      "index.gallery.g6Alt": "لقطة حقيقية لسبورة خضراء كلاسيكية لدرس الكيمياء العضوية في سمة الغابة",
+      "index.gallery.g6Cap": "السبورة الخضراء الكلاسيكية — رسم طباشيري واضح للكيمياء والفيزياء والعرض بالمسلاط الضوئي.",
 
       "guide.title": "دليل البدء والتثبيت | Sersif Board V1.0.0",
       "guide.description":
@@ -747,7 +859,7 @@
         'ابنِ الاعتماديات عبر Homebrew أو JHBuild وحزّم تطبيق <code>SersifBoard.app</code> داخل ملف <code>.dmg</code> قابل للتوزيع. راجع <code>readme/MacBuild.md</code>.',
       "build.s4Heading": "4. حقوق التأليف ورخصة GNU GPLv2+ والإسناد الأصلي",
       "build.s4P1":
-        '<strong>Sersif Board V1.0.0</strong> حقوق التأليف © 2026 <strong>رضى سرسيف (Rida Sersif)</strong> (<a href="https://taalim.sersifacademie.ma/">Sersif Académie</a>)، طوّره ويصونه رضى سرسيف ويُوزّع بموجب رخصة <strong>GNU العمومية الإصدار 2 أو أحدث (GNU GPLv2+)</strong>.',
+        '<strong>Sersif Board V1.0.0</strong> حقوق التأليف © 2026 <strong>رضى سرسيف (Rida Sersif)</strong>، طوّره ويصونه رضى سرسيف ويُوزّع بموجب رخصة <strong>GNU العمومية الإصدار 2 أو أحدث (GNU GPLv2+)</strong>.',
       "build.s4P2":
         'بُني Sersif Board على الشيفرة المصدرية مفتوحة المصدر لمشروع <strong>Xournal++</strong> وأجزاء من <strong>Xournal</strong> الخاضعين لرخصة GNU GPLv2+. وتُحفظ جميع إشعارات حقوق النشر الأصلية وأسماء المساهمين وتراخيص المكونات الخارجية حرفياً في ملفات <code>LICENSE</code> و<code>AUTHORS</code> و<code>copyright.txt</code> و<code>debian/copyright</code> داخل <a href="https://github.com/ridasersif/sersifBoard">مستودع GitHub</a>.'
     }
@@ -776,21 +888,15 @@
   if (themeBtn) {
     themeBtn.addEventListener("click", () => {
       const stored = getStoredScheme();
-      const systemScheme = darkQuery.matches ? "dark" : "light";
-      const currentRendered = stored ?? systemScheme;
+      const currentRendered = stored ?? "dark";
       const targetScheme = currentRendered === "dark" ? "light" : "dark";
 
       try {
-        if (targetScheme === systemScheme) {
-          localStorage.removeItem(THEME_KEY);
-          applyScheme(null);
-        } else {
-          localStorage.setItem(THEME_KEY, targetScheme);
-          applyScheme(targetScheme);
-        }
+        localStorage.setItem(THEME_KEY, targetScheme);
       } catch {
-        applyScheme(targetScheme);
+        // Ignore storage error
       }
+      applyScheme(targetScheme);
     });
   }
 
@@ -1134,4 +1240,167 @@
   };
 
   enhanceReleasesFromApi();
+
+  /* 5. Visitor OS Detection for Cross-Platform Download Cards */
+  const detectVisitorOs = () => {
+    const ua = (navigator.userAgent || "").toLowerCase();
+    const plat = (navigator.platform || "").toLowerCase();
+    if (ua.includes("win") || plat.includes("win")) return "windows";
+    if (ua.includes("mac") || plat.includes("mac")) return "macos";
+    if (ua.includes("linux") || ua.includes("x11") || plat.includes("linux")) return "linux";
+    return null;
+  };
+
+  const visitorOs = detectVisitorOs();
+  if (visitorOs) {
+    const card = document.querySelector(`[data-os-card="${visitorOs}"]`);
+    if (card) {
+      card.classList.add("is-detected");
+      const pill = card.querySelector("[data-os-pill]");
+      if (pill) {
+        pill.hidden = false;
+      }
+    }
+  }
+
+  /* 6. Interactive 6-Theme Studio Tabs (Modern Web Guidance tabs pattern) */
+  const themeTabRoot = document.querySelector("[data-theme-tabs]");
+  if (themeTabRoot) {
+    const tabs = Array.from(themeTabRoot.querySelectorAll("[data-theme-tab]"));
+    const panels = Array.from(themeTabRoot.querySelectorAll("[data-theme-panel]"));
+
+    const selectThemeTab = (targetTab, shouldFocus) => {
+      const targetId = targetTab.getAttribute("data-theme-tab");
+      tabs.forEach((tab) => {
+        const selected = tab === targetTab;
+        tab.setAttribute("aria-selected", selected ? "true" : "false");
+        tab.tabIndex = selected ? 0 : -1;
+      });
+      panels.forEach((panel) => {
+        const match = panel.getAttribute("data-theme-panel") === targetId;
+        if (match) {
+          panel.removeAttribute("hidden");
+        } else {
+          panel.setAttribute("hidden", "until-found");
+        }
+      });
+      if (shouldFocus) {
+        targetTab.focus();
+      }
+      if (typeof targetTab.scrollIntoView === "function") {
+        try {
+          targetTab.scrollIntoView({ block: "nearest", inline: "nearest" });
+        } catch {
+          // Ignore scroll fallback
+        }
+      }
+    };
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener("click", () => selectThemeTab(tab, false));
+      tab.addEventListener("keydown", (e) => {
+        const isRtl = document.documentElement.dir === "rtl";
+        let nextIdx = null;
+        if (e.key === "ArrowRight") nextIdx = (idx + (isRtl ? -1 : 1) + tabs.length) % tabs.length;
+        else if (e.key === "ArrowLeft") nextIdx = (idx + (isRtl ? 1 : -1) + tabs.length) % tabs.length;
+        else if (e.key === "Home") nextIdx = 0;
+        else if (e.key === "End") nextIdx = tabs.length - 1;
+        if (nextIdx !== null) {
+          e.preventDefault();
+          selectThemeTab(tabs[nextIdx], true);
+        }
+      });
+    });
+
+    panels.forEach((panel) => {
+      panel.addEventListener("beforematch", () => {
+        const id = panel.getAttribute("data-theme-panel");
+        const tab = tabs.find((t) => t.getAttribute("data-theme-tab") === id);
+        if (tab) selectThemeTab(tab, false);
+      });
+    });
+  }
+
+  /* 7. Native <dialog> Fullscreen Screenshot Lightbox (Modern Web Guidance dialog pattern) */
+  const lightbox = document.getElementById("shot-lightbox");
+  const lightboxImg = document.getElementById("lightbox-img");
+  const lightboxCaption = document.getElementById("lightbox-caption");
+  const lightboxPrev = lightbox?.querySelector("[data-lightbox-prev]");
+  const lightboxNext = lightbox?.querySelector("[data-lightbox-next]");
+
+  if (lightbox && lightboxImg && lightboxCaption) {
+    const triggers = Array.from(document.querySelectorAll("[data-lightbox-src]"));
+    const uniqueItems = [];
+    const seenSrc = new Set();
+
+    triggers.forEach((btn) => {
+      const src = btn.getAttribute("data-lightbox-src");
+      if (src && !seenSrc.has(src)) {
+        seenSrc.add(src);
+        uniqueItems.push({
+          src,
+          captionKey: btn.getAttribute("data-lightbox-caption-key") || "",
+          alt: btn.querySelector("img")?.getAttribute("alt") || ""
+        });
+      }
+    });
+
+    let activeIndex = 0;
+
+    const renderLightboxItem = (index) => {
+      if (!uniqueItems.length) return;
+      activeIndex = (index + uniqueItems.length) % uniqueItems.length;
+      const item = uniqueItems[activeIndex];
+      const dict = I18N[currentLang] || I18N.en;
+      lightboxImg.setAttribute("src", item.src);
+      lightboxImg.setAttribute("alt", item.alt);
+      lightboxCaption.textContent = (item.captionKey && dict[item.captionKey]) || item.alt || "";
+    };
+
+    triggers.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const src = btn.getAttribute("data-lightbox-src");
+        const idx = uniqueItems.findIndex((it) => it.src === src);
+        renderLightboxItem(idx >= 0 ? idx : 0);
+        if (typeof lightbox.showModal === "function") {
+          lightbox.showModal();
+        }
+      });
+    });
+
+    lightboxPrev?.addEventListener("click", () => renderLightboxItem(activeIndex - 1));
+    lightboxNext?.addEventListener("click", () => renderLightboxItem(activeIndex + 1));
+
+    lightbox.addEventListener("keydown", (e) => {
+      if (!lightbox.open) return;
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        renderLightboxItem(activeIndex + (document.documentElement.dir === "rtl" ? -1 : 1));
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        renderLightboxItem(activeIndex + (document.documentElement.dir === "rtl" ? 1 : -1));
+      }
+    });
+
+    lightbox.addEventListener("close", () => {
+      lightbox.returnValue = "";
+    });
+
+    // Progressive fallback for browsers without native dialog closedby="any"
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+      const isOutside = (e) => {
+        const r = lightbox.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let pressedOutside = false;
+      lightbox.addEventListener("pointerdown", (e) => {
+        pressedOutside = isOutside(e);
+      });
+      lightbox.addEventListener("pointerup", (e) => {
+        if (pressedOutside && isOutside(e)) {
+          lightbox.close();
+        }
+      });
+    }
+  }
 })();

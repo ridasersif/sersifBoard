@@ -920,6 +920,280 @@
     color: var(--text-muted);
   }
 
+  /* Key Technical Stats Strip */
+  .stats-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
+    gap: 0.9rem;
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0 0;
+  }
+
+  .stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.95rem 1.15rem;
+    border-radius: var(--radius-md);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .stat-value {
+    font-size: 1.45rem;
+    font-weight: 850;
+    color: var(--accent);
+    line-height: 1.15;
+  }
+
+  .stat-label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  /* Cross-Platform Download Cards */
+  .platform-head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .platform-head h3 {
+    margin: 0;
+  }
+
+  .platform-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 2.65rem;
+    block-size: 2.65rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--accent-soft);
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .os-detected-pill {
+    display: inline-flex;
+    align-items: center;
+    margin-block-start: 0.25rem;
+    padding: 0.14rem 0.55rem;
+    border-radius: 999px;
+    background-color: var(--success-soft);
+    color: var(--success);
+    font-size: 0.76rem;
+    font-weight: 750;
+  }
+
+  .download-card.is-detected {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent), var(--shadow-md);
+  }
+
+  /* Clickable Screenshot Triggers */
+  .shot-trigger {
+    position: relative;
+    display: block;
+    inline-size: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    text-align: start;
+  }
+
+  .shot-trigger img {
+    inline-size: 100%;
+    block-size: auto;
+    transition: transform 0.22s ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .shot-trigger img {
+      transition: none;
+    }
+  }
+
+  .shot-trigger:hover img,
+  .shot-trigger:focus-visible img {
+    transform: scale(1.015);
+  }
+
+  .shot-zoom-badge {
+    position: absolute;
+    inset-block-end: 0.65rem;
+    inset-inline-end: 0.65rem;
+    padding: 0.28rem 0.65rem;
+    border-radius: 999px;
+    background-color: rgb(15 23 42 / 0.82);
+    color: #F8FAFC;
+    font-size: 0.78rem;
+    font-weight: 700;
+    border: 1px solid rgb(255 255 255 / 0.18);
+    pointer-events: none;
+  }
+
+  /* Interactive 6-Theme Studio Tabs (Modern Web Guidance tabs pattern) */
+  .studio-tabs {
+    margin-block-start: 1.5rem;
+  }
+
+  .studio-tablist {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 0.4rem;
+    padding-block-end: 0.35rem;
+    border-block-end: 1px solid var(--border);
+    scroll-snap-type: inline proximity;
+  }
+
+  .studio-tab {
+    position: relative;
+    flex: none;
+    scroll-snap-align: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-block-size: 44px;
+    padding-block: 0.55rem;
+    padding-inline: 0.95rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    background: transparent;
+    color: var(--text-muted);
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 650;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .studio-tab:hover {
+    color: var(--text);
+    background-color: var(--surface-alt);
+  }
+
+  .studio-tab[aria-selected="true"] {
+    color: var(--accent);
+    background-color: var(--surface);
+  }
+
+  .studio-tab[aria-selected="true"]::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    border-block-end: 3px solid var(--accent);
+  }
+
+  .studio-panels {
+    display: grid;
+    margin-block-start: 1.25rem;
+  }
+
+  .studio-panels > [role="tabpanel"] {
+    grid-area: 1 / 1;
+  }
+
+  .studio-panel-frame {
+    padding: 0.75rem;
+    border-radius: var(--radius-lg);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+  }
+
+  .studio-panel-caption {
+    margin: 0.85rem 0.25rem 0.15rem;
+    max-inline-size: none;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+  }
+
+  /* Native Fullscreen Lightbox <dialog> (Modern Web Guidance dialog pattern) */
+  dialog.shot-lightbox {
+    margin: auto;
+    padding: 1rem;
+    inline-size: min(94vw, 82rem);
+    max-block-size: 92dvh;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    background-color: var(--surface);
+    color: var(--text);
+    box-shadow: 0 24px 64px rgb(0 0 0 / 0.55);
+  }
+
+  dialog.shot-lightbox[open] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background-color: rgb(7 11 20 / 0.84);
+    backdrop-filter: blur(6px);
+  }
+
+  .lightbox-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .lightbox-title {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+
+  .lightbox-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .lightbox-controls form {
+    margin: 0;
+  }
+
+  .lightbox-stage {
+    overflow: auto;
+    border-radius: var(--radius-md);
+    background-color: #0b111d;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-block-size: 72dvh;
+  }
+
+  .lightbox-stage img {
+    max-block-size: 71dvh;
+    inline-size: auto;
+    max-inline-size: 100%;
+    object-fit: contain;
+  }
+
+  .lightbox-caption {
+    margin: 0;
+    max-inline-size: none;
+    font-size: 0.94rem;
+    color: var(--text-muted);
+  }
+
   /* Responsive Tables (modern-web-guidance responsive-table pattern) */
   .table-wrap {
     overflow: auto;
