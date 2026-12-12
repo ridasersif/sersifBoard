@@ -22,7 +22,10 @@
 #include "control/SetsquareController.h"                         // for Sets...
 #include "control/Tool.h"                                        // for Tool
 #include "control/ToolHandler.h"                                 // for Tool...
-#include "control/UpdateCheckService.h"                          // for Upda...
+#include "control/UpdateCheckService.h"
+#include "extensions/ExtensionInstaller.h"
+#include "extensions/MarketplaceClient.h"
+#include "extensions/SersifExtensionService.h"                          // for Upda...
 #include "control/actions/ActionDatabase.h"                      // for Acti...
 #include "control/jobs/AutosaveJob.h"                            // for Auto...
 #include "control/jobs/BaseExportJob.h"                          // for Base...
@@ -181,6 +184,13 @@ Control::Control(GApplication* gtkApp, GladeSearchpath* gladeSearchPath): gtkApp
     this->pluginController->registerToolbar();
 
     this->updateCheckService = std::make_unique<UpdateCheckService>();
+
+    this->extensionService = std::make_unique<srb::ext::SersifExtensionService>(this);
+    this->marketplaceClient = std::make_unique<srb::ext::MarketplaceClient>(this->extensionService->getExtensionsRoot());
+    this->extensionInstaller =
+            std::make_unique<srb::ext::ExtensionInstaller>(*this->extensionService, *this->marketplaceClient);
+    this->extensionInstaller->cleanupOrphanedState();
+    this->extensionService->scanInstalledExtensions();
 }
 
 Control::Control(Control* primary, MainWindow* mainWin):
@@ -278,6 +288,13 @@ void Control::syncActionDatabaseState() {
 }
 
 Control::~Control() {
+    if (this->extensionService) {
+        this->extensionService->shutdownAllHosts();
+    }
+    this->extensionInstaller.reset();
+    this->marketplaceClient.reset();
+    this->extensionService.reset();
+
     if (this->startupUpdateTimeoutId) {
         g_source_remove(this->startupUpdateTimeoutId);
         this->startupUpdateTimeoutId = 0;
@@ -3979,4 +3996,25 @@ void Control::syncAdaptivePaletteToCurrentPage() {
     } else {
         this->applyAdaptivePaletteForBoardColor(Color{0xFFFFFFU}, false);
     }
+}
+
+auto Control::getExtensionService() const -> srb::ext::SersifExtensionService* {
+    if (this->secondaryWorkspace && this->primaryControl) {
+        return this->primaryControl->getExtensionService();
+    }
+    return this->extensionService.get();
+}
+
+auto Control::getMarketplaceClient() const -> srb::ext::MarketplaceClient* {
+    if (this->secondaryWorkspace && this->primaryControl) {
+        return this->primaryControl->getMarketplaceClient();
+    }
+    return this->marketplaceClient.get();
+}
+
+auto Control::getExtensionInstaller() const -> srb::ext::ExtensionInstaller* {
+    if (this->secondaryWorkspace && this->primaryControl) {
+        return this->primaryControl->getExtensionInstaller();
+    }
+    return this->extensionInstaller.get();
 }

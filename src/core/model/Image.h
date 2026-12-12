@@ -71,6 +71,10 @@ public:
     /// Returns the raw data
     inline const std::string& getBinaryData() const { return data; }
 
+    void setExtensionMetadata(std::string meta) { extensionMetadata = std::move(meta); }
+    [[nodiscard]] const std::string& getExtensionMetadata() const noexcept { return extensionMetadata; }
+    [[nodiscard]] bool hasExtensionMetadata() const noexcept { return !extensionMetadata.empty(); }
+
     [[maybe_unused]] GdkPixbufFormat* getImageFormat() const;
 
 public:
@@ -89,4 +93,5 @@ private:
     mutable GdkPixbufFormat* format = nullptr;
 
     std::string data;
+    std::string extensionMetadata;
 };

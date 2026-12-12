@@ -15,7 +15,9 @@
 #include <atomic>   // for atomic_bool
 #include <cstddef>  // for size_t
 #include <memory>   // for unique_ptr
+#include <optional> // for optional
 #include <string>   // for string
+#include <string_view>
 #include <vector>   // for vector
 
 #include <gdk/gdk.h>      // for GdkDragContext, GdkEvent
@@ -23,6 +25,7 @@
 #include <glib.h>         // for gpointer, gboolean, gint
 #include <gtk/gtk.h>      // for GtkWidget, GtkCheckMenu...
 
+#include "gui/sidebar/ExtensionDetailsDialog.h"
 #include "util/Point.h"
 #include "util/raii/GObjectSPtr.h"
 
@@ -37,6 +40,9 @@ class ToolMenuHandler;
 class ToolbarData;
 class ToolbarModel;
 class BoardView;
+class ExtensionShapesDrawer;
+class Floating3DInspectorPanel;
+class Floating3DOverlayController;
 class FloatingSelectionBar;
 class PdfFloatingToolbox;
 class FloatingToolbox;
@@ -146,9 +152,18 @@ public:
     void syncCaptureButtonState(bool active);
     void syncSpotlightButtonState(bool active);
     FloatingSelectionBar* getFloatingSelectionBar() const { return floatingSelectionBar.get(); }
+    Floating3DOverlayController* getFloating3DOverlay() const { return floating3DOverlay.get(); }
+    Floating3DInspectorPanel* getFloating3DInspector() const { return floating3DInspector.get(); }
+    ExtensionShapesDrawer* getExtensionShapesDrawer() const { return extensionShapesDrawer.get(); }
     void showNewBoardHub();
     void hideNewBoardHub();
     NewBoardHub* getNewBoardHub() const { return newBoardHub.get(); }
+    void openExtensionDetails(ExtensionDetailsContext ctx);
+    void closeExtensionDetails();
+    [[nodiscard]] bool isExtensionDetailsOpen() const;
+    void syncExtensionDetailsIfOpen(std::string_view extId,
+                                    std::optional<srb::ext::InstalledExtensionRecord> installed,
+                                    std::optional<srb::ext::MarketplaceExtensionEntry> catalogEntry);
     void showSersifSettingsModal();
     void showUpdateAvailableBanner(const srb::update::UpdateCheckResult& result);
 
@@ -242,7 +257,14 @@ private:
     guint pdfPanedResizeTimerId = 0;
     bool pdfPanelVisible = false;
     GtkWidget* sersifCanvasOverlay = nullptr;
+    GtkWidget* sersifBoardWorkspaceRow = nullptr;
     std::unique_ptr<FloatingSelectionBar> floatingSelectionBar;
+    std::unique_ptr<Floating3DOverlayController> floating3DOverlay;
+    std::unique_ptr<Floating3DInspectorPanel> floating3DInspector;
+    std::unique_ptr<ExtensionShapesDrawer> extensionShapesDrawer;
+    std::unique_ptr<ExtensionDetailsDialog> extensionDetailsPage;
+    std::vector<std::string> lastRenderedExtensionToolIds;
+    std::shared_ptr<std::atomic_bool> mainAlive = std::make_shared<std::atomic_bool>(true);
     std::unique_ptr<NewBoardHub> newBoardHub;
     GtkWidget* updateBanner = nullptr;
 

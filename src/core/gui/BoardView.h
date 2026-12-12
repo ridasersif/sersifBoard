@@ -12,6 +12,7 @@
 #pragma once
 
 #include <cstddef>  // for size_t
+#include <cstdint>  // for uint8_t
 #include <functional>
 #include <limits>   // for numeric_limits
 #include <memory>   // for unique_ptr
@@ -105,6 +106,15 @@ public:
     void repaintSelection(bool evenWithoutSelection = false);
     void setSelectionChangedListener(std::function<void(EditSelection*)> listener);
     void notifySelectionChanged();
+
+    enum class PageLifecycleEvent : uint8_t {
+        DocumentReset = 0,
+        PageDeleted = 1,
+    };
+    void setViewportChangedListener(std::function<void()> listener);
+    void setPageLifecycleListener(std::function<void(PageLifecycleEvent, size_t page)> listener);
+    void setOutsideClickListener(std::function<void()> listener);
+    void notifyOutsideClick();
 
     void setSpotlightEnabled(bool enabled);
     bool isSpotlightEnabled() const;
@@ -213,6 +223,9 @@ private:
 
     SpotlightOverlay spotlightOverlay;
     std::function<void(EditSelection*)> selectionChangedListener;
+    std::function<void()> viewportChangedListener;
+    std::function<void(PageLifecycleEvent, size_t)> pageLifecycleListener;
+    std::function<void()> outsideClickListener;
 
     friend class Layout;
 };

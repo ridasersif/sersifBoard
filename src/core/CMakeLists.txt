@@ -10,6 +10,27 @@ endif()
 set(sersif_board_include_dirs "${CMAKE_CURRENT_SOURCE_DIR}")
 
 add_library(sersif-board-core STATIC ${sersif_board_sources})
+if(CMAKE_BUILD_TYPE STREQUAL "Release" AND NOT MSVC)
+    file(GLOB sersif_size_opt_sources
+        "${CMAKE_CURRENT_SOURCE_DIR}/extensions/*.cpp"
+        "${CMAKE_CURRENT_SOURCE_DIR}/extensions/webview/*.cpp"
+    )
+    list(APPEND sersif_size_opt_sources
+        "${CMAKE_CURRENT_SOURCE_DIR}/gui/Floating3DOverlayController.cpp"
+        "${CMAKE_CURRENT_SOURCE_DIR}/gui/Floating3DInspectorPanel.cpp"
+        "${CMAKE_CURRENT_SOURCE_DIR}/gui/ExtensionShapesDrawer.cpp"
+        "${CMAKE_CURRENT_SOURCE_DIR}/gui/sidebar/ExtensionsSidebarPage.cpp"
+    )
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/gui/toolbarMenubar/ExtensionToolButton.cpp")
+        list(APPEND sersif_size_opt_sources "${CMAKE_CURRENT_SOURCE_DIR}/gui/toolbarMenubar/ExtensionToolButton.cpp")
+    endif()
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/gui/sidebar/ExtensionDetailsDialog.cpp")
+        list(APPEND sersif_size_opt_sources "${CMAKE_CURRENT_SOURCE_DIR}/gui/sidebar/ExtensionDetailsDialog.cpp")
+    endif()
+    set_source_files_properties(${sersif_size_opt_sources} PROPERTIES
+        COMPILE_OPTIONS "-Os;-ffunction-sections;-fdata-sections"
+    )
+endif()
 target_compile_features(sersif-board-core PUBLIC ${PROJECT_CXX_FEATURES})
 target_compile_features(sersif-board-core PUBLIC cxx_std_23)
 target_link_libraries(sersif-board-core

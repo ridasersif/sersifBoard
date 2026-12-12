@@ -6,15 +6,24 @@
 #include <string>
 
 #include "control/Control.h"
+#include "control/settings/Settings.h"
 #include "control/tools/EditSelection.h"
+#include "extensions/ExtensionManifest.h"
+#include "extensions/SersifExtensionService.h"
 #include "gui/BoardView.h"
+#include "gui/ExtensionShapesDrawer.h"
+#include "gui/Floating3DOverlayController.h"
 #include "gui/MainWindow.h"
 #include "gui/scroll/ScrollHandling.h"
+#include "model/Document.h"
 #include "model/Element.h"
+#include "model/Image.h"
 #include "model/SrbPage.h"
 #include "model/Stroke.h"
 #include "undo/UndoRedoHandler.h"
+#include "util/JsonValue.h"
 #include "util/Range.h"
+#include "util/Util.h"
 #include "util/i18n.h"
 
 #ifndef M_PI
@@ -173,6 +182,61 @@ void FloatingSelectionBar::buildUi() {
         gtk_widget_set_tooltip_text(btn, tooltip);
         gtk_widget_show(btn);
     };
+
+    // 0. Edit in 3D (shown only for a single unlocked stamped 3D Image with valid metadata)
+    this->btnEdit3D = gtk_button_new();
+    gtk_widget_set_can_focus(this->btnEdit3D, FALSE);
+    gtk_style_context_add_class(gtk_widget_get_style_context(this->btnEdit3D), "sersif-fsb-btn");
+    gtk_style_context_add_class(gtk_widget_get_style_context(this->btnEdit3D), "sersif-fsb-edit3d-btn");
+    gtk_widget_set_tooltip_text(this->btnEdit3D, _("Edit this 3D object interactively"));
+    gtk_widget_set_no_show_all(this->btnEdit3D, TRUE);
+    {
+        GtkWidget* box = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 5);
+        GtkWidget* cubeIcon = createVectorIconArea(
+                16, 16,
+                +[](GtkWidget*, cairo_t* cr, gpointer data) -> gboolean {
+                    auto* self = static_cast<FloatingSelectionBar*>(data);
+                    if (self && self->isLightTheme) {
+                        cairo_set_source_rgba(cr, 0.01, 0.41, 0.63, 1.0);
+                    } else {
+                        cairo_set_source_rgba(cr, 0.22, 0.74, 0.97, 1.0);
+                    }
+                    cairo_set_line_width(cr, 1.5);
+                    cairo_set_line_cap(cr, CAIRO_LINE_CAP_ROUND);
+                    cairo_set_line_join(cr, CAIRO_LINE_JOIN_ROUND);
+                    // Outer isometric hexagon
+                    cairo_move_to(cr, 8.0, 1.8);
+                    cairo_line_to(cr, 13.6, 4.8);
+                    cairo_line_to(cr, 13.6, 11.2);
+                    cairo_line_to(cr, 8.0, 14.2);
+                    cairo_line_to(cr, 2.4, 11.2);
+                    cairo_line_to(cr, 2.4, 4.8);
+                    cairo_close_path(cr);
+                    cairo_stroke(cr);
+                    // Inner Y edges
+                    cairo_move_to(cr, 2.4, 4.8);
+                    cairo_line_to(cr, 8.0, 8.0);
+                    cairo_line_to(cr, 13.6, 4.8);
+                    cairo_move_to(cr, 8.0, 8.0);
+                    cairo_line_to(cr, 8.0, 14.2);
+                    cairo_stroke(cr);
+                    return TRUE;
+                },
+                this);
+        GtkWidget* lbl = gtk_label_new(_("Edit in 3D"));
+        gtk_box_pack_start(GTK_BOX(box), cubeIcon, FALSE, FALSE, 0);
+        gtk_box_pack_start(GTK_BOX(box), lbl, FALSE, FALSE, 0);
+        gtk_widget_show_all(box);
+        gtk_container_add(GTK_CONTAINER(this->btnEdit3D), box);
+    }
+    g_signal_connect(this->btnEdit3D, "clicked", G_CALLBACK(+[](GtkButton*, gpointer data) {
+                         if (auto* self = static_cast<FloatingSelectionBar*>(data)) {
+                             self->handleEditIn3D();
+                         }
+                     }),
+                     this);
+    gtk_widget_hide(this->btnEdit3D);
+    gtk_box_pack_start(GTK_BOX(this->barWidget), this->btnEdit3D, FALSE, FALSE, 0);
 
     // 1. Color button + crisp swatch circle + vector chevron
     this->btnColor = gtk_button_new();
@@ -463,6 +527,18 @@ void FloatingSelectionBar::buildUi() {
                      this);
     gtk_box_pack_start(GTK_BOX(this->barWidget), this->btnDelete, FALSE, FALSE, 0);
 
+    // 8. Dynamic extension selection-bar actions (`contributes.selectionBarActions`)
+    this->extSep = gtk_separator_new(GTK_ORIENTATION_VERTICAL);
+    gtk_style_context_add_class(gtk_widget_get_style_context(this->extSep), "sersif-fsb-sep");
+    gtk_widget_set_no_show_all(this->extSep, TRUE);
+    gtk_widget_hide(this->extSep);
+    gtk_box_pack_start(GTK_BOX(this->barWidget), this->extSep, FALSE, FALSE, 2);
+
+    this->extActionsBox = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 4);
+    gtk_widget_set_no_show_all(this->extActionsBox, TRUE);
+    gtk_widget_hide(this->extActionsBox);
+    gtk_box_pack_start(GTK_BOX(this->barWidget), this->extActionsBox, FALSE, FALSE, 0);
+
     gtk_widget_hide(this->barWidget);
 }
 
@@ -643,6 +719,12 @@ void FloatingSelectionBar::updateTheme(bool isLight) {
     const std::string hover = isLight ? "rgba(15, 23, 42, 0.08)" : "rgba(255, 255, 255, 0.13)";
     const std::string sep = isLight ? "rgba(15, 23, 42, 0.14)" : "rgba(148, 163, 184, 0.24)";
 
+    const std::string edit3dBg = isLight ? "rgba(2, 132, 199, 0.14)" : "rgba(14, 165, 233, 0.20)";
+    const std::string edit3dBorder = isLight ? "rgba(2, 132, 199, 0.48)" : "rgba(56, 189, 248, 0.55)";
+    const std::string edit3dHover = isLight ? "rgba(2, 132, 199, 0.24)" : "rgba(14, 165, 233, 0.34)";
+    const std::string edit3dHoverBorder = isLight ? "rgba(2, 132, 199, 0.80)" : "rgba(56, 189, 248, 0.90)";
+    const std::string edit3dText = isLight ? "#0369a1" : "#e0f2fe";
+
     const std::string css =
             "#sersifFloatingSelectionBar { background-color: " + bg + "; border: 1px solid " + border +
             "; border-radius: 999px; padding: 5px 10px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32); color: " + text +
@@ -653,6 +735,12 @@ void FloatingSelectionBar::updateTheme(bool isLight) {
             "; box-shadow: none; }\n"
             "#sersifFloatingSelectionBar .sersif-fsb-btn:hover:not(:disabled) { background-color: " +
             hover + "; border-color: " + border +
+            "; }\n"
+            "#sersifFloatingSelectionBar .sersif-fsb-edit3d-btn { background-color: " + edit3dBg +
+            "; border-color: " + edit3dBorder + "; padding: 4px 10px; color: " + edit3dText +
+            "; font-weight: 600; font-size: 12px; }\n"
+            "#sersifFloatingSelectionBar .sersif-fsb-edit3d-btn:hover:not(:disabled) { background-color: " +
+            edit3dHover + "; border-color: " + edit3dHoverBorder +
             "; }\n"
             "#sersifFloatingSelectionBar .sersif-fsb-btn:checked { background-color: rgba(245, 158, 11, 0.22); "
             "border-color: rgba(245, 158, 11, 0.65); }\n"
@@ -726,6 +814,314 @@ void FloatingSelectionBar::refreshButtonStates(EditSelection* selection) {
 
     if (this->colorDotArea) {
         gtk_widget_queue_draw(this->colorDotArea);
+    }
+
+    if (this->btnEdit3D) {
+        std::string metaJson;
+        std::string extId;
+        std::string modelId;
+        if (tryExtractEdit3DMetadata(selection, metaJson, extId, modelId)) {
+            gtk_widget_show(this->btnEdit3D);
+        } else {
+            gtk_widget_hide(this->btnEdit3D);
+        }
+    }
+
+    rebuildExtensionActions(selection);
+}
+
+bool FloatingSelectionBar::tryExtractEdit3DMetadata(EditSelection* selection, std::string& outMetaJson,
+                                                    std::string& outExtId, std::string& outModelId) const {
+    outMetaJson.clear();
+    outExtId.clear();
+    outModelId.clear();
+    if (!selection || selection->hasLockedElements()) {
+        return false;
+    }
+
+    const Image* targetImg = nullptr;
+    size_t count = 0;
+    for (const Element* e: selection->getElementsView()) {
+        if (!e) {
+            continue;
+        }
+        ++count;
+        if (count > 1 || e->getType() != ELEMENT_IMAGE) {
+            return false;
+        }
+        targetImg = dynamic_cast<const Image*>(e);
+    }
+    if (count != 1 || !targetImg || !targetImg->hasExtensionMetadata()) {
+        return false;
+    }
+
+    const std::string& meta = targetImg->getExtensionMetadata();
+    const auto parsed = srb::json::parse(meta);
+    if (!parsed.ok() || !parsed.value->isObject()) {
+        return false;
+    }
+    const std::string extId = parsed.value->getString("extensionId");
+    const std::string modelId = parsed.value->getString("modelId");
+    if (extId.empty() || modelId.empty()) {
+        return false;
+    }
+
+    Control* ctrl = this->boardView ? this->boardView->getControl() : nullptr;
+    auto* extSvc = ctrl ? ctrl->getExtensionService() : nullptr;
+    const auto rec = extSvc ? extSvc->findExtension(extId) : std::nullopt;
+    if (!rec || !rec->enabled) {
+        return false;
+    }
+
+    outMetaJson = meta;
+    outExtId = extId;
+    outModelId = modelId;
+    return true;
+}
+
+void FloatingSelectionBar::handleEditIn3D() {
+    if (!this->mainWindow || !this->boardView) {
+        return;
+    }
+    auto* overlayCtrl = this->mainWindow->getFloating3DOverlay();
+    Control* ctrl = this->boardView->getControl();
+    auto* extSvc = ctrl ? ctrl->getExtensionService() : nullptr;
+    Document* doc = this->boardView->getDocument();
+    EditSelection* sel = this->boardView->getSelection();
+    if (!overlayCtrl || !ctrl || !extSvc || !doc || !sel) {
+        return;
+    }
+
+    std::string metaStr;
+    std::string extId;
+    std::string modelId;
+    if (!tryExtractEdit3DMetadata(sel, metaStr, extId, modelId)) {
+        return;
+    }
+
+    const auto rec = extSvc->findExtension(extId);
+    if (!rec || !rec->enabled) {
+        return;
+    }
+
+    PageRef srcPage = sel->getSourcePage();
+    if (!srcPage) {
+        return;
+    }
+    doc->lock_shared();
+    const size_t pageNo = doc->indexOf(srcPage);
+    doc->unlock_shared();
+    if (pageNo == npos) {
+        return;
+    }
+
+    const auto bounds = sel->getSnappedBounds();
+    PageAnchor customAnchor{pageNo, bounds.x, bounds.y, std::max(24.0, bounds.width), std::max(24.0, bounds.height),
+                            true};
+
+    std::string locale = "en";
+    if (ctrl->getSettings() && !ctrl->getSettings()->getPreferredLocale().empty()) {
+        locale = ctrl->getSettings()->getPreferredLocale();
+    }
+
+    srb::ext::WebviewLaunchRequest req;
+    req.extensionId = rec->manifest.id;
+    req.installDir = rec->manifest.installDir;
+    req.entry = "web/viewer.html?model=" + modelId;
+    req.title = rec->manifest.displayName.resolve(locale);
+    req.target = "floating3d";
+    req.networkAllowed = (rec->manifest.capabilities.network != "none");
+    req.defaultWidth = customAnchor.pageWidth;
+    req.defaultHeight = customAnchor.pageHeight;
+
+    bool matchedShape = false;
+    for (const auto& sh: rec->manifest.contributes.shapesMenu) {
+        if (sh.id == modelId || sh.command == modelId) {
+            if (!sh.webviewEntry.empty()) {
+                req.entry = sh.webviewEntry;
+            }
+            req.inspectorMode = sh.inspectorMode;
+            req.fillCanvas = sh.fillCanvas;
+            const std::string shapeTitle = sh.label.resolve(locale);
+            if (!shapeTitle.empty()) {
+                req.title = shapeTitle;
+            }
+            matchedShape = true;
+            break;
+        }
+    }
+    if (!matchedShape && rec->manifest.contributes.shapesMenu.size() == 1) {
+        const auto& sh = rec->manifest.contributes.shapesMenu[0];
+        req.inspectorMode = sh.inspectorMode;
+        req.fillCanvas = sh.fillCanvas;
+        if (!sh.webviewEntry.empty()) {
+            req.entry = sh.webviewEntry;
+            const std::string shapeTitle = sh.label.resolve(locale);
+            if (!shapeTitle.empty()) {
+                req.title = shapeTitle;
+            }
+        }
+    }
+    if (req.title.empty()) {
+        req.title = modelId;
+    }
+    if (req.fillCanvas && req.inspectorMode == "none") {
+        customAnchor.valid = false;
+    }
+
+    if (!overlayCtrl->openWithState(req, customAnchor, metaStr)) {
+        return;
+    }
+
+    this->boardView->deleteSelection(sel);
+    if (auto* drawer = this->mainWindow->getExtensionShapesDrawer()) {
+        if (req.inspectorMode == "none") {
+            if (drawer->isOpen() && !drawer->isDetached()) {
+                drawer->closeDrawer();
+            }
+        } else {
+            drawer->openInspectorForExtension(extId);
+        }
+    }
+}
+
+void FloatingSelectionBar::rebuildExtensionActions(EditSelection* selection) {
+    if (!this->extActionsBox || !this->extSep) {
+        return;
+    }
+
+    GList* children = gtk_container_get_children(GTK_CONTAINER(this->extActionsBox));
+    for (GList* it = children; it != nullptr; it = it->next) {
+        gtk_widget_destroy(GTK_WIDGET(it->data));
+    }
+    g_list_free(children);
+
+    Control* ctrl = this->boardView ? this->boardView->getControl() : nullptr;
+    auto* extSvc = ctrl ? ctrl->getExtensionService() : nullptr;
+    if (!extSvc || !selection) {
+        gtk_widget_hide(this->extSep);
+        gtk_widget_hide(this->extActionsBox);
+        return;
+    }
+
+    const auto actions = extSvc->getSelectionBarContributions();
+    if (actions.empty()) {
+        gtk_widget_hide(this->extSep);
+        gtk_widget_hide(this->extActionsBox);
+        return;
+    }
+
+    bool hasStroke = false;
+    bool hasImage = false;
+    bool hasText = false;
+    bool hasLatex = false;
+    int64_t elemCount = 0;
+    for (const Element* e: selection->getElementsView()) {
+        if (!e) {
+            continue;
+        }
+        ++elemCount;
+        switch (e->getType()) {
+            case ELEMENT_STROKE:
+                hasStroke = true;
+                break;
+            case ELEMENT_IMAGE:
+                hasImage = true;
+                break;
+            case ELEMENT_TEXT:
+                hasText = true;
+                break;
+            case ELEMENT_TEXIMAGE:
+                hasLatex = true;
+                break;
+            default:
+                break;
+        }
+    }
+
+    std::map<std::string, srb::json::JsonValue, std::less<>> whenCtx;
+    whenCtx["selectionHasStroke"] = hasStroke;
+    whenCtx["selectionHasImage"] = hasImage;
+    whenCtx["selectionHasText"] = hasText;
+    whenCtx["selectionHasLatex"] = hasLatex;
+    whenCtx["selectionLocked"] = selection->hasLockedElements();
+    whenCtx["selectionAllLocked"] = selection->areAllLocked();
+    whenCtx["selectionCount"] = elemCount;
+
+    std::string locale = "en";
+    if (ctrl->getSettings()) {
+        const auto pref = ctrl->getSettings()->getPreferredLocale();
+        if (!pref.empty()) {
+            locale = pref;
+        }
+    }
+
+    struct ExtSelectionActionCtx {
+        Control* control = nullptr;
+        std::string canonicalCommandId;
+    };
+
+    size_t shownCount = 0;
+    for (const auto& item: actions) {
+        if (!item.spec.when.empty() && !srb::ext::evaluateWhenExpression(item.spec.when, whenCtx)) {
+            continue;
+        }
+
+        GtkWidget* btn = gtk_button_new();
+        gtk_widget_set_can_focus(btn, FALSE);
+        gtk_style_context_add_class(gtk_widget_get_style_context(btn), "sersif-fsb-btn");
+
+        const std::string tip = item.spec.tooltip.resolve(locale);
+        const std::string displayTip = tip.empty() ? item.spec.id : tip;
+        gtk_widget_set_tooltip_text(btn, displayTip.c_str());
+
+        bool iconLoaded = false;
+        if (!item.spec.icon.empty()) {
+            if (auto iconPath = srb::ext::resolveSafeExtensionAssetPath(item.installDir, item.spec.icon)) {
+                const auto u8 = iconPath->u8string();
+                std::string pathStr(reinterpret_cast<const char*>(u8.data()), u8.size());
+                if (GdkPixbuf* pb = gdk_pixbuf_new_from_file_at_scale(pathStr.c_str(), 16, 16, TRUE, nullptr)) {
+                    GtkWidget* img = gtk_image_new_from_pixbuf(pb);
+                    gtk_container_add(GTK_CONTAINER(btn), img);
+                    gtk_widget_show(img);
+                    g_object_unref(pb);
+                    iconLoaded = true;
+                }
+            }
+        }
+        if (!iconLoaded) {
+            GtkWidget* lbl = gtk_label_new(displayTip.c_str());
+            gtk_label_set_max_width_chars(GTK_LABEL(lbl), 14);
+            gtk_label_set_ellipsize(GTK_LABEL(lbl), PANGO_ELLIPSIZE_END);
+            gtk_container_add(GTK_CONTAINER(btn), lbl);
+            gtk_widget_show(lbl);
+        }
+
+        auto* ctx = new ExtSelectionActionCtx{ctrl, item.canonicalCommandId};
+        g_signal_connect_data(
+                btn, "clicked",
+                G_CALLBACK(+[](GtkButton*, gpointer data) {
+                    const auto* info = static_cast<ExtSelectionActionCtx*>(data);
+                    if (info && info->control && info->control->getExtensionService()) {
+                        std::string err;
+                        info->control->getExtensionService()->executeCanonicalCommand(
+                                info->canonicalCommandId, srb::json::JsonValue::object(), &err);
+                    }
+                }),
+                ctx, +[](gpointer data, GClosure*) { delete static_cast<ExtSelectionActionCtx*>(data); },
+                GConnectFlags(0));
+
+        gtk_widget_show(btn);
+        gtk_box_pack_start(GTK_BOX(this->extActionsBox), btn, FALSE, FALSE, 0);
+        ++shownCount;
+    }
+
+    if (shownCount > 0) {
+        gtk_widget_show(this->extSep);
+        gtk_widget_show(this->extActionsBox);
+    } else {
+        gtk_widget_hide(this->extSep);
+        gtk_widget_hide(this->extActionsBox);
     }
 }
 

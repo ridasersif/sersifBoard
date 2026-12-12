@@ -490,18 +490,22 @@ void XmlParser::parseImageTag(const XmlParserHelper::AttributeMap& attributeMap)
     if (const auto matrix = getMatrix(attributeMap); matrix) {
         // File format version >= 5. Single attribute with the transformation matrix
         this->builder.addImage(matrix.value());
-        return;
+    } else {
+        // Legacy code - to open file version <= 4
+        const auto left = XmlParserHelper::getAttribMandatory<double>(srb::xml_attrs::LEFT_POS_STR, attributeMap);
+        const auto top = XmlParserHelper::getAttribMandatory<double>(srb::xml_attrs::TOP_POS_STR, attributeMap);
+        const auto right = XmlParserHelper::getAttribMandatory<double>(srb::xml_attrs::RIGHT_POS_STR, attributeMap);
+        const auto bottom = XmlParserHelper::getAttribMandatory<double>(srb::xml_attrs::BOTTOM_POS_STR, attributeMap);
+
+        auto size = getNaturalSize(attributeMap);
+
+        this->builder.addImageLegacy(left, top, right, bottom, size);
     }
 
-    // Legacy code - to open file version <= 4
-    const auto left = XmlParserHelper::getAttribMandatory<double>(srb::xml_attrs::LEFT_POS_STR, attributeMap);
-    const auto top = XmlParserHelper::getAttribMandatory<double>(srb::xml_attrs::TOP_POS_STR, attributeMap);
-    const auto right = XmlParserHelper::getAttribMandatory<double>(srb::xml_attrs::RIGHT_POS_STR, attributeMap);
-    const auto bottom = XmlParserHelper::getAttribMandatory<double>(srb::xml_attrs::BOTTOM_POS_STR, attributeMap);
-
-    auto size = getNaturalSize(attributeMap);
-
-    this->builder.addImageLegacy(left, top, right, bottom, size);
+    if (const auto extMeta = XmlParserHelper::getAttrib<std::string_view>(srb::xml_attrs::EXT_META_STR, attributeMap);
+        extMeta && !extMeta->empty()) {
+        this->builder.setImageExtensionMetadata(std::string(*extMeta));
+    }
 }
 
 void XmlParser::parseImageText(std::string_view text) {

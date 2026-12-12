@@ -138,8 +138,12 @@ void InputContext::connect(GtkWidget* pWidget, bool connectKeyboardHandler,
 auto InputContext::handle(GdkEvent* sourceEvent) -> bool {
     printDebug(sourceEvent);
 
+    const GdkEventType evType = gdk_event_get_event_type(sourceEvent);
+    if (this->view && (evType == GDK_BUTTON_PRESS || evType == GDK_TOUCH_BEGIN)) {
+        this->view->notifyOutsideClick();
+    }
+
     if (this->view && this->view->isSpotlightEnabled()) {
-        const GdkEventType evType = gdk_event_get_event_type(sourceEvent);
         if (evType == GDK_MOTION_NOTIFY || evType == GDK_BUTTON_PRESS || evType == GDK_ENTER_NOTIFY ||
             evType == GDK_TOUCH_UPDATE) {
             double wx = 0.0;

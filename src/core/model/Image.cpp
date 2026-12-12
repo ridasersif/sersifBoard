@@ -36,6 +36,7 @@ auto Image::clone() const -> ElementPtr {
     static_cast<RectangularElement&>(*img) = *this;
 
     img->data = this->data;
+    img->extensionMetadata = this->extensionMetadata;
     img->image = this->image;
 
     return img;
@@ -181,6 +182,7 @@ void Image::serialize(ObjectOutputStream& out) const {
     this->RectangularElement::serialize(out);
 
     out.writeImage(this->data);
+    out.writeString(this->extensionMetadata);
 
     out.endObject();
 }
@@ -192,6 +194,7 @@ void Image::readSerialized(ObjectInputStream& in) {
 
     this->image.reset();
     this->data = in.readImage();
+    this->extensionMetadata = in.readString();
 
     in.endObject();
     this->calcSize();

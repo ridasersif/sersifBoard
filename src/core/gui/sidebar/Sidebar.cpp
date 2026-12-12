@@ -13,6 +13,7 @@
 #include "control/settings/Settings.h"               // for Settings
 #include "gui/GladeGui.h"                            // for GladeGui
 #include "gui/sidebar/AbstractSidebarPage.h"         // for AbstractSidebar...
+#include "gui/sidebar/ExtensionsSidebarPage.h"       // for ExtensionsSidebarPage
 #include "gui/sidebar/SersifProjectsSidebarPage.h"   // for SersifProjectsS...
 #include "gui/sidebar/indextree/SidebarIndexPage.h"  // for SidebarIndexPage
 #include "model/Document.h"                          // for Document
@@ -45,6 +46,8 @@ void Sidebar::initTabs(GtkWidget* sidebarContents) {
     addTab(std::make_unique<SidebarIndexPage>(this->control));
     addTab(std::make_unique<SidebarPreviewLayers>(this->control, false));
     addTab(std::make_unique<SidebarPreviewLayers>(this->control, true));
+    this->extensionsTabIdx = this->tabs.size();
+    addTab(std::make_unique<ExtensionsSidebarPage>(this->control));
 
     this->activityRail = gtk_box_new(GTK_ORIENTATION_VERTICAL, 4);
     gtk_widget_set_name(this->activityRail, "sersifActivityBar");
@@ -67,14 +70,15 @@ void Sidebar::initTabs(GtkWidget* sidebarContents) {
         return btn;
     };
 
-    // Only Explorer and Pages in the far-left VS Code Activity Bar
+    // Explorer, Pages & Layers, and Extensions Marketplace in the far-left VS Code Activity Bar
     this->actExplorerBtn = makeActivityBtn("sersif-act-explorer", _("Explorer"));
     this->actPagesBtn = makeActivityBtn("sersif-act-pages", _("Pages & Layers"));
+    this->actExtensionsBtn = makeActivityBtn("sersif-act-extensions", _("Extensions (Ctrl+Shift+X)"));
     gtk_widget_show_all(this->activityRail);
 
     size_t i = 0;
     for (auto&& p: this->tabs) {
-        if (i >= 1 && this->tbSelectTab) {
+        if (i >= 1 && i < this->extensionsTabIdx && this->tbSelectTab) {
             GtkWidget* btn = gtk_toggle_button_new();
             p->tabButton = btn;
             gtk_button_set_relief(GTK_BUTTON(btn), GTK_RELIEF_NONE);
@@ -107,12 +111,23 @@ void Sidebar::initTabs(GtkWidget* sidebarContents) {
     updateVisibleTabs();
 }
 
+void Sidebar::showExtensionsSidebar() {
+    if (this->extensionsTabIdx < this->tabs.size()) {
+        this->setSelectedTab(this->extensionsTabIdx);
+        if (!this->sidebarPanelVisible && this->control) {
+            this->control->setShowSidebar(true);
+        }
+    }
+}
+
 void Sidebar::onActivityBtnClicked(GtkButton* button, Sidebar* sb) {
     if (!sb || sb->syncingActivityBtns) {
         return;
     }
     const bool clickedExplorer = (GTK_WIDGET(button) == sb->actExplorerBtn);
+    const bool clickedExtensions = (GTK_WIDGET(button) == sb->actExtensionsBtn);
     const bool currentlyExplorer = (sb->currentTabIdx == 0);
+    const bool currentlyExtensions = (sb->currentTabIdx == sb->extensionsTabIdx);
 
     if (clickedExplorer) {
         if (sb->sidebarPanelVisible && currentlyExplorer) {
@@ -123,12 +138,21 @@ void Sidebar::onActivityBtnClicked(GtkButton* button, Sidebar* sb) {
                 sb->control->setShowSidebar(true);
             }
         }
+    } else if (clickedExtensions) {
+        if (sb->sidebarPanelVisible && currentlyExtensions) {
+            sb->control->setShowSidebar(false);
+        } else {
+            sb->setSelectedTab(sb->extensionsTabIdx);
+            if (!sb->sidebarPanelVisible) {
+                sb->control->setShowSidebar(true);
+            }
+        }
     } else {
-        if (sb->sidebarPanelVisible && !currentlyExplorer) {
+        if (sb->sidebarPanelVisible && !currentlyExplorer && !currentlyExtensions) {
             sb->control->setShowSidebar(false);
         } else {
             size_t target = sb->lastPagesTabIdx;
-            if (target < 1 || target >= sb->tabs.size() || !sb->tabs[target]->hasData()) {
+            if (target < 1 || target >= sb->extensionsTabIdx || !sb->tabs[target]->hasData()) {
                 target = 1;
             }
             sb->setSelectedTab(target);
@@ -163,7 +187,12 @@ void Sidebar::onSidebarVisibilityChanged(bool visible) {
         gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(this->actExplorerBtn), visible && (this->currentTabIdx == 0));
     }
     if (this->actPagesBtn) {
-        gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(this->actPagesBtn), visible && (this->currentTabIdx >= 1));
+        gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(this->actPagesBtn),
+                                     visible && (this->currentTabIdx >= 1 && this->currentTabIdx < this->extensionsTabIdx));
+    }
+    if (this->actExtensionsBtn) {
+        gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(this->actExtensionsBtn),
+                                     visible && (this->currentTabIdx == this->extensionsTabIdx));
     }
     this->syncingActivityBtns = false;
 
@@ -193,7 +222,7 @@ void Sidebar::setSelectedTab(size_t tab) {
             }
             this->visibleTab = t->getWidget();
             this->currentTabIdx = i;
-            if (i >= 1) {
+            if (i >= 1 && i < this->extensionsTabIdx) {
                 this->lastPagesTabIdx = i;
             }
             if (this->sidebarPanelVisible) {
@@ -215,7 +244,7 @@ void Sidebar::setSelectedTab(size_t tab) {
     // Show top sub-tabs row (Pages / Index / Calques / Aperçu) only when Pages view is active
     if (this->tbSelectTab) {
         if (GtkWidget* topRow = gtk_widget_get_parent(GTK_WIDGET(this->tbSelectTab))) {
-            const gboolean showSubTabs = (tab >= 1) ? TRUE : FALSE;
+            const gboolean showSubTabs = (tab >= 1 && tab < this->extensionsTabIdx) ? TRUE : FALSE;
             gtk_widget_set_no_show_all(topRow, showSubTabs ? FALSE : TRUE);
             gtk_widget_set_visible(topRow, showSubTabs);
         }
@@ -227,7 +256,11 @@ void Sidebar::setSelectedTab(size_t tab) {
     }
     if (this->actPagesBtn) {
         gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(this->actPagesBtn),
-                                     this->sidebarPanelVisible && (tab >= 1));
+                                     this->sidebarPanelVisible && (tab >= 1 && tab < this->extensionsTabIdx));
+    }
+    if (this->actExtensionsBtn) {
+        gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(this->actExtensionsBtn),
+                                     this->sidebarPanelVisible && (tab == this->extensionsTabIdx));
     }
 
     this->syncingActivityBtns = false;

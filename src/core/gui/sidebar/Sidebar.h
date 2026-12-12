@@ -80,6 +80,7 @@ public:
 
     GtkWidget* getActivityBar() const { return this->activityRail; }
     void onSidebarVisibilityChanged(bool visible);
+    void showExtensionsSidebar();
 
 public:
     // DocumentListener interface
@@ -133,6 +134,8 @@ private:
     GtkWidget* activityRail = nullptr;
     GtkWidget* actExplorerBtn = nullptr;
     GtkWidget* actPagesBtn = nullptr;
+    GtkWidget* actExtensionsBtn = nullptr;
+    size_t extensionsTabIdx{5};
     size_t lastPagesTabIdx{1};
     bool sidebarPanelVisible = true;
     bool syncingActivityBtns = false;

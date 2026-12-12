@@ -64,6 +64,7 @@ constexpr auto LEFT_POS_STR = u8"left";      // also in teximage
 constexpr auto TOP_POS_STR = u8"top";        // also in teximage
 constexpr auto RIGHT_POS_STR = u8"right";    // also in teximage
 constexpr auto BOTTOM_POS_STR = u8"bottom";  // also in teximage
+constexpr auto EXT_META_STR = u8"ext_meta";
 
 // teximage
 constexpr auto TEXT_STR = u8"text";

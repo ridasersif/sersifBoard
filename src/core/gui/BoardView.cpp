@@ -715,6 +715,9 @@ void BoardView::zoomChanged() {
 
     gtk_widget_queue_draw(getWidget());
     notifySelectionChanged();
+    if (this->viewportChangedListener) {
+        this->viewportChangedListener();
+    }
 }
 
 void BoardView::pageSizeChanged(size_t page) {
@@ -734,6 +737,10 @@ void BoardView::pageDeleted(size_t page) {
     const size_t currentPageNo = control->getCurrentPageNo();
 
     viewPages.erase(begin(viewPages) + static_cast<long>(page));
+
+    if (this->pageLifecycleListener) {
+        this->pageLifecycleListener(PageLifecycleEvent::PageDeleted, page);
+    }
 
     layoutPages();
 
@@ -863,6 +870,24 @@ void BoardView::notifySelectionChanged() {
     }
 }
 
+void BoardView::setViewportChangedListener(std::function<void()> listener) {
+    this->viewportChangedListener = std::move(listener);
+}
+
+void BoardView::setPageLifecycleListener(std::function<void(PageLifecycleEvent, size_t page)> listener) {
+    this->pageLifecycleListener = std::move(listener);
+}
+
+void BoardView::setOutsideClickListener(std::function<void()> listener) {
+    this->outsideClickListener = std::move(listener);
+}
+
+void BoardView::notifyOutsideClick() {
+    if (this->outsideClickListener) {
+        this->outsideClickListener();
+    }
+}
+
 void BoardView::setSpotlightEnabled(bool enabled) {
     if (this->spotlightOverlay.isEnabled() == enabled) {
         return;
@@ -926,7 +951,12 @@ void BoardView::repaintSelection(bool evenWithoutSelection) {
     gtk_widget_queue_draw(this->widget);
 }
 
-void BoardView::layoutPages() { this->getLayout()->recalculate(); }
+void BoardView::layoutPages() {
+    this->getLayout()->recalculate();
+    if (this->viewportChangedListener) {
+        this->viewportChangedListener();
+    }
+}
 
 auto BoardView::getDisplayHeight() const -> int {
     GtkAllocation allocation = {0};
@@ -986,6 +1016,10 @@ void BoardView::documentChanged(DocumentChangeType type) {
     scrollTo(0);
 
     scheduler->unlock();
+
+    if (this->pageLifecycleListener) {
+        this->pageLifecycleListener(PageLifecycleEvent::DocumentReset, npos);
+    }
 }
 
 auto BoardView::cut() -> bool {

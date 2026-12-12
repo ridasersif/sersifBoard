@@ -1351,3 +1351,136 @@ TEST(ControlLoadHandler, testSrbAttachedPdfAndLegacyFallback) {
         EXPECT_EQ(doc->getFilepath(), srbPath);
     }
 }
+
+TEST(ControlLoadHandler, testImageExtensionMetadataSaveLoadV4V5AndBackwardCompat) {
+    // 1. Backward compatibility: legacy v4 & v5 image files without ext_meta load with empty metadata
+    {
+        auto docV4 = loadTestDocument(GET_TESTFILE(u8"load/image-fileversion-4.xopp"));
+        ASSERT_TRUE(docV4);
+        const auto* imgV4 = dynamic_cast<const Image*>(docV4->getPage(0)->getLayersView()[0]->getElementsView()[0]);
+        ASSERT_NE(imgV4, nullptr);
+        EXPECT_FALSE(imgV4->hasExtensionMetadata());
+        EXPECT_TRUE(imgV4->getExtensionMetadata().empty());
+
+        auto docV5 = loadTestDocument(GET_TESTFILE(u8"load/image-fileversion-5.xopp"));
+        ASSERT_TRUE(docV5);
+        const auto* imgV5 = dynamic_cast<const Image*>(docV5->getPage(0)->getLayersView()[0]->getElementsView()[0]);
+        ASSERT_NE(imgV5, nullptr);
+        EXPECT_FALSE(imgV5->hasExtensionMetadata());
+        EXPECT_TRUE(imgV5->getExtensionMetadata().empty());
+    }
+
+    static const std::array<unsigned char, 67> kPng = {
+            0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0x00, 0x00, 0x00, 0x0D, 0x49, 0x48, 0x44, 0x52, 0x00,
+            0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01, 0x08, 0x06, 0x00, 0x00, 0x00, 0x1F, 0x15, 0xC4, 0x89, 0x00,
+            0x00, 0x00, 0x0A, 0x49, 0x44, 0x41, 0x54, 0x78, 0x9C, 0x63, 0x00, 0x01, 0x00, 0x00, 0x05, 0x00, 0x01,
+            0x0D, 0x0A, 0x2D, 0xB4, 0x00, 0x00, 0x00, 0x00, 0x49, 0x45, 0x4E, 0x44, 0xAE, 0x42, 0x60, 0x82};
+    const std::string pngData(reinterpret_cast<const char*>(kPng.data()), kPng.size());
+
+    // Special XML/JSON characters (&, ", <, >, newline) must survive XML attribute round-trip
+    const std::string metaV4Special =
+            "{\"extensionId\":\"sersif.physics-3d\",\"modelId\":\"surf-plotter\","
+            "\"formula\":\"sin(x) < 1 && y > 0\",\"label\":\"Line1\\n\\\"Quoted\\\" & <Tag>\nEnd\"}";
+    const std::string metaV5Rotated =
+            R"({"extensionId":"sersif.physics-3d","modelId":"coord-spherical","params":{"r":2.0,"theta":48,"phi":40}})";
+
+    auto doc = loadTestDocument(GET_TESTFILE(u8"load/image-fileversion-4.xopp"));
+    ASSERT_TRUE(doc);
+
+    auto testPage = std::make_shared<SrbPage>(595.0, 842.0);
+    Layer* layer = testPage->getSelectedLayer();
+    ASSERT_NE(layer, nullptr);
+
+    // Image 0: positive scaling -> SaveHandler emits v4 left/top/right/bottom + ext_meta
+    auto imgV4 = std::make_unique<Image>();
+    imgV4->setImage(pngData);
+    imgV4->setTransformation({20.0, 0.0, 0.0, 30.0, {40.0, 60.0}});
+    imgV4->setExtensionMetadata(metaV4Special);
+    layer->addElement(std::move(imgV4));
+
+    // Image 1: rotated/sheared -> SaveHandler emits v5 matrix= + ext_meta
+    const srb::util::Matrix rotMatrix{0.8, -0.3, 0.25, 0.9, {120.0, 180.0}};
+    auto imgV5 = std::make_unique<Image>();
+    imgV5->setImage(pngData);
+    imgV5->setTransformation(rotMatrix);
+    imgV5->setExtensionMetadata(metaV5Rotated);
+    layer->addElement(std::move(imgV5));
+
+    // Image 2: plain image without ext_meta
+    auto imgPlain = std::make_unique<Image>();
+    imgPlain->setImage(pngData);
+    imgPlain->setTransformation({10.0, 0.0, 0.0, 10.0, {200.0, 240.0}});
+    layer->addElement(std::move(imgPlain));
+
+    doc->lock();
+    doc->addPage(testPage);
+    doc->unlock();
+
+    const fs::path tmpDir = Util::getTmpDirSubfolder();
+    const fs::path srbPath = tmpDir / "sersifboard-test-units_image_ext_meta.srb";
+    const fs::path xoppPath = tmpDir / "sersifboard-test-units_image_ext_meta.xopp";
+    {
+        std::error_code ec;
+        fs::remove(srbPath, ec);
+        fs::remove(xoppPath, ec);
+    }
+    DeleteFileIfExistsUponReturn guardSrb(srbPath);
+    DeleteFileIfExistsUponReturn guardXopp(xoppPath);
+
+    auto verifySavedFile = [&](const fs::path& filePath, bool expectSrbRoot) {
+        {
+            SaveHandler saver;
+            saver.prepareSave(doc.get(), filePath);
+            saver.saveTo(filePath);
+            EXPECT_TRUE(saver.getErrorMessage().empty()) << saver.getErrorMessage();
+        }
+
+        const std::string xml = readDecompressedXml(filePath);
+        if (expectSrbRoot) {
+            EXPECT_NE(xml.find("<sersifboard "), std::string::npos);
+        } else {
+            EXPECT_NE(xml.find("<xournal "), std::string::npos);
+        }
+        EXPECT_NE(xml.find("ext_meta=\""), std::string::npos);
+        EXPECT_NE(xml.find("left=\""), std::string::npos);
+        EXPECT_NE(xml.find("matrix=\""), std::string::npos);
+
+        std::vector<std::string> errors;
+        LoadHandler loader(&errors);
+        auto reloaded = loader.loadDocument(filePath);
+        ASSERT_TRUE(reloaded);
+        EXPECT_TRUE(errors.empty());
+        ASSERT_EQ(reloaded->getPageCount(), 2U);
+
+        // Page 0 (legacy image without ext_meta) remains unaffected
+        const auto* p0Img =
+                dynamic_cast<const Image*>(reloaded->getPage(0)->getLayersView()[0]->getElementsView()[0]);
+        ASSERT_NE(p0Img, nullptr);
+        EXPECT_FALSE(p0Img->hasExtensionMetadata());
+
+        // Page 1 has all 3 test images
+        const auto& elems = reloaded->getPage(1)->getLayersView()[0]->getElementsView();
+        ASSERT_EQ(elems.size(), 3U);
+
+        const auto* r0 = dynamic_cast<const Image*>(elems[0]);
+        ASSERT_NE(r0, nullptr);
+        EXPECT_TRUE(r0->hasExtensionMetadata());
+        EXPECT_EQ(r0->getExtensionMetadata(), metaV4Special);
+        EXPECT_NEAR(r0->getOrigin().x, 40.0, 1e-4);
+        EXPECT_NEAR(r0->getOrigin().y, 60.0, 1e-4);
+
+        const auto* r1 = dynamic_cast<const Image*>(elems[1]);
+        ASSERT_NE(r1, nullptr);
+        EXPECT_TRUE(r1->hasExtensionMetadata());
+        EXPECT_EQ(r1->getExtensionMetadata(), metaV5Rotated);
+        compareMatrices(r1->getTransformation(), rotMatrix);
+
+        const auto* r2 = dynamic_cast<const Image*>(elems[2]);
+        ASSERT_NE(r2, nullptr);
+        EXPECT_FALSE(r2->hasExtensionMetadata());
+        EXPECT_TRUE(r2->getExtensionMetadata().empty());
+    };
+
+    verifySavedFile(srbPath, true);
+    verifySavedFile(xoppPath, false);
+}

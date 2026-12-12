@@ -34,6 +34,7 @@
 #include "SettingsEnums.h"         // for InputDeviceTypeOption
 #include "ViewModes.h"             // for ViewModes
 #include "config-features.h"       // for ENABLE_AUDIO
+#include "extensions/MarketplaceClient.h"
 #include "filesystem.h"            // for path
 
 #ifdef ENABLE_AUDIO
@@ -355,6 +356,9 @@ public:
 
     void setSersifIconPack(const std::string& pack);
     const std::string& getSersifIconPack() const;
+
+    void setMarketplaceCatalogUrl(const std::string& url);
+    const std::string& getMarketplaceCatalogUrl() const;
 
     const std::map<std::string, bool>& getToolbarToolVisibilityOverrides() const;
     void setToolbarToolVisibilityOverride(const std::string& toolId, bool visible);
@@ -759,6 +763,7 @@ private:
      */
     std::string sersifTheme = "eclipse";
     std::string sersifIconPack = "emoji";
+    std::string marketplaceCatalogUrl{srb::ext::DEFAULT_MARKETPLACE_CATALOG_URL};
     std::map<std::string, bool> toolbarToolVisibilityOverrides;
     std::string lastPdfDockPath;
     int lastPdfDockPage = 0;

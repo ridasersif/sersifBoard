@@ -419,6 +419,13 @@ void LoadHandler::setImageAttachment(const fs::path& filename) {
     }
 }
 
+void LoadHandler::setImageExtensionMetadata(std::string meta) {
+    srb_assert(this->image);
+    if (this->image) {
+        this->image->setExtensionMetadata(std::move(meta));
+    }
+}
+
 void LoadHandler::finalizeImage() {
     srb_assert(this->image);
 

@@ -50,6 +50,7 @@ class PageType;
 struct Palette;
 class StylePopoverFactory;
 class Recolor;
+class ExtensionToolButton;
 
 class ToolMenuHandler {
 public:
@@ -121,6 +122,7 @@ private:
 
 private:
     std::vector<std::unique_ptr<ColorToolItem>> toolbarColorItems;
+    std::vector<std::unique_ptr<ExtensionToolButton>> dynamicExtensionItems;
     GtkWindow* parent = nullptr;
 
     std::vector<std::unique_ptr<AbstractToolItem>> toolItems;
