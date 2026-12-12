@@ -2057,9 +2057,14 @@ TEST(Floating3DOverlayAndDrawerTest, NoInspectorDrawerToggleFullBoardAnchorStamp
     if (!gtk_init_check(nullptr, nullptr)) {
         GTEST_SKIP() << "GTK display unavailable in headless environment";
     }
-    if (GtkIconTheme* theme = gtk_icon_theme_get_default();
-        !theme || !gtk_icon_theme_has_icon(theme, "image-missing")) {
-        GTEST_SKIP() << "GTK icon theme ('image-missing') unavailable in headless environment";
+    if (GtkIconTheme* theme = gtk_icon_theme_get_default()) {
+        if (GdkPixbuf* pb = gtk_icon_theme_load_icon(theme, "image-missing", 16, GTK_ICON_LOOKUP_USE_BUILTIN, nullptr)) {
+            g_object_unref(pb);
+        } else {
+            GTEST_SKIP() << "GTK icon theme cannot decode 'image-missing' in this environment";
+        }
+    } else {
+        GTEST_SKIP() << "GTK icon theme unavailable in headless environment";
     }
 
     SettingsFileGuard settingsGuard;
@@ -2859,9 +2864,14 @@ TEST(Floating3DOverlayAndDrawerTest, FillCanvasLiveOverlayDrawerReclaimMoveGuard
     if (!gtk_init_check(nullptr, nullptr)) {
         GTEST_SKIP() << "GTK display unavailable in headless environment";
     }
-    if (GtkIconTheme* theme = gtk_icon_theme_get_default();
-        !theme || !gtk_icon_theme_has_icon(theme, "image-missing")) {
-        GTEST_SKIP() << "GTK icon theme ('image-missing') unavailable in headless environment";
+    if (GtkIconTheme* theme = gtk_icon_theme_get_default()) {
+        if (GdkPixbuf* pb = gtk_icon_theme_load_icon(theme, "image-missing", 16, GTK_ICON_LOOKUP_USE_BUILTIN, nullptr)) {
+            g_object_unref(pb);
+        } else {
+            GTEST_SKIP() << "GTK icon theme cannot decode 'image-missing' in this environment";
+        }
+    } else {
+        GTEST_SKIP() << "GTK icon theme unavailable in headless environment";
     }
 
     SettingsFileGuard settingsGuard;
