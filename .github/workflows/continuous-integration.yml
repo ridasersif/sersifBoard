@@ -90,6 +90,7 @@ jobs:
         with:
           build_type: ${{env.BUILD_TYPE}}
           enable_gtest: 'ON'
+          cmake_flags: '-DDOWNLOAD_GTEST=ON'
           extra_cmake_flags: ${{ matrix.run.extra_cmake_flags }}
       - name: 'Build tests'
         id: build-test
@@ -167,6 +168,7 @@ jobs:
         with:
           build_type: ${{env.BUILD_TYPE}}
           enable_gtest: 'ON'
+          cmake_flags: '-DDOWNLOAD_GTEST=ON'
           extra_cmake_flags: ${{ matrix.run.extra_cmake_flags }}
           shell: msys2 {0}
       - name: 'Build tests'
