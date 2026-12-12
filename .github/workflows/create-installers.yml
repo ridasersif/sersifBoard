@@ -58,6 +58,7 @@ jobs:
       extra_packages: ${{ matrix.run.extra_packages }}
       container_image: ${{ matrix.run.container_image }}
       head_sha: ${{ inputs.head_sha }}
+      build_type: ${{ inputs.build_type }}
       artifact_version_suffix: ${{ inputs.artifact_version_suffix }}
       extra_cmake_flags: ${{ matrix.run.extra_cmake_flags }}
 
@@ -76,6 +77,7 @@ jobs:
       msys_package_env: ${{ matrix.run.msys_package_env }}
       publish_portable_version:  ${{ matrix.run.build_portable == 'true' }}
       head_sha: ${{ inputs.head_sha }}
+      build_type: ${{ inputs.build_type }}
       artifact_version_suffix: ${{ inputs.artifact_version_suffix }}
       extra_cmake_flags: ${{ matrix.run.extra_cmake_flags }}
 
@@ -91,5 +93,6 @@ jobs:
       runner: ${{ matrix.run.runner }}
       displayed_name: ${{ matrix.run.displayed_name }}
       head_sha: ${{ inputs.head_sha }}
+      build_type: ${{ inputs.build_type }}
       artifact_version_suffix: ${{ inputs.artifact_version_suffix }}
       extra_cmake_flags: ${{ matrix.run.extra_cmake_flags }}

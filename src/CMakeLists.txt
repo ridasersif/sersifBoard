@@ -135,7 +135,7 @@ if (WIN32)
   endforeach()
   add_custom_command (
     OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/win32/sersifboard.ico"
-                COMMAND magick convert ${ICON_DEPS} "${CMAKE_CURRENT_BINARY_DIR}/win32/sersifboard.ico"
+                COMMAND magick ${ICON_DEPS} "${CMAKE_CURRENT_BINARY_DIR}/win32/sersifboard.ico"
                 DEPENDS ${ICON_DEPS}
                 VERBATIM
   )
