@@ -14,6 +14,10 @@
 #include <sys/types.h>
 #include <sys/wait.h>
 #include <unistd.h>
+#ifdef __APPLE__
+#include <spawn.h>
+extern char** environ;
+#endif
 #ifdef __linux__
 #include <sys/prctl.h>
 #endif
@@ -351,12 +355,63 @@ bool JsonRpcHostProcess::start(std::string& errorOut) {
     int stdinPipe[2] = {-1, -1};
     int stdoutPipe[2] = {-1, -1};
     if (::pipe(stdinPipe) != 0 || ::pipe(stdoutPipe) != 0) {
+        if (stdinPipe[0] >= 0) {
+            ::close(stdinPipe[0]);
+            ::close(stdinPipe[1]);
+        }
         errorOut = "pipe() failed";
         setState(HostResponsiveState::Stopped);
         return false;
     }
 
-    const pid_t pid = ::fork();
+    // Prepare working directory & argv BEFORE spawning (zero heap allocs after fork / posix_spawn)
+    std::string wd;
+    if (!workDir.empty()) {
+        const auto u8 = workDir.u8string();
+        wd.assign(reinterpret_cast<const char*>(u8.data()), u8.size());
+    }
+    std::vector<char*> argv;
+    argv.reserve(args.size() + 2);
+    argv.push_back(const_cast<char*>(command.c_str()));
+    for (const auto& a: args) {
+        argv.push_back(const_cast<char*>(a.c_str()));
+    }
+    argv.push_back(nullptr);
+
+    pid_t pid = -1;
+#ifdef __APPLE__
+    // Use posix_spawn on macOS to avoid multi-threaded fork() hazards with GLib/CoreFoundation
+    posix_spawn_file_actions_t actions;
+    posix_spawn_file_actions_init(&actions);
+    posix_spawn_file_actions_adddup2(&actions, stdinPipe[0], STDIN_FILENO);
+    posix_spawn_file_actions_adddup2(&actions, stdoutPipe[1], STDOUT_FILENO);
+    posix_spawn_file_actions_addclose(&actions, stdinPipe[0]);
+    posix_spawn_file_actions_addclose(&actions, stdinPipe[1]);
+    posix_spawn_file_actions_addclose(&actions, stdoutPipe[0]);
+    posix_spawn_file_actions_addclose(&actions, stdoutPipe[1]);
+    if (!wd.empty()) {
+        posix_spawn_file_actions_addchdir_np(&actions, wd.c_str());
+    }
+    posix_spawnattr_t attr;
+    posix_spawnattr_init(&attr);
+    posix_spawnattr_setflags(&attr, POSIX_SPAWN_SETPGROUP);
+    posix_spawnattr_setpgroup(&attr, 0);
+
+    const int spawnRc = ::posix_spawnp(&pid, command.c_str(), &actions, &attr, argv.data(), environ);
+    posix_spawnattr_destroy(&attr);
+    posix_spawn_file_actions_destroy(&actions);
+    if (spawnRc != 0) {
+        ::close(stdinPipe[0]);
+        ::close(stdinPipe[1]);
+        ::close(stdoutPipe[0]);
+        ::close(stdoutPipe[1]);
+        errorOut = "posix_spawnp() failed (" + std::to_string(spawnRc) + ")";
+        setState(HostResponsiveState::Stopped);
+        return false;
+    }
+    (void)::fcntl(stdinPipe[1], F_SETNOSIGPIPE, 1);
+#else
+    pid = ::fork();
     if (pid < 0) {
         ::close(stdinPipe[0]);
         ::close(stdinPipe[1]);
@@ -368,7 +423,7 @@ bool JsonRpcHostProcess::start(std::string& errorOut) {
     }
 
     if (pid == 0) {
-        // Child process: isolate process group & tie lifetime to parent
+        // Child process: async-signal-safe syscalls only
         ::setsid();
 #ifdef __linux__
         ::prctl(PR_SET_PDEATHSIG, SIGKILL);
@@ -380,21 +435,13 @@ bool JsonRpcHostProcess::start(std::string& errorOut) {
         ::close(stdoutPipe[0]);
         ::close(stdoutPipe[1]);
 
-        if (!workDir.empty()) {
-            const auto u8 = workDir.u8string();
-            const std::string wd(reinterpret_cast<const char*>(u8.data()), u8.size());
+        if (!wd.empty()) {
             (void)::chdir(wd.c_str());
         }
-
-        std::vector<char*> argv;
-        argv.push_back(const_cast<char*>(command.c_str()));
-        for (const auto& a: args) {
-            argv.push_back(const_cast<char*>(a.c_str()));
-        }
-        argv.push_back(nullptr);
         ::execvp(command.c_str(), argv.data());
         ::_exit(127);
     }
+#endif
 
     ::close(stdinPipe[0]);
     ::close(stdoutPipe[1]);

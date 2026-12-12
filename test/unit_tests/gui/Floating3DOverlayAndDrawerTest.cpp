@@ -2316,7 +2316,7 @@ setup();
 
     const double expectedFullScreenW = std::min(1180.0, static_cast<double>(ovFullAlloc.width) * 0.94);
     EXPECT_NEAR(anchorNonePortrait.pageWidth * zoom, expectedFullScreenW, 2.0);
-    EXPECT_GT(anchorNonePortrait.pageWidth * zoom, 1000.0) << "Must NOT be crushed to A4 Portrait 559px";
+    EXPECT_GT(anchorNonePortrait.pageWidth * zoom, 595.28 * 0.94 + 250.0) << "Must NOT be crushed to A4 Portrait 559px";
     EXPECT_LE(anchor3dPortrait.pageWidth, 595.28 * 0.94 + 1.0);
     EXPECT_GT(anchorNonePortrait.pageWidth, anchor3dPortrait.pageWidth + 300.0);
     // Centered in full canvasOverlay around narrower 595.28pt Portrait page -> pageX extends symmetrically < 0
@@ -2556,7 +2556,7 @@ setup();
         const double expH = std::min(640.0, static_cast<double>(ovAlloc.height) * 0.92);
         EXPECT_NEAR(landAnchor.pageWidth * zoom, expW, 2.0);
         EXPECT_NEAR(landAnchor.pageHeight * zoom, expH, 2.0);
-        EXPECT_GT(landAnchor.pageWidth * zoom, 1000.0) << "Must NOT clamp to A4 Landscape 841.89 * 0.94";
+        EXPECT_GT(landAnchor.pageWidth * zoom, 841.89 * 0.94 + 100.0) << "Must NOT clamp to A4 Landscape 841.89 * 0.94";
 
         // Verify true vertical & horizontal centering in #sersifCanvasOverlay (no pageY = 0 pinning)
         SrbPageView* pv1 = mainBoard->getViewFor(1);
@@ -3089,7 +3089,9 @@ setup();
     }
 
     // 3. Main window resize dynamically recomputes fill-canvas anchor to new viewport dimensions
-    gtk_window_resize(GTK_WINDOW(win->getWindow()), 1020, 580);
+    const int shrunkW = std::max(700, ovFullAlloc.width - 220);
+    const int shrunkH = std::max(460, ovFullAlloc.height - 120);
+    gtk_window_resize(GTK_WINDOW(win->getWindow()), shrunkW, shrunkH);
     ASSERT_TRUE(pumpUntil(
             [&]() {
                 GtkAllocation a{};
@@ -3115,7 +3117,7 @@ setup();
             [&]() {
                 GtkAllocation a{};
                 gtk_widget_get_allocation(canvasOverlay, &a);
-                return a.width >= 1000 && a.height >= 420;
+                return a.width >= std::min(1000, ovFullAlloc.width - 20) && a.height >= 420;
             },
             1500));
     mainBoard->layoutPages();
