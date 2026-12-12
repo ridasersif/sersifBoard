@@ -15,6 +15,7 @@
 #include <sys/wait.h>
 #include <unistd.h>
 #ifdef __APPLE__
+#include <pthread.h>
 #include <spawn.h>
 extern char** environ;
 #endif
@@ -179,6 +180,10 @@ struct JsonRpcHostProcess::Impl {
     pid_t pid = -1;
     int stdinWriteFd = -1;
     int stdoutReadFd = -1;
+#ifdef __APPLE__
+    pthread_t readerPthread{};
+    bool readerPthreadActive = false;
+#endif
 #endif
 
     void closePipes() noexcept {
@@ -283,6 +288,12 @@ bool JsonRpcHostProcess::start(std::string& errorOut) {
     if (readerThread.joinable()) {
         readerThread.join();
     }
+#ifdef __APPLE__
+    if (impl->readerPthreadActive) {
+        ::pthread_join(impl->readerPthread, nullptr);
+        impl->readerPthreadActive = false;
+    }
+#endif
     stopRequested.store(false);
     setState(HostResponsiveState::Starting);
 
@@ -451,7 +462,24 @@ bool JsonRpcHostProcess::start(std::string& errorOut) {
 #endif
 
     setState(HostResponsiveState::Responsive);
+#ifdef __APPLE__
+    // macOS defaults std::thread stacks to 512 KiB, which can overflow in Debug builds on nested JSON/RPC frames
+    pthread_attr_t threadAttr;
+    pthread_attr_init(&threadAttr);
+    pthread_attr_setstacksize(&threadAttr, 4U * 1024U * 1024U);
+    auto entry = +[](void* arg) -> void* {
+        static_cast<JsonRpcHostProcess*>(arg)->readerLoop();
+        return nullptr;
+    };
+    if (::pthread_create(&impl->readerPthread, &threadAttr, entry, this) == 0) {
+        impl->readerPthreadActive = true;
+    } else {
+        readerThread = std::thread([this]() { readerLoop(); });
+    }
+    pthread_attr_destroy(&threadAttr);
+#else
     readerThread = std::thread([this]() { readerLoop(); });
+#endif
     return true;
 }
 
@@ -501,6 +529,12 @@ void JsonRpcHostProcess::stop(int gracefulTimeoutMs) {
     if (readerThread.joinable()) {
         readerThread.join();
     }
+#ifdef __APPLE__
+    if (impl->readerPthreadActive) {
+        ::pthread_join(impl->readerPthread, nullptr);
+        impl->readerPthreadActive = false;
+    }
+#endif
     impl->closeProcessHandles();
 
     // Unblock any waiting callers
@@ -625,7 +659,7 @@ bool JsonRpcHostProcess::checkHeartbeat(int timeoutMs) {
 
 void JsonRpcHostProcess::readerLoop() {
     RpcFrameParser parser;
-    std::array<char, 16384> buf{};
+    std::vector<char> buf(16384);
 
     for (;;) {
         size_t bytesRead = 0;
@@ -648,9 +682,9 @@ void JsonRpcHostProcess::readerLoop() {
 #endif
 
         const auto feedStatus = parser.feed(std::string_view(buf.data(), bytesRead), [this](std::string_view payload) {
-            const auto parsed = srb::json::parse(payload);
+            auto parsed = srb::json::parse(payload);
             if (parsed.ok() && parsed.value->isObject()) {
-                handleInboundMessage(*parsed.value);
+                handleInboundMessage(std::move(*parsed.value));
             }
         });
         if (feedStatus != RpcFrameParser::FeedStatus::Ok) {
@@ -677,7 +711,7 @@ void JsonRpcHostProcess::readerLoop() {
     }
 }
 
-void JsonRpcHostProcess::handleInboundMessage(const srb::json::JsonValue& msg) {
+void JsonRpcHostProcess::handleInboundMessage(srb::json::JsonValue msg) {
     const auto* methodVal = msg.find("method");
     const auto* idVal = msg.find("id");
 
@@ -700,8 +734,11 @@ void JsonRpcHostProcess::handleInboundMessage(const srb::json::JsonValue& msg) {
                 pending->response.errorMessage = err->getString("message", "RPC error");
             } else {
                 pending->response.ok = true;
-                if (const auto* r = msg.find("result")) {
-                    pending->response.result = *r;
+                if (msg.isObject()) {
+                    auto& obj = msg.asObjectMut();
+                    if (auto rit = obj.find("result"); rit != obj.end()) {
+                        pending->response.result = std::move(rit->second);
+                    }
                 }
             }
             pending->done = true;
@@ -714,7 +751,9 @@ void JsonRpcHostProcess::handleInboundMessage(const srb::json::JsonValue& msg) {
         return;
     }
     const std::string& method = methodVal->asString();
-    const srb::json::JsonValue params = msg.find("params") ? *msg.find("params") : srb::json::JsonValue::object();
+    static const srb::json::JsonValue emptyParams = srb::json::JsonValue::object();
+    const srb::json::JsonValue* paramsPtr = msg.find("params");
+    const srb::json::JsonValue& params = paramsPtr ? *paramsPtr : emptyParams;
 
     // 2. Inbound Request from Extension -> Core
     if (idVal && !idVal->isNull()) {

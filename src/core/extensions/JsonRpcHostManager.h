@@ -147,7 +147,7 @@ private:
 
     bool writeRawFrame(std::string_view frame);
     void readerLoop();
-    void handleInboundMessage(const srb::json::JsonValue& msg);
+    void handleInboundMessage(srb::json::JsonValue msg);
     void recordCrashAndUpdateState();
     void setState(HostResponsiveState s);
 
