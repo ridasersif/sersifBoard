@@ -4,8 +4,6 @@
  * GTK3 integration tests for BoardView memory cleanup & active drawing state,
  * SersifPdfDockPanel hide/show buffer freeing while preserving Document & ink,
  * and SersifCursor state caching.
- *
- * @license GNU GPLv2 or later
  */
 
 #include <cstring>

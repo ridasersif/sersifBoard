@@ -3,10 +3,7 @@
  *
  * This small program extracts a preview out of a .srb / .xopp / .xoj file
  *
- * @author Original open-source contributors (see AUTHORS)
  * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
- *
- * @license GPL
  */
 
 // Set to true to write a log with errors and debug logs to /tmp/srbtmb.log

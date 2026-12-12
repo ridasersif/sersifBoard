@@ -6,8 +6,6 @@
  * - Non-destructive predictive ink tail
  * - Calligraphy entry/exit tapering + ShapeRecognizer precedence
  * - Stylus tilt propagation & width modulation + Point layout & .srb/.xopp round-trip
- *
- * @license GNU GPLv2 or later
  */
 
 #include <algorithm>

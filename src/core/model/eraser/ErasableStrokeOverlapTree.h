@@ -3,10 +3,7 @@
  *
  * A stroke which is temporary used if you erase a part
  *
- * @author Original open-source contributors (see AUTHORS)
  * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
- *
- * @license GNU GPLv2 or later
  */
 
 #pragma once

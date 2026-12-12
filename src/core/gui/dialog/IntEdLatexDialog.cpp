@@ -3,12 +3,7 @@
  *
  * Latex implementation
  *
- * @author W Brenna
- * http://wbrenna.ca
- *
  * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
- *
- * @license GNU GPLv2 or later
  */
 
 #include "IntEdLatexDialog.h"

@@ -4,10 +4,7 @@
  * Extracts a preview of an .srb/.xopp/.xoj file, used by sersif-board-thumbnailer and Sersif Board
  * Because of this Sersif Board type checks cannot be used
  *
- * @author Original open-source contributors (see AUTHORS)
  * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
- *
- * @license GNU GPLv2 or later
  */
 
 #pragma once

@@ -3,8 +3,6 @@
  *
  * Unit tests for R5: BoardTemplateCatalog, Control::applyBoardTemplate,
  * URL cleanup, and C++23 build verification.
- *
- * @license GNU GPLv2 or later
  */
 
 #include <array>

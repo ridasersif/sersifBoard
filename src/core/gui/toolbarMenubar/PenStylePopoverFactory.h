@@ -2,8 +2,6 @@
  * Sersif Board
  *
  * Pen style, smoothing & tablet comfort studio popover
- *
- * @license GNU GPLv2 or later
  */
 
 #pragma once

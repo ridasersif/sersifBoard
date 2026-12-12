@@ -3,10 +3,7 @@
  *
  * Internationalization module
  *
- * @author Original open-source contributors (see AUTHORS)
  * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
- *
- * @license GNU GPLv2 or later
  */
 
 // Todo(fabian): replace with cpp20 format library or https://github.com/fmtlib/fmt which are the same

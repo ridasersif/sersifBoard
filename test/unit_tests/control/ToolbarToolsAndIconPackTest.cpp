@@ -6,8 +6,6 @@
  * - ToolbarToolsCatalog::isToolVisibleOnToolbar overrides & null-guards
  * - All 5 icon packs (emoji, apple, studio-color, monoline, playful-emoji)
  *   covering index.theme, all 166 required icons, and every catalog tool icon
- *
- * @license GNU GPLv2 or later
  */
 
 #include <array>

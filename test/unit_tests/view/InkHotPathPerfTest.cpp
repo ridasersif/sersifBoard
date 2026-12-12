@@ -4,8 +4,6 @@
  * Performance and regression unit tests for the real-time ink hot path:
  * StrokeHandler + StrokeStabilizer + StrokeToolView + PlainBackgroundView
  * cache bounds, vector surface bypass, and SplineSegment::toPointVector.
- *
- * @license GNU GPLv2 or later
  */
 
 #include <algorithm>

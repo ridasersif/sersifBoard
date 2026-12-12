@@ -3,8 +3,6 @@
  *
  * Unit tests for R4: SpotlightOverlay, FloatingSelectionBar positioning,
  * and EditSelection transform & lock contracts.
- *
- * @license GNU GPLv2 or later
  */
 
 #include <cmath>

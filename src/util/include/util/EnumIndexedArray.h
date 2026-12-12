@@ -3,10 +3,7 @@
  *
  * An array indexed by a CONTIGUOUS scoped enum from 0 to ENUMERATOR_COUNT-1
  *
- * @author Original open-source contributors (see AUTHORS)
  * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
- *
- * @license GNU GPLv2 or later
  */
 
 #pragma once

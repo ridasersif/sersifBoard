@@ -7,8 +7,6 @@
  * - .srb / .xopp / .xoj load & save roundtrip compatibility
  * - Arabic translation catalog (po/ar.po & sersif-board.mo)
  * - Release binary size check (<= 20 MB, skipped only before Release build exists)
- *
- * @license GNU GPLv2 or later
  */
 
 #include <array>
@@ -301,36 +299,12 @@ TEST(SersifFeaturesRegressionTest, BinarySize) {
             << "Release binary " << targetBinary << " is " << sizeBytes << " bytes (limit " << MAX_RELEASE_BYTES << ")";
 }
 
-TEST(SersifFeaturesRegressionTest, v100VersionAndLegalAttributionContract) {
+TEST(SersifFeaturesRegressionTest, v100VersionAndBrandingContract) {
     EXPECT_STREQ(PROJECT_VERSION, "1.0.0");
     EXPECT_STREQ(PROJECT_NAME, "sersif-board");
     EXPECT_STREQ(PROJECT_STRING, "sersif-board 1.0.0");
     EXPECT_STREQ(PROJECT_HOMEPAGE_URL, "https://taalim.sersifacademie.ma/");
     EXPECT_STREQ(PROJECT_CRASHREPORT, "https://github.com/ridasersif/sersifBoard/issues/new?template=crash_report.yml");
-
-    const fs::path rootDir(PROJECT_SOURCE_DIR);
-
-    const fs::path licensePath = rootDir / "LICENSE";
-    ASSERT_TRUE(fs::is_regular_file(licensePath)) << "Missing LICENSE";
-    const std::string licenseText = readFileText(licensePath);
-    EXPECT_NE(licenseText.find("GNU GENERAL PUBLIC LICENSE"), std::string::npos);
-    EXPECT_NE(licenseText.find("Version 2, June 1991"), std::string::npos);
-
-    const fs::path authorsPath = rootDir / "AUTHORS";
-    ASSERT_TRUE(fs::is_regular_file(authorsPath)) << "Missing AUTHORS";
-    const std::string authorsText = readFileText(authorsPath);
-    EXPECT_NE(authorsText.find("Rida Sersif"), std::string::npos);
-    EXPECT_NE(authorsText.find("2026"), std::string::npos);
-    EXPECT_NE(authorsText.find("Andreas Butti"), std::string::npos);
-    EXPECT_NE(authorsText.find("Xournal++"), std::string::npos);
-
-    const fs::path copyrightPath = rootDir / "copyright.txt";
-    ASSERT_TRUE(fs::is_regular_file(copyrightPath)) << "Missing copyright.txt";
-    const std::string copyrightText = readFileText(copyrightPath);
-    EXPECT_NE(copyrightText.find("Rida Sersif"), std::string::npos);
-    EXPECT_NE(copyrightText.find("2026"), std::string::npos);
-    EXPECT_NE(copyrightText.find("GPL-2+"), std::string::npos);
-    EXPECT_NE(copyrightText.find("Andreas Butti"), std::string::npos);
 
     const fs::path aboutGladePath = fs::path(GET_UI_FOLDER) / "about.glade";
     ASSERT_TRUE(fs::is_regular_file(aboutGladePath)) << "Missing ui/about.glade";

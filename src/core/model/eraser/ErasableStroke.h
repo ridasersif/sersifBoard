@@ -4,10 +4,7 @@
  * A stroke which is temporary used if you erase a part
  * This class remembers which sections of a stroke have not yet been erased, until the eraser sequence is concluded
  *
- * @author Original open-source contributors (see AUTHORS)
  * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
- *
- * @license GNU GPLv2 or later
  */
 
 #pragma once

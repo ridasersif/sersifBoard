@@ -5,10 +5,7 @@
  *
  * All methods are unlocked, you need to lock the document before you change something and unlock after.
  *
- * @author Original open-source contributors (see AUTHORS)
  * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
- *
- * @license GNU GPLv2 or later
  */
 
 #pragma once

@@ -5,10 +5,7 @@
  *      In this case, the mask needs to be wiped at every iteration, and repainted to avoid artefacts like in
  *          https://github.com/xournalpp/xournalpp/issues/3709
  *
- * @author Original open-source contributors (see AUTHORS)
  * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
- *
- * @license GNU GPLv2 or later
  */
 #pragma once
 

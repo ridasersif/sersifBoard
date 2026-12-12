@@ -4,10 +4,7 @@
  * PDF Document Export Abstraction Interface - uses cairo for the annotations and overlay them on the original PDF using
  * another PDF library
  *
- * @author Original open-source contributors (see AUTHORS)
  * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
- *
- * @license GNU GPLv2 or later
  */
 #pragma once
 

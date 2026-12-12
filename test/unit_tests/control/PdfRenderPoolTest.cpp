@@ -2,8 +2,6 @@
  * Sersif Board
  *
  * Unit tests for PdfRenderPool and multi-threaded PdfCache integration.
- *
- * @license GNU GPLv2 or later
  */
 
 #include <atomic>

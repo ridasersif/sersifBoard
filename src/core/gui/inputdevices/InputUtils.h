@@ -3,10 +3,8 @@
  *
  * Part of the customizable toolbars
  *
- * @author Original open-source contributors (see AUTHORS)
  * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
  *
- * @license GNU GPLv2 or later
  * @brief Helper functions in use in the different InputHandlers as for example StylusInputHandler.h
  */
 

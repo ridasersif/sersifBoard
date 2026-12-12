@@ -2,9 +2,6 @@
  * Sersif Board
  *
  * Unified Sersif Board Settings Modal
- *
- * @author Sersif Board Contributors
- * @license GNU GPLv2 or later
  */
 
 #pragma once

@@ -3,10 +3,7 @@
  *
  * Lua API, application library
  *
- * @author Sersif Board Team
  * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
- *
- * @license GNU GPLv2 or later
  */
 #pragma once
 

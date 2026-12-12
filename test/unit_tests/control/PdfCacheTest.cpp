@@ -4,8 +4,6 @@
  * Unit tests for PdfCache: LRU eviction, byte budget enforcement,
  * min/max render zoom clamping, HiDPI stride*height accounting,
  * clear(), and evictAllExcept().
- *
- * @license GNU GPLv2 or later
  */
 
 #include <cstddef>
