@@ -56,4 +56,5 @@ runs:
       # Based on $PKG_CONFIG_PATH in the jhbuild shell
       # There is also a pyenv Python pkgconfig path, but we don't need it...right?
       echo "PKG_CONFIG_PATH=${{inputs.install_path}}/gtk/inst/lib/pkgconfig:${{inputs.install_path}}/gtk/inst/share/pkgconfig" >> $GITHUB_ENV
+      echo "XDG_DATA_DIRS=${{inputs.install_path}}/gtk/inst/share:/usr/local/share:/usr/share" >> $GITHUB_ENV
       echo "PREFIX=${{inputs.install_path}}/gtk/inst" >> $GITHUB_ENV

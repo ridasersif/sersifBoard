@@ -2057,6 +2057,10 @@ TEST(Floating3DOverlayAndDrawerTest, NoInspectorDrawerToggleFullBoardAnchorStamp
     if (!gtk_init_check(nullptr, nullptr)) {
         GTEST_SKIP() << "GTK display unavailable in headless environment";
     }
+    if (GtkIconTheme* theme = gtk_icon_theme_get_default();
+        !theme || !gtk_icon_theme_has_icon(theme, "image-missing")) {
+        GTEST_SKIP() << "GTK icon theme ('image-missing') unavailable in headless environment";
+    }
 
     SettingsFileGuard settingsGuard;
     GladeSearchpath gladePath = createTestGladeSearchpath();
@@ -2854,6 +2858,10 @@ TEST(Floating3DOverlayAndDrawerTest, ComputeFillCanvasPageAnchorInnerPageInsetAn
 TEST(Floating3DOverlayAndDrawerTest, FillCanvasLiveOverlayDrawerReclaimMoveGuardAndResize) {
     if (!gtk_init_check(nullptr, nullptr)) {
         GTEST_SKIP() << "GTK display unavailable in headless environment";
+    }
+    if (GtkIconTheme* theme = gtk_icon_theme_get_default();
+        !theme || !gtk_icon_theme_has_icon(theme, "image-missing")) {
+        GTEST_SKIP() << "GTK icon theme ('image-missing') unavailable in headless environment";
     }
 
     SettingsFileGuard settingsGuard;
