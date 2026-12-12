@@ -25,6 +25,7 @@
 #include "AbstractToolItem.h"  // for AbstractToolItem
 
 class ActionDatabase;
+class Control;
 class IconNameHelper;
 
 class DrawingTypeComboToolButton: public AbstractToolItem {
@@ -37,7 +38,8 @@ public:
         ActionRef gAction;
         std::string fullActionName;
     };
-    DrawingTypeComboToolButton(std::string id, IconNameHelper& icons, const ActionDatabase& db);
+    DrawingTypeComboToolButton(std::string id, IconNameHelper& icons, const ActionDatabase& db,
+                               Control* control = nullptr);
 
     ~DrawingTypeComboToolButton() override;
 
@@ -67,6 +69,7 @@ private:
 
 protected:
     std::shared_ptr<const EnumIndexedArray<Entry, Type>> entries;
+    Control* control = nullptr;
     std::string iconName;
     std::string description;
 };

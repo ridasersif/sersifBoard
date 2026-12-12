@@ -28,6 +28,7 @@
 #include "control/settings/Settings.h"
 #include "control/settings/SettingsEnums.h"
 #include "control/tools/StrokeStabilizerEnum.h"
+#include "extensions/MarketplaceClient.h"
 #include "filesystem.h"
 #include "gui/GladeSearchpath.h"
 #include "gui/Layout.h"
@@ -39,6 +40,7 @@
 #include "gui/dialog/SettingsDialogPaletteTab.h"
 #include "gui/dialog/SrbOpenDlg.h"
 #include "gui/inputdevices/HandRecognition.h"
+#include "gui/sidebar/ExtensionsSidebarPage.h"
 #include "gui/sidebar/Sidebar.h"
 #include "gui/toolbarMenubar/ToolMenuHandler.h"
 #include "gui/toolbarMenubar/ToolbarToolsCatalog.h"
@@ -517,6 +519,7 @@ struct SettingsSnapshot {
     SidebarNumberingStyle sidebarStyle = SidebarNumberingStyle::DEFAULT;
     std::optional<fs::path> colorPaletteSetting;
     RecolorParameters recolorParameters{};
+    std::string marketplaceCatalogUrl;
 };
 
 struct ToolRowEntry {
@@ -618,6 +621,7 @@ struct ModalSessionState {
     GtkWidget* swTitlePageNum = nullptr;
     GtkWidget* swPageShadow = nullptr;
     GtkWidget* swCheckForUpdates = nullptr;
+    GtkWidget* entryMarketplaceUrl = nullptr;
     GtkWidget* scaleSpotlightRadius = nullptr;
     GtkWidget* scaleSpotlightDim = nullptr;
 
@@ -825,6 +829,20 @@ void commitModalSettings(ModalSessionState* state) {
     }
     if (state->swCheckForUpdates) {
         settings->setCheckForUpdatesOnStartup(gtk_switch_get_active(GTK_SWITCH(state->swCheckForUpdates)) == TRUE);
+    }
+    if (state->entryMarketplaceUrl) {
+        const char* txt = gtk_entry_get_text(GTK_ENTRY(state->entryMarketplaceUrl));
+        std::string url = txt ? txt : "";
+        while (!url.empty() && std::isspace(static_cast<unsigned char>(url.front())) != 0) {
+            url.erase(url.begin());
+        }
+        while (!url.empty() && std::isspace(static_cast<unsigned char>(url.back())) != 0) {
+            url.pop_back();
+        }
+        if (url.empty()) {
+            url = std::string(srb::ext::DEFAULT_MARKETPLACE_CATALOG_URL);
+        }
+        settings->setMarketplaceCatalogUrl(url);
     }
     if (state->scaleSpotlightRadius) {
         settings->setSpotlightRadius(gtk_range_get_value(GTK_RANGE(state->scaleSpotlightRadius)));
@@ -1063,6 +1081,10 @@ void commitModalSettings(ModalSessionState* state) {
     }
 
     settings->transactionEnd();
+
+    if (before.marketplaceCatalogUrl != settings->getMarketplaceCatalogUrl()) {
+        ExtensionsSidebarPage::notifyMarketplaceUrlChanged();
+    }
 
     // Apply runtime refresh hooks mirroring Control::showSettings() and SettingsDialog::save()
     MainWindow* win = ctrl->getWindow();
@@ -1609,6 +1631,7 @@ void SersifSettingsModal::show(GtkWindow* parent, Control* control,
             settings->getSidebarNumberingStyle(),
             settings->getColorPaletteSetting(),
             settings->getRecolorParameters(),
+            settings->getMarketplaceCatalogUrl(),
     };
     g_object_set_data_full(G_OBJECT(modal), "sersif-modal-state", state, deleteModalState);
 
@@ -2196,6 +2219,39 @@ void SersifSettingsModal::show(GtkWindow* parent, Control* control,
     registerSearchEntry(state, "themes", updateCard,
                         std::string("updates check startup version release ") +
                                 _("Automatically check for updates on startup") + " " + _("Check for Updates Now"));
+
+    GtkWidget* mktCard = gtk_box_new(GTK_ORIENTATION_VERTICAL, 8);
+    gtk_widget_add_css_class(mktCard, "sersif-modal-card");
+    const std::string defaultMktUrl(srb::ext::DEFAULT_MARKETPLACE_CATALOG_URL);
+    const std::string currentMktUrl =
+            settings->getMarketplaceCatalogUrl().empty() ? defaultMktUrl : settings->getMarketplaceCatalogUrl();
+    GtkWidget* mktRowBox = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 8);
+    gtk_widget_set_hexpand(mktRowBox, TRUE);
+    state->entryMarketplaceUrl = gtk_entry_new();
+    gtk_entry_set_text(GTK_ENTRY(state->entryMarketplaceUrl), currentMktUrl.c_str());
+    gtk_entry_set_placeholder_text(GTK_ENTRY(state->entryMarketplaceUrl), defaultMktUrl.c_str());
+    gtk_widget_set_hexpand(state->entryMarketplaceUrl, TRUE);
+    gtk_box_append(GTK_BOX(mktRowBox), state->entryMarketplaceUrl);
+
+    GtkWidget* resetMktBtn = gtk_button_new_with_label(_("Reset to Defaults"));
+    gtk_widget_set_can_focus(resetMktBtn, FALSE);
+    gtk_widget_add_css_class(resetMktBtn, "sersif-modal-cfg-btn");
+    g_signal_connect(resetMktBtn, "clicked",
+                     G_CALLBACK(+[](GtkButton*, gpointer d) {
+                         auto* entry = GTK_ENTRY(d);
+                         if (entry) {
+                             const std::string defUrl(srb::ext::DEFAULT_MARKETPLACE_CATALOG_URL);
+                             gtk_entry_set_text(entry, defUrl.c_str());
+                         }
+                     }),
+                     state->entryMarketplaceUrl);
+    gtk_box_append(GTK_BOX(mktRowBox), resetMktBtn);
+
+    gtk_box_append(GTK_BOX(mktCard), makeLabeledRow(_("Sersif Marketplace Registry URL (VPS)"), mktRowBox));
+    gtk_box_append(GTK_BOX(themesPage), mktCard);
+    registerSearchEntry(state, "themes", mktCard,
+                        std::string("extensions marketplace vps registry catalog url store ") +
+                                _("Sersif Marketplace Registry URL (VPS)"));
 
     gtk_box_append(GTK_BOX(pagesHost), themesPage);
     state->categories.push_back(CategoryPageMeta{"themes", themesPage, themesSearchHdr, navBtns[0], {}});

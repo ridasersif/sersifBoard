@@ -75,6 +75,11 @@ class ActionDatabase;
 class NavigationHistory;
 class UpdateCheckService;
 struct BoardTemplateSpec;
+namespace srb::ext {
+class SersifExtensionService;
+class MarketplaceClient;
+class ExtensionInstaller;
+}  // namespace srb::ext
 
 class Control:
         public ToolListener,
@@ -411,6 +416,10 @@ public:
     void applyAdaptivePaletteForBoardColor(Color boardColor, bool forceSetDefaultInk = false);
     void syncAdaptivePaletteToCurrentPage();
 
+    auto getExtensionService() const -> srb::ext::SersifExtensionService*;
+    auto getMarketplaceClient() const -> srb::ext::MarketplaceClient*;
+    auto getExtensionInstaller() const -> srb::ext::ExtensionInstaller*;
+
 protected:
     void setRotationSnapping(bool enable);
     void setGridSnapping(bool enable);
@@ -626,6 +635,10 @@ private:
 
     std::unique_ptr<UpdateCheckService> updateCheckService;
     guint startupUpdateTimeoutId = 0;
+
+    std::unique_ptr<srb::ext::SersifExtensionService> extensionService;
+    std::unique_ptr<srb::ext::MarketplaceClient> marketplaceClient;
+    std::unique_ptr<srb::ext::ExtensionInstaller> extensionInstaller;
 
     bool spotlightMode = false;
     std::function<void(bool)> spotlightModeListener;

@@ -18,6 +18,7 @@
 #include "control/settings/LatexSettings.h"         // for LatexSettings
 #include "control/settings/PageTemplateSettings.h"  // for PageTemplateSettings
 #include "control/settings/SettingsEnums.h"         // for InputDeviceTypeOp...
+#include "extensions/MarketplaceClient.h"
 #include "gui/toolbarMenubar/model/ColorPalette.h"  // for Palette
 #include "model/FormatDefinitions.h"                // for FormatUnits, XOJ_...
 #include "util/Color.h"
@@ -125,6 +126,7 @@ void Settings::loadDefault() {
     this->themeVariant = THEME_VARIANT_USE_SYSTEM;
     this->sersifTheme = "eclipse";
     this->sersifIconPack = "emoji";
+    this->marketplaceCatalogUrl = std::string(srb::ext::DEFAULT_MARKETPLACE_CATALOG_URL);
     this->toolbarToolVisibilityOverrides.clear();
     this->data.erase("toolbarToolVisibility");
     this->lastPdfDockPath.clear();
@@ -553,6 +555,13 @@ void Settings::parseItem(xmlDocPtr doc, xmlNodePtr cur) {
         this->sersifTheme = normalizeSersifTheme(reinterpret_cast<const char*>(value));
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("sersifIconPack")) == 0) {
         this->sersifIconPack = normalizeSersifIconPack(reinterpret_cast<const char*>(value));
+    } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("marketplaceCatalogUrl")) == 0) {
+        std::string url = reinterpret_cast<const char*>(value);
+        if (url.empty() || url == "https://marketplace.sersifboard.org/api/v1/catalog.json") {
+            this->marketplaceCatalogUrl = std::string(srb::ext::DEFAULT_MARKETPLACE_CATALOG_URL);
+        } else {
+            this->marketplaceCatalogUrl = std::move(url);
+        }
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("lastPdfDockPath")) == 0) {
         this->lastPdfDockPath = reinterpret_cast<const char*>(value);
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("lastPdfDockPage")) == 0) {
@@ -1195,6 +1204,7 @@ void Settings::save() {
     xmlNode = saveProperty("themeVariant", themeVariantToString(this->themeVariant), root);
     SAVE_STRING_PROP(sersifTheme);
     SAVE_STRING_PROP(sersifIconPack);
+    SAVE_STRING_PROP(marketplaceCatalogUrl);
     SAVE_STRING_PROP(lastPdfDockPath);
     SAVE_INT_PROP(lastPdfDockPage);
     SAVE_STRING_PROP(sersifWorkspaceFolder);
@@ -1683,6 +1693,16 @@ void Settings::setSersifIconPack(const std::string& pack) {
         return;
     }
     this->sersifIconPack = normalized;
+    save();
+}
+
+auto Settings::getMarketplaceCatalogUrl() const -> const std::string& { return this->marketplaceCatalogUrl; }
+
+void Settings::setMarketplaceCatalogUrl(const std::string& url) {
+    if (this->marketplaceCatalogUrl == url) {
+        return;
+    }
+    this->marketplaceCatalogUrl = url;
     save();
 }
 

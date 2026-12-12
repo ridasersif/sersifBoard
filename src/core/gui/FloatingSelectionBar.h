@@ -11,6 +11,8 @@
 
 #pragma once
 
+#include <string>
+
 #include <gtk/gtk.h>
 
 #include "util/Color.h"
@@ -46,8 +48,12 @@ private:
     void buildUi();
     void buildColorPopover();
     void refreshButtonStates(EditSelection* selection);
+    void rebuildExtensionActions(EditSelection* selection);
     void applyColorToSelection(Color color);
     void openCustomColorChooser();
+    void handleEditIn3D();
+    [[nodiscard]] bool tryExtractEdit3DMetadata(EditSelection* selection, std::string& outMetaJson,
+                                               std::string& outExtId, std::string& outModelId) const;
 
     static gboolean getChildPosition(GtkOverlay* overlay, GtkWidget* child, GdkRectangle* alloc, gpointer userData);
 
@@ -56,6 +62,7 @@ private:
     BoardView* boardView = nullptr;
 
     GtkWidget* barWidget = nullptr;
+    GtkWidget* btnEdit3D = nullptr;
     GtkWidget* btnColor = nullptr;
     GtkWidget* colorDotArea = nullptr;
     GtkWidget* colorPopover = nullptr;
@@ -66,6 +73,8 @@ private:
     GtkWidget* btnLock = nullptr;
     GtkWidget* lockIconArea = nullptr;
     GtkWidget* btnDelete = nullptr;
+    GtkWidget* extSep = nullptr;
+    GtkWidget* extActionsBox = nullptr;
     GtkWidget* activeColorDialog = nullptr;
 
     GtkCssProvider* cssProvider = nullptr;

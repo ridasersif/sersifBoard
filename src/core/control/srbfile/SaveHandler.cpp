@@ -273,6 +273,9 @@ void SaveHandler::visitLayer(XmlNode* page, const Layer* l) {
             } else {
                 image->setAttrib(srb::xml_attrs::MATRIX_STR, makeMatrixVector(*i));
             }
+            if (i->hasExtensionMetadata()) {
+                image->setAttrib(srb::xml_attrs::EXT_META_STR, i->getExtensionMetadata());
+            }
         } else if (e->getType() == ELEMENT_TEXIMAGE) {
             auto* i = dynamic_cast<const TexImage*>(e);
             auto* image = new XmlTexNode(TAG_NAMES[TagType::TEXIMAGE], std::string(i->getBinaryData()));

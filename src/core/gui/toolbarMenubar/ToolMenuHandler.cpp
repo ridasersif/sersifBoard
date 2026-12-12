@@ -11,6 +11,7 @@
 #include "control/ScrollHandler.h"                   // for ScrollHandler
 #include "control/actions/ActionDatabase.h"          // for ActionDatabase
 #include "control/settings/Settings.h"               // for Settings
+#include "extensions/SersifExtensionService.h"       // for SersifExtensionService
 #include "gui/GladeGui.h"                            // for GladeGui
 #include "gui/GladeSearchpath.h"
 #include "gui/ToolitemDragDrop.h"  // for ToolitemDragDrop
@@ -34,6 +35,7 @@
 #include "ColorSelectorToolItem.h"       // for ColorSelectorToolItem
 #include "ColorToolItem.h"               // for ColorToolItem
 #include "DrawingTypeComboToolButton.h"  // for DrawingTypeComboToolButton
+#include "ExtensionToolButton.h"         // for ExtensionToolButton
 #include "FontButton.h"                  // for FontButton
 #include "PenStylePopoverFactory.h"
 #include "PluginPlaceholderLabel.h"      // for PluginPlaceholderLabel
@@ -92,7 +94,10 @@ void ToolMenuHandler::populate(const GladeSearchpath* gladeSearchPath) {
 
 ToolMenuHandler::~ToolMenuHandler() = default;
 
-void ToolMenuHandler::freeDynamicToolbarItems() { this->toolbarColorItems.clear(); }
+void ToolMenuHandler::freeDynamicToolbarItems() {
+    this->toolbarColorItems.clear();
+    this->dynamicExtensionItems.clear();
+}
 
 void ToolMenuHandler::unloadToolbar(GtkWidget* toolbar) {
     for (int i = gtk_toolbar_get_n_items(GTK_TOOLBAR(toolbar)) - 1; i >= 0; i--) {
@@ -295,6 +300,41 @@ void ToolMenuHandler::load(const ToolbarData* d, GtkWidget* toolbar, const char*
             insertRegisteredTool(item, -1);
             insertedToolIds.insert(toolMeta.id);
             insertedAnyForced = true;
+        }
+    }
+
+    // Extension Toolbar Tools Pass: append enabled extensions' contributed toolbarTools matching toolbarName
+    if (this->control) {
+        if (auto* extSvc = this->control->getExtensionService()) {
+            std::string locale = "en";
+            if (settings && !settings->getPreferredLocale().empty()) {
+                locale = settings->getPreferredLocale();
+            }
+            bool insertedAnyExt = false;
+            for (const auto& extTool: extSvc->getToolbarToolContributions()) {
+                if (extTool.spec.defaultToolbar != toolbarName) {
+                    continue;
+                }
+                const auto ov = getOverride(extTool.canonicalToolId);
+                if (ov.has_value()) {
+                    if (!(*ov)) {
+                        continue;
+                    }
+                } else if (extTool.spec.defaultExcluded) {
+                    continue;
+                }
+                if (insertedToolIds.count(extTool.canonicalToolId) > 0) {
+                    continue;
+                }
+                if (!insertedAnyExt && hasVisibleNonSepItem && !endedWithSpacer) {
+                    pendingSeparator = true;
+                }
+                auto& item = this->dynamicExtensionItems.emplace_back(
+                        std::make_unique<ExtensionToolButton>(extTool, extSvc, locale));
+                insertRegisteredTool(item.get(), -1);
+                insertedToolIds.insert(extTool.canonicalToolId);
+                insertedAnyExt = true;
+            }
         }
     }
 
@@ -702,7 +742,8 @@ void ToolMenuHandler::initToolItems() {
 
     bool hideAudio = !this->control->getAudioController();
     emplaceItem<ToolSelectCombocontrol>("SELECT", this->iconNameHelper, *this->control->getActionDatabase(), hideAudio);
-    emplaceItem<DrawingTypeComboToolButton>("DRAW", this->iconNameHelper, *this->control->getActionDatabase());
+    emplaceItem<DrawingTypeComboToolButton>("DRAW", this->iconNameHelper, *this->control->getActionDatabase(),
+                                            this->control);
     emplaceItem<ToolPdfCombocontrol>("PDF_TOOL", this->iconNameHelper, *this->control->getActionDatabase());
 
     auto laserIcon = this->iconNameHelper.iconName("laser-pointer");

@@ -111,6 +111,7 @@ private:
     void addImage(srb::util::Matrix matrix) override;
     void setImageData(std::string data) override;
     void setImageAttachment(const fs::path& filename) override;
+    void setImageExtensionMetadata(std::string meta) override;
     void finalizeImage() override;
     void addTexImageLegacy(double left, double top, double right, double bottom, std::string text,
                            std::optional<srb::util::Size<double>> size) override;

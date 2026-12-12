@@ -6467,3 +6467,585 @@ msgstr "جرّب كلمة مفتاحية أخرى مثل «قلم» أو «apple
 #: ui/mainmenubar.xml:194
 msgid "_Spotlight Mode"
 msgstr "_وضع تسليط الضوء"
+
+
+#: src/core/gui/Floating3DOverlayController.cpp
+msgid "Transparent 3D WebView overlay is currently supported on Windows only."
+msgstr "الطبقة التفاعلية ثلاثية الأبعاد الشفافة مدعومة حالياً على نظام ويندوز فقط."
+
+#: src/core/gui/Floating3DOverlayController.cpp
+msgid "Native window handle unavailable for 3D overlay."
+msgstr "معرّف النافذة الأصلي غير متاح للطبقة ثلاثية الأبعاد."
+
+#: src/core/gui/Floating3DOverlayController.cpp
+msgid "Failed to start 3D WebView2 overlay."
+msgstr "تعذّر تشغيل الطبقة ثلاثية الأبعاد WebView2."
+
+
+#: src/core/gui/toolbarMenubar/DrawingTypeComboToolButton.cpp
+msgid "Extension Shapes"
+msgstr "أشكال الإضافات"
+
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "Expand 3D Inspector"
+msgstr "توسيع فاحص ثلاثي الأبعاد"
+
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "3D Inspector"
+msgstr "فاحص ثلاثي الأبعاد"
+
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "Collapse Inspector"
+msgstr "طي الفاحص"
+
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "Detach / Dock Inspector Window"
+msgstr "فصل / إرساء نافذة الفاحص"
+
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "Detach Inspector Window"
+msgstr "فصل نافذة الفاحص"
+
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "Dock Inspector to Side Panel"
+msgstr "إرساء الفاحص في اللوحة الجانبية"
+
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "Close 3D Overlay (Esc)"
+msgstr "إغلاق الطبقة ثلاثية الأبعاد (Esc)"
+
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "MANIPULATION"
+msgstr "التحكم والتحريك"
+
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "Orbit"
+msgstr "مدار"
+
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "Move 3D"
+msgstr "تحريك ثلاثي الأبعاد"
+
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "Rotate 3D"
+msgstr "تدوير ثلاثي الأبعاد"
+
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "Scale 3D"
+msgstr "تحجيم ثلاثي الأبعاد"
+
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "RENDER MODE"
+msgstr "نمط العرض"
+
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "Solid+Edges"
+msgstr "مصمت + حواف"
+
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "Solid"
+msgstr "مصمت"
+
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "Wireframe"
+msgstr "شبكة سلكية"
+
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "Glass"
+msgstr "زجاجي"
+
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "X-Ray"
+msgstr "أشعة سينية"
+
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "COLORS"
+msgstr "الألوان"
+
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "Primary"
+msgstr "الأساسي"
+
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "Edges"
+msgstr "الحواف"
+
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "Accent"
+msgstr "التمييز"
+
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "Opacity"
+msgstr "الشفافية"
+
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "Show Axes"
+msgstr "إظهار المحاور"
+
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "Show Labels"
+msgstr "إظهار التسميات"
+
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "Auto-Rotate"
+msgstr "دوران تلقائي"
+
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "CROSS-SECTION CLIPPING"
+msgstr "مستوى القص المقطعي"
+
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "Enable Clipping"
+msgstr "تفعيل القص"
+
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "Clip Offset"
+msgstr "إزاحة القص"
+
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "SHAPE PARAMETERS"
+msgstr "معاملات الشكل"
+
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "SURFACE FORMULA z = f(x, y)"
+msgstr "معادلة السطح z = f(x, y)"
+
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "Plot Formula"
+msgstr "رسم المعادلة"
+
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "PARAMETRIC SURFACE (u, v)"
+msgstr "السطح الوسيطي (u, v)"
+
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "Apply Parametric"
+msgstr "تطبيق المعادلات الوسيطية"
+
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "3D MODEL IMPORT"
+msgstr "استيراد نموذج ثلاثي الأبعاد"
+
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "Import .GLB / .GLTF / .OBJ / .STL..."
+msgstr "استيراد .GLB / .GLTF / .OBJ / .STL..."
+
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "Reset View"
+msgstr "إعادة ضبط العرض"
+
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "Stamp"
+msgstr "تثبيت"
+
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "Stamp high-DPI 3D snapshot onto the page"
+msgstr "تثبيت لقطة ثلاثية الأبعاد عالية الدقة على الصفحة"
+
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "Import 3D Model"
+msgstr "استيراد نموذج ثلاثي الأبعاد"
+
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "_Import"
+msgstr "_استيراد"
+
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "3D Models (*.glb, *.gltf, *.obj, *.stl)"
+msgstr "نماذج ثلاثية الأبعاد (*.glb, *.gltf, *.obj, *.stl)"
+
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "Model file missing or exceeds 16 MiB limit."
+msgstr "ملف النموذج مفقود أو يتجاوز الحد الأقصى 16 ميجابايت."
+
+#: src/core/gui/ExtensionShapesDrawer.cpp
+msgid "Shapes"
+msgstr "الأشكال"
+
+#: src/core/gui/ExtensionShapesDrawer.cpp
+msgid "Search shapes..."
+msgstr "البحث في الأشكال..."
+
+#: src/core/gui/ExtensionShapesDrawer.cpp
+msgid "No matching shapes."
+msgstr "لا توجد أشكال مطابقة."
+
+#: src/core/gui/sidebar/ExtensionsSidebarPage.cpp
+msgid "Extensions"
+msgstr "الإضافات"
+
+#: src/core/gui/sidebar/ExtensionsSidebarPage.cpp
+msgid ".srbext"
+msgstr ".srbext"
+
+#: src/core/gui/sidebar/ExtensionsSidebarPage.cpp
+msgid "Install extension from local .srbext package..."
+msgstr "تثبيت إضافة من حزمة .srbext محلية..."
+
+#: src/core/gui/sidebar/ExtensionsSidebarPage.cpp
+msgid "Refresh Marketplace Catalog"
+msgstr "تحديث كتالوج المتجر"
+
+#: src/core/gui/sidebar/ExtensionsSidebarPage.cpp
+msgid "Search extensions..."
+msgstr "البحث في الإضافات..."
+
+#: src/core/gui/sidebar/ExtensionsSidebarPage.cpp
+msgid "Installed"
+msgstr "المثبّتة"
+
+#: src/core/gui/sidebar/ExtensionsSidebarPage.cpp
+msgid "Store"
+msgstr "المتجر"
+
+#: src/core/gui/sidebar/ExtensionsSidebarPage.cpp
+msgid "Open extension details"
+msgstr "فتح تفاصيل الإضافة"
+
+#: src/core/gui/sidebar/ExtensionsSidebarPage.cpp
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "Verified"
+msgstr "موثّق"
+
+#: src/core/gui/sidebar/ExtensionsSidebarPage.cpp
+msgid "Local"
+msgstr "محلي"
+
+#: src/core/gui/sidebar/ExtensionsSidebarPage.cpp
+msgid "Enable / Disable extension"
+msgstr "تفعيل / تعطيل الإضافة"
+
+#: src/core/gui/sidebar/ExtensionsSidebarPage.cpp
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "Details"
+msgstr "التفاصيل"
+
+#: src/core/gui/sidebar/ExtensionsSidebarPage.cpp
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "Uninstall"
+msgstr "إلغاء التثبيت"
+
+#: src/core/gui/sidebar/ExtensionsSidebarPage.cpp
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "Extension uninstalled."
+msgstr "تم إلغاء تثبيت الإضافة."
+
+#: src/core/gui/sidebar/ExtensionsSidebarPage.cpp
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "Update"
+msgstr "تحديث"
+
+#: src/core/gui/sidebar/ExtensionsSidebarPage.cpp
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "Install"
+msgstr "تثبيت"
+
+#: src/core/gui/sidebar/ExtensionsSidebarPage.cpp
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "Incompatible"
+msgstr "غير متوافق"
+
+#: src/core/gui/sidebar/ExtensionsSidebarPage.cpp
+msgid ""
+"No extensions installed yet. Click '.srbext' to install a local package or "
+"refresh to load from Sersif Marketplace."
+msgstr ""
+"لا توجد إضافات مثبّتة بعد. انقر على «.srbext» لتثبيت حزمة محلية أو حدّث "
+"للتحميل من متجر سرسيف."
+
+#: src/core/gui/sidebar/ExtensionsSidebarPage.cpp
+msgid "Install Sersif Extension (.srbext)"
+msgstr "تثبيت إضافة سرسيف (.srbext)"
+
+#: src/core/gui/sidebar/ExtensionsSidebarPage.cpp
+msgid "_Install"
+msgstr "_تثبيت"
+
+#: src/core/gui/sidebar/ExtensionsSidebarPage.cpp
+msgid "Sersif Extension Packages (*.srbext)"
+msgstr "حزم إضافات سرسيف (*.srbext)"
+
+#: src/core/gui/sidebar/ExtensionsSidebarPage.cpp
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "Installed: "
+msgstr "تم التثبيت: "
+
+#: src/core/gui/sidebar/ExtensionsSidebarPage.cpp
+msgid "Checking Sersif Marketplace..."
+msgstr "جارٍ التحقق من متجر سرسيف..."
+
+#: src/core/gui/sidebar/ExtensionsSidebarPage.cpp
+msgid "Offline cache loaded."
+msgstr "تم تحميل الذاكرة المؤقتة دون اتصال."
+
+#: src/core/gui/sidebar/ExtensionsSidebarPage.cpp
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "Downloading and verifying package..."
+msgstr "جارٍ تنزيل الحزمة والتحقق منها..."
+
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "Extension Details"
+msgstr "تفاصيل الإضافة"
+
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "Enabled"
+msgstr "مفعّلة"
+
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "Disable"
+msgstr "تعطيل"
+
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "Enable"
+msgstr "تفعيل"
+
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "Features"
+msgstr "الميزات"
+
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "Changelog"
+msgstr "سجل التغييرات"
+
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "Loading README..."
+msgstr "جارٍ تحميل ملف التوثيق README..."
+
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "Loading changelog..."
+msgstr "جارٍ تحميل سجل التغييرات..."
+
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "No changelog entries provided."
+msgstr "لا توجد إدخالات في سجل التغييرات."
+
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "Shapes Menu"
+msgstr "قائمة الأشكال"
+
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "Command Palette"
+msgstr "لوحة الأوامر"
+
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "Selection Bar Actions"
+msgstr "إجراءات شريط التحديد"
+
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "PDF Dock Actions"
+msgstr "إجراءات لوحة PDF"
+
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "Side Panels"
+msgstr "اللوحات الجانبية"
+
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "Network"
+msgstr "الشبكة"
+
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "Offline only (none)"
+msgstr "دون اتصال فقط (none)"
+
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "Filesystem"
+msgstr "نظام الملفات"
+
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "Board Write"
+msgstr "الكتابة على السبورة"
+
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "Clipboard"
+msgstr "الحافظة"
+
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "Allowed"
+msgstr "مسموح"
+
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "Capabilities & Permissions"
+msgstr "القدرات والصلاحيات"
+
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "Runtime"
+msgstr "بيئة التشغيل"
+
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "Platform"
+msgstr "المنصة"
+
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid ""
+"Install this extension to view its full contributed tools, shapes, and "
+"permissions."
+msgstr ""
+"ثبّت هذه الإضافة لعرض جميع الأدوات والأشكال والصلاحيات المُساهَم بها."
+
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "Extension Overview"
+msgstr "نظرة عامة على الإضافة"
+
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "INSTALLATION"
+msgstr "التثبيت"
+
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "Identifier"
+msgstr "المعرّف"
+
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "Size"
+msgstr "الحجم"
+
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "MARKETPLACE"
+msgstr "المتجر"
+
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "Published"
+msgstr "تاريخ النشر"
+
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "Updated"
+msgstr "آخر تحديث"
+
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "Downloads"
+msgstr "التنزيلات"
+
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "Rating"
+msgstr "التقييم"
+
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "CATEGORIES"
+msgstr "التصنيفات"
+
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "LICENSE & ATTRIBUTION"
+msgstr "الترخيص والإسناد"
+
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "Repository / Homepage"
+msgstr "المستودع / الصفحة الرئيسية"
+
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "Repository"
+msgstr "المستودع"
+
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "Extension enabled."
+msgstr "تم تفعيل الإضافة."
+
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "Extension disabled."
+msgstr "تم تعطيل الإضافة."
+
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "Solids & Polyhedra"
+msgstr "المجسمات ومتعددات السطوح"
+
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "Math & Surfaces"
+msgstr "الرياضيات والسطوح"
+
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "Vectors & Coords"
+msgstr "المتجهات والإحداثيات"
+
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "Mechanics"
+msgstr "الميكانيكا"
+
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "Electromagnetism"
+msgstr "الكهرومغناطيسية"
+
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "Optics & Waves"
+msgstr "البصريات والموجات"
+
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "Atomic & Crystals"
+msgstr "الذرية والبلورات"
+
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "Custom 3D Model"
+msgstr "نموذج ثلاثي الأبعاد مخصص"
+
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "← Shapes"
+msgstr "← الأشكال"
+
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "Back to 3D Shapes Library"
+msgstr "العودة إلى مكتبة الأشكال ثلاثية الأبعاد"
+
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "Drag 3D shape on board to rotate 360° • Scroll to zoom"
+msgstr "اسحب المجسّم فوق السبورة للتدوير 360° • العجلة للتكبير"
+
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "Stamp 2D Image"
+msgstr "لصق كصورة 2D"
+
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "Freeze a high-DPI transparent 2D image onto the page to draw over and export to PDF"
+msgstr "التقاط صورة شفّافة عالية الدقّة وإلصاقها على الصفحة للكتابة فوقها وتصديرها إلى PDF"
+
+#: src/core/gui/ExtensionShapesDrawer.cpp
+msgid "⚙ Active 3D Shape Settings →"
+msgstr "⚙ إعدادات الشكل ثلاثي الأبعاد النشط ←"
+
+#: src/core/gui/ExtensionShapesDrawer.cpp
+msgid "Active 3D Shape Settings"
+msgstr "إعدادات الشكل ثلاثي الأبعاد النشط"
+
+#: src/core/gui/ExtensionShapesDrawer.cpp
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "Detach Window"
+msgstr "فصل النافذة"
+
+#: src/core/gui/ExtensionShapesDrawer.cpp
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "Dock to Left Sidebar"
+msgstr "إرساء في الشريط الجانبي"
+
+#: src/core/gui/ExtensionShapesDrawer.cpp
+msgid "3D Physics & Math"
+msgstr "الفيزياء والرياضيات ثلاثية الأبعاد"
+
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "Thermo & Fluids"
+msgstr "الحرارية والمائعة"
+
+#: src/core/gui/sidebar/ExtensionDetailsDialog.cpp
+msgid "Relativity & Nuclear"
+msgstr "النسبية والنووية"
+
+#: src/core/gui/FloatingSelectionBar.cpp
+msgid "Edit in 3D"
+msgstr "تعديل 3D"
+
+#: src/core/gui/FloatingSelectionBar.cpp
+msgid "Edit this 3D object interactively"
+msgstr "تعديل هذا المجسم ثلاثي الأبعاد تفاعلياً"
+
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "Show Frame"
+msgstr "إظهار الإطار"
+
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "Target"
+msgstr "الهدف"
+
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "Stamp to Board"
+msgstr "لصق على السبورة"
+
+#: src/core/gui/Floating3DInspectorPanel.cpp
+msgid "PARAMETERS"
+msgstr "المعاملات"
+
+

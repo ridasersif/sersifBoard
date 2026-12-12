@@ -13,9 +13,14 @@
 #include "control/actions/ActionDatabase.h"             // for ActionDatabase
 #include "control/jobs/SersifScheduler.h"              // for SersifScheduler
 #include "control/layer/LayerController.h"              // for LayerController
-#include "control/settings/Settings.h"                  // for Settings
+#include "control/settings/Settings.h"
+#include "extensions/CommandPaletteDialog.h"
+#include "extensions/SersifExtensionService.h"                  // for Settings
 #include "control/settings/SettingsEnums.h"             // for SCROLLBAR_HIDE_HO...
 #include "control/zoom/ZoomControl.h"                   // for ZoomControl
+#include "gui/ExtensionShapesDrawer.h"                 // for ExtensionShapesDrawer
+#include "gui/Floating3DInspectorPanel.h"              // for Floating3DInspectorPanel
+#include "gui/Floating3DOverlayController.h"            // for Floating3DOverlayController
 #include "gui/FloatingSelectionBar.h"                     // for FloatingSelectionBar
 #include "gui/FloatingToolbox.h"                        // for FloatingToolbox
 #include "gui/GladeGui.h"                               // for GladeGui
@@ -115,6 +120,9 @@ MainWindow::MainWindow(GladeSearchpath* gladeSearchPath, Control* control, GtkAp
                     g_debug("Window moved to monitor \"%s\"", monitorName);
                     win->setDPI();
                 }
+                if (win && win->floating3DOverlay) {
+                    win->floating3DOverlay->syncGeometry();
+                }
                 return false;
             }),
             this);
@@ -122,6 +130,21 @@ MainWindow::MainWindow(GladeSearchpath* gladeSearchPath, Control* control, GtkAp
     // "watch over" all key events
     auto keyPropagate = +[](GtkWidget* w, GdkEvent* e, gpointer selfPtr) -> gboolean {
         auto* mw = static_cast<MainWindow*>(selfPtr);
+        if (mw && e && e->type == GDK_KEY_PRESS) {
+            const guint mods = e->key.state & gtk_accelerator_get_default_mod_mask();
+            const bool ctrlShift = ((mods & GDK_CONTROL_MASK) != 0) && ((mods & GDK_SHIFT_MASK) != 0) &&
+                                   ((mods & GDK_MOD1_MASK) == 0);
+            if (ctrlShift && (e->key.keyval == GDK_KEY_P || e->key.keyval == GDK_KEY_p)) {
+                srb::ext::CommandPaletteDialog::show(GTK_WINDOW(mw->window), mw->control);
+                return TRUE;
+            }
+            if (ctrlShift && (e->key.keyval == GDK_KEY_X || e->key.keyval == GDK_KEY_x)) {
+                if (mw->control && mw->control->getSidebar()) {
+                    mw->control->getSidebar()->showExtensionsSidebar();
+                    return TRUE;
+                }
+            }
+        }
         if (mw && mw->newBoardHub && mw->newBoardHub->isVisible()) {
             if (e && e->type == GDK_KEY_PRESS && e->key.keyval == GDK_KEY_Escape) {
                 mw->newBoardHub->hide();
@@ -133,6 +156,10 @@ MainWindow::MainWindow(GladeSearchpath* gladeSearchPath, Control* control, GtkAp
                     return TRUE;
                 }
             }
+        }
+        if (mw && mw->isExtensionDetailsOpen() && e && e->type == GDK_KEY_PRESS && e->key.keyval == GDK_KEY_Escape) {
+            mw->closeExtensionDetails();
+            return TRUE;
         }
         return gtk_window_propagate_key_event(GTK_WINDOW(w), (GdkEventKey*)(e));
     };
@@ -190,6 +217,15 @@ void MainWindow::populate(GladeSearchpath* gladeSearchPath) {
 GMenuModel* MainWindow::getMenuModel() const { return menubar->getModel(); }
 
 MainWindow::~MainWindow() {
+    this->mainAlive->store(false);
+    if (this->control && this->control->getExtensionService()) {
+        this->control->getExtensionService()->setOverlayLaunchCallback(nullptr);
+        this->control->getExtensionService()->setShapesDrawerToggleCallback(nullptr);
+    }
+    this->extensionShapesDrawer.reset();
+    this->floating3DInspector.reset();
+    this->extensionDetailsPage.reset();
+    this->floating3DOverlay.reset();
     this->newBoardHub.reset();
     this->floatingSelectionBar.reset();
     if (this->pdfPanedResizeTimerId != 0) {
@@ -750,6 +786,9 @@ void MainWindow::setSidebarVisible(bool visible) {
 
     if (this->control && this->control->getSidebar()) {
         this->control->getSidebar()->onSidebarVisibilityChanged(this->sidebarVisible);
+    }
+    if (this->sidebarVisible && this->extensionShapesDrawer) {
+        this->extensionShapesDrawer->onMainSidebarShown();
     }
 }
 
@@ -1398,6 +1437,9 @@ void MainWindow::initSersifStudioChrome() {
                              const bool isFs = (ev->new_window_state & GDK_WINDOW_STATE_FULLSCREEN) != 0;
                              gtk_widget_set_visible(mw->sersifFsDock, isFs ? TRUE : FALSE);
                          }
+                         if (mw && mw->floating3DOverlay) {
+                             mw->floating3DOverlay->onMainWindowStateChanged(ev->new_window_state);
+                         }
                          return FALSE;
                      }),
                      this);
@@ -1476,10 +1518,16 @@ void MainWindow::initSersifStudioChrome() {
         }
     }
 
-    // Wrap main canvas in GtkOverlay (#sersifCanvasOverlay) for region capture tool (without drawer arrow button)
+    // Wrap main canvas in GtkOverlay (#sersifCanvasOverlay) inside horizontal workspace row
+    // [ ExtensionShapesDrawer | sersifCanvasOverlay | Floating3DInspectorPanel ]
     if (this->winBoard && this->mainContentWidget) {
         if (GtkWidget* boxParent = gtk_widget_get_parent(this->winBoard);
             boxParent && !GTK_IS_OVERLAY(boxParent)) {
+            GtkWidget* workspaceRow = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0);
+            gtk_widget_set_name(workspaceRow, "sersifBoardWorkspaceRow");
+            gtk_widget_set_hexpand(workspaceRow, TRUE);
+            gtk_widget_set_vexpand(workspaceRow, TRUE);
+
             GtkWidget* overlay = gtk_overlay_new();
             gtk_widget_set_name(overlay, "sersifCanvasOverlay");
             gtk_widget_set_hexpand(overlay, TRUE);
@@ -1490,11 +1538,14 @@ void MainWindow::initSersifStudioChrome() {
             gtk_container_add(GTK_CONTAINER(overlay), this->winBoard);
             g_object_unref(this->winBoard);
 
-            gtk_box_pack_start(GTK_BOX(boxParent), overlay, TRUE, TRUE, 0);
-            gtk_widget_show_all(overlay);
+            gtk_box_pack_start(GTK_BOX(workspaceRow), overlay, TRUE, TRUE, 0);
+            gtk_widget_show_all(workspaceRow);
+            gtk_box_pack_start(GTK_BOX(boxParent), workspaceRow, TRUE, TRUE, 0);
             this->sersifCanvasOverlay = overlay;
+            this->sersifBoardWorkspaceRow = workspaceRow;
         } else if (boxParent && GTK_IS_OVERLAY(boxParent)) {
             this->sersifCanvasOverlay = boxParent;
+            this->sersifBoardWorkspaceRow = gtk_widget_get_parent(boxParent);
         }
     }
 
@@ -1502,15 +1553,117 @@ void MainWindow::initSersifStudioChrome() {
         this->floatingSelectionBar = std::make_unique<FloatingSelectionBar>(
                 this, GTK_OVERLAY(this->sersifCanvasOverlay), this->boardView.get());
     }
+    if (this->sersifCanvasOverlay && !this->extensionDetailsPage) {
+        this->extensionDetailsPage =
+                std::make_unique<ExtensionDetailsDialog>(GTK_OVERLAY(this->sersifCanvasOverlay), this->control);
+    }
     if (this->sersifCanvasOverlay && !this->newBoardHub) {
         this->newBoardHub =
                 std::make_unique<NewBoardHub>(this, GTK_OVERLAY(this->sersifCanvasOverlay), this->control);
+    }
+    if (this->sersifCanvasOverlay && !this->floating3DOverlay) {
+        this->floating3DOverlay =
+                std::make_unique<Floating3DOverlayController>(this, this->control, this->sersifCanvasOverlay);
+        if (this->newBoardHub) {
+            this->floating3DOverlay->attachNewBoardHub(this->newBoardHub->getWidget());
+        }
+        if (this->sersifBoardWorkspaceRow && GTK_IS_BOX(this->sersifBoardWorkspaceRow)) {
+            if (!this->floating3DInspector) {
+                this->floating3DInspector = std::make_unique<Floating3DInspectorPanel>(
+                        this, this->control, this->floating3DOverlay.get());
+            }
+            if (!this->extensionShapesDrawer) {
+                this->extensionShapesDrawer = std::make_unique<ExtensionShapesDrawer>(
+                        this, this->control, this->floating3DOverlay.get());
+                gtk_box_pack_start(GTK_BOX(this->sersifBoardWorkspaceRow), this->extensionShapesDrawer->getWidget(),
+                                   FALSE, FALSE, 0);
+                gtk_box_reorder_child(GTK_BOX(this->sersifBoardWorkspaceRow), this->extensionShapesDrawer->getWidget(),
+                                      0);
+            }
+            if (this->extensionShapesDrawer && this->floating3DInspector) {
+                this->extensionShapesDrawer->attachInspectorPanel(this->floating3DInspector.get());
+            }
+        }
+        if (this->control && this->control->getExtensionService()) {
+            auto* extSvc = this->control->getExtensionService();
+            this->lastRenderedExtensionToolIds.clear();
+            for (const auto& t: extSvc->getToolbarToolContributions()) {
+                this->lastRenderedExtensionToolIds.push_back(t.canonicalToolId);
+            }
+            auto aliveToken = this->mainAlive;
+            extSvc->setOverlayLaunchCallback(
+                    [this, aliveToken, ctrl = this->floating3DOverlay.get()](const srb::ext::WebviewLaunchRequest& req,
+                                                                             std::string* err) {
+                        if (aliveToken->load()) {
+                            this->closeExtensionDetails();
+                        }
+                        return ctrl ? ctrl->open(req, err) : false;
+                    });
+            extSvc->setShapesDrawerToggleCallback([this, aliveToken](std::string_view extId) {
+                if (!aliveToken->load() || !this->extensionShapesDrawer) {
+                    return;
+                }
+                this->closeExtensionDetails();
+                this->extensionShapesDrawer->toggleForExtension(extId);
+            });
+            extSvc->addChangeListener([this, aliveToken]() {
+                struct IdleSync {
+                    MainWindow* mw;
+                    std::shared_ptr<std::atomic_bool> alive;
+                };
+                g_idle_add(
+                        +[](gpointer d) -> gboolean {
+                            std::unique_ptr<IdleSync> s(static_cast<IdleSync*>(d));
+                            if (!s->alive || !s->alive->load() || !s->mw) {
+                                return G_SOURCE_REMOVE;
+                            }
+                            auto* svc = s->mw->control ? s->mw->control->getExtensionService() : nullptr;
+                            if (s->mw->floating3DOverlay && s->mw->floating3DOverlay->isOpen()) {
+                                const auto& activeId = s->mw->floating3DOverlay->getActiveExtensionId();
+                                const auto rec = (svc && !activeId.empty()) ? svc->findExtension(activeId) : std::nullopt;
+                                if (!rec || !rec->enabled) {
+                                    s->mw->floating3DOverlay->close();
+                                } else {
+                                    s->mw->floating3DOverlay->syncGeometry();
+                                }
+                            }
+                            if (s->mw->extensionShapesDrawer && s->mw->extensionShapesDrawer->isOpen()) {
+                                const auto& drawerExtId = s->mw->extensionShapesDrawer->getActiveExtensionId();
+                                const auto rec = (svc && !drawerExtId.empty()) ? svc->findExtension(drawerExtId) : std::nullopt;
+                                if (!rec || !rec->enabled) {
+                                    s->mw->extensionShapesDrawer->closeDrawer();
+                                } else {
+                                    s->mw->extensionShapesDrawer->refreshShapes();
+                                }
+                            }
+                            if (s->mw->extensionDetailsPage && s->mw->extensionDetailsPage->isOpen()) {
+                                const std::string detailsExtId = s->mw->extensionDetailsPage->getActiveExtensionId();
+                                const auto rec =
+                                        (svc && !detailsExtId.empty()) ? svc->findExtension(detailsExtId) : std::nullopt;
+                                s->mw->extensionDetailsPage->refreshFromExternalInstalled(rec);
+                            }
+                            if (svc) {
+                                std::vector<std::string> nextToolIds;
+                                for (const auto& t: svc->getToolbarToolContributions()) {
+                                    nextToolIds.push_back(t.canonicalToolId);
+                                }
+                                if (nextToolIds != s->mw->lastRenderedExtensionToolIds) {
+                                    s->mw->lastRenderedExtensionToolIds = std::move(nextToolIds);
+                                    s->mw->reloadToolbars();
+                                }
+                            }
+                            return G_SOURCE_REMOVE;
+                        },
+                        new IdleSync{this, aliveToken});
+            });
+        }
     }
 
     applySersifTheme(this->control->getSettings()->getSersifTheme(), false);
 }
 
 void MainWindow::showNewBoardHub() {
+    this->closeExtensionDetails();
     if (this->newBoardHub) {
         this->newBoardHub->show();
     }
@@ -1519,6 +1672,39 @@ void MainWindow::showNewBoardHub() {
 void MainWindow::hideNewBoardHub() {
     if (this->newBoardHub) {
         this->newBoardHub->hide();
+    }
+}
+
+void MainWindow::openExtensionDetails(ExtensionDetailsContext ctx) {
+    if (this->extensionShapesDrawer && this->extensionShapesDrawer->isOpen()) {
+        this->extensionShapesDrawer->closeDrawer();
+    }
+    this->hideNewBoardHub();
+    if (!this->extensionDetailsPage && this->sersifCanvasOverlay) {
+        this->extensionDetailsPage =
+                std::make_unique<ExtensionDetailsDialog>(GTK_OVERLAY(this->sersifCanvasOverlay), this->control);
+    }
+    if (this->extensionDetailsPage) {
+        this->extensionDetailsPage->open(std::move(ctx));
+    }
+}
+
+void MainWindow::closeExtensionDetails() {
+    if (this->extensionDetailsPage && this->extensionDetailsPage->isOpen()) {
+        this->extensionDetailsPage->close();
+    }
+}
+
+bool MainWindow::isExtensionDetailsOpen() const {
+    return this->extensionDetailsPage && this->extensionDetailsPage->isOpen();
+}
+
+void MainWindow::syncExtensionDetailsIfOpen(std::string_view extId,
+                                            std::optional<srb::ext::InstalledExtensionRecord> installed,
+                                            std::optional<srb::ext::MarketplaceExtensionEntry> catalogEntry) {
+    if (this->extensionDetailsPage && this->extensionDetailsPage->isOpen() &&
+        this->extensionDetailsPage->getActiveExtensionId() == extId) {
+        this->extensionDetailsPage->refreshFromExternalState(std::move(installed), std::move(catalogEntry));
     }
 }
 
@@ -1675,6 +1861,25 @@ void MainWindow::applySersifTheme(const std::string& rawThemeId, bool updateCanv
     applySersifGlobalThemeCss(themeId);
     if (this->floatingSelectionBar) {
         this->floatingSelectionBar->updateTheme(pal.isLight);
+    }
+    if (this->extensionShapesDrawer) {
+        this->extensionShapesDrawer->updateTheme(pal.isLight);
+    }
+    if (this->floating3DInspector) {
+        this->floating3DInspector->updateTheme(pal.isLight);
+    }
+    if (this->extensionDetailsPage) {
+        this->extensionDetailsPage->updateTheme();
+    }
+    if (this->floating3DOverlay) {
+        srb::webview::WebViewThemeVars tv;
+        tv.bg = pal.bg;
+        tv.surface = pal.surface;
+        tv.text = pal.text;
+        tv.accent = pal.accent;
+        tv.border = pal.border;
+        tv.isLight = pal.isLight;
+        this->floating3DOverlay->updateTheme(tv);
     }
 }
 
@@ -2319,7 +2524,101 @@ void MainWindow::applySersifGlobalThemeCss(const std::string& rawThemeId) {
     css += std::string("dialog scrollbar slider, window#sersifSettingsModal scrollbar slider, window#sersifPageConfigModal scrollbar slider { background-color: ") +
            p.border + "; border-radius: 999px; }\n";
 
-    // 11. Update Notification Banner
+    // 11. Update Notification Banner & Extensions Marketplace / Command Palette
+    const char* rowActiveBg = p.isLight ? p.activeToolBg : p.hoverBg;
+    const char* starGold = p.isLight ? "#D97706" : "#FBBF24";
+    const char* okFg = p.isLight ? "#047857" : "#34D399";
+    const char* okBg = p.isLight ? "#D1FAE5" : "rgba(16, 185, 129, 0.18)";
+    css += std::string("#sersifExtensionsSidebar .sersif-ext-sidebar-title { font-weight: 700; font-size: 13px; color: ") +
+           p.text + "; }\n";
+    css += std::string("#sersifExtensionsSidebar .sersif-ext-group-hdr { background: transparent; background-image: none; border: none; border-bottom: 1px solid ") +
+           p.border + "; border-radius: 0; padding: 4px 4px; color: " + p.mutedText +
+           "; font-size: 10.5px; font-weight: 700; }\n";
+    css += std::string("#sersifExtensionsSidebar .sersif-ext-group-hdr:hover { color: ") + p.text + "; }\n";
+    css += std::string("#sersifExtensionsSidebar .sersif-ext-card { background-color: ") + p.surfaceAlt +
+           "; border: 1px solid " + p.border + "; border-radius: 8px; padding: 10px; }\n";
+    css += std::string("#sersifExtensionsSidebar .sersif-ext-row { background-color: transparent; border-radius: 6px; border-left: 3px solid transparent; border-right: 3px solid transparent; padding: 6px 8px; min-height: 64px; }\n");
+    css += std::string("#sersifExtensionsSidebar .sersif-ext-row:hover { background-color: ") + p.hoverBg + "; }\n";
+    css += std::string("#sersifExtensionsSidebar .sersif-ext-row-active { background-color: ") + rowActiveBg +
+           "; border-left: 3px solid " + p.accent + "; }\n";
+    css += std::string("#sersifExtensionsSidebar .sersif-ext-row-active:dir(rtl) { border-left: 3px solid transparent; border-right: 3px solid ") +
+           p.accent + "; }\n";
+    css += std::string("#sersifExtensionsSidebar .sersif-ext-row-title { font-weight: 600; font-size: 12.5px; color: ") +
+           p.text + "; }\n";
+    css += std::string("#sersifExtensionsSidebar .sersif-ext-row-summary { font-size: 11.5px; color: ") + p.mutedText +
+           "; }\n";
+    css += std::string("#sersifExtensionsSidebar .sersif-ext-row-metric { font-size: 10.5px; color: ") + p.mutedText +
+           "; font-weight: 600; }\n";
+    css += std::string("#sersifExtensionsSidebar .sersif-ext-row-star { font-size: 10.5px; color: ") + starGold +
+           "; font-weight: 700; }\n";
+    css += std::string("#sersifExtensionsSidebar .sersif-ext-row-verified { font-size: 11px; color: ") + okFg +
+           "; font-weight: 700; }\n";
+    css += std::string("#sersifExtensionsSidebar .sersif-ext-row-pub { font-size: 11px; color: ") + p.mutedText +
+           "; }\n";
+    css += std::string("#sersifExtensionsSidebar .sersif-ext-row-status { background-color: ") + okBg + "; color: " +
+           okFg + "; border-radius: 999px; padding: 0px 6px; font-size: 10px; font-weight: 600; }\n";
+    css += std::string("#sersifExtensionsSidebar .sersif-ext-row-status-off { background-color: ") + p.pillWell +
+           "; color: " + p.mutedText + "; border: 1px solid " + p.border +
+           "; border-radius: 999px; padding: 0px 6px; font-size: 10px; }\n";
+    css += std::string("#sersifExtensionsSidebar .sersif-ext-row-btn { background-color: ") + p.surface +
+           "; background-image: none; border: 1px solid " + p.border + "; color: " + p.text +
+           "; border-radius: 5px; padding: 1px 7px; min-height: 20px; font-size: 10.5px; font-weight: 600; }\n";
+    css += std::string("#sersifExtensionsSidebar .sersif-ext-row-btn:hover { background-color: ") + p.hoverBg +
+           "; border-color: " + p.accent + "; }\n";
+    css += std::string("#sersifExtensionsSidebar .sersif-ext-row-btn-primary { background-color: ") + p.accent +
+           "; background-image: none; border: 1px solid " + p.accent + "; color: " + p.accentText +
+           "; border-radius: 5px; padding: 1px 8px; min-height: 20px; font-size: 10.5px; font-weight: 700; }\n";
+    css += std::string("#sersifExtensionsSidebar .sersif-ext-row-btn-primary:hover { background-color: ") +
+           p.accentHover + "; }\n";
+    css += std::string("#sersifExtensionsSidebar .sersif-ext-row-btn-danger { background: transparent; background-image: none; border: 1px solid transparent; color: ") +
+           p.mutedText + "; border-radius: 5px; padding: 1px 4px; min-height: 20px; }\n";
+    css += "#sersifExtensionsSidebar .sersif-ext-row-btn-danger:hover { background-color: rgba(239, 68, 68, 0.16); color: #ef4444; }\n";
+    css += std::string("#sersifExtensionsSidebar .sersif-ext-card-title { font-weight: 600; font-size: 12.5px; color: ") +
+           p.text + "; }\n";
+    css += std::string(".sersif-ext-badge { background-color: ") + p.pillWell + "; color: " + p.mutedText +
+           "; border: 1px solid " + p.border + "; border-radius: 999px; padding: 1px 7px; font-size: 10.5px; }\n";
+    css += std::string(".sersif-ext-badge-ok { background-color: ") + p.activeToolBg + "; color: " + p.accent +
+           "; border: 1px solid " + p.activeToolBorder + "; border-radius: 999px; padding: 1px 7px; font-size: 10.5px; font-weight: 600; }\n";
+    css += std::string("#sersifExtensionsSidebar .sersif-ext-hdr-btn, #sersifExtensionsSidebar .sersif-ext-filter-pill { "
+                       "background-color: ") +
+           p.surfaceAlt + "; background-image: none; border: 1px solid " + p.border + "; color: " + p.text +
+           "; border-radius: 6px; padding: 3px 8px; font-size: 11px; }\n";
+    css += std::string("#sersifExtensionsSidebar .sersif-ext-filter-pill:checked { background-color: ") +
+           p.activeToolBg + "; border-color: " + p.activeToolBorder + "; color: " + p.text + "; font-weight: 600; }\n";
+    css += std::string("#sersifExtensionDetailsPage { background-color: ") + p.bg + "; color: " + p.text + "; }\n";
+    css += std::string("#sersifExtensionDetailsPage .sersif-ext-dlg-tabbar { background-color: ") + p.surfaceAlt +
+           "; border-bottom: 1px solid " + p.border + "; }\n";
+    css += std::string("#sersifExtensionDetailsPage .sersif-ext-dlg-tabbar-pill { background-color: ") + p.headerBg +
+           "; border-top: 2px solid " + p.accent + "; border-left: 1px solid " + p.border + "; border-right: 1px solid " +
+           p.border + "; }\n";
+    css += std::string("#sersifExtensionDetailsPage .sersif-ext-dlg-tabbar-title { color: ") + p.text + "; }\n";
+    css += std::string("#sersifExtensionDetailsPage .sersif-ext-dlg-header { background-color: ") + p.headerBg +
+           "; border-bottom: 1px solid " + p.border + "; }\n";
+    css += std::string("#sersifExtensionDetailsPage .sersif-ext-dlg-title, #sersifExtensionDetailsPage .sersif-ext-dlg-publisher, #sersifExtensionDetailsPage .sersif-ext-dlg-kv-val, #sersifExtensionDetailsPage .sersif-ext-dlg-markdown { color: ") +
+           p.text + "; }\n";
+    css += std::string("#sersifExtensionDetailsPage .sersif-ext-dlg-summary, #sersifExtensionDetailsPage .sersif-ext-dlg-muted, #sersifExtensionDetailsPage .sersif-ext-dlg-downloads, #sersifExtensionDetailsPage .sersif-ext-dlg-section-title, #sersifExtensionDetailsPage .sersif-ext-dlg-kv-key { color: ") +
+           p.mutedText + "; }\n";
+    css += std::string("#sersifExtensionDetailsPage .sersif-ext-dlg-tabs { background-color: ") + p.headerBg +
+           "; border-bottom: 1px solid " + p.border + "; }\n";
+    css += std::string("#sersifExtensionDetailsPage .sersif-ext-dlg-tabs button { color: ") + p.mutedText + "; }\n";
+    css += std::string("#sersifExtensionDetailsPage .sersif-ext-dlg-tabs button:checked { color: ") + p.text +
+           "; border-bottom: 2px solid " + p.accent + "; }\n";
+    css += std::string("#sersifExtensionDetailsPage .sersif-ext-dlg-sidebar { background-color: ") + p.surfaceAlt +
+           "; border-left: 1px solid " + p.border + "; }\n";
+    css += std::string("#sersifExtensionDetailsPage .sersif-ext-dlg-sidebar:dir(rtl) { border-left: none; border-right: 1px solid ") +
+           p.border + "; }\n";
+    css += std::string("#sersifExtensionDetailsPage .sersif-ext-dlg-feature-card { background-color: ") + p.surface +
+           "; border: 1px solid " + p.border + "; }\n";
+    css += std::string("#sersifExtensionDetailsPage .sersif-ext-dlg-btn { background-color: ") + p.surface +
+           "; border: 1px solid " + p.border + "; color: " + p.text + "; }\n";
+    css += std::string("#sersifExtensionDetailsPage .sersif-ext-dlg-btn-primary { background-color: ") + p.accent +
+           "; border: 1px solid " + p.accent + "; color: " + p.accentText + "; }\n";
+    css += std::string("window#sersifCommandPalette { background-color: ") + p.surface + "; border: 1px solid " +
+           p.accent + "; border-radius: 10px; color: " + p.text + "; }\n";
+    css += std::string("window#sersifCommandPalette list { background-color: ") + p.surfaceAlt + "; color: " + p.text +
+           "; border-radius: 6px; }\n";
+    css += std::string("window#sersifCommandPalette list row:selected { background-color: ") + p.menuHoverBg +
+           "; color: " + p.menuHoverText + "; }\n";
     css += std::string("#sersifUpdateBanner, infobar.sersif-update-banner, infobar.sersif-update-banner > box { "
                        "background-color: ") +
            p.surfaceAlt + "; background-image: none; border-bottom: 1px solid " + p.border + "; color: " + p.text +
