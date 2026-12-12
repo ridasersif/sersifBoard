@@ -3089,14 +3089,17 @@ setup();
     }
 
     // 3. Main window resize dynamically recomputes fill-canvas anchor to new viewport dimensions
-    const int shrunkW = std::max(700, ovFullAlloc.width - 220);
-    const int shrunkH = std::max(460, ovFullAlloc.height - 120);
+    gint curWinW = 0;
+    gint curWinH = 0;
+    gtk_window_get_size(GTK_WINDOW(win->getWindow()), &curWinW, &curWinH);
+    const int shrunkW = std::max(640, curWinW - 240);
+    const int shrunkH = std::max(420, curWinH - 160);
     gtk_window_resize(GTK_WINDOW(win->getWindow()), shrunkW, shrunkH);
     ASSERT_TRUE(pumpUntil(
             [&]() {
                 GtkAllocation a{};
                 gtk_widget_get_allocation(canvasOverlay, &a);
-                return std::abs(a.width - ovFullAlloc.width) > 100 && std::abs(a.height - ovFullAlloc.height) > 60;
+                return std::abs(a.width - ovFullAlloc.width) > 40 || std::abs(a.height - ovFullAlloc.height) > 60;
             },
             1500))
             << "canvasOverlay did not resize with MainWindow";

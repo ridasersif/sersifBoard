@@ -7,6 +7,8 @@
 #include <iomanip>
 #include <sstream>
 
+#include <glib.h>
+
 namespace srb::json {
 
 namespace {
@@ -229,10 +231,10 @@ private:
                 return JsonValue(intVal);
             }
         }
-        // Fallback to double (handles huge integers or floats)
+        // Fallback to locale-independent ASCII double (handles huge integers or floats under any LC_NUMERIC)
         std::string tmp(token);
         char* endPtr = nullptr;
-        const double dVal = std::strtod(tmp.c_str(), &endPtr);
+        const double dVal = g_ascii_strtod(tmp.c_str(), &endPtr);
         if (endPtr != tmp.c_str() + tmp.size() || !std::isfinite(dVal)) {
             error = "Number out of range";
             return std::nullopt;
@@ -402,8 +404,8 @@ void dumpValue(const JsonValue& val, int indent, int level, std::string& out) {
             if (!std::isfinite(d)) {
                 out += "null";
             } else {
-                char buf[64];
-                std::snprintf(buf, sizeof(buf), "%.17g", d);
+                char buf[G_ASCII_DTOSTR_BUF_SIZE];
+                g_ascii_formatd(buf, sizeof(buf), "%.17g", d);
                 out += buf;
             }
             break;
