@@ -1,6 +1,6 @@
 # macOS Build (`.app`) — Sersif Board
 
-**Copyright © 2026 Rida Sersif — Developed by Rida Sersif in 2026 (Sersif Académie, GNU GPLv2+)**
+**Copyright © 2026 Rida Sersif — Developed by Rida Sersif in 2026 (Sersif Académie)**
 
 This file describes how to build and run **Sersif Board** and package it into a macOS `.app` bundle.
 

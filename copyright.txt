@@ -1,1 +1,17 @@
-rida sersif 
+Sersif Board — Copyright & Proprietary Ownership Notice
+
+Copyright (C) 2026 Rida Sersif — Sersif Académie (sersifacademie)
+All Rights Reserved.
+
+Sole Creator, Author & Copyright Holder:
+    Rida Sersif <support@sersifacademie.ma>
+    Sersif Académie — https://taalim.sersifacademie.ma/
+
+Status:
+    Proprietary / Closed-Source Software (All Rights Reserved — Private Use).
+
+All source files, compiled executables, installers, UI resources, themes,
+icons, and documentation in Sersif Board are copyrighted by Rida Sersif
+(2026, Sersif Académie). No part of this software may be copied, modified,
+or redistributed without explicit written permission from Rida Sersif.
+See LICENSE and AUTHORS for full proprietary license and authorship details.

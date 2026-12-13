@@ -4,7 +4,7 @@
  * Element used to mark the document as changed, so it is changed after restore.
  * Without this, it's unchanged and does not ask for save
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 
 #pragma once

@@ -1,23 +1,29 @@
+/*
+ * Sersif Board
+ *
+ * The about dialog
+ *
+ * Copyright (C) 2026 Rida Sersif
+ */
+
 #include "AboutDialog.h"
 
 #include <gtk/gtk.h>
 
 #include "gui/Builder.h"
+#include "gui/GladeSearchpath.h"
 #include "util/PlaceholderString.h"  // for PlaceholderString
+#include "util/StringUtils.h"        // for char_cast
 #include "util/gtk4_helper.h"        // for gtk_box_append
 #include "util/i18n.h"               // for _
 
 #include "config-git.h"  // for GIT_COMMIT_ID
 #include "config.h"      // for PROJECT_VERSION
 
-class GladeSearchpath;
-
 constexpr auto UI_FILE = "about.glade";
 constexpr auto UI_DIALOG_NAME = "aboutDialog";
 constexpr auto GIT_REPO = "https://github.com/ridasersif/sersifBoard";
 constexpr auto WEBSITE = "https://ridasersif.github.io/sersifBoard/";
-constexpr auto AUTHORS_LINK = "https://github.com/ridasersif/sersifBoard/blob/main/AUTHORS";
-constexpr auto LICENCE_LINK = "https://github.com/ridasersif/sersifBoard/blob/main/LICENSE";
 
 static GtkWindow* constructWindow(GladeSearchpath* gladeSearchPath) {
     Builder builder(gladeSearchPath, UI_FILE);
@@ -57,10 +63,20 @@ static GtkWindow* constructWindow(GladeSearchpath* gladeSearchPath) {
 
     gtk_box_append(GTK_BOX(builder.get("vboxRepo")), gtk_link_button_new(GIT_REPO));
     gtk_box_append(GTK_BOX(builder.get("vboxWebsite")), gtk_link_button_new(WEBSITE));
-    gtk_box_append(GTK_BOX(builder.get("vboxCommunity")),
-                   gtk_link_button_new_with_label(AUTHORS_LINK, _("See the full list of contributors")));
-    gtk_box_append(GTK_BOX(builder.get("vboxLicense")),
-                   gtk_link_button_new_with_label(LICENCE_LINK, _("GNU GPLv2 or later")));
+
+    if (gladeSearchPath) {
+        if (auto avatarPath = gladeSearchPath->findFile("pixmaps", "rida-sersif-avatar.png"); !avatarPath.empty()) {
+            GError* err = nullptr;
+            if (GdkPixbuf* avatar = gdk_pixbuf_new_from_file_at_scale(char_cast(avatarPath.u8string().c_str()), 116, 116,
+                                                                     TRUE, &err)) {
+                gtk_image_set_from_pixbuf(GTK_IMAGE(builder.get("imgCreatorAvatar")), avatar);
+                g_object_unref(avatar);
+            }
+            if (err) {
+                g_error_free(err);
+            }
+        }
+    }
 
     g_signal_connect_swapped(GTK_BUTTON(builder.get("closebutton")), "clicked", G_CALLBACK(gtk_window_close), window);
 

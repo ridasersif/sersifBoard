@@ -3,7 +3,7 @@
  *
  * Compat. layer for mapping old plugin action triggers to new actions
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 
 #pragma once

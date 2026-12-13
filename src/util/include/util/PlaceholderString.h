@@ -3,10 +3,10 @@
  *
  * Internationalization module
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 
-// Todo(fabian): replace with cpp20 format library or https://github.com/fmtlib/fmt which are the same
+// Todo: replace with cpp20 format library or https://github.com/fmtlib/fmt which are the same
 //               also using python like format string syntax
 
 #pragma once

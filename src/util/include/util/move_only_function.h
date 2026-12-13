@@ -3,7 +3,7 @@
  *
  * Rudimentary port of C++23's std::move_only_function
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 #pragma once
 

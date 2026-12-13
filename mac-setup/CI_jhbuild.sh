@@ -5,9 +5,11 @@ set -o pipefail
 
 ### Step 1: install jhbuild
 
-LOCKFILE="$(dirname "$0")"/jhbuild-version.lock
-MODULEFILE="$(dirname "$0")"/sersifboard.modules
-GTK_OSX_PATCHFILE="$(dirname "$0")"/gtk-osx.patch
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+LOCKFILE="$SCRIPT_DIR/jhbuild-version.lock"
+MODULEFILE="$SCRIPT_DIR/sersifboard.modules"
+GTK_OSX_PATCHFILE="$SCRIPT_DIR/gtk-osx.patch"
+PACKAGE_SCRIPT="$SCRIPT_DIR/package-macos-deps.py"
 GTK_MODULES="meta-gtk-osx-gtk3 gtksourceview3"
 
 get_lockfile_entry() {
@@ -41,8 +43,6 @@ download_jhbuild_sources() {
     JHBUILD_BRANCH=$(sed -e '/^JHBUILD_RELEASE_VERSION=/!d' -e 's/^[^=]*=//' -e 's/^\"\([^\"]*\)\"$/\1/' ~/gtk-osx-custom/gtk-osx-setup.sh)
     echo "Cloning jhbuild version $JHBUILD_BRANCH"
     git clone --depth 1 -b $JHBUILD_BRANCH https://gitlab.gnome.org/GNOME/jhbuild.git "$HOME/Source/jhbuild"
-
-    shallow_clone_into_commit "https://github.com/xournalpp/xournalpp-pipeline-dependencies" "xournalpp-pipeline-dependencies" ~/xournalpp-pipeline-dependencies
 }
 
 echo "::group::Download jhbuild sources"
@@ -91,9 +91,8 @@ module_cmakeargs['freetype'] = ' -DFT_DISABLE_BROTLI=TRUE '
 # portaudio may fail with parallel build, so disable parallel building.
 module_makeargs['portaudio'] = ' -j1 '
 
-# Uncomment when ftp.gnu.org is out...
-# repos['ftp.gnu.org'] = 'https://ftpmirror.gnu.org/gnu/'
-repos['ftp.gnu.org'] = 'https://raw.githubusercontent.com/xournalpp/xournalpp-pipeline-dependencies/refs/heads/gnu.org.source.mirror/gnu-sources/ftp.gnu.org/gnu/'
+# Use official GNU HTTPS mirror redirector
+repos['ftp.gnu.org'] = 'https://ftpmirror.gnu.org/gnu/'
 
 ### END
 EOF
@@ -161,7 +160,7 @@ echo "::endgroup::"
 ### Step 6: build binary blob
 
 build_binary_blob() {
-    jhbuild run python3 ~/xournalpp-pipeline-dependencies/gtk/package-gtk-bin.py -o xournalpp-binary-blob.tar.gz
+    jhbuild run python3 "$PACKAGE_SCRIPT" -o sersifboard-macos-deps.tar.gz
 }
 echo "::group::Build blob"
 build_binary_blob

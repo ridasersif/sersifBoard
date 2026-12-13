@@ -3,7 +3,7 @@
  *
  * This file is part of the Sersif Board UnitTests
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 
 #include "gui/GladeSearchpath.h"

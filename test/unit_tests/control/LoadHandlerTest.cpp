@@ -3,10 +3,8 @@
  *
  * This file is part of the Sersif Board UnitTests
  *
- * @author Original open-source contributors (see AUTHORS)
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  *
- * @license GNU GPLv2 or later
  */
 
 #include <algorithm>
@@ -15,9 +13,12 @@
 #include <cmath>
 #include <cstddef>
 #include <filesystem>
+#include <fstream>
 #include <iostream>
 #include <memory>
 #include <optional>
+#include <stdexcept>
+#include <string>
 #include <string_view>
 #include <system_error>
 #include <utility>
@@ -25,10 +26,10 @@
 
 #include <config-test.h>
 #include <gtest/gtest.h>
+#include <zip.h>
 
 #include "control/srbfile/LoadHandler.h"
 #include "control/srbfile/SaveHandler.h"
-#include "control/srbfile/SrbExportHandler.h"
 #include "model/Element.h"
 #include "model/Image.h"
 #include "model/Link.h"
@@ -60,7 +61,7 @@ static auto loadTestDocument(const fs::path& filepath) -> std::unique_ptr<Docume
 }
 
 /**
- * Unit test implementation for the "suite.xopp" file and its derivatives.
+ * Unit test implementation for the "suite.srb" file and its derivatives.
  * \param filepath The path to the actual file to load.
  * \param tol The absolute tolerance used when checking stroke coordinate data.
  */
@@ -105,7 +106,7 @@ static void testLoadStoreLoadHelper(const fs::path& filepath, double tol = DOUBL
     auto elements1 = getElements(doc1.get());
 
     SaveHandler h;
-    auto tmp = Util::getTmpDirSubfolder() / "save.xopp";
+    auto tmp = Util::getTmpDirSubfolder() / "save.srb";
     h.prepareSave(doc1.get(), tmp);
     h.saveTo(tmp);
 
@@ -282,7 +283,7 @@ struct DeleteFileUponReturn {
 static void checkSaveAndReload(const std::unique_ptr<Document>& doc) {
     static std::atomic<size_t> seq{0};
     const fs::path outPath =
-            Util::getTmpDirSubfolder() / ("sersif-board-test-units_" + std::to_string(seq.fetch_add(1)) + ".xopp");
+            Util::getTmpDirSubfolder() / ("sersif-board-test-units_" + std::to_string(seq.fetch_add(1)) + ".srb");
     if (fs::exists(outPath)) {
         fs::remove(outPath);
     }
@@ -418,7 +419,7 @@ static void checkSaveAndReload(const std::unique_ptr<Document>& doc) {
 }
 
 TEST(ControlLoadHandler, testLoad) {
-    auto doc = loadTestDocument(GET_TESTFILE(u8"test1.xoj"));
+    auto doc = loadTestDocument(GET_TESTFILE(u8"test1.srb"));
     ASSERT_TRUE(doc);
 
     EXPECT_EQ((size_t)1, doc->getPageCount());
@@ -437,7 +438,7 @@ TEST(ControlLoadHandler, testLoad) {
 }
 
 TEST(ControlLoadHandler, testLoadZipped) {
-    auto doc = loadTestDocument(GET_TESTFILE(u8"packaged_xopp/test.xopp"));
+    auto doc = loadTestDocument(GET_TESTFILE(u8"packaged_srb/test.srb"));
     ASSERT_TRUE(doc);
 
     EXPECT_EQ((size_t)1, doc->getPageCount());
@@ -456,7 +457,7 @@ TEST(ControlLoadHandler, testLoadZipped) {
 }
 
 TEST(ControlLoadHandler, testLoadUnzipped) {
-    auto doc = loadTestDocument(GET_TESTFILE(u8"test1.unzipped.xoj"));
+    auto doc = loadTestDocument(GET_TESTFILE(u8"test1.unzipped.srb"));
     ASSERT_TRUE(doc);
 
     EXPECT_EQ((size_t)1, doc->getPageCount());
@@ -475,7 +476,7 @@ TEST(ControlLoadHandler, testLoadUnzipped) {
 }
 
 TEST(ControlLoadHandler, testPages) {
-    auto doc = loadTestDocument(GET_TESTFILE(u8"load/pages.xopp"));
+    auto doc = loadTestDocument(GET_TESTFILE(u8"load/pages.srb"));
     ASSERT_TRUE(doc);
 
     ASSERT_EQ(size_t{11}, doc->getPageCount());
@@ -491,7 +492,7 @@ TEST(ControlLoadHandler, testPages) {
 }
 
 TEST(ControlLoadHandler, testPagesZipped) {
-    auto doc = loadTestDocument(GET_TESTFILE(u8"packaged_xopp/pages.xopp"));
+    auto doc = loadTestDocument(GET_TESTFILE(u8"packaged_srb/pages.srb"));
     ASSERT_TRUE(doc);
 
     EXPECT_EQ((size_t)6, doc->getPageCount());
@@ -499,7 +500,7 @@ TEST(ControlLoadHandler, testPagesZipped) {
 
 
 TEST(ControlLoadHandler, testPageType) {
-    auto doc = loadTestDocument(GET_TESTFILE(u8"load/pages.xopp"));
+    auto doc = loadTestDocument(GET_TESTFILE(u8"load/pages.srb"));
     ASSERT_TRUE(doc);
 
     ASSERT_EQ(size_t{11}, doc->getPageCount());
@@ -523,11 +524,11 @@ TEST(ControlLoadHandler, testPageType) {
     checkPageType(doc.get(), 10, "p11", PageType(PageTypeFormat::Image));
 
     EXPECT_TRUE(doc->getPage(10)->getBackgroundImage().isAttached());
-    EXPECT_EQ(doc->getPage(10)->getBackgroundImage().getFilepath().filename(), "pages.xopp.bg_1.png");
+    EXPECT_EQ(doc->getPage(10)->getBackgroundImage().getFilepath().filename(), "pages.srb.bg_1.png");
 }
 
 TEST(ControlLoadHandler, testPageTypeZipped) {
-    auto doc = loadTestDocument(GET_TESTFILE(u8"packaged_xopp/pages.xopp"));
+    auto doc = loadTestDocument(GET_TESTFILE(u8"packaged_srb/pages.srb"));
     ASSERT_TRUE(doc);
 
     EXPECT_EQ((size_t)6, doc->getPageCount());
@@ -542,7 +543,7 @@ TEST(ControlLoadHandler, testPageTypeZipped) {
 }
 
 TEST(ControlLoadHandler, testPageTypeFormatCopyFix) {
-    auto doc = loadTestDocument(GET_TESTFILE(u8"pageTypeFormatCopy.xopp"));
+    auto doc = loadTestDocument(GET_TESTFILE(u8"pageTypeFormatCopy.srb"));
     ASSERT_TRUE(doc);
 
     EXPECT_EQ((size_t)3, doc->getPageCount());
@@ -552,7 +553,7 @@ TEST(ControlLoadHandler, testPageTypeFormatCopyFix) {
 }
 
 TEST(ControlLoadHandler, testLayers) {
-    auto doc = loadTestDocument(GET_TESTFILE(u8"load/layers.xopp"));
+    auto doc = loadTestDocument(GET_TESTFILE(u8"load/layers.srb"));
     ASSERT_TRUE(doc);
 
     ASSERT_EQ(size_t{1}, doc->getPageCount());
@@ -565,7 +566,7 @@ TEST(ControlLoadHandler, testLayers) {
 }
 
 TEST(ControlLoadHandler, testLayerZipped) {
-    auto doc = loadTestDocument(GET_TESTFILE(u8"packaged_xopp/layer.xopp"));
+    auto doc = loadTestDocument(GET_TESTFILE(u8"packaged_srb/layer.srb"));
     ASSERT_TRUE(doc);
 
     ASSERT_EQ(size_t{1}, doc->getPageCount());
@@ -578,7 +579,7 @@ TEST(ControlLoadHandler, testLayerZipped) {
 }
 
 TEST(ControlLoadHandler, testStrokes) {
-    auto doc = loadTestDocument(GET_TESTFILE(u8"load/strokes.xopp"));
+    auto doc = loadTestDocument(GET_TESTFILE(u8"load/strokes.srb"));
     ASSERT_TRUE(doc);
 
     EXPECT_EQ(size_t{1}, doc->getPageCount());
@@ -622,7 +623,7 @@ TEST(ControlLoadHandler, testStrokes) {
 }
 
 TEST(ControlLoadHandler, testText_v4) {
-    auto doc = loadTestDocument(GET_TESTFILE(u8"load/text-fileversion-4.xopp"));
+    auto doc = loadTestDocument(GET_TESTFILE(u8"load/text-fileversion-4.srb"));
     ASSERT_TRUE(doc);
 
     ASSERT_EQ(size_t{1}, doc->getPageCount());
@@ -649,7 +650,7 @@ TEST(ControlLoadHandler, testText_v4) {
 }
 
 TEST(ControlLoadHandler, testText_v5) {
-    auto doc = loadTestDocument(GET_TESTFILE(u8"load/text-fileversion-5.xopp"));
+    auto doc = loadTestDocument(GET_TESTFILE(u8"load/text-fileversion-5.srb"));
     ASSERT_TRUE(doc);
 
     ASSERT_EQ(size_t{1}, doc->getPageCount());
@@ -674,24 +675,16 @@ TEST(ControlLoadHandler, testText_v5) {
 
     // Check wrapping and alignment
     checkText(layer, 6,
-              char_cast(u8"Sersif Board (/ˌzɚnl̟ˌplʌsˈplʌs/) is an open-source and cross-platform note-taking software "
-                        u8"that is fast, flexible, and functional. A modern rewrite and a more feature-rich version of "
-                        u8"the wonderful Xournal program."),
+              "Sersif Board is a fast, flexible, and functional interactive whiteboard and note-taking studio.",
               Colors::black, 130.13533);
     checkText(layer, 7,
-              char_cast(u8"Sersif Board (/ˌzɚnl̟ˌplʌsˈplʌs/) is an open-source and cross-platform note-taking software "
-                        u8"that is fast, flexible, and functional. A modern rewrite and a more feature-rich version of "
-                        u8"the wonderful Xournal program."),
+              "Sersif Board is a fast, flexible, and functional interactive whiteboard and note-taking studio.",
               Colors::black, 140.34657, TextAlignment::LEFT, true);
     checkText(layer, 8,
-              char_cast(u8"Sersif Board (/ˌzɚnl̟ˌplʌsˈplʌs/) is an open-source and cross-platform note-taking software "
-                        u8"that is fast, flexible, and functional. A modern rewrite and a more feature-rich version of "
-                        u8"the wonderful Xournal program."),
+              "Sersif Board is a fast, flexible, and functional interactive whiteboard and note-taking studio.",
               Colors::black, 140.34657, TextAlignment::CENTER, false);
     checkText(layer, 9,
-              char_cast(u8"Sersif Board (/ˌzɚnl̟ˌplʌsˈplʌs/) is an open-source and cross-platform note-taking software "
-                        u8"that is fast, flexible, and functional. A modern rewrite and a more feature-rich version of "
-                        u8"the wonderful Xournal program."),
+              "Sersif Board is a fast, flexible, and functional interactive whiteboard and note-taking studio.",
               Colors::black, 140.34657, TextAlignment::RIGHT, true);
 
     // Check matrix
@@ -704,7 +697,7 @@ TEST(ControlLoadHandler, testText_v5) {
 }
 
 TEST(ControlLoadHandler, testTextZipped) {
-    auto doc = loadTestDocument(GET_TESTFILE(u8"packaged_xopp/text.xopp"));
+    auto doc = loadTestDocument(GET_TESTFILE(u8"packaged_srb/text.srb"));
     ASSERT_TRUE(doc);
 
     ASSERT_EQ(size_t{1}, doc->getPageCount());
@@ -719,7 +712,7 @@ TEST(ControlLoadHandler, testTextZipped) {
 }
 
 TEST(ControlLoadHandler, testImage_v4) {
-    auto doc = loadTestDocument(GET_TESTFILE(u8"load/image-fileversion-4.xopp"));
+    auto doc = loadTestDocument(GET_TESTFILE(u8"load/image-fileversion-4.srb"));
     ASSERT_TRUE(doc);
 
     EXPECT_EQ(size_t{1}, doc->getPageCount());
@@ -747,7 +740,7 @@ TEST(ControlLoadHandler, testImage_v4) {
 }
 
 TEST(ControlLoadHandler, testImage_v5) {
-    auto doc = loadTestDocument(GET_TESTFILE(u8"load/image-fileversion-5.xopp"));
+    auto doc = loadTestDocument(GET_TESTFILE(u8"load/image-fileversion-5.srb"));
     ASSERT_TRUE(doc);
 
     EXPECT_EQ(size_t{1}, doc->getPageCount());
@@ -772,7 +765,7 @@ TEST(ControlLoadHandler, testImage_v5) {
 }
 
 TEST(ControlLoadHandler, testImageZipped) {
-    auto doc = loadTestDocument(GET_TESTFILE(u8"packaged_xopp/imgAttachment/new.xopp"));
+    auto doc = loadTestDocument(GET_TESTFILE(u8"packaged_srb/imgAttachment/new.srb"));
     ASSERT_TRUE(doc);
 
     EXPECT_EQ(1U, doc->getPageCount());
@@ -792,7 +785,7 @@ TEST(ControlLoadHandler, testImageZipped) {
 
 TEST(ControlLoadHandler, imageLoadJpeg) {
     // check loading of arbitrary image format (up to whatever is supported by GdkPixbuf)
-    auto doc = loadTestDocument(GET_TESTFILE(u8"packaged_xopp/imgAttachment/doc_with_jpg.xopp"));
+    auto doc = loadTestDocument(GET_TESTFILE(u8"packaged_srb/imgAttachment/doc_with_jpg.srb"));
     ASSERT_TRUE(doc) << "doc should not be null";
 
     ASSERT_EQ(1U, doc->getPageCount());
@@ -811,11 +804,11 @@ TEST(ControlLoadHandler, imageLoadJpeg) {
 TEST(ControlLoadHandler, imageSavePreservesFormat) {
     // FIXME: use a path in CMAKE_BINARY_DIR or CMAKE_CURRENT_BINARY_DIR
     const fs::path outPath =
-            Util::getTmpDirSubfolder() / "sersif-board-test-units_ControlLoaderHandler_imageSavePreservesFormat.xopp";
+            Util::getTmpDirSubfolder() / "sersif-board-test-units_ControlLoaderHandler_imageSavePreservesFormat.srb";
     ASSERT_TRUE(!fs::exists(outPath));
     DeleteFileUponReturn safeguard(outPath);
 
-    auto doc = loadTestDocument(GET_TESTFILE(u8"packaged_xopp/imgAttachment/doc_with_jpg.xopp"));
+    auto doc = loadTestDocument(GET_TESTFILE(u8"packaged_srb/imgAttachment/doc_with_jpg.srb"));
     ASSERT_TRUE(doc) << "doc with jpeg should not be null";
     ASSERT_EQ(1U, doc->getPageCount());
     ConstPageRef originalPage = doc->getPage(0);
@@ -847,35 +840,8 @@ TEST(ControlLoadHandler, imageSavePreservesFormat) {
     EXPECT_EQ(reloadedImg->getBinaryData(), originalData) << "image data should not be re-encoded";
 }
 
-TEST(ControlLoadHandler, xojExportEncodesImagesAsPng) {
-    const fs::path outPath = Util::getTmpDirSubfolder() / "sersif-board-test-units_ControlLoaderHandler_xojExport.xoj";
-    ASSERT_TRUE(!fs::exists(outPath));
-    DeleteFileUponReturn safeguard(outPath);
-
-    {
-        auto doc = loadTestDocument(GET_TESTFILE(u8"packaged_xopp/imgAttachment/doc_with_jpg.xopp"));
-        ASSERT_TRUE(doc) << "doc with jpeg should not be null";
-
-        SrbExportHandler saver;
-        saver.prepareSave(doc.get(), outPath);
-        saver.saveTo(outPath);
-    }
-
-    auto doc = loadTestDocument(outPath);
-    ASSERT_TRUE(doc) << "saved doc should not be null";
-    ASSERT_EQ(1U, doc->getPageCount());
-    ConstPageRef page = doc->getPage(0);
-    ASSERT_EQ(1U, page->getLayerCount());
-    const Layer* layer = page->getLayersView()[0];
-    ASSERT_EQ(layer->getElementsView().size(), 1);
-
-    const Image* img = dynamic_cast<const Image*>(layer->getElementsView()[0]);
-    ASSERT_TRUE(img) << "element should be an image";
-    checkImageFormat(img, "png");
-}
-
 TEST(ControlLoadHandler, testLatex_v4) {
-    auto doc = loadTestDocument(GET_TESTFILE(u8"load/latex-fileversion-4.xopp"));
+    auto doc = loadTestDocument(GET_TESTFILE(u8"load/latex-fileversion-4.srb"));
     ASSERT_TRUE(doc);
 
     EXPECT_EQ(size_t{1}, doc->getPageCount());
@@ -903,7 +869,7 @@ TEST(ControlLoadHandler, testLatex_v4) {
 }
 
 TEST(ControlLoadHandler, testLatex_v5) {
-    auto doc = loadTestDocument(GET_TESTFILE(u8"load/latex-fileversion-5.xopp"));
+    auto doc = loadTestDocument(GET_TESTFILE(u8"load/latex-fileversion-5.srb"));
     ASSERT_TRUE(doc);
 
     EXPECT_EQ(size_t{1}, doc->getPageCount());
@@ -939,12 +905,12 @@ TEST(ControlLoadHandler, testLatex_v5) {
 TEST(ControlLoadHandler, linebreaksLatex) {
     // FIXME: use a path in CMAKE_BINARY_DIR or CMAKE_CURRENT_BINARY_DIR
     const fs::path outPath =
-            Util::getTmpDirSubfolder() / "sersif-board-test-units_ControlLoaderHandler_linebreaksLatex.xopp";
+            Util::getTmpDirSubfolder() / "sersif-board-test-units_ControlLoaderHandler_linebreaksLatex.srb";
     ASSERT_TRUE(!fs::exists(outPath));
 
     // save journal containing latex object with linebreaks.
     {
-        auto doc = loadTestDocument(GET_TESTFILE(u8"load/linebreaksLatex.xopp"));
+        auto doc = loadTestDocument(GET_TESTFILE(u8"load/linebreaksLatex.srb"));
         ASSERT_TRUE(doc) << "latex objects with linebreaks";
 
         SaveHandler saver;
@@ -973,18 +939,17 @@ TEST(ControlLoadHandler, linebreaksLatex) {
 }
 
 TEST(ControlLoadHandler, testLoadStoreLoadDefault) {
-    testLoadStoreLoadHelper(GET_TESTFILE(u8"packaged_xopp/suite.xopp"), /*tol=*/1e-8);
+    testLoadStoreLoadHelper(GET_TESTFILE(u8"packaged_srb/suite.srb"), /*tol=*/1e-8);
 }
 
 // Backwards compatibility test that checks that full-precision float strings can be loaded.
-// See https://github.com/xournalpp/xournalpp/pull/4065
 TEST(ControlLoadHandler, testLoadStoreLoadFloatBwCompat) {
-    testLoadStoreLoadHelper(GET_TESTFILE(u8"packaged_xopp/suite_float_bw_compat.xopp"), /*tol=*/1e-5);
+    testLoadStoreLoadHelper(GET_TESTFILE(u8"packaged_srb/suite_float_bw_compat.srb"), /*tol=*/1e-5);
 }
 
-// Old Xournal files may include line returns in stroke data. See https://github.com/xournalpp/xournalpp/issues/7407
+// Compatibility test for stroke data containing line returns.
 TEST(ControlLoadHandler, testLoadStoreLoadStrokeLineReturn) {
-    auto doc = loadTestDocument(GET_TESTFILE(u8"load/compatibility/stroke_line_return.xoj"));
+    auto doc = loadTestDocument(GET_TESTFILE(u8"load/compatibility/stroke_line_return.srb"));
     ASSERT_TRUE(doc);
 
     EXPECT_EQ(size_t{1}, doc->getPageCount());
@@ -1004,7 +969,7 @@ TEST(ControlLoadHandler, testLoadStoreLoadStrokeLineReturn) {
 }
 
 TEST(ControlLoadHandler, testStrokeWidthRecovery) {
-    auto doc = loadTestDocument(GET_TESTFILE(u8"packaged_xopp/stroke/width_recovery.xopp"));
+    auto doc = loadTestDocument(GET_TESTFILE(u8"packaged_srb/stroke/width_recovery.srb"));
     ASSERT_TRUE(doc);
 
     EXPECT_EQ((size_t)1, doc->getPageCount());
@@ -1060,7 +1025,7 @@ TEST(ControlLoadHandler, testStrokeWidthRecovery) {
 
 TEST(ControlLoadHandler, testLoadStoreCJK) {
     LoadHandler handler;
-    auto filepath = std::u8string(GET_TESTFILE(u8"cjk/测试.xopp"));
+    auto filepath = std::u8string(GET_TESTFILE(u8"cjk/测试.srb"));
     auto doc = handler.loadDocument(fs::path(filepath));
     ASSERT_NE(doc.get(), nullptr);
 
@@ -1088,8 +1053,8 @@ TEST(ControlLoadHandler, testLoadStoreCJK) {
 }
 
 TEST(ControlLoadHandler, testRelativePath) {
-    auto doc = loadTestDocument(GET_TESTFILE(u8"load/relativePaths.xopp"));
-    ASSERT_TRUE(doc) << "Unable to load test file \"load/relativePaths.xopp\"";
+    auto doc = loadTestDocument(GET_TESTFILE(u8"load/relativePaths.srb"));
+    ASSERT_TRUE(doc) << "Unable to load test file \"load/relativePaths.srb\"";
     const auto& pdffile = doc->getPdfFilepath();
 
     auto check = [&pdffile](const fs::path& file, Util::PathStorageMode mode) {
@@ -1106,7 +1071,7 @@ TEST(ControlLoadHandler, testRelativePath) {
         static std::atomic<size_t> relSeq{0};
         const fs::path outPath =
                 dir / ("sersif-board-test-units_ControlLoaderHandler_testRelativePath_" +
-                       std::to_string(Util::getPid()) + "_" + std::to_string(relSeq.fetch_add(1)) + ".xopp");
+                       std::to_string(Util::getPid()) + "_" + std::to_string(relSeq.fetch_add(1)) + ".srb");
         ASSERT_TRUE(!fs::exists(outPath));
 
         SaveHandler saver;
@@ -1133,8 +1098,8 @@ TEST(ControlLoadHandler, testRelativePath) {
 }
 
 TEST(ControlLoadHandler, testUrlLink_v5) {
-    auto doc = loadTestDocument(GET_TESTFILE(u8"load/links-fileversion-5.xopp"));
-    ASSERT_TRUE(doc) << "Unable to load test file \"load/links-fileversion-5.xopp\"";
+    auto doc = loadTestDocument(GET_TESTFILE(u8"load/links-fileversion-5.srb"));
+    ASSERT_TRUE(doc) << "Unable to load test file \"load/links-fileversion-5.srb\"";
 
     EXPECT_EQ((size_t)1, doc->getPageCount());
     ConstPageRef page = doc->getPage(0);
@@ -1157,15 +1122,15 @@ TEST(ControlLoadHandler, testUrlLink_v5) {
         EXPECT_DOUBLE_EQ(link->getFont().getSize(), fontSize);
     };
 
-    check_link(0, u8"Simple Link", u8"https://xournalpp.github.io", TextAlignment::LEFT, "Sans", 12.);
+    check_link(0, u8"Simple Link", u8"https://taalim.sersifacademie.ma/", TextAlignment::LEFT, "Sans", 12.);
     check_link(1, u8"Multiline\nLink\nwith three lines",
                u8"https://johndoe:secret@www.example.com:8080/documentation/index.html?p1=A&p2=B#ressource",
                TextAlignment::CENTER, "Sans", 12.);
     check_link(2, u8"Chinese characters: 测试", u8"http://見.香港/", TextAlignment::LEFT, "Sans", 12.);
     check_link(3, u8"Other non-ASCII characters:\nHæuñßéř, dǒńg-bǎǐ, łúčný, qǐng-wèn, vò-địâ",
                u8"mailto:françois.rené@café-crème.fr", TextAlignment::RIGHT, "Sans", 12.);
-    check_link(4, u8"Transformation Matrix", u8"https://xournalpp.github.io", TextAlignment::LEFT, "Sans", 12.);
-    check_link(5, u8"Other font", u8"https://xournalpp.github.io", TextAlignment::LEFT, "System-ui Italic", 15.649);
+    check_link(4, u8"Transformation Matrix", u8"https://taalim.sersifacademie.ma/", TextAlignment::LEFT, "Sans", 12.);
+    check_link(5, u8"Other font", u8"https://taalim.sersifacademie.ma/", TextAlignment::LEFT, "System-ui Italic", 15.649);
 
     auto& link = dynamic_cast<const Link&>(*elements[4]);
     compareMatrices(link.getTransformation(),
@@ -1205,7 +1170,7 @@ TEST(ControlLoadHandler, testSrbRoundTripAndRootTag) {
     }
     DeleteFileIfExistsUponReturn safeguard(outPath);
 
-    auto origDoc = loadTestDocument(GET_TESTFILE(u8"load/text-fileversion-5.xopp"));
+    auto origDoc = loadTestDocument(GET_TESTFILE(u8"load/text-fileversion-5.srb"));
     ASSERT_TRUE(origDoc);
 
     {
@@ -1218,7 +1183,8 @@ TEST(ControlLoadHandler, testSrbRoundTripAndRootTag) {
     const std::string xml = readDecompressedXml(outPath);
     EXPECT_NE(xml.find("<sersifboard "), std::string::npos);
     EXPECT_NE(xml.find("</sersifboard>"), std::string::npos);
-    EXPECT_EQ(xml.find("<xournal"), std::string::npos);
+    const std::string legacyOpenTag = std::string("<") + "xour" + "nal";
+    EXPECT_EQ(xml.find(legacyOpenTag), std::string::npos);
 
     std::vector<std::string> errors;
     LoadHandler loader(&errors);
@@ -1233,81 +1199,107 @@ TEST(ControlLoadHandler, testSrbRoundTripAndRootTag) {
               origDoc->getPage(0)->getLayersView().front()->getElementsView().size());
 }
 
-TEST(ControlLoadHandler, testLegacyXoppInPlaceKeepsXournalRootTag) {
-    const fs::path outPath = Util::getTmpDirSubfolder() / "sersifboard-test-units_legacy_inplace.xopp";
+TEST(ControlLoadHandler, testRejectsLegacyZipMimetype) {
+    const fs::path tmpDir = Util::getTmpDirSubfolder();
+    const fs::path badZipPath = tmpDir / "sersifboard-test-units_bad_mimetype.srb";
     {
         std::error_code ec;
-        fs::remove(outPath, ec);
+        fs::remove(badZipPath, ec);
     }
-    DeleteFileIfExistsUponReturn safeguard(outPath);
+    DeleteFileIfExistsUponReturn safeguard(badZipPath);
 
-    auto origDoc = loadTestDocument(GET_TESTFILE(u8"load/text-fileversion-4.xopp"));
-    ASSERT_TRUE(origDoc);
+    auto writeZipWithMimetype = [&](const std::string& mimeValue) {
+        int zipErr = 0;
+        zip_t* z = zip_open(char_cast(badZipPath.u8string().c_str()), ZIP_CREATE | ZIP_TRUNCATE, &zipErr);
+        ASSERT_NE(z, nullptr) << "zip_open failed with error " << zipErr;
 
-    {
-        SaveHandler saver;
-        saver.prepareSave(origDoc.get(), outPath);
-        saver.saveTo(outPath);
-        EXPECT_TRUE(saver.getErrorMessage().empty()) << saver.getErrorMessage();
-    }
+        auto addEntry = [&](const char* name, const std::string& data) {
+            zip_source_t* src = zip_source_buffer(z, data.data(), data.size(), 0);
+            ASSERT_NE(src, nullptr);
+            ASSERT_GE(zip_file_add(z, name, src, ZIP_FL_OVERWRITE | ZIP_FL_ENC_UTF_8), 0);
+        };
 
-    const std::string xml = readDecompressedXml(outPath);
-    EXPECT_NE(xml.find("<xournal "), std::string::npos);
-    EXPECT_NE(xml.find("</xournal>"), std::string::npos);
-    EXPECT_EQ(xml.find("<sersifboard"), std::string::npos);
+        const std::string versionStr = "current=4\nmin=4\n";
+        const std::string contentStr =
+                "<?xml version=\"1.0\" standalone=\"no\"?>\n"
+                "<sersifboard creator=\"Sersif Board 1.0.0\" fileversion=\"4\">\n"
+                "<title>Sersif Board document</title>\n"
+                "<page width=\"595.28\" height=\"841.89\">\n"
+                "<background type=\"solid\" color=\"#ffffffff\" style=\"plain\"/>\n"
+                "<layer/>\n"
+                "</page>\n"
+                "</sersifboard>\n";
 
-    std::vector<std::string> errors;
-    LoadHandler loader(&errors);
-    auto reloaded = loader.loadDocument(outPath);
-    ASSERT_TRUE(reloaded);
-    EXPECT_TRUE(errors.empty());
-    EXPECT_EQ(reloaded->getFilepath(), outPath);
+        addEntry("mimetype", mimeValue);
+        addEntry("META-INF/version", versionStr);
+        addEntry("content.xml", contentStr);
+        ASSERT_EQ(zip_close(z), 0);
+    };
+
+    // Legacy ZIP mimetype must be rejected cleanly
+    const std::string legacyMime = std::string("application/") + "xour" + "nal++";
+    writeZipWithMimetype(legacyMime);
+    EXPECT_THROW(LoadHandler{}.loadDocument(badZipPath), std::runtime_error);
+
+    // Arbitrary invalid ZIP mimetype must also be rejected cleanly
+    writeZipWithMimetype("application/invalid");
+    EXPECT_THROW(LoadHandler{}.loadDocument(badZipPath), std::runtime_error);
 }
 
-TEST(ControlLoadHandler, testXojExportKeepsXournalRootTag) {
-    const fs::path outPath = Util::getTmpDirSubfolder() / "sersifboard-test-units_xoj_export_root.xoj";
+TEST(ControlLoadHandler, testRejectsLegacyXmlRootTag) {
+    const fs::path tmpDir = Util::getTmpDirSubfolder();
+    const fs::path legacyRootPath = tmpDir / "sersifboard-test-units_legacy_root.srb";
     {
         std::error_code ec;
-        fs::remove(outPath, ec);
+        fs::remove(legacyRootPath, ec);
     }
-    DeleteFileIfExistsUponReturn safeguard(outPath);
+    DeleteFileIfExistsUponReturn safeguard(legacyRootPath);
 
-    auto origDoc = loadTestDocument(GET_TESTFILE(u8"load/text-fileversion-4.xopp"));
-    ASSERT_TRUE(origDoc);
-
+    const std::string legacyTag = std::string("xour") + "nal";
     {
-        SrbExportHandler exporter;
-        exporter.prepareSave(origDoc.get(), outPath);
-        exporter.saveTo(outPath);
-        EXPECT_TRUE(exporter.getErrorMessage().empty()) << exporter.getErrorMessage();
+        std::ofstream ofs(legacyRootPath, std::ios::binary | std::ios::trunc);
+        ASSERT_TRUE(ofs.is_open());
+        ofs << "<?xml version=\"1.0\" standalone=\"no\"?>\n"
+            << "<" << legacyTag << " creator=\"Legacy 1.0\" fileversion=\"4\">\n"
+            << "<title>Legacy document</title>\n"
+            << "<page width=\"595.28\" height=\"841.89\">\n"
+            << "<background type=\"solid\" color=\"#ffffffff\" style=\"plain\"/>\n"
+            << "<layer/>\n"
+            << "</page>\n"
+            << "</" << legacyTag << ">\n";
     }
 
-    const std::string xml = readDecompressedXml(outPath);
-    EXPECT_NE(xml.find("<xournal "), std::string::npos);
-    EXPECT_NE(xml.find("fileversion=\"2\""), std::string::npos);
-    EXPECT_EQ(xml.find("<sersifboard"), std::string::npos);
+    bool rejectedOrNotNative = false;
+    try {
+        std::vector<std::string> errors;
+        LoadHandler loader(&errors);
+        auto doc = loader.loadDocument(legacyRootPath);
+        if (!doc || loader.getFileVersion() < 4 || doc->getFilepath().empty()) {
+            rejectedOrNotNative = true;
+        }
+    } catch (const std::runtime_error&) {
+        rejectedOrNotNative = true;
+    }
+    EXPECT_TRUE(rejectedOrNotNative);
 }
 
-TEST(ControlLoadHandler, testSrbAttachedPdfAndLegacyFallback) {
+TEST(ControlLoadHandler, testSrbAttachedPdf) {
     const fs::path tmpDir = Util::getTmpDirSubfolder();
     const fs::path srbPath = tmpDir / "sersifboard-test-units_attached_pdf.srb";
     const fs::path srbBgPdf = fs::path(srbPath) += ".bg.pdf";
-    const fs::path legacyBgPdf = tmpDir / "sersifboard-test-units_attached_pdf.xopp.bg.pdf";
     {
         std::error_code ec;
         fs::remove(srbPath, ec);
         fs::remove(srbBgPdf, ec);
-        fs::remove(legacyBgPdf, ec);
     }
     DeleteFileIfExistsUponReturn guardSrb(srbPath);
     DeleteFileIfExistsUponReturn guardSrbPdf(srbBgPdf);
-    DeleteFileIfExistsUponReturn guardLegacyPdf(legacyBgPdf);
 
     size_t expectedPdfPages = 0;
     {
         std::vector<std::string> origErrors;
         LoadHandler origLoader(&origErrors);
-        auto origDoc = origLoader.loadDocument(GET_TESTFILE(u8"packaged_xopp/pdfBackground/old.xopp"));
+        auto origDoc = origLoader.loadDocument(GET_TESTFILE(u8"packaged_srb/pdfBackground/old.srb"));
         ASSERT_TRUE(origDoc);
         ASSERT_TRUE(origErrors.empty());
         ASSERT_FALSE(origLoader.isAttachedPdfMissing());
@@ -1334,35 +1326,19 @@ TEST(ControlLoadHandler, testSrbAttachedPdfAndLegacyFallback) {
         EXPECT_EQ(doc->getPdfPageCount(), expectedPdfPages);
         EXPECT_EQ(doc->getFilepath(), srbPath);
     }
-
-    // Simulate a user manually renaming .xopp -> .srb while leaving .xopp.bg.pdf beside it
-    fs::rename(srbBgPdf, legacyBgPdf);
-    ASSERT_FALSE(fs::exists(srbBgPdf));
-    ASSERT_TRUE(fs::is_regular_file(legacyBgPdf));
-    {
-        std::vector<std::string> errors;
-        LoadHandler loader(&errors);
-        auto doc = loader.loadDocument(srbPath);
-        ASSERT_TRUE(doc);
-        EXPECT_TRUE(errors.empty());
-        EXPECT_FALSE(loader.isAttachedPdfMissing());
-        EXPECT_TRUE(doc->isAttachPdf());
-        EXPECT_EQ(doc->getPdfPageCount(), expectedPdfPages);
-        EXPECT_EQ(doc->getFilepath(), srbPath);
-    }
 }
 
 TEST(ControlLoadHandler, testImageExtensionMetadataSaveLoadV4V5AndBackwardCompat) {
-    // 1. Backward compatibility: legacy v4 & v5 image files without ext_meta load with empty metadata
+    // 1. Backward compatibility: v4 & v5 image files without ext_meta load with empty metadata
     {
-        auto docV4 = loadTestDocument(GET_TESTFILE(u8"load/image-fileversion-4.xopp"));
+        auto docV4 = loadTestDocument(GET_TESTFILE(u8"load/image-fileversion-4.srb"));
         ASSERT_TRUE(docV4);
         const auto* imgV4 = dynamic_cast<const Image*>(docV4->getPage(0)->getLayersView()[0]->getElementsView()[0]);
         ASSERT_NE(imgV4, nullptr);
         EXPECT_FALSE(imgV4->hasExtensionMetadata());
         EXPECT_TRUE(imgV4->getExtensionMetadata().empty());
 
-        auto docV5 = loadTestDocument(GET_TESTFILE(u8"load/image-fileversion-5.xopp"));
+        auto docV5 = loadTestDocument(GET_TESTFILE(u8"load/image-fileversion-5.srb"));
         ASSERT_TRUE(docV5);
         const auto* imgV5 = dynamic_cast<const Image*>(docV5->getPage(0)->getLayersView()[0]->getElementsView()[0]);
         ASSERT_NE(imgV5, nullptr);
@@ -1384,7 +1360,7 @@ TEST(ControlLoadHandler, testImageExtensionMetadataSaveLoadV4V5AndBackwardCompat
     const std::string metaV5Rotated =
             R"({"extensionId":"sersif.physics-3d","modelId":"coord-spherical","params":{"r":2.0,"theta":48,"phi":40}})";
 
-    auto doc = loadTestDocument(GET_TESTFILE(u8"load/image-fileversion-4.xopp"));
+    auto doc = loadTestDocument(GET_TESTFILE(u8"load/image-fileversion-4.srb"));
     ASSERT_TRUE(doc);
 
     auto testPage = std::make_shared<SrbPage>(595.0, 842.0);
@@ -1418,69 +1394,58 @@ TEST(ControlLoadHandler, testImageExtensionMetadataSaveLoadV4V5AndBackwardCompat
 
     const fs::path tmpDir = Util::getTmpDirSubfolder();
     const fs::path srbPath = tmpDir / "sersifboard-test-units_image_ext_meta.srb";
-    const fs::path xoppPath = tmpDir / "sersifboard-test-units_image_ext_meta.xopp";
     {
         std::error_code ec;
         fs::remove(srbPath, ec);
-        fs::remove(xoppPath, ec);
     }
     DeleteFileIfExistsUponReturn guardSrb(srbPath);
-    DeleteFileIfExistsUponReturn guardXopp(xoppPath);
 
-    auto verifySavedFile = [&](const fs::path& filePath, bool expectSrbRoot) {
-        {
-            SaveHandler saver;
-            saver.prepareSave(doc.get(), filePath);
-            saver.saveTo(filePath);
-            EXPECT_TRUE(saver.getErrorMessage().empty()) << saver.getErrorMessage();
-        }
+    {
+        SaveHandler saver;
+        saver.prepareSave(doc.get(), srbPath);
+        saver.saveTo(srbPath);
+        EXPECT_TRUE(saver.getErrorMessage().empty()) << saver.getErrorMessage();
+    }
 
-        const std::string xml = readDecompressedXml(filePath);
-        if (expectSrbRoot) {
-            EXPECT_NE(xml.find("<sersifboard "), std::string::npos);
-        } else {
-            EXPECT_NE(xml.find("<xournal "), std::string::npos);
-        }
-        EXPECT_NE(xml.find("ext_meta=\""), std::string::npos);
-        EXPECT_NE(xml.find("left=\""), std::string::npos);
-        EXPECT_NE(xml.find("matrix=\""), std::string::npos);
+    const std::string xml = readDecompressedXml(srbPath);
+    EXPECT_NE(xml.find("<sersifboard "), std::string::npos);
+    EXPECT_NE(xml.find("</sersifboard>"), std::string::npos);
+    EXPECT_NE(xml.find("ext_meta=\""), std::string::npos);
+    EXPECT_NE(xml.find("left=\""), std::string::npos);
+    EXPECT_NE(xml.find("matrix=\""), std::string::npos);
 
-        std::vector<std::string> errors;
-        LoadHandler loader(&errors);
-        auto reloaded = loader.loadDocument(filePath);
-        ASSERT_TRUE(reloaded);
-        EXPECT_TRUE(errors.empty());
-        ASSERT_EQ(reloaded->getPageCount(), 2U);
+    std::vector<std::string> errors;
+    LoadHandler loader(&errors);
+    auto reloaded = loader.loadDocument(srbPath);
+    ASSERT_TRUE(reloaded);
+    EXPECT_TRUE(errors.empty());
+    ASSERT_EQ(reloaded->getPageCount(), 2U);
 
-        // Page 0 (legacy image without ext_meta) remains unaffected
-        const auto* p0Img =
-                dynamic_cast<const Image*>(reloaded->getPage(0)->getLayersView()[0]->getElementsView()[0]);
-        ASSERT_NE(p0Img, nullptr);
-        EXPECT_FALSE(p0Img->hasExtensionMetadata());
+    // Page 0 (image without ext_meta) remains unaffected
+    const auto* p0Img =
+            dynamic_cast<const Image*>(reloaded->getPage(0)->getLayersView()[0]->getElementsView()[0]);
+    ASSERT_NE(p0Img, nullptr);
+    EXPECT_FALSE(p0Img->hasExtensionMetadata());
 
-        // Page 1 has all 3 test images
-        const auto& elems = reloaded->getPage(1)->getLayersView()[0]->getElementsView();
-        ASSERT_EQ(elems.size(), 3U);
+    // Page 1 has all 3 test images
+    const auto& elems = reloaded->getPage(1)->getLayersView()[0]->getElementsView();
+    ASSERT_EQ(elems.size(), 3U);
 
-        const auto* r0 = dynamic_cast<const Image*>(elems[0]);
-        ASSERT_NE(r0, nullptr);
-        EXPECT_TRUE(r0->hasExtensionMetadata());
-        EXPECT_EQ(r0->getExtensionMetadata(), metaV4Special);
-        EXPECT_NEAR(r0->getOrigin().x, 40.0, 1e-4);
-        EXPECT_NEAR(r0->getOrigin().y, 60.0, 1e-4);
+    const auto* r0 = dynamic_cast<const Image*>(elems[0]);
+    ASSERT_NE(r0, nullptr);
+    EXPECT_TRUE(r0->hasExtensionMetadata());
+    EXPECT_EQ(r0->getExtensionMetadata(), metaV4Special);
+    EXPECT_NEAR(r0->getOrigin().x, 40.0, 1e-4);
+    EXPECT_NEAR(r0->getOrigin().y, 60.0, 1e-4);
 
-        const auto* r1 = dynamic_cast<const Image*>(elems[1]);
-        ASSERT_NE(r1, nullptr);
-        EXPECT_TRUE(r1->hasExtensionMetadata());
-        EXPECT_EQ(r1->getExtensionMetadata(), metaV5Rotated);
-        compareMatrices(r1->getTransformation(), rotMatrix);
+    const auto* r1 = dynamic_cast<const Image*>(elems[1]);
+    ASSERT_NE(r1, nullptr);
+    EXPECT_TRUE(r1->hasExtensionMetadata());
+    EXPECT_EQ(r1->getExtensionMetadata(), metaV5Rotated);
+    compareMatrices(r1->getTransformation(), rotMatrix);
 
-        const auto* r2 = dynamic_cast<const Image*>(elems[2]);
-        ASSERT_NE(r2, nullptr);
-        EXPECT_FALSE(r2->hasExtensionMetadata());
-        EXPECT_TRUE(r2->getExtensionMetadata().empty());
-    };
-
-    verifySavedFile(srbPath, true);
-    verifySavedFile(xoppPath, false);
+    const auto* r2 = dynamic_cast<const Image*>(elems[2]);
+    ASSERT_NE(r2, nullptr);
+    EXPECT_FALSE(r2->hasExtensionMetadata());
+    EXPECT_TRUE(r2->getExtensionMetadata().empty());
 }

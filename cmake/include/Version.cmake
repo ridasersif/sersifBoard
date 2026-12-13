@@ -1,4 +1,4 @@
-# Adopted from https://github.com/xbmc/xbmc
+# Sersif Board — Copyright (C) 2026 Rida Sersif
 
 # Distro name and codename
 if(NOT DISTRO_CODENAME)

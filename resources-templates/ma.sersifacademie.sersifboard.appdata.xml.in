@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Copyright 2019 Tobias Mueller <tobiasmue@gnome.org>  -->
 <component type="desktop">
   <id>ma.sersifacademie.sersifboard</id>
   <translation type="gettext">sersif-board</translation>
@@ -46,7 +45,7 @@
     </ul>
   </description>
   <metadata_license>CC0-1.0</metadata_license>
-  <project_license>GPL-2.0</project_license>
+  <project_license>LicenseRef-proprietary</project_license>
   <url type="bugtracker">https://github.com/ridasersif/sersifBoard/issues</url>
   <url type="help">https://taalim.sersifacademie.ma/</url>
   <url type="homepage">https://taalim.sersifacademie.ma/</url>
@@ -73,9 +72,7 @@
     <id>sersif-board.desktop</id>
     <binary>SersifBoard</binary>
     <mediatype>application/x-srb</mediatype>
-    <mediatype>application/x-xojpp</mediatype>
-    <mediatype>application/x-xopp</mediatype>
-    <mediatype>application/x-xopt</mediatype>
+    <mediatype>application/x-srbt</mediatype>
   </provides>
   <update_contact>support_AT_sersifacademie.ma</update_contact>
   <content_rating type="oars-1.0" />

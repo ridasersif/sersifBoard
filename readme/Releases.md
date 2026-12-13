@@ -1,10 +1,10 @@
 # Releases — Sersif Board
 
-**Copyright © 2026 Rida Sersif — Developed by Rida Sersif (2026, GNU GPLv2+)**
+**Copyright © 2026 Rida Sersif — Sersif Académie (`sersifacademie`). Proprietary & Closed-Source — All Rights Reserved.**
 
 ## Versioning
 
-Every release of **Sersif Board** is tagged with a unique incrementing version following [Debian `upstream_version`](https://www.debian.org/doc/debian-policy/ch-controlfields.html#s-f-version) ordering rules.
+Every release of **Sersif Board** is tagged with a unique incrementing semantic version (`MAJOR.MINOR.PATCH`).
 
 ### Main Version
 
@@ -39,8 +39,8 @@ Version updates across project metadata can be assisted by `scripts/release_help
 ## Release Checklist
 
 * [ ] Verify clean builds on all target platforms (Windows MSYS2 UCRT64, Linux, macOS).
-* [ ] Run the full test suite (`ctest --output-on-failure`) and confirm 100% pass rate, including `.srb` and legacy `.xopp`/`.xoj` compatibility tests.
+* [ ] Run the full test suite (`ctest --output-on-failure`) and confirm 100% pass rate, including `.srb` and `.srbt` format tests.
 * [ ] Update `CHANGELOG.md` and `debian/changelog` with the Sersif Board release notes.
-* [ ] Verify `LICENSE` (verbatim GNU GPLv2), `AUTHORS`, `copyright.txt`, and `debian/copyright` remain accurate and GPLv2+ compliant.
+* [ ] Verify `LICENSE`, `AUTHORS`, `copyright.txt`, and `debian/copyright` remain accurate and aligned with Rida Sersif / Sersif Académie Closed-Source attribution.
 * [ ] Build and smoke-test release installers/packages (`SersifBoard-setup.exe` + portable `dist/`, `.deb`/AppImage, `SersifBoard.app`).
 * [ ] Tag and publish the release once all artifacts pass verification.

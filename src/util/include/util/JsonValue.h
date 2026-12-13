@@ -3,7 +3,7 @@
  *
  * Lightweight RFC-8259 JSON DOM value, parser, and serializer (zero external deps).
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 
 #pragma once

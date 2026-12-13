@@ -3,7 +3,7 @@
  *
  * This file is part of the Sersif Board UnitTests
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 
 #include <array>
@@ -26,7 +26,9 @@ struct TempFileGuard {
 }  // namespace
 
 TEST(SettingsTest, testLoadDoesNotThrowForNonExistingFilePath) {
-    Settings settings{"non-existing-file-path"};
+    const fs::path missingPath = fs::temp_directory_path() / "sersifboard-non-existing-file-path.xml";
+    TempFileGuard guard{missingPath};
+    Settings settings{missingPath};
     EXPECT_NO_THROW(settings.load());
 }
 
@@ -46,7 +48,7 @@ TEST(SettingsTest, testReadWrite) {
         settings.setDefaultSaveName(u8"foo/bar€_%H");  // u8string
         settings.setPreferredLocale("es");             // string
         PageTemplateSettings tp;
-        tp.parse("xoj/"
+        tp.parse("srb/"
                  "template\ncopyLastPageSettings=false\ncopyLastPageSize=true\nsize=5.123x8.764\nbackgroundType="
                  "cµßtom\nbackgroundTypeConfig=m1=3,®ændomString=↓↓↓\nbackgroundColor=#abcdef\n");
         settings.setPageTemplateSettings(tp);                          // string
@@ -65,7 +67,7 @@ TEST(SettingsTest, testReadWrite) {
 
         // For each type, we test one that has been changed and one that should be default
         EXPECT_EQ(settings.isAudioDisabled(), loaded.isAudioDisabled());                                    // bool
-        EXPECT_EQ(settings.isAutoloadPdfXoj(), loaded.isAutoloadPdfXoj());                                  // bool
+        EXPECT_EQ(settings.isAutoloadPdfSrb(), loaded.isAutoloadPdfSrb());                                  // bool
         EXPECT_EQ(settings.getDefaultSaveName(), loaded.getDefaultSaveName());                              // u8string
         EXPECT_EQ(settings.getDefaultPdfExportName(), loaded.getDefaultPdfExportName());                    // u8string
         EXPECT_EQ(settings.getPreferredLocale(), loaded.getPreferredLocale());                              // string

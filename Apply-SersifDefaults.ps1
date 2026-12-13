@@ -28,7 +28,7 @@ $c = $c -replace '<property name="stabilizerDrag" value="[^"]*"/>', '<property n
 $c = $c -replace '<property name="stabilizerMass" value="[^"]*"/>', '<property name="stabilizerMass" value="3.2"/>'
 $c = $c -replace '<property name="stabilizerCuspDetection" value="[^"]*"/>', '<property name="stabilizerCuspDetection" value="true"/>'
 $c = $c -replace '<property name="stabilizerFinalizeStroke" value="[^"]*"/>', '<property name="stabilizerFinalizeStroke" value="true"/>'
-$c = $c -replace '<property name="pageTemplate" value="[^"]*"/>', '<property name="pageTemplate" value="xoj/template&#10;copyLastPageSize=false&#10;copyLastPageSettings=false&#10;size=841.889764x595.275591&#10;backgroundType=plain&#10;backgroundColor=#ffffff&#10;"/>'
+$c = $c -replace '<property name="pageTemplate" value="[^"]*"/>', '<property name="pageTemplate" value="srb/template&#10;copyLastPageSize=false&#10;copyLastPageSettings=false&#10;size=841.889764x595.275591&#10;backgroundType=plain&#10;backgroundColor=#ffffff&#10;"/>'
 [System.IO.File]::WriteAllText($sxml, $c, [System.Text.UTF8Encoding]::new($false))
 $tini = Join-Path $env:LOCALAPPDATA "sersif-board\toolbar.ini"
 if (Test-Path $tini) {

@@ -228,7 +228,7 @@ void Plugin::loadIni() {
     LOAD_FROM_INI(version, "about", "version");
     LOAD_FROM_INI(description, "about", "description");
 
-    if (version == "<sersif-board>" || version == "<xournalpp>") {
+    if (version == "<sersif-board>") {
         version = PROJECT_VERSION;
     }
 

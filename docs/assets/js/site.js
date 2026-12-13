@@ -20,16 +20,16 @@
       "theme.dark": "Dark theme",
       "theme.light": "Light theme",
       "footer.copyright":
-        '<strong>Sersif Board V1.0.0</strong> — Copyright © 2026 <strong>Rida Sersif</strong>.',
+        '<strong>Sersif Board V1.0.0</strong> — Copyright © 2026 <strong>Rida Sersif</strong> (Sersif Académie). All Rights Reserved.',
       "footer.license":
-        'Licensed under GNU GPLv2+. Built upon the open-source Xournal++ and Xournal projects (<code>AUTHORS</code>, <code>copyright.txt</code>, <code>LICENSE</code>).',
+        'Proprietary &amp; Closed-Source software — see <code>LICENSE</code>, <code>AUTHORS</code>, and <code>copyright.txt</code>.',
       "footer.repo": "GitHub Repository",
       "footer.issues": "Report Issue",
 
       "index.title": "Sersif Board V1.0.0 — Interactive Whiteboard & Scientific Teaching Studio",
       "index.description":
         "Sersif Board V1.0.0 is a fast, modern, cross-platform interactive whiteboard, scientific teaching studio, and PDF annotation suite developed by Rida Sersif (2026).",
-      "index.hero.badge": "Version V1.0.0 · Windows · macOS · Linux · GNU GPLv2+",
+      "index.hero.badge": "Version V1.0.0 · Windows · macOS · Linux",
       "index.hero.heading": "Interactive Whiteboard & Scientific Teaching Studio",
       "index.hero.lead":
         'Engineered in C++20 and GTK3 for Windows, macOS, and Linux, <strong>Sersif Board</strong> delivers zero-lag stylus ink, a split PDF dock with animated crop transfer, native <code>.srb</code> boards, and six live studio themes crafted for live lectures.',
@@ -37,7 +37,7 @@
       "index.hero.ctaReleases": "GitHub Releases (v1.0.0)",
       "index.hero.ctaGuide": "Getting Started Guide",
       "index.hero.credit":
-        "Created and developed by <strong>Rida Sersif</strong> (2026) · Open Source (GNU GPLv2+).",
+        "Created and developed by <strong>Rida Sersif</strong> (2026).",
       "index.hero.imgAlt":
         "Real screenshot of Sersif Board V1.0.0 in Éclipse Dark Pro showing the emoji toolbar, Explorer sidebar, and a physics damped oscillator lesson",
       "index.hero.imgCaption":
@@ -76,7 +76,7 @@
         'Automated GitHub Actions workflows build and publish native packages on <a href="https://github.com/ridasersif/sersifBoard/releases/tag/v1.0.0" data-release-page-link>GitHub Releases</a> for Windows, Linux, and macOS.',
       "index.downloads.winTitle": "Windows (x64 & ARM64)",
       "index.downloads.winDesc":
-        'Choose the guided <strong>NSIS Installer</strong> with <code>.srb</code> file associations or the zero-install <strong>Portable ZIP</strong> with bundled GTK3 runtime.',
+        'Choose the guided <strong>NSIS Installer</strong> with <code>.srb</code> &amp; <code>.srbt</code> file associations or the zero-install <strong>Portable ZIP</strong> with bundled GTK3 runtime.',
       "index.downloads.winX64Setup": "Windows x64 — NSIS Setup",
       "index.downloads.winX64Portable": "Windows x64 — Portable ZIP",
       "index.downloads.winArmSetup": "Windows ARM64 — NSIS Setup",
@@ -98,16 +98,13 @@
       "index.downloads.macGuide": "macOS installation steps",
       "index.downloads.btnDownload": "Download",
       "index.downloads.btnRelease": "Get on Releases",
-      "index.downloads.noteAria": "Upgrade note",
-      "index.downloads.upgradeNote":
-        '<strong>Pre-V1.0.0 tester note:</strong> If you previously tested an unreleased <code>1.3.8+sersif</code> preview build, please install <code>V1.0.0</code> directly from <a href="https://github.com/ridasersif/sersifBoard/releases/tag/v1.0.0" data-release-page-link>GitHub Releases</a>, as <code>1.0.0</code> establishes the clean official release baseline.',
 
       "index.features.heading": "Studio Capabilities",
       "index.features.intro":
         "Designed for teachers, researchers, and students who need crisp handwriting, mathematical tools, and seamless PDF workflows without sluggish web wrappers.",
-      "index.features.f1Title": "Native <code>.srb</code> Format & Compatibility",
+      "index.features.f1Title": "Native <code>.srb</code> Document Format",
       "index.features.f1Body":
-        'Compact gzipped XML format (<code>&lt;sersifboard&gt;</code>, MIME <code>application/x-srb</code>) with companion <code>.srb.bg.pdf</code> backgrounds, smart autosave, and full backward compatibility with <code>.xopp</code> and <code>.xoj</code> files.',
+        'Compact gzipped XML format (<code>&lt;sersifboard&gt;</code>, MIME <code>application/x-srb</code>) with companion <code>.srb.bg.pdf</code> backgrounds, standalone <code>.srbt</code> templates, and smart autosave.',
       "index.features.f2Title": "Zero-Lag Ink & Memory Budgets",
       "index.features.f2Body":
         "Optimized C++20/Cairo hot path (<0.04 ms per stylus event), smart stroke smoothing, byte-bounded LRU PDF caching, and zero main-thread stalls while writing.",
@@ -185,7 +182,7 @@
       "guide.winA2":
         "Double-click the installer and pick your wizard language (<strong>English</strong>, <strong>Français</strong>, or <strong>العربية</strong>).",
       "guide.winA3":
-        'Choose per-user or all-users install mode, keep <code>.srb</code> / <code>.xopp</code> file associations selected, and finish the setup.',
+        'Choose per-user or all-users install mode, keep <code>.srb</code> / <code>.srbt</code> file associations selected, and finish the setup.',
       "guide.winA4":
         "Launch <strong>Sersif Board</strong> from the Start Menu or Desktop shortcut.",
       "guide.winOptB": "Option B — Zero-Install Portable ZIP",
@@ -205,7 +202,7 @@
       "guide.mac2":
         'Double-click the <code>.dmg</code> file and drag <code>SersifBoard.app</code> into your <strong>Applications</strong> folder.',
       "guide.mac3":
-        "On first launch, if macOS Gatekeeper warns about an unsigned community build, open <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>, or run:",
+        "On first launch, if macOS Gatekeeper warns about an unsigned build, open <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>, or run:",
 
       "guide.s2Heading": "2. Automatic & Manual Update Checking",
       "guide.s2Intro":
@@ -216,10 +213,8 @@
         "<strong>Manual check:</strong> Choose <strong>Help → Check for Updates...</strong> from the menu bar, or open <strong>Settings</strong> and click <strong>Check for Updates Now</strong>.",
       "guide.s2Li3":
         "<strong>Privacy &amp; control:</strong> Uncheck <em>Automatically check for updates on startup</em> in Settings at any time to disable background startup checks.",
-      "guide.s2Li4":
-        '<strong>Pre-V1.0.0 upgrade note:</strong> Testers running an earlier <code>1.3.8+sersif</code> preview build should download and install <code>V1.0.0</code> directly, since <code>1.0.0</code> starts the clean official release numbering.',
 
-      "guide.s3Heading": "3. Native <code>.srb</code> Format & Legacy Compatibility",
+      "guide.s3Heading": "3. Native <code>.srb</code> Document & Template Format",
       "guide.srbCaption": "Supported Document & Companion File Extensions",
       "guide.srbCol1": "Extension",
       "guide.srbCol2": "Role",
@@ -233,9 +228,9 @@
       "guide.srbR3Role": "Autosave & crash recovery",
       "guide.srbR3Note":
         "Written automatically so work is preserved across unexpected interruptions.",
-      "guide.srbR4Role": "Legacy Xournal++ / Xournal files",
+      "guide.srbR4Role": "Standalone page template",
       "guide.srbR4Note":
-        'Opened seamlessly; saving an existing <code>.xopp</code> file in place preserves its <code>&lt;xournal&gt;</code> root tag for interchange.',
+        'Reusable board background and layout template (<code>application/x-srbt</code>) for creating new boards.',
 
       "guide.s4Heading": "4. Essential Studio Workflows & Shortcuts",
       "guide.scCaption": "Common Actions and Keyboard Shortcuts",
@@ -261,7 +256,7 @@
 
       "build.title": "Building from Source & Licensing | Sersif Board V1.0.0",
       "build.description":
-        "Compile Sersif Board V1.0.0 from C++20 source with CMake and Ninja, run GoogleTest suites, and review Rida Sersif (2026) and GNU GPLv2+ attribution.",
+        "Compile Sersif Board V1.0.0 from C++20 source with CMake and Ninja, run GoogleTest suites, and review Rida Sersif (2026) authorship and license details.",
       "build.badge": "Developer Guide · V1.0.0",
       "build.heading": "Building from Source & Licensing",
       "build.lead":
@@ -284,11 +279,11 @@
       "build.macTitle": "macOS",
       "build.macBody":
         'Build with Homebrew or JHBuild dependencies and package <code>SersifBoard.app</code> into a distributable <code>.dmg</code>. See <code>readme/MacBuild.md</code>.',
-      "build.s4Heading": "4. Authorship, GNU GPLv2+ License & Upstream Attribution",
+      "build.s4Heading": "4. Authorship & License",
       "build.s4P1":
-        '<strong>Sersif Board V1.0.0</strong> is Copyright © 2026 <strong>Rida Sersif</strong>, created and maintained by Rida Sersif and distributed under the <strong>GNU General Public License, version 2 or later (GNU GPLv2+)</strong>.',
+        '<strong>Sersif Board V1.0.0</strong> is proprietary, closed-source software — Copyright © 2026 <strong>Rida Sersif</strong> (<strong>Sersif Académie</strong>), All Rights Reserved.',
       "build.s4P2":
-        'Sersif Board is built upon the open-source <strong>Xournal++</strong> codebase and portions of <strong>Xournal</strong>, both licensed under GNU GPLv2+. All upstream copyright notices, contributor credits, and third-party asset licenses are preserved verbatim in <code>LICENSE</code>, <code>AUTHORS</code>, <code>copyright.txt</code>, and <code>debian/copyright</code> in the <a href="https://github.com/ridasersif/sersifBoard">GitHub repository</a>.'
+        'Full proprietary license, authorship, and copyright notices are documented in <code>LICENSE</code>, <code>AUTHORS</code>, <code>copyright.txt</code>, and <code>debian/copyright</code> in the <a href="https://github.com/ridasersif/sersifBoard">GitHub repository</a>.'
     },
 
     fr: {
@@ -306,16 +301,16 @@
       "theme.dark": "Thème sombre",
       "theme.light": "Thème clair",
       "footer.copyright":
-        '<strong>Sersif Board V1.0.0</strong> — Copyright © 2026 <strong>Rida Sersif</strong>.',
+        '<strong>Sersif Board V1.0.0</strong> — Copyright © 2026 <strong>Rida Sersif</strong> (Sersif Académie). Tous droits réservés.',
       "footer.license":
-        'Distribué sous licence GNU GPLv2+. Basé sur les projets libres Xournal++ et Xournal (<code>AUTHORS</code>, <code>copyright.txt</code>, <code>LICENSE</code>).',
+        'Logiciel propriétaire à code source fermé — consultez <code>LICENSE</code>, <code>AUTHORS</code> et <code>copyright.txt</code>.',
       "footer.repo": "Dépôt GitHub",
       "footer.issues": "Signaler un problème",
 
       "index.title": "Sersif Board V1.0.0 — Tableau blanc interactif et studio d’enseignement scientifique",
       "index.description":
         "Sersif Board V1.0.0 est un tableau blanc interactif rapide et multiplateforme, un studio d’enseignement scientifique et une suite d’annotation PDF développés par Rida Sersif (2026).",
-      "index.hero.badge": "Version V1.0.0 · Windows · macOS · Linux · GNU GPLv2+",
+      "index.hero.badge": "Version V1.0.0 · Windows · macOS · Linux",
       "index.hero.heading": "Tableau blanc interactif et studio d’enseignement scientifique",
       "index.hero.lead":
         'Conçu en C++20 et GTK3 pour Windows, macOS et Linux, <strong>Sersif Board</strong> offre une encre de stylet sans latence, un volet PDF partagé avec recadrage animé, des tableaux natifs <code>.srb</code> et six thèmes de studio en direct.',
@@ -323,7 +318,7 @@
       "index.hero.ctaReleases": "GitHub Releases (v1.0.0)",
       "index.hero.ctaGuide": "Guide d’installation",
       "index.hero.credit":
-        "Créé et développé par <strong>Rida Sersif</strong> (2026) · Logiciel libre (GNU GPLv2+).",
+        "Créé et développé par <strong>Rida Sersif</strong> (2026).",
       "index.hero.imgAlt":
         "Capture réelle de Sersif Board V1.0.0 en thème Éclipse Dark Pro montrant la barre d’outils emoji, l’Explorateur et un cours sur l’oscillateur harmonique",
       "index.hero.imgCaption":
@@ -362,7 +357,7 @@
         'Les workflows GitHub Actions compilent et publient automatiquement les paquets natifs sur <a href="https://github.com/ridasersif/sersifBoard/releases/tag/v1.0.0" data-release-page-link>GitHub Releases</a> pour Windows, Linux et macOS.',
       "index.downloads.winTitle": "Windows (x64 et ARM64)",
       "index.downloads.winDesc":
-        'Choisissez l’<strong>installateur NSIS</strong> avec association des fichiers <code>.srb</code> ou l’archive <strong>Portable ZIP</strong> prête à l’emploi avec GTK3 intégré.',
+        'Choisissez l’<strong>installateur NSIS</strong> avec association des fichiers <code>.srb</code> et <code>.srbt</code> ou l’archive <strong>Portable ZIP</strong> prête à l’emploi avec GTK3 intégré.',
       "index.downloads.winX64Setup": "Windows x64 — Installateur NSIS",
       "index.downloads.winX64Portable": "Windows x64 — ZIP Portable",
       "index.downloads.winArmSetup": "Windows ARM64 — Installateur NSIS",
@@ -384,16 +379,13 @@
       "index.downloads.macGuide": "Étapes d’installation macOS",
       "index.downloads.btnDownload": "Télécharger",
       "index.downloads.btnRelease": "Voir sur Releases",
-      "index.downloads.noteAria": "Note de mise à jour",
-      "index.downloads.upgradeNote":
-        '<strong>Note aux testeurs pré-V1.0.0 :</strong> Si vous avez testé une préversion <code>1.3.8+sersif</code>, veuillez installer directement <code>V1.0.0</code> depuis <a href="https://github.com/ridasersif/sersifBoard/releases/tag/v1.0.0" data-release-page-link>GitHub Releases</a>, car <code>1.0.0</code> inaugure la numérotation officielle.',
 
       "index.features.heading": "Capacités du studio",
       "index.features.intro":
         "Conçu pour les enseignants, chercheurs et étudiants qui exigent une écriture fluide, des instruments scientifiques et un flux PDF rapide sans surcouche web lente.",
-      "index.features.f1Title": "Format natif <code>.srb</code> et compatibilité",
+      "index.features.f1Title": "Format natif <code>.srb</code>",
       "index.features.f1Body":
-        'Format XML compressé (<code>&lt;sersifboard&gt;</code>, MIME <code>application/x-srb</code>) avec arrière-plans <code>.srb.bg.pdf</code>, sauvegarde automatique et compatibilité complète <code>.xopp</code> / <code>.xoj</code>.',
+        'Format XML compressé (<code>&lt;sersifboard&gt;</code>, MIME <code>application/x-srb</code>) avec arrière-plans <code>.srb.bg.pdf</code>, modèles <code>.srbt</code> et sauvegarde automatique.',
       "index.features.f2Title": "Encre sans latence et gestion mémoire",
       "index.features.f2Body":
         "Chemin critique C++20/Cairo optimisé (<0,04 ms par événement de stylet), lissage intelligent du trait, cache PDF LRU borné en mémoire et aucun blocage pendant l’écriture.",
@@ -471,7 +463,7 @@
       "guide.winA2":
         "Double-cliquez sur l’installateur et choisissez la langue de l’assistant (<strong>English</strong>, <strong>Français</strong> ou <strong>العربية</strong>).",
       "guide.winA3":
-        'Choisissez l’installation utilisateur ou système, conservez les associations <code>.srb</code> / <code>.xopp</code> cochées et terminez l’assistant.',
+        'Choisissez l’installation utilisateur ou système, conservez les associations <code>.srb</code> / <code>.srbt</code> cochées et terminez l’assistant.',
       "guide.winA4":
         "Lancez <strong>Sersif Board</strong> depuis le menu Démarrer ou le raccourci du Bureau.",
       "guide.winOptB": "Option B — Archive ZIP Portable sans installation",
@@ -502,10 +494,8 @@
         "<strong>Vérification manuelle :</strong> Ouvrez <strong>Aide → Rechercher des mises à jour...</strong> ou cliquez sur <strong>Vérifier maintenant</strong> dans les <strong>Paramètres</strong>.",
       "guide.s2Li3":
         "<strong>Confidentialité :</strong> Décochez à tout moment <em>Rechercher automatiquement les mises à jour au démarrage</em> dans les Paramètres.",
-      "guide.s2Li4":
-        '<strong>Note pré-V1.0.0 :</strong> Les testeurs utilisant une préversion <code>1.3.8+sersif</code> doivent installer <code>V1.0.0</code> directement, car <code>1.0.0</code> démarre la numérotation officielle.',
 
-      "guide.s3Heading": "3. Format natif <code>.srb</code> et compatibilité",
+      "guide.s3Heading": "3. Format natif <code>.srb</code> et modèles <code>.srbt</code>",
       "guide.srbCaption": "Extensions de documents et fichiers compagnons pris en charge",
       "guide.srbCol1": "Extension",
       "guide.srbCol2": "Rôle",
@@ -519,9 +509,9 @@
       "guide.srbR3Role": "Sauvegarde automatique et récupération",
       "guide.srbR3Note":
         "Généré automatiquement afin de préserver votre travail en cas d’interruption imprévue.",
-      "guide.srbR4Role": "Fichiers Xournal++ / Xournal",
+      "guide.srbR4Role": "Modèle de page autonome",
       "guide.srbR4Note":
-        'Ouverts sans perte ; l’enregistrement sur place d’un fichier <code>.xopp</code> conserve sa balise racine <code>&lt;xournal&gt;</code>.',
+        'Modèle réutilisable d’arrière-plan et de mise en page (<code>application/x-srbt</code>) pour créer de nouveaux tableaux.',
 
       "guide.s4Heading": "4. Flux de travail et raccourcis essentiels",
       "guide.scCaption": "Actions courantes et raccourcis clavier",
@@ -548,7 +538,7 @@
 
       "build.title": "Compilation depuis les sources et licence | Sersif Board V1.0.0",
       "build.description":
-        "Compiler Sersif Board V1.0.0 en C++20 avec CMake et Ninja, exécuter les tests GoogleTest et consulter les mentions Rida Sersif (2026) et GNU GPLv2+.",
+        "Compiler Sersif Board V1.0.0 en C++20 avec CMake et Ninja, exécuter les tests GoogleTest et consulter les mentions légales Rida Sersif (2026).",
       "build.badge": "Guide développeur · V1.0.0",
       "build.heading": "Compilation depuis les sources et licence",
       "build.lead":
@@ -571,11 +561,11 @@
       "build.macTitle": "macOS",
       "build.macBody":
         'Compilez avec Homebrew ou JHBuild et empaquetez <code>SersifBoard.app</code> dans une image disque <code>.dmg</code>. Voir <code>readme/MacBuild.md</code>.',
-      "build.s4Heading": "4. Paternité, licence GNU GPLv2+ et attributions amont",
+      "build.s4Heading": "4. Paternité et licence",
       "build.s4P1":
-        '<strong>Sersif Board V1.0.0</strong> est Copyright © 2026 <strong>Rida Sersif</strong>, créé et maintenu par Rida Sersif sous licence <strong>GNU GPLv2 ou ultérieure (GNU GPLv2+)</strong>.',
+        '<strong>Sersif Board V1.0.0</strong> est un logiciel propriétaire à code source fermé — Copyright © 2026 <strong>Rida Sersif</strong> (<strong>Sersif Académie</strong>), Tous droits réservés.',
       "build.s4P2":
-        'Sersif Board s’appuie sur le code source libre de <strong>Xournal++</strong> et des composants de <strong>Xournal</strong>, tous deux sous licence GNU GPLv2+. L’ensemble des mentions légales et crédits d’origine est conservé intégralement dans <code>LICENSE</code>, <code>AUTHORS</code>, <code>copyright.txt</code> et <code>debian/copyright</code> sur le <a href="https://github.com/ridasersif/sersifBoard">dépôt GitHub</a>.'
+        'Les mentions de licence propriétaire, d’auteur et de droits d’auteur sont documentées dans <code>LICENSE</code>, <code>AUTHORS</code>, <code>copyright.txt</code> et <code>debian/copyright</code> sur le <a href="https://github.com/ridasersif/sersifBoard">dépôt GitHub</a>.'
     },
 
     ar: {
@@ -593,16 +583,16 @@
       "theme.dark": "الوضع الداكن",
       "theme.light": "الوضع الفاتح",
       "footer.copyright":
-        '<strong>Sersif Board V1.0.0</strong> — جميع الحقوق محفوظة © 2026 <strong>رضى سرسيف (Rida Sersif)</strong>.',
+        '<strong>Sersif Board V1.0.0</strong> — جميع الحقوق محفوظة © 2026 <strong>رضى سرسيف (Rida Sersif)</strong> — أكاديمية سرسيف (Sersif Académie).',
       "footer.license":
-        'مرخّص بموجب رخصة GNU GPLv2+. مبني على المشروعين مفتوحي المصدر Xournal++ وXournal (ملفات <code>AUTHORS</code> و<code>copyright.txt</code> و<code>LICENSE</code>).',
+        'برنامج احتكاري مغلق المصدر — راجع ملفات <code>LICENSE</code> و<code>AUTHORS</code> و<code>copyright.txt</code>.',
       "footer.repo": "مستودع GitHub",
       "footer.issues": "الإبلاغ عن مشكلة",
 
       "index.title": "Sersif Board V1.0.0 — السبورة التفاعلية واستوديو التدريس العلمي",
       "index.description":
         "Sersif Board V1.0.0 سبورة تفاعلية سريعة ومتعددة المنصات، واستوديو متكامل للتدريس العلمي والتعليق على ملفات PDF من تطوير رضى سرسيف (2026).",
-      "index.hero.badge": "الإصدار V1.0.0 · ويندوز · ماك · لينكس · GNU GPLv2+",
+      "index.hero.badge": "الإصدار V1.0.0 · ويندوز · ماك · لينكس",
       "index.hero.heading": "السبورة التفاعلية واستوديو التدريس العلمي",
       "index.hero.lead":
         'طُوّر برنامج <strong>Sersif Board</strong> بلغة C++20 ومكتبة GTK3 لأنظمة ويندوز وماك ولينكس، ليقدّم حبراً رقمياً بلا تأخير، ولوحة PDF جانبية مع اقتصاص متحرك، وصيغة <code>.srb</code> الأصلية، وست سمات استوديو حيّة للشرح المباشر.',
@@ -610,7 +600,7 @@
       "index.hero.ctaReleases": "إصدارات GitHub (v1.0.0)",
       "index.hero.ctaGuide": "دليل البدء والتثبيت",
       "index.hero.credit":
-        "من ابتكار وتطوير <strong>رضى سرسيف (Rida Sersif)</strong> (2026) · برمجية حرة (GNU GPLv2+).",
+        "من ابتكار وتطوير <strong>رضى سرسيف (Rida Sersif)</strong> (2026).",
       "index.hero.imgAlt":
         "لقطة حقيقية لبرنامج Sersif Board V1.0.0 بسمة إكليبس الداكنة وتظهر فيها أدوات الرسم والمستكشف ودرس فيزياء",
       "index.hero.imgCaption":
@@ -649,7 +639,7 @@
         'تقوم مسارات GitHub Actions ببناء ونشر الحزم الأصلية عبر <a href="https://github.com/ridasersif/sersifBoard/releases/tag/v1.0.0" data-release-page-link>إصدارات GitHub</a> لأنظمة ويندوز ولينكس وماك.',
       "index.downloads.winTitle": "ويندوز (Windows x64 وARM64)",
       "index.downloads.winDesc":
-        'اختر <strong>مثبّت NSIS</strong> مع ربط تلقائي لملفات <code>.srb</code>، أو <strong>النسخة المحمولة ZIP</strong> الجاهزة للتشغيل الفوري مع بيئة GTK3.',
+        'اختر <strong>مثبّت NSIS</strong> مع ربط تلقائي لملفات <code>.srb</code> و<code>.srbt</code>، أو <strong>النسخة المحمولة ZIP</strong> الجاهزة للتشغيل الفوري مع بيئة GTK3.',
       "index.downloads.winX64Setup": "ويندوز x64 — مثبّت NSIS",
       "index.downloads.winX64Portable": "ويندوز x64 — نسخة محمولة ZIP",
       "index.downloads.winArmSetup": "ويندوز ARM64 — مثبّت NSIS",
@@ -671,16 +661,13 @@
       "index.downloads.macGuide": "خطوات التثبيت على ماك",
       "index.downloads.btnDownload": "تحميل مباشر",
       "index.downloads.btnRelease": "صفحة الإصدارات",
-      "index.downloads.noteAria": "تنبيه الترقية",
-      "index.downloads.upgradeNote":
-        '<strong>تنبيه لمختبري النسخة التجريبية السابقة:</strong> إذا كنت قد جرّبت سابقاً نسخة تجريبية غير منشورة برقم <code>1.3.8+sersif</code>، يُرجى تثبيت الإصدار الرسمي <code>V1.0.0</code> مباشرة من <a href="https://github.com/ridasersif/sersifBoard/releases/tag/v1.0.0" data-release-page-link>إصدارات GitHub</a>، لأن <code>1.0.0</code> يبدأ الترقيم الرسمي المستقر.',
 
       "index.features.heading": "قدرات وإمكانات الاستوديو",
       "index.features.intro":
         "صُمّم للمعلمين والباحثين والطلبة الذين يحتاجون إلى خط يدوي دقيق، وأدوات هندسية ورياضية، ومعالجة سلسة لملفات PDF دون ثقل تطبيقات الويب.",
-      "index.features.f1Title": "صيغة الملفات الأصلية <code>.srb</code> والتوافق",
+      "index.features.f1Title": "صيغة الملفات الأصلية <code>.srb</code>",
       "index.features.f1Body":
-        'ملف XML مضغوط بفعالية (<code>&lt;sersifboard&gt;</code>، نوع MIME <code>application/x-srb</code>) مع خلفيات مرافقة <code>.srb.bg.pdf</code>، وحفظ تلقائي ذكي، وتوافق كامل مع ملفات <code>.xopp</code> و<code>.xoj</code>.',
+        'ملف XML مضغوط بفعالية (<code>&lt;sersifboard&gt;</code>، نوع MIME <code>application/x-srb</code>) مع خلفيات مرافقة <code>.srb.bg.pdf</code>، وقوالب صفحات <code>.srbt</code>، وحفظ تلقائي ذكي.',
       "index.features.f2Title": "حبر رقمي بلا تأخير وإدارة ذكية للذاكرة",
       "index.features.f2Body":
         "مسار رسم فائق السرعة بـ C++20 وCairo (أقل من 0.04 مللي ثانية لكل حركة قلم)، وتنعيم ذكي للخطوط، وذاكرة مؤقتة مضبوطة بالبايت لملفات PDF دون أي تقطّع أثناء الكتابة.",
@@ -758,7 +745,7 @@
       "guide.winA2":
         "انقر نقراً مزدوجاً على المثبّت واختر لغة المعالج (<strong>العربية</strong> أو <strong>Français</strong> أو <strong>English</strong>).",
       "guide.winA3":
-        'حدّد التثبيت للمستخدم الحالي أو لجميع المستخدمين، وأبقِ ربط صيغ <code>.srb</code> و<code>.xopp</code> مفعّلاً ثم أكمل التثبيت.',
+        'حدّد التثبيت للمستخدم الحالي أو لجميع المستخدمين، وأبقِ ربط صيغ <code>.srb</code> و<code>.srbt</code> مفعّلاً ثم أكمل التثبيت.',
       "guide.winA4":
         "شغّل <strong>Sersif Board</strong> من قائمة ابدأ أو اختصار سطح المكتب.",
       "guide.winOptB": "الخيار ب — النسخة المحمولة ZIP دون تثبيت",
@@ -789,10 +776,8 @@
         "<strong>الفحص اليدوي:</strong> اختر <strong>مساعدة ← التحقق من التحديثات...</strong> من شريط القوائم، أو افتح <strong>الإعدادات</strong> واضغط <strong>التحقق الآن</strong>.",
       "guide.s2Li3":
         "<strong>الخصوصية والتحكم:</strong> يمكنك إلغاء تحديد خيار <em>التحقق تلقائياً من التحديثات عند البدء</em> من الإعدادات في أي وقت.",
-      "guide.s2Li4":
-        '<strong>ملاحظة الترقية من النسخ التجريبية:</strong> يُنصح مختبرو النسخة التجريبية السابقة <code>1.3.8+sersif</code> بتحميل <code>V1.0.0</code> وتثبيته مباشرة، لأن <code>1.0.0</code> يبدأ الترقيم الرسمي النظيف.',
 
-      "guide.s3Heading": "3. صيغة الملفات الأصلية <code>.srb</code> والتوافق",
+      "guide.s3Heading": "3. صيغة الملفات الأصلية <code>.srb</code> وقوالب <code>.srbt</code>",
       "guide.srbCaption": "امتدادات المستندات والملفات المرافقة المدعومة",
       "guide.srbCol1": "الامتداد",
       "guide.srbCol2": "الدور",
@@ -805,9 +790,9 @@
         "يُحفظ تلقائياً بجانب ملف السبورة عند التعليق على نسخة من ملف PDF مصدري.",
       "guide.srbR3Role": "الحفظ التلقائي والاسترداد عند الأعطال",
       "guide.srbR3Note": "يُنشأ تلقائياً لضمان عدم ضياع عملك عند أي انقطاع مفاجئ.",
-      "guide.srbR4Role": "ملفات Xournal++ / Xournal السابقة",
+      "guide.srbR4Role": "قالب صفحة مستقل",
       "guide.srbR4Note":
-        'تُفتح بسلاسة تامة؛ وعند حفظ ملف <code>.xopp</code> في مكانه يحافظ على وسم <code>&lt;xournal&gt;</code> الجذري للتبادل.',
+        'قالب قابل لإعادة الاستخدام للخلفية والتخطيط (<code>application/x-srbt</code>) عند إنشاء سبورات جديدة.',
 
       "guide.s4Heading": "4. إجراءات العمل الأساسية واختصارات لوحة المفاتيح",
       "guide.scCaption": "الإجراءات الشائعة واختصارات لوحة المفاتيح",
@@ -834,7 +819,7 @@
 
       "build.title": "البناء من المصدر والترخيص | Sersif Board V1.0.0",
       "build.description":
-        "بناء Sersif Board V1.0.0 من الشيفرة المصدرية C++20 باستخدام CMake وNinja، وتشغيل اختبارات GoogleTest، ومراجعة حقوق رضى سرسيف (2026) ورخصة GNU GPLv2+.",
+        "بناء Sersif Board V1.0.0 من الشيفرة المصدرية C++20 باستخدام CMake وNinja، وتشغيل اختبارات GoogleTest، ومراجعة حقوق رضى سرسيف (2026) وتفاصيل الترخيص.",
       "build.badge": "دليل المطورين · V1.0.0",
       "build.heading": "البناء من الشيفرة المصدرية والترخيص",
       "build.lead":
@@ -857,11 +842,11 @@
       "build.macTitle": "ماك (macOS)",
       "build.macBody":
         'ابنِ الاعتماديات عبر Homebrew أو JHBuild وحزّم تطبيق <code>SersifBoard.app</code> داخل ملف <code>.dmg</code> قابل للتوزيع. راجع <code>readme/MacBuild.md</code>.',
-      "build.s4Heading": "4. حقوق التأليف ورخصة GNU GPLv2+ والإسناد الأصلي",
+      "build.s4Heading": "4. حقوق التأليف والترخيص",
       "build.s4P1":
-        '<strong>Sersif Board V1.0.0</strong> حقوق التأليف © 2026 <strong>رضى سرسيف (Rida Sersif)</strong>، طوّره ويصونه رضى سرسيف ويُوزّع بموجب رخصة <strong>GNU العمومية الإصدار 2 أو أحدث (GNU GPLv2+)</strong>.',
+        '<strong>Sersif Board V1.0.0</strong> برنامج احتكاري مغلق المصدر — جميع الحقوق محفوظة © 2026 <strong>رضى سرسيف (Rida Sersif)</strong> — <strong>أكاديمية سرسيف (Sersif Académie)</strong>.',
       "build.s4P2":
-        'بُني Sersif Board على الشيفرة المصدرية مفتوحة المصدر لمشروع <strong>Xournal++</strong> وأجزاء من <strong>Xournal</strong> الخاضعين لرخصة GNU GPLv2+. وتُحفظ جميع إشعارات حقوق النشر الأصلية وأسماء المساهمين وتراخيص المكونات الخارجية حرفياً في ملفات <code>LICENSE</code> و<code>AUTHORS</code> و<code>copyright.txt</code> و<code>debian/copyright</code> داخل <a href="https://github.com/ridasersif/sersifBoard">مستودع GitHub</a>.'
+        'تُوثَّق جميع تفاصيل الترخيص الاحتكاري وحقوق التأليف والنشر في ملفات <code>LICENSE</code> و<code>AUTHORS</code> و<code>copyright.txt</code> و<code>debian/copyright</code> داخل <a href="https://github.com/ridasersif/sersifBoard">مستودع GitHub</a>.'
     }
   };
 

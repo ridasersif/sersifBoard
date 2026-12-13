@@ -1,6 +1,9 @@
-//
-// Created by ulrich on 06.04.19.
-//
+/*
+ * Sersif Board
+ *
+ * Copyright (C) 2026 Rida Sersif
+ *
+ */
 
 #include "PenInputHandler.h"
 
@@ -603,7 +606,7 @@ void PenInputHandler::actionLeaveWindow(InputEvent const& event) {
 
         int offsetX = 0, offsetY = 0;
 
-        // TODO(fabian): make offset dependent on how big the distance between pen and view is
+        // TODO: make offset dependent on how big the distance between pen and view is
         if (eventX < WIDGET_SCROLL_BORDER) {
             offsetX = -10;
         }

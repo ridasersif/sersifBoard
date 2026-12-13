@@ -47,7 +47,7 @@ configure_file (sersifboard-thumbnailer.schemas sersifboard-thumbnailer.schemas 
 add_custom_target (desktop-install-thumbnailer
   COMMAND "${PROJECT_SOURCE_DIR}/src/srb-preview-extractor/desktop-install.sh" install
 
-  COMMENT "Install sersif-board-thumbnailer as srb/xoj file thumbnail generator"
+  COMMENT "Install sersif-board-thumbnailer as .srb file thumbnail generator"
   DEPENDS sersif-board-thumbnailer
   SOURCES sersifboard-thumbnailer.schemas desktop-install.sh
 )
@@ -55,6 +55,6 @@ add_custom_target (desktop-install-thumbnailer
 add_custom_target (desktop-uninstall-thumbnailer
   COMMAND "${PROJECT_SOURCE_DIR}/src/srb-preview-extractor/desktop-install.sh" uninstall
 
-  COMMENT "Uninstall sersif-board-thumbnailer as srb/xoj file thumbnail generator"
+  COMMENT "Uninstall sersif-board-thumbnailer as .srb file thumbnail generator"
   SOURCES sersifboard-thumbnailer.schemas desktop-install.sh
 )

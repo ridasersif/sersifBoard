@@ -16,7 +16,7 @@
 #include "control/settings/Settings.h"  // for Settings
 #include "util/StringUtils.h"
 
-#include "SNDFileCpp.h"  // for make_snd_file, xoj
+#include "SNDFileCpp.h"  // for make_snd_file
 
 using namespace srb;
 

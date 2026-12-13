@@ -259,10 +259,8 @@ auto SrbPageView::onButtonPressEvent(const PositionInputData& pos) -> bool {
 
         if (this->inputHandler) {
             /**
-             * Due to https://github.com/xournalpp/xournalpp/issues/4377
-             * some devices under some configurations can start an action while another one has already started
-             * This is a workaround to avoid mem leaks and segfaults
-             * This `if` statement can probably be replaced by an `assert` once #4377 is fixed
+             * Some devices under some configurations can start an action while another one has already started.
+             * This is a workaround to avoid mem leaks and segfaults.
              */
             g_warning("InputHandler already exists upon SrbPageView::onButtonPressEvent. Deleting it (and its views)");
             eraseViewsOf(this->overlayViews, this->inputHandler.get());

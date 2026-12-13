@@ -1,8 +1,8 @@
 # <img src="ui/pixmaps/ma.sersifacademie.sersifboard.svg" align="left" width="100" height="100" alt="Sersif Board logo"> <br> Sersif Board
 
-**Sersif Board V1.0.0** (`1.0.0`) is a fast, modern, cross-platform interactive whiteboard, scientific teaching studio, and PDF annotation suite developed by **Rida Sersif** in **2026** ([taalim.sersifacademie.ma](https://taalim.sersifacademie.ma/)).
+**Sersif Board V1.0.0** (`1.0.0`) is a fast, modern, cross-platform interactive whiteboard, scientific teaching studio, and PDF annotation suite developed by **Rida Sersif** in **2026**.
 
-**Copyright © 2026 Rida Sersif — Developed by Rida Sersif (2026)** · Licensed under the **GNU General Public License v2.0 or later (GNU GPLv2+)**.
+**Copyright © 2026 Rida Sersif — Sersif Académie (`sersifacademie`). Proprietary & Closed-Source — All Rights Reserved.**
 
 - **Documentation Website:** [ridasersif.github.io/sersifBoard](https://ridasersif.github.io/sersifBoard/) ([local static site](docs/index.html))
 - **Downloads & Releases:** [github.com/ridasersif/sersifBoard/releases](https://github.com/ridasersif/sersifBoard/releases)
@@ -21,8 +21,6 @@ Pre-built installers and portable packages are published automatically via GitHu
 | **Linux** (x86_64 / ARM64) | **`sersif-board-1.0.0-x86_64.AppImage`**, **`sersif-board-1.0.0-aarch64.AppImage`**, **`.deb`** (Debian/Ubuntu), **`.rpm`** (Fedora) | Portable AppImage + native system packages |
 | **macOS** (Apple Silicon & Intel) | **`sersif-board-1.0.0-macOS-ARM64.dmg`** & **`sersif-board-1.0.0-macOS-X64.dmg`** (`SersifBoard.app`) | Self-contained macOS `.app` disk images |
 
-> **Upgrading from pre-release `1.3.8+sersif`:** `V1.0.0` (`1.0.0`) is the official release baseline. Early testers running pre-release `1.3.8+sersif` should download and install `V1.0.0` directly from [GitHub Releases](https://github.com/ridasersif/sersifBoard/releases/tag/v1.0.0).
-
 ### Automatic & Manual In-App Updates
 
 Sersif Board includes a built-in update checker powered by [GitHub Releases](https://github.com/ridasersif/sersifBoard/releases):
@@ -37,7 +35,7 @@ Sersif Board includes a built-in update checker powered by [GitHub Releases](htt
 Engineered in C++20 with GTK3 for Windows, Linux, and macOS, **Sersif Board** combines responsive low-latency ink rendering with a studio-grade pedagogical workflow:
 
 ### Studio Experience
-- **Native `.srb` File Format** — Dedicated gzipped XML document format (`<sersifboard>` root, MIME `application/x-srb`) with attached background PDF support (`.srb.bg.pdf`), workspace boards, session drafts, autosave, and full backward compatibility for opening and editing legacy `.xopp` and `.xoj` files.
+- **Native `.srb` File Format** — Exclusive gzipped XML document format (`<sersifboard>` root, MIME `application/x-srb`) with attached background PDF support (`.srb.bg.pdf`), standalone page templates (`.srbt`, MIME `application/x-srbt`), workspace boards, session drafts, and autosave.
 - **6 Built-In Studio Themes** — Instant live theme switching across headerbars, toolbars, sidebars, and modals:
   1. **Eclipse** (Studio Dark)
   2. **Light** (Studio Light)
@@ -56,11 +54,11 @@ Engineered in C++20 with GTK3 for Windows, Linux, and macOS, **Sersif Board** co
 - **LaTeX Formula Editor** — Built-in resizable LaTeX editor with syntax highlighting and customizable templates (requires a local TeX distribution).
 - **Rich Backgrounds & Templates** — Ruled, graph, dotted, isometric, and chalkboard/studio backgrounds with custom page templates and `.gpl` color palettes (`sersif-board.gpl`).
 - **Text, Images & Audio** — Add styled text and images, and record/play back audio synchronized with handwritten notes.
-- **Export & Scripting** — Export boards to **PDF**, **SVG**, **PNG**, or legacy **`.xoj`** via GUI or CLI; extend workflows with **Lua** plugins.
+- **Export & Scripting** — Export boards to **PDF**, **SVG**, or **PNG** via GUI or CLI; extend workflows with **Lua** plugins.
 
 ### Supported UI Languages
 
-Sersif Board provides **100% core UI translation coverage** across its primary studio languages alongside 35+ community localizations:
+Sersif Board provides **100% core UI translation coverage** across its primary studio languages alongside 35+ additional localizations:
 
 - **English** (US & British English `en_GB`)
 - **Français** (`fr`)
@@ -114,17 +112,14 @@ Sersif Board provides **100% core UI translation coverage** across its primary s
 
 ---
 
-## Native `.srb` File Format & Legacy Compatibility
+## Native `.srb` File Format
 
-Sersif Board saves documents in its native **`.srb`** format (`application/x-srb`):
+Sersif Board uses **`.srb`** (`application/x-srb`) exclusively for documents and **`.srbt`** (`application/x-srbt`) for standalone page templates:
 
 - **Structure**: A compact gzipped XML archive using the `<sersifboard>` root element to store pages, vector strokes, text, LaTeX formulas, embedded images, layers, and background definitions.
 - **Attached PDF Backgrounds**: When attaching a PDF background, Sersif Board stores the companion PDF cleanly alongside the board as `<name>.srb.bg.pdf`.
 - **Autosave & Recovery**: Automatic backups are written as `.autosave.srb` and emergency crash recovery files as `emergencysave.srb`.
-- **Legacy `.xopp` & `.xoj` Compatibility**:
-  - Sersif Board seamlessly reads legacy `.xopp` and `.xoj` files (including legacy `.xopp.bg.pdf` companion PDFs).
-  - Saving an opened legacy `.xopp` file in place preserves its `<xournal>` root tag for interchange, while new files and *Save As* default to `.srb`.
-  - Exporting to legacy `.xoj` remains supported (note that Sersif Board-specific extensions are omitted in `.xoj` exports).
+- **Templates**: Reusable page templates are stored in `.srbt` format (`application/x-srbt`).
 
 ---
 
@@ -167,14 +162,13 @@ ctest --output-on-failure
 
 ---
 
-## Contributing
+## Development Notes
 
-Contributions, bug reports, translations, and feature proposals for **Sersif Board** are welcome! Please read [CONTRIBUTING.md](./CONTRIBUTING.md) for development setup, C++20 coding conventions, and pull request guidelines.
+See [CONTRIBUTING.md](./CONTRIBUTING.md) for local build setup and C++20 coding conventions.
 
 ---
 
-## Authorship, License & Legal Attribution
+## Authorship & License
 
-- **Sersif Board** — **Copyright © 2026 Rida Sersif** ([taalim.sersifacademie.ma](https://taalim.sersifacademie.ma/)). Developed by **Rida Sersif** in **2026**.
-- **License**: Sersif Board is free and open-source software licensed under the **GNU General Public License, version 2 or (at your option) any later version (GNU GPLv2+)**. See the verbatim license text in [LICENSE](./LICENSE).
-- **Upstream Open-Source Attribution**: Sersif Board is built upon the open-source **Xournal++** codebase (and portions of **Xournal**), both distributed under the GNU GPLv2+. In full compliance with the GNU GPLv2+, all upstream copyright notices, contributor credits, and third-party asset licenses are preserved in [AUTHORS](./AUTHORS), [copyright.txt](./copyright.txt), and [debian/copyright](./debian/copyright).
+- **Sersif Board** — **Copyright © 2026 Rida Sersif — Sersif Académie**. Developed solely by **Rida Sersif** in **2026**.
+- **License**: Proprietary / Closed-Source (**All Rights Reserved** — private use). See [LICENSE](./LICENSE), [AUTHORS](./AUTHORS), and [copyright.txt](./copyright.txt) for full proprietary license, authorship, and copyright details.

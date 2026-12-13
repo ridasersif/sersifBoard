@@ -3,7 +3,7 @@
  *
  * Displays a Rectangle to see while selecting space for an image
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 #pragma once
 

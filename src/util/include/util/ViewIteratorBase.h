@@ -4,7 +4,7 @@
  * A C++20-style view for containers with values pointer
  * Such a view is not allowed to modify the pointed objects.
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 
 #pragma once

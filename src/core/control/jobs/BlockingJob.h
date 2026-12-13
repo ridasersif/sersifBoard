@@ -3,7 +3,7 @@
  *
  * A job which is done in the GTK main thread, but the application is blocked
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 
 #pragma once

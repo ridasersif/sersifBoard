@@ -3,7 +3,7 @@
  *
  * The main application
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 
 #include "control/CrashHandler.h"  // for installCrashHandlers

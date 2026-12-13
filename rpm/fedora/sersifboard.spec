@@ -13,7 +13,7 @@ Version:        %{version_string}
 Release:        1%{dist}
 Summary:        Handwriting note-taking software with PDF annotation support
 
-License:        GPLv2+
+License:        Proprietary
 URL:            https://github.com/ridasersif/sersifBoard
 Source0:        %{name}.tar.gz
 
@@ -26,7 +26,6 @@ BuildRequires:  gettext
 BuildRequires:  git
 BuildRequires:  help2man
 BuildRequires:  libappstream-glib
-#This would be the right way to do it xpp downloads from Google nonetheless.
 %{?_gtest:
 BuildRequires:  pkgconfig(gtest)
 }
@@ -98,7 +97,7 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/ma.sersifacademie.ser
 appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/ma.sersifacademie.sersifboard.appdata.xml
 
 %files -f %{name}.lang
-%license LICENSE
+%license LICENSE copyright.txt
 %doc README.md AUTHORS
 %{_bindir}/sersif-board-thumbnailer
 %{_bindir}/SersifBoard
@@ -122,30 +121,3 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/ma.sersifacade
 %changelog
 * Thu Dec 10 2026 Rida Sersif <support@sersifacademie.ma> - 1.0.0-1
 - Release Sersif Board V1.0.0
-
-* Thu Oct 15 2026 Luya Tshimbalanga <luya@fedoraproject.org>
-- Fix RPM out-of-source builds and remove unused CMake option
-
-* Mon Sep 9 2024 Luya Tshimbalanga <luya@fedoraproject.org>
-- Disable cpptrace support
-- Enable qpdf support
-- Remove unneeded wrapper
-
-* Mon Sep 9 2024 Luya Tshimbalanga <luya@fedoraproject.org>
-- Add color palettes support
-
-* Fri Apr 1 2022 Michael J Gruber <mjg@fedoraproject.org>
-- Switch spec file to rpkg format
-
-* Sun Mar 6 2022 Luya Tshimbalanga <luya@fedoraproject.org>
-- Port enhanced spec file from Michael J Gruber version
-
-* Thu Oct 21 2021 Ulrich Huber <ulrich@huberulrich.de>
-- See https://github.com/%{name}/%{name}/CHANGELOG.md
-
-* Sat Feb 20 2021 Luya Tshimbalanga <luya@fedoraproject.org>
-- Add librsvg2 dependencies
-- Add notice about daily git snapshot
-
-* Mon Dec 16 2019 Luya Tshimbalanga <luya@fedoraproject.org>
-- Implement some version autodetection to reduce maintenance work.

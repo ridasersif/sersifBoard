@@ -3,7 +3,7 @@
  *
  * Helper for reading / writing files
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 
 #pragma once
@@ -44,7 +44,7 @@ namespace Util {
 [[maybe_unused]] [[nodiscard]] std::string getEscapedPath(const fs::path& path);
 
 /**
- * @return true if this file has .srb, .xopp or .xoj extension
+ * @return true if this file has .srb extension
  */
 [[maybe_unused]] [[nodiscard]] bool hasBoardFileExt(const fs::path& path);
 
@@ -67,10 +67,10 @@ namespace Util {
 [[nodiscard]] bool isAbsolute(const fs::path& path);
 
 /**
- * Clear the Sersif Board / Xournal extensions ignoring case (.srb, .xoj, .xopp)
+ * Clear the Sersif Board extension ignoring case (.srb)
  *
  * @param ext An extension to clear additionally, eg .pdf (would also clear
- *  .PDF.srb, .PDF.xopp etc.)
+ *  .PDF.srb etc.)
  */
 void clearExtensions(fs::path& path, const std::string& ext = "");
 
@@ -118,8 +118,8 @@ private:
 
 enum class PathStorageMode { AS_ABSOLUTE_PATH, AS_RELATIVE_PATH };
 /**
- * A Sersif Board / Xournalpp file may include references to other PDF, PNG, etc. files on disk. This function converts an asset path
- * to a string destined for storage (e.g. in a .srb or .xopp file).
+ * A Sersif Board file may include references to other PDF, PNG, etc. files on disk. This function converts an asset path
+ * to a string destined for storage (e.g. in a .srb file).
  *
  * If mode == ABSOLUTE, the path is made absolute before being converted to string
  * If mode == RELATIVE, this function assumes the board file is in the directory `base` and it attempts to convert

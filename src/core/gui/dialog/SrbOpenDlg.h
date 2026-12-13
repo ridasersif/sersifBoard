@@ -1,9 +1,9 @@
 /*
  * Sersif Board
  *
- * GTK Open dialog to select XOJ (or PDF) file with preview
+ * GTK Open dialog to select .srb (or PDF) file with preview
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 
 #pragma once

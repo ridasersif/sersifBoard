@@ -411,7 +411,6 @@ Set export parameters</property>
                       <item id="pdf">PDF</item>
                       <item id="png">PNG</item>
                       <item id="svg">SVG</item>
-                      <item id="xoj">XOJ</item>
                     </items>
                   </object>
                   <packing>

@@ -3,7 +3,7 @@
  *
  * The recent opened files
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 
 #pragma once
@@ -23,8 +23,6 @@ class Control;
  */
 namespace RecentManager {
 constexpr auto const* MIME = "application/x-srb";
-constexpr auto const* MIME_XOPP = "application/x-xopp";
-constexpr auto const* MIME_XOJ = "application/x-xoj";
 constexpr auto const* MIME_PDF = "application/x-pdf";
 constexpr auto const* GROUP = "sersif-board";
 constexpr int MAX_RECENT = 10;
@@ -54,7 +52,7 @@ public:
 using GtkRecentInfoSPtr = srb::util::CLibrariesSPtr<GtkRecentInfo, GtkRecentInfoHandler>;
 
 /**
- * Returns the most recent xoj item from the underlying GtkRecentManager
+ * Returns the most recent board item from the underlying GtkRecentManager
  * or nullptr, if no recent files exist
  */
 GtkRecentInfoSPtr getMostRecent();
@@ -63,7 +61,7 @@ GtkRecentInfoSPtr getMostRecent();
  *
  */
 struct RecentFiles {
-    TinyVector<GtkRecentInfoSPtr, MAX_RECENT> recentXoppFiles;
+    TinyVector<GtkRecentInfoSPtr, MAX_RECENT> recentSrbFiles;
     TinyVector<GtkRecentInfoSPtr, MAX_RECENT> recentPdfFiles;
 };
 RecentFiles getRecentFiles();

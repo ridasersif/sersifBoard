@@ -3,7 +3,7 @@
  *
  * Class for lined backgrounds (= ruled + vertical margin line)
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 
 #pragma once

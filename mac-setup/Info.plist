@@ -22,7 +22,7 @@
     <key>CFBundleInfoDictionaryVersion</key>
     <string>6.0</string>
     <key>NSHumanReadableCopyright</key>
-    <string>Copyright © 2026 Rida Sersif (GNU GPLv2+)</string>
+    <string>Copyright © 2026 Rida Sersif</string>
 
     <key>LSMinimumSystemVersion</key>
     <string>10.15</string>
@@ -77,23 +77,7 @@
       <dict>
         <key>CFBundleTypeExtensions</key>
         <array>
-          <string>xopp</string>
-        </array>
-        <key>CFBundleTypeIconFile</key>
-        <string>sersifboard.icns</string>
-        <key>CFBundleTypeName</key>
-        <string>Xournal++ Document</string>
-        <key>CFBundleTypeMIMETypes</key>
-        <array>
-          <string>application/x-xopp</string>
-        </array>
-        <key>CFBundleTypeRole</key>
-        <string>Editor</string>
-      </dict>
-      <dict>
-        <key>CFBundleTypeExtensions</key>
-        <array>
-          <string>xopt</string>
+          <string>srbt</string>
         </array>
         <key>CFBundleTypeIconFile</key>
         <string>sersifboard.icns</string>
@@ -101,23 +85,7 @@
         <string>Sersif Board Template</string>
         <key>CFBundleTypeMIMETypes</key>
         <array>
-          <string>application/x-xopt</string>
-        </array>
-        <key>CFBundleTypeRole</key>
-        <string>Editor</string>
-      </dict>
-      <dict>
-        <key>CFBundleTypeExtensions</key>
-        <array>
-          <string>xoj</string>
-        </array>
-        <key>CFBundleTypeIconFile</key>
-        <string>sersifboard.icns</string>
-        <key>CFBundleTypeName</key>
-        <string>Xournal Document</string>
-        <key>CFBundleTypeMIMETypes</key>
-        <array>
-          <string>application/x-xojpp</string>
+          <string>application/x-srbt</string>
         </array>
         <key>CFBundleTypeRole</key>
         <string>Editor</string>
@@ -150,29 +118,7 @@
       </dict>
       <dict>
         <key>UTTypeIdentifier</key>
-        <string>com.github.xournalpp.xopp</string>
-        <key>UTTypeConformsTo</key>
-        <array>
-          <string>public.data</string>
-          <string>org.gnu.gnu-zip-archive</string>
-        </array>
-        <key>UTTypeDescription</key>
-        <string>Xournal++ Document</string>
-        <key>UTTypeTagSpecification</key>
-        <dict>
-          <key>public.mime-type</key>
-          <array>
-            <string>application/x-xopp</string>
-          </array>
-          <key>public.filename-extension</key>
-          <array>
-            <string>xopp</string>
-          </array>
-        </dict>
-      </dict>
-      <dict>
-        <key>UTTypeIdentifier</key>
-        <string>com.github.xournalpp.xopt</string>
+        <string>ma.sersifacademie.sersifboard.srbt</string>
         <key>UTTypeConformsTo</key>
         <array>
           <string>public.data</string>
@@ -184,33 +130,11 @@
         <dict>
           <key>public.mime-type</key>
           <array>
-            <string>application/x-xopt</string>
+            <string>application/x-srbt</string>
           </array>
           <key>public.filename-extension</key>
           <array>
-            <string>xopt</string>
-          </array>
-        </dict>
-      </dict>
-      <dict>
-        <key>UTTypeIdentifier</key>
-        <string>net.sourceforge.xournal.xoj</string>
-        <key>UTTypeConformsTo</key>
-        <array>
-          <string>public.data</string>
-          <string>org.gnu.gnu-zip-archive</string>
-        </array>
-        <key>UTTypeDescription</key>
-        <string>Xournal Document</string>
-        <key>UTTypeTagSpecification</key>
-        <dict>
-          <key>public.mime-type</key>
-          <array>
-            <string>application/x-xojpp</string>
-          </array>
-          <key>public.filename-extension</key>
-          <array>
-            <string>xoj</string>
+            <string>srbt</string>
           </array>
         </dict>
       </dict>

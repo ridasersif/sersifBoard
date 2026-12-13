@@ -46,23 +46,23 @@ static void gtk_sersif_board_get_property(GObject* object, guint prop_id, GValue
 
 auto gtk_sersif_board_new(BoardView* view, InputContext* inputContext, GtkAdjustment* vadj, GtkAdjustment* hadj)
         -> GtkWidget* {
-    GtkSersifBoard* xoj = GTK_SERSIF_BOARD(g_object_new(gtk_sersif_board_get_type(), nullptr));
-    xoj->view = view;
-    xoj->scrollHandling = inputContext->getScrollHandling();
-    xoj->layout = new Layout(view, inputContext->getScrollHandling());
-    xoj->selection = nullptr;
-    xoj->input = inputContext;
+    GtkSersifBoard* board = GTK_SERSIF_BOARD(g_object_new(gtk_sersif_board_get_type(), nullptr));
+    board->view = view;
+    board->scrollHandling = inputContext->getScrollHandling();
+    board->layout = new Layout(view, inputContext->getScrollHandling());
+    board->selection = nullptr;
+    board->input = inputContext;
 
     // Scrollable interface
-    xoj->vadjustment = GTK_ADJUSTMENT(g_object_ref(vadj));
-    xoj->hadjustment = GTK_ADJUSTMENT(g_object_ref(hadj));
-    xoj->vscroll_policy = GTK_SCROLL_NATURAL;
-    xoj->hscroll_policy = GTK_SCROLL_NATURAL;
+    board->vadjustment = GTK_ADJUSTMENT(g_object_ref(vadj));
+    board->hadjustment = GTK_ADJUSTMENT(g_object_ref(hadj));
+    board->vscroll_policy = GTK_SCROLL_NATURAL;
+    board->hscroll_policy = GTK_SCROLL_NATURAL;
 
 
-    xoj->input->connect(GTK_WIDGET(xoj));
+    board->input->connect(GTK_WIDGET(board));
 
-    return GTK_WIDGET(xoj);
+    return GTK_WIDGET(board);
 }
 
 enum { PROP_0, PROP_HADJUSTMENT, PROP_VADJUSTMENT, PROP_HSCROLL_POLICY, PROP_VSCROLL_POLICY };

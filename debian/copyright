@@ -1,38 +1,21 @@
-Sersif Board — Copyright (C) 2026 Rida Sersif (GNU GPLv2+)
-Developed by Rida Sersif in 2026 (Sersif Académie)
+Sersif Board — Copyright (C) 2026 Rida Sersif — Sersif Académie
+Proprietary & Closed-Source Software — All Rights Reserved
 
-Author / Copyright Holder:
+Sole Creator, Author & Copyright Holder:
     Copyright (C) 2026 Rida Sersif <support@sersifacademie.ma>
+    Sersif Académie (sersifacademie — https://taalim.sersifacademie.ma/)
 
 Webpage:
-    https://taalim.sersifacademie.ma/
+    https://ridasersif.github.io/sersifBoard/
 
-Upstream Attribution (GNU GPLv2+):
-    Sersif Board is derived from the open-source Xournal++ project
-    (https://github.com/xournalpp/xournalpp/) and portions of Xournal:
-    Copyright (C) 2010-2025 Xournal++ Developers and Contributors
-    Copyright (C) 2005-2018 Xournal Team Members
-    See AUTHORS and copyright.txt for the complete contributor list.
+Source Repository:
+    https://github.com/ridasersif/sersifBoard
 
 License:
+    Proprietary / Closed-Source — Copyright (C) 2026 Rida Sersif (Sersif Académie).
+    All Rights Reserved. Developed for private use; unauthorized redistribution
+    or modification is prohibited.
+    See LICENSE, AUTHORS, and copyright.txt in the Sersif Board repository.
 
-    This package is free software; you can redistribute it and/or modify
-    it under the terms of the GNU General Public License as published by
-    the Free Software Foundation; either version 2 of the License, or
-    (at your option) any later version.
-
-    This package is distributed in the hope that it will be useful,
-    but WITHOUT ANY WARRANTY; without even the implied warranty of
-    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-    GNU General Public License for more details.
-
-    You should have received a copy of the GNU General Public License
-    along with this package; if not, write to the Free Software
-    Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301 USA
-
-On Debian systems, the complete text of the GNU General
-Public License can be found in `/usr/share/common-licenses/GPL-2'.
-
-The Debian packaging is Copyright (C) 2026 Rida Sersif <support@sersifacademie.ma>
-(derived from upstream packaging (C) 2018, Andreas Butti <andreasbutti@gmail.com>)
-and is licensed under the GNU GPLv2+, see above.
+Packaging:
+    Copyright (C) 2026 Rida Sersif <support@sersifacademie.ma> (Sersif Académie)

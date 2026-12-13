@@ -1,6 +1,6 @@
 # Compilation and Testing — Sersif Board
 
-**Copyright © 2026 Rida Sersif — Developed by Rida Sersif in 2026 (Sersif Académie, GNU GPLv2+)**
+**Copyright © 2026 Rida Sersif — Developed by Rida Sersif in 2026 (Sersif Académie)**
 
 This document provides platform-independent instructions for compiling and testing **Sersif Board** locally. For platform-specific prerequisites and packaging steps, see:
 

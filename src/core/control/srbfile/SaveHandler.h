@@ -3,7 +3,7 @@
  *
  * Saves a document
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 
 #pragma once
@@ -14,7 +14,6 @@
 #include <vector>  // for vector
 
 #include "control/xml/XmlNode.h"    // for XmlNode
-#include "control/srbfile/XmlTags.h"  // for xml_tags::Type
 #include "model/BackgroundImage.h"  // for BackgroundImage
 #include "model/PageRef.h"          // for PageRef
 #include "util/Color.h"             // for Color
@@ -65,7 +64,6 @@ protected:
      */
     virtual void visitStrokeExtended(XmlPointNode* stroke, const Stroke* s);
 
-    virtual srb::xml_tags::Type getRootTag(const fs::path& target) const;
     virtual void writeHeader();
     virtual void writeSolidBackground(XmlNode* background, ConstPageRef p);
     virtual void writeAudio(XmlNode* node, const AudioContent& audio);

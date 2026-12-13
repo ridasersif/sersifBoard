@@ -30,9 +30,6 @@ end
 function getStem()
   local docStruct = app.getDocumentStructure()
   local fileName = docStruct["srbFilename"]
-  if (fileName == "" or fileName == nil) then
-    fileName = docStruct["xoppFilename"]
-  end
   if (fileName ~= "" and fileName ~= nil) then
     return fileName:match("(.+)%..+$")
   else

@@ -3,7 +3,7 @@
  *
  * The recent opened files
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 
 #pragma once
@@ -42,7 +42,7 @@ private:
 
     gulong recentHandlerId{};
 
-    TinyVector<fs::path, RecentManager::MAX_RECENT> xoppFiles;
+    TinyVector<fs::path, RecentManager::MAX_RECENT> srbFiles;
     TinyVector<fs::path, RecentManager::MAX_RECENT> pdfFiles;
     Control* control;
 
@@ -63,7 +63,7 @@ private:
      * and the section separator does not appear in this case...
      */
     srb::util::GObjectSPtr<GMenu> recentFilesSubmenu;
-    srb::util::GObjectSPtr<GMenu> menuXoppFiles;
+    srb::util::GObjectSPtr<GMenu> menuSrbFiles;
     srb::util::GObjectSPtr<GMenu> menuPdfFiles;
     srb::util::GObjectSPtr<GSimpleAction> openFileAction;
     srb::util::GObjectSPtr<GSimpleAction> clearListAction;

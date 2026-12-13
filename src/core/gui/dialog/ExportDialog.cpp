@@ -29,8 +29,6 @@ static ExportFormat readFormat(GtkComboBox* cb) {
         return EXPORT_GRAPHICS_PNG;
     } else if (sv == "pdf") {
         return EXPORT_GRAPHICS_PDF;
-    } else if (sv == "xoj") {
-        return EXPORT_XOJ;
     }
     g_warning("Unable to convert id to export format: \"%s\"", id);
     return EXPORT_GRAPHICS_UNDEFINED;

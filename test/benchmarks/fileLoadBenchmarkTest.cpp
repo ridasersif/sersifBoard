@@ -3,7 +3,7 @@
  *
  * Fixed input benchmark test of the file loading process
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 
 #include <iostream>
@@ -32,13 +32,11 @@ static void benchLoadFile(const fs::path& filename, int iterations) {
     std::cout << "Loaded " << filename << ' ' << iterations << " times in " << (stop - start) / 1000 << "ms.\n";
 }
 
-TEST(FileLoadBenchmark, benchmarkHandwrittenText) {
-    benchLoadFile(GET_TESTFILE(u8"benchmark/handwritten-text.xopp"), 25);
-}
+TEST(FileLoadBenchmark, benchmarkHandwrittenText) { benchLoadFile(GET_TESTFILE(u8"benchmark/handwritten-text.srb"), 25); }
 
-TEST(FileLoadBenchmark, benchmarkTypedText) { benchLoadFile(GET_TESTFILE(u8"benchmark/typed-text.xopp"), 5'000); }
+TEST(FileLoadBenchmark, benchmarkTypedText) { benchLoadFile(GET_TESTFILE(u8"benchmark/typed-text.srb"), 5'000); }
 
-TEST(FileLoadBenchmark, benchmarkLatex) { benchLoadFile(GET_TESTFILE(u8"benchmark/latex.xopp"), 50); }
+TEST(FileLoadBenchmark, benchmarkLatex) { benchLoadFile(GET_TESTFILE(u8"benchmark/latex.srb"), 50); }
 
 static auto createTemporaryFile(void (*buildDoc)(Document&), const fs::path& filename) -> fs::path {
     // Build file
@@ -62,7 +60,7 @@ TEST(FileLoadBenchmark, benchmarkEmpty) {
                 const PageRef page = std::make_shared<SrbPage>(50, 50);
                 doc.addPage(page);
             },
-            u8"empty.xopp");
+            u8"empty.srb");
 
     // Benchmark loading time
     benchLoadFile(tmp_path, 100'000);
@@ -80,7 +78,7 @@ TEST(FileLoadBenchmark, benchmarkManyPages) {
                     doc.addPage(page);
                 }
             },
-            u8"many-pages.xopp");
+            u8"many-pages.srb");
 
     // Benchmark loading time
     benchLoadFile(tmp_path, 1000);

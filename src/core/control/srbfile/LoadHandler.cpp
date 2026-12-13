@@ -560,7 +560,7 @@ auto LoadHandler::openFile(fs::path const& filepath) -> std::unique_ptr<srb::uti
         auto mimetypeFp = zip_file_wrapper{zip_fopen(this->zipFp.get(), "mimetype", 0)};
         if (!mimetypeFp) {
             throw std::runtime_error{
-                    FS(_F("The file \"{1}\" is no valid .srb/.xopp file (Mimetype missing). Error message: {2}") %
+                    FS(_F("The file \"{1}\" is no valid .srb file (Mimetype missing). Error message: {2}") %
                        filepath.u8string() % zip_error_strerror(zip_get_error(this->zipFp.get())))};
         }
         std::array<char, MAX_MIMETYPE_LENGTH + 1> mimetype = {};
@@ -571,8 +571,8 @@ auto LoadHandler::openFile(fs::path const& filepath) -> std::unique_ptr<srb::uti
         const size_t last = mimeView.find_last_not_of(" \t\r\n");
         const std::string_view mimeTrimmed =
                 (first == std::string_view::npos) ? std::string_view{} : mimeView.substr(first, last - first + 1);
-        if (mimeTrimmed != "application/sersif-board" && mimeTrimmed != "application/xournal++") {
-            throw std::runtime_error{FS(_F("The file \"{1}\" is no valid .srb/.xopp file (Mimetype wrong): \"{2}\"") %
+        if (mimeTrimmed != "application/sersif-board") {
+            throw std::runtime_error{FS(_F("The file \"{1}\" is no valid .srb file (Mimetype wrong): \"{2}\"") %
                                         filepath.u8string() % mimetype.data())};
         }
 
@@ -580,7 +580,7 @@ auto LoadHandler::openFile(fs::path const& filepath) -> std::unique_ptr<srb::uti
         auto versionFp = zip_file_wrapper{zip_fopen(this->zipFp.get(), "META-INF/version", 0)};
         if (!versionFp) {
             throw std::runtime_error{
-                    FS(_F("The file \"{1}\" is no valid .srb/.xopp file (Version missing). Error message: {2}") %
+                    FS(_F("The file \"{1}\" is no valid .srb file (Version missing). Error message: {2}") %
                        filepath.u8string() % zip_error_strerror(zip_get_error(zipFp.get())))};
         }
         std::array<char, MAX_VERSION_LENGTH + 1> versionString = {};
@@ -593,7 +593,7 @@ auto LoadHandler::openFile(fs::path const& filepath) -> std::unique_ptr<srb::uti
             this->minimalFileVersion = std::stoi(match.str(2));
         } else {
             throw std::runtime_error{
-                    FS(_F("The file \"{1}\" is not a valid .srb/.xopp file (Version string corrupted): \"{2}\"") %
+                    FS(_F("The file \"{1}\" is not a valid .srb file (Version string corrupted): \"{2}\"") %
                        filepath.u8string() % std::string(versionString.begin(), versionString.end()))};
         }
 
@@ -675,12 +675,11 @@ auto LoadHandler::loadDocument(fs::path const& filepath) -> std::unique_ptr<Docu
     this->doc->setCreateBackupOnSave(true);
 
     if (this->fileVersion == 1 || (this->errorMessages && !this->errorMessages->empty())) {
-        // Either, this file was created by Xournal, not Sersif Board, or loading
+        // Either this file uses a legacy v1 format (e.g. MrWriter) or loading
         // the file failed to some extent (i.e. file is corrupt or uses unknown
         // features). In all cases, do not set the doc's filename, in order to
-        // prompt a "Save as" dialog when the user saves the document. In this
-        // way, we do not silently make the file will become incompatible with
-        // Xournal, nor erase data that we couldn't parse.
+        // prompt a "Save as" dialog when the user saves the document, so we do
+        // not silently overwrite data that we couldn't parse.
 
         this->doc->setFilepath("");
     } else {
@@ -693,7 +692,7 @@ auto LoadHandler::loadDocument(fs::path const& filepath) -> std::unique_ptr<Docu
 
 void LoadHandler::fixNullPressureValues(std::vector<Point> pts) {
     /*
-     * Due to various bugs (see e.g. https://github.com/xournalpp/xournalpp/issues/3643), old files may contain strokes
+     * Due to historical bugs, old files may contain strokes
      * with non-positive pressure values.
      *
      * Those strokes thus fail the somewhat reasonable assumption that pressure values should be positive.
@@ -812,19 +811,9 @@ auto LoadHandler::getAbsoluteFilepath(const fs::path& filename, bool attach) con
     fs::path absolutePath;
 
     if (attach) {
-        // For a file xyz.srb (or xyz.xopp), the attached background is saved in the same
-        // directory as xyz.srb.[filename] (or xyz.xopp.[filename])
+        // For a file xyz.srb, the attached background is saved in the same
+        // directory as xyz.srb.[filename]
         absolutePath = (fs::path{this->boardFilepath} += ".") += filename;
-        std::error_code ec;
-        if (!fs::is_regular_file(absolutePath, ec) &&
-            StringUtils::toLowerCase(this->boardFilepath.extension().string()) == ".srb") {
-            fs::path legacyFallback = this->boardFilepath;
-            legacyFallback.replace_extension(".xopp");
-            (legacyFallback += ".") += filename;
-            if (fs::is_regular_file(legacyFallback, ec)) {
-                absolutePath = std::move(legacyFallback);
-            }
-        }
     } else {
         // domain = "absolute" doesn't forcefully mean an absolute path
         if (filename.is_relative()) {

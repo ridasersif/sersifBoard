@@ -3,7 +3,7 @@
  *
  * Link Dialog
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 
 #pragma once
@@ -20,7 +20,7 @@
 
 class Control;
 
-// Named enum for the values that the "align" attribute can take in .xopp files
+// Named enum for the values that the "align" attribute can take in .srb files
 
 enum class URLPrefix { NONE = 0, HTTP = 1, HTTPS = 2, MAILTO = 3, FILE = 4 };
 

@@ -13,7 +13,7 @@ runs:
     uses: actions/cache/restore@v4
     with:
       path: "${{github.workspace}}/blob"
-      key: ${{ runner.os }}-${{ runner.arch }}-blob-${{ hashFiles('mac-setup/CI_jhbuild.sh', 'mac-setup/jhbuild-version.lock', 'mac-setup/sersifboard.modules') }}
+      key: ${{ runner.os }}-${{ runner.arch }}-blob-${{ hashFiles('mac-setup/CI_jhbuild.sh', 'mac-setup/jhbuild-version.lock', 'mac-setup/sersifboard.modules', 'mac-setup/package-macos-deps.py') }}
   - name: 'Install Perl XML::Parser' # Needed for compilation of Intltool in the blob
     if: steps.restore-blob.outputs.cache-hit != 'true'
     uses: perl-actions/install-with-cpm@v2
@@ -26,7 +26,7 @@ runs:
       brew install cargo-c
       mkdir "${{github.workspace}}/blob"
       bash "${{github.workspace}}/mac-setup/CI_jhbuild.sh"
-      mv xournalpp-binary-blob.tar.gz "${{github.workspace}}/blob/"
+      mv sersifboard-macos-deps.tar.gz "${{github.workspace}}/blob/"
   - name: 'Push blob to cache'
     if: steps.restore-blob.outputs.cache-hit != 'true'
     uses: actions/cache/save@v4
@@ -36,12 +36,12 @@ runs:
   # - uses: actions/upload-artifact@v4
   #   with:
   #     name: my-artifact
-  #     path: "${{github.workspace}}/blob/xournalpp-binary-blob.tar.gz"
+  #     path: "${{github.workspace}}/blob/sersifboard-macos-deps.tar.gz"
   - name: 'Extract blob'
     shell: bash
     run: |
       mkdir -p "${{inputs.install_path}}"
-      (cd "${{inputs.install_path}}" && tar xf "${{github.workspace}}/blob/xournalpp-binary-blob.tar.gz")
+      (cd "${{inputs.install_path}}" && tar xf "${{github.workspace}}/blob/sersifboard-macos-deps.tar.gz")
   - name: 'Install ninja'
     shell: bash
     run: |

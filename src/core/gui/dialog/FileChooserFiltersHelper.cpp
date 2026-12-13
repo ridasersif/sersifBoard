@@ -15,15 +15,11 @@ void addFilterSupported(GtkFileChooser* fc) {
     gtk_file_filter_set_name(filter, _("Supported files"));
 #ifndef _WIN32
     gtk_file_filter_add_mime_type(filter, FileTypes::SRB.mimetype);
-    gtk_file_filter_add_mime_type(filter, FileTypes::XOJ.mimetype);
-    gtk_file_filter_add_mime_type(filter, FileTypes::XOPP.mimetype);
-    gtk_file_filter_add_mime_type(filter, FileTypes::XOPT.mimetype);
+    gtk_file_filter_add_mime_type(filter, FileTypes::SRBT.mimetype);
     gtk_file_filter_add_mime_type(filter, FileTypes::PDF.mimetype);
 #else
     gtk_file_filter_add_pattern(filter, (std::string("*.") + FileTypes::SRB.extension).c_str());
-    gtk_file_filter_add_pattern(filter, (std::string("*.") + FileTypes::XOJ.extension).c_str());
-    gtk_file_filter_add_pattern(filter, (std::string("*.") + FileTypes::XOPP.extension).c_str());
-    gtk_file_filter_add_pattern(filter, (std::string("*.") + FileTypes::XOPT.extension).c_str());
+    gtk_file_filter_add_pattern(filter, (std::string("*.") + FileTypes::SRBT.extension).c_str());
     gtk_file_filter_add_pattern(filter, (std::string("*.") + FileTypes::PDF.extension).c_str());
 #endif
     gtk_file_filter_add_pattern(filter, "*.moj");  // MrWriter

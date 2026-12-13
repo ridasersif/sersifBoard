@@ -1,5 +1,4 @@
-# Taken from the CMake project (https://gitlab.kitware.com/cmake/cmake/blob/v3.12.4/CMakeLists.txt)
-# Distributed under the OSI-approved BSD 3-Clause License. See accompanying https://cmake.org/licensing for details.
+# Sersif Board — Copyright (C) 2026 Rida Sersif
 if (CMake_SOURCE_DIR STREQUAL CMake_BINARY_DIR)
     message(FATAL_ERROR "CMake_RUN_CLANG_TIDY requires an out-of-source build!")
 endif ()

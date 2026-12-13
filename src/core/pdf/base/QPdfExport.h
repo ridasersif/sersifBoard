@@ -4,7 +4,7 @@
  * PDF Document Export Abstraction Interface - use cairo for the annotations and overlay them on the original PDF using
  * QPDF to avoid information loss
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 #pragma once
 

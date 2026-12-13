@@ -121,11 +121,12 @@ void XmlParser::parserStartElement(GMarkupParseContext* context, const gchar* el
     // Check for unknown tags
     if (tagType == TagType::UNKNOWN) {
         if (!self->lastValidTag) {
-            if (!self->hierarchy.empty()) {
+            if (self->hierarchy.empty()) {
+                self->builder.logError(FS(_F("Unexpected document root tag \"{1}\"") % elementName));
+            } else {
                 self->builder.logError(
                         FS(_F("Ignoring unexpected {1} tag inside unrecognized document structure") % elementName));
             }
-            // If the hierarchy is empty, we will attempt parsing it anyways
         } else {
             self->builder.logError(
                     FS(_F("Ignoring unexpected {1} tag under {2}") % elementName % TAG_NAMES[*self->lastValidTag]));
@@ -193,10 +194,7 @@ void XmlParser::closeOpenNodes() {
 
 void XmlParser::parseUnknownTag(const XmlParserHelper::AttributeMap& attributeMap) {
     if (this->hierarchy.empty()) {
-        // Unknown tag at document root. Assume it's another application (like Sersif Board or MrWriter) that has
-        // its own tag name, but a similar structure. Attempt parsing anyways.
-        this->builder.addDocument(u8"Unknown", 1);
-        g_warning("XML parser: Attempting to parse unknown document type");
+        g_warning("XML parser: Rejecting unknown document root tag");
     }
 }
 
@@ -209,7 +207,7 @@ void XmlParser::parseBoardTag(const XmlParserHelper::AttributeMap& attributeMap)
         // Compatibility: the creator attribute exists since 7017b71. Before that, only a version string was written
         const auto optVersion = XmlParserHelper::getAttrib<string_utf8_view>(srb::xml_attrs::VERSION_STR, attributeMap);
         if (optVersion) {
-            creator = u8"Xournal ";
+            creator = u8"Sersif Board ";
             creator.append(optVersion->begin(), optVersion->end());
         } else {
             creator = u8"Unknown";
@@ -374,7 +372,7 @@ void XmlParser::parseStrokeTag(const XmlParserHelper::AttributeMap& attributeMap
         it = pressureSV->data();
         end = pressureSV->data() + pressureSV->size();
     }
-    // Xournal and Sersif Board use the width field. `it` and `end` pointers are already in place.
+    // Sersif Board uses the width field. `it` and `end` pointers are already in place.
 
     double pressure{};
     while (parseDouble(it, end, pressure)) {
@@ -587,24 +585,11 @@ auto XmlParser::getTagType(c_string_utf8_view name) const -> TagType {
         // Parser is at top level
         if (TAG_NAMES[TagType::SERSIFBOARD] == name)
             return TagType::SERSIFBOARD;
-        if (TAG_NAMES[TagType::XOURNAL] == name)
-            return TagType::XOURNAL;
         if (TAG_NAMES[TagType::MRWRITER] == name)
             return TagType::MRWRITER;
-    } else if (!this->lastValidTag) {
-        // Hierarchy contains only unknown tags. Allow parsing of document contents.
-        if (TAG_NAMES[TagType::TITLE] == name)
-            return TagType::TITLE;
-        if (TAG_NAMES[TagType::PREVIEW] == name)
-            return TagType::PREVIEW;
-        if (TAG_NAMES[TagType::PAGE] == name)
-            return TagType::PAGE;
-        if (TAG_NAMES[TagType::AUDIO] == name)
-            return TagType::AUDIO;
-    } else {
+    } else if (this->lastValidTag) {
         switch (*this->lastValidTag) {
             case TagType::SERSIFBOARD:
-            case TagType::XOURNAL:
             case TagType::MRWRITER:
                 if (TAG_NAMES[TagType::TITLE] == name)
                     return TagType::TITLE;
@@ -658,12 +643,6 @@ auto XmlParser::getTagType(c_string_utf8_view name) const -> TagType {
 void XmlParser::closeTopTag() {
     srb_assert(!this->hierarchy.empty());
     const auto tagType = this->hierarchy.back();
-
-    // Check for unknown tags
-    if (tagType == TagType::UNKNOWN && this->hierarchy.size() == 1) {
-        // We are closing an unknown top level node. Assume it's the end of the document.
-        this->builder.finalizeDocument();
-    }
 
     // Call parsing function
     if (parsingTable[tagType].end) {

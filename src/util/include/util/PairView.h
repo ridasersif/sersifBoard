@@ -3,7 +3,7 @@
  *
  * C++20-like view to iterate on pairs of consecutive elements
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 #pragma once
 

@@ -4,7 +4,7 @@
  * A selection for editing, every selection (Rect, Lasso...) is
  * converted to this one if the selection is finished
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 
 #pragma once

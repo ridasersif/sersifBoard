@@ -4,7 +4,7 @@
  * header for casting c++ callbacks into gtk callbacks
  * will be removed later
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 
 #pragma once

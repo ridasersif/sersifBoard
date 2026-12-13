@@ -1,9 +1,9 @@
 /*
  * Sersif Board
  *
- * Parses the uncompressed XML of .srb / .xoj / .xopp documents
+ * Parses the uncompressed XML of .srb documents
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 
 #pragma once
@@ -103,8 +103,7 @@ private:
     // Table to dispatch parsing callbacks
     static constexpr EnumIndexedArray<ParsingEntry, srb::xml_tags::Type> parsingTable{
             EnumIndexedArray<ParsingEntry, srb::xml_tags::Type>::underlying_array_type{{
-                    {&XmlParser::parseUnknownTag, {}, {}},                                           // TagType::UNKNOWN
-                    {&XmlParser::parseBoardTag, {}, &DocumentBuilderInterface::finalizeDocument},  // TagType::XOURNAL
+                    {&XmlParser::parseUnknownTag, {}, {}},  // TagType::UNKNOWN
                     {&XmlParser::parseBoardTag, {},
                      &DocumentBuilderInterface::finalizeDocument},  // TagType::SERSIFBOARD
                     {&XmlParser::parseMrWriterTag,

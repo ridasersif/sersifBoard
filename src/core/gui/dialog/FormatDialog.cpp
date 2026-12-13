@@ -7,7 +7,7 @@
 
 #include "control/settings/Settings.h"  // for Settings
 #include "gui/PaperFormatUtils.h"       // for PaperFormatUtils
-#include "model/FormatDefinitions.h"    // for FormatUnits, SRB_UNITS, XOJ_U...
+#include "model/FormatDefinitions.h"    // for FormatUnits, SRB_UNITS, SRB_UNIT_COUNT
 #include "util/GListView.h"             // for GListView, GListView<>::GList...
 #include "util/StringUtils.h"           // for StringUtils
 #include "util/i18n.h"                  // for _

@@ -3,7 +3,7 @@
  *
  * View active VerticalTool (move elements up and down)
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 #pragma once
 

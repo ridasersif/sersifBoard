@@ -1,10 +1,10 @@
 /*
  * Sersif Board
  *
- * Extracts a preview of an .srb/.xopp/.xoj file, used by sersif-board-thumbnailer and Sersif Board
+ * Extracts a preview of a .srb file, used by sersif-board-thumbnailer and Sersif Board
  * Because of this Sersif Board type checks cannot be used
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 
 #pragma once
@@ -49,7 +49,7 @@ public:
 public:
     /**
      * Try to read the preview from file
-     * @param file .xoj File
+     * @param file .srb File
      * @return If an image was read, or the error
      */
     PreviewExtractResult readFile(const fs::path& file);

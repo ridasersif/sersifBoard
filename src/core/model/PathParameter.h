@@ -4,7 +4,7 @@
  * @brief Type for parameters of points on a path.
  * Similar to std::pair<size_t, double>, but with named variables
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 
 #pragma once

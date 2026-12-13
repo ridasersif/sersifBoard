@@ -3,7 +3,7 @@
  *
  * This file is part of the Sersif Board UnitTests
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 
 #include <cstdlib>
@@ -50,7 +50,7 @@ TEST(UtilStringUtils, testSplitOne) {
 }
 
 TEST(UtilStringUtils, testEndsWith) {
-    EXPECT_EQ(true, StringUtils::endsWith("asdfsfdafdasfda.xoj", ".xoj"));
+    EXPECT_EQ(true, StringUtils::endsWith("asdfsfdafdasfda.srb", ".srb"));
     EXPECT_EQ(false, StringUtils::endsWith("111111111111111", "2222"));
     EXPECT_EQ(false, StringUtils::endsWith("111111111122221", "2222"));
     EXPECT_EQ(false, StringUtils::endsWith("", "asdf"));

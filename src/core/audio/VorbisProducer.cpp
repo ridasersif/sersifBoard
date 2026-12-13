@@ -12,7 +12,7 @@
 #include <sndfile.h>  // for SF_INFO, sf_seek, sf_count_t, sf_readf...
 
 #include "audio/AudioQueue.h"  // for AudioQueue
-#include "audio/SNDFileCpp.h"  // for make_snd_file, xoj
+#include "audio/SNDFileCpp.h"  // for make_snd_file
 #include "util/StringUtils.h"
 
 using namespace srb;

@@ -29,7 +29,7 @@
         <property name="orientation">vertical</property>
         <property name="spacing">12</property>
         <child>
-          <!-- n-columns=2 n-rows=5 -->
+          <!-- n-columns=2 n-rows=4 -->
           <object class="GtkGrid">
             <property name="visible">True</property>
             <property name="can-focus">False</property>
@@ -93,7 +93,7 @@
                 <property name="can-focus">False</property>
                 <property name="label" translatable="yes">&lt;span size="xx-large" weight="bold"&gt;Sersif Board&lt;/span&gt;
 &lt;i&gt;Interactive Whiteboard Studio&lt;/i&gt;
-&lt;small&gt;Developed by Rida Sersif (2026) • GNU GPLv2+&lt;/small&gt;</property>
+&lt;small&gt;Developed by Rida Sersif (2026)&lt;/small&gt;</property>
                 <property name="use-markup">True</property>
                 <property name="justify">center</property>
               </object>
@@ -127,9 +127,9 @@
                     <property name="name">lbSersif</property>
                     <property name="visible">True</property>
                     <property name="can-focus">False</property>
-                    <property name="margin-top">10</property>
-                    <property name="label" translatable="yes">Developed by Rida Sersif (2026) • GNU GPLv2+
-Based on Xournal++ &amp;amp; Xournal (upstream GPLv2+)</property>
+                    <property name="margin-top">6</property>
+                    <property name="label" translatable="yes">&lt;b&gt;Sersif Académie&lt;/b&gt;
+&lt;small&gt;Closed Source · All Rights Reserved&lt;/small&gt;</property>
                     <property name="use-markup">True</property>
                     <property name="justify">center</property>
                   </object>
@@ -188,7 +188,7 @@ Based on Xournal++ &amp;amp; Xournal (upstream GPLv2+)</property>
                         <property name="visible">True</property>
                         <property name="can-focus">False</property>
                         <property name="margin-top">6</property>
-                        <property name="label" translatable="yes">Source Code / Bug Tracker</property>
+                        <property name="label" translatable="yes">Bug Tracker &amp; Updates</property>
                         <attributes>
                           <attribute name="weight" value="bold"/>
                         </attributes>
@@ -213,75 +213,33 @@ Based on Xournal++ &amp;amp; Xournal (upstream GPLv2+)</property>
               </packing>
             </child>
             <child>
-              <object class="GtkBox" id="vboxCommunity">
-                <property name="visible">True</property>
-                <property name="can-focus">False</property>
-                <property name="valign">start</property>
-                <property name="orientation">vertical</property>
-                <child>
-                  <object class="GtkLabel" id="lbComunity">
-                    <property name="name">lbComunity</property>
-                    <property name="visible">True</property>
-                    <property name="can-focus">False</property>
-                    <property name="valign">start</property>
-                    <property name="margin-top">6</property>
-                    <property name="label" translatable="yes">With help from the community</property>
-                    <property name="use-markup">True</property>
-                    <property name="justify">center</property>
-                  </object>
-                  <packing>
-                    <property name="expand">False</property>
-                    <property name="fill">True</property>
-                    <property name="position">0</property>
-                  </packing>
-                </child>
-              </object>
-              <packing>
-                <property name="left-attach">0</property>
-                <property name="top-attach">4</property>
-              </packing>
-            </child>
-            <child>
-              <object class="GtkBox" id="vboxLicense">
-                <property name="visible">True</property>
-                <property name="can-focus">False</property>
-                <property name="orientation">vertical</property>
-                <child>
-                  <object class="GtkLabel" id="lbLicense">
-                    <property name="name">lbLicense</property>
-                    <property name="visible">True</property>
-                    <property name="can-focus">False</property>
-                    <property name="valign">start</property>
-                    <property name="margin-top">6</property>
-                    <property name="label" translatable="yes">License</property>
-                    <attributes>
-                      <attribute name="weight" value="bold"/>
-                    </attributes>
-                  </object>
-                  <packing>
-                    <property name="expand">False</property>
-                    <property name="fill">True</property>
-                    <property name="position">0</property>
-                  </packing>
-                </child>
-              </object>
-              <packing>
-                <property name="left-attach">1</property>
-                <property name="top-attach">4</property>
-              </packing>
-            </child>
-            <child>
               <object class="GtkBox" id="vboxAuthors">
                 <property name="visible">True</property>
                 <property name="can-focus">False</property>
-                <property name="valign">start</property>
+                <property name="valign">center</property>
                 <property name="orientation">vertical</property>
+                <property name="spacing">3</property>
+                <child>
+                  <object class="GtkImage" id="imgCreatorAvatar">
+                    <property name="name">imgCreatorAvatar</property>
+                    <property name="visible">True</property>
+                    <property name="can-focus">False</property>
+                    <property name="halign">center</property>
+                    <property name="margin-top">4</property>
+                    <property name="margin-bottom">4</property>
+                    <property name="pixbuf">pixmaps/rida-sersif-avatar.png</property>
+                  </object>
+                  <packing>
+                    <property name="expand">False</property>
+                    <property name="fill">False</property>
+                    <property name="position">0</property>
+                  </packing>
+                </child>
                 <child>
                   <object class="GtkLabel" id="lblAuthors">
                     <property name="visible">True</property>
                     <property name="can-focus">False</property>
-                    <property name="margin-top">10</property>
-                    <property name="label" translatable="yes">Authors</property>
+                    <property name="label" translatable="yes">Created by</property>
                     <property name="justify">center</property>
                     <attributes>
                       <attribute name="weight" value="bold"/>
@@ -290,7 +248,7 @@ Based on Xournal++ &amp;amp; Xournal (upstream GPLv2+)</property>
                   <packing>
                     <property name="expand">False</property>
                     <property name="fill">True</property>
-                    <property name="position">0</property>
+                    <property name="position">1</property>
                   </packing>
                 </child>
                 <child>
@@ -298,15 +256,29 @@ Based on Xournal++ &amp;amp; Xournal (upstream GPLv2+)</property>
                     <property name="name">lbAuthors</property>
                     <property name="visible">True</property>
                     <property name="can-focus">False</property>
-                    <property name="margin-top">5</property>
-                    <property name="label">Rida Sersif (2026)</property>
+                    <property name="label">&lt;b&gt;Rida Sersif&lt;/b&gt; (2026)</property>
                     <property name="use-markup">True</property>
                     <property name="justify">center</property>
                   </object>
                   <packing>
                     <property name="expand">False</property>
                     <property name="fill">True</property>
-                    <property name="position">1</property>
+                    <property name="position">2</property>
+                  </packing>
+                </child>
+                <child>
+                  <object class="GtkLabel" id="lbPrivateUse">
+                    <property name="name">lbPrivateUse</property>
+                    <property name="visible">True</property>
+                    <property name="can-focus">False</property>
+                    <property name="label" translatable="yes">&lt;small&gt;Sersif Académie · Closed Source&lt;/small&gt;</property>
+                    <property name="use-markup">True</property>
+                    <property name="justify">center</property>
+                  </object>
+                  <packing>
+                    <property name="expand">False</property>
+                    <property name="fill">True</property>
+                    <property name="position">3</property>
                   </packing>
                 </child>
               </object>

@@ -53,7 +53,7 @@ auto SrbFont::asString() const -> std::string {
 }
 
 void SrbFont::serialize(ObjectOutputStream& out) const {
-    out.writeObject("XojFont");
+    out.writeObject("SrbFont");
 
     out.writeString(this->name);
     out.writeDouble(this->size);
@@ -62,7 +62,7 @@ void SrbFont::serialize(ObjectOutputStream& out) const {
 }
 
 void SrbFont::readSerialized(ObjectInputStream& in) {
-    in.readObject("XojFont");
+    in.readObject("SrbFont");
 
     this->name = in.readString();
     this->size = in.readDouble();

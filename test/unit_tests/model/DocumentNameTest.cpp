@@ -3,7 +3,7 @@
  *
  * This file is part of the Sersif Board UnitTests
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 
 #include <filesystem>
@@ -34,16 +34,16 @@ TEST(DocumentName, testUTF8) {
         }
     };
     trything(Document::PDF);
-    trything(Document::XOPP);
-    doc.setFilepath(fs::path(u8"ùèçüûin/ë€ds测试q.xopp"));
-    trything(Document::PDF);
-    trything(Document::XOPP);
-    EXPECT_EQ(doc.createSaveFilename(Document::XOPP, u8"default"), fs::path(u8"ë€ds测试q"));
-
+    trything(Document::SRB);
     doc.setFilepath(fs::path(u8"ùèçüûin/ë€ds测试q.srb"));
     trything(Document::PDF);
-    trything(Document::XOPP);
-    EXPECT_EQ(doc.createSaveFilename(Document::XOPP, u8"default"), fs::path(u8"ë€ds测试q"));
+    trything(Document::SRB);
+    EXPECT_EQ(doc.createSaveFilename(Document::SRB, u8"default"), fs::path(u8"ë€ds测试q"));
+
+    doc.setFilepath(fs::path(u8"ùèçüûin/ë€ds测试q.SRB"));
+    trything(Document::PDF);
+    trything(Document::SRB);
+    EXPECT_EQ(doc.createSaveFilename(Document::SRB, u8"default"), fs::path(u8"ë€ds测试q"));
 
     if (failed) {
         FAIL();

@@ -3,7 +3,7 @@
  *
  * Helper structures to get various types depending on a boolean value
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 
 #pragma once

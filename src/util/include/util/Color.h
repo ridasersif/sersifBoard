@@ -3,7 +3,7 @@
  *
  * Color utility, does color conversions
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 
 #pragma once
@@ -213,7 +213,7 @@ namespace Colors {
 /*
  * A palette of predefined colors. The names are the relevant CSS4 named
  * color, if exists, else the name of the named color with the smallest
- * distance from it as an (r, g, b) vector with the prefix "xopp_",
+ * distance from it as an (r, g, b) vector with the prefix "srb_",
  * see https://www.w3.org/TR/css-color-4/#named-colors
  */
 constexpr Color black{0xff000000U};

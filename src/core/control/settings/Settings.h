@@ -3,10 +3,8 @@
  *
  * Sersif Board Settings
  *
- * @author Original open-source contributors (see AUTHORS)
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  *
- * @license GNU GPLv2 or later
  */
 
 #pragma once
@@ -285,8 +283,8 @@ public:
     bool isAutoloadMostRecent() const;
     void setAutoloadMostRecent(bool load);
 
-    bool isAutoloadPdfXoj() const;
-    void setAutoloadPdfXoj(bool load);
+    bool isAutoloadPdfSrb() const;
+    void setAutoloadPdfSrb(bool load);
 
     int getAutosaveTimeout() const;
     void setAutosaveTimeout(int autosave);
@@ -974,9 +972,9 @@ private:
 
 
     /**
-     * Automatically load filename.pdf.xoj / .pdf.xopp instead of filename.pdf (true/false)
+     * Automatically load filename.pdf.srb / .srb instead of filename.pdf (true/false)
      */
-    bool autoloadPdfXoj{};
+    bool autoloadPdfSrb{};
 
     /**
      * Automatically load most recent document on application startup (true/false)

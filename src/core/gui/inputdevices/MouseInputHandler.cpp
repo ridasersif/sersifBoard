@@ -1,6 +1,9 @@
-//
-// Created by ulrich on 08.04.19.
-//
+/*
+ * Sersif Board
+ *
+ * Copyright (C) 2026 Rida Sersif
+ *
+ */
 
 #include "MouseInputHandler.h"
 
@@ -85,7 +88,7 @@ auto MouseInputHandler::handleImpl(InputEvent const& event) -> bool {
 
     // If we loose our Grab on the device end the current action
     if (event.type == GRAB_BROKEN_EVENT && this->deviceClassPressed) {
-        // TODO(fabian): We may need to update pressed state manually here
+        // TODO: We may need to update pressed state manually here
         pressedButton = BUTTON_NONE;
         this->actionEnd(event);
         return true;

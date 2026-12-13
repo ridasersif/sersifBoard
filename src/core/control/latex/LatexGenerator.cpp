@@ -28,7 +28,7 @@ auto LatexGenerator::templateSub(const std::string& input, const std::string& te
     std::map<std::string, std::string> vars;
     std::vector<std::string> bodyLines;
 
-    const static std::regex directiveRe(R"(^%xpp:([A-Za-z_][A-Za-z0-9_]*)=(.*)$)");
+    const static std::regex directiveRe(R"(^%srb:([A-Za-z_][A-Za-z0-9_]*)=(.*)$)");
 
     std::istringstream inputStream(input);
     std::string line;
@@ -66,7 +66,7 @@ auto LatexGenerator::templateSub(const std::string& input, const std::string& te
     vars["TOOL_INPUT"] = strippedBody;
     vars["TEXT_COLOR"] = Util::rgb_to_hex_string(textColor).substr(1);
 
-    const static std::regex substRe(R"(%%XPP_[A-Z][A-Z0-9_]*%%)");
+    const static std::regex substRe(R"(%%SRB_[A-Z][A-Z0-9_]*%%)");
     std::string output;
     output.reserve(templ.length());
     size_t templatePos = 0;
@@ -75,7 +75,7 @@ auto LatexGenerator::templateSub(const std::string& input, const std::string& te
         std::smatch match = *it;
         std::string placeholder = match.str();
 
-        constexpr size_t kPrefixLen = 6;  // "%%XPP_"
+        constexpr size_t kPrefixLen = 6;  // "%%SRB_"
         constexpr size_t kSuffixLen = 2;  // "%%"
         std::string key = placeholder.substr(kPrefixLen, placeholder.length() - kPrefixLen - kSuffixLen);
 
@@ -101,7 +101,7 @@ auto LatexGenerator::asyncRun(const fs::path& texDir, const std::string& texFile
     for (auto i = cmd.find("{}"); i != std::string::npos; i = cmd.find("{}", i + texFilePathOSEncoding.length())) {
         cmd.replace(i, 2, texFilePathOSEncoding);
     }
-    // Todo (rolandlo): is this a todo?
+    // Todo: is this a todo?
     // Windows note: g_shell_parse_argv assumes POSIX paths, so Windows paths need to be escaped.
     GStrvGuard argv{};
     if (!g_shell_parse_argv(cmd.c_str(), nullptr, out_ptr(argv), out_ptr(err))) {

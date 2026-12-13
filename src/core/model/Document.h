@@ -5,7 +5,7 @@
  *
  * All methods are unlocked, you need to lock the document before you change something and unlock after.
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 
 #pragma once
@@ -38,7 +38,7 @@ public:
     virtual ~Document();
 
 public:
-    enum DocumentType { XOPP, XOJ, PDF };
+    enum DocumentType { SRB, PDF };
 
     void setPdfAttributes(const fs::path& filename, bool attachToDocument);
     bool readPdf(const fs::path& filename, bool initPages, bool attachToDocument,

@@ -1,6 +1,9 @@
-//
-// Created by ulrich on 08.04.19.
-//
+/*
+ * Sersif Board
+ *
+ * Copyright (C) 2026 Rida Sersif
+ *
+ */
 
 #include "TouchDrawingInputHandler.h"
 

@@ -1,4 +1,4 @@
--- Source: https://gist.github.com/lunixbochs/5b0bb27861a396ab7a86#file-var_dump-lua-L1
+-- Sersif Board — Copyright (C) 2026 Rida Sersif
 
 local function string(o)
     return '"' .. tostring(o) .. '"'

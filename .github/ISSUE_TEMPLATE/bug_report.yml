@@ -1,4 +1,4 @@
-# Sersif Board — Copyright (C) 2026 Rida Sersif (GNU GPLv2+)
+# Sersif Board — Copyright (C) 2026 Rida Sersif
 name: Bug Report
 description: Report a bug to help improve Sersif Board (developed by Rida Sersif, 2026).
 labels: bug
@@ -73,4 +73,4 @@ body:
   - type: textarea
     attributes:
       label: Additional Context
-      description: Add any other relevant context, screenshots, sample `.srb`/`.xopp` files, active Studio Theme, or tablet/stylus details here.
+      description: Add any other relevant context, screenshots, sample `.srb` files, active Studio Theme, or tablet/stylus details here.

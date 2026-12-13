@@ -4,7 +4,7 @@
  * Base class for a tool, which contains the tool configuration,
  * this is also used for other classes, e.g. to store current tool configuration
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 
 #pragma once

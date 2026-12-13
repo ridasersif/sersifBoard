@@ -3,7 +3,7 @@
  *
  * A tiny vector stored in the stack, with a small maximal size
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 
 #pragma once

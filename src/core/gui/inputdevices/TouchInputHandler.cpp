@@ -1,6 +1,9 @@
-//
-// Created by ulrich on 08.04.19.
-//
+/*
+ * Sersif Board
+ *
+ * Copyright (C) 2026 Rida Sersif
+ *
+ */
 
 #include "TouchInputHandler.h"
 
@@ -146,7 +149,7 @@ void TouchInputHandler::zoomStart() {
     ZoomControl* zoomControl = this->inputContext->getView()->getControl()->getZoomControl();
 
     // Disable zoom fit as we are zooming currently
-    // TODO(fabian): this should happen internally!!!
+    // TODO: this should happen internally!!!
     if (zoomControl->isZoomFitMode()) {
         zoomControl->setZoomFitMode(false);
     }

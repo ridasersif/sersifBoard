@@ -3,7 +3,7 @@
  *
  * Lua API, application library
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 #pragma once
 
@@ -39,8 +39,8 @@
 #include "gui/MainWindow.h"
 #include "gui/BoardView.h"
 #include "gui/dialog/FileChooserFiltersHelper.h"
-#include "gui/dialog/SrbOpenDlg.h"  // for XojO...
-#include "gui/dialog/SrbSaveDlg.h"  // for XojS...
+#include "gui/dialog/SrbOpenDlg.h"  // for OpenDlg
+#include "gui/dialog/SrbSaveDlg.h"  // for SaveExportDialog
 #include "gui/sidebar/Sidebar.h"
 #include "gui/toolbarMenubar/model/ColorPalette.h"  // for Palette
 #include "gui/widgets/BoardWidget.h"
@@ -1786,7 +1786,7 @@ static int applib_getTexts(lua_State* L) {
  * local refs = app.addLinks{links={
  *   {
  *     text="Sersif Board Website",
- *     url="https://xournalpp.github.io",
+ *     url="https://taalim.sersifacademie.ma/",
  *     alignment=app.C.Alignment_left,
  *     font={name="Noto Sans Mono Medium", size=8.0},
  *     color=0x1259b9,
@@ -1961,7 +1961,7 @@ static int applib_addLinks(lua_State* L) {
  * {
  *   {
  *     text = "Sersif Board Website",
- *     url  = "https://xournalpp.github.io",
+ *     url  = "https://taalim.sersifacademie.ma/",
  *     alignment = 0,  -- app.C.Alignment_left
  *     font = {
  *             name = "Noto Sans Mono Medium",
@@ -2571,7 +2571,6 @@ static void pushRectangleHelper(lua_State* L, srb::util::Rectangle<double> rect)
  *      "y"      = number
  *   }
  *   -- bounds used for snapping (doesn't include padding and doesn't account to line width)
- *   -- for more information see https://github.com/xournalpp/xournalpp/pull/4359#issuecomment-1304395011
  *   "snappedBounds" = {
  *      "width"  = number
  *      "height" = number
@@ -2804,7 +2803,7 @@ static int applib_getToolInfo(lua_State* L) {
  * @return {pages:{pageWidth:number, pageHeight:number, isAnnotated:boolean, pageTypeFormat:string,
  * pageTypeConfig:string, backgroundColor:integer, pdfBackgroundPageNo:integer, layers:{isVisible:boolean,
  * isAnnotated:boolean}[], currentLayer:integer}[], currentPage:integer, pdfBackgroundFilename:string,
- * srbFilename:string, xoppFilename:string}
+ * srbFilename:string}
  *
  * The shape of the returned Lua table will be:
  * {
@@ -2833,8 +2832,7 @@ static int applib_getToolInfo(lua_State* L) {
  *   }
  *   "currentPage" = integer,
  *   "pdfBackgroundFilename" = string (empty if there is none),
- *   "srbFilename" = string (empty if there is none),
- *   "xoppFilename" = string (legacy alias of srbFilename; empty if there is none)
+ *   "srbFilename" = string (empty if there is none)
  * }
  *
  * Example: local docStructure = app.getDocumentStructure()
@@ -2932,9 +2930,6 @@ static int applib_getDocumentStructure(lua_State* L) {
     const auto docFilepathStr = doc->getFilepath().string();
     lua_pushstring(L, docFilepathStr.c_str());  // value
     lua_setfield(L, -2, "srbFilename");         // insert
-
-    lua_pushstring(L, docFilepathStr.c_str());  // legacy alias
-    lua_setfield(L, -2, "xoppFilename");        // insert
 
     return 1;
 }
@@ -3423,7 +3418,7 @@ static int applib_export(lua_State* L) {
  * Example 1: local success = app.openFile("home/username/bg.pdf")
  *            asks what to do with the old document and loads the file afterwards, scrolls to top
  *
- * Example 2: local sucess = app.openFile("home/username/paintings.xopp", 3, true)
+ * Example 2: local sucess = app.openFile("home/username/paintings.srb", 3, true)
  *            opens the file, scrolls to the 3rd page and does not ask to save the old document
  */
 static int applib_openFile(lua_State* L) {

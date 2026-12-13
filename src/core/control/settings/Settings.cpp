@@ -20,7 +20,7 @@
 #include "control/settings/SettingsEnums.h"         // for InputDeviceTypeOp...
 #include "extensions/MarketplaceClient.h"
 #include "gui/toolbarMenubar/model/ColorPalette.h"  // for Palette
-#include "model/FormatDefinitions.h"                // for FormatUnits, XOJ_...
+#include "model/FormatDefinitions.h"                // for FormatUnits, SRB_...
 #include "util/Color.h"
 #include "util/PathUtil.h"    // for getConfigFile
 #include "util/Util.h"        // for PRECISION_FORMAT_...
@@ -118,7 +118,7 @@ void Settings::loadDefault() {
     this->menubarVisible = true;
 
     this->autoloadMostRecent = false;
-    this->autoloadPdfXoj = true;
+    this->autoloadPdfSrb = true;
 
     this->stylusCursorType = STYLUS_CURSOR_DOT;
     this->eraserVisibility = ERASER_VISIBILITY_ALWAYS;
@@ -237,7 +237,7 @@ void Settings::loadDefault() {
     this->backgroundColor = Color{0x141C29U};
 
     // clang-format off
-	this->pageTemplateSettings.parse("xoj/template\ncopyLastPageSize=true\ncopyLastPageSettings=true\nsize=841.889764x595.275591\nbackgroundType=plain\nbackgroundColor=#ffffff\n");
+	this->pageTemplateSettings.parse("srb/template\ncopyLastPageSize=true\ncopyLastPageSettings=true\nsize=841.889764x595.275591\nbackgroundType=plain\nbackgroundColor=#ffffff\n");
     // clang-format on
 
 #ifdef ENABLE_AUDIO
@@ -438,7 +438,7 @@ void Settings::parseItem(xmlDocPtr doc, xmlNodePtr cur) {
         return;
     }
 
-    // TODO(fabian): remove this typo fix in 2-3 release cycles
+    // TODO: remove this typo fix in 2-3 release cycles
     if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("presureSensitivity")) == 0) {
         this->pressureSensitivity = xmlStrcmp(value, reinterpret_cast<const xmlChar*>("true")) == 0;
     }
@@ -484,7 +484,7 @@ void Settings::parseItem(xmlDocPtr doc, xmlNodePtr cur) {
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("displayDpi")) == 0) {
         int dpi = static_cast<int>(g_ascii_strtoll(reinterpret_cast<const char*>(value), nullptr, 10));
         // -1 means automatic detection; anything else must be within the calibration slider's range
-        // (0 or negative values would break pasting/scaling, see https://github.com/xournalpp/xournalpp/issues/6720)
+        // (0 or negative values would break pasting/scaling)
         if (dpi != -1 && (dpi < 50 || dpi > 400)) {
             g_warning("Settings::Invalid displayDpi value \"%s\". Reset to automatic detection.", value);
             dpi = -1;
@@ -541,8 +541,8 @@ void Settings::parseItem(xmlDocPtr doc, xmlNodePtr cur) {
         this->presentationMode = xmlStrcmp(value, reinterpret_cast<const xmlChar*>("true")) == 0;
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("autoloadMostRecent")) == 0) {
         this->autoloadMostRecent = xmlStrcmp(value, reinterpret_cast<const xmlChar*>("true")) == 0;
-    } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("autoloadPdfXoj")) == 0) {
-        this->autoloadPdfXoj = xmlStrcmp(value, reinterpret_cast<const xmlChar*>("true")) == 0;
+    } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("autoloadPdfSrb")) == 0) {
+        this->autoloadPdfSrb = xmlStrcmp(value, reinterpret_cast<const xmlChar*>("true")) == 0;
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("stylusCursorType")) == 0) {
         this->stylusCursorType = stylusCursorTypeFromString(reinterpret_cast<const char*>(value));
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("eraserVisibility")) == 0) {
@@ -1237,7 +1237,7 @@ void Settings::save() {
                    "\"both\"");
 
     SAVE_BOOL_PROP(autoloadMostRecent);
-    SAVE_BOOL_PROP(autoloadPdfXoj);
+    SAVE_BOOL_PROP(autoloadPdfSrb);
     saveProperty("defaultSaveName", defaultSaveName.empty() ? "" : char_cast(defaultSaveName.c_str()), root);
     saveProperty("defaultPdfExportName", defaultPdfExportName.empty() ? "" : char_cast(defaultPdfExportName.c_str()),
                  root);
@@ -2025,13 +2025,13 @@ void Settings::setAutoloadMostRecent(bool load) {
     save();
 }
 
-auto Settings::isAutoloadPdfXoj() const -> bool { return this->autoloadPdfXoj; }
+auto Settings::isAutoloadPdfSrb() const -> bool { return this->autoloadPdfSrb; }
 
-void Settings::setAutoloadPdfXoj(bool load) {
-    if (this->autoloadPdfXoj == load) {
+void Settings::setAutoloadPdfSrb(bool load) {
+    if (this->autoloadPdfSrb == load) {
         return;
     }
-    this->autoloadPdfXoj = load;
+    this->autoloadPdfSrb = load;
     save();
 }
 

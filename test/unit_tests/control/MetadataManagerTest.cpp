@@ -3,8 +3,11 @@
  *
  * This file is part of the Sersif Board UnitTests
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
+#include <fstream>
+#include <string>
+
 #include <gtest/gtest.h>
 
 #include "control/settings/MetadataManager.h"
@@ -19,7 +22,7 @@ TEST(Metadata, testRead) {
     EXPECT_EQ(entry->time, 1);
     EXPECT_EQ(entry->page, 12);
     EXPECT_EQ(entry->zoom, 3.42);
-    EXPECT_EQ(entry->path, fs::path(u8"/test/my/metadata.xopp"));
+    EXPECT_EQ(entry->path, fs::path(u8"/test/my/metadata.srb"));
 }
 TEST(Metadata, testReadNaNZoom) {
     for (const auto& file: {u8"metadata/3.metadata", u8"metadata/4.metadata"}) {
@@ -27,7 +30,7 @@ TEST(Metadata, testReadNaNZoom) {
         ASSERT_TRUE(entry);
         EXPECT_EQ(entry->zoom, MetadataEntry().zoom);
         EXPECT_EQ(entry->page, 54);
-        EXPECT_EQ(entry->path, fs::path(u8"/test/my/metadata.xopp"));
+        EXPECT_EQ(entry->path, fs::path(u8"/test/my/metadata.srb"));
     }
 }
 
@@ -37,7 +40,7 @@ TEST(Metadata, testWriteReadCycle) {
     EXPECT_EQ(entry->time, 2);
     EXPECT_EQ(entry->page, 12);
     EXPECT_EQ(entry->zoom, 3.42);
-    EXPECT_EQ(entry->path, fs::path(u8"/test/my/metadatⓐ.xopp"));
+    EXPECT_EQ(entry->path, fs::path(u8"/test/my/metadatⓐ.srb"));
 
     entry->time = 1234567;
     entry->page = 98765;
@@ -46,6 +49,13 @@ TEST(Metadata, testWriteReadCycle) {
     auto tmp = Util::getTmpDirSubfolder() / "1234567.metadata";
     ASSERT_FALSE(fs::exists(tmp));
     MetadataManager::writeMetadataToFile(*entry, tmp);
+
+    {
+        std::ifstream written(tmp);
+        std::string header;
+        ASSERT_TRUE(std::getline(written, header));
+        EXPECT_EQ(header, "SRB-METADATA/1.0");
+    }
 
     auto entry2 = MetadataManager::loadMetadataFile(tmp);
     ASSERT_TRUE(entry2);

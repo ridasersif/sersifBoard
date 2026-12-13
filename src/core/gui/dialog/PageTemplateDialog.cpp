@@ -13,7 +13,7 @@
 #include "control/pagetype/PageTypeHandler.h"     // for PageTypeInfo, PageType...
 #include "control/settings/Settings.h"            // for Settings
 #include "gui/Builder.h"                          // for Builder
-#include "gui/dialog/FileChooserFiltersHelper.h"  // for addFilterXopt
+#include "gui/dialog/FileChooserFiltersHelper.h"  // for addFilterSrbt
 #include "gui/dialog/SrbOpenDlg.h"                // for SrbOpenDlg
 #include "gui/menus/popoverMenus/PageTypeSelectionPopoverGridOnly.h"
 #include "gui/toolbarMenubar/ToolMenuHandler.h"
@@ -117,7 +117,7 @@ void PageTemplateDialog::saveToFile() {
 
     time_t curtime = time(nullptr);
     char stime[128];
-    strftime(stime, sizeof(stime), "%F-Template-%H-%M.xopt", localtime(&curtime));
+    strftime(stime, sizeof(stime), "%F-Template-%H-%M.srbt", localtime(&curtime));
     fs::path saveFilename = stime;  // There may be an issue here, if the C and C++ locales do not use the same encoding
 
     if (!settings->getLastSavePath().empty()) {
@@ -133,7 +133,7 @@ void PageTemplateDialog::saveToFile() {
         }
     };
     auto popup = srb::popup::PopupWindowWrapper<SaveExportDialog>(settings, std::move(saveFilename), _("Save File"),
-                                                                  _("Save"), srb::FileTypes::XOPT, std::move(callback));
+                                                                  _("Save"), srb::FileTypes::SRBT, std::move(callback));
     popup.showNative(GTK_WINDOW(this->getWindow()));
 }
 

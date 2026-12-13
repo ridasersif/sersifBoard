@@ -7,7 +7,6 @@
 
 #include "util/GListView.h"          // for GListView, GListView<>::GListVie...
 #include "util/PathUtil.h"           // for fromUri, toUri, hasPdfFileExt
-#include "util/StringUtils.h"        // for StringUtils
 #include "util/TinyVector.h"         // for TinyVector
 #include "util/safe_casts.h"         // for as_signed
 
@@ -75,13 +74,6 @@ void RecentManager::addRecentFileFilename(const fs::path& filepath) {
     std::string mime_type = std::string(MIME);
     if (Util::hasPdfFileExt(filepath)) {
         mime_type = std::string(MIME_PDF);
-    } else {
-        auto ext = StringUtils::toLowerCase(filepath.extension().string());
-        if (ext == ".xopp") {
-            mime_type = std::string(MIME_XOPP);
-        } else if (ext == ".xoj") {
-            mime_type = std::string(MIME_XOJ);
-        }
     }
 
     GtkRecentData recentData{};
@@ -146,8 +138,8 @@ auto RecentManager::getRecentFiles() -> RecentFiles {
         if (fileType == PDF_FILE_TYPE && res.recentPdfFiles.size() < MAX_RECENT) {
             res.recentPdfFiles.emplace_back(&recent, srb::util::ref);
         }
-        if (fileType == BOARD_FILE_TYPE && res.recentXoppFiles.size() < MAX_RECENT) {
-            res.recentXoppFiles.emplace_back(&recent, srb::util::ref);
+        if (fileType == BOARD_FILE_TYPE && res.recentSrbFiles.size() < MAX_RECENT) {
+            res.recentSrbFiles.emplace_back(&recent, srb::util::ref);
         }
     }
     g_list_free_full(items, GDestroyNotify(gtk_recent_info_unref));
@@ -155,7 +147,7 @@ auto RecentManager::getRecentFiles() -> RecentFiles {
     auto comp = [](const GtkRecentInfoSPtr& p1, const GtkRecentInfoSPtr& p2) { return *p1.get() > *p2.get(); };
 
     std::sort(res.recentPdfFiles.begin(), res.recentPdfFiles.end(), comp);
-    std::sort(res.recentXoppFiles.begin(), res.recentXoppFiles.end(), comp);
+    std::sort(res.recentSrbFiles.begin(), res.recentSrbFiles.end(), comp);
 
     return res;
 }

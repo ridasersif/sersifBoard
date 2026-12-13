@@ -142,8 +142,7 @@ auto Util::getEscapedPath(const fs::path& path) -> std::string {
 }
 
 auto Util::hasBoardFileExt(const fs::path& path) -> bool {
-    auto extension = StringUtils::toLowerCase(path.extension().string());
-    return extension == ".srb" || extension == ".xoj" || extension == ".xopp";
+    return StringUtils::toLowerCase(path.extension().string()) == ".srb";
 }
 
 auto Util::hasPdfFileExt(const fs::path& path) -> bool {
@@ -182,9 +181,7 @@ auto Util::clearExtensions(fs::path& path, const std::string& ext) -> void {
         return false;
     };
 
-    if (!rm_ext(".srb") && !rm_ext(".xopp")) {
-        rm_ext(".xoj");
-    }
+    rm_ext(".srb");
     if (!ext.empty()) {
         rm_ext(ext);
     }
@@ -500,13 +497,9 @@ bool Util::safeRenameFile(fs::path const& from, fs::path const& to) {
         return false;
     }
 
-    // Due to https://github.com/xournalpp/xournalpp/issues/1122,
-    // we first attempt to move the file with fs::rename.
-    // If this fails, we then copy and delete the source, as
-    // discussed in the issue
-    // Use target default perms; the source partition may have different file
-    // system attributes than the target, and we don't want anything bad in the
-    // autosave directory
+    // Attempt to move the file with fs::rename first.
+    // If this fails, copy and delete the source instead, keeping target
+    // default permissions rather than copying source filesystem attributes.
 
     // Attempt move
     try {

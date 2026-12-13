@@ -3,7 +3,7 @@
  *
  * Base view for shapes or spline tools
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 #pragma once
 
@@ -32,8 +32,7 @@ protected:
 
     const double fillingAlpha;
 
-    // The mask is only for filled highlighter strokes, to avoid artefacts as in
-    // https://github.com/xournalpp/xournalpp/issues/3709
+    // The mask is only for filled highlighter strokes, to avoid self-overlap rendering artefacts
     mutable Mask mask;
     const bool needMask;
     /// @brief The part of the mask that needs to be wiped to ensure the filling is correctly drawn.

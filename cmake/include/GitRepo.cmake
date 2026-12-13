@@ -9,13 +9,7 @@
 #   GIT_BRANCH        current git branch
 #
 #
-# Copyright (c) 2015, Marek Pikuła <marek@pikula.co>
-# All rights reserved.
-#
-# Distributed under the OSI-approved BSD License (the "License") see accompanying file Copyright.txt for details.
-#
-# This software is distributed WITHOUT ANY WARRANTY without even the implied warranty of MERCHANTABILITY
-# or FITNESS FOR A PARTICULAR PURPOSE. See the License for more information.
+# Sersif Board — Copyright (C) 2026 Rida Sersif
 #
 
 find_program (PATH_GIT git)

@@ -4,7 +4,7 @@
  * Pro Ink Engine: adaptive One-Euro smoothing, non-destructive predictive tail,
  * calligraphy entry/exit tapering, and directional stylus tilt width modulation.
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 
 #pragma once

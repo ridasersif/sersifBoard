@@ -139,7 +139,7 @@ auto MetadataManager::loadMetadataFile(fs::path const& path) -> std::optional<Me
     auto time = path.stem().string();
     entry.time = g_ascii_strtoll(time.c_str(), nullptr, 10);
 
-    if (!getline(infile, line) || line != "XOJ-METADATA/1.0") {
+    if (!getline(infile, line) || line != "SRB-METADATA/1.0") {
         // Not valid
         return std::nullopt;
     }
@@ -214,7 +214,7 @@ void MetadataManager::storeMetadata(const MetadataEntry& m) {
 
 void MetadataManager::writeMetadataToFile(const MetadataEntry& m, const fs::path& path) {
     auto out = serdes_stream<std::ofstream>(path);
-    out << "XOJ-METADATA/1.0\n";
+    out << "SRB-METADATA/1.0\n";
     out << std::quoted(char_cast(m.path.u8string())) << "\n";
     out << "page=" << m.page << "\n";
     out << "zoom=" << m.zoom << "\n";

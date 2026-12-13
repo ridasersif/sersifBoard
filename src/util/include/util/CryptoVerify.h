@@ -4,7 +4,7 @@
  * Cryptographic verification utilities: SHA-256 (GLib GChecksum) and RFC 8032 Ed25519
  * signature verification (zero external dependencies).
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 
 #pragma once

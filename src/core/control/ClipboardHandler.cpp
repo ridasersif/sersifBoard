@@ -41,7 +41,7 @@ ClipboardHandler::ClipboardHandler(ClipboardListener* listener, GtkWidget* widge
 
 ClipboardHandler::~ClipboardHandler() { g_signal_handler_disconnect(this->clipboard, this->handlerId); }
 
-static GdkAtom atomBoard = gdk_atom_intern_static_string("application/xournal");
+static GdkAtom atomBoard = gdk_atom_intern_static_string("application/x-sersif-board");
 
 auto ClipboardHandler::paste() -> bool {
     /* The content flags below may be outdated: the owner-change signal is not emitted at all on MacOS and under X11

@@ -17,7 +17,7 @@ constexpr double SCALE_LOG_OFFSET = 0.05;
 constexpr int FINE_STEP_COUNT = 100;
 constexpr int COARSE_STEP_COUNT = 10;
 
-// TODO(personalizedrefrigerator): Update the range to reflect the min and max zoom settings.
+// TODO: Update the range to reflect the min and max zoom settings.
 constexpr auto SLIDER_RANGE =
         AbstractSliderItem::SliderRange{DEFAULT_ZOOM_MIN, DEFAULT_ZOOM_MAX, FINE_STEP_COUNT, COARSE_STEP_COUNT};
 

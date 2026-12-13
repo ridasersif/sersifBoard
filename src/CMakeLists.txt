@@ -101,13 +101,13 @@ endif()
 
 ###############################
 # Generate icons
-# Todo(fabian): move this into an own windows specific cmake script
+# Todo: move this into an own windows specific cmake script
 # e.g. exe/win32/CMakeLists.txt
 ###############################
 
 ###############################
 # Add MacOS specific files
-# Todo(Roland): consider moving this into an own MacOS specific cmake script
+# Todo: consider moving this into an own MacOS specific cmake script
 # e.g. exe/macos/CMakeLists.txt
 ##############################
 

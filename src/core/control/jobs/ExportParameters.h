@@ -3,7 +3,7 @@
  *
  * Export parameters
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 #pragma once
 
@@ -17,8 +17,7 @@ enum ExportFormat {
     EXPORT_GRAPHICS_UNDEFINED,
     EXPORT_GRAPHICS_PDF,
     EXPORT_GRAPHICS_PNG,
-    EXPORT_GRAPHICS_SVG,
-    EXPORT_XOJ
+    EXPORT_GRAPHICS_SVG
 };
 
 /**

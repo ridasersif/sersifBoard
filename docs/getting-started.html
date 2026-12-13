@@ -108,7 +108,7 @@
             <ol class="step-list">
               <li data-i18n-html="guide.winA1">Download <code>sersif-board-1.0.0-windows-setup-AMD64.exe</code> (or <code>ARM64.exe</code>) from <a href="https://github.com/ridasersif/sersifBoard/releases/tag/v1.0.0" data-release-page-link>GitHub Releases</a>.</li>
               <li data-i18n-html="guide.winA2">Double-click the installer and pick your wizard language (<strong>English</strong>, <strong>Français</strong>, or <strong>العربية</strong>).</li>
-              <li data-i18n-html="guide.winA3">Choose per-user or all-users install mode, keep <code>.srb</code> / <code>.xopp</code> file associations selected, and finish the setup.</li>
+              <li data-i18n-html="guide.winA3">Choose per-user or all-users install mode, keep <code>.srb</code> / <code>.srbt</code> file associations selected, and finish the setup.</li>
               <li data-i18n-html="guide.winA4">Launch <strong>Sersif Board</strong> from the Start Menu or Desktop shortcut.</li>
             </ol>
             <p><strong data-i18n="guide.winOptB">Option B — Zero-Install Portable ZIP</strong></p>
@@ -140,7 +140,7 @@
             <ol class="step-list">
               <li data-i18n-html="guide.mac1">Download <code>sersif-board-1.0.0-macOS-ARM64.dmg</code> for Apple Silicon (M1–M4) or <code>sersif-board-1.0.0-macOS-X64.dmg</code> for Intel Macs.</li>
               <li data-i18n-html="guide.mac2">Double-click the <code>.dmg</code> file and drag <code>SersifBoard.app</code> into your <strong>Applications</strong> folder.</li>
-              <li data-i18n-html="guide.mac3">On first launch, if macOS Gatekeeper warns about an unsigned community build, open <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>, or run:</li>
+              <li data-i18n-html="guide.mac3">On first launch, if macOS Gatekeeper warns about an unsigned build, open <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>, or run:</li>
             </ol>
             <pre><code>xattr -dr com.apple.quarantine /Applications/SersifBoard.app</code></pre>
           </article>
@@ -154,10 +154,9 @@
           <li data-i18n-html="guide.s2Li1"><strong>Startup check:</strong> Enabled by default. When a newer stable release is found, a non-intrusive banner appears at the top of the workspace with an <strong>Open Releases Page</strong> button.</li>
           <li data-i18n-html="guide.s2Li2"><strong>Manual check:</strong> Choose <strong>Help → Check for Updates...</strong> from the menu bar, or open <strong>Settings</strong> and click <strong>Check for Updates Now</strong>.</li>
           <li data-i18n-html="guide.s2Li3"><strong>Privacy &amp; control:</strong> Uncheck <em>Automatically check for updates on startup</em> in Settings at any time to disable background startup checks.</li>
-          <li data-i18n-html="guide.s2Li4"><strong>Pre-V1.0.0 upgrade note:</strong> Testers running an earlier <code>1.3.8+sersif</code> preview build should download and install <code>V1.0.0</code> directly, since <code>1.0.0</code> starts the clean official release numbering.</li>
         </ul>
 
-        <h2 data-i18n-html="guide.s3Heading">3. Native <code>.srb</code> Format &amp; Legacy Compatibility</h2>
+        <h2 data-i18n-html="guide.s3Heading">3. Native <code>.srb</code> Document &amp; Template Format</h2>
         <div class="table-wrap" tabindex="0" role="region" aria-labelledby="srb-table-caption">
           <table>
             <caption id="srb-table-caption" data-i18n="guide.srbCaption">Supported Document &amp; Companion File Extensions</caption>
@@ -185,9 +184,9 @@
                 <td data-i18n="guide.srbR3Note">Written automatically so work is preserved across unexpected interruptions.</td>
               </tr>
               <tr>
-                <th scope="row"><code>.xopp</code> / <code>.xoj</code></th>
-                <td data-i18n="guide.srbR4Role">Legacy Xournal++ / Xournal files</td>
-                <td data-i18n-html="guide.srbR4Note">Opened seamlessly; saving an existing <code>.xopp</code> file in place preserves its <code>&lt;xournal&gt;</code> root tag for interchange.</td>
+                <th scope="row"><code>.srbt</code></th>
+                <td data-i18n="guide.srbR4Role">Standalone page template</td>
+                <td data-i18n-html="guide.srbR4Note">Reusable board background and layout template (<code>application/x-srbt</code>) for creating new boards.</td>
               </tr>
             </tbody>
           </table>
@@ -241,10 +240,10 @@
     <div class="container footer-grid">
       <div>
         <p class="mt-0" data-i18n-html="footer.copyright">
-          <strong>Sersif Board V1.0.0</strong> — Copyright © 2026 <strong>Rida Sersif</strong>.
+          <strong>Sersif Board V1.0.0</strong> — Copyright © 2026 <strong>Rida Sersif</strong> (Sersif Académie). All Rights Reserved.
         </p>
         <p class="mt-0" data-i18n-html="footer.license">
-          Licensed under GNU GPLv2+. Built upon the open-source Xournal++ and Xournal projects (<code>AUTHORS</code>, <code>copyright.txt</code>, <code>LICENSE</code>).
+          Proprietary &amp; Closed-Source software — see <code>LICENSE</code>, <code>AUTHORS</code>, and <code>copyright.txt</code>.
         </p>
       </div>
       <ul class="footer-links">

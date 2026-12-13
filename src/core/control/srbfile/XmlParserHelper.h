@@ -1,9 +1,9 @@
 /*
  * Sersif Board
  *
- * Helper methods to parse .xoj / .xopp documents
+ * Helper methods to parse .srb documents
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 
 #pragma once

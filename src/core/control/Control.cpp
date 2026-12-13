@@ -34,7 +34,7 @@
 #include "control/jobs/PdfExportJob.h"                           // for PdfE...
 #include "control/jobs/SaveJob.h"                                // for SaveJob
 #include "control/jobs/Scheduler.h"                              // for JOB_...
-#include "control/jobs/SersifScheduler.h"                       // for Xour...
+#include "control/jobs/SersifScheduler.h"                       // for Sers...
 #include "control/layer/LayerController.h"                       // for Laye...
 #include "control/pagetype/PageTypeHandler.h"                    // for Page...
 #include "control/settings/ButtonConfig.h"                       // for Butt...
@@ -49,11 +49,11 @@
 #include "control/zoom/ZoomControl.h"                            // for Zoom...
 #include "gui/FloatingToolbox.h"                                 // for Floa...
 #include "gui/MainWindow.h"                                      // for Main...
-#include "gui/PageView.h"                                        // for XojP...
+#include "gui/PageView.h"                                        // for SrbP...
 #include "gui/PdfFloatingToolbox.h"                              // for PdfF...
 #include "gui/SearchBar.h"                                       // for Sear...
-#include "gui/BoardView.h"                                     // for Xour...
-#include "gui/SersifCursor.h"                                 // for Xour...
+#include "gui/BoardView.h"                                     // for Boar...
+#include "gui/SersifCursor.h"                                 // for Sers...
 #include "gui/dialog/AboutDialog.h"                              // for Abou...
 #include "gui/dialog/ExportDialog.h"                             // for ExportDialog
 #include "gui/dialog/FormatDialog.h"                             // for Form...
@@ -62,8 +62,8 @@
 #include "gui/dialog/SelectBackgroundColorDialog.h"              // for Sele...
 #include "gui/dialog/SelectOpacityDialog.h"                      // for Opac...
 #include "gui/dialog/ToolbarManageDialog.h"                      // for Tool...
-#include "gui/dialog/SrbOpenDlg.h"                               // for XojO...
-#include "gui/dialog/SrbSaveDlg.h"                               // for XojS...
+#include "gui/dialog/SrbOpenDlg.h"                               // for OpenDlg
+#include "gui/dialog/SrbSaveDlg.h"                               // for Save...
 #include "gui/dialog/toolbarCustomize/ToolbarDragDropHandler.h"  // for Tool...
 #include "gui/inputdevices/CompassInputHandler.h"                // for Comp...
 #include "gui/inputdevices/GeometryToolInputHandler.h"           // for Geom...
@@ -93,7 +93,7 @@
 #include "model/TexImage.h"                                      // for TexI...
 #include "model/Text.h"                                          // for Text
 #include "model/SrbPage.h"                                       // for SrbPage
-#include "pdf/base/SrbPdfPage.h"                                 // for XojP...
+#include "pdf/base/SrbPdfPage.h"                                 // for SrbP...
 #include "plugin/PluginController.h"                             // for Plug...
 #include "settings/RecolorParameters.h"                          // for RecolorParameters
 #include "undo/AddUndoAction.h"                                  // for AddU...
@@ -112,7 +112,7 @@
 #include "util/StringUtils.h"                                    // for char_cast
 #include "util/UpdateCheck.h"                                    // for Upda...
 #include "util/Util.h"                                           // for exec...
-#include "util/SrbMsgBox.h"                                      // for XojM...
+#include "util/SrbMsgBox.h"                                      // for SrbM...
 #include "util/glib_casts.h"                                     // for wrap_v
 #include "util/i18n.h"                                           // for _, FS
 #include "util/safe_casts.h"                                     // for as_unsigned
@@ -1194,7 +1194,7 @@ void Control::insertPage(const PageRef& page, size_t position, bool shouldScroll
     this->doc->unlock();
     undoRedo->addUndoAction(std::make_unique<InsertDeletePageUndoAction>(page, position, true));
 
-    // notify document listeners about the inserted page; this creates the new XojViewPage, recalculates the layout
+    // notify document listeners about the inserted page; this creates the new SrbPageView, recalculates the layout
     // and creates a preview page in the sidebar
     firePageInserted(position);
 
@@ -1893,8 +1893,6 @@ void Control::replaceDocument(std::unique_ptr<Document> doc, int scrollToPage) {
     setEmergencyDocument(this->doc);
 
     // Set folder as last save path, so the next save will be at the current document location
-    // This is important because of the new .xopp format, where Xournal .xoj handled as import,
-    // not as file to load
     if (!filepath.empty()) {
         settings->setLastSavePath(filepath.parent_path());
     }
@@ -1951,7 +1949,7 @@ static auto formatErrorMessages(const std::vector<std::string>& errorMessages) -
     return result;
 }
 
-void Control::openXoppFile(fs::path filepath, int scrollToPage, std::function<void(bool)> callback) {
+void Control::openSrbFile(fs::path filepath, int scrollToPage, std::function<void(bool)> callback) {
     std::unique_ptr<Document> doc{};
     std::optional<MissingPdfData> missingPdf{};
     int fileVersion{};
@@ -2070,7 +2068,7 @@ bool Control::openPngFile(fs::path filepath, bool attachToDocument, int scrollTo
     return true;
 }
 
-bool Control::openXoptFile(fs::path filepath) {
+bool Control::openSrbtFile(fs::path filepath) {
     auto pageTemplate = Util::readString(filepath);
     if (!pageTemplate) {
         // Unable to read the template from the file
@@ -2108,8 +2106,8 @@ void Control::openFileWithoutSavingTheCurrentDocument(fs::path filepath, bool at
         return;
     }
 
-    if (filepath.extension() == ".xopt") {
-        callback(this->openXoptFile(std::move(filepath)));
+    if (StringUtils::toLowerCase(filepath.extension().string()) == ".srbt") {
+        callback(this->openSrbtFile(std::move(filepath)));
         return;
     }
 
@@ -2119,15 +2117,15 @@ void Control::openFileWithoutSavingTheCurrentDocument(fs::path filepath, bool at
     }
 
     if (Util::hasPdfFileExt(filepath)) {
-        if (!attachToDocument && this->settings->isAutoloadPdfXoj()) {
-            const std::vector<std::string> exts = {".srb", ".pdf.srb", ".xopp", ".xoj", ".pdf.xopp", ".pdf.xoj"};
+        if (!attachToDocument && this->settings->isAutoloadPdfSrb()) {
+            const std::vector<std::string> exts = {".srb", ".pdf.srb"};
             fs::path root = filepath;
             Util::clearExtensions(root, ".pdf");
             for (const std::string& ext: exts) {
                 fs::path f = root;
                 f += ext;
                 if (fs::exists(f)) {
-                    this->openXoppFile(std::move(f), scrollToPage, std::move(callback));
+                    this->openSrbFile(std::move(f), scrollToPage, std::move(callback));
                     return;
                 }
             }
@@ -2136,7 +2134,7 @@ void Control::openFileWithoutSavingTheCurrentDocument(fs::path filepath, bool at
         return;
     }
 
-    this->openXoppFile(std::move(filepath), scrollToPage, std::move(callback));
+    this->openSrbFile(std::move(filepath), scrollToPage, std::move(callback));
 }
 
 void Control::openFile(fs::path filepath, std::function<void(bool)> callback, int scrollToPage, bool forceOpen) {
@@ -2508,8 +2506,6 @@ static const srb::FileType& getFileType(ExportFormat fmt) {
             return srb::FileTypes::PNG;
         case EXPORT_GRAPHICS_SVG:
             return srb::FileTypes::SVG;
-        case EXPORT_XOJ:
-            return srb::FileTypes::XOJ;
         case EXPORT_GRAPHICS_PDF:
         default:
             return srb::FileTypes::PDF;
@@ -2566,7 +2562,7 @@ void Control::saveImpl(bool saveAs, std::function<void(bool)> callback) {
         this->doc->lock_shared();
         this->doc->setCreateBackupOnSave(false);
         auto suggestedPath = this->doc->createSaveFoldername(this->settings->getLastSavePath());
-        suggestedPath /= this->doc->createSaveFilename(Document::XOPP, this->settings->getDefaultSaveName());
+        suggestedPath /= this->doc->createSaveFilename(Document::SRB, this->settings->getDefaultSaveName());
         this->doc->unlock_shared();
         srb::SaveExportDialog::showSaveFileDialog(getGtkWindow(), settings, std::move(suggestedPath),
                                                   [doSave = std::move(doSave), ctrl = this](std::optional<fs::path> p) {
@@ -2782,9 +2778,8 @@ bool Control::flushCurrentWorkspaceSaveSync() {
         fs::path sessDir = getSersifSessionsDir();
         for (int n = 1; n <= 999; ++n) {
             fs::path cand = sessDir / ("Draft-" + std::to_string(n) + ".srb");
-            fs::path legacyCand = sessDir / ("Draft-" + std::to_string(n) + ".xopp");
             std::error_code ec;
-            if (!fs::exists(cand, ec) && !fs::exists(legacyCand, ec)) {
+            if (!fs::exists(cand, ec)) {
                 target = cand;
                 break;
             }
@@ -2868,7 +2863,7 @@ void Control::openProjectTab(const fs::path& projectPath, std::function<void(boo
     this->registerProjectTabPath(projectPath, true);
 
     const bool isDraft = isSersifSessionDraftPath(projectPath);
-    this->openXoppFile(
+    this->openSrbFile(
             projectPath, scrollToPage,
             [ctrl = this, projectPath, isDraft, cb = std::move(callback)](bool ok) mutable {
                 if (ok) {
@@ -2906,12 +2901,8 @@ void Control::createNewProjectTab(const fs::path& namedPath, bool flushOld) {
         auto openTabs = this->settings ? this->settings->getSersifOpenProjects() : std::vector<std::string>{};
         for (int n = 1; n <= 999; ++n) {
             fs::path cand = targetDir / ("Board_" + std::to_string(n) + ".srb");
-            fs::path legacyCand = targetDir / ("Board_" + std::to_string(n) + ".xopp");
             std::string candUtf8 = pathToUtf8Std(cand);
-            std::string legacyUtf8 = pathToUtf8Std(legacyCand);
-            if (!fs::exists(cand, ec) && !fs::exists(legacyCand, ec) &&
-                std::find(openTabs.begin(), openTabs.end(), candUtf8) == openTabs.end() &&
-                std::find(openTabs.begin(), openTabs.end(), legacyUtf8) == openTabs.end()) {
+            if (!fs::exists(cand, ec) && std::find(openTabs.begin(), openTabs.end(), candUtf8) == openTabs.end()) {
                 target = cand;
                 break;
             }
@@ -2981,7 +2972,7 @@ void Control::closeProjectTab(const fs::path& tabPath) {
                     const bool isDraft = isSersifSessionDraftPath(nextPath);
                     this->settings->setSersifActiveProject(remaining[nextIdx]);
                     this->notifyProjectUiRefresh();
-                    this->openXoppFile(
+                    this->openSrbFile(
                             nextPath, -1, [ctrl = this, nextPath, isDraft](bool ok) {
                                 if (ok) {
                                     if (isDraft) {
@@ -3015,8 +3006,7 @@ void Control::closeProjectTab(const fs::path& tabPath) {
         fs::path draftTarget = sessDir / "Draft-1.srb";
         for (int n = 1; n <= 999; ++n) {
             fs::path cand = sessDir / ("Draft-" + std::to_string(n) + ".srb");
-            fs::path legacyCand = sessDir / ("Draft-" + std::to_string(n) + ".xopp");
-            if (!fs::exists(cand, ec) && !fs::exists(legacyCand, ec)) {
+            if (!fs::exists(cand, ec)) {
                 draftTarget = cand;
                 break;
             }
@@ -3086,7 +3076,7 @@ void Control::closeProjectTabsUnderPath(const fs::path& pathOrDir) {
             if (fs::exists(nextPath, ec)) {
                 const bool isDraft = isSersifSessionDraftPath(nextPath);
                 this->settings->setSersifActiveProject(r);
-                this->openXoppFile(
+                this->openSrbFile(
                         nextPath, -1, [ctrl = this, nextPath, isDraft](bool ok) {
                             if (ok) {
                                 if (isDraft) {
@@ -3109,8 +3099,7 @@ void Control::closeProjectTabsUnderPath(const fs::path& pathOrDir) {
         fs::path draftTarget = sessDir / "Draft-1.srb";
         for (int n = 1; n <= 999; ++n) {
             fs::path cand = sessDir / ("Draft-" + std::to_string(n) + ".srb");
-            fs::path legacyCand = sessDir / ("Draft-" + std::to_string(n) + ".xopp");
-            if (!fs::exists(cand, ec) && !fs::exists(legacyCand, ec)) {
+            if (!fs::exists(cand, ec)) {
                 draftTarget = cand;
                 break;
             }

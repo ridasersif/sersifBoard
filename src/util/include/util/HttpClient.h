@@ -4,7 +4,7 @@
  * Cross-platform HTTP/HTTPS streaming client (WinHTTP on Windows, libcurl or curl
  * fallback on Linux/macOS) with progress reporting, cancellation, and live SHA-256.
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 
 #pragma once

@@ -1,5 +1,5 @@
-﻿; Sersif Board NSIS installation script for Windows
-; Copyright (C) 2026 Rida Sersif (GNU GPLv2+ - see LICENSE & AUTHORS)
+; Sersif Board NSIS installation script for Windows
+; Copyright (C) 2026 Rida Sersif (see LICENSE, AUTHORS & copyright.txt)
 
 ;--------------------------------
 ; Build-time defaults (overridable via makensis -D...)
@@ -48,7 +48,7 @@ VIAddVersionKey "FileDescription" "Sersif Board V${SERSIFBOARD_VERSION} Setup"
 VIAddVersionKey "FileVersion" "${SERSIFBOARD_VERSION}"
 VIAddVersionKey "ProductVersion" "${SERSIFBOARD_VERSION}"
 VIAddVersionKey "CompanyName" "Rida Sersif"
-VIAddVersionKey "LegalCopyright" "Copyright (C) 2026 Rida Sersif (GNU GPLv2+)"
+VIAddVersionKey "LegalCopyright" "Copyright (C) 2026 Rida Sersif"
 
 ;--------------------------------
 ; Includes
@@ -206,17 +206,9 @@ LangString STR_SEC_SRB ${LANG_ENGLISH} "Associate .srb files with Sersif Board"
 LangString STR_SEC_SRB ${LANG_FRENCH} "Associer les fichiers .srb à Sersif Board"
 LangString STR_SEC_SRB ${LANG_ARABIC} "ربط ملفات .srb ببرنامج Sersif Board"
 
-LangString STR_SEC_XOPP ${LANG_ENGLISH} "Associate .xopp files with Sersif Board"
-LangString STR_SEC_XOPP ${LANG_FRENCH} "Associer les fichiers .xopp à Sersif Board"
-LangString STR_SEC_XOPP ${LANG_ARABIC} "ربط ملفات .xopp ببرنامج Sersif Board"
-
-LangString STR_SEC_XOPT ${LANG_ENGLISH} "Associate .xopt files with Sersif Board"
-LangString STR_SEC_XOPT ${LANG_FRENCH} "Associer les fichiers .xopt à Sersif Board"
-LangString STR_SEC_XOPT ${LANG_ARABIC} "ربط ملفات .xopt ببرنامج Sersif Board"
-
-LangString STR_SEC_XOJ ${LANG_ENGLISH} "Associate .xoj files with Sersif Board"
-LangString STR_SEC_XOJ ${LANG_FRENCH} "Associer les fichiers .xoj à Sersif Board"
-LangString STR_SEC_XOJ ${LANG_ARABIC} "ربط ملفات .xoj ببرنامج Sersif Board"
+LangString STR_SEC_SRBT ${LANG_ENGLISH} "Associate .srbt files with Sersif Board"
+LangString STR_SEC_SRBT ${LANG_FRENCH} "Associer les fichiers .srbt à Sersif Board"
+LangString STR_SEC_SRBT ${LANG_ARABIC} "ربط ملفات .srbt ببرنامج Sersif Board"
 
 LangString DESC_SecSersifBoard ${LANG_ENGLISH} "Core Sersif Board V${SERSIFBOARD_VERSION} application, runtime libraries, themes, and studio tools."
 LangString DESC_SecSersifBoard ${LANG_FRENCH} "Application principale Sersif Board V${SERSIFBOARD_VERSION}, bibliothèques, thèmes et outils studio."
@@ -230,17 +222,9 @@ LangString DESC_SecFileSrb ${LANG_ENGLISH} "Open native .srb interactive board f
 LangString DESC_SecFileSrb ${LANG_FRENCH} "Ouvrir les fichiers natifs .srb avec Sersif Board."
 LangString DESC_SecFileSrb ${LANG_ARABIC} "فتح ملفات السبورة التفاعلية الأصلية .srb بواسطة Sersif Board."
 
-LangString DESC_SecFileXopp ${LANG_ENGLISH} "Open .xopp document files with Sersif Board."
-LangString DESC_SecFileXopp ${LANG_FRENCH} "Ouvrir les documents .xopp avec Sersif Board."
-LangString DESC_SecFileXopp ${LANG_ARABIC} "فتح مستندات .xopp بواسطة Sersif Board."
-
-LangString DESC_SecFileXopt ${LANG_ENGLISH} "Open .xopt template files with Sersif Board."
-LangString DESC_SecFileXopt ${LANG_FRENCH} "Ouvrir les modèles .xopt avec Sersif Board."
-LangString DESC_SecFileXopt ${LANG_ARABIC} "فتح قوالب .xopt بواسطة Sersif Board."
-
-LangString DESC_SecFileXoj ${LANG_ENGLISH} "Open legacy .xoj files with Sersif Board."
-LangString DESC_SecFileXoj ${LANG_FRENCH} "Ouvrir les anciens fichiers .xoj avec Sersif Board."
-LangString DESC_SecFileXoj ${LANG_ARABIC} "فتح ملفات .xoj القديمة بواسطة Sersif Board."
+LangString DESC_SecFileSrbt ${LANG_ENGLISH} "Open .srbt template files with Sersif Board."
+LangString DESC_SecFileSrbt ${LANG_FRENCH} "Ouvrir les modèles .srbt avec Sersif Board."
+LangString DESC_SecFileSrbt ${LANG_ARABIC} "فتح قوالب .srbt بواسطة Sersif Board."
 
 LangString STR_VERB_EDIT ${LANG_ENGLISH} "Edit with Sersif Board"
 LangString STR_VERB_EDIT ${LANG_FRENCH} "Modifier avec Sersif Board"
@@ -253,10 +237,6 @@ LangString STR_DESC_FILE ${LANG_ARABIC} "مستند Sersif Board"
 LangString STR_DESC_TEMPLATE ${LANG_ENGLISH} "Sersif Board template"
 LangString STR_DESC_TEMPLATE ${LANG_FRENCH} "Modèle Sersif Board"
 LangString STR_DESC_TEMPLATE ${LANG_ARABIC} "قالب Sersif Board"
-
-LangString STR_DESC_XOJ ${LANG_ENGLISH} "Legacy .xoj document"
-LangString STR_DESC_XOJ ${LANG_FRENCH} "Ancien document .xoj"
-LangString STR_DESC_XOJ ${LANG_ARABIC} "مستند .xoj قديم"
 
 LangString STR_DESC_PDF ${LANG_ENGLISH} "PDF document"
 LangString STR_DESC_PDF ${LANG_FRENCH} "Document PDF"
@@ -425,15 +405,12 @@ Section "$(STR_SEC_CORE)" SecSersifBoard
 
 	; Add file type information
 	!insertmacro RegisterExt ".srb" "SersifBoard.File"
-	!insertmacro RegisterExt ".xopp" "SersifBoard.File"
-	!insertmacro RegisterExt ".xopt" "SersifBoard.Template"
-	!insertmacro RegisterExt ".xoj" "SersifBoard.Xoj"
+	!insertmacro RegisterExt ".srbt" "SersifBoard.Template"
 	!insertmacro RegisterExt ".pdf" "SersifBoard.AnnotatePdf"
 	push $R0
 	StrCpy $R0 "$INSTDIR\bin\SersifBoard-wrapper.exe"
 	!insertmacro AddProgId "SersifBoard.File" "$R0" "$(STR_DESC_FILE)"
 	!insertmacro AddProgId "SersifBoard.Template" "$R0" "$(STR_DESC_TEMPLATE)"
-	!insertmacro AddProgId "SersifBoard.Xoj" "$R0" "$(STR_DESC_XOJ)"
 	!insertmacro AddProgId "SersifBoard.AnnotatePdf" "$R0" "$(STR_DESC_PDF)"
 	pop $R0
 
@@ -473,16 +450,8 @@ Section "$(STR_SEC_SRB)" SecFileSrb
 	!insertmacro SetDefaultExt ".srb" "SersifBoard.File"
 SectionEnd
 
-Section "$(STR_SEC_XOPP)" SecFileXopp
-	!insertmacro SetDefaultExt ".xopp" "SersifBoard.File"
-SectionEnd
-
-Section "$(STR_SEC_XOPT)" SecFileXopt
-	!insertmacro SetDefaultExt ".xopt" "SersifBoard.Template"
-SectionEnd
-
-Section "$(STR_SEC_XOJ)" SecFileXoj
-	!insertmacro SetDefaultExt ".xoj" "SersifBoard.Xoj"
+Section "$(STR_SEC_SRBT)" SecFileSrbt
+	!insertmacro SetDefaultExt ".srbt" "SersifBoard.Template"
 SectionEnd
 
 ;--------------------------------
@@ -492,9 +461,7 @@ SectionEnd
 	!insertmacro MUI_DESCRIPTION_TEXT ${SecSersifBoard} $(DESC_SecSersifBoard)
 	!insertmacro MUI_DESCRIPTION_TEXT ${SecDesktopShortcut} $(DESC_SecDesktopShortcut)
 	!insertmacro MUI_DESCRIPTION_TEXT ${SecFileSrb} $(DESC_SecFileSrb)
-	!insertmacro MUI_DESCRIPTION_TEXT ${SecFileXopp} $(DESC_SecFileXopp)
-	!insertmacro MUI_DESCRIPTION_TEXT ${SecFileXopt} $(DESC_SecFileXopt)
-	!insertmacro MUI_DESCRIPTION_TEXT ${SecFileXoj} $(DESC_SecFileXoj)
+	!insertmacro MUI_DESCRIPTION_TEXT ${SecFileSrbt} $(DESC_SecFileSrbt)
 !insertmacro MUI_FUNCTION_DESCRIPTION_END
 
 ;--------------------------------
@@ -521,7 +488,6 @@ Section "Uninstall"
 
 	!insertmacro DeleteProgId "SersifBoard.File"
 	!insertmacro DeleteProgId "SersifBoard.Template"
-	!insertmacro DeleteProgId "SersifBoard.Xoj"
 	!insertmacro DeleteProgId "SersifBoard.AnnotatePdf"
 
 	; Clean up Desktop shortcut if present

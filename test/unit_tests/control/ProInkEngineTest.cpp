@@ -5,7 +5,7 @@
  * - One-Euro adaptive smoothing + endpoint flush
  * - Non-destructive predictive ink tail
  * - Calligraphy entry/exit tapering + ShapeRecognizer precedence
- * - Stylus tilt propagation & width modulation + Point layout & .srb/.xopp round-trip
+ * - Stylus tilt propagation & width modulation + Point layout & .srb round-trip
  */
 
 #include <algorithm>
@@ -448,7 +448,7 @@ TEST(ProInkEngineTest, TiltModulatesWidthAndPreservesPointLayout) {
     const double perpendicular = ProInkEngine::computeTiltWidthFactor(0.8, 0.0, 0.0, 1.0, true);
     EXPECT_GT(perpendicular, parallel);
 
-    // 2. StrokeHandler with hasTilt = true modulates point pressures and round-trips cleanly via .srb/.xopp
+    // 2. StrokeHandler with hasTilt = true modulates point pressures and round-trips cleanly via .srb
     GladeSearchpath gladePath = createTestGladeSearchpath();
     Control control(nullptr, &gladePath);
     configureCleanPen(control);
@@ -506,7 +506,7 @@ TEST(ProInkEngineTest, TiltModulatesWidthAndPreservesPointLayout) {
         EXPECT_GT(tiltedPts[i].z, noTiltPts[i].z);
     }
 
-    // 3. Round-trip the tilted stroke through .srb and .xopp
+    // 3. Round-trip the tilted stroke through .srb
     Document doc(nullptr);
     auto page = std::make_shared<SrbPage>(595.0, 842.0);
     auto savedStroke = std::make_unique<Stroke>();
@@ -519,17 +519,15 @@ TEST(ProInkEngineTest, TiltModulatesWidthAndPreservesPointLayout) {
 
     const fs::path tmpDir = Util::getTmpDirSubfolder("pro_ink_roundtrip");
     const fs::path srbPath = tmpDir / "tilted_stroke.srb";
-    const fs::path xoppPath = tmpDir / "tilted_stroke.xopp";
     TempFileGuard guardSrb{srbPath};
-    TempFileGuard guardXopp{xoppPath};
 
-    for (const auto& outPath: {srbPath, xoppPath}) {
+    {
         SaveHandler saver;
-        saver.prepareSave(&doc, outPath);
-        saver.saveTo(outPath);
+        saver.prepareSave(&doc, srbPath);
+        saver.saveTo(srbPath);
         ASSERT_TRUE(saver.getErrorMessage().empty()) << saver.getErrorMessage();
 
-        auto reloaded = LoadHandler{}.loadDocument(outPath);
+        auto reloaded = LoadHandler{}.loadDocument(srbPath);
         ASSERT_NE(reloaded, nullptr);
         ASSERT_EQ(reloaded->getPageCount(), 1U);
         const auto& reloadedElems = reloaded->getPage(0)->getLayersView().front()->getElementsView();
@@ -543,7 +541,7 @@ TEST(ProInkEngineTest, TiltModulatesWidthAndPreservesPointLayout) {
             if (i + 1 < tiltedPts.size()) {
                 EXPECT_NEAR(reloadedStroke->getPoint(i).z, tiltedPts[i].z, 1e-4);
             } else {
-                // .srb/.xopp XML stores N-1 segment widths; the terminal point carries NO_PRESSURE on reload
+                // .srb XML stores N-1 segment widths; the terminal point carries NO_PRESSURE on reload
                 EXPECT_DOUBLE_EQ(reloadedStroke->getPoint(i).z, Point::NO_PRESSURE);
             }
         }

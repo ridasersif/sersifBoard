@@ -102,7 +102,7 @@ auto SrbPreviewExtractor::readPreview(char* buffer, int len) -> PreviewExtractRe
 
 /**
  * Try to read the preview from file
- * @param file .xoj File
+ * @param file .srb File
  * @return true if a preview was read, false if not
  */
 auto SrbPreviewExtractor::readFile(const fs::path& file) -> PreviewExtractResult {

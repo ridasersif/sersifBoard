@@ -3,7 +3,7 @@
  *
  * A interval data structure over a numeric data type.
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 
 #pragma once

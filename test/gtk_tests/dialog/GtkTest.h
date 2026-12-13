@@ -1,6 +1,11 @@
-//
-// Created by hermannt on 11.06.23.
-//
+/*
+ * Sersif Board
+ *
+ * This file is part of the Sersif Board UnitTests
+ *
+ * Copyright (C) 2026 Rida Sersif
+ *
+ */
 
 #ifndef SERSIFBOARD_GTKTEST_H
 #define SERSIFBOARD_GTKTEST_H

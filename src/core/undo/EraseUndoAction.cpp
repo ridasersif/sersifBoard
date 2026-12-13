@@ -35,7 +35,7 @@ void EraseUndoAction::removeEdited(Stroke* element) {
 void EraseUndoAction::finalize() {
     for (auto const& entry: original) {
         if (entry.element->getPointCount() == 0) {
-            // TODO (Marmare314): is this really expected behaviour?
+            // TODO: is this really expected behaviour?
             continue;
         } else {
             // Remove the original and add the copy
@@ -45,7 +45,7 @@ void EraseUndoAction::finalize() {
             ErasableStroke* e = entry.element->getErasable();
             std::vector<std::unique_ptr<Stroke>> strokeList = e->getStrokes();
             for (auto& stroke: strokeList) {
-                // TODO (Marmare314): should use unique_ptr in layer
+                // TODO: should use unique_ptr in layer
                 auto copy = std::move(stroke);
                 this->addEdited(entry.layer, copy.get(), pos);
                 entry.layer->insertElement(std::move(copy), pos);

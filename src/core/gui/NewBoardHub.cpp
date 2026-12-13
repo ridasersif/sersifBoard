@@ -543,7 +543,7 @@ void NewBoardHub::refreshRecentFiles() {
         }
     };
 
-    collect(recent.recentXoppFiles, false);
+    collect(recent.recentSrbFiles, false);
     collect(recent.recentPdfFiles, true);
 
     std::sort(entries.begin(), entries.end(),

@@ -3,10 +3,8 @@
  *
  * The main Control
  *
- * @author Original open-source contributors (see AUTHORS)
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  *
- * @license GNU GPLv2 or later
  */
 
 #pragma once
@@ -490,12 +488,12 @@ private:
     void replaceDocument(std::unique_ptr<Document> doc, int scrollToPage);
 
     /**
-     * Asynchronously opens the provided path and parse it as a .xopp or .xoj file. Then forcibly replaces the currently
+     * Asynchronously opens the provided path and parse it as a .srb file. Then forcibly replaces the currently
      * opened document with the new one. Asks the user in case of doubts (e.g. wrong file version) and aborts if the
      * document was not correctly and entirely parsed. Calls callback afterwards, with boolean parameter true on
-     * success. WARNING: Be sure the active document has been saved (or discarded) before calling openXoppFile()
+     * success. WARNING: Be sure the active document has been saved (or discarded) before calling openSrbFile()
      */
-    void openXoppFile(fs::path filepath, int scrollToPage, std::function<void(bool)> callback);
+    void openSrbFile(fs::path filepath, int scrollToPage, std::function<void(bool)> callback);
 
     /**
      * Opens the provided path and parse it as a PDF file. Then forcibly replaces the currently opened document with a
@@ -516,13 +514,13 @@ private:
     bool openPngFile(fs::path filepath, bool attachToDocument, int scrollToPage);
 
     /**
-     * Opens the provided path and parse it as a .xopt template  file. Then forcibly replaces the currently opened
+     * Opens the provided path and parse it as a .srbt template file. Then forcibly replaces the currently opened
      * document with a new one based on the template. WARNING: Be sure the active document has been saved (or discarded)
-     * before calling openXoptFile()
+     * before calling openSrbtFile()
      *
      * @return true on success
      */
-    bool openXoptFile(fs::path filepath);
+    bool openSrbtFile(fs::path filepath);
 
     /**
      * @brief Get the pen line style to select in the toolbar

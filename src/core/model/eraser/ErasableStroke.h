@@ -4,7 +4,7 @@
  * A stroke which is temporary used if you erase a part
  * This class remembers which sections of a stroke have not yet been erased, until the eraser sequence is concluded
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 
 #pragma once

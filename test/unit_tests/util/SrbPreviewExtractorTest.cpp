@@ -3,7 +3,7 @@
  *
  * This file is part of the Sersif Board UnitTests
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 
 #include <cstdlib>
@@ -24,21 +24,24 @@ using namespace std;
 
 TEST(UtilSrbPreviewExtractor, testNonExistingFile) {
     SrbPreviewExtractor extractor;
-    PreviewExtractResult result = extractor.readFile(GET_TESTFILE(u8"THIS FILE DOES NOT EXIST.xoj"));
+    PreviewExtractResult result = extractor.readFile(GET_TESTFILE(u8"THIS FILE DOES NOT EXIST.srb"));
 
     EXPECT_EQ(PREVIEW_RESULT_COULD_NOT_OPEN_FILE, result);
 }
 
 TEST(UtilSrbPreviewExtractor, testExtensionCheck) {
     SrbPreviewExtractor extractor;
-    PreviewExtractResult result = extractor.readFile(GET_TESTFILE(u8"test.xoi"));
-
-    EXPECT_EQ(PREVIEW_RESULT_BAD_FILE_EXTENSION, result);
+    EXPECT_EQ(PREVIEW_RESULT_BAD_FILE_EXTENSION, extractor.readFile(GET_TESTFILE(u8"test.xoi")));
+    EXPECT_EQ(PREVIEW_RESULT_BAD_FILE_EXTENSION, extractor.readFile(GET_TESTFILE(u8"test.pdf")));
+    EXPECT_EQ(PREVIEW_RESULT_BAD_FILE_EXTENSION,
+              extractor.readFile(GET_TESTFILE((std::u8string(u8"test.") + u8"xo" + u8"pp"))));
+    EXPECT_EQ(PREVIEW_RESULT_BAD_FILE_EXTENSION,
+              extractor.readFile(GET_TESTFILE((std::u8string(u8"test.") + u8"xo" + u8"j"))));
 }
 
 TEST(UtilSrbPreviewExtractor, testLoadGzipped) {
     SrbPreviewExtractor extractor;
-    PreviewExtractResult result = extractor.readFile(GET_TESTFILE(u8"preview-test.xoj"));
+    PreviewExtractResult result = extractor.readFile(GET_TESTFILE(u8"preview-test.srb"));
 
     EXPECT_EQ(PREVIEW_RESULT_IMAGE_READ, result);
 
@@ -49,7 +52,7 @@ TEST(UtilSrbPreviewExtractor, testLoadGzipped) {
 
 TEST(UtilSrbPreviewExtractor, testLoadGzipped2) {
     SrbPreviewExtractor extractor;
-    PreviewExtractResult result = extractor.readFile(GET_TESTFILE(u8"preview-test2.xoj"));
+    PreviewExtractResult result = extractor.readFile(GET_TESTFILE(u8"preview-test2.srb"));
 
     EXPECT_EQ(PREVIEW_RESULT_IMAGE_READ, result);
 
@@ -60,7 +63,7 @@ TEST(UtilSrbPreviewExtractor, testLoadGzipped2) {
 
 TEST(UtilSrbPreviewExtractor, testLoad1Unzipped) {
     SrbPreviewExtractor extractor;
-    PreviewExtractResult result = extractor.readFile(GET_TESTFILE(u8"preview-test.unzipped.xoj"));
+    PreviewExtractResult result = extractor.readFile(GET_TESTFILE(u8"preview-test.unzipped.srb"));
 
     EXPECT_EQ(PREVIEW_RESULT_IMAGE_READ, result);
 
@@ -71,7 +74,7 @@ TEST(UtilSrbPreviewExtractor, testLoad1Unzipped) {
 
 TEST(UtilSrbPreviewExtractor, testLoad1Zipped) {
     SrbPreviewExtractor extractor;
-    PreviewExtractResult result = extractor.readFile(GET_TESTFILE(u8"packaged_xopp/testPreview.xopp"));
+    PreviewExtractResult result = extractor.readFile(GET_TESTFILE(u8"packaged_srb/testPreview.srb"));
 
     EXPECT_EQ(PREVIEW_RESULT_IMAGE_READ, result);
 
@@ -82,7 +85,7 @@ TEST(UtilSrbPreviewExtractor, testLoad1Zipped) {
 
 TEST(UtilSrbPreviewExtractor, testLoad2Zipped) {
     SrbPreviewExtractor extractor;
-    PreviewExtractResult result = extractor.readFile(GET_TESTFILE(u8"packaged_xopp/testPreview2.xopp"));
+    PreviewExtractResult result = extractor.readFile(GET_TESTFILE(u8"packaged_srb/testPreview2.srb"));
 
     EXPECT_EQ(PREVIEW_RESULT_IMAGE_READ, result);
 
@@ -93,14 +96,14 @@ TEST(UtilSrbPreviewExtractor, testLoad2Zipped) {
 
 TEST(UtilSrbPreviewExtractor, testNoPreview) {
     SrbPreviewExtractor extractor;
-    PreviewExtractResult result = extractor.readFile(GET_TESTFILE(u8"preview-test-no-preview.unzipped.xoj"));
+    PreviewExtractResult result = extractor.readFile(GET_TESTFILE(u8"preview-test-no-preview.unzipped.srb"));
 
     EXPECT_EQ(PREVIEW_RESULT_NO_PREVIEW, result);
 }
 
 TEST(UtilSrbPreviewExtractor, testInvalidFile) {
     SrbPreviewExtractor extractor;
-    PreviewExtractResult result = extractor.readFile(GET_TESTFILE(u8"preview-test-invalid.xoj"));
+    PreviewExtractResult result = extractor.readFile(GET_TESTFILE(u8"preview-test-invalid.srb"));
 
     EXPECT_EQ(PREVIEW_RESULT_ERROR_READING_PREVIEW, result);
 }

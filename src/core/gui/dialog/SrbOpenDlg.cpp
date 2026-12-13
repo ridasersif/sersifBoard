@@ -120,7 +120,7 @@ void srb::OpenDlg::showOpenTemplateDialog(GtkWindow* parent, Settings* settings,
 
     auto* fc = popup.getPopup()->getFileChooser();
     srb::addFilterAllFiles(fc);
-    srb::addFilterXopt(fc);
+    srb::addFilterSrbt(fc);
     setCurrentFolderToLastOpenPath(fc, settings);
 
     popup.showNative(parent);
@@ -134,9 +134,7 @@ void srb::OpenDlg::showOpenFileDialog(GtkWindow* parent, Settings* settings, std
     auto* fc = popup.getPopup()->getFileChooser();
     srb::addFilterSupported(fc);
     srb::addFilterSrb(fc);
-    srb::addFilterXopp(fc);
-    srb::addFilterXoj(fc);
-    srb::addFilterXopt(fc);
+    srb::addFilterSrbt(fc);
     srb::addFilterPdf(fc);
     srb::addFilterAllFiles(fc);
 

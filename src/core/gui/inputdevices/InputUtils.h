@@ -3,7 +3,7 @@
  *
  * Part of the customizable toolbars
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  *
  * @brief Helper functions in use in the different InputHandlers as for example StylusInputHandler.h
  */

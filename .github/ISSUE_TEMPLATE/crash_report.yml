@@ -1,4 +1,4 @@
-# Sersif Board — Copyright (C) 2026 Rida Sersif (GNU GPLv2+)
+# Sersif Board — Copyright (C) 2026 Rida Sersif
 name: Crash Report
 description: Report a crash to help improve Sersif Board (developed by Rida Sersif, 2026).
 labels: bug,crash

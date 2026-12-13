@@ -37,7 +37,6 @@
 #include "util/OutputStream.h"                 // for GzOutputStream, Output...
 #include "util/PathUtil.h"                     // for clearExtensions, normalizeAssetPath
 #include "util/PlaceholderString.h"            // for PlaceholderString
-#include "util/StringUtils.h"                  // for StringUtils
 #include "util/i18n.h"                         // for FS, _F
 
 #include "config.h"  // for FILE_FORMAT_VERSION
@@ -61,11 +60,7 @@ void SaveHandler::prepareSave(const Document* doc, const fs::path& target) {
     this->firstPdfPageVisited = false;
     this->attachBgId = 1;
 
-    if (getRootTag(target) == TagType::XOURNAL) {
-        root.reset(new XmlNode(TAG_NAMES[TagType::XOURNAL]));
-    } else {
-        root.reset(new XmlNode(TAG_NAMES[TagType::SERSIFBOARD]));
-    }
+    root.reset(new XmlNode(TAG_NAMES[TagType::SERSIFBOARD]));
 
     writeHeader();
 
@@ -85,14 +80,6 @@ void SaveHandler::prepareSave(const Document* doc, const fs::path& target) {
         PageRef p = doc->getPage(i);
         visitPage(root.get(), p, doc, static_cast<int>(i), target);
     }
-}
-
-auto SaveHandler::getRootTag(const fs::path& target) const -> srb::xml_tags::Type {
-    const auto ext = StringUtils::toLowerCase(target.extension().string());
-    if (ext == ".xopp" || ext == ".xoj") {
-        return TagType::XOURNAL;
-    }
-    return TagType::SERSIFBOARD;
 }
 
 void SaveHandler::writeHeader() {
@@ -328,8 +315,7 @@ void SaveHandler::visitPage(XmlNode* root, ConstPageRef p, const Document* doc, 
 
     if (p->getBackgroundType().isPdfPage()) {
         /**
-         * ATTENTION! The original xournal can only read the XML if the attributes are in the right order!
-         * DO NOT CHANGE THE ORDER OF THE ATTRIBUTES!
+         * ATTENTION! Keep the PDF background attributes in their expected order!
          */
 
         background->setAttrib(srb::xml_attrs::TYPE_STR, BackgroundType::NAMES[BackgroundType::PDF]);
@@ -396,7 +382,7 @@ void SaveHandler::visitPage(XmlNode* root, ConstPageRef p, const Document* doc, 
         writeSolidBackground(background, p);
     }
 
-    // no layer, but we need to write one layer, else the old Xournal cannot read the file
+    // Ensure at least one layer is written for every page
     if (p->getLayerCount() == 0) {
         auto* layer = new XmlNode(TAG_NAMES[TagType::LAYER]);
         page->addChild(layer);
@@ -414,8 +400,7 @@ void SaveHandler::writeSolidBackground(XmlNode* background, ConstPageRef p) {
     background->setAttrib(srb::xml_attrs::STYLE_STR,
                           PageTypeHandler::getStringForPageTypeFormat(p->getBackgroundType().format));
 
-    // Not compatible with Xournal, so the background needs
-    // to be changed to a basic one!
+    // Write custom background ruling configuration if present
     if (!p->getBackgroundType().config.empty()) {
         background->setAttrib(srb::xml_attrs::CONFIG_STR, p->getBackgroundType().config);
     }

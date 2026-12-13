@@ -76,7 +76,7 @@ auto PageTemplateSettings::parse(const std::string& tpl) -> bool {
         return false;
     }
 
-    if (line != "xoj/template") {
+    if (line != "srb/template") {
         return false;
     }
 
@@ -117,7 +117,7 @@ auto PageTemplateSettings::parse(const std::string& tpl) -> bool {
  * Convert to a parsable string
  */
 auto PageTemplateSettings::toString() const -> string {
-    string str = "xoj/template\n";
+    string str = "srb/template\n";
 
     str += string("copyLastPageSize=") + (copyLastPageSize ? "true" : "false") + "\n";
     str += string("copyLastPageSettings=") + (copyLastPageSettings ? "true" : "false") + "\n";

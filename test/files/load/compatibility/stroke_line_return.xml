@@ -1,6 +1,6 @@
 <?xml version="1.0" standalone="no"?>
-<xournal version="0.4.5">
-<title>Xournal document - see http://math.mit.edu/~auroux/software/xournal/</title>
+<sersifboard version="0.4.5">
+<title>Sersif Board document - see https://taalim.sersifacademie.ma/</title>
 <page width="595.27" height="841.89">
 <background type="solid" color="white" style="lined" />
 <layer>
@@ -9,4 +9,4 @@
 </stroke>
 </layer>
 </page>
-</xournal>
+</sersifboard>

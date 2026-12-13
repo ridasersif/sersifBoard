@@ -463,7 +463,7 @@ function app.getTexts(type) end
 --- local refs = app.addLinks{links={
 ---   {
 ---     text="Sersif Board Website",
----     url="https://xournalpp.github.io",
+---     url="https://taalim.sersifacademie.ma/",
 ---     alignment=app.C.Alignment_left,
 ---     font={name="Noto Sans Mono Medium", size=8.0},
 ---     color=0x1259b9,
@@ -501,7 +501,7 @@ function app.addLinks(opts) end
 --- {
 ---   {
 ---     text = "Sersif Board Website",
----     url  = "https://xournalpp.github.io",
+---     url  = "https://taalim.sersifacademie.ma/",
 ---     alignment = 0,  -- app.C.Alignment_left
 ---     font = {
 ---             name = "Noto Sans Mono Medium",
@@ -730,7 +730,6 @@ function app.changeBackgroundPdfPageNr(pageNr, relative) end
 ---      "y"      = number
 ---   }
 ---   -- bounds used for snapping (doesn't include padding and doesn't account to line width)
----   -- for more information see https://github.com/xournalpp/xournalpp/pull/4359#issuecomment-1304395011
 ---   "snappedBounds" = {
 ---      "width"  = number
 ---      "height" = number
@@ -778,7 +777,7 @@ function app.getToolInfo(tool) end
 --- @return {pages:{pageWidth:number, pageHeight:number, isAnnotated:boolean, pageTypeFormat:string,
 --- pageTypeConfig:string, backgroundColor:integer, pdfBackgroundPageNo:integer, layers:{isVisible:boolean,
 --- isAnnotated:boolean}[], currentLayer:integer}[], currentPage:integer, pdfBackgroundFilename:string,
---- srbFilename:string, xoppFilename:string}
+--- srbFilename:string}
 --- 
 --- The shape of the returned Lua table will be:
 --- {
@@ -807,8 +806,7 @@ function app.getToolInfo(tool) end
 ---   }
 ---   "currentPage" = integer,
 ---   "pdfBackgroundFilename" = string (empty if there is none),
----   "srbFilename" = string (empty if there is none),
----   "xoppFilename" = string (legacy alias of srbFilename; empty if there is none)
+---   "srbFilename" = string (empty if there is none)
 --- }
 --- 
 --- Example: local docStructure = app.getDocumentStructure()
@@ -979,7 +977,7 @@ function app.export(opts) end
 --- Example 1: local success = app.openFile("home/username/bg.pdf")
 ---            asks what to do with the old document and loads the file afterwards, scrolls to top
 --- 
---- Example 2: local sucess = app.openFile("home/username/paintings.xopp", 3, true)
+--- Example 2: local sucess = app.openFile("home/username/paintings.srb", 3, true)
 ---            opens the file, scrolls to the 3rd page and does not ask to save the old document
 function app.openFile(path, pageNr, oldDocument) end
 
@@ -1276,6 +1274,7 @@ function app.setFont(font) end
 ---| "layer-goto-top"
 ---| "layer-active"
 ---| "position-highlighting"
+---| "spotlight-mode"
 
 ---@enum
 app.C = {

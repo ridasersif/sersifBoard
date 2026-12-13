@@ -3,7 +3,7 @@
  *
  * Serializable interface
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 
 #pragma once
@@ -13,7 +13,7 @@
 class ObjectInputStream;
 class ObjectOutputStream;
 
-const static char* const XML_VERSION_STR = "XojStrm1:";
+const static char* const XML_VERSION_STR = "SrbStrm1:";
 
 class Serializable {
 public:

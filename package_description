@@ -1,20 +1,20 @@
 Sersif Board is a fast, modern interactive whiteboard, scientific teaching
 studio, and PDF annotation application written in C++20, developed by
-Rida Sersif in 2026 (Copyright (C) 2026 Rida Sersif, Sersif Academie —
-https://taalim.sersifacademie.ma/, GNU GPLv2+).
+Rida Sersif in 2026 (Copyright (C) 2026 Rida Sersif —
+https://ridasersif.github.io/sersifBoard/).
 It supports Linux, Windows, and macOS, with full pressure-sensitive stylus
 and graphics tablet support.
 .
 Sersif Board features:
 .
- - Native .srb document format (gzipped XML) with full legacy .xopp and .xoj compatibility
+ - Native .srb document format (gzipped XML) and .srbt page templates
  - 6 built-in Studio Themes (Eclipse, Light, Ocean, Forest, Sand, Lavender)
  - Custom emoji-style studio toolbar and action icons for high classroom legibility
  - Split PDF Dock with interactive cropping and smooth crop transfer animation to the canvas
  - Pressure-sensitive stylus and digital pen tablet support (Wacom, Huion, XP-Pen, etc.)
  - Paper and chalkboard/studio backgrounds with custom page templates
  - Full PDF annotation, PDF text selection (copy, highlight, underline, strikethrough), and link navigation
- - Export to PDF, SVG, PNG, and legacy XOJ from both GUI and command line
+ - Export to PDF, SVG, and PNG from both GUI and command line
  - Pen, highlighter, laser pointer, configurable eraser modes, and stroke styles (solid, dashed, dash-dotted, dotted)
  - Geometric shapes (line, arrow, circle, rectangle, spline), fill, resize, rotation, and grid snapping
  - Interactive set-square and compass geometry tools
@@ -24,5 +24,3 @@ Sersif Board features:
  - Custom .gpl color palettes (sersif-board.gpl) and customizable toolbars
  - Autosave (.autosave.srb), emergency recovery (emergencysave.srb), and audio recording/playback
  - Multilingual interface and Lua plugin scripting
-.
-Based on the open-source Xournal++ core (and portions of Xournal) under GNU GPLv2+.

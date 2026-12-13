@@ -1,9 +1,9 @@
 /*
  * Sersif Board
  *
- * This small program extracts a preview out of a .srb / .xopp / .xoj file
+ * This small program extracts a preview out of a .srb file
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 
 // Set to true to write a log with errors and debug logs to /tmp/srbtmb.log
@@ -134,8 +134,7 @@ int main(int argc, char* argv[]) {
             break;
 
         case PREVIEW_RESULT_BAD_FILE_EXTENSION:
-            logMessage((_F("sersif-board-thumbnailer: file \"{1}\" is not a .srb, .xopp, or .xoj file") % argv[1]).str(),
-                       true);
+            logMessage((_F("sersif-board-thumbnailer: file \"{1}\" is not a .srb file") % argv[1]).str(), true);
             return 2;
 
         case PREVIEW_RESULT_COULD_NOT_OPEN_FILE:

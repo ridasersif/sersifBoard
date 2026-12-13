@@ -375,7 +375,7 @@ void ZoomControl::setZoomFitMode(bool isZoomFitMode) {
 }
 
 auto ZoomControl::isZoomFitMode() const -> bool {
-    // Todo(fabian): Remove this fix and make both modes possible in parallel, after fixing the infinite loop.
+    // Todo: Remove this fix and make both modes possible in parallel, after fixing the infinite loop.
     //  Explanation: First of all, zoomFit never worked with paired pages. Also, using both resulted in a stackoverflow
     //               when different page sizes are used. This is caused by a logical loop.
     //               We decided to deactivate it in PR#2821 & I#2770. instead of fixing it, to get release 1.1.0 ready.
@@ -401,7 +401,7 @@ void ZoomControl::pageSizeChanged(size_t page) {
 }
 
 void ZoomControl::pageSelected(size_t page) {
-    // Todo (fabian): page selected should do nothing here, since Zoom Controls, which page is selected.
+    // Todo: page selected should do nothing here, since Zoom Controls, which page is selected.
     //                This results in a logical loop. See PR#2821 & I#2770
     if (current_page != page) {
         this->last_page = this->current_page;

@@ -72,7 +72,7 @@ void requestPageSetup(GtkPrintOperation* /*op*/, GtkPrintContext* /*ctx*/, int p
         gtk_page_setup_set_orientation(setup, GTK_PAGE_ORIENTATION_PORTRAIT);
     }
 
-    GtkPaperSize* size = gtk_paper_size_new_custom("xoj-internal", "xoj-internal", width, height, GTK_UNIT_POINTS);
+    GtkPaperSize* size = gtk_paper_size_new_custom("srb-internal", "srb-internal", width, height, GTK_UNIT_POINTS);
     gtk_page_setup_set_paper_size(setup, size);
     gtk_paper_size_free(size);
 }

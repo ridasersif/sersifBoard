@@ -172,7 +172,7 @@ TEST(ErasableStroke, testGetStrokes) {
 }
 
 /**
- * Regression test for https://github.com/xournalpp/xournalpp/issues/7941
+ * Regression test for bounding box cache invalidation when splitting a highlighter stroke:
  * Erasing the middle of a highlighter stroke splits it in two subsections. beginErasure() then looks for overlaps
  * between those subsections, which fetches their bounding boxes from the cache. The cache is a std::vector: adding the
  * second box may reallocate it, so a reference to the first box must not be kept (use-after-free).

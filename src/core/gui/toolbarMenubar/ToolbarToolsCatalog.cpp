@@ -227,7 +227,7 @@ auto getAllTools() -> const std::vector<ToolbarToolMeta>& {
             {"NEW", "files", N_("File, Edit & Audio"), N_("New Board"),
              N_("Create a new blank board document"), "srb-document-new", "toolbarTop1", false, false},
             {"OPEN", "files", N_("File, Edit & Audio"), N_("Open File"),
-             N_("Open an existing .srb, .xopp, .xoj, or PDF document"), "srb-document-open", "toolbarTop1", false,
+             N_("Open an existing .srb or PDF document"), "srb-document-open", "toolbarTop1", false,
              false},
             {"SAVE", "files", N_("File, Edit & Audio"), N_("Save"),
              N_("Save changes to the active board document"), "srb-document-save", "toolbarTop1", false, false},

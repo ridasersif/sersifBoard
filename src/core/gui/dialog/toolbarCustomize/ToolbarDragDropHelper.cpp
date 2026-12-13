@@ -31,7 +31,7 @@ auto gdk_context_set_icon_from_image(GdkDragContext* ctx, GtkWidget* widget) -> 
             gtk_drag_set_icon_gicon(ctx, icon, -2, -2);
             return true;
 #else
-            // Todo (fabian): check, if `gtk_drag_set_icon_gicon` is still unimplemented
+            // Todo: check, if `gtk_drag_set_icon_gicon` is still unimplemented
             g_warning("ToolbarDragDropHelper::gdk_context_set_icon_from_image: GTK_IMAGE_GICON is not handled because "
                       "`gtk_drag_set_icon_gicon` is not implemented. Please create an issue, if this has changed.");
             break;

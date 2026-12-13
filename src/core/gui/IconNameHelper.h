@@ -3,7 +3,7 @@
  *
  * Helper which allows to switch between Sersif Board icons and stock icons
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 #pragma once
 

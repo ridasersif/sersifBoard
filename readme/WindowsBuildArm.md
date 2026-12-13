@@ -1,6 +1,6 @@
 # Windows on ARM Build (Experimental) — Sersif Board
 
-**Copyright © 2026 Rida Sersif — Developed by Rida Sersif in 2026 (Sersif Académie, GNU GPLv2+)**
+**Copyright © 2026 Rida Sersif — Developed by Rida Sersif in 2026 (Sersif Académie)**
 
 ![Screenshot](./main-win.png?raw=true "Sersif Board Screenshot on Windows")
 

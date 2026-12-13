@@ -3,7 +3,7 @@
  *
  * A data structure for unions of intervals of a numeric data type.
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 
 #pragma once

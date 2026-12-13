@@ -3,7 +3,7 @@
  *
  * Virtual class for showing overlays (e.g. active tools, selections and so on)
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 
 #pragma once

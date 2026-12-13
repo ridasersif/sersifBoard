@@ -1,4 +1,4 @@
 [Thumbnailer Entry]
 Exec=sersif-board-thumbnailer %i %o
-MimeType=application/x-srb;application/x-xoj;application/x-xojpp;application/x-xopp;
+MimeType=application/x-srb;
 

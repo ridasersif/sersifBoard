@@ -18,7 +18,7 @@ BEGIN
 			VALUE "FileVersion", "${PROJECT_VERSION}\0"
 			VALUE "ProductVersion", "${PROJECT_VERSION}\0"
 			VALUE "ProductName", "Sersif Board\0"
-			VALUE "LegalCopyright", "Copyright (C) 2026 Rida Sersif (GNU GPLv2+)\0"
+			VALUE "LegalCopyright", "Copyright (C) 2026 Rida Sersif\0"
 			VALUE "LegalTrademarks", "\0"
 			VALUE "Comments", "Sersif Board V1.0.0 - Interactive Whiteboard & Scientific Teaching Studio by Rida Sersif\0"
 		END

@@ -3,7 +3,7 @@
  *
  * Key bindings for text editor event handling
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 
 #pragma once

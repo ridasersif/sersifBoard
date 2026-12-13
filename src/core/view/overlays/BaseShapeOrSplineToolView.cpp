@@ -37,8 +37,7 @@ cairo_t* BaseShapeOrSplineToolView::prepareContext(cairo_t* cr) const {
     cairo_set_operator(cr, this->cairoOp);
 
     if (needMask) {
-        // The mask is only for filled highlighter strokes, to avoid artefacts as in
-        // https://github.com/xournalpp/xournalpp/issues/3709
+        // The mask is only for filled highlighter strokes, to avoid self-overlap rendering artefacts
         if (!mask.isInitialized()) {
             mask = createMask(cr);
             const auto& dashes = this->lineStyle.getDashes();

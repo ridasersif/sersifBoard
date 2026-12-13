@@ -156,43 +156,43 @@ RecentDocumentsSubmenu::~RecentDocumentsSubmenu() {
 void RecentDocumentsSubmenu::updateMenu() {
     auto fileList = RecentManager::getRecentFiles();
 
-    xoppFiles.clear();
-    std::transform(fileList.recentXoppFiles.begin(), fileList.recentXoppFiles.end(), std::back_inserter(xoppFiles),
+    srbFiles.clear();
+    std::transform(fileList.recentSrbFiles.begin(), fileList.recentSrbFiles.end(), std::back_inserter(srbFiles),
                    [](auto& info) { return Util::fromUri(gtk_recent_info_get_uri(info.get())).value(); });
     pdfFiles.clear();
     std::transform(fileList.recentPdfFiles.begin(), fileList.recentPdfFiles.end(), std::back_inserter(pdfFiles),
                    [](auto& info) { return Util::fromUri(gtk_recent_info_get_uri(info.get())).value(); });
 
-    this->menuXoppFiles = createRecentMenu(fileList.recentXoppFiles, 0);
-    this->menuPdfFiles = createRecentMenu(fileList.recentPdfFiles, fileList.recentXoppFiles.size());
+    this->menuSrbFiles = createRecentMenu(fileList.recentSrbFiles, 0);
+    this->menuPdfFiles = createRecentMenu(fileList.recentPdfFiles, fileList.recentSrbFiles.size());
 
     srb_assert(recentFilesSubmenu);
     g_menu_remove_all(recentFilesSubmenu.get());
 
-    if (this->menuXoppFiles) {
-        g_menu_append_section(recentFilesSubmenu.get(), nullptr, G_MENU_MODEL(this->menuXoppFiles.get()));
+    if (this->menuSrbFiles) {
+        g_menu_append_section(recentFilesSubmenu.get(), nullptr, G_MENU_MODEL(this->menuSrbFiles.get()));
     }
     if (this->menuPdfFiles) {
         g_menu_append_section(recentFilesSubmenu.get(), nullptr, G_MENU_MODEL(this->menuPdfFiles.get()));
     }
-    if (this->menuXoppFiles || this->menuPdfFiles) {
+    if (this->menuSrbFiles || this->menuPdfFiles) {
         g_menu_append_section(recentFilesSubmenu.get(), nullptr, G_MENU_MODEL(createClearListSection().get()));
     }
 
-    if (!fileList.recentXoppFiles.empty() || !fileList.recentPdfFiles.empty()) {
+    if (!fileList.recentSrbFiles.empty() || !fileList.recentPdfFiles.empty()) {
         GMenu* removeSubmenu = g_menu_new();
 
-        if (!fileList.recentXoppFiles.empty()) {
-            auto removeXoppMenu = createRemoveSubmenu(fileList.recentXoppFiles, 0);
+        if (!fileList.recentSrbFiles.empty()) {
+            auto removeSrbMenu = createRemoveSubmenu(fileList.recentSrbFiles, 0);
             g_menu_append_section(removeSubmenu,
                                   C_("In the submenu for removing recent documents, this will display on top of the "
                                      "list Sersif Board files to separate them from PDF files",
                                      "Sersif Board Files"),
-                                  G_MENU_MODEL(removeXoppMenu.get()));
+                                  G_MENU_MODEL(removeSrbMenu.get()));
         }
 
         if (!fileList.recentPdfFiles.empty()) {
-            auto removePdfMenu = createRemoveSubmenu(fileList.recentPdfFiles, fileList.recentXoppFiles.size());
+            auto removePdfMenu = createRemoveSubmenu(fileList.recentPdfFiles, fileList.recentSrbFiles.size());
             g_menu_append_section(removeSubmenu,
                                   C_("In the submenu for removing recent documents, this will display on top of the "
                                      "list PDF files to separate them from Sersif Board files",
@@ -226,14 +226,14 @@ void RecentDocumentsSubmenu::setDisabled(bool disabled) {
 void RecentDocumentsSubmenu::openFileCallback(GSimpleAction* ga, GVariant* parameter, RecentDocumentsSubmenu* self) {
     auto index = g_variant_get_uint64(parameter);
     auto& path =
-            index < self->xoppFiles.size() ? self->xoppFiles[index] : self->pdfFiles[index - self->xoppFiles.size()];
+            index < self->srbFiles.size() ? self->srbFiles[index] : self->pdfFiles[index - self->srbFiles.size()];
     self->control->openFile(path);
 }
 
 void RecentDocumentsSubmenu::removeFileCallback(GSimpleAction* ga, GVariant* parameter, RecentDocumentsSubmenu* self) {
     auto index = g_variant_get_uint64(parameter);
     auto& path =
-            index < self->xoppFiles.size() ? self->xoppFiles[index] : self->pdfFiles[index - self->xoppFiles.size()];
+            index < self->srbFiles.size() ? self->srbFiles[index] : self->pdfFiles[index - self->srbFiles.size()];
     RecentManager::removeRecentFileFilename(path);
     self->updateMenu();
 }

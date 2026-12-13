@@ -673,7 +673,7 @@ struct ModalSessionState {
     GtkWidget* swVscodeAutoSave = nullptr;
     GtkWidget* txtDefaultSaveName = nullptr;
     GtkWidget* txtDefaultPdfName = nullptr;
-    GtkWidget* swAutoloadPdfXoj = nullptr;
+    GtkWidget* swAutoloadPdfSrb = nullptr;
     GtkWidget* swAutoloadMostRecent = nullptr;
     GtkWidget* spPdfRerender = nullptr;
     GtkWidget* swForceZoomFit = nullptr;
@@ -1016,8 +1016,8 @@ void commitModalSettings(ModalSessionState* state) {
         settings->setDefaultPdfExportName(
                 srb::util::utf8(gtk_editable_get_text(GTK_EDITABLE(state->txtDefaultPdfName))).str());
     }
-    if (state->swAutoloadPdfXoj) {
-        settings->setAutoloadPdfXoj(gtk_switch_get_active(GTK_SWITCH(state->swAutoloadPdfXoj)) == TRUE);
+    if (state->swAutoloadPdfSrb) {
+        settings->setAutoloadPdfSrb(gtk_switch_get_active(GTK_SWITCH(state->swAutoloadPdfSrb)) == TRUE);
     }
     if (state->swAutoloadMostRecent) {
         settings->setAutoloadMostRecent(gtk_switch_get_active(GTK_SWITCH(state->swAutoloadMostRecent)) == TRUE);
@@ -3014,17 +3014,17 @@ void SersifSettingsModal::show(GtkWindow* parent, Control* control,
     gtk_box_append(GTK_BOX(namingCard), makeLabeledRow(_("Default PDF Export Name"), state->txtDefaultPdfName));
 
     gtk_box_append(GTK_BOX(namingCard),
-                   makeSwitchRow(_("Autoload Companion .srb / .xopp / .xoj for PDFs"),
+                   makeSwitchRow(_("Autoload Companion .srb for PDFs"),
                                  _("Automatically open matching annotation files when loading a PDF."),
-                                 settings->isAutoloadPdfXoj(), nullptr, &state->swAutoloadPdfXoj));
+                                 settings->isAutoloadPdfSrb(), nullptr, &state->swAutoloadPdfSrb));
     gtk_box_append(GTK_BOX(namingCard),
                    makeSwitchRow(_("Autoload Most Recent Board on Startup"), nullptr, settings->isAutoloadMostRecent(),
                                  nullptr, &state->swAutoloadMostRecent));
     gtk_box_append(GTK_BOX(savePage), namingCard);
     registerSearchEntry(state, "save", namingCard,
-                        std::string("default save name pdf export name autoload companion srb xopp xoj most recent board ") +
+                        std::string("default save name pdf export name autoload companion srb most recent board ") +
                                 _("Default Save Name") + " " + _("Default PDF Export Name") + " " +
-                                _("Autoload Companion .srb / .xopp / .xoj for PDFs") + " " +
+                                _("Autoload Companion .srb for PDFs") + " " +
                                 _("Autoload Most Recent Board on Startup"));
 
     GtkWidget* pdfOptCard = gtk_box_new(GTK_ORIENTATION_VERTICAL, 10);

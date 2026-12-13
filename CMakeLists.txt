@@ -415,13 +415,9 @@ if (${INSTALL_DESKTOP_FILES})
             DESTINATION share/icons/hicolor/scalable/mimetypes/)
     install(FILES ui/pixmaps/gnome-mime-application-x-srb.svg
             DESTINATION share/icons/hicolor/scalable/mimetypes/)
-    install(FILES ui/pixmaps/application-x-xopp.svg
+    install(FILES ui/pixmaps/application-x-srbt.svg
             DESTINATION share/icons/hicolor/scalable/mimetypes/)
-    install(FILES ui/pixmaps/application-x-xopt.svg
-            DESTINATION share/icons/hicolor/scalable/mimetypes/)
-    install(FILES ui/pixmaps/gnome-mime-application-x-xopp.svg
-            DESTINATION share/icons/hicolor/scalable/mimetypes/)
-    install(FILES ui/pixmaps/gnome-mime-application-x-xopt.svg
+    install(FILES ui/pixmaps/gnome-mime-application-x-srbt.svg
             DESTINATION share/icons/hicolor/scalable/mimetypes/)
     install(FILES ${CMAKE_BINARY_DIR}/generated/ma.sersifacademie.sersifboard.xml
             DESTINATION share/mime/packages)

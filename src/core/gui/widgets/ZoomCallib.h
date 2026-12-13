@@ -3,7 +3,7 @@
  *
  * Control to callibrate the zoom to fit the display DPI
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 #pragma once
 

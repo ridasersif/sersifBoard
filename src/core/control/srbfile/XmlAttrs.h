@@ -1,12 +1,10 @@
 /*
  * Sersif Board
  *
- * constexpr names of the attributes used in .xoj and .xopp files
+ * constexpr names of the attributes used in .srb files
  *
- * @author Original open-source contributors (see AUTHORS)
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  *
- * @license GNU GPLv2 or later
  */
 
 #pragma once
@@ -17,7 +15,7 @@
 // Names of attributes
 namespace srb::xml_attrs {
 
-// xournal
+// sersifboard
 constexpr auto CREATOR_STR = u8"creator";
 constexpr auto VERSION_STR = u8"version";  // also in MrWriter
 constexpr auto FILEVERSION_STR = u8"fileversion";
@@ -90,8 +88,8 @@ private:
     Value value;
 };
 
-// Named enum for the values that the "type" attribute can take in .xopp and
-// .xoj files. It is less detailed than the PageType class.
+// Named enum for the values that the "type" attribute can take in .srb files.
+// It is less detailed than the PageType class.
 class BackgroundType {
 public:
     enum Value { SOLID, PIXMAP, PDF };

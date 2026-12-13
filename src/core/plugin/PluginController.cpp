@@ -105,7 +105,7 @@ auto emplace_sorted_if_not_exists(std::vector<std::unique_ptr<Plugin>>& plugins,
 
 PluginController::PluginController(Control* control): control(control) {
 #ifdef ENABLE_PLUGINS
-    // Todo(fabian) move those search paths into PathUtils
+    // Todo move those search paths into PathUtils
     auto searchPath = control->getGladeSearchPath()->getFirstSearchPath();
     auto searchPaths = {fs::weakly_canonical(searchPath /= "../plugins"),  //
                         Util::getConfigSubfolder("plugins")};

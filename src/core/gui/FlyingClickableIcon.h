@@ -3,7 +3,7 @@
  *
  * A flying icon widget on the drawing area
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 
 #pragma once

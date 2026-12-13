@@ -3,7 +3,7 @@
  *
  * New Board & Templates Hub overlay mounted inside MainWindow's canvas overlay
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 
 #pragma once

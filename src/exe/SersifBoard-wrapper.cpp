@@ -3,7 +3,7 @@
  *
  * The main application
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 
 #include <iostream>
@@ -165,7 +165,7 @@ auto main(int argc, char* argv[]) -> int {
 
         srb::util::GObjectSPtr<GSubprocessLauncher> launcher(g_subprocess_launcher_new(FLAGS), srb::util::adopt);
         g_subprocess_launcher_set_environ(launcher.get(), nullptr);  // Copies the host's environment
-        g_subprocess_launcher_setenv(launcher.get(), "G_MESSAGES_DEBUG", G_LOG_DOMAIN, false);  // Print xopp debug
+        g_subprocess_launcher_setenv(launcher.get(), "G_MESSAGES_DEBUG", G_LOG_DOMAIN, false);  // Print debug messages
 
         return srb::util::GObjectSPtr<GSubprocess>(g_subprocess_launcher_spawnv(launcher.get(), subargv.data(), &err),
                                                    srb::util::adopt);

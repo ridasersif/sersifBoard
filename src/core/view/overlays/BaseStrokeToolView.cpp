@@ -37,10 +37,7 @@ auto BaseStrokeToolView::createMask(cairo_t* tgtcr) const -> Mask {
     Range visibleRange = this->parent->getVisiblePart();
 
     if (!visibleRange.isValid()) {
-        /*
-         * The user might be drawing on a page that is not visible at all:
-         * e.g. https://github.com/xournalpp/xournalpp/pull/4158#issuecomment-1385954494
-         */
+        // The user might be drawing on a page that is not visible at all
         return Mask();
     }
 

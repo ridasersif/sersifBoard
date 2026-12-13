@@ -44,9 +44,9 @@ std::string toLowerAscii(std::string s) {
     return s;
 }
 
-bool hasXoppExtension(const fs::path& p) {
+bool hasSrbExtension(const fs::path& p) {
     std::string ext = toLowerAscii(p.extension().string());
-    return ext == ".srb" || ext == ".xopp" || ext == ".xoj";
+    return ext == ".srb";
 }
 
 std::string normalizePathKey(const fs::path& p) {
@@ -336,7 +336,7 @@ void SersifProjectsSidebarPage::collectDirectorySnapshot(const fs::path& dirPath
                 continue;
             }
             subdirs.push_back(entry.path());
-        } else if (entry.is_regular_file(ec) && hasXoppExtension(entry.path())) {
+        } else if (entry.is_regular_file(ec) && hasSrbExtension(entry.path())) {
             files.push_back(entry.path());
         }
     }
@@ -649,7 +649,7 @@ void SersifProjectsSidebarPage::commitInlineInput() {
         fs::create_directories(dir, ec);
         this->expandedFolderPaths.insert(toUtf8(dir));
         fs::path target = dir / fromUtf8(name);
-        if (!hasXoppExtension(target)) {
+        if (!hasSrbExtension(target)) {
             target += ".srb";
         }
         if (fs::exists(target, ec)) {
@@ -671,7 +671,7 @@ void SersifProjectsSidebarPage::commitInlineInput() {
         }
         const bool isDir = fs::is_directory(oldPath, ec);
         fs::path newPath = oldPath.parent_path() / fromUtf8(name);
-        if (!isDir && !hasXoppExtension(newPath)) {
+        if (!isDir && !hasSrbExtension(newPath)) {
             newPath += oldPath.extension();
         }
         if (fs::exists(newPath, ec)) {
@@ -691,11 +691,11 @@ void SersifProjectsSidebarPage::commitInlineInput() {
             std::set<std::string> nextExpanded;
             std::string oldKey = normalizePathKey(oldPath);
             for (const auto& exp: this->expandedFolderPaths) {
-                fs::path expPath = fromUtf8(exp);
-                if (isPathEqualOrInside(expPath, oldPath)) {
-                    std::string s = toUtf8(expPath.lexically_normal());
+                fs::path expandedPath = fromUtf8(exp);
+                if (isPathEqualOrInside(expandedPath, oldPath)) {
+                    std::string s = toUtf8(expandedPath.lexically_normal());
                     std::replace(s.begin(), s.end(), '\\', '/');
-                    fs::path mapped = (normalizePathKey(expPath) == oldKey) ?
+                    fs::path mapped = (normalizePathKey(expandedPath) == oldKey) ?
                                               newPath :
                                               (newPath / fromUtf8(s.substr(oldKey.size() + 1)));
                     nextExpanded.insert(toUtf8(mapped));
@@ -875,11 +875,11 @@ void SersifProjectsSidebarPage::moveItemToDirectory(const fs::path& srcPath, con
         std::set<std::string> nextExpanded;
         std::string oldKey = normalizePathKey(srcPath);
         for (const auto& exp: this->expandedFolderPaths) {
-            fs::path expPath = fromUtf8(exp);
-            if (isPathEqualOrInside(expPath, srcPath)) {
-                std::string s = toUtf8(expPath.lexically_normal());
+            fs::path expandedPath = fromUtf8(exp);
+            if (isPathEqualOrInside(expandedPath, srcPath)) {
+                std::string s = toUtf8(expandedPath.lexically_normal());
                 std::replace(s.begin(), s.end(), '\\', '/');
-                fs::path mapped = (normalizePathKey(expPath) == oldKey) ?
+                fs::path mapped = (normalizePathKey(expandedPath) == oldKey) ?
                                           dstPath :
                                           (dstPath / fromUtf8(s.substr(oldKey.size() + 1)));
                 nextExpanded.insert(toUtf8(mapped));

@@ -4,9 +4,9 @@
  * Regression unit tests for preserved Sersif Board features:
  * - 6 studio themes (eclipse, light, ocean, forest, sand, lavender)
  * - 161+ unified emoji icons under ui/icons/hicolor/
- * - .srb / .xopp / .xoj load & save roundtrip compatibility
+ * - .srb load & save roundtrip compatibility
  * - Arabic translation catalog (po/ar.po & sersif-board.mo)
- * - Release binary size check (<= 20 MB, skipped only before Release build exists)
+ * - Release binary size check (<= 6.5 MB, skipped only before Release build exists)
  */
 
 #include <array>
@@ -26,7 +26,6 @@
 #include "control/settings/SettingsEnums.h"
 #include "control/srbfile/LoadHandler.h"
 #include "control/srbfile/SaveHandler.h"
-#include "control/srbfile/SrbExportHandler.h"
 #include "model/Document.h"
 #include "model/Element.h"
 #include "model/Layer.h"
@@ -143,8 +142,8 @@ TEST(SersifFeaturesRegressionTest, emojiIcons161PlusPresent) {
     }
 }
 
-TEST(SersifFeaturesRegressionTest, srbXoppAndXojRoundTripCompatibility) {
-    auto origDoc = LoadHandler{}.loadDocument(GET_TESTFILE(u8"load/strokes.xopp"));
+TEST(SersifFeaturesRegressionTest, srbRoundTripCompatibility) {
+    auto origDoc = LoadHandler{}.loadDocument(GET_TESTFILE(u8"load/strokes.srb"));
     ASSERT_NE(origDoc, nullptr);
     ASSERT_GE(origDoc->getPageCount(), 1U);
     const size_t origElemCount = origDoc->getPage(0)->getLayersView().front()->getElementsView().size();
@@ -152,11 +151,9 @@ TEST(SersifFeaturesRegressionTest, srbXoppAndXojRoundTripCompatibility) {
 
     const fs::path tmpDir = Util::getTmpDirSubfolder("sersif_format_compat");
     const fs::path srbPath = tmpDir / "roundtrip.srb";
-    const fs::path xoppPath = tmpDir / "roundtrip.xopp";
-    const fs::path xojPath = tmpDir / "roundtrip.xoj";
-    TempFileCleanup g1{srbPath}, g2{xoppPath}, g3{xojPath};
+    TempFileCleanup g1{srbPath};
 
-    // 1. Native .srb roundtrip
+    // Native .srb roundtrip
     {
         SaveHandler saver;
         saver.prepareSave(origDoc.get(), srbPath);
@@ -165,44 +162,12 @@ TEST(SersifFeaturesRegressionTest, srbXoppAndXojRoundTripCompatibility) {
     }
     const std::string srbXml = readDecompressedXml(srbPath);
     EXPECT_NE(srbXml.find("<sersifboard "), std::string::npos);
-    EXPECT_EQ(srbXml.find("<xournal"), std::string::npos);
+    EXPECT_NE(srbXml.find("</sersifboard>"), std::string::npos);
 
     auto reloadedSrb = LoadHandler{}.loadDocument(srbPath);
     ASSERT_NE(reloadedSrb, nullptr);
     ASSERT_EQ(reloadedSrb->getPageCount(), origDoc->getPageCount());
     EXPECT_EQ(reloadedSrb->getPage(0)->getLayersView().front()->getElementsView().size(), origElemCount);
-
-    // 2. .xopp backward-compatible roundtrip
-    {
-        SaveHandler saver;
-        saver.prepareSave(reloadedSrb.get(), xoppPath);
-        saver.saveTo(xoppPath);
-        ASSERT_TRUE(saver.getErrorMessage().empty()) << saver.getErrorMessage();
-    }
-    const std::string xoppXml = readDecompressedXml(xoppPath);
-    EXPECT_NE(xoppXml.find("<xournal "), std::string::npos);
-    EXPECT_EQ(xoppXml.find("<sersifboard"), std::string::npos);
-
-    auto reloadedXopp = LoadHandler{}.loadDocument(xoppPath);
-    ASSERT_NE(reloadedXopp, nullptr);
-    ASSERT_EQ(reloadedXopp->getPageCount(), origDoc->getPageCount());
-    EXPECT_EQ(reloadedXopp->getPage(0)->getLayersView().front()->getElementsView().size(), origElemCount);
-
-    // 3. .xoj export compatibility
-    {
-        SrbExportHandler exporter;
-        exporter.prepareSave(reloadedSrb.get(), xojPath);
-        exporter.saveTo(xojPath);
-        ASSERT_TRUE(exporter.getErrorMessage().empty()) << exporter.getErrorMessage();
-    }
-    const std::string xojXml = readDecompressedXml(xojPath);
-    EXPECT_NE(xojXml.find("<xournal "), std::string::npos);
-    EXPECT_NE(xojXml.find("fileversion=\"2\""), std::string::npos);
-
-    auto reloadedXoj = LoadHandler{}.loadDocument(xojPath);
-    ASSERT_NE(reloadedXoj, nullptr);
-    ASSERT_EQ(reloadedXoj->getPageCount(), origDoc->getPageCount());
-    EXPECT_EQ(reloadedXoj->getPage(0)->getLayersView().front()->getElementsView().size(), origElemCount);
 }
 
 TEST(SersifFeaturesRegressionTest, arabicTranslationCatalogPresentAndValid) {
@@ -292,7 +257,7 @@ TEST(SersifFeaturesRegressionTest, BinarySize) {
 
     const uintmax_t sizeBytes = fs::file_size(targetBinary, ec);
     ASSERT_FALSE(ec) << "Failed to stat binary: " << targetBinary;
-    constexpr uintmax_t MAX_RELEASE_BYTES = 20ULL * 1024ULL * 1024ULL;
+    constexpr uintmax_t MAX_RELEASE_BYTES = 6500000ULL;
     constexpr uintmax_t MIN_SANITY_BYTES = 1024ULL * 1024ULL;
     EXPECT_GT(sizeBytes, MIN_SANITY_BYTES) << "Binary unexpectedly tiny: " << targetBinary;
     EXPECT_LE(sizeBytes, MAX_RELEASE_BYTES)

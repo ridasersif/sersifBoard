@@ -3,7 +3,7 @@
  *
  * Handles the layout of the pages within a Sersif Board document
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 
 #pragma once
@@ -41,19 +41,19 @@ public:
     Layout(BoardView* view, ScrollHandling* scrollHandling);
 
 public:
-    // Todo(Fabian): move to ScrollHandling also it must not depend on Layout
+    // Todo: move to ScrollHandling also it must not depend on Layout
     /**
      * Increases the adjustments by the given amounts
      */
     void scrollRelative(double x, double y);
 
-    // Todo(Fabian): move to ScrollHandling also it must not depend on Layout
+    // Todo: move to ScrollHandling also it must not depend on Layout
     /**
      * Changes the adjustments by absolute amounts (for pinch-to-zoom)
      */
     void scrollAbs(double x, double y);
 
-    // Todo(Fabian): move to BoardView
+    // Todo: move to BoardView
     /**
      * Changes the adjustments in such a way as to make sure that
      * the given Rectangle is visible
@@ -75,7 +75,7 @@ public:
     /// Returns the width of the entire Layout - excluding centering padding
     int getMinimalPixelWidth() const;
 
-    // Todo(Fabian): move to BoardView this must not depend on Layout directly
+    // Todo: move to BoardView this must not depend on Layout directly
     /**
      * Returns the Rectangle which is currently visible - in pixel coordinates
      */
@@ -91,7 +91,7 @@ public:
      */
     void recomputeCenteringPadding(int allocWidth = -1, int allocHeight = -1);
 
-    // Todo(Fabian): move to View:
+    // Todo: move to View:
     /**
      * Updates the current SrbPageView. The SrbPageView is selected based on
      * the percentage of the visible area of the SrbPageView relative
@@ -156,7 +156,7 @@ protected:
     /// Convert pixel-coordinates to the grid position containing them
     GridPosition getGridPositionAtUnsafe(const srb::util::Point<double>& p) const;
 
-    // Todo(Fabian): move to ScrollHandling also it must not depend on Layout
+    // Todo: move to ScrollHandling also it must not depend on Layout
     static void horizontalScrollChanged(GtkAdjustment* adjustment, Layout* layout);
     static void verticalScrollChanged(GtkAdjustment* adjustment, Layout* layout);
 

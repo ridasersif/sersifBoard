@@ -26,7 +26,7 @@ if(WITH_MAN)
 
   add_custom_command(
     OUTPUT ${MAN_PAGE}
-    COMMAND ${HELP2MAN} --no-info -i ${MAN_INCLUDE} -o ${MAN_PAGE} --version-string=${PROJECT_VERSION} --name="open-source interactive whiteboard and note-taking studio" $<TARGET_FILE:sersif-board>
+    COMMAND ${HELP2MAN} --no-info -i ${MAN_INCLUDE} -o ${MAN_PAGE} --version-string=${PROJECT_VERSION} --name="interactive whiteboard and note-taking studio" $<TARGET_FILE:sersif-board>
     DEPENDS sersif-board
   )
 

@@ -3,10 +3,8 @@
  *
  * Floating selection context bar overlay for quick object actions
  *
- * @author Original open-source contributors (see AUTHORS)
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  *
- * @license GNU GPLv2 or later
  */
 
 #pragma once

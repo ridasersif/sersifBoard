@@ -1,8 +1,8 @@
 sersif-board (1.0.0-1) unstable; urgency=medium
 
   * Sersif Board V1.0.0 official release by Rida Sersif
-  * Native .srb document format (<sersifboard> root, application/x-srb,
-    .srb.bg.pdf attached PDFs, .autosave.srb) with full legacy .xopp/.xoj compatibility
+  * Exclusive .srb document format (<sersifboard> root, application/x-srb,
+    .srb.bg.pdf attached PDFs, .autosave.srb, and .srbt templates)
   * 6 built-in Studio Themes (Eclipse, Light, Ocean, Forest, Sand, Lavender)
   * Custom emoji-style studio icons and sersif-board.gpl color palette
   * Split PDF Dock with interactive cropping and smooth crop transfer animation

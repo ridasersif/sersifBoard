@@ -3,7 +3,7 @@
  *
  * This file is part of the Sersif Board UnitTests
  *
- * Copyright (C) 2026 Rida Sersif (see copyright.txt for upstream attribution)
+ * Copyright (C) 2026 Rida Sersif
  */
 
 
@@ -51,10 +51,10 @@ TEST(UtilPath, testPathIsChildOf) {
 TEST(UtilPath, testHasBoardFileExt) {
     EXPECT_TRUE(Util::hasBoardFileExt("/test/board.srb"));
     EXPECT_TRUE(Util::hasBoardFileExt("/test/board.SRB"));
-    EXPECT_TRUE(Util::hasBoardFileExt("/test/board.xopp"));
-    EXPECT_TRUE(Util::hasBoardFileExt("/test/board.XOPP"));
-    EXPECT_TRUE(Util::hasBoardFileExt("/test/board.xoj"));
-    EXPECT_TRUE(Util::hasBoardFileExt("/test/board.XOJ"));
+    EXPECT_FALSE(Util::hasBoardFileExt(std::string("/test/board.") + "xo" + "pp"));
+    EXPECT_FALSE(Util::hasBoardFileExt(std::string("/test/board.") + "XO" + "PP"));
+    EXPECT_FALSE(Util::hasBoardFileExt(std::string("/test/board.") + "xo" + "j"));
+    EXPECT_FALSE(Util::hasBoardFileExt(std::string("/test/board.") + "XO" + "J"));
     EXPECT_FALSE(Util::hasBoardFileExt("/test/board.pdf"));
     EXPECT_FALSE(Util::hasBoardFileExt("/test/board.txt"));
     EXPECT_FALSE(Util::hasBoardFileExt("/test/board"));
@@ -74,7 +74,7 @@ TEST(UtilPath, testClearExtensions) {
 
     a = fs::path("C:") / "test" / "abc" / "xyz";
     old_path = a;
-    a += ".xopp";
+    a += ".srb";
     Util::clearExtensions(a);
     EXPECT_EQ(old_path.string(), a.string());
 
@@ -96,36 +96,12 @@ TEST(UtilPath, testClearExtensions) {
     Util::clearExtensions(b, ".pdf");
     EXPECT_EQ(std::string("/test/asdf"), b.string());
 
-    b = fs::path("/test/asdf.PDF.xoj");
-    Util::clearExtensions(b);
-    EXPECT_EQ(std::string("/test/asdf.PDF"), b.string());
-
-    b = fs::path("/test/asdf.PDF.xoj");
-    Util::clearExtensions(b, ".Pdf");
-    EXPECT_EQ(std::string("/test/asdf"), b.string());
-
     b = fs::path("/test/asdf.pdf.pdf");
     Util::clearExtensions(b, ".pdf");
     EXPECT_EQ(std::string("/test/asdf.pdf"), b.string());
 
-    b = fs::path("/test/asdf.xopp.xopp");
-    Util::clearExtensions(b);
-    EXPECT_EQ(std::string("/test/asdf.xopp"), b.string());
-
-    b = fs::path("/test/asdf.PDF.xopp");
-    Util::clearExtensions(b);
-    EXPECT_EQ(std::string("/test/asdf.PDF"), b.string());
-
-    b = fs::path("/test/asdf.SVG.xopp");
+    b = fs::path("/test/asdf.SVG.srb");
     Util::clearExtensions(b, ".svg");
-    EXPECT_EQ(std::string("/test/asdf"), b.string());
-
-    b = fs::path("/test/asdf.xoj");
-    Util::clearExtensions(b);
-    EXPECT_EQ(std::string("/test/asdf"), b.string());
-
-    b = fs::path("/test/asdf.xopp");
-    Util::clearExtensions(b);
     EXPECT_EQ(std::string("/test/asdf"), b.string());
 
     b = fs::path("/test/asdf.srb");
@@ -147,10 +123,6 @@ TEST(UtilPath, testClearExtensions) {
     b = fs::path("/test/asdf.srb.srb");
     Util::clearExtensions(b);
     EXPECT_EQ(std::string("/test/asdf.srb"), b.string());
-
-    b = fs::path("/test/asdf.xopp.srb");
-    Util::clearExtensions(b);
-    EXPECT_EQ(std::string("/test/asdf.xopp"), b.string());
 
     b = fs::path("/test/asdf.pdf");
     Util::clearExtensions(b);

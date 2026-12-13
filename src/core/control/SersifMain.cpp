@@ -56,20 +56,6 @@ namespace {
 constexpr auto APP_FLAGS =
         GApplicationFlags(G_APPLICATION_SEND_ENVIRONMENT | G_APPLICATION_NON_UNIQUE | G_APPLICATION_HANDLES_OPEN);
 
-/// Configuration migration status.
-enum class MigrateStatus {
-    NotNeeded,  ///< No migration was needed.
-    Success,    ///< Migration was carried out successfully.
-    Failure,    ///< Migration failed. */
-};
-
-struct MigrateResult {
-    MigrateStatus status{};
-    std::string message;  ///< Any additional information about the migration status.
-};
-
-auto migrateSettings() -> MigrateResult;
-
 void initResourcePath(GladeSearchpath* gladePath, const gchar* relativePathAndFile, bool failIfNotFound = true);
 
 void initCAndCoutLocales() {
@@ -84,40 +70,6 @@ void initCAndCoutLocales() {
     } catch (const std::runtime_error& e) {
         g_warning("Failed to imbue cout with locale: %s", e.what());
     }
-}
-
-auto migrateSettings() -> MigrateResult {
-    const fs::path newConfigPath = Util::getConfigFolder();
-
-    if (!fs::exists(newConfigPath)) {
-        const std::array oldPaths = {
-                Util::getConfigFolder().parent_path() / "xournalpp",
-                Util::getConfigFolder().parent_path() / "com.github.xournalpp.xournalpp",
-                Util::getConfigFolder().parent_path() / "com.github.xournalpp.xournalpp.exe",
-                Util::GFilename(g_get_home_dir()).toPath().value_or(fs::path()) / ".xournalpp",
-        };
-        for (auto const& oldPath: oldPaths) {
-            if (!fs::is_directory(oldPath)) {
-                continue;
-            }
-            g_message("Migrating configuration from %s to %s", oldPath.string().c_str(),
-                      newConfigPath.string().c_str());
-            Util::ensureFolderExists(newConfigPath.parent_path());
-            try {
-                fs::copy(oldPath, newConfigPath, fs::copy_options::recursive);
-                constexpr auto msg = "Due to a recent update, Sersif Board has changed where its configuration files are "
-                                     "stored.\nThey have been automatically copied from\n\t{1}\nto\n\t{2}";
-                return {MigrateStatus::Success, FS(_F(msg) % oldPath.u8string() % newConfigPath.u8string())};
-            } catch (const fs::filesystem_error& e) {
-                constexpr auto msg =
-                        "Due to a recent update, Sersif Board has changed where its configuration files are "
-                        "stored.\nHowever, when attempting to copy\n\t{1}\nto\n\t{2}\nmigration failed:\n{3}";
-                g_message("Migration failed: %s", e.what());
-                return {MigrateStatus::Failure, FS(_F(msg) % oldPath.u8string() % newConfigPath.u8string() % e.what())};
-            }
-        }
-    }
-    return {MigrateStatus::NotNeeded, ""};
 }
 
 static void deleteFile(const fs::path& file, GtkWindow* win) {
@@ -135,10 +87,7 @@ void checkForEmergencySave(Control* control) {
     auto file = Util::getConfigFile("emergencysave.srb");
 
     if (!fs::exists(file)) {
-        file = Util::getConfigFile("emergencysave.xopp");
-        if (!fs::exists(file)) {
-            return;
-        }
+        return;
     }
 
     const std::string msg = _("Sersif Board crashed last time. Would you like to restore the last edited file?");
@@ -432,7 +381,6 @@ void on_open_files(GApplication* application, gpointer f, gint numFiles, gchar* 
 void on_startup(GApplication* application, XMPtr app_data) {
     SersifMain::initLocalisation();
     ensure_input_model_compatibility();
-    const MigrateResult migrateResult = migrateSettings();
 
     app_data->gladePath = std::make_unique<GladeSearchpath>();
     initResourcePath(app_data->gladePath.get(), "ui/about.glade");
@@ -453,13 +401,9 @@ void on_startup(GApplication* application, XMPtr app_data) {
     }
     const auto& curPalette = app_data->control->getSettings()->getColorPaletteSetting();
     if (!curPalette.empty() && !fs::exists(curPalette, ec)) {
-        const auto curName = curPalette.filename().u8string();
-        fs::path fallbackPalette;
-        if (curName == u8"xournal.gpl") {
+        fs::path fallbackPalette = Util::getBuiltInPaletteDirectoryPath() / "sersif-board.gpl";
+        if (!fs::exists(fallbackPalette, ec)) {
             fallbackPalette = Util::getBuiltInPaletteDirectoryPath() / "sersif-classic.gpl";
-        }
-        if (fallbackPalette.empty() || !fs::exists(fallbackPalette, ec)) {
-            fallbackPalette = Util::getBuiltInPaletteDirectoryPath() / "sersif-board.gpl";
         }
         if (!fs::exists(fallbackPalette, ec)) {
             fallbackPalette = Util::getBuiltInPaletteDirectoryPath() / DEFAULT_PALETTE_FILE;
@@ -478,11 +422,6 @@ void on_startup(GApplication* application, XMPtr app_data) {
                                                  GTK_APPLICATION(application));
     app_data->control->initWindow(app_data->win.get(), app_data->disableAudio);
     app_data->win->populate(app_data->gladePath.get());
-
-    if (migrateResult.status != MigrateStatus::NotNeeded) {
-        Util::execInUiThread(
-                [=]() { SrbMsgBox::showErrorToUser(app_data->control->getGtkWindow(), migrateResult.message); });
-    }
 
     gtk_application_set_menubar(GTK_APPLICATION(application), app_data->win->getMenuModel());
     // Do we want stuff in gtk_application_set_app_menu?
