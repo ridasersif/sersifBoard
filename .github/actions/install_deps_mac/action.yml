@@ -23,7 +23,19 @@ runs:
     if: steps.restore-blob.outputs.cache-hit != 'true'
     shell: bash
     run: |
-      brew install cargo-c
+      export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
+      mkdir -p "$HOME/.local/bin"
+      if [ "$(uname -m)" = "arm64" ]; then
+        curl -fSL -o cargo-c-macos.zip https://github.com/lu-zero/cargo-c/releases/latest/download/cargo-c-macos.zip
+        unzip -o cargo-c-macos.zip -d "$HOME/.local/bin"
+        chmod +x "$HOME/.local/bin"/cargo-c*
+        rm -f cargo-c-macos.zip
+      elif command -v cargo >/dev/null 2>&1; then
+        cargo install cargo-c --locked --root "$HOME/.local"
+      else
+        HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK=1 brew install cargo-c
+      fi
+      cargo-cbuild --version
       mkdir "${{github.workspace}}/blob"
       bash "${{github.workspace}}/mac-setup/CI_jhbuild.sh"
       mv sersifboard-macos-deps.tar.gz "${{github.workspace}}/blob/"
