@@ -31,7 +31,7 @@
     })();
   </script>
   <title data-i18n="guide.title">Getting Started &amp; Installation Guide | Sersif Board V1.0.0</title>
-  <meta name="description" data-i18n-content="guide.description" content="Step-by-step installation of Sersif Board V1.0.0 on Windows, Linux, and macOS, automatic update configuration, .srb format details, and studio shortcuts.">
+  <meta name="description" data-i18n-content="guide.description" content="Step-by-step installation of Sersif Board V1.0.0 on Windows, Linux, and macOS, automatic update configuration, .srb/.srbt format details, and studio shortcuts.">
   <link rel="icon" type="image/svg+xml" href="assets/img/sersifboard-logo.svg">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/site.js" defer></script>
@@ -41,8 +41,9 @@
     <a href="#main-content" class="skip-link visually-hidden" data-i18n="common.skip">Skip to main content</a>
     <div class="container header-inner">
       <a class="site-logo" href="index.html">
-        <img src="assets/img/sersifboard-logo.svg" alt="" width="32" height="32">
+        <img src="assets/img/sersifboard-logo.svg" alt="" width="34" height="34">
         <span>Sersif Board</span>
+        <span class="logo-version ltr-isolate">V1.0.0</span>
       </a>
 
       <div class="header-controls">
@@ -65,7 +66,7 @@
           <ul id="site-menu" class="site-menu" popover="auto">
             <li><a href="index.html" data-i18n="nav.overview">Overview</a></li>
             <li><a href="getting-started.html" aria-current="page" data-i18n="nav.gettingStarted">Getting Started</a></li>
-            <li><a href="building.html" data-i18n="nav.building">Building &amp; License</a></li>
+            <li><a href="building.html" data-i18n="nav.building">Architecture &amp; License</a></li>
             <li><a href="https://github.com/ridasersif/sersifBoard/releases/tag/v1.0.0" data-release-page-link data-i18n="nav.releases">Releases</a></li>
           </ul>
         </nav>
@@ -92,14 +93,18 @@
   </header>
 
   <main id="main-content" tabindex="-1">
-    <section class="section">
+    <section class="subpage-hero">
       <div class="container">
         <span class="badge" data-i18n="guide.badge">User Documentation · V1.0.0</span>
         <h1 data-i18n="guide.heading">Getting Started with Sersif Board</h1>
-        <p class="lead" data-i18n-html="guide.lead">
-          Install Sersif Board <code>V1.0.0</code> step by step on Windows, Linux, or macOS, configure automatic updates, and master the <code>.srb</code> file format and split PDF workflow.
+        <p class="lead mb-0" data-i18n-html="guide.lead">
+          Install Sersif Board <code class="ltr-isolate">V1.0.0</code> step by step on Windows, Linux, or macOS, configure automatic updates, and master the <code class="ltr-isolate">.srb</code> / <code class="ltr-isolate">.srbt</code> workspace workflow.
         </p>
+      </div>
+    </section>
 
+    <section class="section">
+      <div class="container">
         <h2 data-i18n="guide.s1Heading">1. Step-by-Step Installation by Platform</h2>
         <div class="grid-cards">
           <article class="card" id="install-windows">
@@ -147,14 +152,16 @@
         </div>
 
         <h2 data-i18n="guide.s2Heading">2. Automatic &amp; Manual Update Checking</h2>
-        <p data-i18n-html="guide.s2Intro">
-          Sersif Board queries the GitHub Releases endpoint for <code>ridasersif/sersifBoard</code> over HTTPS without blocking the drawing canvas:
-        </p>
-        <ul>
-          <li data-i18n-html="guide.s2Li1"><strong>Startup check:</strong> Enabled by default. When a newer stable release is found, a non-intrusive banner appears at the top of the workspace with an <strong>Open Releases Page</strong> button.</li>
-          <li data-i18n-html="guide.s2Li2"><strong>Manual check:</strong> Choose <strong>Help → Check for Updates...</strong> from the menu bar, or open <strong>Settings</strong> and click <strong>Check for Updates Now</strong>.</li>
-          <li data-i18n-html="guide.s2Li3"><strong>Privacy &amp; control:</strong> Uncheck <em>Automatically check for updates on startup</em> in Settings at any time to disable background startup checks.</li>
-        </ul>
+        <div class="callout">
+          <p data-i18n-html="guide.s2Intro">
+            Sersif Board queries the GitHub Releases endpoint for <code>ridasersif/sersifBoard</code> over HTTPS without blocking the drawing canvas:
+          </p>
+          <ul>
+            <li data-i18n-html="guide.s2Li1"><strong>Startup check:</strong> Enabled by default. When a newer stable release is found, a non-intrusive banner appears at the top of the workspace with an <strong>Open Releases Page</strong> button.</li>
+            <li data-i18n-html="guide.s2Li2"><strong>Manual check:</strong> Choose <strong>Help → Check for Updates...</strong> from the menu bar, or open <strong>Settings</strong> and click <strong>Check for Updates Now</strong>.</li>
+            <li data-i18n-html="guide.s2Li3"><strong>Privacy &amp; control:</strong> Uncheck <em>Automatically check for updates on startup</em> in Settings at any time to disable background startup checks.</li>
+          </ul>
+        </div>
 
         <h2 data-i18n-html="guide.s3Heading">3. Native <code>.srb</code> Document &amp; Template Format</h2>
         <div class="table-wrap" tabindex="0" role="region" aria-labelledby="srb-table-caption">
@@ -206,12 +213,12 @@
             <tbody>
               <tr>
                 <th scope="row" data-i18n="guide.scR1Action">New / Open / Save</th>
-                <td><kbd>Ctrl</kbd>+<kbd>N</kbd>, <kbd>Ctrl</kbd>+<kbd>O</kbd>, <kbd>Ctrl</kbd>+<kbd>S</kbd></td>
+                <td><span class="ltr-isolate"><kbd>Ctrl</kbd>+<kbd>N</kbd>, <kbd>Ctrl</kbd>+<kbd>O</kbd>, <kbd>Ctrl</kbd>+<kbd>S</kbd></span></td>
                 <td data-i18n-html="guide.scR1Purpose">Create, open, and save <code>.srb</code> boards (use <kbd>Cmd</kbd> on macOS).</td>
               </tr>
               <tr>
                 <th scope="row" data-i18n="guide.scR2Action">Undo / Redo</th>
-                <td><kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Ctrl</kbd>+<kbd>Y</kbd></td>
+                <td><span class="ltr-isolate"><kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Ctrl</kbd>+<kbd>Y</kbd></span></td>
                 <td data-i18n="guide.scR2Purpose">Step backward or forward through strokes, edits, and deletions.</td>
               </tr>
               <tr>
@@ -238,17 +245,28 @@
 
   <footer class="site-footer">
     <div class="container footer-grid">
-      <div>
-        <p class="mt-0" data-i18n-html="footer.copyright">
-          <strong>Sersif Board V1.0.0</strong> — Copyright © 2026 <strong>Rida Sersif</strong> (Sersif Académie). All Rights Reserved.
-        </p>
-        <p class="mt-0" data-i18n-html="footer.license">
-          Proprietary &amp; Closed-Source software — see <code>LICENSE</code>, <code>AUTHORS</code>, and <code>copyright.txt</code>.
-        </p>
+      <div class="footer-brand">
+        <img
+          class="footer-brand-avatar"
+          src="assets/img/rida-sersif-avatar.png"
+          alt="Rida Sersif"
+          data-i18n-alt="creator.avatarAlt"
+          width="44"
+          height="44"
+          loading="lazy"
+        >
+        <div>
+          <p class="mt-0 mb-0" data-i18n-html="footer.copyright">
+            <strong>Sersif Board V1.0.0</strong> — Copyright © 2026 <strong>Rida Sersif</strong> (Sersif Académie). All Rights Reserved.
+          </p>
+          <p class="mt-0 mb-0" data-i18n-html="footer.license">
+            Proprietary &amp; Closed-Source software — see <code>LICENSE</code>, <code>AUTHORS</code>, and <code>copyright.txt</code>.
+          </p>
+        </div>
       </div>
       <ul class="footer-links">
         <li><a href="index.html" data-i18n="nav.overview">Overview</a></li>
-        <li><a href="building.html" data-i18n="nav.building">Building &amp; License</a></li>
+        <li><a href="building.html" data-i18n="nav.building">Architecture &amp; License</a></li>
         <li><a href="https://github.com/ridasersif/sersifBoard" data-i18n="footer.repo">GitHub Repository</a></li>
         <li><a href="https://github.com/ridasersif/sersifBoard/issues" data-i18n="footer.issues">Report Issue</a></li>
       </ul>

@@ -13,7 +13,7 @@
       "nav.downloads": "Downloads",
       "nav.screenshots": "Screenshots",
       "nav.gettingStarted": "Getting Started",
-      "nav.building": "Building & License",
+      "nav.building": "Architecture & License",
       "nav.releases": "Releases",
       "lang.groupAria": "Language switcher",
       "theme.toggleAria": "Toggle color theme",
@@ -28,22 +28,23 @@
 
       "index.title": "Sersif Board V1.0.0 — Interactive Whiteboard & Scientific Teaching Studio",
       "index.description":
-        "Sersif Board V1.0.0 is a fast, modern, cross-platform interactive whiteboard, scientific teaching studio, and PDF annotation suite developed by Rida Sersif (2026).",
+        "Sersif Board V1.0.0 is a native C++23 and GTK3 interactive whiteboard, scientific teaching studio, and PDF annotation suite created by Rida Sersif (Sersif Académie, 2026).",
       "index.hero.badge": "Version V1.0.0 · Windows · macOS · Linux",
       "index.hero.heading": "Interactive Whiteboard & Scientific Teaching Studio",
       "index.hero.lead":
-        'Engineered in C++20 and GTK3 for Windows, macOS, and Linux, <strong>Sersif Board</strong> delivers zero-lag stylus ink, a split PDF dock with animated crop transfer, native <code>.srb</code> boards, and six live studio themes crafted for live lectures.',
+        'Engineered natively in <span class="ltr-isolate"><strong>C++23</strong></span> and <span class="ltr-isolate"><strong>GTK3</strong></span> for Windows, macOS, and Linux, <strong>Sersif Board</strong> delivers zero-lag stylus ink, a split PDF dock with animated crop transfer, native <code>.srb</code> boards, and six live studio themes crafted for live lectures.',
       "index.hero.ctaDownload": "Download V1.0.0",
       "index.hero.ctaReleases": "GitHub Releases (v1.0.0)",
       "index.hero.ctaGuide": "Getting Started Guide",
       "index.hero.credit":
-        "Created and developed by <strong>Rida Sersif</strong> (2026).",
+        "Created by <strong>Rida Sersif</strong> · Sersif Académie · 2026",
       "index.hero.imgAlt":
         "Real screenshot of Sersif Board V1.0.0 in Éclipse Dark Pro showing the emoji toolbar, Explorer sidebar, and a physics damped oscillator lesson",
       "index.hero.imgCaption":
         "Sersif Board V1.0.0 in Éclipse Dark Pro — scientific graph board, emoji studio toolbar, Explorer project sidebar, and instant autosave.",
+      "index.stats.ariaLabel": "Key technical highlights",
       "index.stats.ink": "Zero-Lag Ink Hot Path",
-      "index.stats.binary": "Stripped Native C++20 Binary",
+      "index.stats.binary": "Stripped Native C++23 Binary",
       "index.stats.themes": "Live Studio Color Themes",
       "index.stats.i18n": "AR (RTL) · FR · EN · ES UI",
       "index.downloads.detectedOs": "Recommended for your device",
@@ -53,6 +54,18 @@
       "lightbox.next": "Next",
       "lightbox.close": "Close",
 
+      "creator.avatarAlt": "Circular portrait of Rida Sersif, creator of Sersif Board",
+      "creator.rolePill": "Creator & Lead Architect",
+      "creator.licensePill": "Closed Source · All Rights Reserved",
+      "creator.name": "Rida Sersif",
+      "creator.org": "Sersif Académie · 2026",
+      "build.creatorOrg": "Rida Sersif · Sersif Académie · 2026",
+      "creator.bio":
+        '<strong>Sersif Board V1.0.0</strong> is designed and stewarded by <strong>Rida Sersif</strong> under <strong>Sersif Académie</strong> to give educators, researchers, and students a razor-sharp native <span class="ltr-isolate">C++23</span> whiteboard studio—combining zero-latency handwriting, split textbook PDF workflows, and first-class Arabic (RTL), French, English, and Spanish classroom ergonomics.',
+      "creator.ctaDownload": "Get V1.0.0",
+      "creator.ctaLicense": "Authorship & License",
+
+      "index.highlights.eyebrow": "Release V1.0.0",
       "index.highlights.heading": "What’s New in V1.0.0",
       "index.highlights.intro":
         "Sersif Board V1.0.0 establishes the stable 1.0.0 release baseline with modernized installers, full multilingual support, and studio-grade whiteboard tools.",
@@ -71,12 +84,13 @@
       "index.highlights.c3Body":
         "Complete localization in <strong>English</strong>, <strong>Français</strong>, <strong>العربية</strong> (with native RTL layout), and <strong>Español</strong> across the desktop app and web portal.",
 
+      "index.downloads.eyebrow": "Native Distribution",
       "index.downloads.heading": "Cross-Platform V1.0.0 Downloads",
       "index.downloads.intro":
         'Automated GitHub Actions workflows build and publish native packages on <a href="https://github.com/ridasersif/sersifBoard/releases/tag/v1.0.0" data-release-page-link>GitHub Releases</a> for Windows, Linux, and macOS.',
       "index.downloads.winTitle": "Windows (x64 & ARM64)",
       "index.downloads.winDesc":
-        'Choose the guided <strong>NSIS Installer</strong> with <code>.srb</code> &amp; <code>.srbt</code> file associations or the zero-install <strong>Portable ZIP</strong> with bundled GTK3 runtime.',
+        'Choose the modern high-DPI <strong>NSIS Installer</strong> with <code>.srb</code> &amp; <code>.srbt</code> file associations or the zero-install <strong>Portable ZIP</strong> with bundled GTK3 runtime.',
       "index.downloads.winX64Setup": "Windows x64 — NSIS Setup",
       "index.downloads.winX64Portable": "Windows x64 — Portable ZIP",
       "index.downloads.winArmSetup": "Windows ARM64 — NSIS Setup",
@@ -84,7 +98,7 @@
       "index.downloads.winGuide": "Windows installation steps",
       "index.downloads.linuxTitle": "Linux (x86_64 & ARM64)",
       "index.downloads.linuxDesc":
-        'Universal <strong>AppImage</strong> bundles alongside native Debian/Ubuntu <code>.deb</code> and Fedora <code>.rpm</code> packages with desktop MIME integration.',
+        'Universal <strong>AppImage</strong> bundles alongside native Debian/Ubuntu <code>.deb</code> and Fedora <code>.rpm</code> packages with full desktop MIME integration.',
       "index.downloads.linuxAppX64": "Linux x86_64 — AppImage",
       "index.downloads.linuxAppArm": "Linux ARM64 — AppImage",
       "index.downloads.linuxDeb": "Debian / Ubuntu — .deb Package",
@@ -99,15 +113,16 @@
       "index.downloads.btnDownload": "Download",
       "index.downloads.btnRelease": "Get on Releases",
 
+      "index.features.eyebrow": "Core Engineering",
       "index.features.heading": "Studio Capabilities",
       "index.features.intro":
-        "Designed for teachers, researchers, and students who need crisp handwriting, mathematical tools, and seamless PDF workflows without sluggish web wrappers.",
+        "Designed for teachers, researchers, and students who need instant handwriting, mathematical tools, and seamless PDF workflows without sluggish web wrappers.",
       "index.features.f1Title": "Native <code>.srb</code> Document Format",
       "index.features.f1Body":
         'Compact gzipped XML format (<code>&lt;sersifboard&gt;</code>, MIME <code>application/x-srb</code>) with companion <code>.srb.bg.pdf</code> backgrounds, standalone <code>.srbt</code> templates, and smart autosave.',
       "index.features.f2Title": "Zero-Lag Ink & Memory Budgets",
       "index.features.f2Body":
-        "Optimized C++20/Cairo hot path (<0.04 ms per stylus event), smart stroke smoothing, byte-bounded LRU PDF caching, and zero main-thread stalls while writing.",
+        'Optimized <span class="ltr-isolate">C++23</span> / Cairo hot path (&lt;0.04 ms per stylus event), smart stroke smoothing, byte-bounded LRU PDF caching, and zero main-thread stalls while writing.',
       "index.features.f3Title": "Split PDF Dock & Animated Crop Transfer",
       "index.features.f3Body":
         "Dock reference PDFs side-by-side next to your board, crop any exercise or diagram region, and send it smoothly onto the active canvas with a fluid 60 fps transfer animation.",
@@ -128,9 +143,10 @@
       "themes.sand": "Sable Warm",
       "themes.lavender": "Lavande Purple",
 
+      "index.themeShowcase.eyebrow": "Live Studio Appearance",
       "index.themeShowcase.heading": "Interactive 6-Theme Studio Preview",
       "index.themeShowcase.intro":
-        "Click any theme below to inspect real screenshots of Sersif Board V1.0.0 across different board styles, paper templates, and classroom layouts.",
+        "Click any theme below to inspect real screenshots of Sersif Board V1.0.0 styled across headerbars, toolbars, sidebars, and the drawing canvas.",
       "index.themeShowcase.tablistAria": "Sersif Board studio themes",
       "index.themeShowcase.altEclipse": "Sersif Board V1.0.0 in Éclipse Dark Pro with scientific graph board",
       "index.themeShowcase.capEclipse":
@@ -151,6 +167,7 @@
       "index.themeShowcase.capLavender":
         "Lavande Purple + Midnight Dotted Board — Trigonometry unit circle with neon vector projections on a dark dotted canvas.",
 
+      "index.gallery.eyebrow": "Real Classroom Previews",
       "index.gallery.heading": "Real Interface & Feature Screenshots",
       "index.gallery.intro":
         "Every preview below is captured directly from Sersif Board V1.0.0. Click any screenshot to open the full-resolution viewer.",
@@ -169,11 +186,11 @@
 
       "guide.title": "Getting Started & Installation Guide | Sersif Board V1.0.0",
       "guide.description":
-        "Step-by-step installation of Sersif Board V1.0.0 on Windows, Linux, and macOS, automatic update configuration, .srb format details, and studio shortcuts.",
+        "Step-by-step installation of Sersif Board V1.0.0 on Windows, Linux, and macOS, automatic update configuration, .srb/.srbt format details, and studio shortcuts.",
       "guide.badge": "User Documentation · V1.0.0",
       "guide.heading": "Getting Started with Sersif Board",
       "guide.lead":
-        'Install Sersif Board <code>V1.0.0</code> step by step on Windows, Linux, or macOS, configure automatic updates, and master the <code>.srb</code> file format and split PDF workflow.',
+        'Install Sersif Board <code class="ltr-isolate">V1.0.0</code> step by step on Windows, Linux, or macOS, configure automatic updates, and master the <code class="ltr-isolate">.srb</code> / <code class="ltr-isolate">.srbt</code> workspace workflow.',
       "guide.s1Heading": "1. Step-by-Step Installation by Platform",
       "guide.winTitle": "Windows (NSIS Installer & Portable ZIP)",
       "guide.winOptA": "Option A — NSIS Setup Installer (Recommended)",
@@ -254,36 +271,36 @@
       "guide.scR5Key": "Settings → Appearance & UI",
       "guide.scR5Purpose": "Choose Eclipse, Light, Ocean, Forest, Sand, or Lavender with live preview.",
 
-      "build.title": "Building from Source & Licensing | Sersif Board V1.0.0",
+      "build.title": "Architecture, Building & Licensing | Sersif Board V1.0.0",
       "build.description":
-        "Compile Sersif Board V1.0.0 from C++20 source with CMake and Ninja, run GoogleTest suites, and review Rida Sersif (2026) authorship and license details.",
-      "build.badge": "Developer Guide · V1.0.0",
-      "build.heading": "Building from Source & Licensing",
+        "Review Sersif Board V1.0.0 C++23 & GTK3 technical architecture, CMake/Ninja build workflow, GoogleTest suites, and Rida Sersif (Sersif Académie, 2026) Closed Source licensing.",
+      "build.badge": "Technical Architecture & Governance · V1.0.0",
+      "build.heading": "C++23 Architecture, Build & Licensing",
       "build.lead":
-        'Sersif Board <code>V1.0.0</code> is written in <strong>C++20</strong> using GTK3, Poppler, QPDF, Lua, PortAudio, and CMake + Ninja.',
+        'Sersif Board <code class="ltr-isolate">V1.0.0</code> is engineered in strict <span class="ltr-isolate"><strong>C++23</strong></span> using GTK3, Cairo, Poppler, QPDF, Lua, PortAudio, and CMake + Ninja.',
       "build.s1Heading": "1. Build & Install Locally",
       "build.s1Intro":
-        'Configure, build, and install into a local directory inside <code>build/</code> so themes, icons, and <code>.mo</code> translation catalogs resolve properly:',
-      "build.s1Cap": "Standard CMake and Ninja build commands:",
+        'Configure, build, and install into a local directory inside <code>build/</code> so studio themes, icons, and <code>.mo</code> translation catalogs resolve properly:',
+      "build.s1Cap": "Standard CMake and Ninja Release build commands (C++23):",
       "build.s2Heading": "2. Running Unit & Integration Tests",
       "build.s2Intro":
-        'Enable GoogleTest with <code>-DENABLE_GTEST=ON</code> to compile and run the unit and GTK integration test suites (including offline update-check, <code>.srb</code> serialization, and binary size checks):',
+        'Enable GoogleTest with <code>-DENABLE_GTEST=ON</code> to compile and run the unit and GTK integration test suites (including offline update-check, <code>.srb</code> serialization, translation validity, and binary size budget checks):',
       "build.s2Cap": "Building and executing CTest:",
-      "build.s3Heading": "3. Platform-Specific Guides",
+      "build.s3Heading": "3. Platform Toolchains & Dependencies",
       "build.winTitle": "Windows (MSYS2 UCRT64 & NSIS)",
       "build.winBody":
-        'Use the <strong>MSYS2 UCRT64</strong> shell with <code>mingw-w64-ucrt-x86_64-*</code> GTK3, Poppler, QPDF, Lua, Ninja, and NSIS packages, then run <code>./windows-setup/package.sh</code> to produce <code>SersifBoard-setup.exe</code>. See <code>readme/WindowsBuild.md</code>.',
+        'Use the <strong>MSYS2 UCRT64</strong> shell with <code>mingw-w64-ucrt-x86_64-*</code> GTK3, Poppler, QPDF, Lua, Ninja, and NSIS packages, then run <code>./windows-setup/package.sh</code> to produce the high-DPI installer. See <code>readme/WindowsBuild.md</code>.',
       "build.linuxTitle": "Linux Distributions",
       "build.linuxBody":
         'Install GTK3, Poppler-GLib, LibQPDF, LibZip, GtkSourceView 4, LibCurl, PortAudio, and Gettext via your distribution package manager. See <code>readme/LinuxBuild.md</code>.',
       "build.macTitle": "macOS",
       "build.macBody":
         'Build with Homebrew or JHBuild dependencies and package <code>SersifBoard.app</code> into a distributable <code>.dmg</code>. See <code>readme/MacBuild.md</code>.',
-      "build.s4Heading": "4. Authorship & License",
+      "build.s4Heading": "4. Authorship, Stewardship & Closed Source License",
       "build.s4P1":
         '<strong>Sersif Board V1.0.0</strong> is proprietary, closed-source software — Copyright © 2026 <strong>Rida Sersif</strong> (<strong>Sersif Académie</strong>), All Rights Reserved.',
       "build.s4P2":
-        'Full proprietary license, authorship, and copyright notices are documented in <code>LICENSE</code>, <code>AUTHORS</code>, <code>copyright.txt</code>, and <code>debian/copyright</code> in the <a href="https://github.com/ridasersif/sersifBoard">GitHub repository</a>.'
+        'Full proprietary license, redistribution terms, and support policy are documented in <code>LICENSE</code>, <code>AUTHORS</code>, <code>copyright.txt</code>, and <code>debian/copyright</code>. For official releases and issue reporting, use the <a href="https://github.com/ridasersif/sersifBoard/issues">Sersif Board Issue Tracker</a>.'
     },
 
     fr: {
@@ -294,7 +311,7 @@
       "nav.downloads": "Téléchargements",
       "nav.screenshots": "Captures d’écran",
       "nav.gettingStarted": "Démarrer",
-      "nav.building": "Compilation et licence",
+      "nav.building": "Architecture et licence",
       "nav.releases": "Versions",
       "lang.groupAria": "Sélecteur de langue",
       "theme.toggleAria": "Changer le thème de couleur",
@@ -309,22 +326,23 @@
 
       "index.title": "Sersif Board V1.0.0 — Tableau blanc interactif et studio d’enseignement scientifique",
       "index.description":
-        "Sersif Board V1.0.0 est un tableau blanc interactif rapide et multiplateforme, un studio d’enseignement scientifique et une suite d’annotation PDF développés par Rida Sersif (2026).",
+        "Sersif Board V1.0.0 est un tableau blanc interactif natif en C++23 et GTK3, un studio d’enseignement scientifique et une suite d’annotation PDF créés par Rida Sersif (Sersif Académie, 2026).",
       "index.hero.badge": "Version V1.0.0 · Windows · macOS · Linux",
       "index.hero.heading": "Tableau blanc interactif et studio d’enseignement scientifique",
       "index.hero.lead":
-        'Conçu en C++20 et GTK3 pour Windows, macOS et Linux, <strong>Sersif Board</strong> offre une encre de stylet sans latence, un volet PDF partagé avec recadrage animé, des tableaux natifs <code>.srb</code> et six thèmes de studio en direct.',
+        'Conçu nativement en <span class="ltr-isolate"><strong>C++23</strong></span> et <span class="ltr-isolate"><strong>GTK3</strong></span> pour Windows, macOS et Linux, <strong>Sersif Board</strong> offre une encre de stylet sans latence, un volet PDF partagé avec recadrage animé, des tableaux natifs <code>.srb</code> et six thèmes de studio en direct.',
       "index.hero.ctaDownload": "Télécharger V1.0.0",
       "index.hero.ctaReleases": "GitHub Releases (v1.0.0)",
       "index.hero.ctaGuide": "Guide d’installation",
       "index.hero.credit":
-        "Créé et développé par <strong>Rida Sersif</strong> (2026).",
+        "Créé par <strong>Rida Sersif</strong> · Sersif Académie · 2026",
       "index.hero.imgAlt":
         "Capture réelle de Sersif Board V1.0.0 en thème Éclipse Dark Pro montrant la barre d’outils emoji, l’Explorateur et un cours sur l’oscillateur harmonique",
       "index.hero.imgCaption":
         "Sersif Board V1.0.0 en thème Éclipse Dark Pro — papier millimétré scientifique, barre d’outils studio, explorateur de projets et sauvegarde automatique.",
+      "index.stats.ariaLabel": "Points forts techniques",
       "index.stats.ink": "Latence d’encre ultra-faible",
-      "index.stats.binary": "Binaire natif C++20 allégé",
+      "index.stats.binary": "Binaire natif C++23 allégé",
       "index.stats.themes": "Thèmes de studio en direct",
       "index.stats.i18n": "Interface AR (RTL) · FR · EN · ES",
       "index.downloads.detectedOs": "Recommandé pour votre système",
@@ -334,6 +352,18 @@
       "lightbox.next": "Suivant",
       "lightbox.close": "Fermer",
 
+      "creator.avatarAlt": "Portrait circulaire de Rida Sersif, créateur de Sersif Board",
+      "creator.rolePill": "Créateur et architecte principal",
+      "creator.licensePill": "Code source fermé · Tous droits réservés",
+      "creator.name": "Rida Sersif",
+      "creator.org": "Sersif Académie · 2026",
+      "build.creatorOrg": "Rida Sersif · Sersif Académie · 2026",
+      "creator.bio":
+        '<strong>Sersif Board V1.0.0</strong> est conçu et dirigé par <strong>Rida Sersif</strong> au sein de <strong>Sersif Académie</strong> pour offrir aux enseignants, chercheurs et étudiants un studio de tableau blanc natif en <span class="ltr-isolate">C++23</span> — alliant écriture sans latence, flux PDF partagé et ergonomie native en arabe (RTL), français, anglais et espagnol.',
+      "creator.ctaDownload": "Obtenir V1.0.0",
+      "creator.ctaLicense": "Paternité et licence",
+
+      "index.highlights.eyebrow": "Version V1.0.0",
       "index.highlights.heading": "Nouveautés de la version V1.0.0",
       "index.highlights.intro":
         "Sersif Board V1.0.0 établit la base stable 1.0.0 avec des installateurs modernisés, une interface multilingue complète et des outils pédagogiques de haute précision.",
@@ -352,12 +382,13 @@
       "index.highlights.c3Body":
         "Traduction intégrale en <strong>français</strong>, <strong>anglais</strong>, <strong>arabe</strong> (avec mise en page RTL native) et <strong>espagnol</strong> dans l’application et sur ce portail.",
 
+      "index.downloads.eyebrow": "Distribution native",
       "index.downloads.heading": "Téléchargements multiplateformes V1.0.0",
       "index.downloads.intro":
         'Les workflows GitHub Actions compilent et publient automatiquement les paquets natifs sur <a href="https://github.com/ridasersif/sersifBoard/releases/tag/v1.0.0" data-release-page-link>GitHub Releases</a> pour Windows, Linux et macOS.',
       "index.downloads.winTitle": "Windows (x64 et ARM64)",
       "index.downloads.winDesc":
-        'Choisissez l’<strong>installateur NSIS</strong> avec association des fichiers <code>.srb</code> et <code>.srbt</code> ou l’archive <strong>Portable ZIP</strong> prête à l’emploi avec GTK3 intégré.',
+        'Choisissez l’<strong>installateur NSIS</strong> haute résolution avec association des fichiers <code>.srb</code> et <code>.srbt</code> ou l’archive <strong>Portable ZIP</strong> prête à l’emploi avec GTK3 intégré.',
       "index.downloads.winX64Setup": "Windows x64 — Installateur NSIS",
       "index.downloads.winX64Portable": "Windows x64 — ZIP Portable",
       "index.downloads.winArmSetup": "Windows ARM64 — Installateur NSIS",
@@ -380,6 +411,7 @@
       "index.downloads.btnDownload": "Télécharger",
       "index.downloads.btnRelease": "Voir sur Releases",
 
+      "index.features.eyebrow": "Ingénierie de base",
       "index.features.heading": "Capacités du studio",
       "index.features.intro":
         "Conçu pour les enseignants, chercheurs et étudiants qui exigent une écriture fluide, des instruments scientifiques et un flux PDF rapide sans surcouche web lente.",
@@ -388,7 +420,7 @@
         'Format XML compressé (<code>&lt;sersifboard&gt;</code>, MIME <code>application/x-srb</code>) avec arrière-plans <code>.srb.bg.pdf</code>, modèles <code>.srbt</code> et sauvegarde automatique.',
       "index.features.f2Title": "Encre sans latence et gestion mémoire",
       "index.features.f2Body":
-        "Chemin critique C++20/Cairo optimisé (<0,04 ms par événement de stylet), lissage intelligent du trait, cache PDF LRU borné en mémoire et aucun blocage pendant l’écriture.",
+        'Chemin critique <span class="ltr-isolate">C++23</span> / Cairo optimisé (&lt;0,04 ms par événement de stylet), lissage intelligent du trait, cache PDF LRU borné en mémoire et aucun blocage pendant l’écriture.',
       "index.features.f3Title": "Volet PDF partagé et recadrage animé",
       "index.features.f3Body":
         "Affichez un PDF de référence côte à côte avec votre tableau, recadrez un exercice ou un schéma et transférez-le avec une animation fluide à 60 ips sur le canevas.",
@@ -409,6 +441,7 @@
       "themes.sand": "Sable Warm",
       "themes.lavender": "Lavande Purple",
 
+      "index.themeShowcase.eyebrow": "Apparence du studio en direct",
       "index.themeShowcase.heading": "Aperçu interactif des 6 thèmes de studio",
       "index.themeShowcase.intro":
         "Cliquez sur n’importe quel thème ci-dessous pour découvrir de vraies captures de Sersif Board V1.0.0 avec différents types de tableaux et styles de papier.",
@@ -432,6 +465,7 @@
       "index.themeShowcase.capLavender":
         "Lavande Purple + Tableau Sombre Pointillé — Cercle trigonométrique et projections vectorielles lumineuses.",
 
+      "index.gallery.eyebrow": "Aperçus en situation réelle",
       "index.gallery.heading": "Captures réelles de l’interface et des fonctionnalités",
       "index.gallery.intro":
         "Chaque image ci-dessous est une capture authentique de Sersif Board V1.0.0. Cliquez sur une capture pour l’ouvrir en haute résolution.",
@@ -450,11 +484,11 @@
 
       "guide.title": "Démarrer et guide d’installation | Sersif Board V1.0.0",
       "guide.description":
-        "Installation pas à pas de Sersif Board V1.0.0 sur Windows, Linux et macOS, mises à jour automatiques, format .srb et raccourcis clavier.",
+        "Installation pas à pas de Sersif Board V1.0.0 sur Windows, Linux et macOS, mises à jour automatiques, format .srb/.srbt et raccourcis clavier.",
       "guide.badge": "Documentation utilisateur · V1.0.0",
       "guide.heading": "Démarrer avec Sersif Board",
       "guide.lead":
-        'Installez Sersif Board <code>V1.0.0</code> étape par étape sur Windows, Linux ou macOS, configurez les mises à jour et maîtrisez le format <code>.srb</code> ainsi que le volet PDF partagé.',
+        'Installez Sersif Board <code class="ltr-isolate">V1.0.0</code> étape par étape sur Windows, Linux ou macOS, configurez les mises à jour et maîtrisez le flux <code class="ltr-isolate">.srb</code> / <code class="ltr-isolate">.srbt</code>.',
       "guide.s1Heading": "1. Installation pas à pas par plateforme",
       "guide.winTitle": "Windows (Installateur NSIS et ZIP Portable)",
       "guide.winOptA": "Option A — Installateur NSIS (recommandé)",
@@ -536,36 +570,36 @@
       "guide.scR5Purpose":
         "Choisissez Éclipse, Clair, Océan, Forêt, Sable ou Lavande avec aperçu en direct.",
 
-      "build.title": "Compilation depuis les sources et licence | Sersif Board V1.0.0",
+      "build.title": "Architecture, compilation et licence | Sersif Board V1.0.0",
       "build.description":
-        "Compiler Sersif Board V1.0.0 en C++20 avec CMake et Ninja, exécuter les tests GoogleTest et consulter les mentions légales Rida Sersif (2026).",
-      "build.badge": "Guide développeur · V1.0.0",
-      "build.heading": "Compilation depuis les sources et licence",
+        "Architecture technique C++23 et GTK3 de Sersif Board V1.0.0, compilation CMake/Ninja, suites GoogleTest et licence propriétaire Rida Sersif (Sersif Académie, 2026).",
+      "build.badge": "Architecture technique et gouvernance · V1.0.0",
+      "build.heading": "Architecture C++23, compilation et licence",
       "build.lead":
-        'Sersif Board <code>V1.0.0</code> est écrit en <strong>C++20</strong> avec GTK3, Poppler, QPDF, Lua, PortAudio et CMake + Ninja.',
+        'Sersif Board <code class="ltr-isolate">V1.0.0</code> est développé en <span class="ltr-isolate"><strong>C++23</strong></span> strict avec GTK3, Cairo, Poppler, QPDF, Lua, PortAudio et CMake + Ninja.',
       "build.s1Heading": "1. Compiler et installer localement",
       "build.s1Intro":
         'Configurez, compilez et installez dans un répertoire local <code>build/</code> afin que les thèmes, icônes et catalogues de traduction <code>.mo</code> soient chargés correctement :',
-      "build.s1Cap": "Commandes standard CMake et Ninja :",
+      "build.s1Cap": "Commandes standard CMake et Ninja en mode Release (C++23) :",
       "build.s2Heading": "2. Exécuter les tests unitaires et d’intégration",
       "build.s2Intro":
-        'Activez GoogleTest avec <code>-DENABLE_GTEST=ON</code> pour compiler et lancer la suite de tests (vérification de mise à jour hors ligne, sérialisation <code>.srb</code> et taille binaire) :',
+        'Activez GoogleTest avec <code>-DENABLE_GTEST=ON</code> pour compiler et lancer la suite de tests (vérification de mise à jour hors ligne, sérialisation <code>.srb</code>, validité des traductions et budget de taille binaire) :',
       "build.s2Cap": "Compilation et exécution de CTest :",
-      "build.s3Heading": "3. Guides par système d’exploitation",
+      "build.s3Heading": "3. Chaînes de compilation et dépendances",
       "build.winTitle": "Windows (MSYS2 UCRT64 et NSIS)",
       "build.winBody":
-        'Utilisez le terminal <strong>MSYS2 UCRT64</strong> avec les paquets <code>mingw-w64-ucrt-x86_64-*</code> (GTK3, Poppler, QPDF, Lua, Ninja et NSIS), puis lancez <code>./windows-setup/package.sh</code> pour générer <code>SersifBoard-setup.exe</code>. Voir <code>readme/WindowsBuild.md</code>.',
+        'Utilisez le terminal <strong>MSYS2 UCRT64</strong> avec les paquets <code>mingw-w64-ucrt-x86_64-*</code> (GTK3, Poppler, QPDF, Lua, Ninja et NSIS), puis lancez <code>./windows-setup/package.sh</code> pour générer l’installateur haute résolution. Voir <code>readme/WindowsBuild.md</code>.',
       "build.linuxTitle": "Distributions Linux",
       "build.linuxBody":
         'Installez GTK3, Poppler-GLib, LibQPDF, LibZip, GtkSourceView 4, LibCurl, PortAudio et Gettext via votre gestionnaire de paquets. Voir <code>readme/LinuxBuild.md</code>.',
       "build.macTitle": "macOS",
       "build.macBody":
         'Compilez avec Homebrew ou JHBuild et empaquetez <code>SersifBoard.app</code> dans une image disque <code>.dmg</code>. Voir <code>readme/MacBuild.md</code>.',
-      "build.s4Heading": "4. Paternité et licence",
+      "build.s4Heading": "4. Paternité, gouvernance et licence propriétaire",
       "build.s4P1":
         '<strong>Sersif Board V1.0.0</strong> est un logiciel propriétaire à code source fermé — Copyright © 2026 <strong>Rida Sersif</strong> (<strong>Sersif Académie</strong>), Tous droits réservés.',
       "build.s4P2":
-        'Les mentions de licence propriétaire, d’auteur et de droits d’auteur sont documentées dans <code>LICENSE</code>, <code>AUTHORS</code>, <code>copyright.txt</code> et <code>debian/copyright</code> sur le <a href="https://github.com/ridasersif/sersifBoard">dépôt GitHub</a>.'
+        'Les conditions complètes de licence propriétaire, de redistribution et de support sont documentées dans <code>LICENSE</code>, <code>AUTHORS</code>, <code>copyright.txt</code> et <code>debian/copyright</code>. Pour les versions officielles et le suivi des anomalies, utilisez le <a href="https://github.com/ridasersif/sersifBoard/issues">système de tickets Sersif Board</a>.'
     },
 
     ar: {
@@ -576,9 +610,9 @@
       "nav.downloads": "التحميل",
       "nav.screenshots": "لقطات حقيقية",
       "nav.gettingStarted": "دليل البدء والتثبيت",
-      "nav.building": "البناء والترخيص",
+      "nav.building": "البنية والترخيص",
       "nav.releases": "الإصدارات",
-      "lang.groupAria": "مبدل اللغة",
+      "lang.groupAria": "مبدّل اللغة",
       "theme.toggleAria": "تبديل سمة الألوان",
       "theme.dark": "الوضع الداكن",
       "theme.light": "الوضع الفاتح",
@@ -591,22 +625,23 @@
 
       "index.title": "Sersif Board V1.0.0 — السبورة التفاعلية واستوديو التدريس العلمي",
       "index.description":
-        "Sersif Board V1.0.0 سبورة تفاعلية سريعة ومتعددة المنصات، واستوديو متكامل للتدريس العلمي والتعليق على ملفات PDF من تطوير رضى سرسيف (2026).",
+        "Sersif Board V1.0.0 سبورة تفاعلية سريعة مبنية بلغة C++23 ومكتبة GTK3، واستوديو متكامل للتدريس العلمي والتعليق على ملفات PDF من تطوير رضى سرسيف (أكاديمية سرسيف، 2026).",
       "index.hero.badge": "الإصدار V1.0.0 · ويندوز · ماك · لينكس",
       "index.hero.heading": "السبورة التفاعلية واستوديو التدريس العلمي",
       "index.hero.lead":
-        'طُوّر برنامج <strong>Sersif Board</strong> بلغة C++20 ومكتبة GTK3 لأنظمة ويندوز وماك ولينكس، ليقدّم حبراً رقمياً بلا تأخير، ولوحة PDF جانبية مع اقتصاص متحرك، وصيغة <code>.srb</code> الأصلية، وست سمات استوديو حيّة للشرح المباشر.',
+        'طُوّر برنامج <strong>Sersif Board</strong> أصيلاً بلغة <span class="ltr-isolate"><strong>C++23</strong></span> ومكتبة <span class="ltr-isolate"><strong>GTK3</strong></span> لأنظمة ويندوز وماك ولينكس، ليقدّم حبراً رقمياً بلا تأخير، ولوحة PDF جانبية مع اقتصاص متحرك، وصيغة <code>.srb</code> الأصلية، وست سمات استوديو حيّة للشرح المباشر.',
       "index.hero.ctaDownload": "تحميل V1.0.0",
       "index.hero.ctaReleases": "إصدارات GitHub (v1.0.0)",
       "index.hero.ctaGuide": "دليل البدء والتثبيت",
       "index.hero.credit":
-        "من ابتكار وتطوير <strong>رضى سرسيف (Rida Sersif)</strong> (2026).",
+        "من ابتكار وتطوير <strong>رضى سرسيف (Rida Sersif)</strong> · أكاديمية سرسيف · 2026",
       "index.hero.imgAlt":
         "لقطة حقيقية لبرنامج Sersif Board V1.0.0 بسمة إكليبس الداكنة وتظهر فيها أدوات الرسم والمستكشف ودرس فيزياء",
       "index.hero.imgCaption":
         "Sersif Board V1.0.0 بسمة Éclipse Dark Pro — سبورة مربعات علمية، شريط أدوات استوديو، مستكشف المشاريع، وحفظ تلقائي فوري.",
+      "index.stats.ariaLabel": "أبرز المؤشرات التقنية",
       "index.stats.ink": "استجابة فورية للقلم دون تقطّع",
-      "index.stats.binary": "ملف تنفيذي خفيف بـ C++20",
+      "index.stats.binary": "ملف تنفيذي خفيف بـ C++23",
       "index.stats.themes": "سمات استوديو حيّة ومباشرة",
       "index.stats.i18n": "واجهة عربية (RTL) وفرنسية وإنجليزية وإسبانية",
       "index.downloads.detectedOs": "موصى به لجهازك الحالي",
@@ -616,6 +651,18 @@
       "lightbox.next": "التالي",
       "lightbox.close": "إغلاق",
 
+      "creator.avatarAlt": "الصورة الدائرية لرضى سرسيف (Rida Sersif) مبتكر برنامج Sersif Board",
+      "creator.rolePill": "المبتكر والمصمم المعماري الرئيسي",
+      "creator.licensePill": "مغلق المصدر · جميع الحقوق محفوظة",
+      "creator.name": "رضى سرسيف (Rida Sersif)",
+      "creator.org": "أكاديمية سرسيف (Sersif Académie) · 2026",
+      "build.creatorOrg": "رضى سرسيف (Rida Sersif) · أكاديمية سرسيف (Sersif Académie) · 2026",
+      "creator.bio":
+        'صُمّم برنامج <strong>Sersif Board V1.0.0</strong> وأُشرف على تطويره من طرف <strong>رضى سرسيف (Rida Sersif)</strong> تحت مظلة <strong>أكاديمية سرسيف (Sersif Académie)</strong> لتزويد الأساتذة والباحثين والطلبة باستوديو سبورة أصيل بلغة <span class="ltr-isolate">C++23</span> — يجمع بين الكتابة الفورية دون تأخير، والعمل التفاعلي مع مقررات PDF، ودعم أصيل متكامل للغة العربية (RTL) والفرنسية والإنجليزية والإسبانية.',
+      "creator.ctaDownload": "احصل على V1.0.0",
+      "creator.ctaLicense": "حقوق التأليف والترخيص",
+
+      "index.highlights.eyebrow": "الإصدار V1.0.0",
       "index.highlights.heading": "أبرز مستجدات الإصدار V1.0.0",
       "index.highlights.intro":
         "يؤسس الإصدار V1.0.0 من Sersif Board للنسخة المستقرة 1.0.0 مع مثبتات حديثة ودعم كامل للغات الثلاث وأدوات سبورة علمية متقدمة.",
@@ -626,7 +673,7 @@
       "index.releaseBar.latestBtn": "عرض أحدث إصدار",
       "index.highlights.c1Title": "أساس إصدار نظيف V1.0.0",
       "index.highlights.c1Body":
-        'ترقيم دلالي موحّد <code>1.0.0</code> عبر CMake وبيانات سطح المكتب وحزمة macOS وحزم لينكس وخصائص ملفات ويندوز، منسوب حصرياً إلى <strong>رضى سرسيف (2026)</strong>.',
+        'ترقيم دلالي موحّد <code>1.0.0</code> عبر CMake وبيانات سطح المكتب وحزمة macOS وحزم لينكس وخصائص ملفات ويندوز، منسوب حصرياً إلى <strong>رضى سرسيف (Rida Sersif - 2026)</strong>.',
       "index.highlights.c2Title": "مثبّت ويندوز حديث عالي الدقة (High-DPI)",
       "index.highlights.c2Body":
         'معالج تثبيت NSIS مطوّر بدعم <code>ManifestDPIAware</code> وهوية Éclipse Dark Pro والأزرق الكهربائي، بواجهة عربية وفرنسية وإنجليزية، مع نسخة محمولة ZIP لا تتطلب تثبيتاً.',
@@ -634,12 +681,13 @@
       "index.highlights.c3Body":
         "تعريب كامل بنسبة 100% للغة <strong>العربية</strong> (مع تخطيط RTL أصيل) و<strong>الفرنسية</strong> و<strong>الإنجليزية</strong> و<strong>الإسبانية</strong> في التطبيق والبوابة.",
 
+      "index.downloads.eyebrow": "التوزيع الأصيل للأنظمة",
       "index.downloads.heading": "تحميل Sersif Board V1.0.0 لجميع الأنظمة",
       "index.downloads.intro":
         'تقوم مسارات GitHub Actions ببناء ونشر الحزم الأصلية عبر <a href="https://github.com/ridasersif/sersifBoard/releases/tag/v1.0.0" data-release-page-link>إصدارات GitHub</a> لأنظمة ويندوز ولينكس وماك.',
       "index.downloads.winTitle": "ويندوز (Windows x64 وARM64)",
       "index.downloads.winDesc":
-        'اختر <strong>مثبّت NSIS</strong> مع ربط تلقائي لملفات <code>.srb</code> و<code>.srbt</code>، أو <strong>النسخة المحمولة ZIP</strong> الجاهزة للتشغيل الفوري مع بيئة GTK3.',
+        'اختر <strong>مثبّت NSIS</strong> عالي الدقة مع ربط تلقائي لملفات <code>.srb</code> و<code>.srbt</code>، أو <strong>النسخة المحمولة ZIP</strong> الجاهزة للتشغيل الفوري مع بيئة GTK3.',
       "index.downloads.winX64Setup": "ويندوز x64 — مثبّت NSIS",
       "index.downloads.winX64Portable": "ويندوز x64 — نسخة محمولة ZIP",
       "index.downloads.winArmSetup": "ويندوز ARM64 — مثبّت NSIS",
@@ -662,6 +710,7 @@
       "index.downloads.btnDownload": "تحميل مباشر",
       "index.downloads.btnRelease": "صفحة الإصدارات",
 
+      "index.features.eyebrow": "الهندسة والقدرات الأساسية",
       "index.features.heading": "قدرات وإمكانات الاستوديو",
       "index.features.intro":
         "صُمّم للمعلمين والباحثين والطلبة الذين يحتاجون إلى خط يدوي دقيق، وأدوات هندسية ورياضية، ومعالجة سلسة لملفات PDF دون ثقل تطبيقات الويب.",
@@ -670,7 +719,7 @@
         'ملف XML مضغوط بفعالية (<code>&lt;sersifboard&gt;</code>، نوع MIME <code>application/x-srb</code>) مع خلفيات مرافقة <code>.srb.bg.pdf</code>، وقوالب صفحات <code>.srbt</code>، وحفظ تلقائي ذكي.',
       "index.features.f2Title": "حبر رقمي بلا تأخير وإدارة ذكية للذاكرة",
       "index.features.f2Body":
-        "مسار رسم فائق السرعة بـ C++20 وCairo (أقل من 0.04 مللي ثانية لكل حركة قلم)، وتنعيم ذكي للخطوط، وذاكرة مؤقتة مضبوطة بالبايت لملفات PDF دون أي تقطّع أثناء الكتابة.",
+        'مسار رسم فائق السرعة بـ <span class="ltr-isolate">C++23</span> وCairo (أقل من 0.04 مللي ثانية لكل حركة قلم)، وتنعيم ذكي للخطوط، وذاكرة مؤقتة مضبوطة بالبايت لملفات PDF دون أي تقطّع أثناء الكتابة.',
       "index.features.f3Title": "لوحة PDF الجانبية والاقتصاص المتحرك",
       "index.features.f3Body":
         "ثبّت ملف PDF مرجعياً بجانب السبورة، واقتطع أي تمرين أو شكل هندسي وانقله بحركة انسيابية (60 إطاراً/ثانية) مباشرة إلى السبورة النشطة.",
@@ -691,6 +740,7 @@
       "themes.sand": "الرمال (Sable)",
       "themes.lavender": "الخزامى (Lavande)",
 
+      "index.themeShowcase.eyebrow": "مظهر الاستوديو الحي",
       "index.themeShowcase.heading": "معاينة تفاعلية للسمات الست وأنماط السبورة",
       "index.themeShowcase.intro":
         "اضغط على أي سمة أدناه لمشاهدة لقطات حقيقية من Sersif Board V1.0.0 مع أشكال سبورات وخلفيات ورق متنوعة (مربعات، إيزومتري ثلاثي الأبعاد، مسطّر، سبورة سوداء، منقّط، ليلي).",
@@ -714,6 +764,7 @@
       "index.themeShowcase.capLavender":
         "الخزامى (Lavande Purple) + سبورة ليلية منقّطة — الدائرة المثلثية والإسقاطات الشعاعية المضيئة.",
 
+      "index.gallery.eyebrow": "لقطات من داخل القاعة الدراسية",
       "index.gallery.heading": "لقطات حقيقية من واجهة البرنامج وميزاته",
       "index.gallery.intro":
         "جميع الصور أدناه لقطات حقيقية ملتقطة مباشرة من Sersif Board V1.0.0. اضغط على أي صورة لعرضها بالحجم الكامل.",
@@ -732,11 +783,11 @@
 
       "guide.title": "دليل البدء والتثبيت | Sersif Board V1.0.0",
       "guide.description":
-        "شرح خطوة بخطوة لتثبيت Sersif Board V1.0.0 على ويندوز ولينكس وماك، وضبط التحديثات التلقائية، وصيغة .srb، واختصارات لوحة المفاتيح.",
+        "شرح خطوة بخطوة لتثبيت Sersif Board V1.0.0 على ويندوز ولينكس وماك، وضبط التحديثات التلقائية، وصيغة .srb/.srbt، واختصارات لوحة المفاتيح.",
       "guide.badge": "توثيق المستخدم · V1.0.0",
       "guide.heading": "البدء باستخدام Sersif Board",
       "guide.lead":
-        'ثبّت برنامج Sersif Board <code>V1.0.0</code> خطوة بخطوة على ويندوز أو لينكس أو ماك، واضبط التحديثات التلقائية، وتعرّف على صيغة <code>.srb</code> ولوحة PDF الجانبية.',
+        'ثبّت برنامج Sersif Board <code class="ltr-isolate">V1.0.0</code> خطوة بخطوة على ويندوز أو لينكس أو ماك، واضبط التحديثات التلقائية، وأتقن سير عمل <code class="ltr-isolate">.srb</code> و<code class="ltr-isolate">.srbt</code>.',
       "guide.s1Heading": "1. خطوات التثبيت حسب نظام التشغيل",
       "guide.winTitle": "ويندوز (مثبّت NSIS والنسخة المحمولة ZIP)",
       "guide.winOptA": "الخيار أ — مثبّت NSIS (موصى به)",
@@ -817,43 +868,42 @@
       "guide.scR5Purpose":
         "اختر من بين سمات إكليبس أو الفاتح أو المحيط أو الغابة أو الرمال أو الخزامى مع معاينة فورية.",
 
-      "build.title": "البناء من المصدر والترخيص | Sersif Board V1.0.0",
+      "build.title": "البنية التقنية والبناء والترخيص | Sersif Board V1.0.0",
       "build.description":
-        "بناء Sersif Board V1.0.0 من الشيفرة المصدرية C++20 باستخدام CMake وNinja، وتشغيل اختبارات GoogleTest، ومراجعة حقوق رضى سرسيف (2026) وتفاصيل الترخيص.",
-      "build.badge": "دليل المطورين · V1.0.0",
-      "build.heading": "البناء من الشيفرة المصدرية والترخيص",
+        "استعرض البنية التقنية لبرنامج Sersif Board V1.0.0 بلغة C++23 وGTK3، ومسار البناء عبر CMake وNinja، واختبارات GoogleTest، والترخيص الاحتكاري لرضى سرسيف (أكاديمية سرسيف، 2026).",
+      "build.badge": "البنية التقنية والحوكمة · V1.0.0",
+      "build.heading": "البنية التقنية C++23 والبناء والترخيص",
       "build.lead":
-        'كُتب Sersif Board <code>V1.0.0</code> بلغة <strong>C++20</strong> بالاعتماد على GTK3 وPoppler وQPDF وLua وPortAudio ونظام البناء CMake + Ninja.',
+        'طُوّر Sersif Board <code class="ltr-isolate">V1.0.0</code> وفق معيار <span class="ltr-isolate"><strong>C++23</strong></span> الصارم بالاعتماد على GTK3 وCairo وPoppler وQPDF وLua وPortAudio ونظام البناء CMake + Ninja.',
       "build.s1Heading": "1. البناء والتثبيت محلياً",
       "build.s1Intro":
         'قم بتهيئة المشروع وبنائه وتثبيته محلياً داخل مجلد <code>build/</code> لضمان تحميل السمات والأيقونات وملفات الترجمة <code>.mo</code> بصورة سليمة:',
-      "build.s1Cap": "أوامر البناء القياسية عبر CMake وNinja:",
+      "build.s1Cap": "أوامر البناء القياسية عبر CMake وNinja لإصدار Release (C++23):",
       "build.s2Heading": "2. تشغيل اختبارات الوحدة والتكامل",
       "build.s2Intro":
-        'فعّل حزمة GoogleTest عبر الخيار <code>-DENABLE_GTEST=ON</code> لبناء وتشغيل اختبارات الوحدة وتكامل GTK (بما في ذلك فحص التحديثات دون إنترنت، وتسلسل <code>.srb</code>، وحجم الملف التنفيذي):',
+        'فعّل حزمة GoogleTest عبر الخيار <code>-DENABLE_GTEST=ON</code> لبناء وتشغيل اختبارات الوحدة وتكامل GTK (بما في ذلك فحص التحديثات دون إنترنت، وتسلسل <code>.srb</code>، وصحة الترجمات، وميزانية حجم الملف التنفيذي):',
       "build.s2Cap": "بناء وتنفيذ اختبارات CTest:",
-      "build.s3Heading": "3. أدلة البناء حسب النظام",
+      "build.s3Heading": "3. سلاسل الأدوات والاعتماديات حسب النظام",
       "build.winTitle": "ويندوز (MSYS2 UCRT64 وNSIS)",
       "build.winBody":
-        'استخدم طرفية <strong>MSYS2 UCRT64</strong> مع حزم <code>mingw-w64-ucrt-x86_64-*</code> (GTK3 وPoppler وQPDF وLua وNinja وNSIS)، ثم نفّذ <code>./windows-setup/package.sh</code> لإنتاج <code>SersifBoard-setup.exe</code>. راجع <code>readme/WindowsBuild.md</code>.',
+        'استخدم طرفية <strong>MSYS2 UCRT64</strong> مع حزم <code>mingw-w64-ucrt-x86_64-*</code> (GTK3 وPoppler وQPDF وLua وNinja وNSIS)، ثم نفّذ <code>./windows-setup/package.sh</code> لإنتاج المثبّت عالي الدقة. راجع <code>readme/WindowsBuild.md</code>.',
       "build.linuxTitle": "توزيعات لينكس",
       "build.linuxBody":
         'ثبّت حزم التطوير لـ GTK3 وPoppler-GLib وLibQPDF وLibZip وGtkSourceView 4 وLibCurl وPortAudio وGettext عبر مدير حزم التوزيعة. راجع <code>readme/LinuxBuild.md</code>.',
       "build.macTitle": "ماك (macOS)",
       "build.macBody":
         'ابنِ الاعتماديات عبر Homebrew أو JHBuild وحزّم تطبيق <code>SersifBoard.app</code> داخل ملف <code>.dmg</code> قابل للتوزيع. راجع <code>readme/MacBuild.md</code>.',
-      "build.s4Heading": "4. حقوق التأليف والترخيص",
+      "build.s4Heading": "4. حقوق التأليف والإشراف والترخيص مغلق المصدر",
       "build.s4P1":
         '<strong>Sersif Board V1.0.0</strong> برنامج احتكاري مغلق المصدر — جميع الحقوق محفوظة © 2026 <strong>رضى سرسيف (Rida Sersif)</strong> — <strong>أكاديمية سرسيف (Sersif Académie)</strong>.',
       "build.s4P2":
-        'تُوثَّق جميع تفاصيل الترخيص الاحتكاري وحقوق التأليف والنشر في ملفات <code>LICENSE</code> و<code>AUTHORS</code> و<code>copyright.txt</code> و<code>debian/copyright</code> داخل <a href="https://github.com/ridasersif/sersifBoard">مستودع GitHub</a>.'
+        'تُوثَّق جميع شروط الترخيص الاحتكاري وسياسة الدعم وإعادة التوزيع في ملفات <code>LICENSE</code> و<code>AUTHORS</code> و<code>copyright.txt</code> و<code>debian/copyright</code>. للإصدارات الرسمية والإبلاغ عن الأعطال، استخدم <a href="https://github.com/ridasersif/sersifBoard/issues">متتبع المشكلات الرسمي لـ Sersif Board</a>.'
     }
   };
 
   /* 1. Color scheme toggle (modern-web-guidance dark-mode-toggle pattern) */
   const metaColorScheme = document.querySelector('meta[name="color-scheme"]');
   const themeBtn = document.querySelector("[data-theme-toggle]");
-  const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
 
   const getStoredScheme = () => {
     try {
@@ -991,7 +1041,7 @@
     if (!explicitQueryLang && storageWorked) {
       return;
     }
-    document.querySelectorAll('a[href]').forEach((link) => {
+    document.querySelectorAll("a[href]").forEach((link) => {
       const rawHref = link.getAttribute("href");
       if (
         !rawHref ||
@@ -1168,10 +1218,11 @@
       if (latestRes.ok && latestRes.data) {
         release = latestRes.data;
       } else {
-        // v1.0.0 is not yet published on GitHub Releases; fall back cleanly to /releases
-        document.querySelectorAll("a[data-asset-name], a[data-asset-suffix], a[data-release-page-link]").forEach((a) => {
-          a.setAttribute("href", RELEASES_BASE);
-        });
+        document
+          .querySelectorAll("a[data-asset-name], a[data-asset-suffix], a[data-release-page-link]")
+          .forEach((a) => {
+            a.setAttribute("href", RELEASES_BASE);
+          });
         return;
       }
     } else {
@@ -1325,6 +1376,7 @@
         uniqueItems.push({
           src,
           captionKey: btn.getAttribute("data-lightbox-caption-key") || "",
+          altKey: btn.querySelector("img")?.getAttribute("data-i18n-alt") || "",
           alt: btn.querySelector("img")?.getAttribute("alt") || ""
         });
       }
@@ -1337,9 +1389,10 @@
       activeIndex = (index + uniqueItems.length) % uniqueItems.length;
       const item = uniqueItems[activeIndex];
       const dict = I18N[currentLang] || I18N.en;
+      const resolvedAlt = (item.altKey && dict[item.altKey]) || item.alt || "";
       lightboxImg.setAttribute("src", item.src);
-      lightboxImg.setAttribute("alt", item.alt);
-      lightboxCaption.textContent = (item.captionKey && dict[item.captionKey]) || item.alt || "";
+      lightboxImg.setAttribute("alt", resolvedAlt);
+      lightboxCaption.textContent = (item.captionKey && dict[item.captionKey]) || resolvedAlt;
     };
 
     triggers.forEach((btn) => {

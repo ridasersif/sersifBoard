@@ -82,6 +82,31 @@ bool containsArabicUtf8(std::string_view text) {
     return false;
 }
 
+size_t countOccurrences(std::string_view haystack, std::string_view needle) {
+    if (needle.empty()) {
+        return 0;
+    }
+    size_t count = 0;
+    size_t pos = 0;
+    while ((pos = haystack.find(needle, pos)) != std::string_view::npos) {
+        ++count;
+        pos += needle.size();
+    }
+    return count;
+}
+
+bool containsCaseInsensitive(std::string_view haystack, std::string_view needleLower) {
+    return StringUtils::toLowerCase(std::string(haystack)).find(needleLower) != std::string::npos;
+}
+
+int32_t readLeInt32(const std::string& data, size_t offset) {
+    const uint32_t raw = static_cast<uint32_t>(static_cast<uint8_t>(data[offset])) |
+                         (static_cast<uint32_t>(static_cast<uint8_t>(data[offset + 1])) << 8) |
+                         (static_cast<uint32_t>(static_cast<uint8_t>(data[offset + 2])) << 16) |
+                         (static_cast<uint32_t>(static_cast<uint8_t>(data[offset + 3])) << 24);
+    return static_cast<int32_t>(raw);
+}
+
 }  // namespace
 
 TEST(SersifFeaturesRegressionTest, allSixStudioThemesAndDefaultEmojiIconTheme) {
@@ -135,9 +160,9 @@ TEST(SersifFeaturesRegressionTest, emojiIcons161PlusPresent) {
 
     EXPECT_GE(iconFileCount, 161U) << "Expected at least 161 emoji/studio icons under ui/icons/hicolor/";
 
-    for (const char* requiredIcon: {"sersif-pdf-doc.svg", "sersif-cut.svg", "sersif-pdf-open.svg",
-                                    "sersif-pdf-save.svg", "sersif-close.svg", "sersif-settings.svg",
-                                    "sersif-sidebar-projects.svg"}) {
+    for (const char* requiredIcon:
+         {"sersif-pdf-doc.svg", "sersif-cut.svg", "sersif-pdf-open.svg", "sersif-pdf-save.svg", "sersif-close.svg",
+          "sersif-settings.svg", "sersif-sidebar-projects.svg"}) {
         EXPECT_TRUE(iconNames.count(requiredIcon) > 0) << "Missing required Sersif icon: " << requiredIcon;
     }
 }
@@ -191,7 +216,8 @@ TEST(SersifFeaturesRegressionTest, arabicTranslationCatalogPresentAndValid) {
         if (fs::is_regular_file(moPath, ec)) {
             const std::string moData = readFileText(moPath);
             ASSERT_GE(moData.size(), 28U) << "Invalid .mo file: " << moPath;
-            const uint32_t magic = static_cast<uint8_t>(moData[0]) | (static_cast<uint32_t>(static_cast<uint8_t>(moData[1])) << 8) |
+            const uint32_t magic = static_cast<uint8_t>(moData[0]) |
+                                   (static_cast<uint32_t>(static_cast<uint8_t>(moData[1])) << 8) |
                                    (static_cast<uint32_t>(static_cast<uint8_t>(moData[2])) << 16) |
                                    (static_cast<uint32_t>(static_cast<uint8_t>(moData[3])) << 24);
             EXPECT_TRUE(magic == 0x950412deU || magic == 0xde120495U) << "Bad gettext .mo magic in " << moPath;
@@ -283,12 +309,8 @@ TEST(SersifFeaturesRegressionTest, multilingualPortalAndPagesWorkflowContract) {
     const fs::path docsDir = rootDir / "docs";
 
     const std::array<const char*, 6> requiredPortalFiles = {
-            "index.html",
-            "getting-started.html",
-            "building.html",
-            "assets/css/style.css",
-            "assets/js/site.js",
-            ".nojekyll",
+            "index.html",           "getting-started.html", "building.html",
+            "assets/css/style.css", "assets/js/site.js",    ".nojekyll",
     };
     for (const char* rel: requiredPortalFiles) {
         const fs::path p = docsDir / rel;
@@ -365,4 +387,98 @@ TEST(SersifFeaturesRegressionTest, windowsNsisV100Contract) {
     const fs::path icoPath = winSetupDir / "assets" / "sersifboard.ico";
     ASSERT_TRUE(fs::is_regular_file(icoPath)) << "Missing NSIS icon asset: " << icoPath;
     EXPECT_GT(fs::file_size(icoPath), 100U);
+}
+
+TEST(SersifFeaturesRegressionTest, aboutDialogShowcaseAndLinkContract) {
+    const fs::path rootDir(PROJECT_SOURCE_DIR);
+    const fs::path aboutGladePath = fs::path(GET_UI_FOLDER) / "about.glade";
+    const fs::path aboutCppPath = rootDir / "src" / "core" / "gui" / "dialog" / "AboutDialog.cpp";
+
+    ASSERT_TRUE(fs::is_regular_file(aboutGladePath)) << "Missing ui/about.glade";
+    ASSERT_TRUE(fs::is_regular_file(aboutCppPath)) << "Missing AboutDialog.cpp";
+
+    const std::string gladeText = readFileText(aboutGladePath);
+    const std::string cppText = readFileText(aboutCppPath);
+    ASSERT_FALSE(gladeText.empty());
+    ASSERT_FALSE(cppText.empty());
+
+    for (const char* forbiddenGlade:
+         {"vboxRepo", "lbRepo", "Bug Tracker & Updates", "github.com/ridasersif/sersifBoard"}) {
+        EXPECT_EQ(gladeText.find(forbiddenGlade), std::string::npos)
+                << "Unexpected forbidden token in ui/about.glade: " << forbiddenGlade;
+    }
+    EXPECT_EQ(countOccurrences(gladeText, "Rida Sersif"), 1U)
+            << "Expected 'Rida Sersif' to appear exactly once (no duplication) in ui/about.glade";
+    EXPECT_LE(countOccurrences(gladeText, "Closed Source"), 1U)
+            << "Expected no duplicated 'Closed Source' line in ui/about.glade";
+    EXPECT_NE(gladeText.find("imgCreatorAvatar"), std::string::npos) << "Missing imgCreatorAvatar in ui/about.glade";
+    EXPECT_FALSE(containsCaseInsensitive(gladeText, "xournal")) << "Forbidden Xournal reference in ui/about.glade";
+    EXPECT_FALSE(containsCaseInsensitive(gladeText, "gplv2")) << "Forbidden GPLv2 reference in ui/about.glade";
+
+    EXPECT_NE(cppText.find("https://ridasersif.github.io/sersifBoard/"), std::string::npos)
+            << "Missing official showcase URL in AboutDialog.cpp";
+    for (const char* forbiddenCpp: {"GIT_REPO", "github.com/ridasersif/sersifBoard", "taalim.sersifacademie.ma"}) {
+        EXPECT_EQ(cppText.find(forbiddenCpp), std::string::npos)
+                << "Unexpected forbidden token in AboutDialog.cpp: " << forbiddenCpp;
+    }
+    EXPECT_FALSE(containsCaseInsensitive(cppText, "xournal")) << "Forbidden Xournal reference in AboutDialog.cpp";
+    EXPECT_FALSE(containsCaseInsensitive(cppText, "gplv2")) << "Forbidden GPLv2 reference in AboutDialog.cpp";
+}
+
+TEST(SersifFeaturesRegressionTest, docsShowcaseBrandingAndAvatarContract) {
+    const fs::path docsDir = fs::path(PROJECT_SOURCE_DIR) / "docs";
+    const fs::path avatarPath = docsDir / "assets" / "img" / "rida-sersif-avatar.png";
+    ASSERT_TRUE(fs::is_regular_file(avatarPath)) << "Missing creator avatar in docs: " << avatarPath;
+    EXPECT_GT(fs::file_size(avatarPath), 1000U) << "Avatar image unexpectedly small: " << avatarPath;
+
+    const std::array<const char*, 5> docsFiles = {
+            "index.html", "getting-started.html", "building.html", "assets/css/style.css", "assets/js/site.js",
+    };
+    for (const char* rel: docsFiles) {
+        const fs::path filePath = docsDir / rel;
+        ASSERT_TRUE(fs::is_regular_file(filePath)) << "Missing docs file: " << filePath;
+        const std::string content = readFileText(filePath);
+        ASSERT_FALSE(content.empty()) << "Empty docs file: " << filePath;
+        EXPECT_FALSE(containsCaseInsensitive(content, "xournal")) << "Forbidden Xournal reference in " << rel;
+        EXPECT_FALSE(containsCaseInsensitive(content, "gplv2")) << "Forbidden GPLv2 reference in " << rel;
+        EXPECT_EQ(content.find("C++20"), std::string::npos) << "Outdated C++20 reference in " << rel;
+    }
+}
+
+TEST(SersifFeaturesRegressionTest, windowsNsisPortraitAndLinkContract) {
+    const fs::path winSetupDir = fs::path(PROJECT_SOURCE_DIR) / "windows-setup";
+    const fs::path nsiPath = winSetupDir / "sersifboard.nsi";
+    ASSERT_TRUE(fs::is_regular_file(nsiPath)) << "Missing windows-setup/sersifboard.nsi";
+
+    const std::string nsiText = readFileText(nsiPath);
+    EXPECT_NE(nsiText.find("\"URLInfoAbout\" \"https://ridasersif.github.io/sersifBoard/\""), std::string::npos)
+            << "Expected URLInfoAbout to point to https://ridasersif.github.io/sersifBoard/ in sersifboard.nsi";
+    EXPECT_EQ(nsiText.find("taalim.sersifacademie.ma"), std::string::npos)
+            << "Forbidden legacy domain in sersifboard.nsi";
+    EXPECT_FALSE(containsCaseInsensitive(nsiText, "xournal")) << "Forbidden Xournal reference in sersifboard.nsi";
+    EXPECT_FALSE(containsCaseInsensitive(nsiText, "gplv2")) << "Forbidden GPLv2 reference in sersifboard.nsi";
+
+    struct ExpectedBmp {
+        const char* name;
+        int32_t width;
+        int32_t height;
+    };
+    const std::array<ExpectedBmp, 2> expectedBmps = {{
+            {"wizard-sidebar.bmp", 328, 628},
+            {"wizard-header.bmp", 300, 114},
+    }};
+    for (const auto& exp: expectedBmps) {
+        const fs::path bmpPath = winSetupDir / "assets" / exp.name;
+        ASSERT_TRUE(fs::is_regular_file(bmpPath)) << "Missing NSIS wizard bitmap: " << bmpPath;
+        const std::string bmpData = readFileText(bmpPath);
+        ASSERT_GE(bmpData.size(), 54U) << "Invalid BMP header size: " << bmpPath;
+        EXPECT_EQ(bmpData[0], 'B') << bmpPath;
+        EXPECT_EQ(bmpData[1], 'M') << bmpPath;
+        const int32_t dibSize = readLeInt32(bmpData, 14);
+        const int32_t width = readLeInt32(bmpData, 18);
+        const int32_t height = readLeInt32(bmpData, 22);
+        EXPECT_EQ(dibSize, 40) << "Expected BMP3 40-byte DIB header in " << exp.name;
+        EXPECT_EQ(width, exp.width) << "Unexpected BMP width in " << exp.name;
+        EXPECT_EQ(height, exp.height) << "Unexpected BMP height in " << exp.name;
+    }
 }

@@ -1270,30 +1270,34 @@ msgstr "لوحة الأوامر"
 msgid "Type a command, tool, or 3D shape..."
 msgstr ""
 
-#: ../src/core/gui/dialog/AboutDialog.cpp:41
+#: ../src/core/gui/dialog/AboutDialog.cpp:52
+msgid "Closed Source"
+msgstr "مغلق المصدر"
+
+#: ../src/core/gui/dialog/AboutDialog.cpp:52
+msgid "All Rights Reserved"
+msgstr "جميع الحقوق محفوظة"
+
+#: ../src/core/gui/dialog/AboutDialog.cpp:73
 #: ../src/core/gui/sidebar/ExtensionDetailsDialog.cpp:1696
 msgid "Version"
-msgstr "إصدار"
+msgstr "الإصدار"
 
-#: ../src/core/gui/dialog/AboutDialog.cpp:44
+#: ../src/core/gui/dialog/AboutDialog.cpp:76
 msgid "Built on"
-msgstr "وقت البناء"
+msgstr "تاريخ البناء"
 
-#: ../src/core/gui/dialog/AboutDialog.cpp:47
+#: ../src/core/gui/dialog/AboutDialog.cpp:79
 msgid "GTK Version"
 msgstr "إصدار GTK"
 
-#: ../src/core/gui/dialog/AboutDialog.cpp:54
+#: ../src/core/gui/dialog/AboutDialog.cpp:86
 msgid "Git commit"
-msgstr "Git commit"
+msgstr "معرّف Git"
 
-#: ../src/core/gui/dialog/AboutDialog.cpp:61
-msgid "See the full list of contributors"
-msgstr "انظر القائمة الكاملة للمساهمين"
-
-#: ../src/core/gui/dialog/AboutDialog.cpp:63
-msgid "View License"
-msgstr "عرض الرخصة"
+#: ../src/core/gui/dialog/AboutDialog.cpp:91
+msgid "Visit Official Website"
+msgstr "زيارة الموقع الرسمي"
 
 #: ../src/core/gui/dialog/backgroundSelect/ImagesDialog.cpp:30
 msgid "Select Image"
@@ -5730,35 +5734,21 @@ msgstr ""
 "حدث خطأ أثناء فتح الملف «{1}» في أرشيف ZIP:\n"
 "{2}"
 
-#: ../ui/about.glade:94
-msgid ""
-"<span size=\"xx-large\" weight=\"bold\">Sersif Board</span>\n"
-"<i>Interactive Whiteboard Studio</i>\n"
-"<small>Developed by Rida Sersif (2026)</small>"
-msgstr ""
-"<span size=\"xx-large\" weight=\"bold\">Sersif Board</span>\n"
-"<i>استوديو السبورة التفاعلية</i>\n"
-"<small>تطوير رضا سرسيف (2026)</small>"
+#: ../ui/about.glade:118
+msgid "Interactive Whiteboard & Scientific Teaching Studio"
+msgstr "سبورة تفاعلية واستوديو للتدريس العلمي"
 
-#: ../ui/about.glade:131
-msgid "Developed by Rida Sersif (2026)"
-msgstr "تطوير رضا سرسيف (2026)"
+#: ../ui/about.glade:183
+msgid "Created by"
+msgstr "تطوير وإعداد"
 
-#: ../ui/about.glade:163
-msgid "Website"
-msgstr "موقع الوب"
+#: ../ui/about.glade:266
+msgid "Build & Environment"
+msgstr "معلومات البناء والبيئة"
 
-#: ../ui/about.glade:191
-msgid "Source Code / Bug Tracker"
-msgstr "المصدر البرمجي ومتتبع العلل"
-
-#: ../ui/about.glade:228
-msgid "With help from the community"
-msgstr "مع مساعدة من المجتمع"
-
-#: ../ui/about.glade:284
-msgid "Authors"
-msgstr "المؤلفون"
+#: ../ui/about.glade:318
+msgid "Official Website"
+msgstr "الموقع الرسمي"
 
 #: ../ui/backgroundSelection.glade:49 ../ui/deviceList.glade:94
 #: ../ui/exportSettings.glade:491 ../ui/extEdTexDialog.glade:168

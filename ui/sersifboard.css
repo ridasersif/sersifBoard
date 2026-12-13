@@ -2773,3 +2773,75 @@ switch slider {
 	min-height: 26px;
 	min-width: 30px;
 }
+
+/* =========================================================
+ * 15. ABOUT DIALOG
+ * ========================================================= */
+window#aboutDialog {
+	font-family: "Segoe UI", "Inter", system-ui, sans-serif;
+}
+
+window#aboutDialog .sersif-about-card {
+	border-radius: 10px;
+	padding: 14px 16px;
+}
+
+window#aboutDialog .sersif-about-hero {
+	padding: 14px 18px;
+}
+
+window#aboutDialog .sersif-about-creator-card {
+	padding: 16px 18px;
+	min-width: 196px;
+}
+
+window#aboutDialog .sersif-about-meta-card,
+window#aboutDialog .sersif-about-link-card {
+	padding: 13px 16px;
+}
+
+window#aboutDialog label.sersif-about-badge {
+	border-radius: 999px;
+	padding: 2px 10px;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.4px;
+}
+
+window#aboutDialog label.sersif-about-subtitle {
+	font-size: 13px;
+}
+
+window#aboutDialog label.sersif-about-kicker {
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.5px;
+}
+
+window#aboutDialog label.sersif-about-creator-name {
+	font-size: 14px;
+}
+
+window#aboutDialog label.sersif-about-license,
+window#aboutDialog label.sersif-about-url {
+	font-size: 11px;
+}
+
+window#aboutDialog label.sersif-about-meta-key,
+window#aboutDialog label.sersif-about-meta-val {
+	font-size: 13px;
+}
+
+window#aboutDialog button.sersif-about-link-btn {
+	border-radius: 8px;
+	padding: 7px 14px;
+	min-height: 32px;
+	box-shadow: none;
+	transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+window#aboutDialog button.sersif-about-close-btn {
+	border-radius: 8px;
+	padding: 6px 18px;
+	min-height: 32px;
+}

@@ -30,8 +30,8 @@
       document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     })();
   </script>
-  <title data-i18n="build.title">Building from Source &amp; Licensing | Sersif Board V1.0.0</title>
-  <meta name="description" data-i18n-content="build.description" content="Compile Sersif Board V1.0.0 from C++20 source with CMake and Ninja, run GoogleTest suites, and review Rida Sersif (2026) authorship and license details.">
+  <title data-i18n="build.title">Architecture, Building &amp; Licensing | Sersif Board V1.0.0</title>
+  <meta name="description" data-i18n-content="build.description" content="Review Sersif Board V1.0.0 C++23 &amp; GTK3 technical architecture, CMake/Ninja build workflow, GoogleTest suites, and Rida Sersif (Sersif Académie, 2026) Closed Source licensing.">
   <link rel="icon" type="image/svg+xml" href="assets/img/sersifboard-logo.svg">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/site.js" defer></script>
@@ -41,8 +41,9 @@
     <a href="#main-content" class="skip-link visually-hidden" data-i18n="common.skip">Skip to main content</a>
     <div class="container header-inner">
       <a class="site-logo" href="index.html">
-        <img src="assets/img/sersifboard-logo.svg" alt="" width="32" height="32">
+        <img src="assets/img/sersifboard-logo.svg" alt="" width="34" height="34">
         <span>Sersif Board</span>
+        <span class="logo-version ltr-isolate">V1.0.0</span>
       </a>
 
       <div class="header-controls">
@@ -65,7 +66,7 @@
           <ul id="site-menu" class="site-menu" popover="auto">
             <li><a href="index.html" data-i18n="nav.overview">Overview</a></li>
             <li><a href="getting-started.html" data-i18n="nav.gettingStarted">Getting Started</a></li>
-            <li><a href="building.html" aria-current="page" data-i18n="nav.building">Building &amp; License</a></li>
+            <li><a href="building.html" aria-current="page" data-i18n="nav.building">Architecture &amp; License</a></li>
             <li><a href="https://github.com/ridasersif/sersifBoard/releases/tag/v1.0.0" data-release-page-link data-i18n="nav.releases">Releases</a></li>
           </ul>
         </nav>
@@ -92,20 +93,24 @@
   </header>
 
   <main id="main-content" tabindex="-1">
+    <section class="subpage-hero">
+      <div class="container">
+        <span class="badge" data-i18n="build.badge">Technical Architecture &amp; Governance · V1.0.0</span>
+        <h1 data-i18n="build.heading">C++23 Architecture, Build &amp; Licensing</h1>
+        <p class="lead mb-0" data-i18n-html="build.lead">
+          Sersif Board <code class="ltr-isolate">V1.0.0</code> is engineered in strict <span class="ltr-isolate"><strong>C++23</strong></span> using GTK3, Cairo, Poppler, QPDF, Lua, PortAudio, and CMake + Ninja.
+        </p>
+      </div>
+    </section>
+
     <section class="section">
       <div class="container">
-        <span class="badge" data-i18n="build.badge">Developer Guide · V1.0.0</span>
-        <h1 data-i18n="build.heading">Building from Source &amp; Licensing</h1>
-        <p class="lead" data-i18n-html="build.lead">
-          Sersif Board <code>V1.0.0</code> is written in <strong>C++20</strong> using GTK3, Poppler, QPDF, Lua, PortAudio, and CMake + Ninja.
-        </p>
-
         <h2 data-i18n="build.s1Heading">1. Build &amp; Install Locally</h2>
         <p data-i18n-html="build.s1Intro">
-          Configure, build, and install into a local directory inside <code>build/</code> so themes, icons, and <code>.mo</code> translation catalogs resolve properly:
+          Configure, build, and install into a local directory inside <code>build/</code> so studio themes, icons, and <code>.mo</code> translation catalogs resolve properly:
         </p>
         <figure>
-          <figcaption id="cmake-build-caption" data-i18n="build.s1Cap">Standard CMake and Ninja build commands:</figcaption>
+          <figcaption id="cmake-build-caption" data-i18n="build.s1Cap">Standard CMake and Ninja Release build commands (C++23):</figcaption>
           <pre role="region" aria-labelledby="cmake-build-caption" tabindex="0"><code>git clone https://github.com/ridasersif/sersifBoard.git sersif-board
 cd sersif-board
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=build/install
@@ -116,7 +121,7 @@ cmake --build build --target install
 
         <h2 data-i18n="build.s2Heading">2. Running Unit &amp; Integration Tests</h2>
         <p data-i18n-html="build.s2Intro">
-          Enable GoogleTest with <code>-DENABLE_GTEST=ON</code> to compile and run the unit and GTK integration test suites (including offline update-check, <code>.srb</code> serialization, and binary size checks):
+          Enable GoogleTest with <code>-DENABLE_GTEST=ON</code> to compile and run the unit and GTK integration test suites (including offline update-check, <code>.srb</code> serialization, translation validity, and binary size budget checks):
         </p>
         <figure>
           <figcaption id="ctest-caption" data-i18n="build.s2Cap">Building and executing CTest:</figcaption>
@@ -125,12 +130,12 @@ cmake --build build-test --target test-units test-gtk-integration
 ctest --test-dir build-test --output-on-failure</code></pre>
         </figure>
 
-        <h2 data-i18n="build.s3Heading">3. Platform-Specific Guides</h2>
+        <h2 data-i18n="build.s3Heading">3. Platform Toolchains &amp; Dependencies</h2>
         <div class="grid-cards">
           <article class="card">
             <h3 data-i18n="build.winTitle">Windows (MSYS2 UCRT64 &amp; NSIS)</h3>
             <p data-i18n-html="build.winBody">
-              Use the <strong>MSYS2 UCRT64</strong> shell with <code>mingw-w64-ucrt-x86_64-*</code> GTK3, Poppler, QPDF, Lua, Ninja, and NSIS packages, then run <code>./windows-setup/package.sh</code> to produce <code>SersifBoard-setup.exe</code>. See <code>readme/WindowsBuild.md</code>.
+              Use the <strong>MSYS2 UCRT64</strong> shell with <code>mingw-w64-ucrt-x86_64-*</code> GTK3, Poppler, QPDF, Lua, Ninja, and NSIS packages, then run <code>./windows-setup/package.sh</code> to produce the high-DPI installer. See <code>readme/WindowsBuild.md</code>.
             </p>
           </article>
 
@@ -149,28 +154,57 @@ ctest --test-dir build-test --output-on-failure</code></pre>
           </article>
         </div>
 
-        <h2 data-i18n="build.s4Heading">4. Authorship &amp; License</h2>
-        <div class="card">
-          <p data-i18n-html="build.s4P1">
-            <strong>Sersif Board V1.0.0</strong> is proprietary, closed-source software — Copyright © 2026 <strong>Rida Sersif</strong> (<strong>Sersif Académie</strong>), All Rights Reserved.
-          </p>
-          <p data-i18n-html="build.s4P2">
-            Full proprietary license, authorship, and copyright notices are documented in <code>LICENSE</code>, <code>AUTHORS</code>, <code>copyright.txt</code>, and <code>debian/copyright</code> in the <a href="https://github.com/ridasersif/sersifBoard">GitHub repository</a>.
-          </p>
-        </div>
+        <h2 id="authorship" data-i18n="build.s4Heading">4. Authorship, Stewardship &amp; Closed Source License</h2>
+        <article class="creator-spotlight">
+          <div class="creator-avatar-frame">
+            <img
+              class="creator-avatar"
+              src="assets/img/rida-sersif-avatar.png"
+              alt="Portrait of Rida Sersif"
+              data-i18n-alt="creator.avatarAlt"
+              width="140"
+              height="140"
+              loading="lazy"
+            >
+          </div>
+          <div>
+            <div class="creator-meta">
+              <span class="creator-role-pill" data-i18n="creator.rolePill">Creator &amp; Lead Architect</span>
+              <span class="creator-license-pill" data-i18n="creator.licensePill">Closed Source · All Rights Reserved</span>
+            </div>
+            <p class="creator-org mb-0" data-i18n="build.creatorOrg">Rida Sersif · Sersif Académie · 2026</p>
+            <p class="mt-0" data-i18n-html="build.s4P1">
+              <strong>Sersif Board V1.0.0</strong> is proprietary, closed-source software — Copyright © 2026 <strong>Rida Sersif</strong> (<strong>Sersif Académie</strong>), All Rights Reserved.
+            </p>
+            <p class="mb-0" data-i18n-html="build.s4P2">
+              Full proprietary license, redistribution terms, and support policy are documented in <code>LICENSE</code>, <code>AUTHORS</code>, <code>copyright.txt</code>, and <code>debian/copyright</code>. For official releases and issue reporting, use the <a href="https://github.com/ridasersif/sersifBoard/issues">Sersif Board Issue Tracker</a>.
+            </p>
+          </div>
+        </article>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-grid">
-      <div>
-        <p class="mt-0" data-i18n-html="footer.copyright">
-          <strong>Sersif Board V1.0.0</strong> — Copyright © 2026 <strong>Rida Sersif</strong> (Sersif Académie). All Rights Reserved.
-        </p>
-        <p class="mt-0" data-i18n-html="footer.license">
-          Proprietary &amp; Closed-Source software — see <code>LICENSE</code>, <code>AUTHORS</code>, and <code>copyright.txt</code>.
-        </p>
+      <div class="footer-brand">
+        <img
+          class="footer-brand-avatar"
+          src="assets/img/rida-sersif-avatar.png"
+          alt="Rida Sersif"
+          data-i18n-alt="creator.avatarAlt"
+          width="44"
+          height="44"
+          loading="lazy"
+        >
+        <div>
+          <p class="mt-0 mb-0" data-i18n-html="footer.copyright">
+            <strong>Sersif Board V1.0.0</strong> — Copyright © 2026 <strong>Rida Sersif</strong> (Sersif Académie). All Rights Reserved.
+          </p>
+          <p class="mt-0 mb-0" data-i18n-html="footer.license">
+            Proprietary &amp; Closed-Source software — see <code>LICENSE</code>, <code>AUTHORS</code>, and <code>copyright.txt</code>.
+          </p>
+        </div>
       </div>
       <ul class="footer-links">
         <li><a href="index.html" data-i18n="nav.overview">Overview</a></li>

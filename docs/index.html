@@ -31,7 +31,7 @@
     })();
   </script>
   <title data-i18n="index.title">Sersif Board V1.0.0 — Interactive Whiteboard &amp; Scientific Teaching Studio</title>
-  <meta name="description" data-i18n-content="index.description" content="Sersif Board V1.0.0 is a fast, modern, cross-platform interactive whiteboard, scientific teaching studio, and PDF annotation suite developed by Rida Sersif (2026).">
+  <meta name="description" data-i18n-content="index.description" content="Sersif Board V1.0.0 is a native C++23 and GTK3 interactive whiteboard, scientific teaching studio, and PDF annotation suite created by Rida Sersif (Sersif Académie, 2026).">
   <link rel="icon" type="image/svg+xml" href="assets/img/sersifboard-logo.svg">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/site.js" defer></script>
@@ -41,8 +41,9 @@
     <a href="#main-content" class="skip-link visually-hidden" data-i18n="common.skip">Skip to main content</a>
     <div class="container header-inner">
       <a class="site-logo" href="index.html">
-        <img src="assets/img/sersifboard-logo.svg" alt="" width="32" height="32">
+        <img src="assets/img/sersifboard-logo.svg" alt="" width="34" height="34">
         <span>Sersif Board</span>
+        <span class="logo-version ltr-isolate">V1.0.0</span>
       </a>
 
       <div class="header-controls">
@@ -67,7 +68,7 @@
             <li><a href="#downloads" data-i18n="nav.downloads">Downloads</a></li>
             <li><a href="#gallery" data-i18n="nav.screenshots">Screenshots</a></li>
             <li><a href="getting-started.html" data-i18n="nav.gettingStarted">Getting Started</a></li>
-            <li><a href="building.html" data-i18n="nav.building">Building &amp; License</a></li>
+            <li><a href="building.html" data-i18n="nav.building">Architecture &amp; License</a></li>
             <li><a href="https://github.com/ridasersif/sersifBoard/releases/tag/v1.0.0" data-release-page-link data-i18n="nav.releases">Releases</a></li>
           </ul>
         </nav>
@@ -100,16 +101,25 @@
           <span class="badge" data-i18n="index.hero.badge">Version V1.0.0 · Windows · macOS · Linux</span>
           <h1 data-i18n="index.hero.heading">Interactive Whiteboard &amp; Scientific Teaching Studio</h1>
           <p class="lead" data-i18n-html="index.hero.lead">
-            Engineered in C++20 and GTK3 for Windows, macOS, and Linux, <strong>Sersif Board</strong> delivers zero-lag stylus ink, a split PDF dock with animated crop transfer, native <code>.srb</code> boards, and six live studio themes crafted for live lectures.
+            Engineered natively in <span class="ltr-isolate"><strong>C++23</strong></span> and <span class="ltr-isolate"><strong>GTK3</strong></span> for Windows, macOS, and Linux, <strong>Sersif Board</strong> delivers zero-lag stylus ink, a split PDF dock with animated crop transfer, native <code>.srb</code> boards, and six live studio themes crafted for live lectures.
           </p>
           <div class="cta-row">
             <a class="btn btn-primary" href="#downloads" data-i18n="index.hero.ctaDownload">Download V1.0.0</a>
             <a class="btn btn-secondary" href="https://github.com/ridasersif/sersifBoard/releases/tag/v1.0.0" data-release-page-link data-i18n="index.hero.ctaReleases">GitHub Releases (v1.0.0)</a>
             <a class="btn btn-secondary" href="getting-started.html" data-i18n="index.hero.ctaGuide">Getting Started Guide</a>
           </div>
-          <p class="muted" data-i18n-html="index.hero.credit">
-            Created and developed by <strong>Rida Sersif</strong> (2026).
-          </p>
+          <a class="hero-author-pill" href="#creator-spotlight">
+            <img
+              src="assets/img/rida-sersif-avatar.png"
+              alt="Portrait of Rida Sersif"
+              data-i18n-alt="creator.avatarAlt"
+              width="32"
+              height="32"
+            >
+            <span data-i18n-html="index.hero.credit">
+              Created by <strong>Rida Sersif</strong> · Sersif Académie · 2026
+            </span>
+          </a>
         </div>
 
         <figure class="hero-shot">
@@ -135,14 +145,14 @@
       </div>
 
       <div class="container">
-        <ul class="stats-strip" aria-label="Key technical highlights">
+        <ul class="stats-strip" aria-label="Key technical highlights" data-i18n-aria="index.stats.ariaLabel">
           <li class="stat-card">
             <span class="stat-value ltr-isolate">&lt; 0.04 ms</span>
             <span class="stat-label" data-i18n="index.stats.ink">Zero-Lag Ink Hot Path</span>
           </li>
           <li class="stat-card">
-            <span class="stat-value ltr-isolate">4.7 MB</span>
-            <span class="stat-label" data-i18n="index.stats.binary">Stripped Native C++20 Binary</span>
+            <span class="stat-value ltr-isolate">&lt; 6.5 MB</span>
+            <span class="stat-label" data-i18n="index.stats.binary">Stripped Native C++23 Binary</span>
           </li>
           <li class="stat-card">
             <span class="stat-value ltr-isolate">6</span>
@@ -156,17 +166,53 @@
       </div>
     </section>
 
+    <section class="section" id="creator-spotlight">
+      <div class="container">
+        <article class="creator-spotlight">
+          <div class="creator-avatar-frame">
+            <img
+              class="creator-avatar"
+              src="assets/img/rida-sersif-avatar.png"
+              alt="Portrait of Rida Sersif, creator of Sersif Board"
+              data-i18n-alt="creator.avatarAlt"
+              width="140"
+              height="140"
+              loading="lazy"
+            >
+          </div>
+          <div>
+            <div class="creator-meta">
+              <span class="creator-role-pill" data-i18n="creator.rolePill">Creator &amp; Lead Architect</span>
+              <span class="creator-license-pill" data-i18n="creator.licensePill">Closed Source · All Rights Reserved</span>
+            </div>
+            <h2 data-i18n="creator.name">Rida Sersif</h2>
+            <p class="creator-org" data-i18n="creator.org">Sersif Académie · 2026</p>
+            <p class="creator-bio" data-i18n-html="creator.bio">
+              <strong>Sersif Board V1.0.0</strong> is designed and stewarded by <strong>Rida Sersif</strong> under <strong>Sersif Académie</strong> to give educators, researchers, and students a razor-sharp native C++23 whiteboard studio—combining zero-latency handwriting, split textbook PDF workflows, and first-class Arabic (RTL), French, English, and Spanish classroom ergonomics.
+            </p>
+            <div class="creator-actions">
+              <a class="btn btn-primary btn-sm" href="#downloads" data-i18n="creator.ctaDownload">Get V1.0.0</a>
+              <a class="btn btn-secondary btn-sm" href="building.html#authorship" data-i18n="creator.ctaLicense">Authorship &amp; License</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <section class="section section-alt" id="downloads">
       <div class="container">
-        <h2 data-i18n="index.downloads.heading">Cross-Platform V1.0.0 Downloads</h2>
-        <p data-i18n-html="index.downloads.intro">
-          Automated GitHub Actions workflows build and publish native packages on <a href="https://github.com/ridasersif/sersifBoard/releases/tag/v1.0.0" data-release-page-link>GitHub Releases</a> for Windows, macOS, and Linux.
-        </p>
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="index.downloads.eyebrow">Native Distribution</span>
+          <h2 data-i18n="index.downloads.heading">Cross-Platform V1.0.0 Downloads</h2>
+          <p data-i18n-html="index.downloads.intro">
+            Automated GitHub Actions workflows build and publish native packages on <a href="https://github.com/ridasersif/sersifBoard/releases/tag/v1.0.0" data-release-page-link>GitHub Releases</a> for Windows, macOS, and Linux.
+          </p>
+        </div>
 
         <div class="release-bar" id="release-bar">
           <div>
             <span class="release-status-pill" id="release-status-pill" data-i18n="index.releaseBar.pill">Release V1.0.0 · Tag v1.0.0</span>
-            <p class="mt-0 muted" id="release-status-text" data-i18n-html="index.releaseBar.text">
+            <p class="mt-0 mb-0 muted" id="release-status-text" data-i18n-html="index.releaseBar.text">
               Official builds are published on <a href="https://github.com/ridasersif/sersifBoard/releases/tag/v1.0.0">GitHub Releases (<code>v1.0.0</code>)</a> and <a href="https://github.com/ridasersif/sersifBoard/releases/latest">Latest Release</a>.
             </p>
           </div>
@@ -193,7 +239,7 @@
               <li class="asset-item">
                 <div class="asset-item-top">
                   <span class="asset-label" data-i18n="index.downloads.winX64Setup">Windows x64 — NSIS Setup</span>
-                  <span class="asset-size" data-asset-size="sersif-board-1.0.0-windows-setup-AMD64.exe"></span>
+                  <span class="asset-size ltr-isolate" data-asset-size="sersif-board-1.0.0-windows-setup-AMD64.exe"></span>
                 </div>
                 <code class="asset-file">sersif-board-1.0.0-windows-setup-AMD64.exe</code>
                 <div class="asset-actions">
@@ -203,7 +249,7 @@
               <li class="asset-item">
                 <div class="asset-item-top">
                   <span class="asset-label" data-i18n="index.downloads.winX64Portable">Windows x64 — Portable ZIP</span>
-                  <span class="asset-size" data-asset-size="sersif-board-1.0.0-windows-portable-AMD64.zip"></span>
+                  <span class="asset-size ltr-isolate" data-asset-size="sersif-board-1.0.0-windows-portable-AMD64.zip"></span>
                 </div>
                 <code class="asset-file">sersif-board-1.0.0-windows-portable-AMD64.zip</code>
                 <div class="asset-actions">
@@ -213,7 +259,7 @@
               <li class="asset-item">
                 <div class="asset-item-top">
                   <span class="asset-label" data-i18n="index.downloads.winArmSetup">Windows ARM64 — NSIS Setup</span>
-                  <span class="asset-size" data-asset-size="sersif-board-1.0.0-windows-setup-ARM64.exe"></span>
+                  <span class="asset-size ltr-isolate" data-asset-size="sersif-board-1.0.0-windows-setup-ARM64.exe"></span>
                 </div>
                 <code class="asset-file">sersif-board-1.0.0-windows-setup-ARM64.exe</code>
                 <div class="asset-actions">
@@ -223,7 +269,7 @@
               <li class="asset-item">
                 <div class="asset-item-top">
                   <span class="asset-label" data-i18n="index.downloads.winArmPortable">Windows ARM64 — Portable ZIP</span>
-                  <span class="asset-size" data-asset-size="sersif-board-1.0.0-windows-portable-ARM64.zip"></span>
+                  <span class="asset-size ltr-isolate" data-asset-size="sersif-board-1.0.0-windows-portable-ARM64.zip"></span>
                 </div>
                 <code class="asset-file">sersif-board-1.0.0-windows-portable-ARM64.zip</code>
                 <div class="asset-actions">
@@ -253,7 +299,7 @@
               <li class="asset-item">
                 <div class="asset-item-top">
                   <span class="asset-label" data-i18n="index.downloads.macArm">macOS Apple Silicon (M1–M4)</span>
-                  <span class="asset-size" data-asset-size="sersif-board-1.0.0-macOS-ARM64.dmg"></span>
+                  <span class="asset-size ltr-isolate" data-asset-size="sersif-board-1.0.0-macOS-ARM64.dmg"></span>
                 </div>
                 <code class="asset-file">sersif-board-1.0.0-macOS-ARM64.dmg</code>
                 <div class="asset-actions">
@@ -263,7 +309,7 @@
               <li class="asset-item">
                 <div class="asset-item-top">
                   <span class="asset-label" data-i18n="index.downloads.macX64">macOS Intel (x64)</span>
-                  <span class="asset-size" data-asset-size="sersif-board-1.0.0-macOS-X64.dmg"></span>
+                  <span class="asset-size ltr-isolate" data-asset-size="sersif-board-1.0.0-macOS-X64.dmg"></span>
                 </div>
                 <code class="asset-file">sersif-board-1.0.0-macOS-X64.dmg</code>
                 <div class="asset-actions">
@@ -295,7 +341,7 @@
               <li class="asset-item">
                 <div class="asset-item-top">
                   <span class="asset-label" data-i18n="index.downloads.linuxAppX64">Linux x86_64 — AppImage</span>
-                  <span class="asset-size" data-asset-size="sersif-board-1.0.0-x86_64.AppImage"></span>
+                  <span class="asset-size ltr-isolate" data-asset-size="sersif-board-1.0.0-x86_64.AppImage"></span>
                 </div>
                 <code class="asset-file">sersif-board-1.0.0-x86_64.AppImage</code>
                 <div class="asset-actions">
@@ -305,7 +351,7 @@
               <li class="asset-item">
                 <div class="asset-item-top">
                   <span class="asset-label" data-i18n="index.downloads.linuxAppArm">Linux ARM64 — AppImage</span>
-                  <span class="asset-size" data-asset-size="sersif-board-1.0.0-aarch64.AppImage"></span>
+                  <span class="asset-size ltr-isolate" data-asset-size="sersif-board-1.0.0-aarch64.AppImage"></span>
                 </div>
                 <code class="asset-file">sersif-board-1.0.0-aarch64.AppImage</code>
                 <div class="asset-actions">
@@ -315,7 +361,7 @@
               <li class="asset-item">
                 <div class="asset-item-top">
                   <span class="asset-label" data-i18n="index.downloads.linuxDeb">Debian / Ubuntu — .deb Package</span>
-                  <span class="asset-size" data-asset-suffix=".deb"></span>
+                  <span class="asset-size ltr-isolate" data-asset-suffix=".deb"></span>
                 </div>
                 <code class="asset-file">sersif-board-1.0.0-*.deb</code>
                 <div class="asset-actions">
@@ -325,7 +371,7 @@
               <li class="asset-item">
                 <div class="asset-item-top">
                   <span class="asset-label" data-i18n="index.downloads.linuxRpm">Fedora — .rpm Package</span>
-                  <span class="asset-size" data-asset-suffix=".rpm"></span>
+                  <span class="asset-size ltr-isolate" data-asset-suffix=".rpm"></span>
                 </div>
                 <code class="asset-file">sersif-board-1.0.0-*.rpm</code>
                 <div class="asset-actions">
@@ -341,10 +387,13 @@
 
     <section class="section" id="studio-themes">
       <div class="container">
-        <h2 data-i18n="index.themeShowcase.heading">Interactive 6-Theme Studio Preview</h2>
-        <p data-i18n="index.themeShowcase.intro">
-          Click any theme below to inspect real screenshots of Sersif Board V1.0.0 styled across headerbars, toolbars, sidebars, and the drawing canvas.
-        </p>
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="index.themeShowcase.eyebrow">Live Studio Appearance</span>
+          <h2 data-i18n="index.themeShowcase.heading">Interactive 6-Theme Studio Preview</h2>
+          <p data-i18n="index.themeShowcase.intro">
+            Click any theme below to inspect real screenshots of Sersif Board V1.0.0 styled across headerbars, toolbars, sidebars, and the drawing canvas.
+          </p>
+        </div>
 
         <div class="studio-tabs" data-theme-tabs>
           <div class="studio-tablist" role="tablist" aria-label="Sersif Board studio themes" data-i18n-aria="index.themeShowcase.tablistAria">
@@ -441,13 +490,22 @@
 
     <section class="section section-alt" id="features">
       <div class="container">
-        <h2 data-i18n="index.features.heading">Studio Capabilities</h2>
-        <p data-i18n="index.features.intro">
-          Designed for teachers, researchers, and students who need instant handwriting, mathematical tools, and seamless PDF workflows without sluggish web wrappers.
-        </p>
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="index.features.eyebrow">Core Engineering</span>
+          <h2 data-i18n="index.features.heading">Studio Capabilities</h2>
+          <p data-i18n="index.features.intro">
+            Designed for teachers, researchers, and students who need instant handwriting, mathematical tools, and seamless PDF workflows without sluggish web wrappers.
+          </p>
+        </div>
 
         <div class="grid-cards">
           <article class="card">
+            <span class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+              </svg>
+            </span>
             <h3 data-i18n-html="index.features.f1Title">Native <code>.srb</code> Document Format</h3>
             <p data-i18n-html="index.features.f1Body">
               Compact gzipped XML format (<code>&lt;sersifboard&gt;</code>, MIME <code>application/x-srb</code>) with companion <code>.srb.bg.pdf</code> backgrounds, standalone <code>.srbt</code> templates, and smart autosave.
@@ -455,13 +513,24 @@
           </article>
 
           <article class="card">
+            <span class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+            </span>
             <h3 data-i18n="index.features.f2Title">Zero-Lag Ink &amp; Memory Budgets</h3>
-            <p data-i18n="index.features.f2Body">
-              Optimized C++20/Cairo hot path (&lt;0.04 ms per stylus event), smart stroke smoothing, byte-bounded LRU PDF caching, and zero main-thread stalls while writing.
+            <p data-i18n-html="index.features.f2Body">
+              Optimized <span class="ltr-isolate">C++23</span> / Cairo hot path (&lt;0.04 ms per stylus event), smart stroke smoothing, byte-bounded LRU PDF caching, and zero main-thread stalls while writing.
             </p>
           </article>
 
           <article class="card">
+            <span class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                <line x1="12" y1="3" x2="12" y2="21"></line>
+              </svg>
+            </span>
             <h3 data-i18n="index.features.f3Title">Split PDF Dock &amp; Animated Crop Transfer</h3>
             <p data-i18n="index.features.f3Body">
               Dock reference PDFs side-by-side next to your board, crop any exercise or diagram region, and send it smoothly onto the active canvas with a fluid 60 fps transfer animation.
@@ -469,6 +538,13 @@
           </article>
 
           <article class="card">
+            <span class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                <path d="M2 17l10 5 10-5"></path>
+                <path d="M2 12l10 5 10-5"></path>
+              </svg>
+            </span>
             <h3 data-i18n="index.features.f4Title">Smart Shapes, LaTeX &amp; Lua Plugins</h3>
             <p data-i18n="index.features.f4Body">
               Automatic stroke recognizer, geometric shapes and coordinate axes, built-in LaTeX formula editor, multi-layer canvas, Explorer project tabs, and extensible Lua scripting.
@@ -476,6 +552,13 @@
           </article>
 
           <article class="card">
+            <span class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+            </span>
             <h3 data-i18n="index.features.f5Title">Automatic Update Checks</h3>
             <p data-i18n-html="index.features.f5Body">
               Optional startup background checks and on-demand manual checks via <strong>Help → Check for Updates...</strong> notify you with a direct link whenever a new GitHub Release is published.
@@ -483,6 +566,13 @@
           </article>
 
           <article class="card">
+            <span class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+            </span>
             <h3 data-i18n="index.features.f6Title">Emoji Studio Icons &amp; 100% Localization</h3>
             <p data-i18n-html="index.features.f6Body">
               Crisp full-color emoji-style studio icons alongside complete 100% UI translations in <strong>العربية</strong> (<code>ar</code> RTL), <strong>Français</strong> (<code>fr</code>), <strong>English</strong> (<code>en</code>/<code>en_GB</code>), and <strong>Español</strong> (<code>es</code>).
@@ -494,10 +584,13 @@
 
     <section class="section" id="gallery">
       <div class="container">
-        <h2 data-i18n="index.gallery.heading">Real Interface &amp; Feature Screenshots</h2>
-        <p data-i18n="index.gallery.intro">
-          Every preview below is captured directly from Sersif Board V1.0.0. Click any screenshot to open the full-resolution viewer.
-        </p>
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="index.gallery.eyebrow">Real Classroom Previews</span>
+          <h2 data-i18n="index.gallery.heading">Real Interface &amp; Feature Screenshots</h2>
+          <p data-i18n="index.gallery.intro">
+            Every preview below is captured directly from Sersif Board V1.0.0. Click any screenshot to open the full-resolution viewer.
+          </p>
+        </div>
 
         <div class="grid-gallery">
           <figure class="gallery-figure">
@@ -595,16 +688,19 @@
 
     <section class="section section-alt" id="v1-highlights">
       <div class="container">
-        <h2 data-i18n="index.highlights.heading">What’s New in V1.0.0</h2>
-        <p data-i18n="index.highlights.intro">
-          Sersif Board V1.0.0 establishes the stable 1.0.0 release baseline with modernized installers, full multilingual support, and studio-grade whiteboard tools.
-        </p>
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="index.highlights.eyebrow">Release V1.0.0</span>
+          <h2 data-i18n="index.highlights.heading">What’s New in V1.0.0</h2>
+          <p data-i18n="index.highlights.intro">
+            Sersif Board V1.0.0 establishes the stable 1.0.0 release baseline with modernized installers, full multilingual support, and studio-grade whiteboard tools.
+          </p>
+        </div>
 
         <div class="grid-cards">
           <article class="card">
             <h3 data-i18n="index.highlights.c1Title">Clean V1.0.0 Release Baseline</h3>
             <p data-i18n-html="index.highlights.c1Body">
-              Unified semantic version <code>1.0.0</code> across CMake, desktop metadata, macOS bundle, Linux packages, and Windows file properties, authored by <strong>Rida Sersif (2026)</strong>.
+              Unified semantic version <code>1.0.0</code> across CMake, desktop metadata, macOS bundle, Linux packages, and Windows file properties, attributed to <strong>Rida Sersif (2026)</strong>.
             </p>
           </article>
 
@@ -645,17 +741,28 @@
 
   <footer class="site-footer">
     <div class="container footer-grid">
-      <div>
-        <p class="mt-0" data-i18n-html="footer.copyright">
-          <strong>Sersif Board V1.0.0</strong> — Copyright © 2026 <strong>Rida Sersif</strong> (Sersif Académie). All Rights Reserved.
-        </p>
-        <p class="mt-0" data-i18n-html="footer.license">
-          Proprietary &amp; Closed-Source software — see <code>LICENSE</code>, <code>AUTHORS</code>, and <code>copyright.txt</code>.
-        </p>
+      <div class="footer-brand">
+        <img
+          class="footer-brand-avatar"
+          src="assets/img/rida-sersif-avatar.png"
+          alt="Rida Sersif"
+          data-i18n-alt="creator.avatarAlt"
+          width="44"
+          height="44"
+          loading="lazy"
+        >
+        <div>
+          <p class="mt-0 mb-0" data-i18n-html="footer.copyright">
+            <strong>Sersif Board V1.0.0</strong> — Copyright © 2026 <strong>Rida Sersif</strong> (Sersif Académie). All Rights Reserved.
+          </p>
+          <p class="mt-0 mb-0" data-i18n-html="footer.license">
+            Proprietary &amp; Closed-Source software — see <code>LICENSE</code>, <code>AUTHORS</code>, and <code>copyright.txt</code>.
+          </p>
+        </div>
       </div>
       <ul class="footer-links">
         <li><a href="getting-started.html" data-i18n="nav.gettingStarted">Getting Started</a></li>
-        <li><a href="building.html" data-i18n="nav.building">Building &amp; License</a></li>
+        <li><a href="building.html" data-i18n="nav.building">Architecture &amp; License</a></li>
         <li><a href="https://github.com/ridasersif/sersifBoard" data-i18n="footer.repo">GitHub Repository</a></li>
         <li><a href="https://github.com/ridasersif/sersifBoard/issues" data-i18n="footer.issues">Report Issue</a></li>
       </ul>

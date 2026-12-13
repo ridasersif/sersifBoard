@@ -1321,30 +1321,34 @@ msgstr ""
 msgid "Type a command, tool, or 3D shape..."
 msgstr ""
 
-#: ../src/core/gui/dialog/AboutDialog.cpp:41
+#: ../src/core/gui/dialog/AboutDialog.cpp:52
+msgid "Closed Source"
+msgstr "Código cerrado"
+
+#: ../src/core/gui/dialog/AboutDialog.cpp:52
+msgid "All Rights Reserved"
+msgstr "Todos los derechos reservados"
+
+#: ../src/core/gui/dialog/AboutDialog.cpp:73
 #: ../src/core/gui/sidebar/ExtensionDetailsDialog.cpp:1696
 msgid "Version"
 msgstr "Versión"
 
-#: ../src/core/gui/dialog/AboutDialog.cpp:44
+#: ../src/core/gui/dialog/AboutDialog.cpp:76
 msgid "Built on"
 msgstr "Compilado el"
 
-#: ../src/core/gui/dialog/AboutDialog.cpp:47
+#: ../src/core/gui/dialog/AboutDialog.cpp:79
 msgid "GTK Version"
 msgstr "Versión GTK"
 
-#: ../src/core/gui/dialog/AboutDialog.cpp:54
+#: ../src/core/gui/dialog/AboutDialog.cpp:86
 msgid "Git commit"
-msgstr "Consigna de Git"
+msgstr "Commit de Git"
 
-#: ../src/core/gui/dialog/AboutDialog.cpp:61
-msgid "See the full list of contributors"
-msgstr "Ver la lista completa de contribuidores"
-
-#: ../src/core/gui/dialog/AboutDialog.cpp:63
-msgid "View License"
-msgstr "Ver la licencia"
+#: ../src/core/gui/dialog/AboutDialog.cpp:91
+msgid "Visit Official Website"
+msgstr "Visitar el sitio web oficial"
 
 #: ../src/core/gui/dialog/backgroundSelect/ImagesDialog.cpp:30
 msgid "Select Image"
@@ -5836,35 +5840,21 @@ msgstr ""
 "Error al abrir el archivo «{1}» en el archivo zip:\n"
 "{2}"
 
-#: ../ui/about.glade:94
-msgid ""
-"<span size=\"xx-large\" weight=\"bold\">Sersif Board</span>\n"
-"<i>Interactive Whiteboard Studio</i>\n"
-"<small>Developed by Rida Sersif (2026)</small>"
-msgstr ""
-"<span size=\"xx-large\" weight=\"bold\">Sersif Board</span>\n"
-"<i>Estudio de pizarra blanca interactiva</i>\n"
-"<small>Desarrollado por Rida Sersif (2026)</small>"
+#: ../ui/about.glade:118
+msgid "Interactive Whiteboard & Scientific Teaching Studio"
+msgstr "Pizarra blanca interactiva y estudio de enseñanza científica"
 
-#: ../ui/about.glade:131
-msgid "Developed by Rida Sersif (2026)"
-msgstr "Desarrollado por Rida Sersif (2026)"
+#: ../ui/about.glade:183
+msgid "Created by"
+msgstr "Creado por"
 
-#: ../ui/about.glade:163
-msgid "Website"
-msgstr "Sitio web"
+#: ../ui/about.glade:266
+msgid "Build & Environment"
+msgstr "Compilación y entorno"
 
-#: ../ui/about.glade:191
-msgid "Source Code / Bug Tracker"
-msgstr "Código fuente / Registro de errores"
-
-#: ../ui/about.glade:228
-msgid "With help from the community"
-msgstr "Con ayuda de la comunidad"
-
-#: ../ui/about.glade:284
-msgid "Authors"
-msgstr "Autores"
+#: ../ui/about.glade:318
+msgid "Official Website"
+msgstr "Sitio web oficial"
 
 #: ../ui/backgroundSelection.glade:49 ../ui/deviceList.glade:94
 #: ../ui/exportSettings.glade:491 ../ui/extEdTexDialog.glade:168

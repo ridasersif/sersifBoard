@@ -424,7 +424,7 @@ Section "$(STR_SEC_CORE)" SecSersifBoard
 	WriteRegStr SHCTX "Software\Microsoft\Windows\CurrentVersion\Uninstall\SersifBoard" "DisplayName" "Sersif Board"
 	WriteRegStr SHCTX "Software\Microsoft\Windows\CurrentVersion\Uninstall\SersifBoard" "DisplayVersion" "${SERSIFBOARD_VERSION}"
 	WriteRegStr SHCTX "Software\Microsoft\Windows\CurrentVersion\Uninstall\SersifBoard" "Publisher" "Rida Sersif"
-	WriteRegStr SHCTX "Software\Microsoft\Windows\CurrentVersion\Uninstall\SersifBoard" "URLInfoAbout" "https://taalim.sersifacademie.ma"
+	WriteRegStr SHCTX "Software\Microsoft\Windows\CurrentVersion\Uninstall\SersifBoard" "URLInfoAbout" "https://ridasersif.github.io/sersifBoard/"
 	WriteRegStr SHCTX "Software\Microsoft\Windows\CurrentVersion\Uninstall\SersifBoard" "InstallLocation" '"$INSTDIR"'
 	WriteRegStr SHCTX "Software\Microsoft\Windows\CurrentVersion\Uninstall\SersifBoard" "UninstallString" '"$INSTDIR\Uninstall.exe"'
 	WriteRegDWORD SHCTX "Software\Microsoft\Windows\CurrentVersion\Uninstall\SersifBoard" "EstimatedSize" "$0"

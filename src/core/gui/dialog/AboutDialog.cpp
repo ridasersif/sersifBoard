@@ -14,7 +14,7 @@
 #include "gui/GladeSearchpath.h"
 #include "util/PlaceholderString.h"  // for PlaceholderString
 #include "util/StringUtils.h"        // for char_cast
-#include "util/gtk4_helper.h"        // for gtk_box_append
+#include "util/gtk4_helper.h"        // for gtk_box_append, gtk_widget_add_css_class
 #include "util/i18n.h"               // for _
 
 #include "config-git.h"  // for GIT_COMMIT_ID
@@ -22,23 +22,49 @@
 
 constexpr auto UI_FILE = "about.glade";
 constexpr auto UI_DIALOG_NAME = "aboutDialog";
-constexpr auto GIT_REPO = "https://github.com/ridasersif/sersifBoard";
 constexpr auto WEBSITE = "https://ridasersif.github.io/sersifBoard/";
+
+static void loadScaledPixmap(GladeSearchpath* gladeSearchPath, GtkWidget* imageWidget, const char* filename, int size) {
+    if (!gladeSearchPath || !imageWidget) {
+        return;
+    }
+    auto path = gladeSearchPath->findFile("pixmaps", filename);
+    if (path.empty()) {
+        return;
+    }
+    GError* err = nullptr;
+    if (GdkPixbuf* pix =
+                gdk_pixbuf_new_from_file_at_scale(char_cast(path.u8string().c_str()), size, size, TRUE, &err)) {
+        gtk_image_set_from_pixbuf(GTK_IMAGE(imageWidget), pix);
+        g_object_unref(pix);
+    }
+    if (err) {
+        g_error_free(err);
+    }
+}
 
 static GtkWindow* constructWindow(GladeSearchpath* gladeSearchPath) {
     Builder builder(gladeSearchPath, UI_FILE);
     GtkWindow* window = GTK_WINDOW(builder.get(UI_DIALOG_NAME));
 
+    gtk_label_set_text(GTK_LABEL(builder.get("lbVersionBadge")), ("v" + std::string{PROJECT_VERSION}).c_str());
+    auto licenseMarkup = FS(FORMAT_STR("<small>Sersif Académie · {1} · {2}</small>") % _("Closed Source") %
+                            _("All Rights Reserved"));
+    gtk_label_set_markup(GTK_LABEL(builder.get("lbPrivateUse")), licenseMarkup.c_str());
+
     auto insertPropertyKey = [](GtkGrid* grid, std::string&& str, gint top) {
         auto widget = gtk_label_new(nullptr);
         gtk_label_set_markup(GTK_LABEL(widget), str.insert(0, "<b>").append("</b>").c_str());
         gtk_widget_set_halign(widget, GtkAlign::GTK_ALIGN_START);
+        gtk_widget_add_css_class(widget, "sersif-about-meta-key");
+        gtk_widget_add_css_class(widget, "sersif-about-muted");
         gtk_grid_attach(grid, widget, 0, top, 1, 1);
     };
 
     auto insertPropertyValue = [](GtkGrid* grid, std::string const& str, gint top) {
         auto widget = gtk_label_new(str.c_str());
         gtk_widget_set_halign(widget, GtkAlign::GTK_ALIGN_START);
+        gtk_widget_add_css_class(widget, "sersif-about-meta-val");
         gtk_grid_attach(grid, widget, 1, top, 1, 1);
     };
 
@@ -61,22 +87,22 @@ static GtkWindow* constructWindow(GladeSearchpath* gladeSearchPath) {
         insertPropertyValue(infoGrid, gitCommitId.c_str(), 3);
     }
 
-    gtk_box_append(GTK_BOX(builder.get("vboxRepo")), gtk_link_button_new(GIT_REPO));
-    gtk_box_append(GTK_BOX(builder.get("vboxWebsite")), gtk_link_button_new(WEBSITE));
+    auto* websiteBox = GTK_BOX(builder.get("vboxWebsite"));
+    GtkWidget* websiteBtn = gtk_link_button_new_with_label(WEBSITE, _("Visit Official Website"));
+    gtk_widget_add_css_class(websiteBtn, "sersif-about-link-btn");
+    gtk_widget_set_halign(websiteBtn, GtkAlign::GTK_ALIGN_FILL);
+    gtk_widget_set_hexpand(websiteBtn, TRUE);
+    gtk_widget_set_tooltip_text(websiteBtn, WEBSITE);
+    gtk_box_append(websiteBox, websiteBtn);
 
-    if (gladeSearchPath) {
-        if (auto avatarPath = gladeSearchPath->findFile("pixmaps", "rida-sersif-avatar.png"); !avatarPath.empty()) {
-            GError* err = nullptr;
-            if (GdkPixbuf* avatar = gdk_pixbuf_new_from_file_at_scale(char_cast(avatarPath.u8string().c_str()), 116,
-                                                                      116, TRUE, &err)) {
-                gtk_image_set_from_pixbuf(GTK_IMAGE(builder.get("imgCreatorAvatar")), avatar);
-                g_object_unref(avatar);
-            }
-            if (err) {
-                g_error_free(err);
-            }
-        }
-    }
+    GtkWidget* websiteUrl = gtk_label_new(WEBSITE);
+    gtk_widget_add_css_class(websiteUrl, "sersif-about-url");
+    gtk_widget_add_css_class(websiteUrl, "sersif-about-muted");
+    gtk_widget_set_halign(websiteUrl, GtkAlign::GTK_ALIGN_START);
+    gtk_box_append(websiteBox, websiteUrl);
+
+    loadScaledPixmap(gladeSearchPath, builder.get("SersifIcon"), "ma.sersifacademie.sersifboard.svg", 76);
+    loadScaledPixmap(gladeSearchPath, builder.get("imgCreatorAvatar"), "rida-sersif-avatar.png", 96);
 
     g_signal_connect_swapped(GTK_BUTTON(builder.get("closebutton")), "clicked", G_CALLBACK(gtk_window_close), window);
 

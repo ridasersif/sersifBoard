@@ -13,6 +13,7 @@
     <property name="title" translatable="yes">About Sersif Board</property>
     <property name="resizable">False</property>
     <property name="modal">True</property>
+    <property name="window-position">center-on-parent</property>
     <property name="destroy-with-parent">True</property>
     <property name="icon-name">dialog-information</property>
     <property name="skip-taskbar-hint">True</property>
@@ -21,117 +22,83 @@
       <object class="GtkBox" id="dialog-main-box">
         <property name="visible">True</property>
         <property name="can-focus">False</property>
-        <property name="valign">end</property>
-        <property name="margin-start">20</property>
-        <property name="margin-end">20</property>
+        <property name="margin-start">22</property>
+        <property name="margin-end">22</property>
         <property name="margin-top">20</property>
         <property name="margin-bottom">18</property>
         <property name="orientation">vertical</property>
-        <property name="spacing">12</property>
+        <property name="spacing">14</property>
         <child>
-          <!-- n-columns=2 n-rows=4 -->
-          <object class="GtkGrid">
+          <object class="GtkBox" id="boxHero">
             <property name="visible">True</property>
             <property name="can-focus">False</property>
-            <property name="column-homogeneous">True</property>
+            <property name="orientation">horizontal</property>
+            <property name="spacing">16</property>
+            <style>
+              <class name="sersif-about-card"/>
+              <class name="sersif-about-hero"/>
+            </style>
             <child>
               <object class="GtkImage" id="SersifIcon">
                 <property name="name">SersifIcon</property>
                 <property name="visible">True</property>
                 <property name="can-focus">False</property>
+                <property name="valign">center</property>
                 <property name="pixbuf">pixmaps/ma.sersifacademie.sersifboard.svg</property>
               </object>
               <packing>
-                <property name="left-attach">0</property>
-                <property name="top-attach">0</property>
+                <property name="expand">False</property>
+                <property name="fill">False</property>
+                <property name="position">0</property>
               </packing>
             </child>
             <child>
-              <!-- n-columns=2 n-rows=4 -->
-              <object class="GtkGrid" id="versionInfoGrid">
+              <object class="GtkBox" id="vboxHeroText">
                 <property name="visible">True</property>
                 <property name="can-focus">False</property>
-                <property name="halign">center</property>
                 <property name="valign">center</property>
-                <property name="row-spacing">12</property>
-                <property name="column-spacing">10</property>
-                <child>
-                  <placeholder/>
-                </child>
-                <child>
-                  <placeholder/>
-                </child>
-                <child>
-                  <placeholder/>
-                </child>
-                <child>
-                  <placeholder/>
-                </child>
-                <child>
-                  <placeholder/>
-                </child>
-                <child>
-                  <placeholder/>
-                </child>
-                <child>
-                  <placeholder/>
-                </child>
-                <child>
-                  <placeholder/>
-                </child>
-              </object>
-              <packing>
-                <property name="left-attach">1</property>
-                <property name="top-attach">0</property>
-                <property name="height">2</property>
-              </packing>
-            </child>
-            <child>
-              <object class="GtkLabel" id="lbTitle">
-                <property name="name">labelTitle</property>
-                <property name="visible">True</property>
-                <property name="can-focus">False</property>
-                <property name="label" translatable="yes">&lt;span size="xx-large" weight="bold"&gt;Sersif Board&lt;/span&gt;
-&lt;i&gt;Interactive Whiteboard Studio&lt;/i&gt;
-&lt;small&gt;Developed by Rida Sersif (2026)&lt;/small&gt;</property>
-                <property name="use-markup">True</property>
-                <property name="justify">center</property>
-              </object>
-              <packing>
-                <property name="left-attach">0</property>
-                <property name="top-attach">1</property>
-              </packing>
-            </child>
-            <child>
-              <object class="GtkSeparator" id="spLine">
-                <property name="visible">True</property>
-                <property name="can-focus">False</property>
-                <property name="margin-top">12</property>
-                <property name="margin-bottom">12</property>
-              </object>
-              <packing>
-                <property name="left-attach">0</property>
-                <property name="top-attach">2</property>
-                <property name="width">2</property>
-              </packing>
-            </child>
-            <child>
-              <object class="GtkBox" id="vboxRight">
-                <property name="visible">True</property>
-                <property name="can-focus">False</property>
-                <property name="valign">start</property>
+                <property name="hexpand">True</property>
                 <property name="orientation">vertical</property>
-                <property name="spacing">6</property>
+                <property name="spacing">5</property>
                 <child>
-                  <object class="GtkLabel" id="lbSersif">
-                    <property name="name">lbSersif</property>
+                  <object class="GtkBox" id="hboxTitleRow">
                     <property name="visible">True</property>
                     <property name="can-focus">False</property>
-                    <property name="margin-top">6</property>
-                    <property name="label" translatable="yes">&lt;b&gt;Sersif Académie&lt;/b&gt;
-&lt;small&gt;Closed Source · All Rights Reserved&lt;/small&gt;</property>
-                    <property name="use-markup">True</property>
-                    <property name="justify">center</property>
+                    <property name="orientation">horizontal</property>
+                    <property name="spacing">10</property>
+                    <child>
+                      <object class="GtkLabel" id="lbTitle">
+                        <property name="name">labelTitle</property>
+                        <property name="visible">True</property>
+                        <property name="can-focus">False</property>
+                        <property name="halign">start</property>
+                        <property name="label">&lt;span size="x-large" weight="bold"&gt;Sersif Board&lt;/span&gt;</property>
+                        <property name="use-markup">True</property>
+                      </object>
+                      <packing>
+                        <property name="expand">False</property>
+                        <property name="fill">False</property>
+                        <property name="position">0</property>
+                      </packing>
+                    </child>
+                    <child>
+                      <object class="GtkLabel" id="lbVersionBadge">
+                        <property name="name">lbVersionBadge</property>
+                        <property name="visible">True</property>
+                        <property name="can-focus">False</property>
+                        <property name="halign">start</property>
+                        <property name="valign">center</property>
+                        <property name="label">v1.0.0</property>
+                        <style>
+                          <class name="sersif-about-badge"/>
+                        </style>
+                      </object>
+                      <packing>
+                        <property name="expand">False</property>
+                        <property name="fill">False</property>
+                        <property name="position">1</property>
+                      </packing>
+                    </child>
                   </object>
                   <packing>
                     <property name="expand">False</property>
@@ -140,10 +107,19 @@
                   </packing>
                 </child>
                 <child>
-                  <object class="GtkLabel">
+                  <object class="GtkLabel" id="lbSubtitle">
+                    <property name="name">lbSubtitle</property>
                     <property name="visible">True</property>
                     <property name="can-focus">False</property>
-                    <property name="ypad">4</property>
+                    <property name="halign">start</property>
+                    <property name="xalign">0</property>
+                    <property name="wrap">True</property>
+                    <property name="max-width-chars">44</property>
+                    <property name="label" translatable="yes">Interactive Whiteboard &amp; Scientific Teaching Studio</property>
+                    <style>
+                      <class name="sersif-about-muted"/>
+                      <class name="sersif-about-subtitle"/>
+                    </style>
                   </object>
                   <packing>
                     <property name="expand">False</property>
@@ -151,82 +127,45 @@
                     <property name="position">1</property>
                   </packing>
                 </child>
-                <child>
-                  <object class="GtkBox" id="vboxWebsite">
-                    <property name="visible">True</property>
-                    <property name="can-focus">False</property>
-                    <property name="orientation">vertical</property>
-                    <child>
-                      <object class="GtkLabel" id="lbWebsite">
-                        <property name="visible">True</property>
-                        <property name="can-focus">False</property>
-                        <property name="label" translatable="yes">Website</property>
-                        <attributes>
-                          <attribute name="weight" value="bold"/>
-                        </attributes>
-                      </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">True</property>
-                        <property name="position">1</property>
-                      </packing>
-                    </child>
-                  </object>
-                  <packing>
-                    <property name="expand">False</property>
-                    <property name="fill">True</property>
-                    <property name="position">2</property>
-                  </packing>
-                </child>
-                <child>
-                  <object class="GtkBox" id="vboxRepo">
-                    <property name="visible">True</property>
-                    <property name="can-focus">False</property>
-                    <property name="orientation">vertical</property>
-                    <child>
-                      <object class="GtkLabel" id="lbRepo">
-                        <property name="visible">True</property>
-                        <property name="can-focus">False</property>
-                        <property name="margin-top">6</property>
-                        <property name="label" translatable="yes">Bug Tracker &amp; Updates</property>
-                        <attributes>
-                          <attribute name="weight" value="bold"/>
-                        </attributes>
-                      </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">True</property>
-                        <property name="position">0</property>
-                      </packing>
-                    </child>
-                  </object>
-                  <packing>
-                    <property name="expand">False</property>
-                    <property name="fill">True</property>
-                    <property name="position">3</property>
-                  </packing>
-                </child>
               </object>
               <packing>
-                <property name="left-attach">1</property>
-                <property name="top-attach">3</property>
+                <property name="expand">True</property>
+                <property name="fill">True</property>
+                <property name="position">1</property>
               </packing>
             </child>
+          </object>
+          <packing>
+            <property name="expand">False</property>
+            <property name="fill">True</property>
+            <property name="position">0</property>
+          </packing>
+        </child>
+        <child>
+          <object class="GtkGrid" id="gridBody">
+            <property name="visible">True</property>
+            <property name="can-focus">False</property>
+            <property name="row-spacing">12</property>
+            <property name="column-spacing">12</property>
             <child>
               <object class="GtkBox" id="vboxAuthors">
                 <property name="visible">True</property>
                 <property name="can-focus">False</property>
-                <property name="valign">center</property>
+                <property name="valign">fill</property>
                 <property name="orientation">vertical</property>
-                <property name="spacing">3</property>
+                <property name="spacing">6</property>
+                <style>
+                  <class name="sersif-about-card"/>
+                  <class name="sersif-about-creator-card"/>
+                </style>
                 <child>
                   <object class="GtkImage" id="imgCreatorAvatar">
                     <property name="name">imgCreatorAvatar</property>
                     <property name="visible">True</property>
                     <property name="can-focus">False</property>
                     <property name="halign">center</property>
-                    <property name="margin-top">4</property>
-                    <property name="margin-bottom">4</property>
+                    <property name="margin-top">2</property>
+                    <property name="margin-bottom">6</property>
                     <property name="pixbuf">pixmaps/rida-sersif-avatar.png</property>
                   </object>
                   <packing>
@@ -239,11 +178,13 @@
                   <object class="GtkLabel" id="lblAuthors">
                     <property name="visible">True</property>
                     <property name="can-focus">False</property>
-                    <property name="label" translatable="yes">Created by</property>
+                    <property name="halign">center</property>
                     <property name="justify">center</property>
-                    <attributes>
-                      <attribute name="weight" value="bold"/>
-                    </attributes>
+                    <property name="label" translatable="yes">Created by</property>
+                    <style>
+                      <class name="sersif-about-kicker"/>
+                      <class name="sersif-about-muted"/>
+                    </style>
                   </object>
                   <packing>
                     <property name="expand">False</property>
@@ -256,9 +197,13 @@
                     <property name="name">lbAuthors</property>
                     <property name="visible">True</property>
                     <property name="can-focus">False</property>
+                    <property name="halign">center</property>
+                    <property name="justify">center</property>
                     <property name="label">&lt;b&gt;Rida Sersif&lt;/b&gt; (2026)</property>
                     <property name="use-markup">True</property>
-                    <property name="justify">center</property>
+                    <style>
+                      <class name="sersif-about-creator-name"/>
+                    </style>
                   </object>
                   <packing>
                     <property name="expand">False</property>
@@ -271,9 +216,16 @@
                     <property name="name">lbPrivateUse</property>
                     <property name="visible">True</property>
                     <property name="can-focus">False</property>
-                    <property name="label" translatable="yes">&lt;small&gt;Sersif Académie · Closed Source&lt;/small&gt;</property>
-                    <property name="use-markup">True</property>
+                    <property name="halign">center</property>
                     <property name="justify">center</property>
+                    <property name="wrap">True</property>
+                    <property name="max-width-chars">26</property>
+                    <property name="label">&lt;small&gt;Sersif Académie · Closed Source · All Rights Reserved&lt;/small&gt;</property>
+                    <property name="use-markup">True</property>
+                    <style>
+                      <class name="sersif-about-muted"/>
+                      <class name="sersif-about-license"/>
+                    </style>
                   </object>
                   <packing>
                     <property name="expand">False</property>
@@ -284,32 +236,145 @@
               </object>
               <packing>
                 <property name="left-attach">0</property>
-                <property name="top-attach">3</property>
+                <property name="top-attach">0</property>
+              </packing>
+            </child>
+            <child>
+              <object class="GtkBox" id="vboxRight">
+                <property name="visible">True</property>
+                <property name="can-focus">False</property>
+                <property name="hexpand">True</property>
+                <property name="valign">fill</property>
+                <property name="orientation">vertical</property>
+                <property name="spacing">12</property>
+                <child>
+                  <object class="GtkBox" id="boxMetaCard">
+                    <property name="visible">True</property>
+                    <property name="can-focus">False</property>
+                    <property name="vexpand">True</property>
+                    <property name="orientation">vertical</property>
+                    <property name="spacing">8</property>
+                    <style>
+                      <class name="sersif-about-card"/>
+                      <class name="sersif-about-meta-card"/>
+                    </style>
+                    <child>
+                      <object class="GtkLabel" id="lbTechTitle">
+                        <property name="visible">True</property>
+                        <property name="can-focus">False</property>
+                        <property name="halign">start</property>
+                        <property name="label" translatable="yes">Build &amp; Environment</property>
+                        <style>
+                          <class name="sersif-about-kicker"/>
+                          <class name="sersif-about-muted"/>
+                        </style>
+                      </object>
+                      <packing>
+                        <property name="expand">False</property>
+                        <property name="fill">True</property>
+                        <property name="position">0</property>
+                      </packing>
+                    </child>
+                    <child>
+                      <object class="GtkGrid" id="versionInfoGrid">
+                        <property name="visible">True</property>
+                        <property name="can-focus">False</property>
+                        <property name="halign">fill</property>
+                        <property name="valign">center</property>
+                        <property name="row-spacing">7</property>
+                        <property name="column-spacing">16</property>
+                        <child>
+                          <placeholder/>
+                        </child>
+                      </object>
+                      <packing>
+                        <property name="expand">False</property>
+                        <property name="fill">True</property>
+                        <property name="position">1</property>
+                      </packing>
+                    </child>
+                  </object>
+                  <packing>
+                    <property name="expand">True</property>
+                    <property name="fill">True</property>
+                    <property name="position">0</property>
+                  </packing>
+                </child>
+                <child>
+                  <object class="GtkBox" id="vboxWebsite">
+                    <property name="visible">True</property>
+                    <property name="can-focus">False</property>
+                    <property name="orientation">vertical</property>
+                    <property name="spacing">6</property>
+                    <style>
+                      <class name="sersif-about-card"/>
+                      <class name="sersif-about-link-card"/>
+                    </style>
+                    <child>
+                      <object class="GtkLabel" id="lbWebsite">
+                        <property name="visible">True</property>
+                        <property name="can-focus">False</property>
+                        <property name="halign">start</property>
+                        <property name="label" translatable="yes">Official Website</property>
+                        <style>
+                          <class name="sersif-about-kicker"/>
+                          <class name="sersif-about-muted"/>
+                        </style>
+                      </object>
+                      <packing>
+                        <property name="expand">False</property>
+                        <property name="fill">True</property>
+                        <property name="position">0</property>
+                      </packing>
+                    </child>
+                  </object>
+                  <packing>
+                    <property name="expand">False</property>
+                    <property name="fill">True</property>
+                    <property name="position">1</property>
+                  </packing>
+                </child>
+              </object>
+              <packing>
+                <property name="left-attach">1</property>
+                <property name="top-attach">0</property>
               </packing>
             </child>
           </object>
           <packing>
             <property name="expand">False</property>
             <property name="fill">True</property>
-            <property name="position">0</property>
+            <property name="position">1</property>
           </packing>
         </child>
         <child>
-          <object class="GtkButton" id="closebutton">
-            <property name="label" translatable="yes">Close</property>
+          <object class="GtkBox" id="boxActions">
             <property name="visible">True</property>
-            <property name="can-focus">True</property>
-            <property name="has-focus">True</property>
-            <property name="can-default">True</property>
-            <property name="has-default">True</property>
-            <property name="receives-default">True</property>
-            <property name="halign">center</property>
-            <property name="margin-top">8</property>
-            <property name="image">iconClose</property>
-            <style>
-              <class name="suggested-action"/>
-            </style>
-            <accelerator key="Escape" signal="activate"/>
+            <property name="can-focus">False</property>
+            <property name="halign">end</property>
+            <property name="orientation">horizontal</property>
+            <child>
+              <object class="GtkButton" id="closebutton">
+                <property name="label" translatable="yes">Close</property>
+                <property name="visible">True</property>
+                <property name="can-focus">True</property>
+                <property name="has-focus">True</property>
+                <property name="can-default">True</property>
+                <property name="has-default">True</property>
+                <property name="receives-default">True</property>
+                <property name="image">iconClose</property>
+                <style>
+                  <class name="suggested-action"/>
+                  <class name="sersif-about-close-btn"/>
+                </style>
+                <accelerator key="Escape" signal="activate"/>
+              </object>
+              <packing>
+                <property name="expand">False</property>
+                <property name="fill">False</property>
+                <property name="position">0</property>
+              </packing>
+            </child>
           </object>
           <packing>
             <property name="expand">False</property>

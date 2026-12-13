@@ -1164,21 +1164,33 @@ msgstr ""
 msgid "Type a command, tool, or 3D shape..."
 msgstr ""
 
-#: ../src/core/gui/dialog/AboutDialog.cpp:41
+#: ../src/core/gui/dialog/AboutDialog.cpp:52
+msgid "Closed Source"
+msgstr ""
+
+#: ../src/core/gui/dialog/AboutDialog.cpp:52
+msgid "All Rights Reserved"
+msgstr ""
+
+#: ../src/core/gui/dialog/AboutDialog.cpp:73
 #: ../src/core/gui/sidebar/ExtensionDetailsDialog.cpp:1696
 msgid "Version"
 msgstr ""
 
-#: ../src/core/gui/dialog/AboutDialog.cpp:44
+#: ../src/core/gui/dialog/AboutDialog.cpp:76
 msgid "Built on"
 msgstr ""
 
-#: ../src/core/gui/dialog/AboutDialog.cpp:47
+#: ../src/core/gui/dialog/AboutDialog.cpp:79
 msgid "GTK Version"
 msgstr ""
 
-#: ../src/core/gui/dialog/AboutDialog.cpp:54
+#: ../src/core/gui/dialog/AboutDialog.cpp:86
 msgid "Git commit"
+msgstr ""
+
+#: ../src/core/gui/dialog/AboutDialog.cpp:91
+msgid "Visit Official Website"
 msgstr ""
 
 #: ../src/core/gui/dialog/backgroundSelect/ImagesDialog.cpp:30
@@ -5564,27 +5576,20 @@ msgid ""
 "{2}"
 msgstr ""
 
-#: ../ui/about.glade:94
-msgid ""
-"<span size=\"xx-large\" weight=\"bold\">Sersif Board</span>\n"
-"<i>Interactive Whiteboard Studio</i>\n"
-"<small>Developed by Rida Sersif (2026)</small>"
+#: ../ui/about.glade:118
+msgid "Interactive Whiteboard & Scientific Teaching Studio"
 msgstr ""
 
-#: ../ui/about.glade:131
-msgid "Developed by Rida Sersif (2026)"
+#: ../ui/about.glade:183
+msgid "Created by"
 msgstr ""
 
-#: ../ui/about.glade:163
-msgid "Website"
+#: ../ui/about.glade:266
+msgid "Build & Environment"
 msgstr ""
 
-#: ../ui/about.glade:191
-msgid "Source Code / Bug Tracker"
-msgstr ""
-
-#: ../ui/about.glade:225
-msgid "Author"
+#: ../ui/about.glade:318
+msgid "Official Website"
 msgstr ""
 
 #: ../ui/backgroundSelection.glade:49 ../ui/deviceList.glade:94
