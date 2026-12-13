@@ -101,33 +101,30 @@ private:
     };
 
     // Table to dispatch parsing callbacks
-    static constexpr EnumIndexedArray<ParsingEntry, srb::xml_tags::Type> parsingTable{
-            EnumIndexedArray<ParsingEntry, srb::xml_tags::Type>::underlying_array_type{{
-                    {&XmlParser::parseUnknownTag, {}, {}},  // TagType::UNKNOWN
-                    {&XmlParser::parseBoardTag, {},
-                     &DocumentBuilderInterface::finalizeDocument},  // TagType::SERSIFBOARD
-                    {&XmlParser::parseMrWriterTag,
-                     {},
-                     &DocumentBuilderInterface::finalizeDocument},  // TagType::MRWRITER
-                    {{}, {}, {}},                                   // TagType::TITLE (ignored)
-                    {{}, {}, {}},                                   // TagType::PREVIEW (ignored)
-                    {&XmlParser::parsePageTag, {}, &DocumentBuilderInterface::finalizePage},    // TagType::PAGE
-                    {&XmlParser::parseAudioTag, {}, {}},                                        // TagType::AUDIO
-                    {&XmlParser::parseBackgroundTag, {}, {}},                                   // TagType::BACKGROUND
-                    {&XmlParser::parseLayerTag, {}, &DocumentBuilderInterface::finalizeLayer},  // TagType::LAYER
-                    {&XmlParser::parseTimestampTag, {}, {}},                                    // TagType::TIMESTAMP
-                    {&XmlParser::parseStrokeTag, &XmlParser::parseStrokeText,
-                     &DocumentBuilderInterface::finalizeStroke},  // TagType::STROKE
-                    {&XmlParser::parseTextTag, &XmlParser::parseTextText,
-                     &DocumentBuilderInterface::finalizeText},  // TagType::TEXT
-                    {&XmlParser::parseImageTag, &XmlParser::parseImageText,
-                     &DocumentBuilderInterface::finalizeImage},  // TagType::IMAGE
-                    {&XmlParser::parseTexImageTag, &XmlParser::parseTexImageText,
-                     &DocumentBuilderInterface::finalizeTexImage},  // TagType::TEXIMAGE
-                    {&XmlParser::parseLinkTag, &XmlParser::parseLinkText,
-                     &DocumentBuilderInterface::finalizeLink},  // TagType::LINK
-                    {&XmlParser::parseAttachmentTag, {}, {}},   // TagType::ATTACHMENT
-            }}};
+    static constexpr EnumIndexedArray<ParsingEntry, srb::xml_tags::Type> parsingTable{EnumIndexedArray<
+            ParsingEntry, srb::xml_tags::Type>::underlying_array_type{{
+            {&XmlParser::parseUnknownTag, {}, {}},                                            // TagType::UNKNOWN
+            {&XmlParser::parseBoardTag, {}, &DocumentBuilderInterface::finalizeDocument},     // TagType::SERSIFBOARD
+            {&XmlParser::parseMrWriterTag, {}, &DocumentBuilderInterface::finalizeDocument},  // TagType::MRWRITER
+            {{}, {}, {}},                                                               // TagType::TITLE (ignored)
+            {{}, {}, {}},                                                               // TagType::PREVIEW (ignored)
+            {&XmlParser::parsePageTag, {}, &DocumentBuilderInterface::finalizePage},    // TagType::PAGE
+            {&XmlParser::parseAudioTag, {}, {}},                                        // TagType::AUDIO
+            {&XmlParser::parseBackgroundTag, {}, {}},                                   // TagType::BACKGROUND
+            {&XmlParser::parseLayerTag, {}, &DocumentBuilderInterface::finalizeLayer},  // TagType::LAYER
+            {&XmlParser::parseTimestampTag, {}, {}},                                    // TagType::TIMESTAMP
+            {&XmlParser::parseStrokeTag, &XmlParser::parseStrokeText,
+             &DocumentBuilderInterface::finalizeStroke},  // TagType::STROKE
+            {&XmlParser::parseTextTag, &XmlParser::parseTextText,
+             &DocumentBuilderInterface::finalizeText},  // TagType::TEXT
+            {&XmlParser::parseImageTag, &XmlParser::parseImageText,
+             &DocumentBuilderInterface::finalizeImage},  // TagType::IMAGE
+            {&XmlParser::parseTexImageTag, &XmlParser::parseTexImageText,
+             &DocumentBuilderInterface::finalizeTexImage},  // TagType::TEXIMAGE
+            {&XmlParser::parseLinkTag, &XmlParser::parseLinkText,
+             &DocumentBuilderInterface::finalizeLink},  // TagType::LINK
+            {&XmlParser::parseAttachmentTag, {}, {}},   // TagType::ATTACHMENT
+    }}};
 
     // Builder interface to which the parsed data is forwarded
     DocumentBuilderInterface& builder;

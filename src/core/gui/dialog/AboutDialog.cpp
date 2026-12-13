@@ -67,8 +67,8 @@ static GtkWindow* constructWindow(GladeSearchpath* gladeSearchPath) {
     if (gladeSearchPath) {
         if (auto avatarPath = gladeSearchPath->findFile("pixmaps", "rida-sersif-avatar.png"); !avatarPath.empty()) {
             GError* err = nullptr;
-            if (GdkPixbuf* avatar = gdk_pixbuf_new_from_file_at_scale(char_cast(avatarPath.u8string().c_str()), 116, 116,
-                                                                     TRUE, &err)) {
+            if (GdkPixbuf* avatar = gdk_pixbuf_new_from_file_at_scale(char_cast(avatarPath.u8string().c_str()), 116,
+                                                                      116, TRUE, &err)) {
                 gtk_image_set_from_pixbuf(GTK_IMAGE(builder.get("imgCreatorAvatar")), avatar);
                 g_object_unref(avatar);
             }

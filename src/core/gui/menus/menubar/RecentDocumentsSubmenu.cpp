@@ -225,15 +225,13 @@ void RecentDocumentsSubmenu::setDisabled(bool disabled) {
 
 void RecentDocumentsSubmenu::openFileCallback(GSimpleAction* ga, GVariant* parameter, RecentDocumentsSubmenu* self) {
     auto index = g_variant_get_uint64(parameter);
-    auto& path =
-            index < self->srbFiles.size() ? self->srbFiles[index] : self->pdfFiles[index - self->srbFiles.size()];
+    auto& path = index < self->srbFiles.size() ? self->srbFiles[index] : self->pdfFiles[index - self->srbFiles.size()];
     self->control->openFile(path);
 }
 
 void RecentDocumentsSubmenu::removeFileCallback(GSimpleAction* ga, GVariant* parameter, RecentDocumentsSubmenu* self) {
     auto index = g_variant_get_uint64(parameter);
-    auto& path =
-            index < self->srbFiles.size() ? self->srbFiles[index] : self->pdfFiles[index - self->srbFiles.size()];
+    auto& path = index < self->srbFiles.size() ? self->srbFiles[index] : self->pdfFiles[index - self->srbFiles.size()];
     RecentManager::removeRecentFileFilename(path);
     self->updateMenu();
 }

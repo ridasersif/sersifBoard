@@ -1,22 +1,22 @@
 #include "SaveHandler.h"
 
-#include <cinttypes>   // for PRIx32
-#include <cstdint>     // for uint32_t
-#include <cstdio>      // for sprintf, size_t
+#include <cinttypes>  // for PRIx32
+#include <cstdint>    // for uint32_t
+#include <cstdio>     // for sprintf, size_t
 
 #include <cairo.h>                  // for cairo_surface_t
 #include <gdk-pixbuf/gdk-pixbuf.h>  // for gdk_pixbuf_save
 #include <glib.h>                   // for g_free, g_strdup_printf
 
 #include "control/pagetype/PageTypeHandler.h"  // for PageTypeHandler
+#include "control/srbfile/XmlAttrs.h"          // for xml_attrs
+#include "control/srbfile/XmlTags.h"           // for xml_tags
+#include "control/srbfile/XmlValues.h"         // for xml_values
 #include "control/xml/XmlImageNode.h"          // for XmlImageNode
 #include "control/xml/XmlNode.h"               // for XmlNode
 #include "control/xml/XmlPointNode.h"          // for XmlPointNode
 #include "control/xml/XmlTexNode.h"            // for XmlTexNode
 #include "control/xml/XmlTextNode.h"           // for XmlTextNode
-#include "control/srbfile/XmlAttrs.h"          // for xml_attrs
-#include "control/srbfile/XmlTags.h"           // for xml_tags
-#include "control/srbfile/XmlValues.h"         // for xml_values
 #include "model/AudioContent.h"                // for AudioContent
 #include "model/BackgroundImage.h"             // for BackgroundImage
 #include "model/Document.h"                    // for Document
@@ -28,11 +28,11 @@
 #include "model/Link.h"                        // for Link
 #include "model/PageType.h"                    // for PageType
 #include "model/Point.h"                       // for Point
+#include "model/SrbPage.h"                     // for SrbPage
 #include "model/Stroke.h"                      // for Stroke, StrokeCapStyle
 #include "model/StrokeStyle.h"                 // for StrokeStyle
 #include "model/TexImage.h"                    // for TexImage
 #include "model/Text.h"                        // for Text
-#include "model/SrbPage.h"                     // for SrbPage
 #include "pdf/base/SrbPdfDocument.h"           // for SrbPdfDocument
 #include "util/OutputStream.h"                 // for GzOutputStream, Output...
 #include "util/PathUtil.h"                     // for clearExtensions, normalizeAssetPath

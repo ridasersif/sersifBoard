@@ -13,12 +13,7 @@
 #include "pdf/base/PdfExportBackend.h"
 #include "util/ElementRange.h"  // for PageRangeVector, LayerRangeVector
 
-enum ExportFormat {
-    EXPORT_GRAPHICS_UNDEFINED,
-    EXPORT_GRAPHICS_PDF,
-    EXPORT_GRAPHICS_PNG,
-    EXPORT_GRAPHICS_SVG
-};
+enum ExportFormat { EXPORT_GRAPHICS_UNDEFINED, EXPORT_GRAPHICS_PDF, EXPORT_GRAPHICS_PNG, EXPORT_GRAPHICS_SVG };
 
 /**
  * @brief List of available criterion for determining a PNG export quality.

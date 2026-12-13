@@ -118,8 +118,8 @@ private:
 
 enum class PathStorageMode { AS_ABSOLUTE_PATH, AS_RELATIVE_PATH };
 /**
- * A Sersif Board file may include references to other PDF, PNG, etc. files on disk. This function converts an asset path
- * to a string destined for storage (e.g. in a .srb file).
+ * A Sersif Board file may include references to other PDF, PNG, etc. files on disk. This function converts an asset
+ * path to a string destined for storage (e.g. in a .srb file).
  *
  * If mode == ABSOLUTE, the path is made absolute before being converted to string
  * If mode == RELATIVE, this function assumes the board file is in the directory `base` and it attempts to convert

@@ -35,12 +35,12 @@
 #include "model/Link.h"
 #include "model/PageRef.h"
 #include "model/PageType.h"
+#include "model/SrbPage.h"
 #include "model/Stroke.h"
 #include "model/StrokeStyle.h"
 #include "model/TexImage.h"
 #include "model/Text.h"
 #include "model/TextAlignment.h"
-#include "model/SrbPage.h"
 #include "util/Color.h"
 #include "util/GzInputStream.h"
 #include "util/PathUtil.h"
@@ -1130,7 +1130,8 @@ TEST(ControlLoadHandler, testUrlLink_v5) {
     check_link(3, u8"Other non-ASCII characters:\nHæuñßéř, dǒńg-bǎǐ, łúčný, qǐng-wèn, vò-địâ",
                u8"mailto:françois.rené@café-crème.fr", TextAlignment::RIGHT, "Sans", 12.);
     check_link(4, u8"Transformation Matrix", u8"https://taalim.sersifacademie.ma/", TextAlignment::LEFT, "Sans", 12.);
-    check_link(5, u8"Other font", u8"https://taalim.sersifacademie.ma/", TextAlignment::LEFT, "System-ui Italic", 15.649);
+    check_link(5, u8"Other font", u8"https://taalim.sersifacademie.ma/", TextAlignment::LEFT, "System-ui Italic",
+               15.649);
 
     auto& link = dynamic_cast<const Link&>(*elements[4]);
     compareMatrices(link.getTransformation(),
@@ -1220,15 +1221,14 @@ TEST(ControlLoadHandler, testRejectsLegacyZipMimetype) {
         };
 
         const std::string versionStr = "current=4\nmin=4\n";
-        const std::string contentStr =
-                "<?xml version=\"1.0\" standalone=\"no\"?>\n"
-                "<sersifboard creator=\"Sersif Board 1.0.0\" fileversion=\"4\">\n"
-                "<title>Sersif Board document</title>\n"
-                "<page width=\"595.28\" height=\"841.89\">\n"
-                "<background type=\"solid\" color=\"#ffffffff\" style=\"plain\"/>\n"
-                "<layer/>\n"
-                "</page>\n"
-                "</sersifboard>\n";
+        const std::string contentStr = "<?xml version=\"1.0\" standalone=\"no\"?>\n"
+                                       "<sersifboard creator=\"Sersif Board 1.0.0\" fileversion=\"4\">\n"
+                                       "<title>Sersif Board document</title>\n"
+                                       "<page width=\"595.28\" height=\"841.89\">\n"
+                                       "<background type=\"solid\" color=\"#ffffffff\" style=\"plain\"/>\n"
+                                       "<layer/>\n"
+                                       "</page>\n"
+                                       "</sersifboard>\n";
 
         addEntry("mimetype", mimeValue);
         addEntry("META-INF/version", versionStr);
@@ -1422,8 +1422,7 @@ TEST(ControlLoadHandler, testImageExtensionMetadataSaveLoadV4V5AndBackwardCompat
     ASSERT_EQ(reloaded->getPageCount(), 2U);
 
     // Page 0 (image without ext_meta) remains unaffected
-    const auto* p0Img =
-            dynamic_cast<const Image*>(reloaded->getPage(0)->getLayersView()[0]->getElementsView()[0]);
+    const auto* p0Img = dynamic_cast<const Image*>(reloaded->getPage(0)->getLayersView()[0]->getElementsView()[0]);
     ASSERT_NE(p0Img, nullptr);
     EXPECT_FALSE(p0Img->hasExtensionMetadata());
 

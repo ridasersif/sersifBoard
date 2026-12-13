@@ -35,9 +35,9 @@
 #include "control/tools/ImageHandler.h"
 #include "control/zoom/ZoomControl.h"
 #include "enums/Action.enum.h"
+#include "gui/BoardView.h"
 #include "gui/Layout.h"
 #include "gui/MainWindow.h"
-#include "gui/BoardView.h"
 #include "gui/dialog/FileChooserFiltersHelper.h"
 #include "gui/dialog/SrbOpenDlg.h"  // for OpenDlg
 #include "gui/dialog/SrbSaveDlg.h"  // for SaveExportDialog
@@ -50,17 +50,17 @@
 #include "model/Image.h"
 #include "model/Link.h"
 #include "model/SplineSegment.h"
+#include "model/SrbPage.h"  // IWYU pragma: keep for SrbPage
 #include "model/Stroke.h"
 #include "model/StrokeStyle.h"
 #include "model/Text.h"
-#include "model/SrbPage.h"  // IWYU pragma: keep for SrbPage
 #include "plugin/Plugin.h"
 #include "undo/InsertUndoAction.h"
 #include "util/GVariantTemplate.h"    // for makeGVariant
 #include "util/PathUtil.h"            // for clea...
 #include "util/PopupWindowWrapper.h"  // for PopupWindowWrapper
-#include "util/StringUtils.h"
 #include "util/SrbMsgBox.h"
+#include "util/StringUtils.h"
 #include "util/i18n.h"              // for _
 #include "util/raii/GObjectSPtr.h"  // for GObjectSPtr (font validation)
 #include "util/safe_casts.h"        // for round_cast, as_signed, as_unsigned

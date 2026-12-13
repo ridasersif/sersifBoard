@@ -32,7 +32,9 @@ static void benchLoadFile(const fs::path& filename, int iterations) {
     std::cout << "Loaded " << filename << ' ' << iterations << " times in " << (stop - start) / 1000 << "ms.\n";
 }
 
-TEST(FileLoadBenchmark, benchmarkHandwrittenText) { benchLoadFile(GET_TESTFILE(u8"benchmark/handwritten-text.srb"), 25); }
+TEST(FileLoadBenchmark, benchmarkHandwrittenText) {
+    benchLoadFile(GET_TESTFILE(u8"benchmark/handwritten-text.srb"), 25);
+}
 
 TEST(FileLoadBenchmark, benchmarkTypedText) { benchLoadFile(GET_TESTFILE(u8"benchmark/typed-text.srb"), 5'000); }
 
