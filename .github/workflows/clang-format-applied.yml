@@ -21,6 +21,7 @@ jobs:
         env:
           codename: noble
         run: |
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list
           wget -qO- https://apt.llvm.org/llvm-snapshot.gpg.key | sudo tee /etc/apt/trusted.gpg.d/apt.llvm.org.asc
           for VERSION in $CLANG_FORMAT_VERSIONS; do
             sudo apt-add-repository -y "deb http://apt.llvm.org/${{env.codename}}/ llvm-toolchain-${{env.codename}}-$VERSION main" || true

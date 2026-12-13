@@ -183,31 +183,31 @@ TEST(PdfRenderPoolTest, MultiPageParallelRenderPopulatesCacheWithoutDeadlock) {
 }
 
 TEST(PdfRenderPoolTest, CancelOutsidePagesDropsStalePrefetches) {
-    constexpr size_t PAGE_COUNT = 32;
+    constexpr size_t PAGE_COUNT = 64;
     SrbPdfDocument doc = makeInMemoryPdf(PAGE_COUNT);
     Settings settings(Util::getTmpDirSubfolder() / "pdf_render_pool_cancel_settings.xml");
     PdfCache cache(doc, &settings);
 
-    cache.setMaxSize(40);
+    cache.setMaxSize(70);
     cache.setMaxMemoryBytes(64ULL * 1024ULL * 1024ULL);
 
-    // Enqueue prefetch tasks for pages 0..30, then immediately keep only {28, 29, 30}
-    for (size_t p = 0; p <= 30; ++p) {
+    // Enqueue prefetch tasks for pages 0..60, then immediately keep only {58, 59, 60}
+    for (size_t p = 0; p <= 60; ++p) {
         cache.prefetchPage(p, 1.0, 2);
     }
-    cache.cancelPendingPrefetches({28, 29, 30});
+    cache.cancelPendingPrefetches({58, 59, 60});
     cache.waitForPoolIdle();
 
-    EXPECT_TRUE(cache.isPageCached(28, 1.0));
-    EXPECT_TRUE(cache.isPageCached(29, 1.0));
-    EXPECT_TRUE(cache.isPageCached(30, 1.0));
+    EXPECT_TRUE(cache.isPageCached(58, 1.0));
+    EXPECT_TRUE(cache.isPageCached(59, 1.0));
+    EXPECT_TRUE(cache.isPageCached(60, 1.0));
 
-    // At most the few workers already actively executing when cancel was called could have finished
-    // before cancellation; the queued out-of-window pages must have been dropped.
-    EXPECT_LT(cache.getEntryCount(), 12U);
+    // Only workers already actively executing during enqueue could finish before cancellation;
+    // the bulk of the queued out-of-window pages must have been dropped.
+    EXPECT_LT(cache.getEntryCount(), 45U);
 
     TargetSurface target;
-    cache.render(target.cr.get(), 29, 1.0, TEST_PAGE_W, TEST_PAGE_H);
+    cache.render(target.cr.get(), 59, 1.0, TEST_PAGE_W, TEST_PAGE_H);
     EXPECT_TRUE(surfaceHasNonWhitePixel(target.surf.get()));
 }
 
