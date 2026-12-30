@@ -95,7 +95,7 @@ std::vector<PaletteCommandEntry> CommandPaletteDialog::collectCommands(Control* 
             });
         }
 
-        // Zero-code & interactive shapes directly searchable from Ctrl+Shift+P!
+        // Zero-code & interactive shapes directly searchable from Ctrl+Shift+K!
         for (const auto& sh: extSvc->getShapesContributions()) {
             const std::string extId = sh.extensionId;
             const ShapeContribution specCopy = sh.spec;

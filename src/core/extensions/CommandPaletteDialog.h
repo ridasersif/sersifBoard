@@ -1,7 +1,7 @@
 /*
  * Sersif Board
  *
- * VS Code-style Quick Command Palette (Ctrl+Shift+P): unified fuzzy search
+ * VS Code-style Quick Command Palette (Ctrl+Shift+K): unified fuzzy search
  * across built-in Sersif Board commands and all installed extension commands.
  *
  * Copyright (C) 2026 Rida Sersif

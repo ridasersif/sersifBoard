@@ -134,7 +134,7 @@ MainWindow::MainWindow(GladeSearchpath* gladeSearchPath, Control* control, GtkAp
             const guint mods = e->key.state & gtk_accelerator_get_default_mod_mask();
             const bool ctrlShift =
                     ((mods & GDK_CONTROL_MASK) != 0) && ((mods & GDK_SHIFT_MASK) != 0) && ((mods & GDK_MOD1_MASK) == 0);
-            if (ctrlShift && (e->key.keyval == GDK_KEY_P || e->key.keyval == GDK_KEY_p)) {
+            if (ctrlShift && (e->key.keyval == GDK_KEY_K || e->key.keyval == GDK_KEY_k)) {
                 srb::ext::CommandPaletteDialog::show(GTK_WINDOW(mw->window), mw->control);
                 return TRUE;
             }

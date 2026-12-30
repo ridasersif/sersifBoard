@@ -1631,7 +1631,7 @@ void Floating3DOverlayController::handleAccelerator(uint32_t vk, bool ctrl, bool
         fireAction(Action::UNDO);
         return;
     }
-    if (ctrl && shift && vk == 'P') {
+    if (ctrl && shift && vk == 'K') {
         if (GtkWidget* w = mainWindow->getWindow()) {
             srb::ext::CommandPaletteDialog::show(GTK_WINDOW(w), control);
         }
