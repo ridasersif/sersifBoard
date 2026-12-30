@@ -16,11 +16,23 @@ if(CMAKE_BUILD_TYPE STREQUAL "Release" AND NOT MSVC)
         "${CMAKE_CURRENT_SOURCE_DIR}/extensions/webview/*.cpp"
     )
     list(APPEND sersif_size_opt_sources
+        "${CMAKE_CURRENT_SOURCE_DIR}/control/WorkspaceManager.cpp"
         "${CMAKE_CURRENT_SOURCE_DIR}/gui/Floating3DOverlayController.cpp"
         "${CMAKE_CURRENT_SOURCE_DIR}/gui/Floating3DInspectorPanel.cpp"
         "${CMAKE_CURRENT_SOURCE_DIR}/gui/ExtensionShapesDrawer.cpp"
+        "${CMAKE_CURRENT_SOURCE_DIR}/gui/NewBoardHub.cpp"
+        "${CMAKE_CURRENT_SOURCE_DIR}/gui/SersifSettingsModal.cpp"
+        "${CMAKE_CURRENT_SOURCE_DIR}/gui/dialog/AboutDialog.cpp"
+        "${CMAKE_CURRENT_SOURCE_DIR}/gui/dialog/ExportDialog.cpp"
+        "${CMAKE_CURRENT_SOURCE_DIR}/gui/dialog/FormatDialog.cpp"
+        "${CMAKE_CURRENT_SOURCE_DIR}/gui/dialog/LanguageConfigGui.cpp"
+        "${CMAKE_CURRENT_SOURCE_DIR}/gui/dialog/PageTemplateDialog.cpp"
         "${CMAKE_CURRENT_SOURCE_DIR}/gui/sidebar/ExtensionsSidebarPage.cpp"
+        "${CMAKE_CURRENT_SOURCE_DIR}/gui/sidebar/SersifProjectsSidebarPage.cpp"
     )
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/gui/WelcomeScreen.cpp")
+        list(APPEND sersif_size_opt_sources "${CMAKE_CURRENT_SOURCE_DIR}/gui/WelcomeScreen.cpp")
+    endif()
     if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/gui/toolbarMenubar/ExtensionToolButton.cpp")
         list(APPEND sersif_size_opt_sources "${CMAKE_CURRENT_SOURCE_DIR}/gui/toolbarMenubar/ExtensionToolButton.cpp")
     endif()

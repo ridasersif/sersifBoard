@@ -90,6 +90,21 @@ struct ActionProperties<Action::OPEN> {
 };
 
 template <>
+struct ActionProperties<Action::OPEN_WORKSPACE_FOLDER> {
+    static void callback(GSimpleAction*, GVariant*, Control* ctrl) { ctrl->askToOpenWorkspaceFolder(); }
+};
+
+template <>
+struct ActionProperties<Action::CLOSE_WORKSPACE> {
+    static void callback(GSimpleAction*, GVariant*, Control* ctrl) { ctrl->closeWorkspace(); }
+};
+
+template <>
+struct ActionProperties<Action::SHOW_HOME> {
+    static void callback(GSimpleAction*, GVariant*, Control* ctrl) { ctrl->showWelcomeScreen(); }
+};
+
+template <>
 struct ActionProperties<Action::ANNOTATE_PDF> {
     static void callback(GSimpleAction*, GVariant*, Control* ctrl) {
         ctrl->clearSelectionEndText();

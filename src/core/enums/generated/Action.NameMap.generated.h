@@ -7,6 +7,9 @@
 constexpr const char* ACTION_NAMES[] = {  // Action to string conversion map
         "new-file",
         "open",
+        "open-workspace-folder",
+        "close-workspace",
+        "show-home",
         "annotate-pdf",
         "save",
         "save-as",

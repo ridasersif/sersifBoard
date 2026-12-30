@@ -63,6 +63,9 @@ std::vector<PaletteCommandEntry> CommandPaletteDialog::collectCommands(Control* 
         });
     };
 
+    addCoreAction("core.home", _("Workspace"), _("Welcome / Home"), "", Action::SHOW_HOME);
+    addCoreAction("core.openFolder", _("Workspace"), _("Open Folder..."), "", Action::OPEN_WORKSPACE_FOLDER);
+    addCoreAction("core.closeWorkspace", _("Workspace"), _("Close Workspace"), "", Action::CLOSE_WORKSPACE);
     addCoreAction("core.new", _("Board"), _("New Board / Templates Hub"), "Ctrl+N", Action::NEW_FILE);
     addCoreAction("core.save", _("Board"), _("Save Active Board"), "Ctrl+S", Action::SAVE);
     addCoreAction("core.exportPdf", _("Board"), _("Export as PDF"), "Ctrl+E", Action::EXPORT_AS_PDF);

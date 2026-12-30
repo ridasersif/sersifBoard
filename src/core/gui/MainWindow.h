@@ -47,6 +47,7 @@ class FloatingToolbox;
 class GladeSearchpath;
 class NewBoardHub;
 class SersifPdfDockPanel;
+class WelcomeScreen;
 
 namespace srb::update {
 struct UpdateCheckResult;
@@ -156,6 +157,12 @@ public:
     void showNewBoardHub();
     void hideNewBoardHub();
     NewBoardHub* getNewBoardHub() const { return newBoardHub.get(); }
+    void showWelcomeScreen();
+    void hideWelcomeScreen();
+    void refreshWelcomeScreen();
+    void showWelcomeStatusNotice(const std::string& message);
+    bool isWelcomeScreenVisible() const;
+    WelcomeScreen* getWelcomeScreen() const { return welcomeScreen.get(); }
     void openExtensionDetails(ExtensionDetailsContext ctx);
     void closeExtensionDetails();
     [[nodiscard]] bool isExtensionDetailsOpen() const;
@@ -264,6 +271,7 @@ private:
     std::vector<std::string> lastRenderedExtensionToolIds;
     std::shared_ptr<std::atomic_bool> mainAlive = std::make_shared<std::atomic_bool>(true);
     std::unique_ptr<NewBoardHub> newBoardHub;
+    std::unique_ptr<WelcomeScreen> welcomeScreen;
     GtkWidget* updateBanner = nullptr;
 
     // Toolbars

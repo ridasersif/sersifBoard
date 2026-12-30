@@ -31,6 +31,9 @@ enum class Action : size_t {
     // Menu file
     NEW_FILE,
     OPEN,
+    OPEN_WORKSPACE_FOLDER,
+    CLOSE_WORKSPACE,
+    SHOW_HOME,
     ANNOTATE_PDF,
     SAVE,
     SAVE_AS,

@@ -242,14 +242,20 @@ SersifProjectsSidebarPage::SersifProjectsSidebarPage(Control* control): Abstract
 
     gtk_widget_show_all(this->rootBox);
     if (this->control && this->control->getSettings() && this->projFolderLbl) {
-        fs::path wsPath = fromUtf8(this->control->getSettings()->getSersifWorkspaceFolder());
-        std::string dispName = wsPath.filename().empty() ? toUtf8(wsPath) : toUtf8(wsPath.filename());
-        if (gchar* upper = g_utf8_strup(dispName.c_str(), static_cast<gssize>(dispName.size()))) {
-            dispName = upper;
-            g_free(upper);
+        if (this->control->getSettings()->hasSelectedWorkspace()) {
+            fs::path wsPath = fromUtf8(this->control->getSettings()->getSersifWorkspaceFolder());
+            std::string dispName = wsPath.filename().empty() ? toUtf8(wsPath) : toUtf8(wsPath.filename());
+            if (gchar* upper = g_utf8_strup(dispName.c_str(), static_cast<gssize>(dispName.size()))) {
+                dispName = upper;
+                g_free(upper);
+            }
+            gtk_label_set_text(GTK_LABEL(this->projFolderLbl), dispName.c_str());
+            gtk_widget_set_tooltip_text(this->projFolderLbl, toUtf8(wsPath).c_str());
+        } else {
+            gtk_label_set_text(GTK_LABEL(this->projFolderLbl), _("NO FOLDER OPENED"));
+            gtk_widget_set_tooltip_text(this->projFolderLbl,
+                                        _("Open a workspace folder to organize your boards"));
         }
-        gtk_label_set_text(GTK_LABEL(this->projFolderLbl), dispName.c_str());
-        gtk_widget_set_tooltip_text(this->projFolderLbl, toUtf8(wsPath).c_str());
     }
     this->pendingRefresh = true;
     registerListener(control);
@@ -378,6 +384,19 @@ void SersifProjectsSidebarPage::refreshTree() {
     if (!this->treeStore || !this->control || !this->control->getSettings()) {
         return;
     }
+    if (!this->control->getSettings()->hasSelectedWorkspace()) {
+        this->refreshGeneration->fetch_add(1, std::memory_order_acq_rel);
+        this->pendingRefresh = false;
+        cancelInlineInput();
+        this->expandedFolderPaths.clear();
+        gtk_tree_store_clear(this->treeStore);
+        if (this->projFolderLbl) {
+            gtk_label_set_text(GTK_LABEL(this->projFolderLbl), _("NO FOLDER OPENED"));
+            gtk_widget_set_tooltip_text(this->projFolderLbl,
+                                        _("Open a workspace folder to organize your boards"));
+        }
+        return;
+    }
     if (!this->sidebarEnabled) {
         this->pendingRefresh = true;
         return;
@@ -424,9 +443,6 @@ void SersifProjectsSidebarPage::refreshTree() {
             return;
         }
         std::error_code ec;
-        if (!wsPath.empty() && !fs::exists(wsPath, ec)) {
-            fs::create_directories(wsPath, ec);
-        }
 
         TreeSnapshot snapshot;
         snapshot.wsPath = wsPath;
@@ -714,31 +730,32 @@ void SersifProjectsSidebarPage::commitInlineInput() {
 }
 
 void SersifProjectsSidebarPage::promptNewProject() {
+    if (!this->control || !this->control->getSettings()) {
+        return;
+    }
+    if (!this->control->getSettings()->hasSelectedWorkspace()) {
+        this->control->startQuickBoard();
+        return;
+    }
     beginInlineInput(InlineMode::NEW_FILE, getSelectedTargetDirectory(), {});
 }
 
 void SersifProjectsSidebarPage::promptNewFolder() {
+    if (!this->control || !this->control->getSettings()) {
+        return;
+    }
+    if (!this->control->getSettings()->hasSelectedWorkspace()) {
+        this->control->askToOpenWorkspaceFolder();
+        return;
+    }
     beginInlineInput(InlineMode::NEW_FOLDER, getSelectedTargetDirectory(), {});
 }
 
 void SersifProjectsSidebarPage::promptOpenWorkspaceFolder() {
-    GtkWidget* dlg = gtk_file_chooser_dialog_new(_("Open Folder"), this->control->getGtkWindow(),
-                                                 GTK_FILE_CHOOSER_ACTION_SELECT_FOLDER, _("Cancel"),
-                                                 GTK_RESPONSE_CANCEL, _("Open"), GTK_RESPONSE_ACCEPT, nullptr);
-    const std::string& curWs = this->control->getSettings()->getSersifWorkspaceFolder();
-    if (!curWs.empty()) {
-        gtk_file_chooser_set_current_folder(GTK_FILE_CHOOSER(dlg), curWs.c_str());
+    if (this->control) {
+        this->expandedFolderPaths.clear();
+        this->control->askToOpenWorkspaceFolder();
     }
-    if (gtk_dialog_run(GTK_DIALOG(dlg)) == GTK_RESPONSE_ACCEPT) {
-        gchar* folder = gtk_file_chooser_get_filename(GTK_FILE_CHOOSER(dlg));
-        if (folder) {
-            this->expandedFolderPaths.clear();
-            this->control->getSettings()->setSersifWorkspaceFolder(folder);
-            g_free(folder);
-            refreshTree();
-        }
-    }
-    gtk_widget_destroy(dlg);
 }
 
 void SersifProjectsSidebarPage::promptRenameItem(const fs::path& itemPath) {
@@ -790,6 +807,13 @@ void SersifProjectsSidebarPage::copyItem(const fs::path& itemPath, bool isDir) {
 }
 
 void SersifProjectsSidebarPage::pasteIntoDirectory(const fs::path& destDir) {
+    if (!this->control || !this->control->getSettings() ||
+        !this->control->getSettings()->hasSelectedWorkspace()) {
+        if (this->control) {
+            this->control->askToOpenWorkspaceFolder();
+        }
+        return;
+    }
     std::error_code ec;
     if (this->clipboardPath.empty() || !fs::exists(this->clipboardPath, ec)) {
         return;
@@ -1041,11 +1065,18 @@ gboolean SersifProjectsSidebarPage::onTreeButtonPress(GtkWidget* widget, GdkEven
     if (!gtk_tree_view_get_path_at_pos(tv, static_cast<gint>(event->x), static_cast<gint>(event->y), &path, nullptr,
                                        nullptr, nullptr)) {
         // Right-clicked empty workspace space
-        addItem(_("New Board..."), [self, wsRoot]() { self->beginInlineInput(InlineMode::NEW_FILE, wsRoot, {}); });
-        addItem(_("New Folder..."),
-                [self, wsRoot]() { self->beginInlineInput(InlineMode::NEW_FOLDER, wsRoot, {}); });
-        if (canPaste) {
-            addItem(_("Paste"), [self, wsRoot]() { self->pasteIntoDirectory(wsRoot); });
+        const bool hasWs = self->control->getSettings()->hasSelectedWorkspace();
+        if (hasWs) {
+            addItem(_("New Board..."), [self, wsRoot]() { self->beginInlineInput(InlineMode::NEW_FILE, wsRoot, {}); });
+            addItem(_("New Folder..."),
+                    [self, wsRoot]() { self->beginInlineInput(InlineMode::NEW_FOLDER, wsRoot, {}); });
+            if (canPaste) {
+                addItem(_("Paste"), [self, wsRoot]() { self->pasteIntoDirectory(wsRoot); });
+            }
+        } else {
+            addItem(_("New Board..."), [self]() { self->control->startQuickBoard(); });
+            addItem(_("New Folder..."), [self]() { self->control->askToOpenWorkspaceFolder(); });
+            addItem(_("Open Folder..."), [self]() { self->control->askToOpenWorkspaceFolder(); });
         }
         gtk_menu_shell_append(GTK_MENU_SHELL(menu), gtk_separator_menu_item_new());
         addItem(_("Refresh"), [self]() { self->refreshTree(); });
@@ -1219,6 +1250,15 @@ void SersifProjectsSidebarPage::onTreeDragDataReceived(GtkWidget* widget, GdkDra
     GtkTreeView* tv = GTK_TREE_VIEW(widget);
     gtk_tree_view_set_drag_dest_row(tv, nullptr, GTK_TREE_VIEW_DROP_AFTER);
     g_signal_stop_emission_by_name(widget, "drag-data-received");
+
+    if (!self->control || !self->control->getSettings() ||
+        !self->control->getSettings()->hasSelectedWorkspace()) {
+        gtk_drag_finish(context, FALSE, FALSE, time);
+        if (self->control) {
+            self->control->askToOpenWorkspaceFolder();
+        }
+        return;
+    }
 
     const gint len = gtk_selection_data_get_length(data);
     const guchar* bytes = gtk_selection_data_get_data(data);

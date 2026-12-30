@@ -16,6 +16,7 @@
 #include "gui/MainWindow.h"
 #include "gui/NewBoardHub.h"
 #include "gui/PageView.h"
+#include "gui/WelcomeScreen.h"
 #include "gui/scroll/ScrollHandling.h"
 #include "gui/sidebar/Sidebar.h"
 #include "model/Document.h"
@@ -255,6 +256,18 @@ Floating3DOverlayController::~Floating3DOverlayController() {
         g_object_remove_weak_pointer(G_OBJECT(hubBackdrop), reinterpret_cast<gpointer*>(&hubBackdrop));
         hubBackdrop = nullptr;
     }
+    if (welcomeWidget) {
+        if (welcomeShowHandler != 0) {
+            g_signal_handler_disconnect(welcomeWidget, welcomeShowHandler);
+            welcomeShowHandler = 0;
+        }
+        if (welcomeHideHandler != 0) {
+            g_signal_handler_disconnect(welcomeWidget, welcomeHideHandler);
+            welcomeHideHandler = 0;
+        }
+        g_object_remove_weak_pointer(G_OBJECT(welcomeWidget), reinterpret_cast<gpointer*>(&welcomeWidget));
+        welcomeWidget = nullptr;
+    }
     for (GtkWidget* w: mappedPopups) {
         if (w) {
             g_signal_handlers_disconnect_by_data(w, this);
@@ -409,6 +422,33 @@ void Floating3DOverlayController::attachNewBoardHub(GtkWidget* backdrop) {
     }
 }
 
+void Floating3DOverlayController::attachWelcomeScreen(GtkWidget* widget) {
+    if (welcomeWidget == widget) {
+        return;
+    }
+    if (welcomeWidget) {
+        if (welcomeShowHandler != 0) g_signal_handler_disconnect(welcomeWidget, welcomeShowHandler);
+        if (welcomeHideHandler != 0) g_signal_handler_disconnect(welcomeWidget, welcomeHideHandler);
+        g_object_remove_weak_pointer(G_OBJECT(welcomeWidget), reinterpret_cast<gpointer*>(&welcomeWidget));
+    }
+    welcomeWidget = widget;
+    welcomeShowHandler = 0;
+    welcomeHideHandler = 0;
+    if (welcomeWidget) {
+        g_object_add_weak_pointer(G_OBJECT(welcomeWidget), reinterpret_cast<gpointer*>(&welcomeWidget));
+        welcomeShowHandler = g_signal_connect(welcomeWidget, "show",
+                                              G_CALLBACK(+[](GtkWidget*, gpointer d) {
+                                                  static_cast<Floating3DOverlayController*>(d)->updateAirspaceVisibility();
+                                              }),
+                                              this);
+        welcomeHideHandler = g_signal_connect(welcomeWidget, "hide",
+                                              G_CALLBACK(+[](GtkWidget*, gpointer d) {
+                                                  static_cast<Floating3DOverlayController*>(d)->updateAirspaceVisibility();
+                                              }),
+                                              this);
+    }
+}
+
 void Floating3DOverlayController::installSignalHooks() {
     if (mapHookId == 0) {
         const guint mapSig = g_signal_lookup("map", GTK_TYPE_WIDGET);
@@ -502,6 +542,9 @@ bool Floating3DOverlayController::isObscured() const {
         return true;
     }
     if (mainWindow->getNewBoardHub() && mainWindow->getNewBoardHub()->isVisible()) {
+        return true;
+    }
+    if (mainWindow->getWelcomeScreen() && mainWindow->getWelcomeScreen()->isVisible()) {
         return true;
     }
     const bool anyPopupMapped = std::any_of(mappedPopups.begin(), mappedPopups.end(), [](GtkWidget* w) {

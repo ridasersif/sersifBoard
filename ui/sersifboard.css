@@ -2845,3 +2845,216 @@ window#aboutDialog button.sersif-about-close-btn {
 	padding: 6px 18px;
 	min-height: 32px;
 }
+
+/* =========================================================
+ * 16. WELCOME & WORKSPACE START SCREEN (#sersifWelcomeScreen)
+ * ========================================================= */
+#sersifWelcomeScreen {
+	font-family: "Segoe UI", "Inter", system-ui, sans-serif;
+	background-color: #1e1e1e;
+	color: #e4e4e7;
+	padding: 16px 24px 24px 24px;
+}
+
+#sersifWelcomeScreen scrolledwindow,
+#sersifWelcomeScreen scrolledwindow.frame,
+#sersifWelcomeScreen viewport {
+	background-color: transparent;
+	background-image: none;
+	border: none;
+	box-shadow: none;
+}
+
+.sersif-welcome-topbar {
+	padding: 2px 4px 8px 4px;
+	min-height: 32px;
+}
+
+.sersif-welcome-back-btn {
+	background-color: #252526;
+	background-image: none;
+	border: 1px solid #3c3c3c;
+	border-radius: 8px;
+	padding: 5px 12px;
+	min-height: 28px;
+	font-size: 12.5px;
+	font-weight: 600;
+	color: #e4e4e7;
+	box-shadow: none;
+	transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.sersif-welcome-back-btn:hover {
+	background-color: #2d2d30;
+	border-color: #007acc;
+}
+
+.sersif-welcome-column {
+	padding: 12px 12px 24px 12px;
+}
+
+.sersif-welcome-title {
+	font-size: 26px;
+	font-weight: 700;
+	letter-spacing: -0.2px;
+}
+
+.sersif-welcome-subtitle {
+	font-size: 13px;
+	color: #94a3b8;
+	margin-bottom: 6px;
+}
+
+.sersif-welcome-btn-primary,
+.sersif-welcome-btn-secondary {
+	border-radius: 8px;
+	min-height: 42px;
+	padding: 10px 16px;
+	font-weight: 600;
+	font-size: 14px;
+	background-image: none;
+	box-shadow: none;
+	transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.sersif-welcome-btn-primary {
+	background-color: #007acc;
+	border: 1px solid #007acc;
+	color: #ffffff;
+}
+
+.sersif-welcome-btn-primary:hover {
+	background-color: #1c97ea;
+	border-color: #1c97ea;
+}
+
+.sersif-welcome-btn-secondary {
+	background-color: #252526;
+	border: 1px solid #3c3c3c;
+	color: #e4e4e7;
+}
+
+.sersif-welcome-btn-secondary:hover {
+	background-color: #2d2d30;
+	border-color: #007acc;
+}
+
+.sersif-welcome-notice {
+	background-color: #252526;
+	border: 1px solid #007acc;
+	border-radius: 8px;
+	padding: 8px 12px;
+	font-size: 12.5px;
+	color: #e4e4e7;
+}
+
+.sersif-welcome-notice-close {
+	background-color: transparent;
+	background-image: none;
+	border: none;
+	box-shadow: none;
+	border-radius: 6px;
+	min-width: 22px;
+	min-height: 22px;
+	padding: 2px 5px;
+	font-size: 12px;
+	font-weight: 600;
+	color: #94a3b8;
+}
+
+.sersif-welcome-notice-close:hover {
+	background-color: #2d2d30;
+	color: #ffffff;
+}
+
+.sersif-welcome-section-lbl {
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: 0.2px;
+	margin-top: 4px;
+}
+
+.sersif-welcome-ws-card {
+	background-color: #252526;
+	border: 1px solid #3c3c3c;
+	border-radius: 8px;
+	padding: 10px 12px;
+	transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.sersif-welcome-ws-card:hover {
+	background-color: #2d2d30;
+	border-color: #007acc;
+}
+
+.sersif-welcome-ws-open,
+.sersif-welcome-ws-open:hover,
+.sersif-welcome-ws-open:active {
+	background-color: transparent;
+	background-image: none;
+	border: none;
+	box-shadow: none;
+	padding: 0px;
+	color: inherit;
+}
+
+.sersif-welcome-ws-name {
+	font-size: 13.5px;
+	font-weight: 600;
+}
+
+.sersif-welcome-ws-path {
+	font-size: 11.5px;
+	color: #94a3b8;
+}
+
+.sersif-welcome-ws-remove {
+	background-color: transparent;
+	background-image: none;
+	border: none;
+	border-radius: 6px;
+	box-shadow: none;
+	min-width: 26px;
+	min-height: 26px;
+	padding: 2px 6px;
+	font-size: 14px;
+	font-weight: 600;
+	color: #94a3b8;
+	transition: background-color 120ms ease, color 120ms ease;
+}
+
+.sersif-welcome-ws-remove:hover {
+	background-color: #37373d;
+	color: #ffffff;
+}
+
+.sersif-welcome-more-btn {
+	background-color: transparent;
+	background-image: none;
+	border: none;
+	border-radius: 6px;
+	box-shadow: none;
+	padding: 6px 14px;
+	font-size: 12.5px;
+	font-weight: 600;
+	color: #94a3b8;
+	transition: background-color 120ms ease, color 120ms ease;
+}
+
+.sersif-welcome-more-btn:hover {
+	background-color: #2d2d30;
+	color: #ffffff;
+}
+
+.sersif-welcome-empty {
+	font-size: 12.5px;
+	color: #94a3b8;
+	padding: 4px 2px;
+}
+
+.sersif-welcome-check {
+	font-size: 12.5px;
+	margin-top: 4px;
+	color: #e4e4e7;
+}
+

@@ -6,6 +6,7 @@
 
 #include "control/Control.h"
 #include "control/RecentManager.h"
+#include "gui/MainWindow.h"
 #include "gui/menus/StaticAssertActionNamespace.h"
 #include "util/Assert.h"
 #include "util/PathUtil.h"           // for fromUri, toUri, hasPdfFileExt
@@ -226,6 +227,9 @@ void RecentDocumentsSubmenu::setDisabled(bool disabled) {
 void RecentDocumentsSubmenu::openFileCallback(GSimpleAction* ga, GVariant* parameter, RecentDocumentsSubmenu* self) {
     auto index = g_variant_get_uint64(parameter);
     auto& path = index < self->srbFiles.size() ? self->srbFiles[index] : self->pdfFiles[index - self->srbFiles.size()];
+    if (self->control && self->control->getWindow()) {
+        self->control->getWindow()->hideWelcomeScreen();
+    }
     self->control->openFile(path);
 }
 

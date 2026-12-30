@@ -6,14 +6,19 @@
  * Copyright (C) 2026 Rida Sersif
  */
 
+#include <algorithm>
 #include <array>
 #include <fstream>
 #include <string>
+#include <system_error>
+#include <vector>
 
 #include <gtest/gtest.h>
 
 #include "control/settings/Settings.h"
 #include "control/settings/SettingsEnums.h"
+#include "util/PathUtil.h"
+#include "util/StringUtils.h"
 
 namespace {
 struct TempFileGuard {
@@ -23,6 +28,20 @@ struct TempFileGuard {
         fs::remove(path, ec);
     }
 };
+
+struct TempDirGuard {
+    fs::path path;
+    ~TempDirGuard() {
+        std::error_code ec;
+        fs::remove_all(path, ec);
+    }
+};
+
+std::string pathToUtf8(const fs::path& p) {
+    auto u8 = p.u8string();
+    auto sv = char_cast(u8);
+    return std::string(sv.data(), sv.size());
+}
 }  // namespace
 
 TEST(SettingsTest, testLoadDoesNotThrowForNonExistingFilePath) {
@@ -366,5 +385,231 @@ TEST(SettingsTest, toolbarToolVisibilityOverridesRoundTripResetAndResilience) {
         EXPECT_EQ(overrides.count("BAD_STR"), 0U);
         EXPECT_EQ(overrides.count("BAD_INT"), 0U);
         EXPECT_EQ(overrides.count("BAD_DBL"), 0U);
+    }
+}
+
+TEST(SettingsTest, workspaceDefaultsAreFalseAndEmpty) {
+    const fs::path missingPath = fs::temp_directory_path() / "sersifboard-workspace-defaults.xml";
+    TempFileGuard guard{missingPath};
+    std::error_code ec;
+    fs::remove(missingPath, ec);
+
+    Settings settings(missingPath);
+    EXPECT_FALSE(settings.hasSelectedWorkspace());
+    EXPECT_FALSE(settings.isAutoOpenLastWorkspace());
+    EXPECT_TRUE(settings.getRecentWorkspaces().empty());
+
+    settings.load();
+    EXPECT_FALSE(settings.hasSelectedWorkspace());
+    EXPECT_FALSE(settings.isAutoOpenLastWorkspace());
+    EXPECT_TRUE(settings.getRecentWorkspaces().empty());
+}
+
+TEST(SettingsTest, workspaceFlagsAndRecentWorkspacesRoundTrip) {
+    const fs::path outPath = fs::temp_directory_path() / "sersifboard-workspace-roundtrip.xml";
+    TempFileGuard guard{outPath};
+    std::error_code ec;
+    fs::remove(outPath, ec);
+
+    const std::string wsA = "C:/SersifWorkspaces/Physics";
+    const std::string wsB = "C:/SersifWorkspaces/Chemistry";
+
+    {
+        Settings settings(outPath);
+        settings.transactionStart();
+        settings.setHasSelectedWorkspace(true);
+        settings.setAutoOpenLastWorkspace(true);
+        settings.setRecentWorkspaces({wsA, wsB});
+        settings.transactionEnd();
+    }
+
+    {
+        Settings loaded(outPath);
+        ASSERT_TRUE(loaded.load());
+        EXPECT_TRUE(loaded.hasSelectedWorkspace());
+        EXPECT_TRUE(loaded.isAutoOpenLastWorkspace());
+        const std::vector<std::string> expected = {wsA, wsB};
+        EXPECT_EQ(loaded.getRecentWorkspaces(), expected);
+
+        loaded.setHasSelectedWorkspace(false);
+        loaded.setAutoOpenLastWorkspace(false);
+        loaded.setRecentWorkspaces({});
+    }
+
+    {
+        Settings reloaded(outPath);
+        ASSERT_TRUE(reloaded.load());
+        EXPECT_FALSE(reloaded.hasSelectedWorkspace());
+        EXPECT_FALSE(reloaded.isAutoOpenLastWorkspace());
+        EXPECT_TRUE(reloaded.getRecentWorkspaces().empty());
+    }
+}
+
+TEST(SettingsTest, recentWorkspacesMruDeduplicationCapAndRemoval) {
+    const fs::path tempRoot = Util::getTmpDirSubfolder("settings_recent_ws_mru");
+    TempDirGuard dirGuard{tempRoot};
+    const fs::path outPath = tempRoot / "settings.xml";
+    std::error_code ec;
+    fs::create_directories(tempRoot, ec);
+
+    const fs::path realAlpha = tempRoot / "Alpha";
+    const fs::path realBeta = tempRoot / "Beta";
+    fs::create_directories(realAlpha, ec);
+    fs::create_directories(realBeta, ec);
+    ASSERT_TRUE(fs::is_directory(realAlpha));
+    ASSERT_TRUE(fs::is_directory(realBeta));
+
+    std::string alphaFwd = pathToUtf8(realAlpha);
+    std::replace(alphaFwd.begin(), alphaFwd.end(), '\\', '/');
+    std::string alphaBackTrailing = alphaFwd;
+    std::replace(alphaBackTrailing.begin(), alphaBackTrailing.end(), '/', '\\');
+    alphaBackTrailing.push_back('\\');
+    const std::string betaStr = pathToUtf8(realBeta);
+
+    {
+        Settings settings(outPath);
+
+        // Empty string is ignored
+        settings.addRecentWorkspace("");
+        EXPECT_TRUE(settings.getRecentWorkspaces().empty());
+
+        // MRU order: Alpha then Beta -> [Beta, Alpha]
+        settings.addRecentWorkspace(alphaFwd);
+        settings.addRecentWorkspace(betaStr);
+        ASSERT_EQ(settings.getRecentWorkspaces().size(), 2U);
+        EXPECT_EQ(settings.getRecentWorkspaces()[0], betaStr);
+        EXPECT_EQ(settings.getRecentWorkspaces()[1], alphaFwd);
+
+        // Re-adding Alpha with different slash style + trailing slash deduplicates & promotes to index 0
+        settings.addRecentWorkspace(alphaBackTrailing);
+        {
+            const auto recent = settings.getRecentWorkspaces();
+            ASSERT_EQ(recent.size(), 2U);
+            EXPECT_EQ(recent[0], alphaBackTrailing);
+            EXPECT_EQ(recent[1], betaStr);
+        }
+
+        // Also verify deduplication on non-existent synthetic paths (/ vs \ and trailing slash)
+        const std::string synthFwd = "C:/NonExistentRoot/Classroom/Module1";
+        const std::string synthBackTrailing = "C:\\NonExistentRoot\\Classroom\\Module1\\";
+        const std::string synthOther = "C:/NonExistentRoot/Classroom/Module2";
+        settings.setRecentWorkspaces({synthFwd, synthOther});
+        settings.addRecentWorkspace(synthBackTrailing);
+        {
+            const auto recent = settings.getRecentWorkspaces();
+            ASSERT_EQ(recent.size(), 2U);
+            EXPECT_EQ(recent[0], synthBackTrailing);
+            EXPECT_EQ(recent[1], synthOther);
+        }
+
+        // Cap at Settings::MAX_RECENT_WORKSPACES (8)
+        EXPECT_EQ(Settings::MAX_RECENT_WORKSPACES, 8U);
+        settings.setRecentWorkspaces({});
+        for (int i = 1; i <= 10; ++i) {
+            settings.addRecentWorkspace("C:/Workspaces/Course_" + std::to_string(i));
+        }
+        {
+            const auto recent = settings.getRecentWorkspaces();
+            ASSERT_EQ(recent.size(), Settings::MAX_RECENT_WORKSPACES);
+            EXPECT_EQ(recent.front(), "C:/Workspaces/Course_10");
+            EXPECT_EQ(recent.back(), "C:/Workspaces/Course_3");
+        }
+
+        // removeRecentWorkspace normalizes separators and trailing slashes
+        settings.removeRecentWorkspace("C:\\Workspaces\\Course_10\\");
+        settings.removeRecentWorkspace("C:/Workspaces/Course_5/");
+        settings.removeRecentWorkspace("C:/Workspaces/DoesNotExist");
+        {
+            const auto recent = settings.getRecentWorkspaces();
+            ASSERT_EQ(recent.size(), 6U);
+            EXPECT_EQ(recent.front(), "C:/Workspaces/Course_9");
+            EXPECT_EQ(recent.back(), "C:/Workspaces/Course_3");
+        }
+    }
+
+    // Verify removals persisted to XML
+    {
+        Settings loaded(outPath);
+        ASSERT_TRUE(loaded.load());
+        const auto recent = loaded.getRecentWorkspaces();
+        ASSERT_EQ(recent.size(), 6U);
+        EXPECT_EQ(recent.front(), "C:/Workspaces/Course_9");
+        EXPECT_EQ(recent.back(), "C:/Workspaces/Course_3");
+    }
+}
+
+TEST(SettingsTest, upgradeMigrationSeedsRecentWorkspacesOnlyForExistingExplicitFolder) {
+    const fs::path tempRoot = Util::getTmpDirSubfolder("settings_ws_migration");
+    TempDirGuard dirGuard{tempRoot};
+    std::error_code ec;
+    fs::create_directories(tempRoot, ec);
+
+    const fs::path existingWs = tempRoot / "ExistingLegacyWorkspace";
+    fs::create_directories(existingWs, ec);
+    ASSERT_TRUE(fs::is_directory(existingWs));
+    const std::string existingWsUtf8 = pathToUtf8(existingWs);
+
+    // 1. Existing XML with explicit sersifWorkspaceFolder pointing to real dir and NO recentWorkspaces
+    {
+        const fs::path xmlPath = tempRoot / "legacy_valid.xml";
+        std::ofstream ofs(xmlPath, std::ios::binary | std::ios::trunc);
+        ASSERT_TRUE(ofs.is_open());
+        ofs << "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
+               "<settings>\n"
+               "  <property name=\"sersifWorkspaceFolder\" value=\""
+            << existingWsUtf8
+            << "\"/>\n"
+               "</settings>\n";
+        ofs.close();
+
+        Settings loaded(xmlPath);
+        ASSERT_TRUE(loaded.load());
+        EXPECT_FALSE(loaded.hasSelectedWorkspace());
+        EXPECT_FALSE(loaded.isAutoOpenLastWorkspace());
+        const auto recent = loaded.getRecentWorkspaces();
+        ASSERT_EQ(recent.size(), 1U);
+        EXPECT_EQ(recent[0], existingWsUtf8);
+    }
+
+    // 2. Existing XML with explicit sersifWorkspaceFolder pointing to non-existent dir -> no seed
+    {
+        const fs::path missingWs = tempRoot / "DeletedLegacyWorkspace";
+        const fs::path xmlPath = tempRoot / "legacy_missing.xml";
+        std::ofstream ofs(xmlPath, std::ios::binary | std::ios::trunc);
+        ASSERT_TRUE(ofs.is_open());
+        ofs << "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
+               "<settings>\n"
+               "  <property name=\"sersifWorkspaceFolder\" value=\""
+            << pathToUtf8(missingWs)
+            << "\"/>\n"
+               "</settings>\n";
+        ofs.close();
+
+        Settings loaded(xmlPath);
+        ASSERT_TRUE(loaded.load());
+        EXPECT_FALSE(loaded.hasSelectedWorkspace());
+        EXPECT_FALSE(loaded.isAutoOpenLastWorkspace());
+        EXPECT_TRUE(loaded.getRecentWorkspaces().empty());
+    }
+
+    // 3. Existing XML with explicit empty recentWorkspaces -> migration does not re-seed
+    {
+        const fs::path xmlPath = tempRoot / "explicit_empty_recent.xml";
+        std::ofstream ofs(xmlPath, std::ios::binary | std::ios::trunc);
+        ASSERT_TRUE(ofs.is_open());
+        ofs << "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
+               "<settings>\n"
+               "  <property name=\"sersifWorkspaceFolder\" value=\""
+            << existingWsUtf8
+            << "\"/>\n"
+               "  <property name=\"recentWorkspaces\" value=\"\"/>\n"
+               "</settings>\n";
+        ofs.close();
+
+        Settings loaded(xmlPath);
+        ASSERT_TRUE(loaded.load());
+        EXPECT_FALSE(loaded.hasSelectedWorkspace());
+        EXPECT_FALSE(loaded.isAutoOpenLastWorkspace());
+        EXPECT_TRUE(loaded.getRecentWorkspaces().empty());
     }
 }

@@ -23,6 +23,7 @@
 #include "control/Tool.h"                  // for Tool
 #include "control/ToolHandler.h"           // for Tool...
 #include "control/UpdateCheckService.h"
+#include "control/WorkspaceManager.h"
 #include "control/actions/ActionDatabase.h"         // for Acti...
 #include "control/jobs/AutosaveJob.h"               // for Auto...
 #include "control/jobs/BaseExportJob.h"             // for Base...
@@ -1827,6 +1828,9 @@ static std::unique_ptr<Document> createNewDocument(Control* ctrl, fs::path filep
 }
 
 void Control::newFile(fs::path filepath) {
+    if (this->win && !this->secondaryWorkspace) {
+        this->win->hideWelcomeScreen();
+    }
     const bool showHub = filepath.empty() && !this->secondaryWorkspace;
     if (showHub && this->settings && this->settings->isSersifVscodeAutoSave()) {
         this->createNewProjectTab();
@@ -1875,6 +1879,9 @@ void Control::askToOpenFile() {
         if (closed) {
             srb::OpenDlg::showOpenFileDialog(ctrl->getGtkWindow(), ctrl->settings, [ctrl](fs::path path) {
                 g_message("%s", (_F("file: {1}") % path.string()).c_str());
+                if (ctrl->win && !ctrl->secondaryWorkspace) {
+                    ctrl->win->hideWelcomeScreen();
+                }
                 ctrl->openFileWithoutSavingTheCurrentDocument(std::move(path), false, -1, [](bool) {});
             });
         }
@@ -2142,6 +2149,10 @@ void Control::openFile(fs::path filepath, std::function<void(bool)> callback, in
         return;
     }
 
+    if (this->win && !this->secondaryWorkspace) {
+        this->win->hideWelcomeScreen();
+    }
+
     if (!forceOpen && !this->secondaryWorkspace && this->settings && this->settings->isSersifVscodeAutoSave()) {
         if (Util::hasBoardFileExt(filepath)) {
             this->openProjectTab(std::move(filepath), std::move(callback), scrollToPage);
@@ -2328,6 +2339,9 @@ void Control::askToAnnotatePdf() {
             srb::OpenDlg::showAnnotatePdfDialog(ctrl->getGtkWindow(), ctrl->settings,
                                                 [ctrl](fs::path path, bool attachPdf) {
                                                     if (!path.empty()) {
+                                                        if (ctrl->win && !ctrl->secondaryWorkspace) {
+                                                            ctrl->win->hideWelcomeScreen();
+                                                        }
                                                         ctrl->openPdfFile(std::move(path), attachPdf, -1);
                                                     }
                                                 });
@@ -2775,6 +2789,9 @@ bool Control::flushCurrentWorkspaceSaveSync() {
 
     fs::path target = getEffectiveProjectPath();
     if (target.empty()) {
+        if (!(this->undoRedo && this->undoRedo->isChanged())) {
+            return false;
+        }
         fs::path sessDir = getSersifSessionsDir();
         for (int n = 1; n <= 999; ++n) {
             fs::path cand = sessDir / ("Draft-" + std::to_string(n) + ".srb");
@@ -2850,6 +2867,7 @@ void Control::openProjectTab(const fs::path& projectPath, std::function<void(boo
         return;
     }
     if (this->win) {
+        this->win->hideWelcomeScreen();
         this->win->hideNewBoardHub();
     }
     std::error_code ec;
@@ -2887,13 +2905,18 @@ void Control::createNewProjectTab(const fs::path& namedPath, bool flushOld) {
     if (this->secondaryWorkspace) {
         return;
     }
+    if (this->win) {
+        this->win->hideWelcomeScreen();
+    }
     if (flushOld) {
         this->flushCurrentWorkspaceSaveSync();
     }
 
     fs::path target = namedPath;
     if (target.empty()) {
-        std::string wsUtf8 = this->settings ? this->settings->getSersifWorkspaceFolder() : "";
+        std::string wsUtf8 = (this->settings && this->settings->hasSelectedWorkspace()) ?
+                                     this->settings->getSersifWorkspaceFolder() :
+                                     "";
         fs::path targetDir = !wsUtf8.empty() ? utf8ToPathStd(wsUtf8) : getSersifSessionsDir();
         std::error_code ec;
         fs::create_directories(targetDir, ec);
@@ -3013,6 +3036,311 @@ void Control::closeProjectTab(const fs::path& tabPath) {
     } else {
         this->notifyProjectUiRefresh();
     }
+}
+
+namespace {
+bool isPathEqualOrInsideDir(const fs::path& candidate, const fs::path& base) {
+    if (candidate.empty() || base.empty()) {
+        return false;
+    }
+    std::error_code ec;
+    if (fs::equivalent(candidate, base, ec)) {
+        return true;
+    }
+    auto normKey = [](const fs::path& p) {
+        std::string s = pathToUtf8Std(p.lexically_normal());
+        std::replace(s.begin(), s.end(), '\\', '/');
+        while (s.size() > 1 && s.back() == '/') {
+            s.pop_back();
+        }
+#ifdef _WIN32
+        std::transform(s.begin(), s.end(), s.begin(),
+                       [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+#endif
+        return s;
+    };
+    const std::string ck = normKey(candidate);
+    const std::string bk = normKey(base);
+    return ck == bk || (ck.size() > bk.size() && ck.compare(0, bk.size(), bk) == 0 && ck[bk.size()] == '/');
+}
+}  // namespace
+
+bool Control::hasActiveDismissibleBoard() const {
+    if (!getEffectiveProjectPath().empty()) {
+        return true;
+    }
+    if (this->doc && !this->doc->getPdfFilepath().empty()) {
+        return true;
+    }
+    return this->undoRedo && this->undoRedo->isChanged();
+}
+
+void Control::askToOpenWorkspaceFolder() {
+    fs::path preset;
+    if (this->settings && this->settings->hasSelectedWorkspace()) {
+        const fs::path ws = utf8ToPathStd(this->settings->getSersifWorkspaceFolder());
+        if (WorkspaceManager::isValidWorkspaceFolder(ws)) {
+            preset = ws;
+        }
+    }
+    srb::OpenDlg::showSelectFolderDialog(getGtkWindow(), _("Open Folder"), preset, [this](fs::path folder) {
+        if (!folder.empty()) {
+            this->openWorkspaceFolder(folder);
+        }
+    });
+}
+
+void Control::finalizeOpenedWorkspace(const fs::path& folderPath) {
+    if (this->secondaryWorkspace || !this->settings || !this->settings->hasSelectedWorkspace()) {
+        return;
+    }
+    const fs::path currentWs = utf8ToPathStd(this->settings->getSersifWorkspaceFolder());
+    if (!isPathEqualOrInsideDir(folderPath, currentWs)) {
+        return;
+    }
+
+    if (this->settings->isSersifVscodeAutoSave()) {
+        std::error_code ec;
+        const fs::path curEff = getEffectiveProjectPath();
+        if (!curEff.empty() && isPathEqualOrInsideDir(curEff, folderPath) && fs::exists(curEff, ec)) {
+            this->updateWindowTitle();
+            this->notifyProjectUiRefresh();
+            if (this->sidebar) {
+                this->sidebar->refreshExplorer();
+            }
+            return;
+        }
+
+        fs::path tabToOpen;
+        const std::string& activeStr = this->settings->getSersifActiveProject();
+        if (!activeStr.empty()) {
+            fs::path ap = utf8ToPathStd(activeStr);
+            if (fs::exists(ap, ec) && isPathEqualOrInsideDir(ap, folderPath)) {
+                tabToOpen = ap;
+            }
+        }
+        if (tabToOpen.empty()) {
+            for (const auto& t: this->settings->getSersifOpenProjects()) {
+                fs::path tp = utf8ToPathStd(t);
+                if (fs::exists(tp, ec) && isPathEqualOrInsideDir(tp, folderPath)) {
+                    tabToOpen = tp;
+                    break;
+                }
+            }
+        }
+
+        if (!tabToOpen.empty()) {
+            this->openProjectTab(tabToOpen, [this](bool) {
+                if (this->sidebar) {
+                    this->sidebar->refreshExplorer();
+                }
+            });
+            return;
+        }
+
+        this->createNewProjectTab(fs::path{}, false);
+        if (this->sidebar) {
+            this->sidebar->refreshExplorer();
+        }
+    }
+}
+
+void Control::openWorkspaceFolder(const fs::path& folderPath) {
+    if (this->secondaryWorkspace || !this->settings) {
+        return;
+    }
+    const std::string folderUtf8 = pathToUtf8Std(folderPath);
+    if (!WorkspaceManager::isValidWorkspaceFolder(folderPath)) {
+        this->settings->removeRecentWorkspace(folderUtf8);
+        const std::string msg = FS(_F("Workspace folder not found: {1}") % folderUtf8);
+        if (this->win) {
+            this->win->refreshWelcomeScreen();
+            if (this->win->isWelcomeScreenVisible()) {
+                this->win->showWelcomeStatusNotice(msg);
+            } else {
+                SrbMsgBox::showErrorToUser(getGtkWindow(), msg);
+            }
+        } else {
+            SrbMsgBox::showErrorToUser(getGtkWindow(), msg);
+        }
+        return;
+    }
+
+    const bool wasEmpty = WorkspaceManager::isWorkspaceFolderEmpty(folderPath);
+
+    if (this->settings->hasSelectedWorkspace() || this->settings->isSersifVscodeAutoSave()) {
+        this->flushCurrentWorkspaceSaveSync();
+    }
+
+    std::error_code ec;
+    std::vector<std::string> remainingTabs;
+    for (const auto& t: this->settings->getSersifOpenProjects()) {
+        fs::path tp = utf8ToPathStd(t);
+        if (fs::exists(tp, ec) && isPathEqualOrInsideDir(tp, folderPath)) {
+            remainingTabs.push_back(t);
+        }
+    }
+
+    std::string nextActiveStr;
+    const std::string& prevActive = this->settings->getSersifActiveProject();
+    if (!prevActive.empty()) {
+        fs::path ap = utf8ToPathStd(prevActive);
+        if (fs::exists(ap, ec) && isPathEqualOrInsideDir(ap, folderPath)) {
+            nextActiveStr = prevActive;
+        }
+    }
+    if (nextActiveStr.empty() && !remainingTabs.empty()) {
+        nextActiveStr = remainingTabs.front();
+    }
+
+    const fs::path curEff = getEffectiveProjectPath();
+    if (!curEff.empty() && !isPathEqualOrInsideDir(curEff, folderPath)) {
+        this->activeDraftSessionPath.clear();
+        if (this->doc) {
+            this->doc->lock();
+            this->doc->setFilepath("");
+            this->doc->unlock();
+        }
+        if (this->undoRedo) {
+            this->undoRedo->documentAutosaved();
+            this->undoRedo->documentSaved();
+        }
+    }
+
+    this->settings->transactionStart();
+    this->settings->setSersifWorkspaceFolder(folderUtf8);
+    this->settings->setHasSelectedWorkspace(true);
+    this->settings->addRecentWorkspace(folderUtf8);
+    this->settings->setSersifOpenProjects(remainingTabs);
+    this->settings->setSersifActiveProject(nextActiveStr);
+    this->settings->transactionEnd();
+
+    if (this->win) {
+        this->win->hideWelcomeScreen();
+        this->win->hideNewBoardHub();
+    }
+    if (this->sidebar) {
+        this->sidebar->showExplorerSidebar();
+    }
+    if (this->win) {
+        this->setShowSidebar(true);
+    }
+    if (this->sidebar) {
+        this->sidebar->refreshExplorer();
+    }
+    this->notifyProjectUiRefresh();
+
+    if (wasEmpty) {
+        enum { CREATE = 1, SKIP = 2 };
+        const std::string title = _("Starter Workspace Layout");
+        const std::string msg = _(
+                "This folder is empty. Would you like to create a starter teaching folder layout "
+                "(Courses/, Exercises/, Exams/, Quick Notes/)?");
+        SrbMsgBox::askQuestion(
+                getGtkWindow(), title, msg, {{_("Create Starter Folders"), CREATE}, {_("Keep Empty"), SKIP}},
+                [this, folderPath](int resp) {
+                    if (resp == CREATE) {
+                        std::string errMsg;
+                        if (!WorkspaceManager::createStarterWorkspaceLayout(folderPath, &errMsg)) {
+                            SrbMsgBox::showErrorToUser(getGtkWindow(), errMsg);
+                        }
+                        if (this->sidebar) {
+                            this->sidebar->refreshExplorer();
+                        }
+                    }
+                    this->finalizeOpenedWorkspace(folderPath);
+                });
+    } else {
+        this->finalizeOpenedWorkspace(folderPath);
+    }
+}
+
+void Control::closeWorkspace() {
+    if (this->secondaryWorkspace) {
+        return;
+    }
+    this->clearSelectionEndText();
+
+    if (this->settings && this->settings->isSersifVscodeAutoSave()) {
+        if (!getEffectiveProjectPath().empty() || (this->undoRedo && this->undoRedo->isChanged())) {
+            this->flushCurrentWorkspaceSaveSync();
+        }
+    }
+
+    if (this->settings) {
+        this->settings->transactionStart();
+        this->settings->setHasSelectedWorkspace(false);
+        this->settings->setSersifOpenProjects({});
+        this->settings->setSersifActiveProject("");
+        this->settings->transactionEnd();
+    }
+
+    this->activeDraftSessionPath.clear();
+    this->replaceDocument(createNewDocument(this, fs::path{}, std::nullopt), -1);
+    if (this->undoRedo) {
+        this->undoRedo->documentAutosaved();
+        this->undoRedo->documentSaved();
+    }
+
+    if (this->sidebar) {
+        this->sidebar->refreshExplorer();
+    }
+    this->updateWindowTitle();
+    this->notifyProjectUiRefresh();
+
+    if (this->win) {
+        this->win->hideNewBoardHub();
+        this->win->closeExtensionDetails();
+        this->win->showWelcomeScreen();
+    }
+}
+
+void Control::showWelcomeScreen() {
+    if (this->secondaryWorkspace || !this->win) {
+        return;
+    }
+    this->win->showWelcomeScreen();
+}
+
+void Control::startQuickBoard() {
+    if (this->secondaryWorkspace) {
+        return;
+    }
+    if (this->win) {
+        this->win->hideWelcomeScreen();
+        this->win->hideNewBoardHub();
+    }
+
+    const bool untouchedBlank = getEffectiveProjectPath().empty() &&
+                                (!this->doc || this->doc->getPdfFilepath().empty()) &&
+                                !(this->undoRedo && this->undoRedo->isChanged());
+
+    if (this->settings && this->settings->isSersifVscodeAutoSave()) {
+        this->createNewProjectTab(fs::path{}, !untouchedBlank);
+    } else if (!untouchedBlank) {
+        this->close(
+                [ctrl = this](bool closed) {
+                    if (closed) {
+                        ctrl->replaceDocument(createNewDocument(ctrl, fs::path{}, std::nullopt), -1);
+                    }
+                },
+                true);
+    } else {
+        this->updateWindowTitle();
+        this->notifyProjectUiRefresh();
+    }
+}
+
+void Control::askToOpenFileFromWelcome() {
+    srb::OpenDlg::showOpenFileDialog(getGtkWindow(), this->settings, [ctrl = this](fs::path path) {
+        if (path.empty()) {
+            return;
+        }
+        if (ctrl->win && !ctrl->secondaryWorkspace) {
+            ctrl->win->hideWelcomeScreen();
+        }
+        ctrl->openFile(std::move(path));
+    });
 }
 
 void Control::closeProjectTabsUnderPath(const fs::path& pathOrDir) {

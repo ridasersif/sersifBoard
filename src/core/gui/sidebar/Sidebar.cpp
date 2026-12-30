@@ -41,7 +41,9 @@ Sidebar::Sidebar(GladeGui* gui, Control* control): control(control) {
 }
 
 void Sidebar::initTabs(GtkWidget* sidebarContents) {
-    addTab(std::make_unique<SersifProjectsSidebarPage>(this->control));
+    auto projects = std::make_unique<SersifProjectsSidebarPage>(this->control);
+    this->projectsPage = projects.get();
+    addTab(std::move(projects));
     addTab(std::make_unique<SidebarPreviewPages>(this->control));
     addTab(std::make_unique<SidebarIndexPage>(this->control));
     addTab(std::make_unique<SidebarPreviewLayers>(this->control, false));
@@ -109,6 +111,19 @@ void Sidebar::initTabs(GtkWidget* sidebarContents) {
                                         this->control->getSettings()->isSidebarVisible() :
                                         true;
     updateVisibleTabs();
+}
+
+void Sidebar::showExplorerSidebar() {
+    this->setSelectedTab(0);
+    if (!this->sidebarPanelVisible && this->control) {
+        this->control->setShowSidebar(true);
+    }
+}
+
+void Sidebar::refreshExplorer() {
+    if (this->projectsPage) {
+        this->projectsPage->refreshTree();
+    }
 }
 
 void Sidebar::showExtensionsSidebar() {

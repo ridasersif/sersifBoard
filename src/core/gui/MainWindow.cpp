@@ -29,6 +29,7 @@
 #include "gui/SearchBar.h"                              // for SearchBar
 #include "gui/SersifPdfDockPanel.h"                     // for SersifPdfDockPanel
 #include "gui/SersifSettingsModal.h"                    // for SersifSettingsModal
+#include "gui/WelcomeScreen.h"                          // for WelcomeScreen
 #include "gui/inputdevices/InputEvents.h"               // for INPUT_DEVICE_TOUC...
 #include "gui/menus/menubar/Menubar.h"                  // for Menubar
 #include "gui/menus/menubar/ToolbarSelectionSubmenu.h"  // for ToolbarSelectionSubmenu
@@ -145,6 +146,32 @@ MainWindow::MainWindow(GladeSearchpath* gladeSearchPath, Control* control, GtkAp
                 }
             }
         }
+        if (mw && mw->welcomeScreen && mw->welcomeScreen->isVisible()) {
+            if (e && e->type == GDK_KEY_PRESS && e->key.keyval == GDK_KEY_Escape) {
+                if (mw->welcomeScreen->isDismissible()) {
+                    mw->welcomeScreen->hide();
+                }
+                return TRUE;
+            }
+            if (e && (e->type == GDK_KEY_PRESS || e->type == GDK_KEY_RELEASE)) {
+                const guint mods = e->key.state & gtk_accelerator_get_default_mod_mask();
+                if ((mods & (GDK_CONTROL_MASK | GDK_MOD1_MASK | GDK_META_MASK)) == 0) {
+                    const guint kv = e->key.keyval;
+                    const bool isNavOrActivateKey =
+                            (kv == GDK_KEY_Return || kv == GDK_KEY_KP_Enter || kv == GDK_KEY_space ||
+                             kv == GDK_KEY_Tab || kv == GDK_KEY_ISO_Left_Tab || kv == GDK_KEY_Up ||
+                             kv == GDK_KEY_Down || kv == GDK_KEY_Left || kv == GDK_KEY_Right);
+                    GtkWidget* focus = gtk_window_get_focus(GTK_WINDOW(w));
+                    const bool focusInWelcome =
+                            focus && mw->welcomeScreen->getWidget() &&
+                            (focus == mw->welcomeScreen->getWidget() ||
+                             gtk_widget_is_ancestor(focus, mw->welcomeScreen->getWidget()));
+                    if (!isNavOrActivateKey || !focusInWelcome) {
+                        return TRUE;
+                    }
+                }
+            }
+        }
         if (mw && mw->newBoardHub && mw->newBoardHub->isVisible()) {
             if (e && e->type == GDK_KEY_PRESS && e->key.keyval == GDK_KEY_Escape) {
                 mw->newBoardHub->hide();
@@ -227,6 +254,7 @@ MainWindow::~MainWindow() {
     this->extensionDetailsPage.reset();
     this->floating3DOverlay.reset();
     this->newBoardHub.reset();
+    this->welcomeScreen.reset();
     this->floatingSelectionBar.reset();
     if (this->pdfPanedResizeTimerId != 0) {
         g_source_remove(this->pdfPanedResizeTimerId);
@@ -524,6 +552,7 @@ void MainWindow::dragDataRecived(GtkWidget* widget, GdkDragContext* dragContext,
 
     guchar* text = gtk_selection_data_get_text(data);
     if (text) {
+        win->hideWelcomeScreen();
         win->getActiveControl()->clipboardPasteText(reinterpret_cast<const char*>(text));
 
         g_free(text);
@@ -533,6 +562,7 @@ void MainWindow::dragDataRecived(GtkWidget* widget, GdkDragContext* dragContext,
 
     srb::util::GObjectSPtr<GdkPixbuf> image(gtk_selection_data_get_pixbuf(data), srb::util::adopt);
     if (image) {
+        win->hideWelcomeScreen();
         win->getActiveControl()->clipboardPasteImage(image.get());
 
         gtk_drag_finish(dragContext, true, false, time);
@@ -566,6 +596,7 @@ void MainWindow::dragDataRecived(GtkWidget* widget, GdkDragContext* dragContext,
                 }
 
                 if (pixbuf) {
+                    win->hideWelcomeScreen();
                     win->control->clipboardPasteImage(pixbuf.get());
                 }
             } else {
@@ -1380,6 +1411,13 @@ void MainWindow::initSersifStudioChrome() {
             gtk_widget_set_name(projBar, "sersifProjectTabsBar");
             this->sersifProjectTabsBar = projBar;
 
+            GtkWidget* homeBtn = gtk_button_new_with_label("⌂");
+            gtk_widget_set_can_focus(homeBtn, FALSE);
+            gtk_widget_add_css_class(homeBtn, "sersif-proj-tab-add");
+            gtk_widget_set_tooltip_text(homeBtn, _("Welcome Screen / Home"));
+            gtk_actionable_set_action_name(GTK_ACTIONABLE(homeBtn), "win.show-home");
+            gtk_box_pack_start(GTK_BOX(projBar), homeBtn, FALSE, FALSE, 0);
+
             GtkWidget* tabSc = gtk_scrolled_window_new();
             gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(tabSc), GTK_POLICY_AUTOMATIC, GTK_POLICY_NEVER);
             gtk_widget_set_hexpand(tabSc, TRUE);
@@ -1548,11 +1586,18 @@ void MainWindow::initSersifStudioChrome() {
     if (this->sersifCanvasOverlay && !this->newBoardHub) {
         this->newBoardHub = std::make_unique<NewBoardHub>(this, GTK_OVERLAY(this->sersifCanvasOverlay), this->control);
     }
+    if (this->sersifCanvasOverlay && !this->welcomeScreen) {
+        this->welcomeScreen =
+                std::make_unique<WelcomeScreen>(this, GTK_OVERLAY(this->sersifCanvasOverlay), this->control);
+    }
     if (this->sersifCanvasOverlay && !this->floating3DOverlay) {
         this->floating3DOverlay =
                 std::make_unique<Floating3DOverlayController>(this, this->control, this->sersifCanvasOverlay);
         if (this->newBoardHub) {
             this->floating3DOverlay->attachNewBoardHub(this->newBoardHub->getWidget());
+        }
+        if (this->welcomeScreen) {
+            this->floating3DOverlay->attachWelcomeScreen(this->welcomeScreen->getWidget());
         }
         if (this->sersifBoardWorkspaceRow && GTK_IS_BOX(this->sersifBoardWorkspaceRow)) {
             if (!this->floating3DInspector) {
@@ -1651,6 +1696,7 @@ void MainWindow::initSersifStudioChrome() {
 }
 
 void MainWindow::showNewBoardHub() {
+    this->hideWelcomeScreen();
     this->closeExtensionDetails();
     if (this->newBoardHub) {
         this->newBoardHub->show();
@@ -1663,10 +1709,41 @@ void MainWindow::hideNewBoardHub() {
     }
 }
 
+void MainWindow::showWelcomeScreen() {
+    this->hideNewBoardHub();
+    this->closeExtensionDetails();
+    if (this->welcomeScreen) {
+        this->welcomeScreen->show();
+    }
+}
+
+void MainWindow::hideWelcomeScreen() {
+    if (this->welcomeScreen) {
+        this->welcomeScreen->hide();
+    }
+}
+
+void MainWindow::refreshWelcomeScreen() {
+    if (this->welcomeScreen && this->welcomeScreen->isVisible()) {
+        this->welcomeScreen->refresh();
+    }
+}
+
+void MainWindow::showWelcomeStatusNotice(const std::string& message) {
+    if (this->welcomeScreen) {
+        this->welcomeScreen->showStatusNotice(message);
+    }
+}
+
+bool MainWindow::isWelcomeScreenVisible() const {
+    return this->welcomeScreen && this->welcomeScreen->isVisible();
+}
+
 void MainWindow::openExtensionDetails(ExtensionDetailsContext ctx) {
     if (this->extensionShapesDrawer && this->extensionShapesDrawer->isOpen()) {
         this->extensionShapesDrawer->closeDrawer();
     }
+    this->hideWelcomeScreen();
     this->hideNewBoardHub();
     if (!this->extensionDetailsPage && this->sersifCanvasOverlay) {
         this->extensionDetailsPage =
@@ -2790,6 +2867,53 @@ void MainWindow::applySersifGlobalThemeCss(const std::string& rawThemeId) {
                    "#sersifSpotlightBtn:checked, headerbar#sersifHeaderBar togglebutton#sersifSpotlightBtn:checked { "
                    "background-color: ") +
            p.accent + "; border-color: " + p.accent + "; color: " + p.accentText + "; }\n";
+
+    // 13. Welcome & Workspace Start Screen (#sersifWelcomeScreen)
+    css += std::string("#sersifWelcomeScreen { background-color: ") + p.bg + "; background-image: none; color: " +
+           p.text + "; }\n";
+    css += "#sersifWelcomeScreen scrolledwindow, #sersifWelcomeScreen scrolledwindow.frame, "
+           "#sersifWelcomeScreen viewport { background-color: transparent; background-image: none; border: none; "
+           "box-shadow: none; }\n";
+    css += std::string("#sersifWelcomeScreen .sersif-welcome-title, #sersifWelcomeScreen .sersif-welcome-section-lbl, "
+                       "#sersifWelcomeScreen .sersif-welcome-ws-name, #sersifWelcomeScreen .sersif-welcome-check, "
+                       "#sersifWelcomeScreen .sersif-welcome-check label { color: ") +
+           p.text + "; }\n";
+    css += std::string("#sersifWelcomeScreen .sersif-welcome-subtitle, #sersifWelcomeScreen .sersif-welcome-ws-path, "
+                       "#sersifWelcomeScreen .sersif-welcome-empty { color: ") +
+           p.mutedText + "; }\n";
+    css += std::string("#sersifWelcomeScreen .sersif-welcome-btn-primary { background-color: ") + p.accent +
+           "; background-image: none; border: 1px solid " + p.accent + "; color: " + p.accentText + "; }\n";
+    css += std::string("#sersifWelcomeScreen .sersif-welcome-btn-primary label { color: ") + p.accentText + "; }\n";
+    css += std::string("#sersifWelcomeScreen .sersif-welcome-btn-primary:hover { background-color: ") +
+           p.accentHover + "; border-color: " + p.accentHover + "; }\n";
+    css += std::string(
+                   "#sersifWelcomeScreen .sersif-welcome-btn-secondary, #sersifWelcomeScreen .sersif-welcome-ws-card, "
+                   "#sersifWelcomeScreen .sersif-welcome-back-btn { background-color: ") +
+           p.surface + "; background-image: none; border: 1px solid " + p.border + "; color: " + p.text + "; }\n";
+    css += std::string("#sersifWelcomeScreen .sersif-welcome-btn-secondary label, "
+                       "#sersifWelcomeScreen .sersif-welcome-back-btn label { color: ") +
+           p.text + "; }\n";
+    css += std::string("#sersifWelcomeScreen .sersif-welcome-btn-secondary:hover, "
+                       "#sersifWelcomeScreen .sersif-welcome-ws-card:hover, "
+                       "#sersifWelcomeScreen .sersif-welcome-back-btn:hover { background-color: ") +
+           p.hoverBg + "; border-color: " + p.accent + "; color: " + p.text + "; }\n";
+    css += "#sersifWelcomeScreen .sersif-welcome-ws-open, #sersifWelcomeScreen .sersif-welcome-ws-open:hover, "
+           "#sersifWelcomeScreen .sersif-welcome-ws-open:active { background-color: transparent; "
+           "background-image: none; border: none; box-shadow: none; color: inherit; }\n";
+    css += std::string("#sersifWelcomeScreen .sersif-welcome-ws-remove, #sersifWelcomeScreen .sersif-welcome-more-btn, "
+                       "#sersifWelcomeScreen .sersif-welcome-notice-close { background-color: transparent; "
+                       "background-image: none; border: none; box-shadow: none; color: ") +
+           p.mutedText + "; }\n";
+    css += std::string("#sersifWelcomeScreen .sersif-welcome-ws-remove:hover, "
+                       "#sersifWelcomeScreen .sersif-welcome-more-btn:hover, "
+                       "#sersifWelcomeScreen .sersif-welcome-notice-close:hover { background-color: ") +
+           p.hoverBg + "; color: " + p.text + "; }\n";
+    css += std::string("#sersifWelcomeScreen .sersif-welcome-notice { background-color: ") + p.surfaceAlt +
+           "; border: 1px solid " + p.accent + "; color: " + p.text + "; }\n";
+    css += std::string("#sersifWelcomeScreen checkbutton check { background-color: ") + p.inputBg +
+           "; background-image: none; border-color: " + p.border + "; }\n";
+    css += std::string("#sersifWelcomeScreen checkbutton check:checked { background-color: ") + p.accent +
+           "; background-image: none; border-color: " + p.accent + "; color: " + p.accentText + "; }\n";
 
     if (!this->sersifGlobalThemeProvider) {
         this->sersifGlobalThemeProvider = gtk_css_provider_new();

@@ -24,6 +24,7 @@
 #include <libintl.h>      // for bindtextdomain, textdomain
 
 #include "control/RecentManager.h"           // for RecentManager
+#include "control/WorkspaceManager.h"        // for WorkspaceManager
 #include "control/jobs/ExportParameters.h"   // for ExportBackgroundType
 #include "control/jobs/SersifScheduler.h"   // for SersifScheduler
 #include "control/settings/LatexSettings.h"  // for LatexSettings
@@ -34,11 +35,13 @@
 #include "gui/GladeSearchpath.h"             // for GladeSearchpath
 #include "gui/MainWindow.h"                  // for MainWindow
 #include "gui/BoardView.h"                 // for BoardView
+#include "gui/sidebar/Sidebar.h"             // for Sidebar
 #include "model/Document.h"                  // for Document
 #include "undo/EmergencySaveRestore.h"       // for EmergencySaveRestore
 #include "undo/UndoRedoHandler.h"            // for UndoRedoHandler
 #include "util/PathUtil.h"                   // for getConfigFolder, openFil...
 #include "util/PlaceholderString.h"          // for PlaceholderString
+#include "util/StringUtils.h"                // for toLowerCase
 #include "util/Util.h"                       // for execInUiThread
 #include "util/VersionInfo.h"                // for getVersionInfo
 #include "util/SrbMsgBox.h"                  // for SrbMsgBox
@@ -100,6 +103,9 @@ void checkForEmergencySave(Control* control) {
                     deleteFile(file, ctrl->getGtkWindow());
                 } else if (response == RESTORE_FILE) {
                     ctrl->openFileWithoutSavingTheCurrentDocument(file, false, -1, [ctrl, file](bool) {
+                        if (ctrl->getWindow()) {
+                            ctrl->getWindow()->hideWelcomeScreen();
+                        }
                         ctrl->getDocument()->setFilepath("");
 
                         // Todo Make sure the document is changed + ask for saving
@@ -363,6 +369,9 @@ void on_open_files(GApplication* application, gpointer f, gint numFiles, gchar* 
 
     try {
         if (fs::exists(p)) {
+            if (app_data->win) {
+                app_data->win->hideWelcomeScreen();
+            }
             app_data->control->openFile(fs::absolute(p));
         } else {
             const std::string msg = FS(_F("File {1} does not exist.") % p.u8string());
@@ -418,6 +427,32 @@ void on_startup(GApplication* application, XMPtr app_data) {
         app_data->control->getSettings()->save();
     }
 
+    fs::path cliFile;
+    bool multipleCliFiles = false;
+    if (app_data->optFilename) {
+        if (g_strv_length(app_data->optFilename) != 1) {
+            multipleCliFiles = true;
+        }
+        cliFile = Util::fromGFilename(app_data->optFilename[0]);
+        try {
+            cliFile = fs::absolute(cliFile);
+        } catch (const fs::filesystem_error& e) {
+            g_warning("Unable to convert path %s to absolute path: %s", app_data->optFilename[0], e.what());
+        }
+    }
+
+    Settings* settings = app_data->control->getSettings();
+    const StartupRoute route = WorkspaceManager::resolveStartupRoute(cliFile, *settings);
+    if (route.destination == StartupDestination::WELCOME_SCREEN) {
+        settings->setHasSelectedWorkspace(false);
+        if (!settings->getSersifOpenProjects().empty()) {
+            settings->setSersifOpenProjects({});
+        }
+        if (!settings->getSersifActiveProject().empty()) {
+            settings->setSersifActiveProject("");
+        }
+    }
+
     app_data->win = std::make_unique<MainWindow>(app_data->gladePath.get(), app_data->control.get(),
                                                  GTK_APPLICATION(application));
     app_data->control->initWindow(app_data->win.get(), app_data->disableAudio);
@@ -428,60 +463,82 @@ void on_startup(GApplication* application, XMPtr app_data) {
 
     app_data->win->show(nullptr);
 
+    if (multipleCliFiles) {
+        const std::string msg = _("Sorry, Sersif Board can only open one file at once.\n"
+                                  "Others are ignored.");
+        SrbMsgBox::showErrorToUser(GTK_WINDOW(app_data->win->getWindow()), msg);
+    }
+
+    auto isInsideWorkspace = [](const fs::path& candidate, const fs::path& base) -> bool {
+        if (candidate.empty() || base.empty()) {
+            return false;
+        }
+        std::error_code eqEc;
+        if (fs::equivalent(candidate, base, eqEc)) {
+            return true;
+        }
+        auto normKey = [](const fs::path& path) {
+            const auto u8 = path.lexically_normal().u8string();
+            std::string s(reinterpret_cast<const char*>(u8.data()), u8.size());
+            std::replace(s.begin(), s.end(), '\\', '/');
+            while (s.size() > 1 && s.back() == '/') {
+                s.pop_back();
+            }
+#ifdef _WIN32
+            s = StringUtils::toLowerCase(s);
+#endif
+            return s;
+        };
+        const std::string ck = normKey(candidate);
+        const std::string bk = normKey(base);
+        return ck == bk || (ck.size() > bk.size() && ck.compare(0, bk.size(), bk) == 0 && ck[bk.size()] == '/');
+    };
+
     fs::path p;
-    if (app_data->optFilename) {
-        if (g_strv_length(app_data->optFilename) != 1) {
-            const std::string msg = _("Sorry, Sersif Board can only open one file at once.\n"
-                                      "Others are ignored.");
-            SrbMsgBox::showErrorToUser(GTK_WINDOW(app_data->win->getWindow()), msg);
-        }
-        p = Util::fromGFilename(app_data->optFilename[0]);
-        try {
-            p = fs::absolute(p);
-        } catch (const fs::filesystem_error& e) {
-            g_warning("Unable to convert path %s to absolute path: %s", app_data->optFilename[0], e.what());
-        }
-    } else if (app_data->control->getSettings()->isSersifVscodeAutoSave()) {
-        auto* settings = app_data->control->getSettings();
-        auto rawTabs = settings->getSersifOpenProjects();
-        std::vector<std::string> validTabs;
-        std::error_code err;
-        for (const auto& t: rawTabs) {
-            fs::path tp(std::u8string_view(reinterpret_cast<const char8_t*>(t.data()), t.size()));
-            if (fs::exists(tp, err)) {
-                validTabs.push_back(t);
-            }
-        }
-        settings->setSersifOpenProjects(validTabs);
-        const std::string& activeStr = settings->getSersifActiveProject();
-        if (!activeStr.empty()) {
-            fs::path ap(std::u8string_view(reinterpret_cast<const char8_t*>(activeStr.data()), activeStr.size()));
-            if (fs::exists(ap, err)) {
-                p = ap;
-            }
-        }
-        if (p.empty() && !validTabs.empty()) {
-            const std::string& firstStr = validTabs.front();
-            fs::path fp(std::u8string_view(reinterpret_cast<const char8_t*>(firstStr.data()), firstStr.size()));
-            if (fs::exists(fp, err)) {
-                p = fp;
-            }
-        }
-    } else if (app_data->control->getSettings()->isAutoloadMostRecent()) {
-        auto most_recent = RecentManager::getMostRecent();
-        if (most_recent) {
-            if (auto opt = Util::fromUri(gtk_recent_info_get_uri(most_recent.get()))) {
-                p = opt.value();
-            }
-            if (std::error_code err; !fs::exists(p, err)) {
-                if (err) {
-                    g_warning("Failed to determine if recent path exists \"%s\": %s", char_cast(p.u8string().c_str()),
-                              err.message().c_str());
-                } else {
-                    g_warning("Tried to open the most recent file but it no longer exists:\n\"%s\"",
-                              char_cast(p.u8string().c_str()));
+    if (route.destination == StartupDestination::DIRECT_FILE) {
+        p = route.filePath;
+    } else if (route.destination == StartupDestination::AUTO_OPEN_WORKSPACE) {
+        if (settings->isSersifVscodeAutoSave()) {
+            auto rawTabs = settings->getSersifOpenProjects();
+            std::vector<std::string> validTabs;
+            std::error_code err;
+            for (const auto& t: rawTabs) {
+                fs::path tp(std::u8string_view(reinterpret_cast<const char8_t*>(t.data()), t.size()));
+                if (fs::exists(tp, err) && isInsideWorkspace(tp, route.workspacePath)) {
+                    validTabs.push_back(t);
                 }
-                p = fs::path();
+            }
+            settings->setSersifOpenProjects(validTabs);
+            const std::string& activeStr = settings->getSersifActiveProject();
+            if (!activeStr.empty()) {
+                fs::path ap(std::u8string_view(reinterpret_cast<const char8_t*>(activeStr.data()), activeStr.size()));
+                if (fs::exists(ap, err) && isInsideWorkspace(ap, route.workspacePath)) {
+                    p = ap;
+                }
+            }
+            if (p.empty() && !validTabs.empty()) {
+                const std::string& firstStr = validTabs.front();
+                fs::path fp(std::u8string_view(reinterpret_cast<const char8_t*>(firstStr.data()), firstStr.size()));
+                if (fs::exists(fp, err) && isInsideWorkspace(fp, route.workspacePath)) {
+                    p = fp;
+                }
+            }
+        } else if (settings->isAutoloadMostRecent()) {
+            auto most_recent = RecentManager::getMostRecent();
+            if (most_recent) {
+                if (auto opt = Util::fromUri(gtk_recent_info_get_uri(most_recent.get()))) {
+                    p = opt.value();
+                }
+                if (std::error_code err; !fs::exists(p, err)) {
+                    if (err) {
+                        g_warning("Failed to determine if recent path exists \"%s\": %s",
+                                  char_cast(p.u8string().c_str()), err.message().c_str());
+                    } else {
+                        g_warning("Tried to open the most recent file but it no longer exists:\n\"%s\"",
+                                  char_cast(p.u8string().c_str()));
+                    }
+                    p = fs::path();
+                }
             }
         }
     }
@@ -489,7 +546,7 @@ void on_startup(GApplication* application, XMPtr app_data) {
     const fs::path openingPath = p;
     app_data->control->openFileWithoutSavingTheCurrentDocument(
             std::move(p), app_data->attachMode, app_data->openAtPageNumber - 1,
-            [ctrl = app_data->control.get(), app = GTK_APPLICATION(application), openingPath](bool ok) {
+            [ctrl = app_data->control.get(), app = GTK_APPLICATION(application), openingPath, route](bool ok) {
                 if (!openingPath.empty() && ok) {
                     if (Control::isSersifSessionDraftPath(openingPath)) {
                         ctrl->getDocument()->lock();
@@ -498,14 +555,10 @@ void on_startup(GApplication* application, XMPtr app_data) {
                         ctrl->setActiveDraftSessionPath(openingPath);
                     }
                     ctrl->registerProjectTabPath(openingPath, true);
-                } else if (openingPath.empty() && ctrl->getSettings()->isSersifVscodeAutoSave()) {
-                    const std::string& wsStr = ctrl->getSettings()->getSersifWorkspaceFolder();
-                    fs::path wsDir = !wsStr.empty() ?
-                                             fs::path(std::u8string_view(reinterpret_cast<const char8_t*>(wsStr.data()),
-                                                                         wsStr.size())) :
-                                             Control::getSersifSessionsDir();
+                } else if (route.destination == StartupDestination::AUTO_OPEN_WORKSPACE && openingPath.empty() &&
+                           ctrl->getSettings()->isSersifVscodeAutoSave()) {
+                    const fs::path& wsDir = route.workspacePath;
                     std::error_code dirEc;
-                    fs::create_directories(wsDir, dirEc);
                     fs::path initFile;
                     for (int n = 1; n <= 999; ++n) {
                         fs::path cand = wsDir / ("Board_" + std::to_string(n) + ".srb");
@@ -523,6 +576,26 @@ void on_startup(GApplication* application, XMPtr app_data) {
                     ctrl->registerProjectTabPath(initFile, true);
                     ctrl->flushCurrentWorkspaceSaveSync();
                 }
+
+                if (route.destination == StartupDestination::AUTO_OPEN_WORKSPACE) {
+                    if (auto* sb = ctrl->getSidebar()) {
+                        sb->showExplorerSidebar();
+                        sb->refreshExplorer();
+                    }
+                } else if (route.destination == StartupDestination::WELCOME_SCREEN) {
+                    if (ctrl->getUndoRedoHandler()) {
+                        ctrl->getUndoRedoHandler()->documentAutosaved();
+                        ctrl->getUndoRedoHandler()->documentSaved();
+                    }
+                    if (auto* mw = ctrl->getWindow()) {
+                        mw->showWelcomeScreen();
+                        if (route.staleWorkspaceCleared) {
+                            mw->showWelcomeStatusNotice(
+                                    _("Previous auto-open workspace folder was not found and was cleared."));
+                        }
+                    }
+                }
+
                 ctrl->updateWindowTitle();
                 ctrl->notifyProjectUiRefresh();
 

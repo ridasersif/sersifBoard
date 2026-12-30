@@ -1,13 +1,15 @@
 #include "Settings.h"
 
-#include <algorithm>    // for max
-#include <cstdint>      // for uint32_t, int32_t
-#include <cstdio>       // for sscanf, size_t
-#include <cstdlib>      // for atoi
-#include <cstring>      // for strcmp
-#include <exception>    // for exception
-#include <type_traits>  // for add_const<>::type
-#include <utility>      // for pair, move, make_...
+#include <algorithm>     // for max, any_of
+#include <cctype>        // for isalpha
+#include <cstdint>       // for uint32_t, int32_t
+#include <cstdio>        // for sscanf, size_t
+#include <cstdlib>       // for atoi
+#include <cstring>       // for strcmp
+#include <exception>     // for exception
+#include <system_error>  // for error_code
+#include <type_traits>   // for add_const<>::type
+#include <utility>       // for pair, move, make_...
 
 #include <libxml/globals.h>    // for xmlFree, xmlInden...
 #include <libxml/parser.h>     // for xmlKeepBlanksDefault
@@ -22,11 +24,12 @@
 #include "gui/toolbarMenubar/model/ColorPalette.h"  // for Palette
 #include "model/FormatDefinitions.h"                // for FormatUnits, SRB_...
 #include "util/Color.h"
-#include "util/PathUtil.h"    // for getConfigFile
-#include "util/Util.h"        // for PRECISION_FORMAT_...
-#include "util/i18n.h"        // for _
-#include "util/safe_casts.h"  // for as_unsigned
-#include "util/utf8_view.h"   // for utf8_view
+#include "util/PathUtil.h"     // for getConfigFile
+#include "util/StringUtils.h"  // for toLowerCase
+#include "util/Util.h"         // for PRECISION_FORMAT_...
+#include "util/i18n.h"         // for _
+#include "util/safe_casts.h"   // for as_unsigned
+#include "util/utf8_view.h"    // for utf8_view
 
 #include "ButtonConfig.h"  // for ButtonConfig
 #include "config-dev.h"    // for PALETTE_FILE
@@ -141,6 +144,11 @@ void Settings::loadDefault() {
     this->sersifActiveProject.clear();
     this->sersifOpenProjectsStr.clear();
     this->sersifVscodeAutoSave = true;
+    this->selectedWorkspace = false;
+    this->autoOpenLastWorkspace = false;
+    this->recentWorkspacesStr.clear();
+    this->seenRecentWorkspacesInXml = false;
+    this->seenSersifWorkspaceFolderInXml = false;
     this->checkForUpdatesOnStartup = true;
     this->highlightPosition = false;
     this->cursorHighlightColor = 0x80FFFF00;  // Yellow with 50% opacity
@@ -570,6 +578,7 @@ void Settings::parseItem(xmlDocPtr doc, xmlNodePtr cur) {
         std::string v = reinterpret_cast<const char*>(value);
         if (!v.empty()) {
             this->sersifWorkspaceFolder = std::move(v);
+            this->seenSersifWorkspaceFolderInXml = true;
         }
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("sersifActiveProject")) == 0) {
         this->sersifActiveProject = reinterpret_cast<const char*>(value);
@@ -577,6 +586,13 @@ void Settings::parseItem(xmlDocPtr doc, xmlNodePtr cur) {
         this->sersifOpenProjectsStr = reinterpret_cast<const char*>(value);
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("sersifVscodeAutoSave")) == 0) {
         this->sersifVscodeAutoSave = xmlStrcmp(value, reinterpret_cast<const xmlChar*>("true")) == 0;
+    } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("hasSelectedWorkspace")) == 0) {
+        this->selectedWorkspace = xmlStrcmp(value, reinterpret_cast<const xmlChar*>("true")) == 0;
+    } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("autoOpenLastWorkspace")) == 0) {
+        this->autoOpenLastWorkspace = xmlStrcmp(value, reinterpret_cast<const xmlChar*>("true")) == 0;
+    } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("recentWorkspaces")) == 0) {
+        this->seenRecentWorkspacesInXml = true;
+        this->recentWorkspacesStr = reinterpret_cast<const char*>(value);
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("checkForUpdatesOnStartup")) == 0) {
         this->checkForUpdatesOnStartup = xmlStrcmp(value, reinterpret_cast<const xmlChar*>("true")) == 0;
     } else if (xmlStrcmp(name, reinterpret_cast<const xmlChar*>("highlightPosition")) == 0) {
@@ -932,7 +948,8 @@ void Settings::loadButtonConfig() {
 auto Settings::load() -> bool {
     xmlKeepBlanksDefault(0);
 
-    if (!fs::exists(loadPath)) {
+    const bool settingsFileExisted = fs::exists(loadPath);
+    if (!settingsFileExisted) {
         g_warning("Settings file %s does not exist. Regenerating. ", loadPath.string().c_str());
         save();
     }
@@ -961,6 +978,8 @@ auto Settings::load() -> bool {
 
     this->toolbarToolVisibilityOverrides.clear();
     this->data.erase("toolbarToolVisibility");
+    this->seenRecentWorkspacesInXml = false;
+    this->seenSersifWorkspaceFolderInXml = false;
 
     cur = xmlDocGetRootElement(doc);
     cur = cur->xmlChildrenNode;
@@ -972,6 +991,15 @@ auto Settings::load() -> bool {
     }
 
     xmlFreeDoc(doc);
+
+    if (settingsFileExisted && !this->seenRecentWorkspacesInXml && this->seenSersifWorkspaceFolderInXml &&
+        !this->sersifWorkspaceFolder.empty()) {
+        std::error_code ec;
+        const fs::path legacyWorkspace(srb::util::utf8(this->sersifWorkspaceFolder));
+        if (fs::is_directory(legacyWorkspace, ec) && !ec) {
+            this->recentWorkspacesStr = this->sersifWorkspaceFolder;
+        }
+    }
 
     if (auto it = this->data.find("toolbarToolVisibility"); it != this->data.end()) {
         auto& elem = it->second;
@@ -1211,6 +1239,10 @@ void Settings::save() {
     SAVE_STRING_PROP(sersifActiveProject);
     SAVE_STRING_PROP(sersifOpenProjectsStr);
     SAVE_BOOL_PROP(sersifVscodeAutoSave);
+    xmlNode = saveProperty("hasSelectedWorkspace", this->selectedWorkspace ? "true" : "false", root);
+    xmlNode = saveProperty("autoOpenLastWorkspace", this->autoOpenLastWorkspace ? "true" : "false", root);
+    xmlNode = saveProperty("recentWorkspaces", this->recentWorkspacesStr.empty() ? "" : this->recentWorkspacesStr.data(),
+                           root);
     SAVE_BOOL_PROP(checkForUpdatesOnStartup);
     ATTACH_COMMENT("Dark/light mode, allowed values are \"useSystem\", \"forceLight\", \"forceDark\"");
 
@@ -1825,6 +1857,155 @@ void Settings::setSersifVscodeAutoSave(bool enabled) {
         return;
     }
     this->sersifVscodeAutoSave = enabled;
+    save();
+}
+
+namespace {
+std::string normalizeWorkspaceKey(const std::string& rawPath) {
+    if (rawPath.empty()) {
+        return {};
+    }
+    const fs::path p(srb::util::utf8(rawPath));
+    const std::u8string normU8 = p.lexically_normal().generic_u8string();
+    std::string key(reinterpret_cast<const char*>(normU8.data()), normU8.size());
+    while (key.size() > 2 && key.ends_with("/.")) {
+        key.resize(key.size() - 2);
+    }
+    while (key.size() > 1 && key.back() == '/') {
+#ifdef _WIN32
+        if (key.size() == 3 && std::isalpha(static_cast<unsigned char>(key[0])) && key[1] == ':') {
+            break;
+        }
+#endif
+        key.pop_back();
+    }
+#ifdef _WIN32
+    key = StringUtils::toLowerCase(key);
+#endif
+    return key;
+}
+
+bool areSameWorkspace(const std::string& a, const std::string& b) {
+    if (normalizeWorkspaceKey(a) == normalizeWorkspaceKey(b)) {
+        return true;
+    }
+    std::error_code ec;
+    const fs::path pa(srb::util::utf8(a));
+    const fs::path pb(srb::util::utf8(b));
+    return fs::exists(pa, ec) && !ec && fs::exists(pb, ec) && !ec && fs::equivalent(pa, pb, ec) && !ec;
+}
+
+std::string joinWorkspacePaths(const std::vector<std::string>& paths) {
+    std::string joined;
+    for (const auto& p: paths) {
+        if (p.empty()) {
+            continue;
+        }
+        if (!joined.empty()) {
+            joined += '|';
+        }
+        joined += p;
+    }
+    return joined;
+}
+}  // namespace
+
+auto Settings::hasSelectedWorkspace() const -> bool { return this->selectedWorkspace; }
+
+void Settings::setHasSelectedWorkspace(bool selected) {
+    if (this->selectedWorkspace == selected) {
+        return;
+    }
+    this->selectedWorkspace = selected;
+    save();
+}
+
+auto Settings::isAutoOpenLastWorkspace() const -> bool { return this->autoOpenLastWorkspace; }
+
+void Settings::setAutoOpenLastWorkspace(bool enabled) {
+    if (this->autoOpenLastWorkspace == enabled) {
+        return;
+    }
+    this->autoOpenLastWorkspace = enabled;
+    save();
+}
+
+auto Settings::getRecentWorkspaces() const -> std::vector<std::string> {
+    std::vector<std::string> out;
+    size_t start = 0;
+    while (start <= this->recentWorkspacesStr.size()) {
+        size_t pos = this->recentWorkspacesStr.find('|', start);
+        if (pos == std::string::npos) {
+            pos = this->recentWorkspacesStr.size();
+        }
+        if (pos > start) {
+            out.emplace_back(this->recentWorkspacesStr.substr(start, pos - start));
+            if (out.size() >= MAX_RECENT_WORKSPACES) {
+                break;
+            }
+        }
+        if (pos == this->recentWorkspacesStr.size()) {
+            break;
+        }
+        start = pos + 1;
+    }
+    return out;
+}
+
+void Settings::setRecentWorkspaces(const std::vector<std::string>& paths) {
+    std::vector<std::string> deduped;
+    deduped.reserve(std::min(paths.size(), MAX_RECENT_WORKSPACES));
+    for (const auto& candidate: paths) {
+        if (candidate.empty()) {
+            continue;
+        }
+        const bool duplicate = std::any_of(deduped.begin(), deduped.end(), [&candidate](const std::string& existing) {
+            return areSameWorkspace(existing, candidate);
+        });
+        if (!duplicate) {
+            deduped.push_back(candidate);
+            if (deduped.size() >= MAX_RECENT_WORKSPACES) {
+                break;
+            }
+        }
+    }
+
+    std::string joined = joinWorkspacePaths(deduped);
+    if (this->recentWorkspacesStr == joined) {
+        return;
+    }
+    this->recentWorkspacesStr = std::move(joined);
+    save();
+}
+
+void Settings::addRecentWorkspace(const std::string& folderPath) {
+    if (folderPath.empty()) {
+        return;
+    }
+    std::vector<std::string> candidates;
+    candidates.reserve(MAX_RECENT_WORKSPACES + 1);
+    candidates.push_back(folderPath);
+    for (auto& existing: getRecentWorkspaces()) {
+        candidates.push_back(std::move(existing));
+    }
+    setRecentWorkspaces(candidates);
+}
+
+void Settings::removeRecentWorkspace(const std::string& folderPath) {
+    if (folderPath.empty()) {
+        return;
+    }
+    std::vector<std::string> filtered;
+    for (auto& existing: getRecentWorkspaces()) {
+        if (!areSameWorkspace(existing, folderPath)) {
+            filtered.push_back(std::move(existing));
+        }
+    }
+    std::string joined = joinWorkspacePaths(filtered);
+    if (this->recentWorkspacesStr == joined) {
+        return;
+    }
+    this->recentWorkspacesStr = std::move(joined);
     save();
 }
 

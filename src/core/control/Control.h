@@ -166,6 +166,14 @@ public:
     void setProjectUiRefreshCallback(std::function<void()> cb) { projectUiRefreshCb = std::move(cb); }
     void notifyProjectUiRefresh() const;
 
+    void askToOpenWorkspaceFolder();
+    void openWorkspaceFolder(const fs::path& folderPath);
+    void closeWorkspace();
+    void showWelcomeScreen();
+    void startQuickBoard();
+    void askToOpenFileFromWelcome();
+    bool hasActiveDismissibleBoard() const;
+
     /**
      * Marks the current document as saved if it is currently marked as unsaved.
      */
@@ -453,6 +461,7 @@ private:
               GeometryToolType toolType>
     bool toggleGeometryTool();
     void resetGeometryTool();
+    void finalizeOpenedWorkspace(const fs::path& folderPath);
 
     /**
      * @brief Creates a compass if it's not on the current page yet. Deletes it if it already exists.

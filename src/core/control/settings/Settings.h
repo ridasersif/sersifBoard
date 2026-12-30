@@ -377,6 +377,17 @@ public:
     void setSersifVscodeAutoSave(bool enabled);
     bool isSersifVscodeAutoSave() const;
 
+    static constexpr size_t MAX_RECENT_WORKSPACES = 8;
+
+    bool hasSelectedWorkspace() const;
+    void setHasSelectedWorkspace(bool selected);
+    bool isAutoOpenLastWorkspace() const;
+    void setAutoOpenLastWorkspace(bool enabled);
+    std::vector<std::string> getRecentWorkspaces() const;
+    void setRecentWorkspaces(const std::vector<std::string>& paths);
+    void addRecentWorkspace(const std::string& folderPath);
+    void removeRecentWorkspace(const std::string& folderPath);
+
     bool isCheckForUpdatesOnStartup() const;
     void setCheckForUpdatesOnStartup(bool enabled);
 
@@ -770,6 +781,11 @@ private:
     std::string sersifActiveProject;
     std::string sersifOpenProjectsStr;
     bool sersifVscodeAutoSave = true;
+    bool selectedWorkspace{false};
+    bool autoOpenLastWorkspace{false};
+    std::string recentWorkspacesStr;
+    bool seenRecentWorkspacesInXml{false};
+    bool seenSersifWorkspaceFolderInXml{false};
     bool checkForUpdatesOnStartup{true};
 
     /**

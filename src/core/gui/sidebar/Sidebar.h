@@ -21,6 +21,7 @@
 class AbstractSidebarPage;
 class Control;
 class GladeGui;
+class SersifProjectsSidebarPage;
 class SidebarTabButton;
 
 class Sidebar: public DocumentListener {
@@ -78,6 +79,8 @@ public:
 
     GtkWidget* getActivityBar() const { return this->activityRail; }
     void onSidebarVisibilityChanged(bool visible);
+    void showExplorerSidebar();
+    void refreshExplorer();
     void showExtensionsSidebar();
 
 public:
@@ -133,6 +136,7 @@ private:
     GtkWidget* actExplorerBtn = nullptr;
     GtkWidget* actPagesBtn = nullptr;
     GtkWidget* actExtensionsBtn = nullptr;
+    SersifProjectsSidebarPage* projectsPage = nullptr;
     size_t extensionsTabIdx{5};
     size_t lastPagesTabIdx{1};
     bool sidebarPanelVisible = true;

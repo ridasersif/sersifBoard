@@ -113,6 +113,7 @@ public:
     void onMainWindowStateChanged(GdkWindowState newState);
 
     void attachNewBoardHub(GtkWidget* hubBackdrop);
+    void attachWelcomeScreen(GtkWidget* welcomeWidget);
     void setInspectorPanel(Floating3DInspectorPanel* panel);
     void setInspectorWindow(GtkWidget* window);
 
@@ -162,6 +163,7 @@ private:
     Control* control = nullptr;
     GtkWidget* canvasOverlay = nullptr;
     GtkWidget* hubBackdrop = nullptr;
+    GtkWidget* welcomeWidget = nullptr;
     Floating3DInspectorPanel* inspectorPanel = nullptr;
     GtkWidget* inspectorWindow = nullptr;
 
@@ -197,4 +199,6 @@ private:
     gulong overlayAllocHandler = 0;
     gulong hubShowHandler = 0;
     gulong hubHideHandler = 0;
+    gulong welcomeShowHandler = 0;
+    gulong welcomeHideHandler = 0;
 };
